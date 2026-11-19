@@ -28,7 +28,7 @@
   "settings.ui.pair.error": "De code kon niet worden gemaakt. Open deze pagina op de hostcomputer en probeer het opnieuw.",
   "settings.ui.pair.waiting": "Een robot toont zes cijfers. Typ ze hier:",
   "settings.ui.pair.approve": "Goedkeuren",
-  "settings.ui.pair.paired": "Gekoppeld. De robot gebruikt nu een versleutelde verbinding.",
+  "settings.ui.pair.paired": "Gekoppeld. De robot houdt zijn onversleutelde verbinding tot je de versleutelde verbinding aanzet.",
   "settings.ui.phone.title": "Open deze pagina op je telefoon",
   "settings.ui.phone.help": "Scan de code met de camera van je telefoon. Daarmee log je de telefoon in op deze pagina. Iedereen die hem scant kan de instellingen van de robot wijzigen, dus houd hem privé.",
   "settings.ui.phone.show": "De telefooncode tonen",

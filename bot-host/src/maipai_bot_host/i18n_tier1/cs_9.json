@@ -28,7 +28,7 @@
   "settings.ui.pair.error": "Kód se nepodařilo vytvořit. Otevři tuto stránku na hostitelském počítači a zkus to znovu.",
   "settings.ui.pair.waiting": "Robot ukazuje šest číslic. Napiš je sem:",
   "settings.ui.pair.approve": "Schválit",
-  "settings.ui.pair.paired": "Spárováno. Robot teď používá šifrované spojení.",
+  "settings.ui.pair.paired": "Spárováno. Robot si ponechá nešifrované spojení, dokud šifrované spojení nezapneš.",
   "settings.ui.phone.title": "Otevři tuto stránku v telefonu",
   "settings.ui.phone.help": "Naskenuj kód kamerou telefonu. Přihlásí telefon k této stránce. Kdokoli, kdo ho naskenuje, může měnit nastavení robota, proto ho nikomu neukazuj.",
   "settings.ui.phone.show": "Ukázat kód pro telefon",

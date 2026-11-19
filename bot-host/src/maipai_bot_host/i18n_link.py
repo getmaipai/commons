@@ -9,6 +9,13 @@ from __future__ import annotations
 
 EN: dict[str, str] = {
     "ln.title": "Encrypted link",
+    "ln.unit": "Encrypted link on the robot",
+    "ln.on": "On",
+    "ln.unit_unknown": "Not known yet",
+    "ln.not_connected": "Not connected",
+    "ln.switch": "Use the encrypted link",
+    "ln.switch_help": "On: the robot uses only the encrypted link. Off: plain and encrypted both work.",
+    "ln.tailscale_note": "Sending the Tailscale key from this page does not need the encrypted link. The key is sealed with the pairing key. The robot only has to be paired with this computer once.",
     "ln.help": "Scrambles everything between the robot and this computer, so nobody else on your Wi-Fi can listen in or pose as either one. The robot has to be updated to use it.",
     "ln.state": "Link right now",
     "ln.state.encrypted": "Encrypted",
@@ -29,6 +36,13 @@ EN: dict[str, str] = {
 
 ES: dict[str, str] = {
     "ln.title": "Enlace cifrado",
+    "ln.unit": "Enlace cifrado en el robot",
+    "ln.on": "Activado",
+    "ln.unit_unknown": "Aún no se sabe",
+    "ln.not_connected": "No conectado",
+    "ln.switch": "Usar el enlace cifrado",
+    "ln.switch_help": "Activado: el robot usa solo el enlace cifrado. Desactivado: funcionan el enlace sin cifrar y el cifrado.",
+    "ln.tailscale_note": "Enviar la clave de Tailscale desde esta página no necesita el enlace cifrado. La clave se sella con la clave de emparejamiento. El robot solo tiene que haberse emparejado con este ordenador una vez.",
     "ln.help": "Cifra todo lo que va entre el robot y este ordenador, para que nadie más en tu Wi-Fi pueda escuchar ni hacerse pasar por ninguno de los dos. El robot debe estar actualizado para usarlo.",
     "ln.state": "Enlace ahora",
     "ln.state.encrypted": "Cifrado",

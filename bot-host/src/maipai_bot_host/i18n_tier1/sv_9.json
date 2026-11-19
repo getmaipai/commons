@@ -28,7 +28,7 @@
   "settings.ui.pair.error": "Koden gick inte att skapa. Öppna den här sidan på värddatorn och försök igen.",
   "settings.ui.pair.waiting": "En robot visar sex siffror. Skriv in dem här:",
   "settings.ui.pair.approve": "Godkänn",
-  "settings.ui.pair.paired": "Ihopparad. Roboten använder nu en krypterad länk.",
+  "settings.ui.pair.paired": "Ihopparad. Roboten behåller sin okrypterade länk tills du slår på den krypterade länken.",
   "settings.ui.phone.title": "Öppna den här sidan på din mobil",
   "settings.ui.phone.help": "Skanna koden med mobilens kamera. Den loggar in mobilen på den här sidan. Alla som skannar den kan ändra robotens inställningar, så håll den privat.",
   "settings.ui.phone.show": "Visa mobilkoden",

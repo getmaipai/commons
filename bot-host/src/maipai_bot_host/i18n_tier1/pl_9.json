@@ -28,7 +28,7 @@
   "settings.ui.pair.error": "Nie udało się utworzyć kodu. Otwórz tę stronę na komputerze-hoście i spróbuj ponownie.",
   "settings.ui.pair.waiting": "Robot pokazuje sześć cyfr. Wpisz je tutaj:",
   "settings.ui.pair.approve": "Zatwierdź",
-  "settings.ui.pair.paired": "Sparowano. Robot używa teraz połączenia szyfrowanego.",
+  "settings.ui.pair.paired": "Sparowano. Robot zachowuje połączenie nieszyfrowane, dopóki nie włączysz połączenia szyfrowanego.",
   "settings.ui.phone.title": "Otwórz tę stronę na telefonie",
   "settings.ui.phone.help": "Zeskanuj kod aparatem telefonu. Loguje telefon na tej stronie. Każdy, kto go zeskanuje, może zmieniać ustawienia robota, więc zachowaj go dla siebie.",
   "settings.ui.phone.show": "Pokaż kod dla telefonu",

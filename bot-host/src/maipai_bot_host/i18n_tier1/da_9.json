@@ -28,7 +28,7 @@
   "settings.ui.pair.error": "Koden kunne ikke laves. Åbn denne side på værtscomputeren, og prøv igen.",
   "settings.ui.pair.waiting": "En robot viser seks cifre. Skriv dem her:",
   "settings.ui.pair.approve": "Godkend",
-  "settings.ui.pair.paired": "Parret. Robotten bruger nu en krypteret forbindelse.",
+  "settings.ui.pair.paired": "Parret. Robotten beholder sin ukrypterede forbindelse, indtil du slår den krypterede forbindelse til.",
   "settings.ui.phone.title": "Åbn denne side på din telefon",
   "settings.ui.phone.help": "Scan koden med din telefons kamera. Den logger telefonen ind på denne side. Alle, der scanner den, kan ændre robottens indstillinger, så hold den privat.",
   "settings.ui.phone.show": "Vis telefonkoden",

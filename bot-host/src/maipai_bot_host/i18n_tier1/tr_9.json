@@ -28,7 +28,7 @@
   "settings.ui.pair.error": "Kod oluşturulamadı. Bu sayfayı ana bilgisayarda aç ve tekrar dene.",
   "settings.ui.pair.waiting": "Bir robot altı rakam gösteriyor. Onları buraya yaz:",
   "settings.ui.pair.approve": "Onayla",
-  "settings.ui.pair.paired": "Eşleşti. Robot artık şifreli bağlantı kullanıyor.",
+  "settings.ui.pair.paired": "Eşleşti. Şifreli bağlantıyı açana kadar robot şifresiz bağlantısını korur.",
   "settings.ui.phone.title": "Bu sayfayı telefonunda aç",
   "settings.ui.phone.help": "Kodu telefonunun kamerasıyla tara. Telefonu bu sayfada oturum açtırır. Tarayan herkes robotun ayarlarını değiştirebilir, bu yüzden gizli tut.",
   "settings.ui.phone.show": "Telefon kodunu göster",

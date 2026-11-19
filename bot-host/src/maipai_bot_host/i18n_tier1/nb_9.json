@@ -28,7 +28,7 @@
   "settings.ui.pair.error": "Koden kunne ikke lages. Åpne denne siden på vertsdatamaskinen og prøv igjen.",
   "settings.ui.pair.waiting": "En robot viser seks sifre. Skriv dem inn her:",
   "settings.ui.pair.approve": "Godkjenn",
-  "settings.ui.pair.paired": "Paret. Roboten bruker nå en kryptert lenke.",
+  "settings.ui.pair.paired": "Paret. Roboten beholder sin ukrypterte lenke til du slår på den krypterte lenken.",
   "settings.ui.phone.title": "Åpne denne siden på telefonen",
   "settings.ui.phone.help": "Skann koden med telefonkameraet. Det logger telefonen inn på denne siden. Alle som skanner den kan endre robotens innstillinger, så hold den privat.",
   "settings.ui.phone.show": "Vis telefonkoden",
