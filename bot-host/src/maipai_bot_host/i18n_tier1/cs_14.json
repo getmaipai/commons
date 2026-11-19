@@ -1,0 +1,11 @@
+{
+ "lang": "cs",
+ "strings": {
+  "Not installed. Tap to install.": "Není nainstalováno. Klepnutím nainstaluj.",
+  "Not on this unit yet": "Na této jednotce zatím není",
+  "Installing {s} on {u}...": "Instaluje se {s} na {u}...",
+  "Not reported by the unit yet. Showing what this host installed.": "Jednotka to zatím nehlásí. Zobrazuje se, co nainstaloval tento hostitel.",
+  "build {n}": "sestavení {n}",
+  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "Firmware tohoto robota ({x}) je starší, než tento hostitel očekává ({y}). Některé obličeje a funkce se nezobrazí. Aktualizuj firmware ze stránky webového flasheru."
+ }
+}

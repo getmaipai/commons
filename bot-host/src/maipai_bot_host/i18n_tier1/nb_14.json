@@ -1,0 +1,11 @@
+{
+ "lang": "nb",
+ "strings": {
+  "Not installed. Tap to install.": "Ikke installert. Trykk for å installere.",
+  "Not on this unit yet": "Finnes ikke på denne enheten ennå",
+  "Installing {s} on {u}...": "Installerer {s} på {u}...",
+  "Not reported by the unit yet. Showing what this host installed.": "Enheten melder ikke dette ennå. Viser det denne verten har installert.",
+  "build {n}": "build {n}",
+  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "Robotens firmware ({x}) er eldre enn denne verten forventer ({y}). Noen ansikter og funksjoner vises ikke. Oppdater firmwaren fra nettflasher-siden."
+ }
+}
