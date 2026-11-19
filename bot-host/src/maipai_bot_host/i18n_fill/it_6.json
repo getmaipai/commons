@@ -3,7 +3,7 @@
  "strings": {
   "settings.ui.ra.allow": "Consenti",
   "settings.ui.ra.revoke": "Revoca",
-  "settings.ui.ra.cue_none": "Questa unità non mostra ancora cue remoti. I messaggi e le foto remoti vengono rifiutati finché il firmware non viene aggiornato.",
+  "settings.ui.ra.cue_none": "Questo robot non mostra ancora il segnale remoto. Messaggi e foto remoti vengono rifiutati.",
   "settings.ui.ra.act": "Attività remota",
   "settings.ui.ra.act_help": "Ogni azione remota, con data e ora, chi l'ha richiesta, cosa ha fatto e le parole pronunciate. Questa lista non viene mai cancellata da questa pagina.",
   "settings.ui.ra.last10": "Ultimi 10",

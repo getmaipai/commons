@@ -1,9 +1,9 @@
 {
  "lang": "nb",
  "strings": {
-  "1. Get an access code": "1. Hent en tilgangskode",
+  "1. Get an access code": "1. Hent en kode",
   "2. Paste the code": "2. Lim inn koden",
-  "3. Send it to the robot": "3. Send den til roboten",
+  "3. Send it to the robot": "3. Send koden",
   "A code keeps other people from using the robot.": "En kode hindrer andre i å bruke roboten.",
   "About": "Om",
   "About this": "Om dette",
@@ -77,7 +77,7 @@
   "Interpreter": "Tolk",
   "It will not come back": "Det kommer ikke tilbake",
   "Items": "Elementer",
-  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Slik kobler du til et nytt nettverk på roboten: åpne Wi-Fi-innstillingene og velg nettverket ditt.",
+  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Åpne Wi-Fi-innstillingene på roboten og velg nettverket ditt.",
   "Language coach": "Språktrener",
   "Languages": "Språk",
   "Lesson": "Leksjon",

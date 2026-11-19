@@ -1,9 +1,9 @@
 {
  "lang": "pl",
  "strings": {
-  "1. Get an access code": "1. Weź kod dostępu",
+  "1. Get an access code": "1. Pobierz kod",
   "2. Paste the code": "2. Wklej kod",
-  "3. Send it to the robot": "3. Wyślij go do robota",
+  "3. Send it to the robot": "3. Wyślij kod",
   "A code keeps other people from using the robot.": "Kod nie pozwala innym osobom używać robota.",
   "About": "Informacje",
   "About this": "O tym",
@@ -77,7 +77,7 @@
   "Interpreter": "Tłumacz",
   "It will not come back": "To nie wróci",
   "Items": "Elementy",
-  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Aby dołączyć do nowej sieci na robocie, otwórz jego ustawienia Wi-Fi i wybierz swoją sieć.",
+  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Na robocie otwórz ustawienia Wi-Fi i wybierz swoją sieć.",
   "Language coach": "Trener językowy",
   "Languages": "Języki",
   "Lesson": "Lekcja",

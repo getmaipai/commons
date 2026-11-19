@@ -6,6 +6,6 @@
   "Installing {s} on {u}...": "{s} wordt geïnstalleerd op {u}...",
   "Not reported by the unit yet. Showing what this host installed.": "De unit meldt dit nog niet. Dit toont wat deze host heeft geïnstalleerd.",
   "build {n}": "build {n}",
-  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "De firmware van deze robot ({x}) is ouder dan deze host verwacht ({y}). Sommige gezichten en functies worden niet getoond. Werk de firmware bij via de webflasher-pagina."
+  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "Firmware {x} is ouder dan {y}. Werk hem bij met de web-flasher."
  }
 }

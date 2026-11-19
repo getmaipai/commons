@@ -54,12 +54,12 @@
     "settings.ui.ra.title": "Accès à distance",
     "settings.ui.ra.help": "Toute commande envoyée au robot à distance s’affiche d’abord sur le robot : une icône fixe indique qu’une personne est connectée, et une bannière apparaît pour chaque action. Cette option ne peut pas être désactivée.",
     "settings.ui.ra.enabled": "Accès à distance activé",
-    "settings.ui.ra.enabled_help": "Désactivé par défaut. Tant que cette option est désactivée, aucun contrôleur associé ne peut agir. Cette page reste toujours accessible depuis cet ordinateur.",
+    "settings.ui.ra.enabled_help": "Désactivé par défaut. Tant que cette option est désactivée, aucun contrôleur associé ne peut agir.",
     "settings.ui.ra.speaking": "Lecture à distance",
     "settings.ui.ra.speaking_help": "Autorise ou non la lecture des messages à distance. Avec « Demander d’abord », le texte s’affiche sur le robot et attend une pression sur son écran.",
     "settings.ui.ra.sp_off": "Désactivée",
     "settings.ui.ra.sp_ask": "Demander d’abord sur le robot",
-    "settings.ui.ra.nocue": "Autoriser les actions à distance sur les unités sans indicateur de contrôle à distance",
-    "settings.ui.ra.nocue_help": "Laissez cette option désactivée. Une unité sans indicateur de contrôle à distance n’affiche rien lorsqu’une action est envoyée. Les messages et les photos à distance y sont donc refusés."
+    "settings.ui.ra.nocue": "Autoriser sans signal distant",
+    "settings.ui.ra.nocue_help": "Laissez désactivé. Sans le signal, les messages et photos à distance sont refusés."
   }
 }

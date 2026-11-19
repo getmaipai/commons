@@ -25,7 +25,7 @@
   "settings.ui.voice.slow": "Daha yavaş",
   "settings.ui.voice.fast": "Daha hızlı",
   "settings.ui.time.timers": "Zamanlayıcılar",
-  "settings.ui.time.timers_help": "Şunu söyle: beş dakikalık zamanlayıcı kur. Geri sayım yüzde görünür ve bitince cihaz çalar.",
+  "settings.ui.time.timers_help": "De ki: beş dakikalık bir zamanlayıcı kur. Yüzde görünür ve çalar.",
   "settings.ui.time.alarms_help": "Cihaz bunları seçtiğin her gün çalar, evde kimse olmasa bile.",
   "settings.ui.time.no_alarms": "Henüz alarm yok.",
   "settings.ui.time.remove": "Kaldır",

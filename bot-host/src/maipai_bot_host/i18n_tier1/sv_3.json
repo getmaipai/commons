@@ -25,7 +25,7 @@
   "settings.ui.voice.slow": "Långsammare",
   "settings.ui.voice.fast": "Snabbare",
   "settings.ui.time.timers": "Timers",
-  "settings.ui.time.timers_help": "Säg: sätt en timer på fem minuter. Nedräkningen syns i ansiktet och enheten ringer när tiden är slut.",
+  "settings.ui.time.timers_help": "Säg: sätt en timer på fem minuter. Den syns i ansiktet och ringer.",
   "settings.ui.time.alarms_help": "Enheten ringer dessa varje dag du väljer, även när ingen är hemma.",
   "settings.ui.time.no_alarms": "Inga alarm ännu.",
   "settings.ui.time.remove": "Ta bort",

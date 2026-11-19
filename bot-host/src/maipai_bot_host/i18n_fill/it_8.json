@@ -20,6 +20,6 @@
     "settings.ui.ln.off_warning": "Attenzione: il link non è crittografato. Chiunque sia su questa rete può leggere ciò che il robot invia e ascolta. Al termine, riattiva Consentito o Obbligatorio.",
     "settings.ui.ln.unknown": "Sconosciuto: questa pagina non riesce a raggiungere le impostazioni del link",
     "settings.ui.wake_look": "Guardati intorno quando sento la parola di attivazione",
-    "settings.ui.wake_look_help": "Una breve rotazione della testa per far sembrare che il robot ti cerchi con lo sguardo. Mai mentre viene trasportato, è bloccato, disattivato o addormentato, di notte, durante i giochi o i balli."
+    "settings.ui.wake_look_help": "Un breve giro della testa quando lo chiami. Non mentre è in mano, bloccato o addormentato."
   }
 }

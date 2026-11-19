@@ -1,9 +1,9 @@
 {
  "lang": "nl",
  "strings": {
-  "1. Get an access code": "1. Haal een toegangscode op",
+  "1. Get an access code": "1. Haal een code op",
   "2. Paste the code": "2. Plak de code",
-  "3. Send it to the robot": "3. Stuur hem naar de robot",
+  "3. Send it to the robot": "3. Stuur de code",
   "A code keeps other people from using the robot.": "Een code voorkomt dat anderen de robot gebruiken.",
   "About": "Over",
   "About this": "Over dit",
@@ -77,7 +77,7 @@
   "Interpreter": "Tolk",
   "It will not come back": "Het komt niet terug",
   "Items": "Items",
-  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Een nieuw netwerk op de robot kiezen: open de Wi-Fi-instellingen van de robot en kies je netwerk.",
+  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Open op de robot de wifi-instellingen en kies je netwerk.",
   "Language coach": "Taalcoach",
   "Languages": "Talen",
   "Lesson": "Les",

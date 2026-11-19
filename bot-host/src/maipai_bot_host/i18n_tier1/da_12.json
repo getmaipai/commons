@@ -1,9 +1,9 @@
 {
  "lang": "da",
  "strings": {
-  "1. Get an access code": "1. Hent en adgangskode",
+  "1. Get an access code": "1. Hent en kode",
   "2. Paste the code": "2. Indsæt koden",
-  "3. Send it to the robot": "3. Send den til robotten",
+  "3. Send it to the robot": "3. Send koden",
   "A code keeps other people from using the robot.": "En kode forhindrer andre i at bruge robotten.",
   "About": "Om",
   "About this": "Om dette",
@@ -77,7 +77,7 @@
   "Interpreter": "Tolk",
   "It will not come back": "Det kommer ikke tilbage",
   "Items": "Emner",
-  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Sådan tilslutter du et nyt netværk på robotten: åbn dens Wi-Fi-indstillinger og vælg dit netværk.",
+  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Åbn Wi-Fi-indstillingerne på robotten og vælg dit netværk.",
   "Language coach": "Sprogtræner",
   "Languages": "Sprog",
   "Lesson": "Lektion",

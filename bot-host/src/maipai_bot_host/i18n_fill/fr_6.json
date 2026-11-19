@@ -7,7 +7,7 @@
   "settings.ui.ra.waiting": "En attente d’autorisation",
   "settings.ui.ra.allow": "Autoriser",
   "settings.ui.ra.revoke": "Révoquer",
-  "settings.ui.ra.cue_none": "Cette unité n’affiche pas encore de commande à distance. Les messages et photos à distance sont refusés tant que son micrologiciel n’est pas à jour.",
+  "settings.ui.ra.cue_none": "Ce robot n'affiche pas encore de signal distant. Les messages et photos à distance sont refusés.",
   "settings.ui.ra.act": "Activité à distance",
   "settings.ui.ra.act_help": "Chaque action à distance, avec l’heure, la personne qui l’a demandée, l’action et les mots prononcés. Cette liste n’est jamais effacée depuis cette page.",
   "settings.ui.ra.last10": "10 dernières",

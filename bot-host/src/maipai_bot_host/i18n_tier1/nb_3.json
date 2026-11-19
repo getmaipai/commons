@@ -25,7 +25,7 @@
   "settings.ui.voice.slow": "Saktere",
   "settings.ui.voice.fast": "Raskere",
   "settings.ui.time.timers": "Tidtakere",
-  "settings.ui.time.timers_help": "Si: sett en tidtaker på fem minutter. Nedtellingen vises i ansiktet, og enheten ringer når tiden er ute.",
+  "settings.ui.time.timers_help": "Si: sett en timer på fem minutter. Den vises i ansiktet og ringer.",
   "settings.ui.time.alarms_help": "Enheten ringer disse hver dag du velger, selv når ingen er hjemme.",
   "settings.ui.time.no_alarms": "Ingen alarmer ennå.",
   "settings.ui.time.remove": "Fjern",

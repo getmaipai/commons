@@ -1,9 +1,9 @@
 {
  "lang": "cs",
  "strings": {
-  "1. Get an access code": "1. Získej přístupový kód",
+  "1. Get an access code": "1. Získej kód",
   "2. Paste the code": "2. Vlož kód",
-  "3. Send it to the robot": "3. Pošli ho robotovi",
+  "3. Send it to the robot": "3. Pošli kód",
   "A code keeps other people from using the robot.": "Kód brání ostatním, aby robota používali.",
   "About": "O robotu",
   "About this": "O tomto",
@@ -77,7 +77,7 @@
   "Interpreter": "Tlumočník",
   "It will not come back": "Už se nevrátí",
   "Items": "Položky",
-  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Novou síť nastavíš na robotovi: otevři jeho nastavení Wi-Fi a vyber svou síť.",
+  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Na robotu otevři nastavení Wi-Fi a vyber svou síť.",
   "Language coach": "Jazykový trenér",
   "Languages": "Jazyky",
   "Lesson": "Lekce",

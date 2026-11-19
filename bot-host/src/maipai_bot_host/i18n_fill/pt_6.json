@@ -2,7 +2,7 @@
  "lang": "pt",
  "strings": {
   "settings.ui.ra.revoke": "Revogar",
-  "settings.ui.ra.cue_none": "Esta unidade ainda não mostra nenhum comando remoto. Mensagens e fotos remotas serão recusadas até que o firmware seja atualizado.",
+  "settings.ui.ra.cue_none": "Este robô ainda não mostra o sinal remoto. Mensagens e fotos remotas são recusadas.",
   "settings.ui.ra.act": "Atividade remota",
   "settings.ui.ra.act_help": "Cada ação remota, com horário, quem pediu, o que foi feito e as palavras ditas. Esta lista nunca é apagada por esta página.",
   "settings.ui.ra.last10": "Últimas 10",

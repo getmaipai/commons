@@ -58,7 +58,7 @@
     "settings.ui.ra.title": "Fernzugriff",
     "settings.ui.ra.help": "Alles, was aus der Ferne vom Roboter angefordert wird, wird zuerst am Roboter angezeigt: ein dauerhaftes Fernzugriffssymbol, solange jemand verbunden ist, und ein Banner für jede Aktion. Das lässt sich nicht ausschalten.",
     "settings.ui.ra.enabled": "Fernzugriff aktiviert",
-    "settings.ui.ra.enabled_help": "Standardmäßig aus. Solange die Funktion ausgeschaltet ist, kann kein gekoppeltes Steuergerät etwas tun. Diese Seite auf diesem Computer funktioniert immer.",
+    "settings.ui.ra.enabled_help": "Standardmäßig aus. Solange die Funktion ausgeschaltet ist, kann kein gekoppeltes Steuergerät etwas tun.",
     "settings.ui.ra.speaking": "Sprachausgabe aus der Ferne",
     "settings.ui.ra.speaking_help": "Legt fest, ob eine Nachricht aus der Ferne vorgelesen werden darf. Bei „Zuerst fragen“ zeigt der Roboter den Text an und wartet auf eine Berührung des Bildschirms."
   }

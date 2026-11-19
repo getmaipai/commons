@@ -25,7 +25,7 @@
   "settings.ui.voice.slow": "Langzamer",
   "settings.ui.voice.fast": "Sneller",
   "settings.ui.time.timers": "Timers",
-  "settings.ui.time.timers_help": "Zeg: zet een timer voor vijf minuten. De aftelling staat op het gezicht en de eenheid rinkelt als hij afloopt.",
+  "settings.ui.time.timers_help": "Zeg: zet een timer op vijf minuten. Hij staat op het gezicht en rinkelt.",
   "settings.ui.time.alarms_help": "De eenheid laat deze rinkelen op elke dag die je kiest, ook als er niemand thuis is.",
   "settings.ui.time.no_alarms": "Nog geen wekkers.",
   "settings.ui.time.remove": "Verwijderen",

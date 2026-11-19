@@ -25,7 +25,7 @@
   "settings.ui.voice.slow": "Langsommere",
   "settings.ui.voice.fast": "Hurtigere",
   "settings.ui.time.timers": "Timere",
-  "settings.ui.time.timers_help": "Sig: sæt en timer på fem minutter. Nedtællingen vises på ansigtet, og enheden ringer, når tiden er gået.",
+  "settings.ui.time.timers_help": "Sig: sæt en timer på fem minutter. Den vises i ansigtet og ringer.",
   "settings.ui.time.alarms_help": "Enheden ringer med disse alarmer hver dag, du vælger, også når ingen er hjemme.",
   "settings.ui.time.no_alarms": "Ingen alarmer endnu.",
   "settings.ui.time.remove": "Fjern",

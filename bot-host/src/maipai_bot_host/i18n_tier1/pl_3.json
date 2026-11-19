@@ -25,7 +25,7 @@
   "settings.ui.voice.slow": "Wolniej",
   "settings.ui.voice.fast": "Szybciej",
   "settings.ui.time.timers": "Minutniki",
-  "settings.ui.time.timers_help": "Powiedz: ustaw minutnik na pięć minut. Odliczanie pokaże się na twarzy, a po zakończeniu urządzenie zadzwoni.",
+  "settings.ui.time.timers_help": "Powiedz: ustaw minutnik na pięć minut. Widać go na twarzy i dzwoni.",
   "settings.ui.time.alarms_help": "Urządzenie dzwoni o tych porach w wybrane dni, nawet gdy nikogo nie ma w domu.",
   "settings.ui.time.no_alarms": "Nie ma jeszcze budzików.",
   "settings.ui.time.remove": "Usuń",

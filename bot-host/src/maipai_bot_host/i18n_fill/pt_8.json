@@ -19,6 +19,6 @@
     "settings.ui.ln.off_warning": "Atenção: o link não está criptografado. Qualquer pessoa nesta rede pode ler o que o robô envia e ouve. Quando terminar, mude para Permitido ou Obrigatório.",
     "settings.ui.ln.unknown": "Desconhecido: esta página não consegue acessar as configurações do link",
     "settings.ui.wake_look": "Olhar ao redor quando ouvir a palavra de ativação",
-    "settings.ui.wake_look_help": "Um movimento curto da cabeça para o robô parecer que está procurando você. Nunca quando estiver sendo carregado, bloqueado, no silencioso, dormindo, à noite ou durante jogos e danças."
+    "settings.ui.wake_look_help": "Um giro curto da cabeça quando você o chama. Não enquanto é carregado, bloqueado ou dormindo."
   }
 }

@@ -24,6 +24,6 @@
   "settings.ui.ln.off_warning": "Attention : le lien n’est pas chiffré. Toute personne sur ce réseau peut lire ce que le robot envoie et entend. Une fois terminé, réactivez l’option Autorisé ou Obligatoire.",
   "settings.ui.ln.unknown": "Inconnu : cette page ne peut pas accéder aux paramètres du lien",
   "settings.ui.wake_look": "Regarder autour de moi quand le mot de réveil est prononcé",
-  "settings.ui.wake_look_help": "Le robot tourne brièvement la tête, comme s’il vous cherchait du regard. Jamais lorsqu’il est porté, verrouillé, en sourdine, endormi, la nuit, pendant les jeux ou les danses."
+  "settings.ui.wake_look_help": "Un court mouvement de tête quand vous l'appelez. Pas quand il est porté, verrouillé ou endormi."
  }
 }

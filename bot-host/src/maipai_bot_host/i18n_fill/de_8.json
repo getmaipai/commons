@@ -28,6 +28,6 @@
   "settings.ui.ln.off_warning": "Warnung: Die Verbindung ist nicht verschlüsselt. Alle in diesem Netzwerk können lesen, was der Roboter sendet und hört. Stellen Sie die Einstellung danach wieder auf Erlaubt oder Erforderlich.",
   "settings.ui.ln.unknown": "Unbekannt: Diese Seite kann die Verbindungseinstellungen nicht abrufen.",
   "settings.ui.wake_look": "Umschauen, wenn ich das Aktivierungswort höre",
-  "settings.ui.wake_look_help": "Der Roboter dreht kurz den Kopf, als würde er dich suchen. Nie, wenn er getragen wird, gesperrt, stummgeschaltet oder im Schlafmodus ist, nachts oder während Spielen und Tänzen."
+  "settings.ui.wake_look_help": "Eine kurze Kopfdrehung, wenn Sie ihn rufen. Nicht beim Tragen, gesperrt oder im Schlaf."
  }
 }

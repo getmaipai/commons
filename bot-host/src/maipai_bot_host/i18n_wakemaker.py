@@ -6,10 +6,10 @@ from __future__ import annotations
 
 EN: dict[str, str] = {
     "ww.title": "Make your own wake word",
-    "ww.help": "Record the word you want, then some other speech, and the host trains a small model on this computer. Nothing is uploaded. The robot does not use the new word yet: installing it only keeps it ready.",
+    "ww.help": "Record your word, then other speech. Training runs on this computer. Nothing is uploaded.",
     "ww.name": "The word (lowercase letters)",
-    "ww.rec_word": "Record the word (1 second)",
-    "ww.rec_other": "Record other speech (1 second)",
+    "ww.rec_word": "Record the word",
+    "ww.rec_other": "Record other speech",
     "ww.counts": "Recorded: {w} of the word, {o} of other speech. You need at least {n} of each.",
     "ww.train": "Train and check",
     "ww.install": "Install",
@@ -22,10 +22,10 @@ EN: dict[str, str] = {
 }
 ES: dict[str, str] = {
     "ww.title": "Crea tu propia palabra de activación",
-    "ww.help": "Graba la palabra que quieras y después otras frases; el anfitrión entrena un modelo pequeño en este ordenador. No se sube nada. El robot aún no usa la palabra nueva: instalarla solo la deja lista.",
+    "ww.help": "Graba tu palabra y luego otras voces. El entrenamiento corre en este ordenador. No se sube nada.",
     "ww.name": "La palabra (letras minúsculas)",
-    "ww.rec_word": "Grabar la palabra (1 segundo)",
-    "ww.rec_other": "Grabar otras frases (1 segundo)",
+    "ww.rec_word": "Grabar la palabra",
+    "ww.rec_other": "Grabar otras palabras",
     "ww.counts": "Grabado: {w} de la palabra, {o} de otras frases. Necesitas al menos {n} de cada una.",
     "ww.train": "Entrenar y comprobar",
     "ww.install": "Instalar",

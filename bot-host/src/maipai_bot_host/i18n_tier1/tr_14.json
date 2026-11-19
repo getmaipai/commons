@@ -6,6 +6,6 @@
   "Installing {s} on {u}...": "{s}, {u} üzerine yükleniyor...",
   "Not reported by the unit yet. Showing what this host installed.": "Ünite bunu henüz bildirmiyor. Bu ana makinenin yüklediği gösteriliyor.",
   "build {n}": "yapı {n}",
-  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "Bu robotun yazılımı ({x}), bu ana makinenin beklediğinden ({y}) eski. Bazı yüzler ve özellikler görünmeyecek. Yazılımı web yükleyici sayfasından güncelle."
+  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "Aygıt yazılımı {x}, {y} sürümünden eski. Web flasher ile güncelle."
  }
 }

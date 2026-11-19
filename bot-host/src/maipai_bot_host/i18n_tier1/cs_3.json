@@ -25,7 +25,7 @@
   "settings.ui.voice.slow": "Pomaleji",
   "settings.ui.voice.fast": "Rychleji",
   "settings.ui.time.timers": "Časovače",
-  "settings.ui.time.timers_help": "Řekni: nastav časovač na pět minut. Odpočet se ukáže na obličeji a na konci jednotka zazvoní.",
+  "settings.ui.time.timers_help": "Řekni: nastav časovač na pět minut. Je vidět na obličeji a zazvoní.",
   "settings.ui.time.alarms_help": "Jednotka zvoní v každý den, který vybereš, i když nikdo není doma.",
   "settings.ui.time.no_alarms": "Zatím žádné budíky.",
   "settings.ui.time.remove": "Odebrat",

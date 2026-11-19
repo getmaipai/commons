@@ -1,9 +1,9 @@
 {
  "lang": "tr",
  "strings": {
-  "1. Get an access code": "1. Bir erişim kodu al",
+  "1. Get an access code": "1. Kod al",
   "2. Paste the code": "2. Kodu yapıştır",
-  "3. Send it to the robot": "3. Robota gönder",
+  "3. Send it to the robot": "3. Kodu gönder",
   "A code keeps other people from using the robot.": "Bir kod, başkalarının robotu kullanmasını engeller.",
   "About": "Hakkında",
   "About this": "Bu hakkında",
@@ -77,7 +77,7 @@
   "Interpreter": "Tercüman",
   "It will not come back": "Geri gelmez",
   "Items": "Öğeler",
-  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Robotta yeni bir ağa bağlanmak için Wi-Fi ayarlarını aç ve ağını seç.",
+  "Join a new network on the robot: open its Wi-Fi settings and pick your network.": "Robotta Wi-Fi ayarlarını aç ve ağını seç.",
   "Language coach": "Dil koçu",
   "Languages": "Diller",
   "Lesson": "Ders",

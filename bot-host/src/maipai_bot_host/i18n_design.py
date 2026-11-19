@@ -311,3 +311,15 @@ OVERRIDES: dict[str, dict[str, str]] = {
 }
 for _code, _over in OVERRIDES.items():
     CATALOGS[_code].update(_over)
+
+# Shorter help lines for the detail pages (scripts/dashboard-words-check.py allows 14 words). They replace the longer words above, key by key.
+SHORTER: dict[str, dict[str, str]] = {
+    "en": {"settings.ui.time.timers_help": "Say: set a timer for five minutes. It shows on the face and chimes.", "settings.ui.ts.about_body": "Tailscale links your devices privately. The robot uses it only when away.", "settings.ui.net.pair_help": "Run stackchan pair on this computer, then type the code on the robot.", "settings.ui.rem.offline": "This robot is offline. Turn it on and bring it near the router."},
+    "es": {"settings.ui.time.timers_help": "Di: pon un temporizador de cinco minutos. Se ve en la cara y suena al terminar.", "settings.ui.ts.about_body": "Tailscale une tus dispositivos de forma privada. El robot lo usa solo cuando está fuera.", "settings.ui.net.pair_help": "Ejecuta stackchan pair en este ordenador y escribe el código en el robot.", "settings.ui.rem.offline": "Este robot está sin conexión. Enciéndelo y acércalo al router."},
+    "fr": {"settings.ui.time.timers_help": "Dites : mets un minuteur de cinq minutes. Il s'affiche sur le visage et sonne.", "settings.ui.ts.about_body": "Tailscale relie vos appareils en privé. Le robot ne l'utilise que hors de chez vous.", "settings.ui.net.pair_help": "Lancez stackchan pair sur cet ordinateur, puis saisissez le code sur le robot.", "settings.ui.rem.offline": "Ce robot est hors ligne. Allumez-le et rapprochez-le du routeur."},
+    "de": {"settings.ui.time.timers_help": "Sagen Sie: Stell einen Timer auf fünf Minuten. Er erscheint im Gesicht und läutet.", "settings.ui.ts.about_body": "Tailscale verbindet Ihre Geräte privat. Der Roboter nutzt es nur unterwegs.", "settings.ui.net.pair_help": "Führen Sie stackchan pair auf diesem Computer aus und geben Sie den Code am Roboter ein.", "settings.ui.rem.offline": "Dieser Roboter ist offline. Schalten Sie ihn ein und stellen Sie ihn näher an den Router."},
+    "pt": {"settings.ui.time.timers_help": "Diga: coloque um timer de cinco minutos. Ele aparece no rosto e toca.", "settings.ui.ts.about_body": "O Tailscale liga seus dispositivos de forma privada. O robô só o usa fora de casa.", "settings.ui.net.pair_help": "Execute stackchan pair neste computador e digite o código no robô.", "settings.ui.rem.offline": "Este robô está offline. Ligue-o e aproxime-o do roteador."},
+    "it": {"settings.ui.time.timers_help": "Di': imposta un timer di cinque minuti. Compare sul viso e suona.", "settings.ui.ts.about_body": "Tailscale collega i tuoi dispositivi in privato. Il robot lo usa solo fuori casa.", "settings.ui.net.pair_help": "Esegui stackchan pair su questo computer, poi scrivi il codice sul robot.", "settings.ui.rem.offline": "Questo robot è offline. Accendilo e avvicinalo al router."},
+}
+for _code, _short in SHORTER.items():
+    CATALOGS[_code].update(_short)
