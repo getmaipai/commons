@@ -6,6 +6,10 @@
   "Installing {s} on {u}...": "Instaluje se {s} na {u}...",
   "Not reported by the unit yet. Showing what this host installed.": "Jednotka to zatím nehlásí. Zobrazuje se, co nainstaloval tento hostitel.",
   "build {n}": "sestavení {n}",
-  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "Firmware tohoto robota ({x}) je starší, než tento hostitel očekává ({y}). Některé obličeje a funkce se nezobrazí. Aktualizuj firmware ze stránky webového flasheru."
+  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "Firmware tohoto robota ({x}) je starší, než tento hostitel očekává ({y}). Některé obličeje a funkce se nezobrazí. Aktualizuj firmware ze stránky webového flasheru.",
+  "Asking your robot...": "Ptám se tvého robota...",
+  "Showing the last known state.": "Zobrazuje se poslední známý stav.",
+  "Your robot did not answer. Showing what was last known. Try again.": "Tvůj robot neodpověděl. Zobrazuje se poslední známý stav. Zkus to znovu.",
+  "Try again": "Zkusit znovu"
  }
 }
