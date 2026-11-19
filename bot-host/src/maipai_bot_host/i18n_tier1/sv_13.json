@@ -1,0 +1,24 @@
+{
+ "lang": "sv",
+ "strings": {
+  "Characters": "Karaktärer",
+  "Use": "Använd",
+  "Copy": "Kopiera",
+  "Edit": "Redigera",
+  "Signed": "Signerad",
+  "Made at home": "Gjord hemma",
+  "Back to the plain robot": "Tillbaka till den vanliga roboten",
+  "Persona": "Personlighet",
+  "Voice name": "Röstnamn",
+  "Screen color": "Skärmfärg",
+  "Save": "Spara",
+  "Pick one to change the face, the voice and the way of talking together.": "Välj en för att ändra ansikte, röst och sätt att prata tillsammans.",
+  "Install the {s} style first": "Installera stilen {s} först",
+  "Short name for the copy": "Kort namn för kopian",
+  "Delete this copy? The original stays.": "Ta bort kopian? Originalet finns kvar.",
+  "{n} of {m}": "{n} av {m}",
+  "A wake phrase needs a trained wake model. Without one it does nothing.": "En väckningsfras behöver en tränad väckningsmodell. Utan den gör den ingenting.",
+  "Pick one of your copies to edit.": "Välj en av dina kopior att redigera.",
+  "doc.title.characters": "Karaktärer"
+ }
+}
