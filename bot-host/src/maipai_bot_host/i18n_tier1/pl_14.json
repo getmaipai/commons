@@ -6,6 +6,10 @@
   "Installing {s} on {u}...": "Instalowanie {s} na {u}...",
   "Not reported by the unit yet. Showing what this host installed.": "Urządzenie jeszcze tego nie zgłasza. Pokazano to, co zainstalował ten host.",
   "build {n}": "kompilacja {n}",
-  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "Firmware {x} jest starszy niż {y}. Zaktualizuj go przez web flasher."
+  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "Firmware {x} jest starszy niż {y}. Zaktualizuj go przez web flasher.",
+  "Asking your robot...": "Pytam Twojego robota...",
+  "Showing the last known state.": "Pokazuję ostatni znany stan.",
+  "Your robot did not answer. Showing what was last known. Try again.": "Robot nie odpowiedział. Pokazuję ostatni znany stan. Spróbuj ponownie.",
+  "Try again": "Spróbuj ponownie"
  }
 }

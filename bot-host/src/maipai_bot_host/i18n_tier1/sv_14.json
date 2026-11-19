@@ -6,6 +6,10 @@
   "Installing {s} on {u}...": "Installerar {s} på {u}...",
   "Not reported by the unit yet. Showing what this host installed.": "Enheten rapporterar det inte än. Visar vad den här värden har installerat.",
   "build {n}": "bygge {n}",
-  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "Firmware {x} är äldre än {y}. Uppdatera den med webbflashern."
+  "This robot's firmware ({x}) is older than this host expects ({y}). Some faces and features will not show. Update the firmware from the web flasher page.": "Firmware {x} är äldre än {y}. Uppdatera den med webbflashern.",
+  "Asking your robot...": "Frågar roboten...",
+  "Showing the last known state.": "Visar senast kända tillstånd.",
+  "Your robot did not answer. Showing what was last known. Try again.": "Roboten svarade inte. Visar senast kända tillstånd. Försök igen.",
+  "Try again": "Försök igen"
  }
 }
