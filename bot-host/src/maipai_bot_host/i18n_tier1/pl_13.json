@@ -19,6 +19,8 @@
   "{n} of {m}": "{n} z {m}",
   "A wake phrase needs a trained wake model. Without one it does nothing.": "Fraza wywołująca wymaga wytrenowanego modelu. Bez niego nic nie robi.",
   "Pick one of your copies to edit.": "Wybierz jedną ze swoich kopii do edycji.",
+  "Default voice": "Głos domyślny",
+  "Your speech engine has one voice. Voices appear here when it offers more.": "Twój silnik mowy ma jeden głos. Kolejne głosy pojawią się tutaj, gdy będzie ich więcej.",
   "doc.title.characters": "Postacie"
  }
 }

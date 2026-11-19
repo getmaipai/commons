@@ -19,6 +19,8 @@
   "{n} of {m}": "{n} z {m}",
   "A wake phrase needs a trained wake model. Without one it does nothing.": "Probouzecí fráze potřebuje natrénovaný probouzecí model. Bez něj nic nedělá.",
   "Pick one of your copies to edit.": "Vyber jednu ze svých kopií k úpravě.",
+  "Default voice": "Výchozí hlas",
+  "Your speech engine has one voice. Voices appear here when it offers more.": "Tvůj řečový modul má jeden hlas. Další hlasy se zde objeví, až jich bude nabízet víc.",
   "doc.title.characters": "Postavy"
  }
 }

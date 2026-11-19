@@ -19,6 +19,8 @@
   "{n} of {m}": "{n} af {m}",
   "A wake phrase needs a trained wake model. Without one it does nothing.": "En vækkefrase kræver en trænet vækkemodel. Uden den gør den ingenting.",
   "Pick one of your copies to edit.": "Vælg en af dine kopier at redigere.",
+  "Default voice": "Standardstemme",
+  "Your speech engine has one voice. Voices appear here when it offers more.": "Din talemotor har én stemme. Flere stemmer vises her, når den tilbyder flere.",
   "doc.title.characters": "Karakterer"
  }
 }
