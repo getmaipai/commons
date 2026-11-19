@@ -1,0 +1,32 @@
+{
+  "lang": "tr",
+  "strings": {
+    "Background": "Arka plan",
+    "Brain": "Beyin",
+    "Captions": "Altyazılar",
+    "Character": "Karakter",
+    "Connect to Wi-Fi": "Wi-Fi'ye bağlan",
+    "Connected": "Bağlı",
+    "Control": "Kontrol",
+    "Default": "Varsayılan",
+    "Diagnostics": "Tanılama",
+    "Encrypted link": "Şifreli bağlantı",
+    "Find my robot": "Robotumu bul",
+    "General": "Genel",
+    "Not set": "Ayarlanmadı",
+    "On": "Açık",
+    "On now": "Şimdi açık",
+    "Packs library": "Paket kitaplığı",
+    "Pair a robot": "Robot eşle",
+    "Pick a look": "Bir görünüm seç",
+    "Pick your robot": "Robotunu seç",
+    "Plain": "Sade",
+    "Privacy & Safety": "Gizlilik ve güvenlik",
+    "Quiet": "Sessiz",
+    "Safety policy": "Güvenlik ilkesi",
+    "Try remote control": "Uzaktan kumandayı dene",
+    "Version": "Sürüm",
+    "Voice": "Ses",
+    "Your own model": "Kendi modelin"
+  }
+}
