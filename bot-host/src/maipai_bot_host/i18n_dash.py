@@ -268,6 +268,16 @@ EN = {
     "Version": "Version",
     "Voice": "Voice",
     "Your own model": "Your own model",
+    "Personalize": "Personalize",
+    "Personalize your robot": "Personalize your robot",
+    "Start from": "Start from",
+    "Colors": "Colors",
+    "How it talks": "How it talks",
+    "Mood colors": "Mood colors",
+    "The eyes lean a little toward a color for each mood.": "The eyes lean a little toward a color for each mood.",
+    "The brain you chose sets how the robot talks.": "The brain you chose sets how the robot talks.",
+    "Tap a line to fill the box.": "Tap a line to fill the box.",
+    "Copy a character to change its voice.": "Copy a character to change its voice.",
 }
 
 ES = {
@@ -534,6 +544,16 @@ ES = {
     "Version": "Versión",
     "Voice": "Voz",
     "Your own model": "Tu propio modelo",
+    "Personalize": "Personalizar",
+    "Personalize your robot": "Personaliza tu robot",
+    "Start from": "Empezar con",
+    "Colors": "Colores",
+    "How it talks": "Cómo habla",
+    "Mood colors": "Colores del ánimo",
+    "The eyes lean a little toward a color for each mood.": "Los ojos se inclinan un poco hacia un color según el ánimo.",
+    "The brain you chose sets how the robot talks.": "El cerebro que elegiste decide cómo habla el robot.",
+    "Tap a line to fill the box.": "Toca una línea para llenar el cuadro.",
+    "Copy a character to change its voice.": "Copia un personaje para cambiar su voz.",
 }
 
 FR = {
@@ -800,6 +820,16 @@ FR = {
     "Version": "Version",
     "Voice": "Voix",
     "Your own model": "Votre propre modèle",
+    "Personalize": "Adapter",
+    "Personalize your robot": "Personnalise ton robot",
+    "Start from": "Partir de",
+    "Colors": "Couleurs",
+    "How it talks": "Sa façon de parler",
+    "Mood colors": "Couleurs d'humeur",
+    "The eyes lean a little toward a color for each mood.": "Les yeux penchent un peu vers une couleur selon l'humeur.",
+    "The brain you chose sets how the robot talks.": "Le cerveau que tu as choisi décide de la façon de parler du robot.",
+    "Tap a line to fill the box.": "Touche une ligne pour remplir la zone.",
+    "Copy a character to change its voice.": "Copie un personnage pour changer sa voix.",
 }
 
 DE = {
@@ -1066,6 +1096,16 @@ DE = {
     "Version": "Version",
     "Voice": "Stimme",
     "Your own model": "Dein eigenes Modell",
+    "Personalize": "Anpassen",
+    "Personalize your robot": "Passe deinen Roboter an",
+    "Start from": "Starten mit",
+    "Colors": "Farben",
+    "How it talks": "Wie er spricht",
+    "Mood colors": "Stimmungsfarben",
+    "The eyes lean a little toward a color for each mood.": "Die Augen neigen sich bei jeder Stimmung ein wenig zu einer Farbe.",
+    "The brain you chose sets how the robot talks.": "Das gewählte Gehirn bestimmt, wie der Roboter spricht.",
+    "Tap a line to fill the box.": "Tippe auf eine Zeile, um das Feld zu füllen.",
+    "Copy a character to change its voice.": "Kopiere einen Charakter, um seine Stimme zu ändern.",
 }
 
 PT = {
@@ -1332,6 +1372,16 @@ PT = {
     "Version": "Versão",
     "Voice": "Voz",
     "Your own model": "Seu próprio modelo",
+    "Personalize": "Personalizar",
+    "Personalize your robot": "Personalizar o robô",
+    "Start from": "Começar com",
+    "Colors": "Cores",
+    "How it talks": "Como ele fala",
+    "Mood colors": "Cores do humor",
+    "The eyes lean a little toward a color for each mood.": "Os olhos puxam um pouco para uma cor em cada humor.",
+    "The brain you chose sets how the robot talks.": "O cérebro escolhido define como o robô fala.",
+    "Tap a line to fill the box.": "Toque em uma linha para preencher a caixa.",
+    "Copy a character to change its voice.": "Copie um personagem para mudar a voz dele.",
 }
 
 IT = {
@@ -1598,6 +1648,16 @@ IT = {
     "Version": "Versione",
     "Voice": "Voce",
     "Your own model": "Il tuo modello",
+    "Personalize": "Personalizza",
+    "Personalize your robot": "Personalizza il robot",
+    "Start from": "Parti da",
+    "Colors": "Colori",
+    "How it talks": "Come parla",
+    "Mood colors": "Colori dell'umore",
+    "The eyes lean a little toward a color for each mood.": "Gli occhi virano un po' verso un colore per ogni umore.",
+    "The brain you chose sets how the robot talks.": "Il cervello scelto decide come parla il robot.",
+    "Tap a line to fill the box.": "Tocca una riga per riempire il riquadro.",
+    "Copy a character to change its voice.": "Copia un personaggio per cambiare la sua voce.",
 }
 
 CATALOGS: dict[str, dict[str, str]] = {"en": EN, "es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}
