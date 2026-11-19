@@ -19,6 +19,8 @@
   "{n} of {m}": "{n} van {m}",
   "A wake phrase needs a trained wake model. Without one it does nothing.": "Een wekzin heeft een getraind wekmodel nodig. Zonder doet hij niets.",
   "Pick one of your copies to edit.": "Kies een van je kopieën om te bewerken.",
+  "Default voice": "Standaardstem",
+  "Your speech engine has one voice. Voices appear here when it offers more.": "Je spraakmotor heeft één stem. Stemmen verschijnen hier als hij er meer biedt.",
   "doc.title.characters": "Personages"
  }
 }

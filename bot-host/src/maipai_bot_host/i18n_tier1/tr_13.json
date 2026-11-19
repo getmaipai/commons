@@ -19,6 +19,8 @@
   "{n} of {m}": "{n} / {m}",
   "A wake phrase needs a trained wake model. Without one it does nothing.": "Uyandırma ifadesi için eğitilmiş bir uyandırma modeli gerekir. Onsuz hiçbir şey yapmaz.",
   "Pick one of your copies to edit.": "Düzenlemek için kopyalarından birini seç.",
+  "Default voice": "Varsayılan ses",
+  "Your speech engine has one voice. Voices appear here when it offers more.": "Konuşma motorunun tek bir sesi var. Daha fazlasını sunduğunda sesler burada görünür.",
   "doc.title.characters": "Karakterler"
  }
 }
