@@ -1,0 +1,24 @@
+{
+ "lang": "nb",
+ "strings": {
+  "Characters": "Karakterer",
+  "Use": "Bruk",
+  "Copy": "Kopier",
+  "Edit": "Rediger",
+  "Signed": "Signert",
+  "Made at home": "Laget hjemme",
+  "Back to the plain robot": "Tilbake til den vanlige roboten",
+  "Persona": "Personlighet",
+  "Voice name": "Stemmenavn",
+  "Screen color": "Skjermfarge",
+  "Save": "Lagre",
+  "Pick one to change the face, the voice and the way of talking together.": "Velg en for å endre ansikt, stemme og måte å snakke på samlet.",
+  "Install the {s} style first": "Installer stilen {s} først",
+  "Short name for the copy": "Kort navn på kopien",
+  "Delete this copy? The original stays.": "Slette denne kopien? Originalen blir.",
+  "{n} of {m}": "{n} av {m}",
+  "A wake phrase needs a trained wake model. Without one it does nothing.": "En vekkefrase trenger en trent vekkemodell. Uten den gjør den ingenting.",
+  "Pick one of your copies to edit.": "Velg en av kopiene dine å redigere.",
+  "doc.title.characters": "Karakterer"
+ }
+}

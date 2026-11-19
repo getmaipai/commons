@@ -1,0 +1,24 @@
+{
+ "lang": "nl",
+ "strings": {
+  "Characters": "Personages",
+  "Use": "Gebruiken",
+  "Copy": "Kopiëren",
+  "Edit": "Bewerken",
+  "Signed": "Ondertekend",
+  "Made at home": "Thuis gemaakt",
+  "Back to the plain robot": "Terug naar de gewone robot",
+  "Persona": "Persoonlijkheid",
+  "Voice name": "Naam van de stem",
+  "Screen color": "Schermkleur",
+  "Save": "Opslaan",
+  "Pick one to change the face, the voice and the way of talking together.": "Kies er een om het gezicht, de stem en de manier van praten samen te veranderen.",
+  "Install the {s} style first": "Installeer eerst de stijl {s}",
+  "Short name for the copy": "Korte naam voor de kopie",
+  "Delete this copy? The original stays.": "Deze kopie verwijderen? Het origineel blijft.",
+  "{n} of {m}": "{n} van {m}",
+  "A wake phrase needs a trained wake model. Without one it does nothing.": "Een wekzin heeft een getraind wekmodel nodig. Zonder doet hij niets.",
+  "Pick one of your copies to edit.": "Kies een van je kopieën om te bewerken.",
+  "doc.title.characters": "Personages"
+ }
+}
