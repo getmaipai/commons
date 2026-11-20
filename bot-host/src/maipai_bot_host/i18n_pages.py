@@ -73,9 +73,9 @@ EN: dict[str, str] = {
     "pg.sample.pasta": "Pasta water",
     "pg.sample.memory": "Color memory",
     "pg.sample.rps": "Rock paper scissors",
-    "pg.sample.whack": "Whack-a-mole",
+    "pg.sample.molepop": "Mole pop",
     "pg.sample.tictactoe": "Tic-Tac-Toe",
-    "pg.sample.bopit": "Do it",
+    "pg.sample.doit": "Do it",
     "pg.sample.more": "More games",
     "pg.sample.best": "Best",
 }
@@ -145,9 +145,9 @@ ES: dict[str, str] = {
     "pg.sample.pasta": "Agua de pasta",
     "pg.sample.memory": "Memoria de colores",
     "pg.sample.rps": "Piedra papel tijera",
-    "pg.sample.whack": "Golpea al topo",
+    "pg.sample.molepop": "Topos",
     "pg.sample.tictactoe": "Tres en raya",
-    "pg.sample.bopit": "Hazlo",
+    "pg.sample.doit": "Hazlo",
     "pg.sample.more": "Mas juegos",
     "pg.sample.best": "Mejor",
 }
