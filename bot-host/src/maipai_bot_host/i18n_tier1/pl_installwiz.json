@@ -87,6 +87,10 @@
     "Pick one of the ways, then press Next.": "Wybierz jedną z opcji i naciśnij Dalej.",
     "AI": "AI",
     "Set one up on this computer": "Skonfiguruj jedną na tym komputerze",
-    "Not ready yet. Pick one of the other ways for now.": "Jeszcze niegotowe. Na razie wybierz inną opcję."
+    "Not ready yet. Pick one of the other ways for now.": "Jeszcze niegotowe. Na razie wybierz inną opcję.",
+    "Looking for your robot on the cable...": "Szukam robota na kablu...",
+    "Ready: your robot is on the cable": "Gotowe: Twój robot jest na kablu",
+    "Ready: {name} is on the cable": "Gotowe: {name} jest na kablu",
+    "No robot on the cable": "Brak robota na kablu"
   }
 }

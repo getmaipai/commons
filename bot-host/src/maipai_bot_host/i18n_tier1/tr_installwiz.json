@@ -87,6 +87,10 @@
     "Pick one of the ways, then press Next.": "Seçeneklerden birini seç ve İleri'ye bas.",
     "AI": "Yapay zekâ",
     "Set one up on this computer": "Bu bilgisayarda bir tane kur",
-    "Not ready yet. Pick one of the other ways for now.": "Henüz hazır değil. Şimdilik başka bir seçenek seç."
+    "Not ready yet. Pick one of the other ways for now.": "Henüz hazır değil. Şimdilik başka bir seçenek seç.",
+    "Looking for your robot on the cable...": "Robotun kabloda aranıyor...",
+    "Ready: your robot is on the cable": "Hazır: robotun kabloda",
+    "Ready: {name} is on the cable": "Hazır: {name} kabloda",
+    "No robot on the cable": "Kabloda robot yok"
   }
 }

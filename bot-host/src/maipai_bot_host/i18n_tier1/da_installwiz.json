@@ -87,6 +87,10 @@
     "Pick one of the ways, then press Next.": "Vælg en af mulighederne, og tryk på Næste.",
     "AI": "AI",
     "Set one up on this computer": "Sæt en op på denne computer",
-    "Not ready yet. Pick one of the other ways for now.": "Ikke klar endnu. Vælg en anden mulighed indtil videre."
+    "Not ready yet. Pick one of the other ways for now.": "Ikke klar endnu. Vælg en anden mulighed indtil videre.",
+    "Looking for your robot on the cable...": "Leder efter din robot på kablet...",
+    "Ready: your robot is on the cable": "Klar: din robot sidder på kablet",
+    "Ready: {name} is on the cable": "Klar: {name} sidder på kablet",
+    "No robot on the cable": "Ingen robot på kablet"
   }
 }

@@ -87,6 +87,10 @@
     "Pick one of the ways, then press Next.": "Kies een van de opties en druk op Volgende.",
     "AI": "AI",
     "Set one up on this computer": "Er een instellen op deze computer",
-    "Not ready yet. Pick one of the other ways for now.": "Nog niet beschikbaar. Kies voorlopig een andere optie."
+    "Not ready yet. Pick one of the other ways for now.": "Nog niet beschikbaar. Kies voorlopig een andere optie.",
+    "Looking for your robot on the cable...": "Je robot zoeken op de kabel...",
+    "Ready: your robot is on the cable": "Klaar: je robot zit aan de kabel",
+    "Ready: {name} is on the cable": "Klaar: {name} zit aan de kabel",
+    "No robot on the cable": "Geen robot aan de kabel"
   }
 }

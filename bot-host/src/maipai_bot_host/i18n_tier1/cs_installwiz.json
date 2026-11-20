@@ -87,6 +87,10 @@
     "Pick one of the ways, then press Next.": "Vyberte jednu možnost a stiskněte Další.",
     "AI": "AI",
     "Set one up on this computer": "Nastavit jednu na tomto počítači",
-    "Not ready yet. Pick one of the other ways for now.": "Zatím není připravena. Zatím vyberte jinou možnost."
+    "Not ready yet. Pick one of the other ways for now.": "Zatím není připravena. Zatím vyberte jinou možnost.",
+    "Looking for your robot on the cable...": "Hledám vašeho robota na kabelu...",
+    "Ready: your robot is on the cable": "Připraveno: váš robot je na kabelu",
+    "Ready: {name} is on the cable": "Připraveno: {name} je na kabelu",
+    "No robot on the cable": "Žádný robot na kabelu"
   }
 }

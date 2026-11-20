@@ -94,6 +94,10 @@ KEYS = [
     "AI",
     "Set one up on this computer",
     "Not ready yet. Pick one of the other ways for now.",
+    "Looking for your robot on the cable...",
+    "Ready: your robot is on the cable",
+    "Ready: {name} is on the cable",
+    "No robot on the cable",
 ]
 
 _ES = [
@@ -184,6 +188,10 @@ _ES = [
     "IA",
     "Configurar una en esta computadora",
     "Todavía no está lista. Por ahora elige otra opción.",
+    "Buscando tu robot en el cable...",
+    "Listo: tu robot está en el cable",
+    "Listo: {name} está en el cable",
+    "No hay ningún robot en el cable",
 ]
 
 _FR = [
@@ -274,6 +282,10 @@ _FR = [
     "IA",
     "En installer une sur cet ordinateur",
     "Pas encore disponible. Choisissez une autre option pour le moment.",
+    "Recherche de votre robot sur le câble...",
+    "Prêt : votre robot est sur le câble",
+    "Prêt : {name} est sur le câble",
+    "Aucun robot sur le câble",
 ]
 
 _DE = [
@@ -364,6 +376,10 @@ _DE = [
     "KI",
     "Eine auf diesem Computer einrichten",
     "Noch nicht verfügbar. Wählen Sie vorerst eine andere Möglichkeit.",
+    "Suche nach Ihrem Roboter am Kabel...",
+    "Bereit: Ihr Roboter hängt am Kabel",
+    "Bereit: {name} hängt am Kabel",
+    "Kein Roboter am Kabel",
 ]
 
 _PT = [
@@ -454,6 +470,10 @@ _PT = [
     "IA",
     "Configurar uma neste computador",
     "Ainda não está pronta. Por enquanto, escolha outra opção.",
+    "Procurando seu robô no cabo...",
+    "Pronto: seu robô está no cabo",
+    "Pronto: {name} está no cabo",
+    "Nenhum robô no cabo",
 ]
 
 _IT = [
@@ -544,6 +564,10 @@ _IT = [
     "IA",
     "Configurane una su questo computer",
     "Non ancora disponibile. Per ora scegli un'altra opzione.",
+    "Cerco il tuo robot sul cavo...",
+    "Pronto: il tuo robot è sul cavo",
+    "Pronto: {name} è sul cavo",
+    "Nessun robot sul cavo",
 ]
 
 EN = {k: k for k in KEYS}
