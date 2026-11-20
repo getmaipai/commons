@@ -21,7 +21,7 @@
     "No robot found on the cable yet. Plug it in, then press Check again.": "Nog geen robot op de kabel. Sluit hem aan en druk op Opnieuw controleren.",
     "No robot port was found.": "Er is geen robotpoort gevonden.",
     "Paste a Tailscale key so the robot can reach you away from home. This step is optional.": "Plak een Tailscale-sleutel zodat de robot je onderweg bereikt. Deze stap is optioneel.",
-    "Pick a character": "Kies een personage",
+    "Choose and style your robot": "Kies en stijl je robot",
     "Plug the robot into this computer with a USB-C data cable, then press Try again.": "Sluit de robot met een USB-C-datakabel aan op deze computer en druk op Opnieuw proberen.",
     "Press Start. The software and your settings are written to the robot.": "Druk op Starten. De software en je instellingen worden naar de robot geschreven.",
     "Private by design": "Privé door ontwerp",
@@ -58,6 +58,11 @@
     "You can change anything later in the dashboard.": "Je kunt later alles wijzigen op het dashboard.",
     "Your robot is on the cable.": "Je robot zit aan de kabel.",
     "Your robot is on the cable:": "Je robot zit aan de kabel:",
-    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Je stem en beelden blijven bij je thuis. Er gaat niets naar internet tenzij je het aanzet."
+    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Je stem en beelden blijven bij je thuis. Er gaat niets naar internet tenzij je het aanzet.",
+    "Which computer should the robot connect to when you are away?": "Met welke computer moet de robot verbinden als je weg bent?",
+    "Enter a name instead": "Typ in plaats daarvan een naam",
+    "Your computer's Tailscale name": "Tailscale-naam van je computer",
+    "Find it in the Tailscale menu bar icon: click your computer's name to copy it.": "Je vindt hem via het Tailscale-pictogram in de menubalk: klik op de naam van je computer om hem te kopiëren.",
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Plak de Tailscale-naam van je computer, zoals maipai-studio.cow-tint.ts.net."
   }
 }

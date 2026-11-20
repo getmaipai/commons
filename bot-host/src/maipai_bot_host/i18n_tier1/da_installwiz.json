@@ -21,7 +21,7 @@
     "No robot found on the cable yet. Plug it in, then press Check again.": "Ingen robot på kablet endnu. Sæt den i, og tryk på Tjek igen.",
     "No robot port was found.": "Der blev ikke fundet nogen robotport.",
     "Paste a Tailscale key so the robot can reach you away from home. This step is optional.": "Indsæt en Tailscale-nøgle, så robotten kan nå dig væk hjemmefra. Dette trin er valgfrit.",
-    "Pick a character": "Vælg en karakter",
+    "Choose and style your robot": "Vælg og style din robot",
     "Plug the robot into this computer with a USB-C data cable, then press Try again.": "Slut robotten til denne computer med et USB-C-datakabel, og tryk på Prøv igen.",
     "Press Start. The software and your settings are written to the robot.": "Tryk på Start. Softwaren og dine indstillinger skrives til robotten.",
     "Private by design": "Privat fra start",
@@ -58,6 +58,11 @@
     "You can change anything later in the dashboard.": "Du kan ændre alt senere på betjeningspanelet.",
     "Your robot is on the cable.": "Din robot er på kablet.",
     "Your robot is on the cable:": "Din robot er på kablet:",
-    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Din stemme og dine billeder bliver i dit hjem. Intet går på internettet, medmindre du slår det til."
+    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Din stemme og dine billeder bliver i dit hjem. Intet går på internettet, medmindre du slår det til.",
+    "Which computer should the robot connect to when you are away?": "Hvilken computer skal robotten forbinde til, når du er væk?",
+    "Enter a name instead": "Indtast et navn i stedet",
+    "Your computer's Tailscale name": "Din computers Tailscale-navn",
+    "Find it in the Tailscale menu bar icon: click your computer's name to copy it.": "Du finder det i Tailscale-ikonet i menulinjen: klik på din computers navn for at kopiere det.",
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Indsæt din computers Tailscale-navn, for eksempel maipai-studio.cow-tint.ts.net."
   }
 }

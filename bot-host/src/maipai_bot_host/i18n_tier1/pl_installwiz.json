@@ -21,7 +21,7 @@
     "No robot found on the cable yet. Plug it in, then press Check again.": "Na kablu nie ma jeszcze robota. Podłącz go i naciśnij Sprawdź ponownie.",
     "No robot port was found.": "Nie znaleziono portu robota.",
     "Paste a Tailscale key so the robot can reach you away from home. This step is optional.": "Wklej klucz Tailscale, aby robot mógł Cię złapać poza domem. Ten krok jest opcjonalny.",
-    "Pick a character": "Wybierz postać",
+    "Choose and style your robot": "Wybierz i dostosuj swojego robota",
     "Plug the robot into this computer with a USB-C data cable, then press Try again.": "Podłącz robota do tego komputera kablem danych USB-C i naciśnij Spróbuj ponownie.",
     "Press Start. The software and your settings are written to the robot.": "Naciśnij Start. Oprogramowanie i Twoje ustawienia zostaną zapisane w robocie.",
     "Private by design": "Prywatne z założenia",
@@ -58,6 +58,11 @@
     "You can change anything later in the dashboard.": "Wszystko możesz zmienić później w panelu.",
     "Your robot is on the cable.": "Twój robot jest na kablu.",
     "Your robot is on the cable:": "Twój robot jest na kablu:",
-    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Twój głos i obrazy zostają w Twoim domu. Nic nie trafia do internetu, dopóki tego nie włączysz."
+    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Twój głos i obrazy zostają w Twoim domu. Nic nie trafia do internetu, dopóki tego nie włączysz.",
+    "Which computer should the robot connect to when you are away?": "Z którym komputerem robot ma się łączyć, gdy jesteś poza domem?",
+    "Enter a name instead": "Wpisz zamiast tego nazwę",
+    "Your computer's Tailscale name": "Nazwa Tailscale Twojego komputera",
+    "Find it in the Tailscale menu bar icon: click your computer's name to copy it.": "Znajdziesz ją w ikonie Tailscale na pasku menu: kliknij nazwę swojego komputera, aby ją skopiować.",
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Wklej nazwę Tailscale swojego komputera, na przykład maipai-studio.cow-tint.ts.net."
   }
 }

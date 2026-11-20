@@ -27,7 +27,7 @@ KEYS = [
     "No robot found on the cable yet. Plug it in, then press Check again.",
     "No robot port was found.",
     "Paste a Tailscale key so the robot can reach you away from home. This step is optional.",
-    "Pick a character",
+    "Choose and style your robot",
     "Plug the robot into this computer with a USB-C data cable, then press Try again.",
     "Press Start. The software and your settings are written to the robot.",
     "Private by design",
@@ -65,6 +65,11 @@ KEYS = [
     "Your robot is on the cable.",
     "Your robot is on the cable:",
     "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.",
+    "Which computer should the robot connect to when you are away?",
+    "Enter a name instead",
+    "Your computer's Tailscale name",
+    "Find it in the Tailscale menu bar icon: click your computer's name to copy it.",
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.",
 ]
 
 _ES = [
@@ -88,7 +93,7 @@ _ES = [
     "Aún no hay un robot en el cable. Conéctalo y pulsa Comprobar de nuevo.",
     "No se encontró ningún puerto de robot.",
     "Pega una clave de Tailscale para que el robot te alcance fuera de casa. Este paso es opcional.",
-    "Elige un personaje",
+    "Elige y personaliza tu robot",
     "Conecta el robot a este ordenador con un cable USB-C de datos y pulsa Intentar de nuevo.",
     "Pulsa Iniciar. El software y tus ajustes se graban en el robot.",
     "Privado por diseño",
@@ -126,6 +131,11 @@ _ES = [
     "Tu robot está en el cable.",
     "Tu robot está en el cable:",
     "Tu voz y tus imágenes se quedan en casa. Nada va a internet salvo que lo actives.",
+    "¿A qué computadora debe conectarse el robot cuando estés fuera?",
+    "Escribir un nombre",
+    "Nombre de Tailscale de tu computadora",
+    "Búscalo en el icono de Tailscale de la barra de menús: haz clic en el nombre de tu computadora para copiarlo.",
+    "Pega el nombre de Tailscale de tu computadora, como maipai-studio.cow-tint.ts.net.",
 ]
 
 _FR = [
@@ -149,7 +159,7 @@ _FR = [
     "Aucun robot sur le câble pour l'instant. Branchez-le, puis appuyez sur Vérifier à nouveau.",
     "Aucun port de robot n'a été trouvé.",
     "Collez une clé Tailscale pour que le robot vous joigne hors de chez vous. Cette étape est facultative.",
-    "Choisissez un personnage",
+    "Choisissez et personnalisez votre robot",
     "Branchez le robot à cet ordinateur avec un câble USB-C de données, puis appuyez sur Réessayer.",
     "Appuyez sur Démarrer. Le logiciel et vos réglages sont écrits sur le robot.",
     "Confidentiel par conception",
@@ -187,6 +197,11 @@ _FR = [
     "Votre robot est sur le câble.",
     "Votre robot est sur le câble :",
     "Votre voix et vos images restent chez vous. Rien ne va sur internet sans que vous l'activiez.",
+    "À quel ordinateur le robot doit-il se connecter quand vous êtes absent ?",
+    "Saisir un nom à la place",
+    "Nom Tailscale de votre ordinateur",
+    "Trouvez-le dans l'icône Tailscale de la barre des menus : cliquez sur le nom de votre ordinateur pour le copier.",
+    "Collez le nom Tailscale de votre ordinateur, comme maipai-studio.cow-tint.ts.net.",
 ]
 
 _DE = [
@@ -210,7 +225,7 @@ _DE = [
     "Noch kein Roboter am Kabel. Stecken Sie ihn an und drücken Sie Erneut prüfen.",
     "Es wurde kein Roboter-Anschluss gefunden.",
     "Fügen Sie einen Tailscale-Schlüssel ein, damit der Roboter Sie unterwegs erreicht. Dieser Schritt ist optional.",
-    "Wählen Sie eine Figur",
+    "Wählen und gestalten Sie Ihren Roboter",
     "Verbinden Sie den Roboter mit einem USB-C-Datenkabel mit diesem Computer und drücken Sie Erneut versuchen.",
     "Drücken Sie Starten. Software und Einstellungen werden auf den Roboter geschrieben.",
     "Privat von Grund auf",
@@ -248,6 +263,11 @@ _DE = [
     "Ihr Roboter ist am Kabel.",
     "Ihr Roboter ist am Kabel:",
     "Ihre Stimme und Bilder bleiben bei Ihnen zu Hause. Nichts geht ins Internet, außer Sie schalten es ein.",
+    "Mit welchem Computer soll sich der Roboter verbinden, wenn Sie unterwegs sind?",
+    "Stattdessen einen Namen eingeben",
+    "Tailscale-Name Ihres Computers",
+    "Sie finden ihn im Tailscale-Symbol der Menüleiste: Klicken Sie auf den Namen Ihres Computers, um ihn zu kopieren.",
+    "Fügen Sie den Tailscale-Namen Ihres Computers ein, zum Beispiel maipai-studio.cow-tint.ts.net.",
 ]
 
 _PT = [
@@ -271,7 +291,7 @@ _PT = [
     "Ainda não há robô no cabo. Conecte-o e pressione Verificar de novo.",
     "Nenhuma porta de robô foi encontrada.",
     "Cole uma chave do Tailscale para o robô alcançar você fora de casa. Esta etapa é opcional.",
-    "Escolha um personagem",
+    "Escolha e personalize o seu robô",
     "Conecte o robô a este computador com um cabo USB-C de dados e pressione Tentar de novo.",
     "Pressione Iniciar. O software e suas configurações são gravados no robô.",
     "Privado por padrão",
@@ -309,6 +329,11 @@ _PT = [
     "Seu robô está no cabo.",
     "Seu robô está no cabo:",
     "Sua voz e suas imagens ficam em casa. Nada vai para a internet, a menos que você ative.",
+    "Com qual computador o robô deve se conectar quando você estiver fora?",
+    "Digitar um nome",
+    "Nome do Tailscale do seu computador",
+    "Encontre-o no ícone do Tailscale na barra de menus: clique no nome do seu computador para copiá-lo.",
+    "Cole o nome do Tailscale do seu computador, como maipai-studio.cow-tint.ts.net.",
 ]
 
 _IT = [
@@ -332,7 +357,7 @@ _IT = [
     "Nessun robot sul cavo per ora. Collegalo e premi Controlla di nuovo.",
     "Non è stata trovata nessuna porta del robot.",
     "Incolla una chiave Tailscale perché il robot ti raggiunga fuori casa. Questo passaggio è facoltativo.",
-    "Scegli un personaggio",
+    "Scegli e personalizza il tuo robot",
     "Collega il robot a questo computer con un cavo USB-C dati e premi Riprova.",
     "Premi Avvia. Il software e le tue impostazioni vengono scritti sul robot.",
     "Privato per progetto",
@@ -370,6 +395,11 @@ _IT = [
     "Il tuo robot è sul cavo.",
     "Il tuo robot è sul cavo:",
     "La tua voce e le tue immagini restano in casa. Niente va su internet a meno che tu non lo attivi.",
+    "A quale computer deve collegarsi il robot quando sei fuori casa?",
+    "Inserisci un nome",
+    "Nome Tailscale del tuo computer",
+    "Lo trovi nell'icona di Tailscale nella barra dei menu: clicca sul nome del tuo computer per copiarlo.",
+    "Incolla il nome Tailscale del tuo computer, come maipai-studio.cow-tint.ts.net.",
 ]
 
 EN = {k: k for k in KEYS}

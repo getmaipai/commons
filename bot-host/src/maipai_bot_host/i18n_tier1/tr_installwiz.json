@@ -21,7 +21,7 @@
     "No robot found on the cable yet. Plug it in, then press Check again.": "Kabloda henüz robot yok. Tak ve Tekrar denetle'ye bas.",
     "No robot port was found.": "Robot bağlantı noktası bulunamadı.",
     "Paste a Tailscale key so the robot can reach you away from home. This step is optional.": "Robotun evden uzakta sana ulaşması için bir Tailscale anahtarı yapıştır. Bu adım isteğe bağlı.",
-    "Pick a character": "Bir karakter seç",
+    "Choose and style your robot": "Robotunu seç ve biçimlendir",
     "Plug the robot into this computer with a USB-C data cable, then press Try again.": "Robotu bu bilgisayara USB-C veri kablosuyla bağla ve Tekrar dene'ye bas.",
     "Press Start. The software and your settings are written to the robot.": "Başlat'a bas. Yazılım ve ayarların robota yazılır.",
     "Private by design": "Tasarımdan gizli",
@@ -58,6 +58,11 @@
     "You can change anything later in the dashboard.": "Her şeyi sonra panelden değiştirebilirsin.",
     "Your robot is on the cable.": "Robotun kabloda.",
     "Your robot is on the cable:": "Robotun kabloda:",
-    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Sesin ve görüntülerin evinde kalır. Sen açmadıkça hiçbir şey internete gitmez."
+    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Sesin ve görüntülerin evinde kalır. Sen açmadıkça hiçbir şey internete gitmez.",
+    "Which computer should the robot connect to when you are away?": "Siz evde değilken robot hangi bilgisayara bağlansın?",
+    "Enter a name instead": "Bunun yerine bir ad girin",
+    "Your computer's Tailscale name": "Bilgisayarınızın Tailscale adı",
+    "Find it in the Tailscale menu bar icon: click your computer's name to copy it.": "Menü çubuğundaki Tailscale simgesinde bulabilirsiniz: kopyalamak için bilgisayarınızın adına tıklayın.",
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Bilgisayarınızın Tailscale adını yapıştırın, örneğin maipai-studio.cow-tint.ts.net."
   }
 }

@@ -21,7 +21,7 @@
     "No robot found on the cable yet. Plug it in, then press Check again.": "Ingen robot på kabeln än. Anslut den och tryck på Kontrollera igen.",
     "No robot port was found.": "Ingen robotport hittades.",
     "Paste a Tailscale key so the robot can reach you away from home. This step is optional.": "Klistra in en Tailscale-nyckel så att roboten når dig borta från hemmet. Det här steget är valfritt.",
-    "Pick a character": "Välj en karaktär",
+    "Choose and style your robot": "Välj och style din robot",
     "Plug the robot into this computer with a USB-C data cable, then press Try again.": "Anslut roboten till den här datorn med en USB-C-datakabel och tryck på Försök igen.",
     "Press Start. The software and your settings are written to the robot.": "Tryck på Starta. Programvaran och dina inställningar skrivs till roboten.",
     "Private by design": "Privat från start",
@@ -58,6 +58,11 @@
     "You can change anything later in the dashboard.": "Du kan ändra allt senare i instrumentpanelen.",
     "Your robot is on the cable.": "Din robot sitter på kabeln.",
     "Your robot is on the cable:": "Din robot sitter på kabeln:",
-    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Din röst och dina bilder stannar hemma. Inget går ut på internet om du inte slår på det."
+    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Din röst och dina bilder stannar hemma. Inget går ut på internet om du inte slår på det.",
+    "Which computer should the robot connect to when you are away?": "Vilken dator ska roboten ansluta till när du är borta?",
+    "Enter a name instead": "Skriv ett namn i stället",
+    "Your computer's Tailscale name": "Din dators Tailscale-namn",
+    "Find it in the Tailscale menu bar icon: click your computer's name to copy it.": "Du hittar det i Tailscale-ikonen i menyraden: klicka på din dators namn för att kopiera det.",
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Klistra in din dators Tailscale-namn, till exempel maipai-studio.cow-tint.ts.net."
   }
 }

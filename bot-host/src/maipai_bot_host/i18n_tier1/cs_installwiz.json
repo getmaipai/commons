@@ -21,7 +21,7 @@
     "No robot found on the cable yet. Plug it in, then press Check again.": "Na kabelu zatím není robot. Zapojte ho a stiskněte Zkontrolovat znovu.",
     "No robot port was found.": "Nebyl nalezen žádný port robota.",
     "Paste a Tailscale key so the robot can reach you away from home. This step is optional.": "Vložte klíč Tailscale, aby vás robot zastihl mimo domov. Tento krok je volitelný.",
-    "Pick a character": "Vyberte postavu",
+    "Choose and style your robot": "Vyberte a upravte svého robota",
     "Plug the robot into this computer with a USB-C data cable, then press Try again.": "Připojte robota k tomuto počítači datovým kabelem USB-C a stiskněte Zkusit znovu.",
     "Press Start. The software and your settings are written to the robot.": "Stiskněte Spustit. Software a vaše nastavení se zapíší do robota.",
     "Private by design": "Soukromé už z podstaty",
@@ -58,6 +58,11 @@
     "You can change anything later in the dashboard.": "Cokoli můžete později změnit na řídicím panelu.",
     "Your robot is on the cable.": "Váš robot je na kabelu.",
     "Your robot is on the cable:": "Váš robot je na kabelu:",
-    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Váš hlas a obrázky zůstávají u vás doma. Nic nejde na internet, pokud to nezapnete."
+    "Your voice and pictures stay in your home. Nothing goes to the internet unless you turn it on.": "Váš hlas a obrázky zůstávají u vás doma. Nic nejde na internet, pokud to nezapnete.",
+    "Which computer should the robot connect to when you are away?": "K kterému počítači se má robot připojit, když jste pryč?",
+    "Enter a name instead": "Zadat místo toho název",
+    "Your computer's Tailscale name": "Název vašeho počítače v Tailscale",
+    "Find it in the Tailscale menu bar icon: click your computer's name to copy it.": "Najdete ho v ikoně Tailscale na liště nabídek: kliknutím na název počítače ho zkopírujete.",
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Vložte název svého počítače v Tailscale, například maipai-studio.cow-tint.ts.net."
   }
 }
