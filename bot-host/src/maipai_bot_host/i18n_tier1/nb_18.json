@@ -1,0 +1,16 @@
+{
+  "lang": "nb",
+  "strings": {
+    "Home": "Hjem",
+    "Who it is": "Hvem den er",
+    "How it sounds": "Hvordan den høres ut",
+    "How it acts": "Hvordan den oppfører seg",
+    "Dashboard language": "Språk i dashbordet",
+    "Draft": "Utkast",
+    "Type the six digits shown on the robot.": "Skriv inn de seks sifrene som vises på roboten.",
+    "About {n} minutes left.": "Omtrent {n} minutter igjen.",
+    "Less than 2 minutes left.": "Mindre enn 2 minutter igjen.",
+    "Less than a minute left.": "Mindre enn ett minutt igjen.",
+    "What the robot speaks and shows. Not this screen's language.": "Det roboten sier og viser. Ikke språket på denne skjermen."
+  }
+}

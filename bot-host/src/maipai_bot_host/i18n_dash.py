@@ -278,6 +278,18 @@ EN = {
     "The brain you chose sets how the robot talks.": "The brain you chose sets how the robot talks.",
     "Tap a line to fill the box.": "Tap a line to fill the box.",
     "Copy a character to change its voice.": "Copy a character to change its voice.",
+    # the Home page, the Personalize groups, the dashboard language and the pair countdown (lane homelang)
+    "Home": "Home",
+    "Who it is": "Who it is",
+    "How it sounds": "How it sounds",
+    "How it acts": "How it acts",
+    "Dashboard language": "Dashboard language",
+    "Draft": "Draft",
+    "Type the six digits shown on the robot.": "Type the six digits shown on the robot.",
+    "About {n} minutes left.": "About {n} minutes left.",
+    "Less than 2 minutes left.": "Less than 2 minutes left.",
+    "Less than a minute left.": "Less than a minute left.",
+    "What the robot speaks and shows. Not this screen's language.": "What the robot speaks and shows. Not this screen's language.",
 }
 
 ES = {
@@ -554,6 +566,18 @@ ES = {
     "The brain you chose sets how the robot talks.": "El cerebro que elegiste decide cómo habla el robot.",
     "Tap a line to fill the box.": "Toca una línea para llenar el cuadro.",
     "Copy a character to change its voice.": "Copia un personaje para cambiar su voz.",
+    # the Home page, the Personalize groups, the dashboard language and the pair countdown (lane homelang)
+    "Home": "Inicio",
+    "Who it is": "Quién es",
+    "How it sounds": "Cómo suena",
+    "How it acts": "Cómo actúa",
+    "Dashboard language": "Idioma del panel",
+    "Draft": "Borrador",
+    "Type the six digits shown on the robot.": "Escribe los seis dígitos que muestra el robot.",
+    "About {n} minutes left.": "Quedan unos {n} minutos.",
+    "Less than 2 minutes left.": "Quedan menos de 2 minutos.",
+    "Less than a minute left.": "Queda menos de un minuto.",
+    "What the robot speaks and shows. Not this screen's language.": "Lo que el robot habla y muestra. No es el idioma de esta pantalla.",
 }
 
 FR = {
@@ -830,6 +854,18 @@ FR = {
     "The brain you chose sets how the robot talks.": "Le cerveau que tu as choisi décide de la façon de parler du robot.",
     "Tap a line to fill the box.": "Touche une ligne pour remplir la zone.",
     "Copy a character to change its voice.": "Copie un personnage pour changer sa voix.",
+    # the Home page, the Personalize groups, the dashboard language and the pair countdown (lane homelang)
+    "Home": "Accueil",
+    "Who it is": "Qui il est",
+    "How it sounds": "Son et voix",
+    "How it acts": "Comment il agit",
+    "Dashboard language": "Langue du tableau de bord",
+    "Draft": "Brouillon",
+    "Type the six digits shown on the robot.": "Saisis les six chiffres affichés sur le robot.",
+    "About {n} minutes left.": "Il reste environ {n} minutes.",
+    "Less than 2 minutes left.": "Il reste moins de 2 minutes.",
+    "Less than a minute left.": "Il reste moins d'une minute.",
+    "What the robot speaks and shows. Not this screen's language.": "Ce que le robot dit et affiche. Pas la langue de cet écran.",
 }
 
 DE = {
@@ -1106,6 +1142,18 @@ DE = {
     "The brain you chose sets how the robot talks.": "Das gewählte Gehirn bestimmt, wie der Roboter spricht.",
     "Tap a line to fill the box.": "Tippe auf eine Zeile, um das Feld zu füllen.",
     "Copy a character to change its voice.": "Kopiere einen Charakter, um seine Stimme zu ändern.",
+    # the Home page, the Personalize groups, the dashboard language and the pair countdown (lane homelang)
+    "Home": "Start",
+    "Who it is": "Wer er ist",
+    "How it sounds": "Wie es klingt",
+    "How it acts": "Wie es sich verhält",
+    "Dashboard language": "Sprache des Dashboards",
+    "Draft": "Entwurf",
+    "Type the six digits shown on the robot.": "Gib die sechs Ziffern ein, die der Roboter zeigt.",
+    "About {n} minutes left.": "Noch etwa {n} Minuten.",
+    "Less than 2 minutes left.": "Noch weniger als 2 Minuten.",
+    "Less than a minute left.": "Noch weniger als eine Minute.",
+    "What the robot speaks and shows. Not this screen's language.": "Was der Roboter spricht und zeigt. Nicht die Sprache dieses Bildschirms.",
 }
 
 PT = {
@@ -1382,6 +1430,18 @@ PT = {
     "The brain you chose sets how the robot talks.": "O cérebro escolhido define como o robô fala.",
     "Tap a line to fill the box.": "Toque em uma linha para preencher a caixa.",
     "Copy a character to change its voice.": "Copie um personagem para mudar a voz dele.",
+    # the Home page, the Personalize groups, the dashboard language and the pair countdown (lane homelang)
+    "Home": "Início",
+    "Who it is": "Quem é",
+    "How it sounds": "Como soa",
+    "How it acts": "Como age",
+    "Dashboard language": "Idioma do painel",
+    "Draft": "Rascunho",
+    "Type the six digits shown on the robot.": "Digite os seis dígitos mostrados no robô.",
+    "About {n} minutes left.": "Faltam cerca de {n} minutos.",
+    "Less than 2 minutes left.": "Faltam menos de 2 minutos.",
+    "Less than a minute left.": "Falta menos de um minuto.",
+    "What the robot speaks and shows. Not this screen's language.": "O que o robô fala e mostra. Não é o idioma desta tela.",
 }
 
 IT = {
@@ -1658,6 +1718,18 @@ IT = {
     "The brain you chose sets how the robot talks.": "Il cervello scelto decide come parla il robot.",
     "Tap a line to fill the box.": "Tocca una riga per riempire il riquadro.",
     "Copy a character to change its voice.": "Copia un personaggio per cambiare la sua voce.",
+    # the Home page, the Personalize groups, the dashboard language and the pair countdown (lane homelang)
+    "Home": "Casa",
+    "Who it is": "Chi è",
+    "How it sounds": "Come suona",
+    "How it acts": "Come si comporta",
+    "Dashboard language": "Lingua del pannello",
+    "Draft": "Bozza",
+    "Type the six digits shown on the robot.": "Digita le sei cifre mostrate sul robot.",
+    "About {n} minutes left.": "Mancano circa {n} minuti.",
+    "Less than 2 minutes left.": "Mancano meno di 2 minuti.",
+    "Less than a minute left.": "Manca meno di un minuto.",
+    "What the robot speaks and shows. Not this screen's language.": "Ciò che il robot dice e mostra. Non è la lingua di questa schermata.",
 }
 
 CATALOGS: dict[str, dict[str, str]] = {"en": EN, "es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}
