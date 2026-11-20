@@ -108,6 +108,8 @@
     "Download the AI first, or go back and pick another way.": "Önce yapay zekâyı indir ya da geri dönüp başka bir yol seç.",
     "On this computer": "Bu bilgisayarda",
     "This computer cannot run an AI itself. Pick another way.": "Bu bilgisayar kendi başına bir yapay zekâ çalıştıramaz. Başka bir yol seç.",
-    "Download": "İndir"
+    "Download": "İndir",
+    "React to music": "Müziğe tepki ver",
+    "Off keeps the robot still when it hears talking or room noise.": "Kapalıyken robot, konuşma ya da oda gürültüsü duyduğunda hareketsiz kalır."
   }
 }

@@ -108,6 +108,8 @@
     "Download the AI first, or go back and pick another way.": "Najpierw pobierz AI albo wróć i wybierz inny sposób.",
     "On this computer": "Na tym komputerze",
     "This computer cannot run an AI itself. Pick another way.": "Ten komputer nie uruchomi AI sam. Wybierz inny sposób.",
-    "Download": "Pobierz"
+    "Download": "Pobierz",
+    "React to music": "Reaguj na muzykę",
+    "Off keeps the robot still when it hears talking or room noise.": "Wyłączone: robot stoi spokojnie, gdy słyszy rozmowę lub hałas w pokoju."
   }
 }

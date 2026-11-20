@@ -108,6 +108,8 @@
     "Download the AI first, or go back and pick another way.": "Nejdřív stáhněte AI, nebo se vraťte a vyberte jiný způsob.",
     "On this computer": "Na tomto počítači",
     "This computer cannot run an AI itself. Pick another way.": "Tento počítač neumí AI spustit sám. Vyberte jiný způsob.",
-    "Download": "Stáhnout"
+    "Download": "Stáhnout",
+    "React to music": "Reagovat na hudbu",
+    "Off keeps the robot still when it hears talking or room noise.": "Vypnuto drží robota v klidu, když slyší mluvení nebo hluk v místnosti."
   }
 }

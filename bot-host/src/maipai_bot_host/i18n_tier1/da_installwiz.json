@@ -108,6 +108,8 @@
     "Download the AI first, or go back and pick another way.": "Download AI'en først, eller gå tilbage og vælg en anden måde.",
     "On this computer": "På denne computer",
     "This computer cannot run an AI itself. Pick another way.": "Denne computer kan ikke selv køre en AI. Vælg en anden måde.",
-    "Download": "Download"
+    "Download": "Download",
+    "React to music": "Reager på musik",
+    "Off keeps the robot still when it hears talking or room noise.": "Fra holder robotten rolig, når den hører tale eller støj i rummet."
   }
 }

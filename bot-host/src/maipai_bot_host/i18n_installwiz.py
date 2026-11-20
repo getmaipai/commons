@@ -115,6 +115,8 @@ KEYS = [
     "On this computer",
     "This computer cannot run an AI itself. Pick another way.",
     "Download",
+    "React to music",
+    "Off keeps the robot still when it hears talking or room noise.",
 ]
 
 _ES = [
@@ -226,6 +228,8 @@ _ES = [
     "En esta computadora",
     "Esta computadora no puede ejecutar una IA por sí sola. Elige otra opción.",
     "Descargar",
+    "Reaccionar a la música",
+    "Desactivado, el robot se queda quieto cuando oye hablar o ruido de la habitación.",
 ]
 
 _FR = [
@@ -337,6 +341,8 @@ _FR = [
     "Sur cet ordinateur",
     "Cet ordinateur ne peut pas faire tourner une IA seul. Choisissez une autre option.",
     "Télécharger",
+    "Réagir à la musique",
+    "Désactivé, le robot reste immobile quand il entend parler ou le bruit de la pièce.",
 ]
 
 _DE = [
@@ -448,6 +454,8 @@ _DE = [
     "Auf diesem Computer",
     "Dieser Computer kann nicht selbst eine KI ausführen. Wählen Sie eine andere Möglichkeit.",
     "Herunterladen",
+    "Auf Musik reagieren",
+    "Aus bleibt der Roboter ruhig, wenn er Gespräche oder Raumgeräusche hört.",
 ]
 
 _PT = [
@@ -559,6 +567,8 @@ _PT = [
     "Neste computador",
     "Este computador não consegue rodar uma IA sozinho. Escolha outra opção.",
     "Baixar",
+    "Reagir à música",
+    "Desligado, o robô fica parado quando ouve conversa ou ruído do ambiente.",
 ]
 
 _IT = [
@@ -670,6 +680,8 @@ _IT = [
     "Su questo computer",
     "Questo computer non può eseguire un'IA da solo. Scegli un'altra opzione.",
     "Scarica",
+    "Reagire alla musica",
+    "Disattivato, il robot resta fermo quando sente parlare o il rumore della stanza.",
 ]
 
 EN = {k: k for k in KEYS}
