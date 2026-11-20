@@ -355,6 +355,10 @@ def _merge_more() -> None:
 
     for code, words in wizard_words.CATALOGS.items():
         CATALOG[code].update(words)
+    from maipai_body import i18n_addrobot as addrobot_words
+
+    for code, words in addrobot_words.CATALOGS.items():
+        CATALOG[code].update(words)
 
 
 def _merge_fill() -> None:
