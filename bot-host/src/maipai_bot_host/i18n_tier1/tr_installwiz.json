@@ -110,6 +110,14 @@
     "This computer cannot run an AI itself. Pick another way.": "Bu bilgisayar kendi başına bir yapay zekâ çalıştıramaz. Başka bir yol seç.",
     "Download": "İndir",
     "React to music": "Müziğe tepki ver",
-    "Off keeps the robot still when it hears talking or room noise.": "Kapalıyken robot, konuşma ya da oda gürültüsü duyduğunda hareketsiz kalır."
+    "Off keeps the robot still when it hears talking or room noise.": "Kapalıyken robot, konuşma ya da oda gürültüsü duyduğunda hareketsiz kalır.",
+    "Shuffle": "Rastgele",
+    "Undo": "Geri al",
+    "Keep character": "Karakteri koru",
+    "Keep color": "Rengi koru",
+    "Code": "Kod",
+    "Shuffle code": "Rastgele kodu",
+    "Nothing to shuffle: both are kept.": "Karıştıracak bir şey yok: ikisi de korunuyor.",
+    "That code does not fit these characters. Check it, then try again.": "Bu kod bu karakterlere uymuyor. Kontrol edip tekrar dene."
   }
 }

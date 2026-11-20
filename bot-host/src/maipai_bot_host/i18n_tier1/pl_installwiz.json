@@ -110,6 +110,14 @@
     "This computer cannot run an AI itself. Pick another way.": "Ten komputer nie uruchomi AI sam. Wybierz inny sposób.",
     "Download": "Pobierz",
     "React to music": "Reaguj na muzykę",
-    "Off keeps the robot still when it hears talking or room noise.": "Wyłączone: robot stoi spokojnie, gdy słyszy rozmowę lub hałas w pokoju."
+    "Off keeps the robot still when it hears talking or room noise.": "Wyłączone: robot stoi spokojnie, gdy słyszy rozmowę lub hałas w pokoju.",
+    "Shuffle": "Losuj",
+    "Undo": "Cofnij",
+    "Keep character": "Zachowaj postać",
+    "Keep color": "Zachowaj kolor",
+    "Code": "Kod",
+    "Shuffle code": "Kod losowania",
+    "Nothing to shuffle: both are kept.": "Nie ma czego losować: oba zostają.",
+    "That code does not fit these characters. Check it, then try again.": "Ten kod nie pasuje do tych postaci. Sprawdź go i spróbuj jeszcze raz."
   }
 }

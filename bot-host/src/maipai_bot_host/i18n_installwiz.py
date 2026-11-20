@@ -117,6 +117,14 @@ KEYS = [
     "Download",
     "React to music",
     "Off keeps the robot still when it hears talking or room noise.",
+    "Shuffle",
+    "Undo",
+    "Keep character",
+    "Keep color",
+    "Code",
+    "Shuffle code",
+    "Nothing to shuffle: both are kept.",
+    "That code does not fit these characters. Check it, then try again.",
 ]
 
 _ES = [
@@ -230,6 +238,14 @@ _ES = [
     "Descargar",
     "Reaccionar a la música",
     "Desactivado, el robot se queda quieto cuando oye hablar o ruido de la habitación.",
+    "Al azar",
+    "Deshacer",
+    "Mantener personaje",
+    "Mantener color",
+    "Código",
+    "Código del azar",
+    "Nada que mezclar: se mantienen los dos.",
+    "Ese código no encaja con estos personajes. Revísalo e inténtalo de nuevo.",
 ]
 
 _FR = [
@@ -343,6 +359,14 @@ _FR = [
     "Télécharger",
     "Réagir à la musique",
     "Désactivé, le robot reste immobile quand il entend parler ou le bruit de la pièce.",
+    "Au hasard",
+    "Annuler",
+    "Garder le personnage",
+    "Garder la couleur",
+    "Code",
+    "Code du hasard",
+    "Rien à mélanger : les deux sont gardés.",
+    "Ce code ne correspond pas à ces personnages. Vérifiez-le, puis réessayez.",
 ]
 
 _DE = [
@@ -456,6 +480,14 @@ _DE = [
     "Herunterladen",
     "Auf Musik reagieren",
     "Aus bleibt der Roboter ruhig, wenn er Gespräche oder Raumgeräusche hört.",
+    "Zufall",
+    "Rückgängig",
+    "Figur behalten",
+    "Farbe behalten",
+    "Code",
+    "Zufallscode",
+    "Nichts zu mischen: beides bleibt.",
+    "Dieser Code passt nicht zu diesen Figuren. Prüfen Sie ihn und versuchen Sie es erneut.",
 ]
 
 _PT = [
@@ -569,6 +601,14 @@ _PT = [
     "Baixar",
     "Reagir à música",
     "Desligado, o robô fica parado quando ouve conversa ou ruído do ambiente.",
+    "Aleatório",
+    "Desfazer",
+    "Manter personagem",
+    "Manter cor",
+    "Código",
+    "Código do aleatório",
+    "Nada para sortear: os dois ficam.",
+    "Esse código não combina com estes personagens. Confira e tente de novo.",
 ]
 
 _IT = [
@@ -682,6 +722,14 @@ _IT = [
     "Scarica",
     "Reagire alla musica",
     "Disattivato, il robot resta fermo quando sente parlare o il rumore della stanza.",
+    "Casuale",
+    "Annulla",
+    "Tieni personaggio",
+    "Tieni colore",
+    "Codice",
+    "Codice del casuale",
+    "Niente da mescolare: restano entrambi.",
+    "Questo codice non corrisponde a questi personaggi. Controllalo e riprova.",
 ]
 
 EN = {k: k for k in KEYS}

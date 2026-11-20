@@ -110,6 +110,14 @@
     "This computer cannot run an AI itself. Pick another way.": "Tento počítač neumí AI spustit sám. Vyberte jiný způsob.",
     "Download": "Stáhnout",
     "React to music": "Reagovat na hudbu",
-    "Off keeps the robot still when it hears talking or room noise.": "Vypnuto drží robota v klidu, když slyší mluvení nebo hluk v místnosti."
+    "Off keeps the robot still when it hears talking or room noise.": "Vypnuto drží robota v klidu, když slyší mluvení nebo hluk v místnosti.",
+    "Shuffle": "Náhodně",
+    "Undo": "Zpět",
+    "Keep character": "Ponechat postavu",
+    "Keep color": "Ponechat barvu",
+    "Code": "Kód",
+    "Shuffle code": "Kód náhody",
+    "Nothing to shuffle: both are kept.": "Není co míchat: obojí zůstává.",
+    "That code does not fit these characters. Check it, then try again.": "Tento kód neodpovídá těmto postavám. Zkontrolujte ho a zkuste to znovu."
   }
 }

@@ -110,6 +110,14 @@
     "This computer cannot run an AI itself. Pick another way.": "Deze computer kan zelf geen AI draaien. Kies een andere manier.",
     "Download": "Downloaden",
     "React to music": "Reageren op muziek",
-    "Off keeps the robot still when it hears talking or room noise.": "Uit houdt de robot rustig als hij praten of geluid in de kamer hoort."
+    "Off keeps the robot still when it hears talking or room noise.": "Uit houdt de robot rustig als hij praten of geluid in de kamer hoort.",
+    "Shuffle": "Willekeurig",
+    "Undo": "Ongedaan maken",
+    "Keep character": "Personage houden",
+    "Keep color": "Kleur houden",
+    "Code": "Code",
+    "Shuffle code": "Willekeurcode",
+    "Nothing to shuffle: both are kept.": "Niets te schudden: beide blijven.",
+    "That code does not fit these characters. Check it, then try again.": "Die code past niet bij deze personages. Controleer hem en probeer het opnieuw."
   }
 }

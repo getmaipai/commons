@@ -110,6 +110,14 @@
     "This computer cannot run an AI itself. Pick another way.": "Denne datamaskinen kan ikke kjøre en KI selv. Velg en annen måte.",
     "Download": "Last ned",
     "React to music": "Reager på musikk",
-    "Off keeps the robot still when it hears talking or room noise.": "Av holder roboten rolig når den hører prat eller romstøy."
+    "Off keeps the robot still when it hears talking or room noise.": "Av holder roboten rolig når den hører prat eller romstøy.",
+    "Shuffle": "Tilfeldig",
+    "Undo": "Angre",
+    "Keep character": "Behold figur",
+    "Keep color": "Behold farge",
+    "Code": "Kode",
+    "Shuffle code": "Tilfeldig kode",
+    "Nothing to shuffle: both are kept.": "Ingenting å blande: begge beholdes.",
+    "That code does not fit these characters. Check it, then try again.": "Den koden passer ikke til disse figurene. Sjekk den og prøv igjen."
   }
 }
