@@ -343,6 +343,10 @@ def _merge_more() -> None:
 
     for code, words in dash_words.CATALOGS.items():
         CATALOG[code].update(words)
+    from maipai_body import i18n_aitime as aitime_words
+
+    for code, words in aitime_words.CATALOGS.items():
+        CATALOG[code].update(words)
     from maipai_body import i18n_literals as literal_words
 
     for code, words in literal_words.CATALOGS.items():
