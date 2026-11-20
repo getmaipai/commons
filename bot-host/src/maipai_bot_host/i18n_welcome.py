@@ -100,6 +100,12 @@ KEYS = [
     "Checking the software",
     "Writing the settings",
     "Installing",
+    "Choose your Wi-Fi network",
+    "Password needed",
+    "This robot can only join 2.4 GHz networks.",
+    "Other network...",
+    "Looking for networks...",
+    "Your computer's network is 5 GHz only. Try {name}, its 2.4 GHz network.",
 ]
 
 _ES = [
@@ -195,6 +201,12 @@ _ES = [
     "Comprobando el software",
     "Escribiendo los ajustes",
     "Instalando",
+    "Elige tu red Wi-Fi",
+    "Necesita contraseña",
+    "Este robot solo puede unirse a redes de 2,4 GHz.",
+    "Otra red...",
+    "Buscando redes...",
+    "La red de tu ordenador es solo de 5 GHz. Prueba {name}, su red de 2,4 GHz.",
 ]
 
 _FR = [
@@ -290,6 +302,12 @@ _FR = [
     "Vérification du logiciel",
     "Écriture des réglages",
     "Installation",
+    "Choisissez votre réseau Wi-Fi",
+    "Mot de passe requis",
+    "Ce robot ne peut rejoindre que des réseaux 2,4 GHz.",
+    "Autre réseau...",
+    "Recherche de réseaux...",
+    "Le réseau de votre ordinateur est en 5 GHz seulement. Essayez {name}, son réseau 2,4 GHz.",
 ]
 
 _DE = [
@@ -385,6 +403,12 @@ _DE = [
     "Software wird geprüft",
     "Einstellungen werden geschrieben",
     "Installation läuft",
+    "Wähle dein WLAN",
+    "Passwort nötig",
+    "Dieser Roboter kann nur 2,4-GHz-Netzwerken beitreten.",
+    "Anderes Netzwerk...",
+    "Netzwerke werden gesucht...",
+    "Das Netzwerk deines Computers hat nur 5 GHz. Probiere {name}, das 2,4-GHz-Netzwerk.",
 ]
 
 _PT = [
@@ -480,6 +504,12 @@ _PT = [
     "A verificar o software",
     "A gravar as definições",
     "A instalar",
+    "Escolha a sua rede Wi-Fi",
+    "Precisa de palavra-passe",
+    "Este robô só pode ligar-se a redes de 2,4 GHz.",
+    "Outra rede...",
+    "A procurar redes...",
+    "A rede do seu computador é só de 5 GHz. Experimente {name}, a rede de 2,4 GHz.",
 ]
 
 _IT = [
@@ -575,6 +605,12 @@ _IT = [
     "Controllo del software",
     "Scrittura delle impostazioni",
     "Installazione",
+    "Scegli la tua rete Wi-Fi",
+    "Serve la password",
+    "Questo robot può collegarsi solo a reti a 2,4 GHz.",
+    "Altra rete...",
+    "Ricerca delle reti...",
+    "La rete del tuo computer è solo a 5 GHz. Prova {name}, la rete a 2,4 GHz.",
 ]
 
 EN = {k: k for k in KEYS}
