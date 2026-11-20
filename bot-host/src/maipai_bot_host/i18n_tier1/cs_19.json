@@ -1,0 +1,21 @@
+{
+  "lang": "cs",
+  "strings": {
+    "AI": "AI",
+    "Choosing a public server means the robot or this computer contacts it.": "Výběr veřejného serveru znamená, že se k němu robot nebo tento počítač připojí.",
+    "Hosted": "Hostovaný",
+    "Listening engine": "Modul poslechu",
+    "Model and address": "Model a adresa",
+    "My own server": "Můj vlastní server",
+    "Server address": "Adresa serveru",
+    "Speaking engine": "Modul řeči",
+    "Speech": "Řeč",
+    "Test the server": "Otestovat server",
+    "The default contacts nothing outside your home.": "Výchozí volba se nepřipojuje k ničemu mimo váš domov.",
+    "The model and where it runs are under AI.": "Model a místo, kde běží, najdete v AI.",
+    "The way it talks is under Personalize.": "Způsob mluvení najdete v Přizpůsobit.",
+    "This robot's firmware cannot change its time server yet. Update the firmware.": "Firmware tohoto robota zatím neumí změnit časový server. Aktualizujte firmware.",
+    "Time source": "Zdroj času",
+    "doc.title.time": "Čas"
+  }
+}
