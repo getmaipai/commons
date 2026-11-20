@@ -290,6 +290,12 @@ EN = {
     "Less than 2 minutes left.": "Less than 2 minutes left.",
     "Less than a minute left.": "Less than a minute left.",
     "What the robot speaks and shows. Not this screen's language.": "What the robot speaks and shows. Not this screen's language.",
+    "Found a robot": "Found a robot",
+    "Pair": "Pair",
+    "Previously seen": "Previously seen",
+    "Details": "Details",
+    "Set up another robot": "Set up another robot",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Not paired with a key yet. This is needed for signed links and Away from home.",
 }
 
 ES = {
@@ -578,6 +584,12 @@ ES = {
     "Less than 2 minutes left.": "Quedan menos de 2 minutos.",
     "Less than a minute left.": "Queda menos de un minuto.",
     "What the robot speaks and shows. Not this screen's language.": "Lo que el robot habla y muestra. No es el idioma de esta pantalla.",
+    "Found a robot": "Robot encontrado",
+    "Pair": "Emparejar",
+    "Previously seen": "Vistos antes",
+    "Details": "Detalles",
+    "Set up another robot": "Configurar otro robot",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Aún sin emparejar con una clave. Se necesita para los enlaces firmados y Fuera de casa.",
 }
 
 FR = {
@@ -866,6 +878,12 @@ FR = {
     "Less than 2 minutes left.": "Il reste moins de 2 minutes.",
     "Less than a minute left.": "Il reste moins d'une minute.",
     "What the robot speaks and shows. Not this screen's language.": "Ce que le robot dit et affiche. Pas la langue de cet écran.",
+    "Found a robot": "Robot trouvé",
+    "Pair": "Associer",
+    "Previously seen": "Déjà vus",
+    "Details": "Détails",
+    "Set up another robot": "Configurer un autre robot",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Pas encore associé avec une clé. Nécessaire pour les liens signés et Hors de la maison.",
 }
 
 DE = {
@@ -1154,6 +1172,12 @@ DE = {
     "Less than 2 minutes left.": "Noch weniger als 2 Minuten.",
     "Less than a minute left.": "Noch weniger als eine Minute.",
     "What the robot speaks and shows. Not this screen's language.": "Was der Roboter spricht und zeigt. Nicht die Sprache dieses Bildschirms.",
+    "Found a robot": "Roboter gefunden",
+    "Pair": "Koppeln",
+    "Previously seen": "Zuvor gesehen",
+    "Details": "Details",
+    "Set up another robot": "Weiteren Roboter einrichten",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Noch nicht mit einem Schlüssel gekoppelt. Nötig für signierte Links und Außer Haus.",
 }
 
 PT = {
@@ -1442,6 +1466,12 @@ PT = {
     "Less than 2 minutes left.": "Faltam menos de 2 minutos.",
     "Less than a minute left.": "Falta menos de um minuto.",
     "What the robot speaks and shows. Not this screen's language.": "O que o robô fala e mostra. Não é o idioma desta tela.",
+    "Found a robot": "Robô encontrado",
+    "Pair": "Parear",
+    "Previously seen": "Vistos antes",
+    "Details": "Detalhes",
+    "Set up another robot": "Configurar outro robô",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Ainda não pareado com uma chave. Necessário para links assinados e Fora de casa.",
 }
 
 IT = {
@@ -1730,6 +1760,12 @@ IT = {
     "Less than 2 minutes left.": "Mancano meno di 2 minuti.",
     "Less than a minute left.": "Manca meno di un minuto.",
     "What the robot speaks and shows. Not this screen's language.": "Ciò che il robot dice e mostra. Non è la lingua di questa schermata.",
+    "Found a robot": "Robot trovato",
+    "Pair": "Abbina",
+    "Previously seen": "Visti in precedenza",
+    "Details": "Dettagli",
+    "Set up another robot": "Configura un altro robot",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Non ancora abbinato con una chiave. Serve per i link firmati e Fuori casa.",
 }
 
 CATALOGS: dict[str, dict[str, str]] = {"en": EN, "es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}

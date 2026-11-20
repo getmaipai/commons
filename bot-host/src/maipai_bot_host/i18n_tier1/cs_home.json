@@ -1,0 +1,11 @@
+{
+  "lang": "cs",
+  "strings": {
+    "Found a robot": "Nalezen robot",
+    "Pair": "Spárovat",
+    "Previously seen": "Dříve viděné",
+    "Details": "Podrobnosti",
+    "Set up another robot": "Nastavit dalšího robota",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Zatím nespárováno klíčem. Je to potřeba pro podepsané odkazy a Mimo domov."
+  }
+}

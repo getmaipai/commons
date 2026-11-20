@@ -1,0 +1,11 @@
+{
+  "lang": "da",
+  "strings": {
+    "Found a robot": "Fandt en robot",
+    "Pair": "Par",
+    "Previously seen": "Set før",
+    "Details": "Detaljer",
+    "Set up another robot": "Opsæt endnu en robot",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Endnu ikke parret med en nøgle. Det er nødvendigt til signerede links og Væk hjemmefra."
+  }
+}

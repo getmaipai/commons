@@ -1,0 +1,11 @@
+{
+  "lang": "nl",
+  "strings": {
+    "Found a robot": "Robot gevonden",
+    "Pair": "Koppelen",
+    "Previously seen": "Eerder gezien",
+    "Details": "Details",
+    "Set up another robot": "Nog een robot instellen",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Nog niet gekoppeld met een sleutel. Dit is nodig voor ondertekende links en Weg van huis."
+  }
+}

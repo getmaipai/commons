@@ -1,0 +1,11 @@
+{
+  "lang": "tr",
+  "strings": {
+    "Found a robot": "Robot bulundu",
+    "Pair": "Eşleştir",
+    "Previously seen": "Daha önce görülenler",
+    "Details": "Ayrıntılar",
+    "Set up another robot": "Başka bir robot kur",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Henüz bir anahtarla eşleştirilmedi. İmzalı bağlantılar ve Evden uzakta için gerekli."
+  }
+}
