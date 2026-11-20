@@ -371,6 +371,10 @@ def _merge_more() -> None:
 
     for code, words in locks_words.CATALOGS.items():
         CATALOG[code].update(words)
+    from maipai_body import i18n_leftcol as leftcol_words
+
+    for code, words in leftcol_words.CATALOGS.items():
+        CATALOG[code].update(words)
 
 
 def _merge_fill() -> None:
