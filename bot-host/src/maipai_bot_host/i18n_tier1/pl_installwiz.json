@@ -68,6 +68,12 @@
     "Choose a network first": "Najpierw wybierz sieć",
     "Choose your Wi-Fi network to continue.": "Wybierz swoją sieć Wi-Fi, aby kontynuować.",
     "Type the Wi-Fi password to continue.": "Wpisz hasło Wi-Fi, aby kontynuować.",
-    "Full color": "Pełny kolor"
+    "Full color": "Pełny kolor",
+    "Tailscale · optional": "Tailscale · opcjonalnie",
+    "Away from home with Tailscale": "Poza domem z Tailscale",
+    "Tailscale lets your robot reach this computer when you are away. Skip it if you only use the robot at home.": "Tailscale pozwala robotowi połączyć się z tym komputerem, gdy jesteś poza domem. Pomiń to, jeśli używasz robota tylko w domu.",
+    "How to get a Tailscale key": "Jak zdobyć klucz Tailscale",
+    "Tailscale": "Tailscale",
+    "Robot": "Robot"
   }
 }

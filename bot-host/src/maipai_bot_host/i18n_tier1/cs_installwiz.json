@@ -68,6 +68,12 @@
     "Choose a network first": "Nejdřív vyberte síť",
     "Choose your Wi-Fi network to continue.": "Pro pokračování vyberte svou síť Wi-Fi.",
     "Type the Wi-Fi password to continue.": "Pro pokračování zadejte heslo k Wi-Fi.",
-    "Full color": "Plné barvy"
+    "Full color": "Plné barvy",
+    "Tailscale · optional": "Tailscale · volitelné",
+    "Away from home with Tailscale": "Mimo domov s Tailscale",
+    "Tailscale lets your robot reach this computer when you are away. Skip it if you only use the robot at home.": "Tailscale umožní robotovi připojit se k tomuto počítači, když jste pryč. Přeskočte to, pokud robota používáte jen doma.",
+    "How to get a Tailscale key": "Jak získat klíč Tailscale",
+    "Tailscale": "Tailscale",
+    "Robot": "Robot"
   }
 }

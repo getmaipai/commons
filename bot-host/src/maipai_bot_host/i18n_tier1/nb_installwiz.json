@@ -68,6 +68,12 @@
     "Choose a network first": "Velg et nettverk først",
     "Choose your Wi-Fi network to continue.": "Velg Wi-Fi-nettverket ditt for å fortsette.",
     "Type the Wi-Fi password to continue.": "Skriv inn Wi-Fi-passordet for å fortsette.",
-    "Full color": "Alle farger"
+    "Full color": "Alle farger",
+    "Tailscale · optional": "Tailscale · valgfritt",
+    "Away from home with Tailscale": "Borte fra hjemmet med Tailscale",
+    "Tailscale lets your robot reach this computer when you are away. Skip it if you only use the robot at home.": "Tailscale lar roboten din nå denne datamaskinen når du er borte. Hopp over hvis du bare bruker roboten hjemme.",
+    "How to get a Tailscale key": "Slik får du en Tailscale-nøkkel",
+    "Tailscale": "Tailscale",
+    "Robot": "Robot"
   }
 }

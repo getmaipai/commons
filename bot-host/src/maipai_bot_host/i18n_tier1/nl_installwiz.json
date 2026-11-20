@@ -68,6 +68,12 @@
     "Choose a network first": "Kies eerst een netwerk",
     "Choose your Wi-Fi network to continue.": "Kies je wifi-netwerk om verder te gaan.",
     "Type the Wi-Fi password to continue.": "Typ het wifi-wachtwoord om verder te gaan.",
-    "Full color": "Volledige kleur"
+    "Full color": "Volledige kleur",
+    "Tailscale · optional": "Tailscale · optioneel",
+    "Away from home with Tailscale": "Onderweg met Tailscale",
+    "Tailscale lets your robot reach this computer when you are away. Skip it if you only use the robot at home.": "Met Tailscale kan je robot deze computer bereiken als je weg bent. Sla het over als je de robot alleen thuis gebruikt.",
+    "How to get a Tailscale key": "Zo krijg je een Tailscale-sleutel",
+    "Tailscale": "Tailscale",
+    "Robot": "Robot"
   }
 }

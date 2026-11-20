@@ -68,6 +68,12 @@
     "Choose a network first": "Önce bir ağ seçin",
     "Choose your Wi-Fi network to continue.": "Devam etmek için Wi-Fi ağınızı seçin.",
     "Type the Wi-Fi password to continue.": "Devam etmek için Wi-Fi parolasını yazın.",
-    "Full color": "Tam renk"
+    "Full color": "Tam renk",
+    "Tailscale · optional": "Tailscale · isteğe bağlı",
+    "Away from home with Tailscale": "Evden uzakta Tailscale ile",
+    "Tailscale lets your robot reach this computer when you are away. Skip it if you only use the robot at home.": "Tailscale, siz evde değilken robotunuzun bu bilgisayara ulaşmasını sağlar. Robotu yalnızca evde kullanıyorsanız atlayın.",
+    "How to get a Tailscale key": "Tailscale anahtarı nasıl alınır",
+    "Tailscale": "Tailscale",
+    "Robot": "Robot"
   }
 }

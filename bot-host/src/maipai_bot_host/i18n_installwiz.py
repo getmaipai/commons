@@ -75,6 +75,12 @@ KEYS = [
     "Choose your Wi-Fi network to continue.",
     "Type the Wi-Fi password to continue.",
     "Full color",
+    "Tailscale · optional",
+    "Away from home with Tailscale",
+    "Tailscale lets your robot reach this computer when you are away. Skip it if you only use the robot at home.",
+    "How to get a Tailscale key",
+    "Tailscale",
+    "Robot",
 ]
 
 _ES = [
@@ -146,6 +152,12 @@ _ES = [
     "Elige tu red Wi-Fi para continuar.",
     "Escribe la contraseña del Wi-Fi para continuar.",
     "Todos los colores",
+    "Tailscale · opcional",
+    "Fuera de casa con Tailscale",
+    "Tailscale permite que tu robot llegue a esta computadora cuando estás fuera. Sáltalo si solo usas el robot en casa.",
+    "Cómo obtener una clave de Tailscale",
+    "Tailscale",
+    "Robot",
 ]
 
 _FR = [
@@ -217,6 +229,12 @@ _FR = [
     "Choisissez votre réseau Wi-Fi pour continuer.",
     "Saisissez le mot de passe Wi-Fi pour continuer.",
     "Toutes les couleurs",
+    "Tailscale · facultatif",
+    "Hors de chez vous avec Tailscale",
+    "Tailscale permet à votre robot de joindre cet ordinateur quand vous êtes absent. Passez cette étape si vous n'utilisez le robot que chez vous.",
+    "Comment obtenir une clé Tailscale",
+    "Tailscale",
+    "Robot",
 ]
 
 _DE = [
@@ -288,6 +306,12 @@ _DE = [
     "Wählen Sie Ihr WLAN-Netzwerk, um fortzufahren.",
     "Geben Sie das WLAN-Passwort ein, um fortzufahren.",
     "Alle Farben",
+    "Tailscale · freiwillig",
+    "Unterwegs mit Tailscale",
+    "Mit Tailscale erreicht Ihr Roboter diesen Computer, wenn Sie unterwegs sind. Überspringen Sie es, wenn Sie den Roboter nur zu Hause nutzen.",
+    "So bekommen Sie einen Tailscale-Schlüssel",
+    "Tailscale",
+    "Roboter",
 ]
 
 _PT = [
@@ -359,6 +383,12 @@ _PT = [
     "Escolha sua rede Wi-Fi para continuar.",
     "Digite a senha do Wi-Fi para continuar.",
     "Todas as cores",
+    "Tailscale · opcional",
+    "Fora de casa com o Tailscale",
+    "O Tailscale permite que seu robô alcance este computador quando você está fora. Pule se você usa o robô só em casa.",
+    "Como obter uma chave do Tailscale",
+    "Tailscale",
+    "Robô",
 ]
 
 _IT = [
@@ -430,6 +460,12 @@ _IT = [
     "Scegli la tua rete Wi-Fi per continuare.",
     "Digita la password del Wi-Fi per continuare.",
     "Tutti i colori",
+    "Tailscale · facoltativo",
+    "Fuori casa con Tailscale",
+    "Tailscale permette al tuo robot di raggiungere questo computer quando sei fuori casa. Salta se usi il robot solo in casa.",
+    "Come ottenere una chiave Tailscale",
+    "Tailscale",
+    "Robot",
 ]
 
 EN = {k: k for k in KEYS}
