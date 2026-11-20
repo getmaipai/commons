@@ -8,6 +8,8 @@
     "Check this screen, then try again.": "Zkontrolujte tuto obrazovku a zkuste to znovu.",
     "Saved:": "Uloženo:",
     "Nothing changed.": "Nic se nezměnilo.",
+    "Paired": "Spárováno",
+    "Nothing was changed.": "Nic se nezměnilo.",
     "Canceled. Saved so far:": "Zrušeno. Zatím uloženo:",
     "Canceled. Nothing was saved.": "Zrušeno. Nic nebylo uloženo.",
     "Send a Tailscale key to the robot so it can reach you away from home.": "Pošlete robotovi klíč Tailscale, abyste ho mohli používat mimo domov.",

@@ -8,6 +8,8 @@
     "Check this screen, then try again.": "Bu ekrana bak ve yeniden dene.",
     "Saved:": "Kaydedildi:",
     "Nothing changed.": "Hiçbir şey değişmedi.",
+    "Paired": "Eşleşti",
+    "Nothing was changed.": "Hiçbir şey değiştirilmedi.",
     "Canceled. Saved so far:": "İptal edildi. Şimdiye kadar kaydedilen:",
     "Canceled. Nothing was saved.": "İptal edildi. Hiçbir şey kaydedilmedi.",
     "Send a Tailscale key to the robot so it can reach you away from home.": "Robotu evden uzakta kullanmak için ona bir Tailscale anahtarı gönder.",

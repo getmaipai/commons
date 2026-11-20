@@ -8,6 +8,8 @@
     "Check this screen, then try again.": "Sjekk denne skjermen og prøv igjen.",
     "Saved:": "Lagret:",
     "Nothing changed.": "Ingenting ble endret.",
+    "Paired": "Paret",
+    "Nothing was changed.": "Ingenting ble endret.",
     "Canceled. Saved so far:": "Avbrutt. Lagret så langt:",
     "Canceled. Nothing was saved.": "Avbrutt. Ingenting ble lagret.",
     "Send a Tailscale key to the robot so it can reach you away from home.": "Send en Tailscale-nøkkel til roboten, så du kan bruke den borte fra hjemmet.",
