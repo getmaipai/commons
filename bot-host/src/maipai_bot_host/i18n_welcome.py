@@ -96,6 +96,10 @@ KEYS = [
     "Older ways to set up a robot. Use them if USB does not work.",
     "Set up with the robot's own Wi-Fi",
     "Open the install page",
+    "This installs the software on your robot and sets it up. It takes about 2 minutes. Keep the cable plugged in.",
+    "Checking the software",
+    "Writing the settings",
+    "Installing",
 ]
 
 _ES = [
@@ -187,6 +191,10 @@ _ES = [
     "Formas antiguas de configurar un robot. Úsalas si el USB no funciona.",
     "Configurar con el Wi-Fi propio del robot",
     "Abrir la página de instalación",
+    "Esto instala el software en tu robot y lo configura. Tarda unos 2 minutos. Deja el cable conectado.",
+    "Comprobando el software",
+    "Escribiendo los ajustes",
+    "Instalando",
 ]
 
 _FR = [
@@ -278,6 +286,10 @@ _FR = [
     "Anciennes façons de régler un robot. Utilisez-les si l'USB ne fonctionne pas.",
     "Régler avec le Wi-Fi propre du robot",
     "Ouvrir la page d'installation",
+    "Cela installe le logiciel sur votre robot et le configure. Cela prend environ 2 minutes. Gardez le câble branché.",
+    "Vérification du logiciel",
+    "Écriture des réglages",
+    "Installation",
 ]
 
 _DE = [
@@ -369,6 +381,10 @@ _DE = [
     "Ältere Wege, einen Roboter einzurichten. Nutzen Sie sie, wenn USB nicht funktioniert.",
     "Mit dem eigenen Wi-Fi des Roboters einrichten",
     "Installationsseite öffnen",
+    "Das installiert die Software auf deinem Roboter und richtet ihn ein. Es dauert etwa 2 Minuten. Lass das Kabel angesteckt.",
+    "Software wird geprüft",
+    "Einstellungen werden geschrieben",
+    "Installation läuft",
 ]
 
 _PT = [
@@ -460,6 +476,10 @@ _PT = [
     "Formas antigas de configurar um robô. Use-as se o USB não funcionar.",
     "Configurar com o Wi-Fi do próprio robô",
     "Abrir a página de instalação",
+    "Isto instala o software no seu robô e o configura. Leva cerca de 2 minutos. Mantenha o cabo ligado.",
+    "A verificar o software",
+    "A gravar as definições",
+    "A instalar",
 ]
 
 _IT = [
@@ -551,6 +571,10 @@ _IT = [
     "Modi più vecchi per configurare un robot. Usali se l'USB non funziona.",
     "Configura con il Wi-Fi del robot stesso",
     "Apri la pagina di installazione",
+    "Questo installa il software sul tuo robot e lo configura. Richiede circa 2 minuti. Lascia il cavo collegato.",
+    "Controllo del software",
+    "Scrittura delle impostazioni",
+    "Installazione",
 ]
 
 EN = {k: k for k in KEYS}
