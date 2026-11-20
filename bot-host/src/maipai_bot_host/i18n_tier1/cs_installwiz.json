@@ -63,6 +63,10 @@
     "Enter a name instead": "Zadat místo toho název",
     "Your computer's Tailscale name": "Název vašeho počítače v Tailscale",
     "Find it in the Tailscale menu bar icon: click your computer's name to copy it.": "Najdete ho v ikoně Tailscale na liště nabídek: kliknutím na název počítače ho zkopírujete.",
-    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Vložte název svého počítače v Tailscale, například maipai-studio.cow-tint.ts.net."
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Vložte název svého počítače v Tailscale, například maipai-studio.cow-tint.ts.net.",
+    "Looking for Wi-Fi networks near your robot...": "Hledání sítí Wi-Fi poblíž vašeho robota...",
+    "Choose a network first": "Nejdřív vyberte síť",
+    "Choose your Wi-Fi network to continue.": "Pro pokračování vyberte svou síť Wi-Fi.",
+    "Type the Wi-Fi password to continue.": "Pro pokračování zadejte heslo k Wi-Fi."
   }
 }

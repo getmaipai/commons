@@ -63,6 +63,10 @@
     "Enter a name instead": "Bunun yerine bir ad girin",
     "Your computer's Tailscale name": "Bilgisayarınızın Tailscale adı",
     "Find it in the Tailscale menu bar icon: click your computer's name to copy it.": "Menü çubuğundaki Tailscale simgesinde bulabilirsiniz: kopyalamak için bilgisayarınızın adına tıklayın.",
-    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Bilgisayarınızın Tailscale adını yapıştırın, örneğin maipai-studio.cow-tint.ts.net."
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Bilgisayarınızın Tailscale adını yapıştırın, örneğin maipai-studio.cow-tint.ts.net.",
+    "Looking for Wi-Fi networks near your robot...": "Robotunun yakınındaki Wi-Fi ağları aranıyor...",
+    "Choose a network first": "Önce bir ağ seçin",
+    "Choose your Wi-Fi network to continue.": "Devam etmek için Wi-Fi ağınızı seçin.",
+    "Type the Wi-Fi password to continue.": "Devam etmek için Wi-Fi parolasını yazın."
   }
 }

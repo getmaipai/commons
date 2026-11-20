@@ -63,6 +63,10 @@
     "Enter a name instead": "Typ in plaats daarvan een naam",
     "Your computer's Tailscale name": "Tailscale-naam van je computer",
     "Find it in the Tailscale menu bar icon: click your computer's name to copy it.": "Je vindt hem via het Tailscale-pictogram in de menubalk: klik op de naam van je computer om hem te kopiëren.",
-    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Plak de Tailscale-naam van je computer, zoals maipai-studio.cow-tint.ts.net."
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Plak de Tailscale-naam van je computer, zoals maipai-studio.cow-tint.ts.net.",
+    "Looking for Wi-Fi networks near your robot...": "Wifi-netwerken bij je robot zoeken...",
+    "Choose a network first": "Kies eerst een netwerk",
+    "Choose your Wi-Fi network to continue.": "Kies je wifi-netwerk om verder te gaan.",
+    "Type the Wi-Fi password to continue.": "Typ het wifi-wachtwoord om verder te gaan."
   }
 }

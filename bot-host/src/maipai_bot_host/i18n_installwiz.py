@@ -70,6 +70,10 @@ KEYS = [
     "Your computer's Tailscale name",
     "Find it in the Tailscale menu bar icon: click your computer's name to copy it.",
     "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.",
+    "Looking for Wi-Fi networks near your robot...",
+    "Choose a network first",
+    "Choose your Wi-Fi network to continue.",
+    "Type the Wi-Fi password to continue.",
 ]
 
 _ES = [
@@ -136,6 +140,10 @@ _ES = [
     "Nombre de Tailscale de tu computadora",
     "Búscalo en el icono de Tailscale de la barra de menús: haz clic en el nombre de tu computadora para copiarlo.",
     "Pega el nombre de Tailscale de tu computadora, como maipai-studio.cow-tint.ts.net.",
+    "Buscando redes Wi-Fi cerca de tu robot...",
+    "Elige una red primero",
+    "Elige tu red Wi-Fi para continuar.",
+    "Escribe la contraseña del Wi-Fi para continuar.",
 ]
 
 _FR = [
@@ -202,6 +210,10 @@ _FR = [
     "Nom Tailscale de votre ordinateur",
     "Trouvez-le dans l'icône Tailscale de la barre des menus : cliquez sur le nom de votre ordinateur pour le copier.",
     "Collez le nom Tailscale de votre ordinateur, comme maipai-studio.cow-tint.ts.net.",
+    "Recherche des réseaux Wi-Fi près de votre robot...",
+    "Choisissez d'abord un réseau",
+    "Choisissez votre réseau Wi-Fi pour continuer.",
+    "Saisissez le mot de passe Wi-Fi pour continuer.",
 ]
 
 _DE = [
@@ -268,6 +280,10 @@ _DE = [
     "Tailscale-Name Ihres Computers",
     "Sie finden ihn im Tailscale-Symbol der Menüleiste: Klicken Sie auf den Namen Ihres Computers, um ihn zu kopieren.",
     "Fügen Sie den Tailscale-Namen Ihres Computers ein, zum Beispiel maipai-studio.cow-tint.ts.net.",
+    "Suche nach WLAN-Netzwerken in der Nähe Ihres Roboters...",
+    "Wählen Sie zuerst ein Netzwerk",
+    "Wählen Sie Ihr WLAN-Netzwerk, um fortzufahren.",
+    "Geben Sie das WLAN-Passwort ein, um fortzufahren.",
 ]
 
 _PT = [
@@ -334,6 +350,10 @@ _PT = [
     "Nome do Tailscale do seu computador",
     "Encontre-o no ícone do Tailscale na barra de menus: clique no nome do seu computador para copiá-lo.",
     "Cole o nome do Tailscale do seu computador, como maipai-studio.cow-tint.ts.net.",
+    "Procurando redes Wi-Fi perto do seu robô...",
+    "Escolha uma rede primeiro",
+    "Escolha sua rede Wi-Fi para continuar.",
+    "Digite a senha do Wi-Fi para continuar.",
 ]
 
 _IT = [
@@ -400,6 +420,10 @@ _IT = [
     "Nome Tailscale del tuo computer",
     "Lo trovi nell'icona di Tailscale nella barra dei menu: clicca sul nome del tuo computer per copiarlo.",
     "Incolla il nome Tailscale del tuo computer, come maipai-studio.cow-tint.ts.net.",
+    "Ricerca delle reti Wi-Fi vicino al tuo robot...",
+    "Scegli prima una rete",
+    "Scegli la tua rete Wi-Fi per continuare.",
+    "Digita la password del Wi-Fi per continuare.",
 ]
 
 EN = {k: k for k in KEYS}

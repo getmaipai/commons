@@ -63,6 +63,10 @@
     "Enter a name instead": "Skriv inn et navn i stedet",
     "Your computer's Tailscale name": "Tailscale-navnet til datamaskinen din",
     "Find it in the Tailscale menu bar icon: click your computer's name to copy it.": "Du finner det i Tailscale-ikonet på menylinjen: klikk på navnet til datamaskinen din for å kopiere det.",
-    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Lim inn Tailscale-navnet til datamaskinen din, for eksempel maipai-studio.cow-tint.ts.net."
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Lim inn Tailscale-navnet til datamaskinen din, for eksempel maipai-studio.cow-tint.ts.net.",
+    "Looking for Wi-Fi networks near your robot...": "Leter etter Wi-Fi-nettverk i nærheten av roboten din...",
+    "Choose a network first": "Velg et nettverk først",
+    "Choose your Wi-Fi network to continue.": "Velg Wi-Fi-nettverket ditt for å fortsette.",
+    "Type the Wi-Fi password to continue.": "Skriv inn Wi-Fi-passordet for å fortsette."
   }
 }

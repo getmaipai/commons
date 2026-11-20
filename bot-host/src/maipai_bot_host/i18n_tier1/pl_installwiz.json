@@ -63,6 +63,10 @@
     "Enter a name instead": "Wpisz zamiast tego nazwę",
     "Your computer's Tailscale name": "Nazwa Tailscale Twojego komputera",
     "Find it in the Tailscale menu bar icon: click your computer's name to copy it.": "Znajdziesz ją w ikonie Tailscale na pasku menu: kliknij nazwę swojego komputera, aby ją skopiować.",
-    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Wklej nazwę Tailscale swojego komputera, na przykład maipai-studio.cow-tint.ts.net."
+    "Paste your computer's Tailscale name, like maipai-studio.cow-tint.ts.net.": "Wklej nazwę Tailscale swojego komputera, na przykład maipai-studio.cow-tint.ts.net.",
+    "Looking for Wi-Fi networks near your robot...": "Szukanie sieci Wi-Fi w pobliżu robota...",
+    "Choose a network first": "Najpierw wybierz sieć",
+    "Choose your Wi-Fi network to continue.": "Wybierz swoją sieć Wi-Fi, aby kontynuować.",
+    "Type the Wi-Fi password to continue.": "Wpisz hasło Wi-Fi, aby kontynuować."
   }
 }
