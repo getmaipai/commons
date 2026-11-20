@@ -1,0 +1,20 @@
+{
+  "lang": "da",
+  "strings": {
+    "How to turn it on": "Sådan slår du det til",
+    "In robot.toml, set enabled = true under [packages.{name}]. Then restart the host.": "Sæt enabled = true under [packages.{name}] i robot.toml. Genstart derefter værten.",
+    "Install a pack, style or game": "Installer en pakke, en stil eller et spil",
+    "Make a wake word": "Lav et vækkeord",
+    "Needs Wi-Fi joined on the robot.": "Kræver, at robotten har Wi-Fi forbundet.",
+    "Needs a brain chosen.": "Kræver, at en hjerne er valgt.",
+    "Needs a firmware update with a time source.": "Kræver en firmware-opdatering med tidskilde.",
+    "Needs a firmware update with the style reader.": "Kræver en firmware-opdatering med stillæseren.",
+    "Needs a trained wake model.": "Kræver en trænet vækkeordsmodel.",
+    "Needs the interpreter package switched on.": "Kræver, at tolkepakken er slået til.",
+    "Needs the language coach package switched on.": "Kræver, at sprogtrænerpakken er slået til.",
+    "Needs the robot adopted. Plug it in with the USB cable.": "Kræver, at robotten er overtaget. Tilslut den med USB-kablet.",
+    "Needs the wake word package switched on.": "Kræver, at vækkeordspakken er slået til.",
+    "Show me how": "Vis mig hvordan",
+    "Use a face style": "Brug en ansigtsstil"
+  }
+}

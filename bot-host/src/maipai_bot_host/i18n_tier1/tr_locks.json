@@ -1,0 +1,20 @@
+{
+  "lang": "tr",
+  "strings": {
+    "How to turn it on": "Nasıl açılır",
+    "In robot.toml, set enabled = true under [packages.{name}]. Then restart the host.": "robot.toml içinde [packages.{name}] altına enabled = true yaz. Sonra ana bilgisayarı yeniden başlat.",
+    "Install a pack, style or game": "Bir paket, stil veya oyun kur",
+    "Make a wake word": "Bir uyandırma kelimesi yap",
+    "Needs Wi-Fi joined on the robot.": "Robotta Wi-Fi bağlantısı gerekir.",
+    "Needs a brain chosen.": "Seçilmiş bir beyin gerekir.",
+    "Needs a firmware update with a time source.": "Saat kaynağı olan bir firmware güncellemesi gerekir.",
+    "Needs a firmware update with the style reader.": "Stil okuyuculu bir firmware güncellemesi gerekir.",
+    "Needs a trained wake model.": "Eğitilmiş bir uyandırma kelimesi modeli gerekir.",
+    "Needs the interpreter package switched on.": "Tercüman paketinin açık olması gerekir.",
+    "Needs the language coach package switched on.": "Dil koçu paketinin açık olması gerekir.",
+    "Needs the robot adopted. Plug it in with the USB cable.": "Robotun benimsenmiş olması gerekir. USB kablosuyla bağla.",
+    "Needs the wake word package switched on.": "Uyandırma kelimesi paketinin açık olması gerekir.",
+    "Show me how": "Nasıl olduğunu göster",
+    "Use a face style": "Bir yüz stili kullan"
+  }
+}
