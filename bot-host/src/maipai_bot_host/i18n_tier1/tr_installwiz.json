@@ -118,6 +118,8 @@
     "Code": "Kod",
     "Shuffle code": "Rastgele kodu",
     "Nothing to shuffle: both are kept.": "Karıştıracak bir şey yok: ikisi de korunuyor.",
-    "That code does not fit these characters. Check it, then try again.": "Bu kod bu karakterlere uymuyor. Kontrol edip tekrar dene."
+    "That code does not fit these characters. Check it, then try again.": "Bu kod bu karakterlere uymuyor. Kontrol edip tekrar dene.",
+    "Volume is 0: the robot will not be heard.": "Ses düzeyi 0: robot duyulmaz.",
+    "This robot is saved as muted: it may not answer.": "Bu robot sessiz olarak kayıtlı: yanıt vermeyebilir."
   }
 }

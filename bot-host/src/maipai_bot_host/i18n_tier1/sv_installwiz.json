@@ -118,6 +118,8 @@
     "Code": "Kod",
     "Shuffle code": "Slumpkod",
     "Nothing to shuffle: both are kept.": "Inget att slumpa: båda behålls.",
-    "That code does not fit these characters. Check it, then try again.": "Den koden passar inte de här figurerna. Kontrollera den och försök igen."
+    "That code does not fit these characters. Check it, then try again.": "Den koden passar inte de här figurerna. Kontrollera den och försök igen.",
+    "Volume is 0: the robot will not be heard.": "Volymen är 0: roboten hörs inte.",
+    "This robot is saved as muted: it may not answer.": "Den här roboten är sparad som ljudlös: den svarar kanske inte."
   }
 }

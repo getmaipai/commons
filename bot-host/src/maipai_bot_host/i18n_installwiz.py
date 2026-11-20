@@ -125,6 +125,8 @@ KEYS = [
     "Shuffle code",
     "Nothing to shuffle: both are kept.",
     "That code does not fit these characters. Check it, then try again.",
+    "Volume is 0: the robot will not be heard.",
+    "This robot is saved as muted: it may not answer.",
 ]
 
 _ES = [
@@ -246,6 +248,8 @@ _ES = [
     "Código del azar",
     "Nada que mezclar: se mantienen los dos.",
     "Ese código no encaja con estos personajes. Revísalo e inténtalo de nuevo.",
+    "El volumen está en 0: no se oirá al robot.",
+    "Este robot está guardado como silenciado: puede que no responda.",
 ]
 
 _FR = [
@@ -367,6 +371,8 @@ _FR = [
     "Code du hasard",
     "Rien à mélanger : les deux sont gardés.",
     "Ce code ne correspond pas à ces personnages. Vérifiez-le, puis réessayez.",
+    "Le volume est à 0 : on n'entendra pas le robot.",
+    "Ce robot est enregistré en sourdine : il peut ne pas répondre.",
 ]
 
 _DE = [
@@ -488,6 +494,8 @@ _DE = [
     "Zufallscode",
     "Nichts zu mischen: beides bleibt.",
     "Dieser Code passt nicht zu diesen Figuren. Prüfen Sie ihn und versuchen Sie es erneut.",
+    "Die Lautstärke ist 0: Der Roboter ist nicht zu hören.",
+    "Dieser Roboter ist als stumm gespeichert: Er antwortet vielleicht nicht.",
 ]
 
 _PT = [
@@ -609,6 +617,8 @@ _PT = [
     "Código do aleatório",
     "Nada para sortear: os dois ficam.",
     "Esse código não combina com estes personagens. Confira e tente de novo.",
+    "O volume está em 0: o robô não será ouvido.",
+    "Este robô está salvo como silenciado: pode não responder.",
 ]
 
 _IT = [
@@ -730,6 +740,8 @@ _IT = [
     "Codice del casuale",
     "Niente da mescolare: restano entrambi.",
     "Questo codice non corrisponde a questi personaggi. Controllalo e riprova.",
+    "Il volume è 0: il robot non si sentirà.",
+    "Questo robot è salvato come muto: potrebbe non rispondere.",
 ]
 
 EN = {k: k for k in KEYS}
