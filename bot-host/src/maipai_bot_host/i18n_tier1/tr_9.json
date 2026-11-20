@@ -18,7 +18,7 @@
   "settings.ui.fam.unknown": "Bilinmiyor",
   "settings.ui.fam.privacy": "Sesin ve resimlerin evinde kalır. Sen açmadıkça internete hiçbir şey gitmez.",
   "settings.ui.fam.no_history": "Robot duyduklarını veya söylediklerini saklamaz. Okunacak bir geçmiş yok.",
-  "settings.ui.fam.brain_note": "İçerik düzeyleri ve çocuk modu, bu sayfaya değil bağladığın beyne aittir (çocuğun robotu için MaiPai Home).",
+  "settings.ui.fam.brain_note": "İçerik düzeyleri ve çocuk modu, bağladığın yapay zekâya aittir (çocuğun robotu için MaiPai Home), bu sayfaya değil.",
   "settings.ui.fam.recent": "Robotu yakın zamanda kim kontrol etti",
   "settings.ui.fam.recent_none": "Kimse uzaktan kumanda kullanmadı.",
   "settings.ui.pair.title": "Robot eşleştir",

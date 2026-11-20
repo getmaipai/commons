@@ -18,7 +18,7 @@
   "settings.ui.fam.unknown": "Nieznane",
   "settings.ui.fam.privacy": "Twój głos i obrazy zostają w Twoim domu. Nic nie idzie do internetu, dopóki tego nie włączysz.",
   "settings.ui.fam.no_history": "Robot nie zachowuje tego, co słyszy ani mówi. Nie ma historii do przeczytania.",
-  "settings.ui.fam.brain_note": "Poziomy treści i tryb dla dzieci należą do mózgu, który podłączasz (MaiPai Home dla robota dziecka), a nie do tej strony.",
+  "settings.ui.fam.brain_note": "Poziomy treści i tryb dziecięcy należą do AI, którą podłączasz (MaiPai Home dla robota dziecka), a nie do tej strony.",
   "settings.ui.fam.recent": "Kto ostatnio sterował robotem",
   "settings.ui.fam.recent_none": "Nikt nie używał zdalnego sterowania.",
   "settings.ui.pair.title": "Sparuj robota",

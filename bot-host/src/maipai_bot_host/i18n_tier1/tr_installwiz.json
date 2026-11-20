@@ -74,6 +74,19 @@
     "Tailscale lets your robot reach this computer when you are away. Skip it if you only use the robot at home.": "Tailscale, siz evde değilken robotunuzun bu bilgisayara ulaşmasını sağlar. Robotu yalnızca evde kullanıyorsanız atlayın.",
     "How to get a Tailscale key": "Tailscale anahtarı nasıl alınır",
     "Tailscale": "Tailscale",
-    "Robot": "Robot"
+    "Robot": "Robot",
+    "Choose your AI": "Yapay zekânı seç",
+    "No AI yet": "Henüz yapay zekâ yok",
+    "The AI you chose sets how the robot talks.": "Seçtiğin yapay zekâ robotun nasıl konuştuğunu belirler.",
+    "AI saved": "Yapay zekâ kaydedildi",
+    "It runs on this computer. This opens the AI page.": "Bu bilgisayarda çalışır. Bu, yapay zekâ sayfasını açar.",
+    "The AI settings did not answer. Restart the host, then try again, or open the AI page at /brain.": "Yapay zekâ ayarları yanıt vermedi. Ana bilgisayarı yeniden başlatıp tekrar dene ya da /brain adresindeki yapay zekâ sayfasını aç.",
+    "You are leaving the hosted AI. The saved link to the vendor is removed from this computer and the robot. What the vendor already kept stays on their side, and only they can delete it.": "Barındırılan yapay zekâdan ayrılıyorsun. Sağlayıcıyla kayıtlı bağlantı bu bilgisayardan ve robottan kaldırılır. Sağlayıcının zaten sakladıkları onda kalır ve yalnızca o silebilir.",
+    "Your AI is set: {route}": "Yapay zekân ayarlandı: {route}",
+    "Needs an AI chosen.": "Bir yapay zekâ seçilmeli.",
+    "Pick one of the ways, then press Next.": "Seçeneklerden birini seç ve İleri'ye bas.",
+    "AI": "Yapay zekâ",
+    "Set one up on this computer": "Bu bilgisayarda bir tane kur",
+    "Not ready yet. Pick one of the other ways for now.": "Henüz hazır değil. Şimdilik başka bir seçenek seç."
   }
 }

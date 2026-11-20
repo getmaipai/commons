@@ -18,7 +18,7 @@
   "settings.ui.fam.unknown": "Ukendt",
   "settings.ui.fam.privacy": "Din stemme og dine billeder bliver i dit hjem. Intet går til internettet, medmindre du slår det til.",
   "settings.ui.fam.no_history": "Robotten gemmer ikke, hvad den hører eller siger. Der er ingen historik at læse.",
-  "settings.ui.fam.brain_note": "Indholdsniveauer og børnetilstand hører til den hjerne, du forbinder (MaiPai Home til et barns robot), ikke til denne side.",
+  "settings.ui.fam.brain_note": "Indholdsniveauer og børnetilstand hører til den AI, du forbinder (MaiPai Home til et barns robot), ikke til denne side.",
   "settings.ui.fam.recent": "Hvem der har styret robotten for nylig",
   "settings.ui.fam.recent_none": "Ingen har brugt fjernstyring.",
   "settings.ui.pair.title": "Par en robot",

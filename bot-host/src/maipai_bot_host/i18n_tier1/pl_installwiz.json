@@ -74,6 +74,19 @@
     "Tailscale lets your robot reach this computer when you are away. Skip it if you only use the robot at home.": "Tailscale pozwala robotowi połączyć się z tym komputerem, gdy jesteś poza domem. Pomiń to, jeśli używasz robota tylko w domu.",
     "How to get a Tailscale key": "Jak zdobyć klucz Tailscale",
     "Tailscale": "Tailscale",
-    "Robot": "Robot"
+    "Robot": "Robot",
+    "Choose your AI": "Wybierz swoją AI",
+    "No AI yet": "Jeszcze nie ma AI",
+    "The AI you chose sets how the robot talks.": "AI, którą wybrałeś, decyduje, jak mówi robot.",
+    "AI saved": "AI zapisana",
+    "It runs on this computer. This opens the AI page.": "Działa na tym komputerze. To otwiera stronę AI.",
+    "The AI settings did not answer. Restart the host, then try again, or open the AI page at /brain.": "Ustawienia AI nie odpowiedziały. Uruchom hosta ponownie i spróbuj jeszcze raz albo otwórz stronę AI pod /brain.",
+    "You are leaving the hosted AI. The saved link to the vendor is removed from this computer and the robot. What the vendor already kept stays on their side, and only they can delete it.": "Opuszczasz hostowaną AI. Zapisane połączenie z dostawcą zostanie usunięte z tego komputera i z robota. To, co dostawca już zapisał, zostaje u niego i tylko on może to usunąć.",
+    "Your AI is set: {route}": "Twoja AI jest ustawiona: {route}",
+    "Needs an AI chosen.": "Trzeba wybrać AI.",
+    "Pick one of the ways, then press Next.": "Wybierz jedną z opcji i naciśnij Dalej.",
+    "AI": "AI",
+    "Set one up on this computer": "Skonfiguruj jedną na tym komputerze",
+    "Not ready yet. Pick one of the other ways for now.": "Jeszcze niegotowe. Na razie wybierz inną opcję."
   }
 }

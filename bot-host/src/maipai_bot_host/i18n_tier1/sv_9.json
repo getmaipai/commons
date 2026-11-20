@@ -18,7 +18,7 @@
   "settings.ui.fam.unknown": "Okänt",
   "settings.ui.fam.privacy": "Din röst och dina bilder stannar i ditt hem. Inget går till internet om du inte slår på det.",
   "settings.ui.fam.no_history": "Roboten sparar inte vad den hör eller säger. Det finns ingen historik att läsa.",
-  "settings.ui.fam.brain_note": "Innehållsnivåer och barnläge hör till den hjärna du ansluter (MaiPai Home för ett barns robot), inte till den här sidan.",
+  "settings.ui.fam.brain_note": "Innehållsnivåer och barnläge hör till AI:n du kopplar in (MaiPai Home för ett barns robot), inte till den här sidan.",
   "settings.ui.fam.recent": "Vem som styrt roboten på sistone",
   "settings.ui.fam.recent_none": "Ingen har använt fjärrstyrning.",
   "settings.ui.pair.title": "Para ihop en robot",

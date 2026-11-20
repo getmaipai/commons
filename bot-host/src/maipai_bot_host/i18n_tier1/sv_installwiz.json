@@ -74,6 +74,19 @@
     "Tailscale lets your robot reach this computer when you are away. Skip it if you only use the robot at home.": "Tailscale låter din robot nå den här datorn när du är borta. Hoppa över det om du bara använder roboten hemma.",
     "How to get a Tailscale key": "Så får du en Tailscale-nyckel",
     "Tailscale": "Tailscale",
-    "Robot": "Robot"
+    "Robot": "Robot",
+    "Choose your AI": "Välj din AI",
+    "No AI yet": "Ingen AI ännu",
+    "The AI you chose sets how the robot talks.": "AI:n du valde bestämmer hur roboten pratar.",
+    "AI saved": "AI sparad",
+    "It runs on this computer. This opens the AI page.": "Den körs på den här datorn. Det öppnar AI-sidan.",
+    "The AI settings did not answer. Restart the host, then try again, or open the AI page at /brain.": "AI-inställningarna svarade inte. Starta om värden och försök igen, eller öppna AI-sidan på /brain.",
+    "You are leaving the hosted AI. The saved link to the vendor is removed from this computer and the robot. What the vendor already kept stays on their side, and only they can delete it.": "Du lämnar den hostade AI:n. Den sparade länken till leverantören tas bort från den här datorn och roboten. Det leverantören redan har sparat stannar hos dem, och bara de kan radera det.",
+    "Your AI is set: {route}": "Din AI är inställd: {route}",
+    "Needs an AI chosen.": "En AI måste väljas.",
+    "Pick one of the ways, then press Next.": "Välj ett av alternativen och tryck på Nästa.",
+    "AI": "AI",
+    "Set one up on this computer": "Ställ in en på den här datorn",
+    "Not ready yet. Pick one of the other ways for now.": "Inte klar än. Välj ett annat alternativ tills vidare."
   }
 }

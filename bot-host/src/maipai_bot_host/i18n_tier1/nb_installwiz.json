@@ -74,6 +74,19 @@
     "Tailscale lets your robot reach this computer when you are away. Skip it if you only use the robot at home.": "Tailscale lar roboten din nå denne datamaskinen når du er borte. Hopp over hvis du bare bruker roboten hjemme.",
     "How to get a Tailscale key": "Slik får du en Tailscale-nøkkel",
     "Tailscale": "Tailscale",
-    "Robot": "Robot"
+    "Robot": "Robot",
+    "Choose your AI": "Velg KI-en din",
+    "No AI yet": "Ingen KI ennå",
+    "The AI you chose sets how the robot talks.": "KI-en du valgte bestemmer hvordan roboten snakker.",
+    "AI saved": "KI lagret",
+    "It runs on this computer. This opens the AI page.": "Den kjører på denne datamaskinen. Dette åpner KI-siden.",
+    "The AI settings did not answer. Restart the host, then try again, or open the AI page at /brain.": "KI-innstillingene svarte ikke. Start verten på nytt og prøv igjen, eller åpne KI-siden på /brain.",
+    "You are leaving the hosted AI. The saved link to the vendor is removed from this computer and the robot. What the vendor already kept stays on their side, and only they can delete it.": "Du forlater den driftede KI-en. Den lagrede koblingen til leverandøren fjernes fra denne datamaskinen og roboten. Det leverandøren allerede har lagret, blir hos dem, og bare de kan slette det.",
+    "Your AI is set: {route}": "KI-en din er satt: {route}",
+    "Needs an AI chosen.": "Du må velge en KI.",
+    "Pick one of the ways, then press Next.": "Velg ett av alternativene og trykk Neste.",
+    "AI": "KI",
+    "Set one up on this computer": "Sett opp en på denne datamaskinen",
+    "Not ready yet. Pick one of the other ways for now.": "Ikke klar ennå. Velg et annet alternativ for nå."
   }
 }

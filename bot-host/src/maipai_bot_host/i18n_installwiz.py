@@ -81,6 +81,19 @@ KEYS = [
     "How to get a Tailscale key",
     "Tailscale",
     "Robot",
+    "Choose your AI",
+    "No AI yet",
+    "The AI you chose sets how the robot talks.",
+    "AI saved",
+    "It runs on this computer. This opens the AI page.",
+    "The AI settings did not answer. Restart the host, then try again, or open the AI page at /brain.",
+    "You are leaving the hosted AI. The saved link to the vendor is removed from this computer and the robot. What the vendor already kept stays on their side, and only they can delete it.",
+    "Your AI is set: {route}",
+    "Needs an AI chosen.",
+    "Pick one of the ways, then press Next.",
+    "AI",
+    "Set one up on this computer",
+    "Not ready yet. Pick one of the other ways for now.",
 ]
 
 _ES = [
@@ -158,6 +171,19 @@ _ES = [
     "Cómo obtener una clave de Tailscale",
     "Tailscale",
     "Robot",
+    "Elige tu IA",
+    "Aún no hay IA",
+    "La IA que elegiste define cómo habla el robot.",
+    "IA guardada",
+    "Se ejecuta en esta computadora. Esto abre la página de IA.",
+    "Los ajustes de IA no respondieron. Reinicia el host y vuelve a intentarlo, o abre la página de IA en /brain.",
+    "Vas a dejar la IA alojada. El enlace guardado con el proveedor se elimina de esta computadora y del robot. Lo que el proveedor ya guardó queda de su lado, y solo él puede borrarlo.",
+    "Tu IA está lista: {route}",
+    "Falta elegir una IA.",
+    "Elige una de las opciones y pulsa Siguiente.",
+    "IA",
+    "Configurar una en esta computadora",
+    "Todavía no está lista. Por ahora elige otra opción.",
 ]
 
 _FR = [
@@ -235,6 +261,19 @@ _FR = [
     "Comment obtenir une clé Tailscale",
     "Tailscale",
     "Robot",
+    "Choisissez votre IA",
+    "Pas encore d'IA",
+    "L'IA que vous avez choisie détermine la façon dont le robot parle.",
+    "IA enregistrée",
+    "Elle fonctionne sur cet ordinateur. Cela ouvre la page IA.",
+    "Les réglages de l'IA n'ont pas répondu. Redémarrez l'hôte puis réessayez, ou ouvrez la page IA sur /brain.",
+    "Vous quittez l'IA hébergée. Le lien enregistré avec le fournisseur est supprimé de cet ordinateur et du robot. Ce que le fournisseur a déjà conservé reste chez lui, et lui seul peut le supprimer.",
+    "Votre IA est réglée : {route}",
+    "Il faut choisir une IA.",
+    "Choisissez une option, puis appuyez sur Suivant.",
+    "IA",
+    "En installer une sur cet ordinateur",
+    "Pas encore disponible. Choisissez une autre option pour le moment.",
 ]
 
 _DE = [
@@ -312,6 +351,19 @@ _DE = [
     "So bekommen Sie einen Tailscale-Schlüssel",
     "Tailscale",
     "Roboter",
+    "Wählen Sie Ihre KI",
+    "Noch keine KI",
+    "Die gewählte KI bestimmt, wie der Roboter spricht.",
+    "KI gespeichert",
+    "Sie läuft auf diesem Computer. Das öffnet die KI-Seite.",
+    "Die KI-Einstellungen haben nicht geantwortet. Starten Sie den Host neu und versuchen Sie es erneut, oder öffnen Sie die KI-Seite unter /brain.",
+    "Sie verlassen die gehostete KI. Der gespeicherte Link zum Anbieter wird von diesem Computer und vom Roboter entfernt. Was der Anbieter schon gespeichert hat, bleibt bei ihm, und nur er kann es löschen.",
+    "Ihre KI ist eingerichtet: {route}",
+    "Es muss eine KI gewählt werden.",
+    "Wählen Sie eine Möglichkeit und tippen Sie auf Weiter.",
+    "KI",
+    "Eine auf diesem Computer einrichten",
+    "Noch nicht verfügbar. Wählen Sie vorerst eine andere Möglichkeit.",
 ]
 
 _PT = [
@@ -389,6 +441,19 @@ _PT = [
     "Como obter uma chave do Tailscale",
     "Tailscale",
     "Robô",
+    "Escolha sua IA",
+    "Ainda sem IA",
+    "A IA que você escolheu define como o robô fala.",
+    "IA salva",
+    "Ela roda neste computador. Isso abre a página de IA.",
+    "As configurações de IA não responderam. Reinicie o host e tente de novo, ou abra a página de IA em /brain.",
+    "Você vai deixar a IA hospedada. O link salvo com o fornecedor é removido deste computador e do robô. O que o fornecedor já guardou fica com ele, e só ele pode apagar.",
+    "Sua IA está definida: {route}",
+    "É preciso escolher uma IA.",
+    "Escolha uma das opções e toque em Avançar.",
+    "IA",
+    "Configurar uma neste computador",
+    "Ainda não está pronta. Por enquanto, escolha outra opção.",
 ]
 
 _IT = [
@@ -466,6 +531,19 @@ _IT = [
     "Come ottenere una chiave Tailscale",
     "Tailscale",
     "Robot",
+    "Scegli la tua IA",
+    "Ancora nessuna IA",
+    "L'IA che hai scelto decide come parla il robot.",
+    "IA salvata",
+    "Funziona su questo computer. Si apre la pagina IA.",
+    "Le impostazioni dell'IA non hanno risposto. Riavvia l'host e riprova, oppure apri la pagina IA su /brain.",
+    "Stai lasciando l'IA ospitata. Il collegamento salvato con il fornitore viene rimosso da questo computer e dal robot. Ciò che il fornitore ha già conservato resta da lui, e solo lui può cancellarlo.",
+    "La tua IA è impostata: {route}",
+    "Serve scegliere un'IA.",
+    "Scegli una delle opzioni, poi premi Avanti.",
+    "IA",
+    "Configurane una su questo computer",
+    "Non ancora disponibile. Per ora scegli un'altra opzione.",
 ]
 
 EN = {k: k for k in KEYS}

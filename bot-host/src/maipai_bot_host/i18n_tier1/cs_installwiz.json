@@ -74,6 +74,19 @@
     "Tailscale lets your robot reach this computer when you are away. Skip it if you only use the robot at home.": "Tailscale umožní robotovi připojit se k tomuto počítači, když jste pryč. Přeskočte to, pokud robota používáte jen doma.",
     "How to get a Tailscale key": "Jak získat klíč Tailscale",
     "Tailscale": "Tailscale",
-    "Robot": "Robot"
+    "Robot": "Robot",
+    "Choose your AI": "Vyberte svou AI",
+    "No AI yet": "Zatím žádná AI",
+    "The AI you chose sets how the robot talks.": "AI, kterou jste vybrali, určuje, jak robot mluví.",
+    "AI saved": "AI uložena",
+    "It runs on this computer. This opens the AI page.": "Běží na tomto počítači. Otevře se stránka AI.",
+    "The AI settings did not answer. Restart the host, then try again, or open the AI page at /brain.": "Nastavení AI neodpovědělo. Restartujte hostitele a zkuste to znovu, nebo otevřete stránku AI na /brain.",
+    "You are leaving the hosted AI. The saved link to the vendor is removed from this computer and the robot. What the vendor already kept stays on their side, and only they can delete it.": "Opouštíte hostovanou AI. Uložený odkaz na poskytovatele se odstraní z tohoto počítače i z robota. Co poskytovatel už uložil, zůstává u něj a smazat to může jen on.",
+    "Your AI is set: {route}": "Vaše AI je nastavena: {route}",
+    "Needs an AI chosen.": "Je potřeba vybrat AI.",
+    "Pick one of the ways, then press Next.": "Vyberte jednu možnost a stiskněte Další.",
+    "AI": "AI",
+    "Set one up on this computer": "Nastavit jednu na tomto počítači",
+    "Not ready yet. Pick one of the other ways for now.": "Zatím není připravena. Zatím vyberte jinou možnost."
   }
 }

@@ -18,7 +18,7 @@
   "settings.ui.fam.unknown": "Neznámé",
   "settings.ui.fam.privacy": "Tvůj hlas a obrázky zůstávají ve tvém domově. Nic nejde na internet, dokud to nezapneš.",
   "settings.ui.fam.no_history": "Robot si nepamatuje, co slyší ani co říká. Není tu žádná historie ke čtení.",
-  "settings.ui.fam.brain_note": "Úrovně obsahu a dětský režim patří k mozku, který připojíš (MaiPai Home pro dětského robota), ne k této stránce.",
+  "settings.ui.fam.brain_note": "Úrovně obsahu a dětský režim patří k AI, kterou připojíte (MaiPai Home pro robota dítěte), ne k této stránce.",
   "settings.ui.fam.recent": "Kdo robota nedávno ovládal",
   "settings.ui.fam.recent_none": "Dálkové ovládání nikdo nepoužil.",
   "settings.ui.pair.title": "Spárovat robota",
