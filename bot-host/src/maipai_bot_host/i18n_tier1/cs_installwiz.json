@@ -91,6 +91,23 @@
     "Looking for your robot on the cable...": "Hledám vašeho robota na kabelu...",
     "Ready: your robot is on the cable": "Připraveno: váš robot je na kabelu",
     "Ready: {name} is on the cable": "Připraveno: {name} je na kabelu",
-    "No robot on the cable": "Žádný robot na kabelu"
+    "No robot on the cable": "Žádný robot na kabelu",
+    "A small AI that runs on this computer. You pick its size and press Download.": "Malá AI, která běží na tomto počítači. Vyberete velikost a stisknete Stáhnout.",
+    "An AI on this computer": "AI na tomto počítači",
+    "Pick the size. Nothing is downloaded until you press the button.": "Vyberte velikost. Nic se nestáhne, dokud nestisknete tlačítko.",
+    "Small": "Malá",
+    "Better": "Lepší",
+    "Answers soonest, with plainer replies.": "Odpovídá nejrychleji, jednodušeji.",
+    "Noticeably better replies, a little slower.": "Znatelně lepší odpovědi, o něco pomalejší.",
+    "{download} to download, {memory} of memory while it runs": "{download} ke stažení, {memory} paměti za běhu",
+    "Suggested for this computer": "Doporučeno pro tento počítač",
+    "Downloads from {sites}. Nothing else is contacted.": "Stahuje se z {sites}. Nic dalšího se nekontaktuje.",
+    "Download {size}": "Stáhnout {size}",
+    "The AI is ready on this computer.": "AI je na tomto počítači připravená.",
+    "You can remove it later on the AI page.": "Později ji můžete odebrat na stránce AI.",
+    "Download the AI first, or go back and pick another way.": "Nejdřív stáhněte AI, nebo se vraťte a vyberte jiný způsob.",
+    "On this computer": "Na tomto počítači",
+    "This computer cannot run an AI itself. Pick another way.": "Tento počítač neumí AI spustit sám. Vyberte jiný způsob.",
+    "Download": "Stáhnout"
   }
 }

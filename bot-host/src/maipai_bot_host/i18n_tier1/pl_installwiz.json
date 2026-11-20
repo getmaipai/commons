@@ -91,6 +91,23 @@
     "Looking for your robot on the cable...": "Szukam robota na kablu...",
     "Ready: your robot is on the cable": "Gotowe: Twój robot jest na kablu",
     "Ready: {name} is on the cable": "Gotowe: {name} jest na kablu",
-    "No robot on the cable": "Brak robota na kablu"
+    "No robot on the cable": "Brak robota na kablu",
+    "A small AI that runs on this computer. You pick its size and press Download.": "Mała AI, która działa na tym komputerze. Wybierasz rozmiar i naciskasz Pobierz.",
+    "An AI on this computer": "AI na tym komputerze",
+    "Pick the size. Nothing is downloaded until you press the button.": "Wybierz rozmiar. Nic nie zostanie pobrane, dopóki nie naciśniesz przycisku.",
+    "Small": "Mała",
+    "Better": "Lepsza",
+    "Answers soonest, with plainer replies.": "Odpowiada najszybciej, prostszymi odpowiedziami.",
+    "Noticeably better replies, a little slower.": "Wyraźnie lepsze odpowiedzi, trochę wolniejsza.",
+    "{download} to download, {memory} of memory while it runs": "{download} do pobrania, {memory} pamięci podczas działania",
+    "Suggested for this computer": "Zalecana dla tego komputera",
+    "Downloads from {sites}. Nothing else is contacted.": "Pobiera z {sites}. Nic więcej nie jest kontaktowane.",
+    "Download {size}": "Pobierz {size}",
+    "The AI is ready on this computer.": "AI jest gotowa na tym komputerze.",
+    "You can remove it later on the AI page.": "Możesz ją później usunąć na stronie AI.",
+    "Download the AI first, or go back and pick another way.": "Najpierw pobierz AI albo wróć i wybierz inny sposób.",
+    "On this computer": "Na tym komputerze",
+    "This computer cannot run an AI itself. Pick another way.": "Ten komputer nie uruchomi AI sam. Wybierz inny sposób.",
+    "Download": "Pobierz"
   }
 }

@@ -91,6 +91,23 @@
     "Looking for your robot on the cable...": "Leder efter din robot på kablet...",
     "Ready: your robot is on the cable": "Klar: din robot sidder på kablet",
     "Ready: {name} is on the cable": "Klar: {name} sidder på kablet",
-    "No robot on the cable": "Ingen robot på kablet"
+    "No robot on the cable": "Ingen robot på kablet",
+    "A small AI that runs on this computer. You pick its size and press Download.": "En lille AI, der kører på denne computer. Du vælger størrelsen og trykker Download.",
+    "An AI on this computer": "En AI på denne computer",
+    "Pick the size. Nothing is downloaded until you press the button.": "Vælg størrelsen. Der downloades intet, før du trykker på knappen.",
+    "Small": "Lille",
+    "Better": "Bedre",
+    "Answers soonest, with plainer replies.": "Svarer hurtigst, med enklere svar.",
+    "Noticeably better replies, a little slower.": "Mærkbart bedre svar, lidt langsommere.",
+    "{download} to download, {memory} of memory while it runs": "{download} at downloade, {memory} hukommelse mens den kører",
+    "Suggested for this computer": "Foreslået til denne computer",
+    "Downloads from {sites}. Nothing else is contacted.": "Hentes fra {sites}. Intet andet kontaktes.",
+    "Download {size}": "Download {size}",
+    "The AI is ready on this computer.": "AI'en er klar på denne computer.",
+    "You can remove it later on the AI page.": "Du kan fjerne den senere på AI-siden.",
+    "Download the AI first, or go back and pick another way.": "Download AI'en først, eller gå tilbage og vælg en anden måde.",
+    "On this computer": "På denne computer",
+    "This computer cannot run an AI itself. Pick another way.": "Denne computer kan ikke selv køre en AI. Vælg en anden måde.",
+    "Download": "Download"
   }
 }

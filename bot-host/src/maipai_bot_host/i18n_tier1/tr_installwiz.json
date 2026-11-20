@@ -91,6 +91,23 @@
     "Looking for your robot on the cable...": "Robotun kabloda aranıyor...",
     "Ready: your robot is on the cable": "Hazır: robotun kabloda",
     "Ready: {name} is on the cable": "Hazır: {name} kabloda",
-    "No robot on the cable": "Kabloda robot yok"
+    "No robot on the cable": "Kabloda robot yok",
+    "A small AI that runs on this computer. You pick its size and press Download.": "Bu bilgisayarda çalışan küçük bir yapay zekâ. Boyutu seçersin ve İndir'e basarsın.",
+    "An AI on this computer": "Bu bilgisayarda bir yapay zekâ",
+    "Pick the size. Nothing is downloaded until you press the button.": "Boyutu seç. Düğmeye basana kadar hiçbir şey indirilmez.",
+    "Small": "Küçük",
+    "Better": "Daha iyi",
+    "Answers soonest, with plainer replies.": "En çabuk yanıt verir, daha sade cevaplarla.",
+    "Noticeably better replies, a little slower.": "Belirgin biçimde daha iyi cevaplar, biraz daha yavaş.",
+    "{download} to download, {memory} of memory while it runs": "{download} indirme, çalışırken {memory} bellek",
+    "Suggested for this computer": "Bu bilgisayar için önerilir",
+    "Downloads from {sites}. Nothing else is contacted.": "{sites} adreslerinden indirilir. Başka hiçbir yere bağlanılmaz.",
+    "Download {size}": "{size} indir",
+    "The AI is ready on this computer.": "Yapay zekâ bu bilgisayarda hazır.",
+    "You can remove it later on the AI page.": "İstersen sonra yapay zekâ sayfasından kaldırabilirsin.",
+    "Download the AI first, or go back and pick another way.": "Önce yapay zekâyı indir ya da geri dönüp başka bir yol seç.",
+    "On this computer": "Bu bilgisayarda",
+    "This computer cannot run an AI itself. Pick another way.": "Bu bilgisayar kendi başına bir yapay zekâ çalıştıramaz. Başka bir yol seç.",
+    "Download": "İndir"
   }
 }
