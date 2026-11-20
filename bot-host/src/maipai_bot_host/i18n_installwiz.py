@@ -74,6 +74,7 @@ KEYS = [
     "Choose a network first",
     "Choose your Wi-Fi network to continue.",
     "Type the Wi-Fi password to continue.",
+    "Full color",
 ]
 
 _ES = [
@@ -144,6 +145,7 @@ _ES = [
     "Elige una red primero",
     "Elige tu red Wi-Fi para continuar.",
     "Escribe la contraseña del Wi-Fi para continuar.",
+    "Todos los colores",
 ]
 
 _FR = [
@@ -214,6 +216,7 @@ _FR = [
     "Choisissez d'abord un réseau",
     "Choisissez votre réseau Wi-Fi pour continuer.",
     "Saisissez le mot de passe Wi-Fi pour continuer.",
+    "Toutes les couleurs",
 ]
 
 _DE = [
@@ -284,6 +287,7 @@ _DE = [
     "Wählen Sie zuerst ein Netzwerk",
     "Wählen Sie Ihr WLAN-Netzwerk, um fortzufahren.",
     "Geben Sie das WLAN-Passwort ein, um fortzufahren.",
+    "Alle Farben",
 ]
 
 _PT = [
@@ -354,6 +358,7 @@ _PT = [
     "Escolha uma rede primeiro",
     "Escolha sua rede Wi-Fi para continuar.",
     "Digite a senha do Wi-Fi para continuar.",
+    "Todas as cores",
 ]
 
 _IT = [
@@ -424,6 +429,7 @@ _IT = [
     "Scegli prima una rete",
     "Scegli la tua rete Wi-Fi per continuare.",
     "Digita la password del Wi-Fi per continuare.",
+    "Tutti i colori",
 ]
 
 EN = {k: k for k in KEYS}
