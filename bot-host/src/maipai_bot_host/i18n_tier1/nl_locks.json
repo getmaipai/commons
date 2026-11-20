@@ -1,0 +1,20 @@
+{
+  "lang": "nl",
+  "strings": {
+    "How to turn it on": "Zo zet je het aan",
+    "In robot.toml, set enabled = true under [packages.{name}]. Then restart the host.": "Zet in robot.toml enabled = true onder [packages.{name}]. Start daarna de host opnieuw.",
+    "Install a pack, style or game": "Een pakket, stijl of spel installeren",
+    "Make a wake word": "Maak een wekwoord",
+    "Needs Wi-Fi joined on the robot.": "Vereist dat wifi op de robot is verbonden.",
+    "Needs a brain chosen.": "Vereist dat er een brein is gekozen.",
+    "Needs a firmware update with a time source.": "Vereist een firmware-update met een tijdbron.",
+    "Needs a firmware update with the style reader.": "Vereist een firmware-update met de stijllezer.",
+    "Needs a trained wake model.": "Vereist een getraind wekwoordmodel.",
+    "Needs the interpreter package switched on.": "Vereist dat het tolkpakket aan staat.",
+    "Needs the language coach package switched on.": "Vereist dat het taalcoachpakket aan staat.",
+    "Needs the robot adopted. Plug it in with the USB cable.": "Vereist dat de robot is overgenomen. Sluit hem aan met de USB-kabel.",
+    "Needs the wake word package switched on.": "Vereist dat het wekwoordpakket aan staat.",
+    "Show me how": "Laat me zien hoe",
+    "Use a face style": "Een gezichtsstijl gebruiken"
+  }
+}
