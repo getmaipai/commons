@@ -9,6 +9,14 @@
     "Not paired with a key yet. This is needed for signed links and Away from home.": "Nog niet gekoppeld met een sleutel. Dit is nodig voor ondertekende links en Weg van huis.",
     "Look: {look} {label}": "Look: {look} {label}",
     "style": "stijl",
-    "character": "personage"
+    "character": "personage",
+    "Muted: the robot does not listen.": "Gedempt: de robot luistert niet.",
+    "(muted on the robot's face)": "(gedempt op het gezicht van de robot)",
+    "(muted from the dashboard)": "(gedempt via het dashboard)",
+    "Unmute": "Microfoon aanzetten",
+    "Volume is 0: the robot will not be heard.": "Volume is 0: de robot is niet te horen.",
+    "Raise": "Verhogen",
+    "Tap the robot's face to mute or unmute.": "Tik op het gezicht van de robot om de microfoon te dempen of aan te zetten.",
+    "Turn the microphone on? The robot will listen again.": "De microfoon aanzetten? De robot gaat weer luisteren."
   }
 }

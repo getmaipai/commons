@@ -9,6 +9,14 @@
     "Not paired with a key yet. This is needed for signed links and Away from home.": "Ikke paret med en nøkkel ennå. Trengs for signerte lenker og Borte fra hjemmet.",
     "Look: {look} {label}": "Utseende: {look} {label}",
     "style": "stil",
-    "character": "figur"
+    "character": "figur",
+    "Muted: the robot does not listen.": "Dempet: Roboten lytter ikke.",
+    "(muted on the robot's face)": "(dempet på robotens ansikt)",
+    "(muted from the dashboard)": "(dempet fra kontrollpanelet)",
+    "Unmute": "Slå på mikrofonen",
+    "Volume is 0: the robot will not be heard.": "Volumet er 0: Roboten kan ikke høres.",
+    "Raise": "Skru opp",
+    "Tap the robot's face to mute or unmute.": "Trykk på robotens ansikt for å dempe eller slå på mikrofonen.",
+    "Turn the microphone on? The robot will listen again.": "Slå på mikrofonen? Roboten vil lytte igjen."
   }
 }

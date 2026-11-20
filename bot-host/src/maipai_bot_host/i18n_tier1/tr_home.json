@@ -9,6 +9,14 @@
     "Not paired with a key yet. This is needed for signed links and Away from home.": "Henüz bir anahtarla eşleştirilmedi. İmzalı bağlantılar ve Evden uzakta için gerekli.",
     "Look: {look} {label}": "Görünüm: {look} {label}",
     "style": "stil",
-    "character": "karakter"
+    "character": "karakter",
+    "Muted: the robot does not listen.": "Sessiz: Robot dinlemiyor.",
+    "(muted on the robot's face)": "(robotun yüzünden sessize alındı)",
+    "(muted from the dashboard)": "(kontrol panelinden sessize alındı)",
+    "Unmute": "Mikrofonu aç",
+    "Volume is 0: the robot will not be heard.": "Ses düzeyi 0: Robot duyulmayacak.",
+    "Raise": "Yükselt",
+    "Tap the robot's face to mute or unmute.": "Mikrofonu açıp kapatmak için robotun yüzüne dokunun.",
+    "Turn the microphone on? The robot will listen again.": "Mikrofon açılsın mı? Robot yeniden dinleyecek."
   }
 }

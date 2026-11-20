@@ -9,6 +9,14 @@
     "Not paired with a key yet. This is needed for signed links and Away from home.": "Zatím nespárováno klíčem. Je to potřeba pro podepsané odkazy a Mimo domov.",
     "Look: {look} {label}": "Vzhled: {look} {label}",
     "style": "vzhled",
-    "character": "postava"
+    "character": "postava",
+    "Muted: the robot does not listen.": "Ztlumeno: robot neposlouchá.",
+    "(muted on the robot's face)": "(ztlumeno na tváři robota)",
+    "(muted from the dashboard)": "(ztlumeno na panelu)",
+    "Unmute": "Zapnout mikrofon",
+    "Volume is 0: the robot will not be heard.": "Hlasitost je 0: robot nebude slyšet.",
+    "Raise": "Zvýšit",
+    "Tap the robot's face to mute or unmute.": "Klepnutím na tvář robota zapnete nebo vypnete mikrofon.",
+    "Turn the microphone on? The robot will listen again.": "Zapnout mikrofon? Robot bude znovu poslouchat."
   }
 }

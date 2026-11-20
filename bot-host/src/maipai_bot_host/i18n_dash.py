@@ -299,6 +299,14 @@ EN = {
     'Look: {look} {label}': 'Look: {look} {label}',
     'style': 'style',
     'character': 'character',
+    'Muted: the robot does not listen.': 'Muted: the robot does not listen.',
+    "(muted on the robot's face)": "(muted on the robot's face)",
+    '(muted from the dashboard)': '(muted from the dashboard)',
+    'Unmute': 'Unmute',
+    'Volume is 0: the robot will not be heard.': 'Volume is 0: the robot will not be heard.',
+    'Raise': 'Raise',
+    "Tap the robot's face to mute or unmute.": "Tap the robot's face to mute or unmute.",
+    'Turn the microphone on? The robot will listen again.': 'Turn the microphone on? The robot will listen again.',
 }
 
 ES = {
@@ -596,6 +604,14 @@ ES = {
     'Look: {look} {label}': 'Aspecto: {look} {label}',
     'style': 'estilo',
     'character': 'personaje',
+    'Muted: the robot does not listen.': 'Silenciado: el robot no escucha.',
+    "(muted on the robot's face)": '(silenciado en la cara del robot)',
+    '(muted from the dashboard)': '(silenciado desde el panel)',
+    'Unmute': 'Activar micrófono',
+    'Volume is 0: the robot will not be heard.': 'El volumen está en 0: no se oirá al robot.',
+    'Raise': 'Subir',
+    "Tap the robot's face to mute or unmute.": 'Toca la cara del robot para silenciarlo o activar el micrófono.',
+    'Turn the microphone on? The robot will listen again.': '¿Activar el micrófono? El robot volverá a escuchar.',
 }
 
 FR = {
@@ -893,6 +909,14 @@ FR = {
     'Look: {look} {label}': 'Apparence : {look} {label}',
     'style': 'style',
     'character': 'personnage',
+    'Muted: the robot does not listen.': 'Micro coupé : le robot n’écoute pas.',
+    "(muted on the robot's face)": '(micro coupé sur le visage du robot)',
+    '(muted from the dashboard)': '(micro coupé depuis le tableau de bord)',
+    'Unmute': 'Activer le micro',
+    'Volume is 0: the robot will not be heard.': 'Le volume est à 0 : le robot ne sera pas audible.',
+    'Raise': 'Augmenter',
+    "Tap the robot's face to mute or unmute.": 'Touchez le visage du robot pour couper ou activer le micro.',
+    'Turn the microphone on? The robot will listen again.': 'Activer le microphone ? Le robot écoutera de nouveau.',
 }
 
 DE = {
@@ -1190,6 +1214,14 @@ DE = {
     'Look: {look} {label}': 'Aussehen: {look} {label}',
     'style': 'Stil',
     'character': 'Charakter',
+    'Muted: the robot does not listen.': 'Stummgeschaltet: Der Roboter hört nicht zu.',
+    "(muted on the robot's face)": '(am Gesicht des Roboters stummgeschaltet)',
+    '(muted from the dashboard)': '(im Dashboard stummgeschaltet)',
+    'Unmute': 'Mikrofon einschalten',
+    'Volume is 0: the robot will not be heard.': 'Lautstärke ist 0: Der Roboter ist nicht zu hören.',
+    'Raise': 'Erhöhen',
+    "Tap the robot's face to mute or unmute.": 'Tippe auf das Gesicht des Roboters, um das Mikrofon ein- oder auszuschalten.',
+    'Turn the microphone on? The robot will listen again.': 'Mikrofon einschalten? Der Roboter hört dann wieder zu.',
 }
 
 PT = {
@@ -1487,6 +1519,14 @@ PT = {
     'Look: {look} {label}': 'Visual: {look} {label}',
     'style': 'estilo',
     'character': 'personagem',
+    'Muted: the robot does not listen.': 'Microfone desligado: o robô não escuta.',
+    "(muted on the robot's face)": '(silenciado no rosto do robô)',
+    '(muted from the dashboard)': '(silenciado no painel)',
+    'Unmute': 'Ativar microfone',
+    'Volume is 0: the robot will not be heard.': 'O volume está em 0: o robô não será ouvido.',
+    'Raise': 'Aumentar',
+    "Tap the robot's face to mute or unmute.": 'Toque no rosto do robô para desligar ou ativar o microfone.',
+    'Turn the microphone on? The robot will listen again.': 'Ativar o microfone? O robô voltará a escutar.',
 }
 
 IT = {
@@ -1784,6 +1824,14 @@ IT = {
     'Look: {look} {label}': 'Aspetto: {look} {label}',
     'style': 'stile',
     'character': 'personaggio',
+    'Muted: the robot does not listen.': 'Microfono disattivato: il robot non ascolta.',
+    "(muted on the robot's face)": '(disattivato dal viso del robot)',
+    '(muted from the dashboard)': '(disattivato dalla dashboard)',
+    'Unmute': 'Attiva microfono',
+    'Volume is 0: the robot will not be heard.': 'Il volume è 0: non sentirai il robot.',
+    'Raise': 'Alza',
+    "Tap the robot's face to mute or unmute.": 'Tocca il viso del robot per disattivare o attivare il microfono.',
+    'Turn the microphone on? The robot will listen again.': 'Attivare il microfono? Il robot tornerà ad ascoltare.',
 }
 
 CATALOGS: dict[str, dict[str, str]] = {"en": EN, "es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}
