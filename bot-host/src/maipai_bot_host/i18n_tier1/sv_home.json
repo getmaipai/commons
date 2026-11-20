@@ -6,6 +6,9 @@
     "Previously seen": "Sedda tidigare",
     "Details": "Detaljer",
     "Set up another robot": "Konfigurera en robot till",
-    "Not paired with a key yet. This is needed for signed links and Away from home.": "Inte ihopparad med en nyckel än. Behövs för signerade länkar och Borta från hemmet."
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Inte ihopparad med en nyckel än. Behövs för signerade länkar och Borta från hemmet.",
+    "Look: {look} {label}": "Utseende: {look} {label}",
+    "style": "stil",
+    "character": "figur"
   }
 }

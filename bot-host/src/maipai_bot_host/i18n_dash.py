@@ -296,6 +296,9 @@ EN = {
     "Details": "Details",
     "Set up another robot": "Set up another robot",
     "Not paired with a key yet. This is needed for signed links and Away from home.": "Not paired with a key yet. This is needed for signed links and Away from home.",
+    'Look: {look} {label}': 'Look: {look} {label}',
+    'style': 'style',
+    'character': 'character',
 }
 
 ES = {
@@ -590,6 +593,9 @@ ES = {
     "Details": "Detalles",
     "Set up another robot": "Configurar otro robot",
     "Not paired with a key yet. This is needed for signed links and Away from home.": "Aún sin emparejar con una clave. Se necesita para los enlaces firmados y Fuera de casa.",
+    'Look: {look} {label}': 'Aspecto: {look} {label}',
+    'style': 'estilo',
+    'character': 'personaje',
 }
 
 FR = {
@@ -884,6 +890,9 @@ FR = {
     "Details": "Détails",
     "Set up another robot": "Configurer un autre robot",
     "Not paired with a key yet. This is needed for signed links and Away from home.": "Pas encore associé avec une clé. Nécessaire pour les liens signés et Hors de la maison.",
+    'Look: {look} {label}': 'Apparence : {look} {label}',
+    'style': 'style',
+    'character': 'personnage',
 }
 
 DE = {
@@ -1178,6 +1187,9 @@ DE = {
     "Details": "Details",
     "Set up another robot": "Weiteren Roboter einrichten",
     "Not paired with a key yet. This is needed for signed links and Away from home.": "Noch nicht mit einem Schlüssel gekoppelt. Nötig für signierte Links und Außer Haus.",
+    'Look: {look} {label}': 'Aussehen: {look} {label}',
+    'style': 'Stil',
+    'character': 'Charakter',
 }
 
 PT = {
@@ -1472,6 +1484,9 @@ PT = {
     "Details": "Detalhes",
     "Set up another robot": "Configurar outro robô",
     "Not paired with a key yet. This is needed for signed links and Away from home.": "Ainda não pareado com uma chave. Necessário para links assinados e Fora de casa.",
+    'Look: {look} {label}': 'Visual: {look} {label}',
+    'style': 'estilo',
+    'character': 'personagem',
 }
 
 IT = {
@@ -1766,6 +1781,9 @@ IT = {
     "Details": "Dettagli",
     "Set up another robot": "Configura un altro robot",
     "Not paired with a key yet. This is needed for signed links and Away from home.": "Non ancora abbinato con una chiave. Serve per i link firmati e Fuori casa.",
+    'Look: {look} {label}': 'Aspetto: {look} {label}',
+    'style': 'stile',
+    'character': 'personaggio',
 }
 
 CATALOGS: dict[str, dict[str, str]] = {"en": EN, "es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}

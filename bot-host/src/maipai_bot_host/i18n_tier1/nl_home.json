@@ -6,6 +6,9 @@
     "Previously seen": "Eerder gezien",
     "Details": "Details",
     "Set up another robot": "Nog een robot instellen",
-    "Not paired with a key yet. This is needed for signed links and Away from home.": "Nog niet gekoppeld met een sleutel. Dit is nodig voor ondertekende links en Weg van huis."
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Nog niet gekoppeld met een sleutel. Dit is nodig voor ondertekende links en Weg van huis.",
+    "Look: {look} {label}": "Look: {look} {label}",
+    "style": "stijl",
+    "character": "personage"
   }
 }

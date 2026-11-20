@@ -6,6 +6,9 @@
     "Previously seen": "Sett før",
     "Details": "Detaljer",
     "Set up another robot": "Sett opp en robot til",
-    "Not paired with a key yet. This is needed for signed links and Away from home.": "Ikke paret med en nøkkel ennå. Trengs for signerte lenker og Borte fra hjemmet."
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Ikke paret med en nøkkel ennå. Trengs for signerte lenker og Borte fra hjemmet.",
+    "Look: {look} {label}": "Utseende: {look} {label}",
+    "style": "stil",
+    "character": "figur"
   }
 }

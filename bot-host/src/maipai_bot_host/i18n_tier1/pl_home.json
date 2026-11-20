@@ -6,6 +6,9 @@
     "Previously seen": "Widziane wcześniej",
     "Details": "Szczegóły",
     "Set up another robot": "Skonfiguruj kolejnego robota",
-    "Not paired with a key yet. This is needed for signed links and Away from home.": "Jeszcze nie sparowano kluczem. Jest potrzebne do podpisanych linków i trybu Poza domem."
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Jeszcze nie sparowano kluczem. Jest potrzebne do podpisanych linków i trybu Poza domem.",
+    "Look: {look} {label}": "Wygląd: {look} {label}",
+    "style": "styl",
+    "character": "postać"
   }
 }
