@@ -8,6 +8,8 @@
     "Check this screen, then try again.": "Tjek denne skærm og prøv igen.",
     "Saved:": "Gemt:",
     "Nothing changed.": "Intet blev ændret.",
+    "Paired": "Parret",
+    "Nothing was changed.": "Intet blev ændret.",
     "Canceled. Saved so far:": "Annulleret. Gemt indtil nu:",
     "Canceled. Nothing was saved.": "Annulleret. Intet blev gemt.",
     "Send a Tailscale key to the robot so it can reach you away from home.": "Send en Tailscale-nøgle til robotten, så du kan bruge den væk hjemmefra.",

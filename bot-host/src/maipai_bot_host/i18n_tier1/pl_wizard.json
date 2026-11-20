@@ -8,6 +8,8 @@
     "Check this screen, then try again.": "Sprawdź ten ekran i spróbuj ponownie.",
     "Saved:": "Zapisano:",
     "Nothing changed.": "Nic się nie zmieniło.",
+    "Paired": "Sparowano",
+    "Nothing was changed.": "Nic nie zostało zmienione.",
     "Canceled. Saved so far:": "Anulowano. Dotąd zapisano:",
     "Canceled. Nothing was saved.": "Anulowano. Nic nie zapisano.",
     "Send a Tailscale key to the robot so it can reach you away from home.": "Wyślij klucz Tailscale do robota, aby używać go poza domem.",

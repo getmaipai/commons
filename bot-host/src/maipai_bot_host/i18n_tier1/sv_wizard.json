@@ -8,6 +8,8 @@
     "Check this screen, then try again.": "Kontrollera den här skärmen och försök igen.",
     "Saved:": "Sparat:",
     "Nothing changed.": "Inget ändrades.",
+    "Paired": "Ihopparad",
+    "Nothing was changed.": "Inget ändrades.",
     "Canceled. Saved so far:": "Avbrutet. Sparat hittills:",
     "Canceled. Nothing was saved.": "Avbrutet. Inget sparades.",
     "Send a Tailscale key to the robot so it can reach you away from home.": "Skicka en Tailscale-nyckel till roboten så att du kan använda den borta.",
