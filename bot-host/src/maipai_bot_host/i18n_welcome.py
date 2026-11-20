@@ -107,7 +107,7 @@ KEYS = [
     "Looking for networks...",
     "Your computer's network is 5 GHz only. Try {name}, its 2.4 GHz network.",
     "Your robot will restart a few times. That is normal.",
-    "Asking your robot to look for Wi-Fi networks (about 5 seconds)",
+    "Asking your robot to look for Wi-Fi networks (about 10 seconds)",
 ]
 
 _ES = [
@@ -210,7 +210,7 @@ _ES = [
     "Buscando redes...",
     "La red de tu ordenador es solo de 5 GHz. Prueba {name}, su red de 2,4 GHz.",
     "Tu robot se reiniciará varias veces. Es normal.",
-    "Preguntando a tu robot qué redes Wi-Fi hay (unos 5 segundos)",
+    "Preguntando a tu robot qué redes Wi-Fi hay (unos 10 segundos)",
 ]
 
 _FR = [
@@ -313,7 +313,7 @@ _FR = [
     "Recherche de réseaux...",
     "Le réseau de votre ordinateur est en 5 GHz seulement. Essayez {name}, son réseau 2,4 GHz.",
     "Votre robot va redémarrer plusieurs fois. C'est normal.",
-    "Votre robot cherche les réseaux Wi-Fi (environ 5 secondes)",
+    "Votre robot cherche les réseaux Wi-Fi (environ 10 secondes)",
 ]
 
 _DE = [
@@ -416,7 +416,7 @@ _DE = [
     "Netzwerke werden gesucht...",
     "Das Netzwerk deines Computers hat nur 5 GHz. Probiere {name}, das 2,4-GHz-Netzwerk.",
     "Dein Roboter startet mehrmals neu. Das ist normal.",
-    "Dein Roboter sucht WLAN-Netzwerke (etwa 5 Sekunden)",
+    "Dein Roboter sucht WLAN-Netzwerke (etwa 10 Sekunden)",
 ]
 
 _PT = [
@@ -519,7 +519,7 @@ _PT = [
     "A procurar redes...",
     "A rede do seu computador é só de 5 GHz. Experimente {name}, a rede de 2,4 GHz.",
     "O seu robô vai reiniciar algumas vezes. É normal.",
-    "A perguntar ao seu robô que redes Wi-Fi existem (cerca de 5 segundos)",
+    "A perguntar ao seu robô que redes Wi-Fi existem (cerca de 10 segundos)",
 ]
 
 _IT = [
@@ -622,7 +622,7 @@ _IT = [
     "Ricerca delle reti...",
     "La rete del tuo computer è solo a 5 GHz. Prova {name}, la rete a 2,4 GHz.",
     "Il tuo robot si riavvierà più volte. È normale.",
-    "Il tuo robot cerca le reti Wi-Fi (circa 5 secondi)",
+    "Il tuo robot cerca le reti Wi-Fi (circa 10 secondi)",
 ]
 
 EN = {k: k for k in KEYS}
