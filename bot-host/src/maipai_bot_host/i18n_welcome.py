@@ -106,6 +106,7 @@ KEYS = [
     "Other network...",
     "Looking for networks...",
     "Your computer's network is 5 GHz only. Try {name}, its 2.4 GHz network.",
+    "Your robot will restart a few times. That is normal.",
 ]
 
 _ES = [
@@ -207,6 +208,7 @@ _ES = [
     "Otra red...",
     "Buscando redes...",
     "La red de tu ordenador es solo de 5 GHz. Prueba {name}, su red de 2,4 GHz.",
+    "Tu robot se reiniciará varias veces. Es normal.",
 ]
 
 _FR = [
@@ -308,6 +310,7 @@ _FR = [
     "Autre réseau...",
     "Recherche de réseaux...",
     "Le réseau de votre ordinateur est en 5 GHz seulement. Essayez {name}, son réseau 2,4 GHz.",
+    "Votre robot va redémarrer plusieurs fois. C'est normal.",
 ]
 
 _DE = [
@@ -409,6 +412,7 @@ _DE = [
     "Anderes Netzwerk...",
     "Netzwerke werden gesucht...",
     "Das Netzwerk deines Computers hat nur 5 GHz. Probiere {name}, das 2,4-GHz-Netzwerk.",
+    "Dein Roboter startet mehrmals neu. Das ist normal.",
 ]
 
 _PT = [
@@ -510,6 +514,7 @@ _PT = [
     "Outra rede...",
     "A procurar redes...",
     "A rede do seu computador é só de 5 GHz. Experimente {name}, a rede de 2,4 GHz.",
+    "O seu robô vai reiniciar algumas vezes. É normal.",
 ]
 
 _IT = [
@@ -611,6 +616,7 @@ _IT = [
     "Altra rete...",
     "Ricerca delle reti...",
     "La rete del tuo computer è solo a 5 GHz. Prova {name}, la rete a 2,4 GHz.",
+    "Il tuo robot si riavvierà più volte. È normale.",
 ]
 
 EN = {k: k for k in KEYS}

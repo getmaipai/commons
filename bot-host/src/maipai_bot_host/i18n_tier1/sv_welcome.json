@@ -98,6 +98,7 @@
     "Your robot has not shown up yet. Check the three things above, then press Next.": "Din robot har inte dykt upp än. Kontrollera de tre sakerna ovan och tryck sedan på Nästa.",
     "Your robot is installed. It joins your Wi-Fi in about a minute.": "Roboten är installerad. Den ansluter till ditt Wi-Fi om ungefär en minut.",
     "Your robot is ready": "Din robot är redo",
+    "Your robot will restart a few times. That is normal.": "Din robot startar om några gånger. Det är normalt.",
     "{n} seconds left": "{n} sekunder kvar"
   }
 }

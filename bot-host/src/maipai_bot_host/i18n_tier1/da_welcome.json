@@ -98,6 +98,7 @@
     "Your robot has not shown up yet. Check the three things above, then press Next.": "Din robot er ikke dukket op endnu. Tjek de tre ting ovenfor, og tryk så på Næste.",
     "Your robot is installed. It joins your Wi-Fi in about a minute.": "Din robot er installeret. Den tilsluttes dit Wi-Fi om cirka et minut.",
     "Your robot is ready": "Din robot er klar",
+    "Your robot will restart a few times. That is normal.": "Din robot genstarter nogle gange. Det er normalt.",
     "{n} seconds left": "{n} sekunder tilbage"
   }
 }

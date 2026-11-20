@@ -98,6 +98,7 @@
     "Your robot has not shown up yet. Check the three things above, then press Next.": "Twój robot jeszcze się nie pojawił. Sprawdź trzy rzeczy powyżej i naciśnij Dalej.",
     "Your robot is installed. It joins your Wi-Fi in about a minute.": "Twój robot jest zainstalowany. Połączy się z Twoim Wi-Fi za około minutę.",
     "Your robot is ready": "Twój robot jest gotowy",
+    "Your robot will restart a few times. That is normal.": "Robot kilka razy się uruchomi ponownie. To normalne.",
     "{n} seconds left": "Zostało {n} s"
   }
 }

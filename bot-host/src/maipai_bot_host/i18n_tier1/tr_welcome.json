@@ -98,6 +98,7 @@
     "Your robot has not shown up yet. Check the three things above, then press Next.": "Robotun henüz görünmedi. Yukarıdaki üç şeyi kontrol et, sonra Sonraki düğmesine bas.",
     "Your robot is installed. It joins your Wi-Fi in about a minute.": "Robotun kuruldu. Yaklaşık bir dakika içinde Wi-Fi'ına bağlanır.",
     "Your robot is ready": "Robotun hazır",
+    "Your robot will restart a few times. That is normal.": "Robotun birkaç kez yeniden başlayacak. Bu normaldir.",
     "{n} seconds left": "{n} saniye kaldı"
   }
 }

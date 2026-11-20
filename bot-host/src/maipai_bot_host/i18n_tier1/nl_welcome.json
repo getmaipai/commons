@@ -98,6 +98,7 @@
     "Your robot has not shown up yet. Check the three things above, then press Next.": "Je robot is nog niet verschenen. Controleer de drie dingen hierboven en druk op Volgende.",
     "Your robot is installed. It joins your Wi-Fi in about a minute.": "Je robot is geïnstalleerd. Hij maakt over ongeveer een minuut verbinding met je Wi-Fi.",
     "Your robot is ready": "Je robot is klaar",
+    "Your robot will restart a few times. That is normal.": "Je robot start een paar keer opnieuw op. Dat is normaal.",
     "{n} seconds left": "Nog {n} seconden"
   }
 }
