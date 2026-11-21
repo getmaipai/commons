@@ -6,7 +6,7 @@ the old spelling, for two reasons:
 * ``LEGACY_KEYS`` (old name to new name): a key an older saved file, an older settings page or an older
   caller may still send. The host reads the old key and writes the new one.
 * ``UNIT_KEYS`` (new name to the name the flashed unit understands): the unit's firmware keys
-  (``self.face.set_config``, ``self.prefs.set``) keep the old spelling until a unit update accepts both.
+  (``self.prefs.set``) keep the old spelling until a unit update accepts both.
   The host sends the key the unit knows, built here and nowhere else.
 
 The list and the reasons are in docs/design/spelling-aliases.md.
