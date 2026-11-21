@@ -1,0 +1,15 @@
+{
+  "lang": "cs",
+  "strings": {
+    "settings.ui.pol.scene.m.funny": "Vtipný",
+    "settings.ui.pol.scene.m.crying": "Plačící",
+    "settings.ui.pol.scene.m.loving": "Zamilovaný",
+    "settings.ui.pol.scene.m.embarrassed": "Stydlivý",
+    "settings.ui.pol.scene.m.cool": "Cool",
+    "settings.ui.pol.scene.m.relaxed": "Uvolněný",
+    "settings.ui.pol.scene.m.delicious": "Mňam",
+    "settings.ui.pol.scene.m.kissy": "Pusinka",
+    "settings.ui.pol.scene.m.confident": "Sebevědomý",
+    "settings.ui.pol.scene.m.confused": "Zmatený"
+  }
+}

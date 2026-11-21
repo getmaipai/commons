@@ -1,0 +1,15 @@
+{
+  "lang": "tr",
+  "strings": {
+    "settings.ui.pol.scene.m.funny": "Komik",
+    "settings.ui.pol.scene.m.crying": "Ağlayan",
+    "settings.ui.pol.scene.m.loving": "Aşık",
+    "settings.ui.pol.scene.m.embarrassed": "Utangaç",
+    "settings.ui.pol.scene.m.cool": "Havalı",
+    "settings.ui.pol.scene.m.relaxed": "Rahat",
+    "settings.ui.pol.scene.m.delicious": "Lezzetli",
+    "settings.ui.pol.scene.m.kissy": "Öpücük",
+    "settings.ui.pol.scene.m.confident": "Kendinden emin",
+    "settings.ui.pol.scene.m.confused": "Şaşkın"
+  }
+}

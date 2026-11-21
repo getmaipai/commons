@@ -31,8 +31,8 @@ SCENE_ES = {
     "rainy_day": "Día de lluvia", "snowy_day": "Día de nieve", "sunny_day": "Día soleado", "bedtime": "Hora de dormir", "party": "Fiesta",
     "birthday": "Cumpleaños", "cozy": "Acogedor", "spooky": "Misterioso", "focus": "Concentración", "celebrate": "Celebrar",
 }  # fmt: skip
-MOOD_EN = {"happy": "Happy", "sad": "Sad", "surprised": "Surprised", "angry": "Angry", "doubt": "Unsure", "love": "Loving", "sleepy": "Sleepy", "neutral": "Calm"}
-MOOD_ES = {"happy": "Feliz", "sad": "Triste", "surprised": "Sorprendido", "angry": "Enojado", "doubt": "Con duda", "love": "Cariñoso", "sleepy": "Con sueño", "neutral": "Tranquilo"}
+MOOD_EN = {"happy": "Happy", "sad": "Sad", "surprised": "Surprised", "angry": "Angry", "doubt": "Unsure", "love": "Loving", "sleepy": "Sleepy", "neutral": "Calm", "funny": "Funny", "crying": "Crying", "loving": "Adoring", "embarrassed": "Shy", "cool": "Cool", "relaxed": "Relaxed", "delicious": "Yummy", "kissy": "Kissy", "confident": "Confident", "confused": "Confused"}
+MOOD_ES = {"happy": "Feliz", "sad": "Triste", "surprised": "Sorprendido", "angry": "Enojado", "doubt": "Con duda", "love": "Cariñoso", "sleepy": "Con sueño", "neutral": "Tranquilo", "funny": "Gracioso", "crying": "Llorando", "loving": "Amoroso", "embarrassed": "Tímido", "cool": "Genial", "relaxed": "Relajado", "delicious": "Rico", "kissy": "Besito", "confident": "Seguro", "confused": "Confundido"}
 LIGHT_EN = {"white": "White", "green": "Green", "blue": "Blue", "amber": "Amber", "cyan": "Cyan", "magenta": "Magenta"}
 LIGHT_ES = {"white": "Blanca", "green": "Verde", "blue": "Azul", "amber": "Ámbar", "cyan": "Cian", "magenta": "Magenta"}
 SOUND_EN = {"success": "Success chime", "popup": "Pop", "vibration": "Buzz", "exclamation": "Alert"}

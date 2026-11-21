@@ -1,0 +1,15 @@
+{
+  "lang": "sv",
+  "strings": {
+    "settings.ui.pol.scene.m.funny": "Rolig",
+    "settings.ui.pol.scene.m.crying": "Gråtande",
+    "settings.ui.pol.scene.m.loving": "Förälskad",
+    "settings.ui.pol.scene.m.embarrassed": "Blyg",
+    "settings.ui.pol.scene.m.cool": "Cool",
+    "settings.ui.pol.scene.m.relaxed": "Avslappnad",
+    "settings.ui.pol.scene.m.delicious": "Gott",
+    "settings.ui.pol.scene.m.kissy": "Puss",
+    "settings.ui.pol.scene.m.confident": "Självsäker",
+    "settings.ui.pol.scene.m.confused": "Förvirrad"
+  }
+}
