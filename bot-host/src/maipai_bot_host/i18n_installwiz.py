@@ -835,3 +835,29 @@ KEYS.extend(_AWAY_PILL)
 for _key in _AWAY_PILL:
     EN[_key] = _key
 CATALOGS["en"].update({key: key for key in _AWAY_PILL})
+
+# What the Wi-Fi step checks about the password.
+_PW_NOTE = {
+    "Checked here: the password has 8 to 63 characters. Whether it is the right password is only known when the robot joins your network.": {
+        "es": "Se comprueba aquí: la contraseña tiene de 8 a 63 caracteres. Si es la correcta solo se sabe cuando el robot se une a tu red.",
+        "fr": "Vérifié ici : le mot de passe compte de 8 à 63 caractères. Qu'il soit le bon, on ne le sait que lorsque le robot rejoint votre réseau.",
+        "de": "Hier geprüft: Das Passwort hat 8 bis 63 Zeichen. Ob es das richtige ist, zeigt sich erst, wenn der Roboter sich mit Ihrem Netzwerk verbindet.",
+        "pt": "Verificado aqui: a palavra-passe tem de 8 a 63 caracteres. Se é a correta só se sabe quando o robô entra na sua rede.",
+        "it": "Controllato qui: la password ha da 8 a 63 caratteri. Se è quella giusta si sa solo quando il robot entra nella tua rete.",
+        "da": "Tjekket her: adgangskoden har 8 til 63 tegn. Om den er den rigtige, ved man først, når robotten tilslutter sig dit netværk.",
+        "nb": "Sjekket her: passordet har 8 til 63 tegn. Om det er det riktige, vet man først når roboten kobler seg til nettverket ditt.",
+        "nl": "Hier gecontroleerd: het wachtwoord heeft 8 tot 63 tekens. Of het het juiste wachtwoord is, blijkt pas als de robot verbinding maakt met je netwerk.",
+        "sv": "Kontrolleras här: lösenordet har 8 till 63 tecken. Om det är rätt lösenord vet man först när roboten ansluter till ditt nätverk.",
+        "pl": "Sprawdzono tutaj: hasło ma od 8 do 63 znaków. Czy jest prawidłowe, okaże się dopiero, gdy robot połączy się z twoją siecią.",
+        "cs": "Zde se kontroluje: heslo má 8 až 63 znaků. Zda je správné, se pozná až ve chvíli, kdy se robot připojí k vaší síti.",
+        "tr": "Burada kontrol edilen: parola 8 ile 63 karakter arasında. Doğru parola olup olmadığı ancak robot ağınıza bağlanırken anlaşılır."
+    }
+}
+for _key, _translations in _PW_NOTE.items():
+    for _code, _translation in _translations.items():
+        if _code in CATALOGS:
+            CATALOGS[_code][_key] = _translation
+KEYS.extend(_PW_NOTE)
+for _key in _PW_NOTE:
+    EN[_key] = _key
+CATALOGS["en"].update({key: key for key in _PW_NOTE})
