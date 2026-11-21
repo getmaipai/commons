@@ -23,7 +23,6 @@
     "update.no_host": "Unter {url} hat kein laufender Host geantwortet. Das Gerät wurde daher nicht über Funk aktualisiert. Starten Sie den Host oder verwenden Sie stackchan flash --port PORT per USB.",
     "update.dry": "Probelauf: Alles geprüft, nichts geflasht.",
     "update.ok": "Release {version} ({preset}) hat alle Prüfungen bestanden.",
-    "settings.face.style.minimal": "Minimal",
     "settings.lang.en": "English",
     "settings.lang.es": "Español",
     "settings.lang.fr": "Français",

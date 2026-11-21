@@ -21,8 +21,6 @@
   "update.no_host": "Aucun hôte actif n’a répondu à {url} ; l’unité n’a donc pas été mise à jour par Wi-Fi. Démarrez l’hôte, ou utilisez stackchan flash --port PORT par USB.",
   "update.dry": "Simulation : tout a été vérifié, rien n’a été flashé.",
   "update.ok": "La publication {version} ({preset}) a passé toutes les vérifications.",
-  "settings.face.style.minimal": "Minimaliste",
-  "settings.face.color.rose": "Rose",
   "settings.lang.en": "English",
   "settings.lang.es": "Español",
   "settings.lang.fr": "Français",

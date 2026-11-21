@@ -21,7 +21,6 @@
   "update.no_host": "Nenhum host em execução respondeu em {url}, então a unidade não foi atualizada por Wi-Fi. Inicie o host ou use stackchan flash --port PORT por USB.",
   "update.dry": "Simulação: tudo verificado, nada gravado.",
   "update.ok": "A versão {version} ({preset}) passou em todas as verificações.",
-  "settings.face.color.coral": "Coral",
   "settings.lang.en": "Inglês",
   "settings.lang.es": "Espanhol",
   "settings.lang.fr": "Francês",

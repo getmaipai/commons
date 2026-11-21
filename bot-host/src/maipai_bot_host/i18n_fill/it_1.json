@@ -21,7 +21,6 @@
   "update.no_host": "Nessun host attivo ha risposto a {url}, quindi l'unità non è stata aggiornata via rete. Avvia l'host oppure usa stackchan flash --port PORT via USB.",
   "update.dry": "Simulazione: tutti i controlli sono stati eseguiti, non è stato installato nulla.",
   "update.ok": "Il rilascio {version} ({preset}) ha superato tutti i controlli.",
-  "settings.face.color.lime": "Verde lime",
   "settings.lang.en": "English",
   "settings.lang.es": "Español",
   "settings.lang.fr": "Français",
