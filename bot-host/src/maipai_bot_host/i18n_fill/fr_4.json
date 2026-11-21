@@ -7,7 +7,7 @@
     "settings.ui.pol.packs.builtin": "Intégré",
     "settings.ui.pol.packs.builtin_help": "Fourni avec le robot",
     "settings.ui.pol.packs.look": "Packs d'apparence",
-    "settings.ui.pol.packs.look_help": "D'autres visages dans la bibliothèque. Big eyes, Eyes only, Stock, Classic et Minimal sont ci-dessus.",
+    "settings.ui.pol.packs.look_help": "D'autres visages dans la bibliothèque. Big eyes est ci-dessus.",
     "settings.ui.pol.packs.none_look": "Aucun pack d'apparence dans la bibliothèque pour le moment.",
     "settings.ui.pol.type.look": "Apparence",
     "settings.ui.pol.type.look_help": "Visages et styles",

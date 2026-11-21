@@ -188,7 +188,7 @@ EN: dict[str, str] = {
     "pol.packs.builtin": "Built in",
     "pol.packs.builtin_help": "Comes with the robot",
     "pol.packs.look": "Look packs",
-    "pol.packs.look_help": "More faces from the library. Big eyes, Eyes only, Stock, Classic and Minimal are above.",
+    "pol.packs.look_help": "More faces from the library. Big eyes is above.",
     "pol.packs.none_look": "No look packs in the library yet.",
     "pol.type.look": "Look",
     "pol.type.look_help": "Faces and styles",

@@ -2,7 +2,7 @@
  "lang": "pt",
  "strings": {
   "settings.ui.pol.packs.look": "Pacotes de aparência",
-  "settings.ui.pol.packs.look_help": "Mais rostos da biblioteca. Olhos grandes, Só olhos, Padrão, Clássico e Minimalista estão acima.",
+  "settings.ui.pol.packs.look_help": "Mais rostos da biblioteca. Olhos grandes está acima.",
   "settings.ui.pol.packs.none_look": "Ainda não há pacotes de aparência na biblioteca.",
   "settings.ui.pol.type.look": "Aparência",
   "settings.ui.pol.type.look_help": "Rostos e estilos",

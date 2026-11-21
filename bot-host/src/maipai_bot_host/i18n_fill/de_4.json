@@ -11,7 +11,7 @@
     "settings.ui.pol.packs.builtin": "Integriert",
     "settings.ui.pol.packs.builtin_help": "Im Lieferumfang des Roboters",
     "settings.ui.pol.packs.look": "Aussehen-Packs",
-    "settings.ui.pol.packs.look_help": "Weitere Gesichter aus der Bibliothek. Große Augen, Nur Augen, Standard, Klassisch und Minimal sind oben.",
+    "settings.ui.pol.packs.look_help": "Weitere Gesichter aus der Bibliothek. Große Augen ist oben.",
     "settings.ui.pol.packs.none_look": "Noch keine Aussehen-Packs in der Bibliothek.",
     "settings.ui.pol.type.look": "Aussehen",
     "settings.ui.pol.type.look_help": "Gesichter und Stile",
