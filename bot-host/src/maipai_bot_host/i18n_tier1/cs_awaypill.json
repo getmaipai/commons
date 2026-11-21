@@ -1,0 +1,9 @@
+{
+ "lang": "cs",
+ "strings": {
+  "Ready": "Připraveno",
+  "Needs a key": "Chybí klíč",
+  "Needs a computer": "Chybí počítač",
+  "Not set up (optional)": "Nenastaveno (volitelné)"
+ }
+}

@@ -767,3 +767,71 @@ KEYS.extend(_FACE_PICKER)
 for _key in _FACE_PICKER:
     EN[_key] = _key
 CATALOGS["en"].update({key: key for key in _FACE_PICKER})
+
+# Readiness pill of the Away from home step.
+_AWAY_PILL = {
+    "Ready": {
+        "es": "Listo",
+        "fr": "Prêt",
+        "de": "Bereit",
+        "pt": "Pronto",
+        "it": "Pronto",
+        "da": "Klar",
+        "nb": "Klar",
+        "nl": "Klaar",
+        "sv": "Klar",
+        "pl": "Gotowe",
+        "cs": "Připraveno",
+        "tr": "Hazır"
+    },
+    "Needs a key": {
+        "es": "Falta la clave",
+        "fr": "Clé manquante",
+        "de": "Schlüssel fehlt",
+        "pt": "Falta a chave",
+        "it": "Manca la chiave",
+        "da": "Nøgle mangler",
+        "nb": "Nøkkel mangler",
+        "nl": "Sleutel ontbreekt",
+        "sv": "Nyckel saknas",
+        "pl": "Brak klucza",
+        "cs": "Chybí klíč",
+        "tr": "Anahtar eksik"
+    },
+    "Needs a computer": {
+        "es": "Falta elegir el ordenador",
+        "fr": "Ordinateur à choisir",
+        "de": "Computer fehlt",
+        "pt": "Falta escolher o computador",
+        "it": "Manca il computer",
+        "da": "Computer mangler",
+        "nb": "Datamaskin mangler",
+        "nl": "Computer ontbreekt",
+        "sv": "Dator saknas",
+        "pl": "Brak komputera",
+        "cs": "Chybí počítač",
+        "tr": "Bilgisayar eksik"
+    },
+    "Not set up (optional)": {
+        "es": "Sin configurar (opcional)",
+        "fr": "Non configuré (facultatif)",
+        "de": "Nicht eingerichtet (optional)",
+        "pt": "Não configurado (opcional)",
+        "it": "Non configurato (facoltativo)",
+        "da": "Ikke sat op (valgfrit)",
+        "nb": "Ikke satt opp (valgfritt)",
+        "nl": "Niet ingesteld (optioneel)",
+        "sv": "Inte inställd (valfritt)",
+        "pl": "Nie skonfigurowano (opcjonalnie)",
+        "cs": "Nenastaveno (volitelné)",
+        "tr": "Kurulmadı (isteğe bağlı)"
+    }
+}
+for _key, _translations in _AWAY_PILL.items():
+    for _code, _translation in _translations.items():
+        if _code in CATALOGS:
+            CATALOGS[_code][_key] = _translation
+KEYS.extend(_AWAY_PILL)
+for _key in _AWAY_PILL:
+    EN[_key] = _key
+CATALOGS["en"].update({key: key for key in _AWAY_PILL})

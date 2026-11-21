@@ -1,0 +1,9 @@
+{
+ "lang": "sv",
+ "strings": {
+  "Ready": "Klar",
+  "Needs a key": "Nyckel saknas",
+  "Needs a computer": "Dator saknas",
+  "Not set up (optional)": "Inte inställd (valfritt)"
+ }
+}
