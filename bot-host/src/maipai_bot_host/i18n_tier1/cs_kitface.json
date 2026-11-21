@@ -1,0 +1,11 @@
+{
+ "lang": "cs",
+ "strings": {
+  "Choose a face": "Vyberte obličej",
+  "Level": "Úroveň",
+  "Full look": "Plný vzhled",
+  "Simple": "Jednoduchý",
+  "Basic": "Základní",
+  "Keeps the robot's own Stock face (nothing to install)": "Ponechá vlastní standardní obličej robota (není co instalovat)"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "lang": "nb",
+ "strings": {
+  "Choose a face": "Velg et ansikt",
+  "Level": "Nivå",
+  "Full look": "Fullt utseende",
+  "Simple": "Enkel",
+  "Basic": "Grunnleggende",
+  "Keeps the robot's own Stock face (nothing to install)": "Beholder robotens eget standardansikt (ingenting å installere)"
+ }
+}

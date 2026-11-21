@@ -1,0 +1,11 @@
+{
+ "lang": "tr",
+ "strings": {
+  "Choose a face": "Bir yüz seç",
+  "Level": "Seviye",
+  "Full look": "Tam görünüm",
+  "Simple": "Basit",
+  "Basic": "Temel",
+  "Keeps the robot's own Stock face (nothing to install)": "Robotun kendi standart yüzünü korur (kurulacak bir şey yok)"
+ }
+}

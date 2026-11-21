@@ -1,0 +1,11 @@
+{
+ "lang": "nl",
+ "strings": {
+  "Choose a face": "Kies een gezicht",
+  "Level": "Niveau",
+  "Full look": "Volledige look",
+  "Simple": "Eenvoudig",
+  "Basic": "Basis",
+  "Keeps the robot's own Stock face (nothing to install)": "Houdt het eigen standaardgezicht van de robot (niets te installeren)"
+ }
+}
