@@ -1,0 +1,7 @@
+{
+ "lang": "tr",
+ "strings": {
+  "Your robot was told. It shows that it is being set up.": "Robota haber verildi. Kurulduğunu gösteriyor.",
+  "This robot's software is older, so its own screen may keep saying it is waiting. The install is still running.": "Bu robotun yazılımı eski, bu yüzden ekranı beklediğini göstermeye devam edebilir. Kurulum yine de sürüyor."
+ }
+}

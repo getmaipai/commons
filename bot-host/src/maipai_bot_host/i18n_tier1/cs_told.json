@@ -1,0 +1,7 @@
+{
+ "lang": "cs",
+ "strings": {
+  "Your robot was told. It shows that it is being set up.": "Robot byl upozorněn. Ukazuje, že se nastavuje.",
+  "This robot's software is older, so its own screen may keep saying it is waiting. The install is still running.": "Software tohoto robota je starší, takže jeho displej může dál hlásit, že čeká. Instalace stále běží."
+ }
+}

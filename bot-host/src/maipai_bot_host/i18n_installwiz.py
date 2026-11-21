@@ -861,3 +861,43 @@ KEYS.extend(_PW_NOTE)
 for _key in _PW_NOTE:
     EN[_key] = _key
 CATALOGS["en"].update({key: key for key in _PW_NOTE})
+
+# The adoption announce line of the install step.
+_TOLD = {
+    "Your robot was told. It shows that it is being set up.": {
+        "es": "Tu robot ya lo sabe. Muestra que se está configurando.",
+        "fr": "Votre robot est prévenu. Il indique qu'il est en cours de configuration.",
+        "de": "Dein Roboter weiß Bescheid. Er zeigt an, dass er eingerichtet wird.",
+        "pt": "O seu robô foi avisado. Mostra que está a ser configurado.",
+        "it": "Il robot è stato avvisato. Mostra che è in fase di configurazione.",
+        "da": "Din robot er sagt besked. Den viser, at den bliver sat op.",
+        "nb": "Roboten din er varslet. Den viser at den blir satt opp.",
+        "nl": "Je robot is gewaarschuwd. Hij laat zien dat hij wordt ingesteld.",
+        "sv": "Din robot har fått besked. Den visar att den ställs in.",
+        "pl": "Robot został uprzedzony. Pokazuje, że jest konfigurowany.",
+        "cs": "Robot byl upozorněn. Ukazuje, že se nastavuje.",
+        "tr": "Robota haber verildi. Kurulduğunu gösteriyor."
+    },
+    "This robot's software is older, so its own screen may keep saying it is waiting. The install is still running.": {
+        "es": "El software de este robot es más antiguo, así que su pantalla puede seguir diciendo que espera. La instalación sigue en marcha.",
+        "fr": "Le logiciel de ce robot est plus ancien, son écran peut donc continuer à indiquer qu'il attend. L'installation se poursuit.",
+        "de": "Die Software dieses Roboters ist älter, sein Bildschirm zeigt deshalb vielleicht weiter an, dass er wartet. Die Installation läuft trotzdem.",
+        "pt": "O software deste robô é mais antigo, por isso o ecrã dele pode continuar a dizer que está à espera. A instalação continua.",
+        "it": "Il software di questo robot è più vecchio, quindi il suo schermo può continuare a dire che sta aspettando. L'installazione prosegue.",
+        "da": "Denne robots software er ældre, så dens skærm kan blive ved med at sige, at den venter. Installationen kører stadig.",
+        "nb": "Programvaren til denne roboten er eldre, så skjermen kan fortsette å si at den venter. Installasjonen pågår fortsatt.",
+        "nl": "De software van deze robot is ouder, dus het scherm kan blijven zeggen dat hij wacht. De installatie loopt gewoon door.",
+        "sv": "Den här robotens programvara är äldre, så dess skärm kan fortsätta säga att den väntar. Installationen pågår ändå.",
+        "pl": "Oprogramowanie tego robota jest starsze, więc jego ekran może dalej pokazywać, że czeka. Instalacja nadal trwa.",
+        "cs": "Software tohoto robota je starší, takže jeho displej může dál hlásit, že čeká. Instalace stále běží.",
+        "tr": "Bu robotun yazılımı eski, bu yüzden ekranı beklediğini göstermeye devam edebilir. Kurulum yine de sürüyor."
+    }
+}
+for _key, _translations in _TOLD.items():
+    for _code, _translation in _translations.items():
+        if _code in CATALOGS:
+            CATALOGS[_code][_key] = _translation
+KEYS.extend(_TOLD)
+for _key in _TOLD:
+    EN[_key] = _key
+CATALOGS["en"].update({key: key for key in _TOLD})

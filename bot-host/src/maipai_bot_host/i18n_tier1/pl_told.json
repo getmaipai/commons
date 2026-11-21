@@ -1,0 +1,7 @@
+{
+ "lang": "pl",
+ "strings": {
+  "Your robot was told. It shows that it is being set up.": "Robot został uprzedzony. Pokazuje, że jest konfigurowany.",
+  "This robot's software is older, so its own screen may keep saying it is waiting. The install is still running.": "Oprogramowanie tego robota jest starsze, więc jego ekran może dalej pokazywać, że czeka. Instalacja nadal trwa."
+ }
+}
