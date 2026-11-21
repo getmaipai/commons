@@ -121,5 +121,12 @@
     "That code does not fit these characters. Check it, then try again.": "Tento kód neodpovídá těmto postavám. Zkontrolujte ho a zkuste to znovu.",
     "Volume is 0: the robot will not be heard.": "Hlasitost je 0: robota nebude slyšet.",
     "This robot is saved as muted: it may not answer.": "Tento robot je uložen jako ztlumený: nemusí odpovídat."
-  }
+  },
+  "Choose a face": "Vyberte obličej",
+  "Level": "Úroveň",
+  "Full look": "Plný vzhled",
+  "Simple": "Jednoduchý",
+  "Basic": "Základní",
+  "Plain": "Obyčejný",
+  "Keeps the robot's own Stock face (nothing to install)": "Ponechá vlastní tvář Stock robota (není třeba nic instalovat)"
 }

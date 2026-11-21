@@ -748,3 +748,22 @@ EN = {k: k for k in KEYS}
 CATALOGS: dict[str, dict[str, str]] = {"en": EN}
 for _code, _words in (("es", _ES), ("fr", _FR), ("de", _DE), ("pt", _PT), ("it", _IT)):
     CATALOGS[_code] = dict(zip(KEYS, _words, strict=True))
+
+# Kit face picker, shared by first setup and Personalize.
+_FACE_PICKER = {
+    "Choose a face": {"es": "Elige una cara", "fr": "Choisir un visage", "de": "Gesicht auswählen", "pt": "Escolha um rosto", "it": "Scegli un volto", "da": "Vælg et ansigt", "nb": "Velg et ansikt", "nl": "Kies een gezicht", "sv": "Välj ett ansikte", "pl": "Wybierz twarz", "cs": "Vyberte obličej", "tr": "Bir yüz seçin"},
+    "Level": {"es": "Nivel", "fr": "Niveau", "de": "Stufe", "pt": "Nível", "it": "Livello", "da": "Niveau", "nb": "Nivå", "nl": "Niveau", "sv": "Nivå", "pl": "Poziom", "cs": "Úroveň", "tr": "Seviye"},
+    "Full look": {"es": "Aspecto completo", "fr": "Apparence complète", "de": "Voller Look", "pt": "Visual completo", "it": "Aspetto completo", "da": "Fuldt udseende", "nb": "Fullt utseende", "nl": "Volledige look", "sv": "Fullständigt utseende", "pl": "Pełny wygląd", "cs": "Plný vzhled", "tr": "Tam görünüm"},
+    "Simple": {"es": "Sencillo", "fr": "Simple", "de": "Einfach", "pt": "Simples", "it": "Semplice", "da": "Enkel", "nb": "Enkel", "nl": "Eenvoudig", "sv": "Enkel", "pl": "Prosty", "cs": "Jednoduchý", "tr": "Basit"},
+    "Basic": {"es": "Básico", "fr": "Basique", "de": "Grundlegend", "pt": "Básico", "it": "Base", "da": "Grundlæggende", "nb": "Grunnleggende", "nl": "Basis", "sv": "Grundläggande", "pl": "Podstawowy", "cs": "Základní", "tr": "Temel"},
+    "Plain": {"es": "Liso", "fr": "Sobre", "de": "Schlicht", "pt": "Liso", "it": "Semplice", "da": "Enkel", "nb": "Enkel", "nl": "Eenvoudig", "sv": "Enkel", "pl": "Zwykły", "cs": "Obyčejný", "tr": "Düz"},
+    "Keeps the robot's own Stock face (nothing to install)": {"es": "Mantiene la cara Stock del robot (no hay que instalar nada)", "fr": "Garde le visage Stock du robot (rien à installer)", "de": "Behält das eigene Stock-Gesicht des Roboters (keine Installation nötig)", "pt": "Mantém o rosto Stock do robô (nada para instalar)", "it": "Mantiene il volto Stock del robot (non serve installare nulla)", "da": "Beholder robottens egen Stock-ansigt (intet skal installeres)", "nb": "Beholder robotens eget Stock-ansikt (ingenting må installeres)", "nl": "Behoudt het eigen Stock-gezicht van de robot (niets te installeren)", "sv": "Behåller robotens eget Stock-ansikte (inget behöver installeras)", "pl": "Zachowuje własną twarz Stock robota (nic do instalowania)", "cs": "Ponechá vlastní tvář Stock robota (není třeba nic instalovat)", "tr": "Robotun kendi Stock yüzünü korur (kurulum gerekmez)"},
+}
+for _key, _translations in _FACE_PICKER.items():
+    for _code, _translation in _translations.items():
+        if _code in CATALOGS:
+            CATALOGS[_code][_key] = _translation
+KEYS.extend(_FACE_PICKER)
+for _key in _FACE_PICKER:
+    EN[_key] = _key
+CATALOGS["en"].update({key: key for key in _FACE_PICKER})
