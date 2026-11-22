@@ -52,7 +52,7 @@
   "settings.ui.pol.look.st.ago_s": "há {n} s",
   "settings.ui.pol.look.st.ago_m": "há {n} min",
   "settings.ui.pol.cap.title": "Legendas",
-  "settings.ui.pol.cap.help": "Onde as palavras ditas pelo robô aparecem: como legendas na parte de baixo da tela, na faixa superior ou não aparecem. A faixa superior mostra mensagens como as de uma conexão remota, por isso as legendas costumam ser a melhor opção. Elas começam desativadas, exceto no estilo Stock.",
+  "settings.ui.pol.cap.help": "Onde as palavras ditas pelo robô aparecem: como legendas na parte de baixo da tela, na faixa superior ou não aparecem. A faixa superior mostra mensagens como as de uma conexão remota, por isso as legendas costumam ser a melhor opção.",
   "settings.ui.pol.cap.mode": "Mostrar as falas",
   "settings.ui.pol.cap.off_note": "As legendas estão desativadas. Ative-as para ver o que o robô diz.",
   "settings.ui.pol.captions_mode.off": "Desativadas",

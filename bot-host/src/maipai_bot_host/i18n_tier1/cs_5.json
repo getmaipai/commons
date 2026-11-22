@@ -70,7 +70,7 @@
   "settings.ui.pol.look.st.ago_s": "před {n} s",
   "settings.ui.pol.look.st.ago_m": "před {n} min",
   "settings.ui.pol.cap.title": "Titulky",
-  "settings.ui.pol.cap.help": "Kde se objeví slova, která robot řekne: jako titulky dole na obrazovce, v pruhu nahoře, nebo vůbec. Pruh nahoře je pro zprávy, třeba o vzdáleném připojení, proto se obvykle volí titulky. Ve výchozím stavu jsou vypnuté, kromě stylu Stock.",
+  "settings.ui.pol.cap.help": "Kde se objeví slova, která robot řekne: jako titulky dole na obrazovce, v pruhu nahoře, nebo vůbec. Pruh nahoře je pro zprávy, třeba o vzdáleném připojení, proto se obvykle volí titulky.",
   "settings.ui.pol.cap.mode": "Ukázat slova",
   "settings.ui.pol.cap.off_note": "Titulky jsou vypnuté: zapni je, aby bylo vidět, co říká.",
   "settings.ui.pol.captions_mode.off": "Vypnuto",

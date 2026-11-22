@@ -8,13 +8,11 @@
     "Needs Wi-Fi joined on the robot.": "Wymaga połączenia robota z Wi-Fi.",
     "Needs a brain chosen.": "Wymaga wybranego mózgu.",
     "Needs a firmware update with a time source.": "Wymaga aktualizacji firmware ze źródłem czasu.",
-    "Needs a firmware update with the style reader.": "Wymaga aktualizacji firmware z czytnikiem stylów.",
     "Needs a trained wake model.": "Wymaga wytrenowanego modelu słowa wywołującego.",
     "Needs the interpreter package switched on.": "Wymaga włączonego pakietu tłumacza.",
     "Needs the language coach package switched on.": "Wymaga włączonego pakietu trenera językowego.",
     "Needs the robot adopted. Plug it in with the USB cable.": "Wymaga przejętego robota. Podłącz go kablem USB.",
     "Needs the wake word package switched on.": "Wymaga włączonego pakietu słowa wywołującego.",
-    "Show me how": "Pokaż mi jak",
-    "Use a face style": "Użyj stylu twarzy"
+    "Show me how": "Pokaż mi jak"
   }
 }

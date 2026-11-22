@@ -70,7 +70,7 @@
   "settings.ui.pol.look.st.ago_s": "för {n} s sedan",
   "settings.ui.pol.look.st.ago_m": "för {n} min sedan",
   "settings.ui.pol.cap.title": "Textning",
-  "settings.ui.pol.cap.help": "Var orden som roboten säger visas: som undertexter längst ned på skärmen, i bannerraden högst upp, eller inte alls. Bannerraden är till för meddelanden som en fjärranslutning, så undertexter är det vanliga valet. De är avstängda från start, utom i stilen Stock.",
+  "settings.ui.pol.cap.help": "Var orden som roboten säger visas: som undertexter längst ned på skärmen, i bannerraden högst upp, eller inte alls. Bannerraden är till för meddelanden som en fjärranslutning, så undertexter är det vanliga valet.",
   "settings.ui.pol.cap.mode": "Visa orden",
   "settings.ui.pol.cap.off_note": "Undertexter är av: slå på för att se vad den säger.",
   "settings.ui.pol.captions_mode.off": "Av",

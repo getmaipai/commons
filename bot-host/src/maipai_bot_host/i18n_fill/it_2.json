@@ -53,7 +53,7 @@
   "settings.ui.pol.look.st.ago_s": "{n} s fa",
   "settings.ui.pol.look.st.ago_m": "{n} min fa",
   "settings.ui.pol.cap.title": "Sottotitoli",
-  "settings.ui.pol.cap.help": "Scegli dove mostrare le parole pronunciate dal robot: come sottotitoli in basso, nella barra in alto oppure non mostrarle. La barra in alto è riservata a messaggi come quelli sulla connessione remota, quindi di solito è meglio usare i sottotitoli. Sono disattivati per impostazione predefinita, tranne nello stile Stock.",
+  "settings.ui.pol.cap.help": "Scegli dove mostrare le parole pronunciate dal robot: come sottotitoli in basso, nella barra in alto oppure non mostrarle. La barra in alto è riservata a messaggi come quelli sulla connessione remota, quindi di solito è meglio usare i sottotitoli.",
   "settings.ui.pol.cap.mode": "Mostra le parole",
   "settings.ui.pol.cap.off_note": "I sottotitoli sono disattivati. Attivali per vedere cosa dice.",
   "settings.ui.pol.captions_mode.off": "Disattivati",

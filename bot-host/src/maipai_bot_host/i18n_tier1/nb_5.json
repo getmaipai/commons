@@ -70,7 +70,7 @@
   "settings.ui.pol.look.st.ago_s": "for {n} s siden",
   "settings.ui.pol.look.st.ago_m": "for {n} min siden",
   "settings.ui.pol.cap.title": "Undertekster",
-  "settings.ui.pol.cap.help": "Hvor ordene roboten sier vises: som undertekster nederst på skjermen, i banneret øverst, eller ikke i det hele tatt. Banneret er for meldinger som en fjerntilkobling, så undertekster er det vanlige valget. De er av som standard, unntatt i Stock-stilen.",
+  "settings.ui.pol.cap.help": "Hvor ordene roboten sier vises: som undertekster nederst på skjermen, i banneret øverst, eller ikke i det hele tatt. Banneret er for meldinger som en fjerntilkobling, så undertekster er det vanlige valget.",
   "settings.ui.pol.cap.mode": "Vis ordene",
   "settings.ui.pol.cap.off_note": "Undertekster er av: slå på for å se hva den sier.",
   "settings.ui.pol.captions_mode.off": "Av",

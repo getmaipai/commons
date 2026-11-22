@@ -8,13 +8,11 @@
     "Needs Wi-Fi joined on the robot.": "Potřebuje robota připojeného k Wi-Fi.",
     "Needs a brain chosen.": "Potřebuje zvolený mozek.",
     "Needs a firmware update with a time source.": "Potřebuje aktualizaci firmwaru se zdrojem času.",
-    "Needs a firmware update with the style reader.": "Potřebuje aktualizaci firmwaru se čtečkou stylů.",
     "Needs a trained wake model.": "Potřebuje natrénovaný model probouzecího slova.",
     "Needs the interpreter package switched on.": "Potřebuje zapnutý balíček tlumočníka.",
     "Needs the language coach package switched on.": "Potřebuje zapnutý balíček jazykového trenéra.",
     "Needs the robot adopted. Plug it in with the USB cable.": "Potřebuje převzatého robota. Připoj ho kabelem USB.",
     "Needs the wake word package switched on.": "Potřebuje zapnutý balíček probouzecího slova.",
-    "Show me how": "Ukaž mi jak",
-    "Use a face style": "Použít styl obličeje"
+    "Show me how": "Ukaž mi jak"
   }
 }

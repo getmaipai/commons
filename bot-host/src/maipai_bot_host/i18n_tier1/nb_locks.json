@@ -8,13 +8,11 @@
     "Needs Wi-Fi joined on the robot.": "Krever at roboten har Wi-Fi tilkoblet.",
     "Needs a brain chosen.": "Krever at en hjerne er valgt.",
     "Needs a firmware update with a time source.": "Krever en firmware-oppdatering med tidskilde.",
-    "Needs a firmware update with the style reader.": "Krever en firmware-oppdatering med stilleseren.",
     "Needs a trained wake model.": "Krever en trent vekkeordmodell.",
     "Needs the interpreter package switched on.": "Krever at tolkepakken er slått på.",
     "Needs the language coach package switched on.": "Krever at språktrenerpakken er slått på.",
     "Needs the robot adopted. Plug it in with the USB cable.": "Krever at roboten er overtatt. Koble den til med USB-kabelen.",
     "Needs the wake word package switched on.": "Krever at vekkeordpakken er slått på.",
-    "Show me how": "Vis meg hvordan",
-    "Use a face style": "Bruk en ansiktsstil"
+    "Show me how": "Vis meg hvordan"
   }
 }

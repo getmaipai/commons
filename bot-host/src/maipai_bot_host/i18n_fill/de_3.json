@@ -1,7 +1,7 @@
 {
  "lang": "de",
  "strings": {
-  "settings.ui.pol.cap.help": "Hier erscheinen die Worte, die der Roboter sagt: als Untertitel unten auf dem Bildschirm, in der Bannerzeile oben oder gar nicht. Die Bannerzeile ist für Meldungen wie eine Fernverbindung gedacht. Daher sind Untertitel meist die beste Wahl. Standardmäßig sind sie ausgeschaltet, außer im Stil „Stock“.",
+  "settings.ui.pol.cap.help": "Hier erscheinen die Worte, die der Roboter sagt: als Untertitel unten auf dem Bildschirm, in der Bannerzeile oben oder gar nicht. Die Bannerzeile ist für Meldungen wie eine Fernverbindung gedacht. Daher sind Untertitel meist die beste Wahl.",
   "settings.ui.pol.cap.mode": "Worte anzeigen",
   "settings.ui.pol.cap.off_note": "Untertitel sind ausgeschaltet. Schalten Sie sie ein, um zu sehen, was der Roboter sagt.",
   "settings.ui.pol.captions_mode.off": "Aus",

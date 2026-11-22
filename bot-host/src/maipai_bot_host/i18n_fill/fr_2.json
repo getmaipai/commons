@@ -57,7 +57,7 @@
     "settings.ui.pol.look.st.ago_s": "il y a {n} s",
     "settings.ui.pol.look.st.ago_m": "il y a {n} min",
     "settings.ui.pol.cap.title": "Sous-titres",
-    "settings.ui.pol.cap.help": "Où afficher les paroles du robot : en sous-titres en bas de l’écran, dans la bannière en haut, ou pas du tout. La bannière sert aux messages comme ceux d’une connexion à distance. Les sous-titres sont donc le choix habituel. Ils sont désactivés par défaut, sauf avec le style Stock.",
+    "settings.ui.pol.cap.help": "Où afficher les paroles du robot : en sous-titres en bas de l’écran, dans la bannière en haut, ou pas du tout. La bannière sert aux messages comme ceux d’une connexion à distance. Les sous-titres sont donc le choix habituel.",
     "settings.ui.pol.cap.mode": "Afficher les paroles",
     "settings.ui.pol.cap.off_note": "Sous-titres désactivés. Activez-les pour voir ce que dit le robot.",
     "settings.ui.pol.captions_mode.off": "Désactivé"

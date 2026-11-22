@@ -40,7 +40,7 @@
   "settings.ui.pol.packs.builtin": "Innebygd",
   "settings.ui.pol.packs.builtin_help": "Følger med roboten",
   "settings.ui.pol.packs.look": "Utseendepakker",
-  "settings.ui.pol.packs.look_help": "Flere ansikter fra biblioteket. Store øyne, Bare øyne, Stock, Klassisk og Minimal står ovenfor.",
+  "settings.ui.pol.packs.look_help": "Flere ansikter fra biblioteket. Store øyne står ovenfor.",
   "settings.ui.pol.packs.none_look": "Ingen utseendepakker i biblioteket ennå.",
   "settings.ui.pol.type.look": "Utseende",
   "settings.ui.pol.type.look_help": "Ansikter og stiler",
