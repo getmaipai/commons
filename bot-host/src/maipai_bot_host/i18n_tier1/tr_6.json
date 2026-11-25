@@ -40,7 +40,7 @@
   "settings.ui.pol.packs.builtin": "Hazır",
   "settings.ui.pol.packs.builtin_help": "Robotla birlikte gelir",
   "settings.ui.pol.packs.look": "Görünüm paketleri",
-  "settings.ui.pol.packs.look_help": "Kitaplıktan daha fazla yüz. Büyük gözler, Yalnızca gözler, Orijinal, Klasik ve Sade yukarıda.",
+  "settings.ui.pol.packs.look_help": "Kitaplıktan daha fazla yüz. Büyük gözler yukarıda.",
   "settings.ui.pol.packs.none_look": "Kitaplıkta henüz görünüm paketi yok.",
   "settings.ui.pol.type.look": "Görünüm",
   "settings.ui.pol.type.look_help": "Yüzler ve stiller",

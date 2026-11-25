@@ -40,7 +40,7 @@
   "settings.ui.pol.packs.builtin": "Wbudowane",
   "settings.ui.pol.packs.builtin_help": "Dostarczane z robotem",
   "settings.ui.pol.packs.look": "Pakiety wyglądu",
-  "settings.ui.pol.packs.look_help": "Więcej twarzy z biblioteki. Duże oczy, Same oczy, Original, Klasyczna i Minimalna są powyżej.",
+  "settings.ui.pol.packs.look_help": "Więcej twarzy z biblioteki. Duże oczy są powyżej.",
   "settings.ui.pol.packs.none_look": "W bibliotece nie ma jeszcze pakietów wyglądu.",
   "settings.ui.pol.type.look": "Wygląd",
   "settings.ui.pol.type.look_help": "Twarze i style",

@@ -40,7 +40,7 @@
   "settings.ui.pol.packs.builtin": "Vestavěné",
   "settings.ui.pol.packs.builtin_help": "Součást robota",
   "settings.ui.pol.packs.look": "Balíčky vzhledu",
-  "settings.ui.pol.packs.look_help": "Další obličeje z knihovny. Velké oči, Jen oči, Původní, Klasický a Minimální jsou výše.",
+  "settings.ui.pol.packs.look_help": "Další obličeje z knihovny. Velké oči jsou výše.",
   "settings.ui.pol.packs.none_look": "V knihovně zatím nejsou žádné balíčky vzhledu.",
   "settings.ui.pol.type.look": "Vzhled",
   "settings.ui.pol.type.look_help": "Obličeje a styly",

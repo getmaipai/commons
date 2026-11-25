@@ -40,7 +40,7 @@
   "settings.ui.pol.packs.builtin": "Inbyggt",
   "settings.ui.pol.packs.builtin_help": "Följer med roboten",
   "settings.ui.pol.packs.look": "Look-paket",
-  "settings.ui.pol.packs.look_help": "Fler ansikten från biblioteket. Stora ögon, Bara ögon, Original, Klassisk och Minimal finns ovan.",
+  "settings.ui.pol.packs.look_help": "Fler ansikten från biblioteket. Stora ögon finns ovan.",
   "settings.ui.pol.packs.none_look": "Inga look-paket i biblioteket ännu.",
   "settings.ui.pol.type.look": "Look",
   "settings.ui.pol.type.look_help": "Ansikten och stilar",

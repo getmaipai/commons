@@ -40,7 +40,7 @@
   "settings.ui.pol.packs.builtin": "Indbygget",
   "settings.ui.pol.packs.builtin_help": "Følger med robotten",
   "settings.ui.pol.packs.look": "Udseendepakker",
-  "settings.ui.pol.packs.look_help": "Flere ansigter fra biblioteket. Store øjne, Kun øjne, Original, Klassisk og Minimal står ovenfor.",
+  "settings.ui.pol.packs.look_help": "Flere ansigter fra biblioteket. Store øjne står ovenfor.",
   "settings.ui.pol.packs.none_look": "Ingen udseendepakker i biblioteket endnu.",
   "settings.ui.pol.type.look": "Udseende",
   "settings.ui.pol.type.look_help": "Ansigter og stilarter",

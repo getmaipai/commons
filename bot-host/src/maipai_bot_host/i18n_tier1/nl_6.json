@@ -40,7 +40,7 @@
   "settings.ui.pol.packs.builtin": "Ingebouwd",
   "settings.ui.pol.packs.builtin_help": "Wordt met de robot meegeleverd",
   "settings.ui.pol.packs.look": "Blikpakketten",
-  "settings.ui.pol.packs.look_help": "Meer gezichten uit de bibliotheek. Grote ogen, Alleen ogen, Origineel, Klassiek en Minimaal staan hierboven.",
+  "settings.ui.pol.packs.look_help": "Meer gezichten uit de bibliotheek. Grote ogen staat hierboven.",
   "settings.ui.pol.packs.none_look": "Nog geen blikpakketten in de bibliotheek.",
   "settings.ui.pol.type.look": "Blik",
   "settings.ui.pol.type.look_help": "Gezichten en stijlen",
