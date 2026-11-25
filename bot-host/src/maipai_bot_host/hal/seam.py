@@ -332,7 +332,9 @@ class Palette(StrEnum):
     BLUE = "blue"
     AMBER = "amber"
     CYAN = "cyan"
-    MAGENTA = "magenta"
+    MAGENTA = "magenta"  # the dance only: a true magenta, apart from violet
+    VIOLET = "violet"  # getting data
+    YELLOW = "yellow"  # face seen
     PINK = "pink"  # the camera cue: a bright pink-white near 330 degrees, never red
     OFF = "off"
 
