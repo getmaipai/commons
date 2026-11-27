@@ -381,4 +381,72 @@ IT = {
     "Asking your model. This can take a minute.": "Sto interrogando il tuo modello. Può volerci un minuto.",
 }
 
+# Host-side robot settings rows (speech delivery, rest times, battery warning): the English text is the key.
+_ROWS = [
+    "Steady speech",
+    "Speech tuning",
+    "Builds the whole reply first when this computer is busy.",
+    "These numbers apply to every robot. The defaults suit most homes.",
+    "Slow speech ratio",
+    "Calm speech ratio",
+    "Busy load",
+    "Calm load",
+    "Calm replies needed",
+    "Lead-in silence",
+    "Whole replies start when speech runs slow or the load is high.",
+    "Rest times",
+    "Any person, touch or wake word wakes it. Applies to every robot.",
+    "By day",
+    "At night",
+    "Drowsy after",
+    "Asleep after",
+    "Low battery warning",
+    "It says one short line when the battery drops to this level.",
+]
+_ROW_WORDS = {
+    "es": [
+        "Voz estable", "Ajuste de la voz", "Prepara la respuesta entera antes cuando este equipo está ocupado.",
+        "Estos números valen para todos los robots. Los valores por defecto sirven en casi todos los hogares.",
+        "Límite de voz lenta", "Límite de voz tranquila", "Carga alta", "Carga baja", "Respuestas tranquilas necesarias", "Silencio de entrada",
+        "Las respuestas enteras empiezan cuando la voz va lenta o la carga es alta.", "Tiempos de descanso",
+        "Una persona, un toque o la palabra de activación lo despierta. Vale para todos los robots.",
+        "De día", "De noche", "Somnoliento tras", "Dormido tras", "Aviso de batería baja", "Dice una frase corta cuando la batería baja a este nivel.",
+    ],
+    "fr": [
+        "Voix régulière", "Réglage de la voix", "Prépare la réponse entière avant quand cet ordinateur est occupé.",
+        "Ces valeurs s'appliquent à tous les robots. Les valeurs par défaut conviennent à la plupart des foyers.",
+        "Seuil de voix lente", "Seuil de voix calme", "Charge élevée", "Charge faible", "Réponses calmes requises", "Silence d'attaque",
+        "Les réponses entières démarrent quand la voix ralentit ou que la charge est élevée.", "Temps de repos",
+        "Une personne, un toucher ou le mot de réveil le réveille. S'applique à tous les robots.",
+        "Le jour", "La nuit", "Somnolent après", "Endormi après", "Alerte batterie faible", "Il dit une courte phrase quand la batterie atteint ce niveau.",
+    ],
+    "de": [
+        "Gleichmäßige Sprache", "Sprache abstimmen", "Baut die ganze Antwort zuerst auf, wenn dieser Computer ausgelastet ist.",
+        "Diese Werte gelten für alle Roboter. Die Standardwerte passen für die meisten Haushalte.",
+        "Grenze langsame Sprache", "Grenze ruhige Sprache", "Hohe Last", "Niedrige Last", "Ruhige Antworten nötig", "Stille am Anfang",
+        "Ganze Antworten starten, wenn die Sprache langsam läuft oder die Last hoch ist.", "Ruhezeiten",
+        "Jede Person, Berührung oder das Weckwort weckt ihn. Gilt für alle Roboter.",
+        "Tagsüber", "Nachts", "Schläfrig nach", "Eingeschlafen nach", "Warnung bei leerem Akku", "Er sagt einen kurzen Satz, wenn der Akku diesen Stand erreicht.",
+    ],
+    "pt": [
+        "Voz estável", "Ajuste da voz", "Prepara a resposta inteira antes quando este computador está ocupado.",
+        "Estes valores valem para todos os robôs. Os padrões servem para a maioria das casas.",
+        "Limite de voz lenta", "Limite de voz calma", "Carga alta", "Carga baixa", "Respostas calmas necessárias", "Silêncio inicial",
+        "As respostas inteiras começam quando a voz fica lenta ou a carga é alta.", "Tempos de descanso",
+        "Uma pessoa, um toque ou a palavra de ativação o acorda. Vale para todos os robôs.",
+        "De dia", "À noite", "Sonolento após", "Dormindo após", "Aviso de bateria fraca", "Diz uma frase curta quando a bateria chega a este nível.",
+    ],
+    "it": [
+        "Voce regolare", "Regolazione della voce", "Prepara prima la risposta intera quando questo computer è occupato.",
+        "Questi valori valgono per tutti i robot. I valori predefiniti vanno bene per quasi tutte le case.",
+        "Soglia voce lenta", "Soglia voce calma", "Carico alto", "Carico basso", "Risposte calme necessarie", "Silenzio iniziale",
+        "Le risposte intere partono quando la voce rallenta o il carico è alto.", "Tempi di riposo",
+        "Una persona, un tocco o la parola di attivazione lo sveglia. Vale per tutti i robot.",
+        "Di giorno", "Di notte", "Assonnato dopo", "Addormentato dopo", "Avviso batteria scarica", "Dice una breve frase quando la batteria scende a questo livello.",
+    ],
+}
+EN.update({text: text for text in _ROWS})
+for _code, _words in _ROW_WORDS.items():
+    {"es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}[_code].update(dict(zip(_ROWS, _words, strict=True)))
+
 CATALOGS: dict[str, dict[str, str]] = {"en": EN, "es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}
