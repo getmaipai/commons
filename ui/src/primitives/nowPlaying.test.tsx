@@ -91,9 +91,9 @@ describe("Now Playing (audio layout)", () => {
     for (const name of ["Unlike", "Up next", "Lyrics", "Sleep timer", "Share"]) expect(view.getByRole("button", { name }).className).toMatch(/size-1[12]/);
     for (const button of view.container.querySelectorAll("[data-slot=player-tools] button, [data-slot=player-transport] button")) expect(button.getAttribute("aria-label") ?? button.textContent).toBeTruthy();
   });
-  test("a volume control is drawn for wide screens only (hidden below sm)", () => {
+  test("a volume control is drawn on phones too, as a full-width row above the tool buttons", () => {
     const view = render(<Player {...base} />);
-    expect(view.container.querySelector("[data-slot=player-volume]")!.className).toContain("max-sm:hidden");
+    expect(view.container.querySelector("[data-slot=player-volume]")!.className).toContain("max-sm:order-first");
   });
   test("other layouts are unchanged: video has no gradient, the mini bar has no shuffle or repeat", () => {
     const video = render(<Player src="/v" title="Clip" onShuffle={() => {}} onRepeat={() => {}} />);

@@ -1,3 +1,7 @@
+## [ui-v0.5.770] - 2026-11-28
+
+- Phone Now Playing (audio `Player`): once the art's colour is read, the art runs full width at the top and fades into a wash that covers the whole screen (the art's tone at the top, deeper at the bottom), with light text, and the volume slider is a full-width row above the tool buttons. `ArtGradient` `immersive`. Wider screens are unchanged.
+
 ## [ui-v0.5.769] - 2026-11-28
 
 - `SafeImage` `initialOnly`: with a `tintSeed`, a missing picture is the tinted tile with the name's first letter (no generated cover). `EpisodeRow` uses it, so episodes without art look calm.

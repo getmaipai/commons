@@ -1578,13 +1578,13 @@ export function Player(props: PlayerProps) {
   return withAmbient(
     // Shortcuts are delegated from the focused control inside, the way a media player takes them.
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
-    <div ref={rootRef} data-slot="player" data-layout="audio" onKeyDown={onKeyDown} className={cn("relative isolate w-full", audioLayout === "container" && "@container/player")}>
-      <ArtGradient art={poster} className="h-full" />
+    <div ref={rootRef} data-slot="player" data-layout="audio" data-immersive={artTint ? "true" : undefined} onKeyDown={onKeyDown} className={cn("relative isolate w-full", audioLayout === "container" && "@container/player", artTint && "max-sm:dark max-sm:min-h-[calc(100dvh-10rem)] max-sm:text-foreground")}>
+      <ArtGradient art={poster} immersive className="h-full" />
       {spectrum ? <div aria-hidden data-slot="player-spectrum-band" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-1/2"><PlayerSpectrum levels={spectrum.levels} active={playing} /></div> : null}
       <MediaController key="controller" ref={controllerRef as never} audio noHotkeys autohide="-1" defaultStreamType="on-demand" style={audioVars}>
         {mediaElement}
         <div className={audioLayout === "container" ? "grid w-full gap-8 @md/player:grid-cols-2 @md/player:items-center" : "grid w-full gap-8 sm:grid-cols-2 sm:items-center"}>
-          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5" data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw]", artSpring, "rounded-[var(--radius-card)]")}
+          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5" data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art(cn("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw]", artTint && "max-sm:-mx-4 max-sm:-mt-4 max-sm:w-[calc(100%+2rem)] max-sm:max-w-none max-sm:justify-self-stretch max-sm:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]"), artSpring, cn("rounded-[var(--radius-card)]", artTint && "max-sm:rounded-none"))}
           <div className="flex min-w-0 flex-col gap-5">
             <div className="min-w-0" data-slot="player-titles">
               <p className="truncate text-2xl font-bold tracking-tight">{title}</p>
@@ -1653,14 +1653,14 @@ export function Player(props: PlayerProps) {
               {rateMenu}
               {chapterMenu}
               {castButtons}
-              <span className="flex items-center max-sm:hidden" data-slot="player-volume">
+              <span className="flex items-center max-sm:order-first max-sm:w-full" data-slot="player-volume">
                 <MediaMuteButton aria-label={copy.mute} className="p-3">
                   <Icon slot="off" name="volume-x" />
                   <Icon slot="low" name="volume-1" />
                   <Icon slot="medium" name="volume-1" />
                   <Icon slot="high" name="volume-2" />
                 </MediaMuteButton>
-                <MediaVolumeRange className="p-2.5 max-md:hidden" />
+                <MediaVolumeRange className="p-2.5 max-sm:flex-1" />
               </span>
             </div>
             {resumeLine !== null ? (
