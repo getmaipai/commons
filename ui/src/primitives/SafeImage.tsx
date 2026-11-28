@@ -51,6 +51,8 @@ export interface SafeImageProps extends Omit<ImageProps, "src" | "onError"> {
   /** PRO-LOOK-01: with a seed (the item's name) the empty or broken picture is a soft tinted tile (a theme-token tint picked from the
    * seed, the first letters of the name, or the kind's icon when it has none) instead of the flat gray square. */
   tintSeed?: string;
+  /** With `tintSeed`: the tile shows the first letter of the name on the tint, no generated cover picture (podcast shows and episodes). */
+  initialOnly?: boolean;
   /** Optional name rendered on the art tile. */
   label?: string;
   onError?: ImageProps["onError"];
@@ -58,7 +60,7 @@ export interface SafeImageProps extends Omit<ImageProps, "src" | "onError"> {
 }
 
 /** An image which always occupies its box, using the kit's themed icon tile when absent or broken. */
-export function SafeImage({ src, alt = "", kind = "picture", fallbackContent, fallbackAfterIcon, tintSeed, label, className, onError, imageRef, loading = "lazy", ...props }: SafeImageProps) {
+export function SafeImage({ src, alt = "", kind = "picture", fallbackContent, fallbackAfterIcon, tintSeed, initialOnly, label, className, onError, imageRef, loading = "lazy", ...props }: SafeImageProps) {
   const fallback = useImageFallback(src);
   const Icon = getIcon(ICONS[kind]);
   const hasBoxSizing = /(?:^|\s)(?:size-|w-full|w-\[|h-full|h-\[|aspect-)/.test(className ?? "") || props.width !== undefined || props.height !== undefined;
@@ -92,9 +94,9 @@ export function SafeImage({ src, alt = "", kind = "picture", fallbackContent, fa
           ...props.style,
         }}
       >
-          {tintSeed ? <GeneratedCover title={tintSeed} hash={seedHash} /> : null}
+          {tintSeed && !initialOnly ? <GeneratedCover title={tintSeed} hash={seedHash} /> : null}
           <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_22%_20%,color-mix(in_oklab,var(--art-tint-b)_48%,transparent),transparent_72%)]" />
-          {fallbackContent ?? <Icon data-slot="safe-image-icon" aria-hidden className="absolute right-2 top-2 size-[clamp(14px,16%,28px)] opacity-75" />}
+          {fallbackContent ?? (initialOnly && tintSeed && initials(tintSeed) ? <span data-slot="safe-image-initial" aria-hidden className="text-[clamp(18px,38%,48px)] font-semibold leading-none">{[...initials(tintSeed)][0]}</span> : <Icon data-slot="safe-image-icon" aria-hidden className="absolute right-2 top-2 size-[clamp(14px,16%,28px)] opacity-75" />)}
           {fallbackAfterIcon}
           {label ? <span data-slot="safe-image-label" className="absolute inset-x-0 bottom-0 truncate bg-[image:var(--art-scrim-strong)] px-3 pb-2 pt-6 text-left text-base font-medium leading-5 text-[var(--art-foreground)]">{label}</span> : null}
       </span>

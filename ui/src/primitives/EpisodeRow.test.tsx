@@ -33,4 +33,10 @@ describe("EpisodeRow", () => {
     expect(pause).toHaveBeenCalledTimes(1);
     expect(play).not.toHaveBeenCalled();
   });
+
+  test("an episode without art draws a tinted tile with the first letter, no generated cover", () => {
+    const { container } = render(<ul><EpisodeRow title="Kitchen talk" meta="m" summary="s" duration={60} /></ul>);
+    expect(container.querySelector('[data-slot="safe-image-initial"]')?.textContent).toBe("K");
+    expect(container.querySelector('[data-slot="generated-cover"]')).toBeNull();
+  });
 });

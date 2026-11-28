@@ -1,3 +1,7 @@
+## [ui-v0.5.769] - 2026-11-28
+
+- `SafeImage` `initialOnly`: with a `tintSeed`, a missing picture is the tinted tile with the name's first letter (no generated cover). `EpisodeRow` uses it, so episodes without art look calm.
+
 ## [ui-v0.5.768] - 2026-11-28
 
 - `episode_list` rows follow the host's playback: the Play pill of the playing episode shows Pause and pausing works (`EpisodeRow` `playing`, `onPause`).

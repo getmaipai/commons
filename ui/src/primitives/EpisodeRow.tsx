@@ -27,7 +27,7 @@ const MoreHorizontalIcon = getIcon("more-horizontal");
 export function EpisodeRow({ title, meta, summary, art, duration, progress = 0, badge, density = "roomy", onSelect, onPlay, onPause, playing = false, actions = [] }: EpisodeRowProps) {
   const length = episodeDuration(duration);
   const content = <>
-    <SafeImage src={art} kind="music" alt="" className={cn("size-[72px] shrink-0 rounded-[var(--radius)] object-cover", density === "roomy" && "sm:size-[90px]")} />
+    <SafeImage src={art} kind="music" tintSeed={title} initialOnly alt="" className={cn("size-[72px] shrink-0 rounded-[var(--radius)] object-cover", density === "roomy" && "sm:size-[90px]")} />
     <span className="flex min-w-0 flex-1 flex-col justify-center gap-1">
       <span className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground"><span className="truncate">{meta}</span>{badge}</span>
       <span className="truncate text-base font-semibold text-foreground">{title}</span>
