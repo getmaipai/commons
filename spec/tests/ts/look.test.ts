@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 import { LookResult } from "../../gen/ts/look-result.js";
+import { SOUND_CLASSES } from "../../sound/ts/soundEvents";
+import { RobotOffer } from "../../gen/ts/robot-offer.js";
 
 const root = join(import.meta.dir, "../..");
 const read = (path: string) => JSON.parse(readFileSync(join(root, path), "utf8"));
@@ -33,6 +35,23 @@ test("Look vocabulary has the pinned COCO classes and tidy household lists", () 
   expect(vocab.scene_types.length).toBeLessThanOrEqual(16);
   for (const noun of vocab.nouns) expect(noun.length).toBeGreaterThanOrEqual(1);
   for (const noun of vocab.nouns) expect(noun.length).toBeLessThanOrEqual(32);
+});
+
+test("sound events vocabulary has the closed ordered classes and tier debounce", () => {
+  expect(SOUND_CLASSES.classes.map(({ id, tier }) => [id, tier])).toEqual([
+    ["smoke_alarm", "E"], ["siren", "E"], ["glass_breaking", "E"],
+    ["doorbell", "N"], ["door_knock", "N"], ["dog_barking", "N"],
+    ["cat", "A"], ["baby_crying", "N"], ["shouting", "N"],
+    ["water_running", "A"], ["appliance_beep", "A"], ["music_tv", "A"],
+  ]);
+  expect(SOUND_CLASSES.debounce_seconds).toEqual({ E: 10, N: 60, A: 60 });
+});
+
+test("robot offer cue is optional and accepts the closed cue values", () => {
+  const base = read("fixtures/records/robot-offer.example.json");
+  expect(RobotOffer.parse(base)).toEqual(base);
+  expect(RobotOffer.parse(read("fixtures/records/robot-offer.cue.example.json")).cue).toBe("none");
+  expect(RobotOffer.safeParse({ ...base, cue: "dance" }).success).toBe(false);
 });
 
 test("YOLOX nano pin has the approved checksum", () => {

@@ -500,6 +500,17 @@ def test_robot_channel_frames_and_voice_only_answers():
 
 def test_robot_offer_fixture():
     RobotOffer.model_validate(load_fixture("robot-offer.example.json"))
+    RobotOffer.model_validate(load_fixture("robot-offer.cue.example.json"))
+
+
+def test_sound_events_vocabulary_is_closed_and_ordered():
+    vocab = json.loads((ROOT / "vocab" / "sound-events.json").read_text())
+    assert [row["id"] for row in vocab["classes"]] == [
+        "smoke_alarm", "siren", "glass_breaking", "doorbell", "door_knock",
+        "dog_barking", "cat", "baby_crying", "shouting", "water_running",
+        "appliance_beep", "music_tv",
+    ]
+    assert vocab["debounce_seconds"] == {"E": 10, "N": 60, "A": 60}
 
 
 def test_robot_asset_pins_have_checksums_licences_and_no_moves_or_firmware():

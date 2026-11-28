@@ -1,0 +1,10 @@
+{
+  "id": "offer-abc124",
+  "person_id": "person-abc123",
+  "tier": 2,
+  "text": "Want me to check on that sound?",
+  "expires_at": "2026-10-05T12:10:00Z",
+  "provenance": "robot.initiative",
+  "hlc": "1791201600000:0:robot123",
+  "cue": "none"
+}

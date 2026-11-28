@@ -13,6 +13,13 @@ export const RobotOffer = z
     expires_at: z.string().datetime({ offset: true }),
     provenance: z.string().min(1).max(300),
     hlc: z.string().regex(new RegExp("^[0-9]+:[0-9]+:[a-z0-9]{6,}$")),
+    /**A hint the robot may map to its own face or head motion; a robot that does not know it ignores it.*/
+    cue: z
+      .enum(["turn_toward", "alert_face", "calm_face", "none"])
+      .describe(
+        "A hint the robot may map to its own face or head motion; a robot that does not know it ignores it.",
+      )
+      .optional(),
   })
   .strict();
 export type RobotOffer = z.infer<typeof RobotOffer>;

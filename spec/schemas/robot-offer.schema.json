@@ -45,6 +45,11 @@
     "hlc": {
       "type": "string",
       "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$"
+    },
+    "cue": {
+      "type": "string",
+      "enum": ["turn_toward", "alert_face", "calm_face", "none"],
+      "description": "A hint the robot may map to its own face or head motion; a robot that does not know it ignores it."
     }
   }
 }

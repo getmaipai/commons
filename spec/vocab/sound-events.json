@@ -1,0 +1,18 @@
+{
+  "$comment": "Readers: Home hear, the Stack hear component, and the bot. RULE A1: ambient sound labels are hints only; never store them, log them, expose them as history, or use them as a safety input.",
+  "classes": [
+    { "id": "smoke_alarm", "label": "Smoke or carbon monoxide alarm", "tier": "E" },
+    { "id": "siren", "label": "Siren", "tier": "E" },
+    { "id": "glass_breaking", "label": "Glass breaking", "tier": "E" },
+    { "id": "doorbell", "label": "Doorbell", "tier": "N" },
+    { "id": "door_knock", "label": "Door knock", "tier": "N" },
+    { "id": "dog_barking", "label": "Dog barking", "tier": "N" },
+    { "id": "cat", "label": "Cat", "tier": "A" },
+    { "id": "baby_crying", "label": "Baby crying", "tier": "N" },
+    { "id": "shouting", "label": "Shouting", "tier": "N" },
+    { "id": "water_running", "label": "Water running", "tier": "A" },
+    { "id": "appliance_beep", "label": "Appliance beep", "tier": "A" },
+    { "id": "music_tv", "label": "Music or TV", "tier": "A" }
+  ],
+  "debounce_seconds": { "E": 10, "N": 60, "A": 60 }
+}

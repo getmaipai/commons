@@ -1,3 +1,7 @@
+## [spec-v0.1.494] - 2026-11-28
+
+- Add the closed sound event vocabulary and optional robot offer cue hint.
+
 ## [spec-v0.1.493] - 2026-11-28
 
 - Add optional `episode_list.group_field` and document its adjacent-row heading behavior.
