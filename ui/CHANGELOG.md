@@ -1,3 +1,7 @@
+## [ui-v0.5.777] - 2026-11-28
+
+- Icon `broom` (clean-up, used for the ad status mark).
+
 ## [ui-v0.5.776] - 2026-11-28
 
 - Phone immersive Now Playing: tighter gaps and a 40%-height art so the title, scrubber, transport, volume and tool row all fit on one screen.
