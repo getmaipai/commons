@@ -2128,6 +2128,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
                 if (selected) dispatchSkip(node.skip_actions?.range_select, { ...selected, start_sec: selected.startSec, end_sec: selected.endSec, action_id: "range_select" });
               } : undefined}
               skipOverlay={skipOverlay}
+              marks={node.marks_field && item ? parseMarks(readField(item, node.marks_field)) : undefined}
               compactSkipOverlay={skipOverlay}
               doubleTapSeek={node.double_tap_seek}
               longPressSpeed={node.long_press_speed}

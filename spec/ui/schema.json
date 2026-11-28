@@ -3628,6 +3628,11 @@
           "$ref": "#/$defs/binding",
           "description": "Optional binding returning `{saved_label, undo_available, buttons:[{id,label,kind}]}` for the saved skip pill and skip buttons."
         },
+        "marks_field": {
+          "type": "string",
+          "minLength": 1,
+          "description": "AD-MARK-01: the item field holding status marks (as `episode_list.item_marks_field`), drawn at the start of the audio player's tool row."
+        },
         "skip_actions": {
           "type": "object",
           "additionalProperties": false,

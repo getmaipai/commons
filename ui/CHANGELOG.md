@@ -1,3 +1,7 @@
+## [ui-v0.5.775] - 2026-11-28
+
+- Audio `Player`: `marks` (node `marks_field`) draws the status marks at the start of the tool row. Phone immersive Now Playing: the full-bleed art is 46% of the screen height (was 36%) now that the app header can step aside.
+
 ## [ui-v0.5.774] - 2026-11-28
 
 - Episode row status marks sit on the play button's line (end side) instead of the meta line, so a phone keeps the whole date.

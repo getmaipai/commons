@@ -1,3 +1,7 @@
+## [spec-v0.1.498] - 2026-11-28
+
+- `player` gains `marks_field` (status marks in the audio player's tool row), matching ui 0.5.775.
+
 ## [spec-v0.1.497] - 2026-11-28
 
 - `episode_list` gains `item_marks_field` and `on_mark` (status marks on a row: played, saved, ads), matching ui 0.5.773.

@@ -30,6 +30,7 @@ import {
 import { getIcon } from "@/kit/icons";
 import { AmbientGlow, loadArtColors, meanColor } from "@/kit/primitives/AmbientGlow";
 import { LyricsList, type TimedLyricLine } from "@/kit/elements/lyrics-list";
+import { EpisodeMarks, type EpisodeMark } from "@/kit/primitives/EpisodeRow";
 import { SafeImage } from "@/kit/primitives/SafeImage";
 import { Badge } from "@/kit/ui/badge";
 import { Button } from "@/kit/ui/button";
@@ -233,6 +234,8 @@ export interface PlayerProps {
   skipRanges?: readonly PlayerSkipRange[];
   onRangeSelect?: (id: string) => void;
   skipOverlay?: ReactNode;
+  /** Status marks (played, saved, ads) drawn at the start of the audio layout's tool row. */
+  marks?: readonly EpisodeMark[];
   compactSkipOverlay?: ReactNode;
   timeline?: "original" | "skipped";
   skipMap?: { toSkipped(t: number): number; toOriginal(t: number): number };
@@ -503,6 +506,7 @@ export function Player(props: PlayerProps) {
     skipRanges,
     onRangeSelect,
     skipOverlay,
+    marks,
     compactSkipOverlay,
     timeline = "original",
     skipMap,
@@ -1594,7 +1598,7 @@ export function Player(props: PlayerProps) {
       <MediaController key="controller" ref={controllerRef as never} audio noHotkeys autohide="-1" defaultStreamType="on-demand" style={audioVars}>
         {mediaElement}
         <div className={audioLayout === "container" ? "grid w-full gap-8 @md/player:grid-cols-2 @md/player:items-center" : "grid w-full gap-8 sm:grid-cols-2 sm:items-center"}>
-          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5" data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art(cn("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw]", artTint && "max-sm:-mx-4 max-sm:-mt-4 max-sm:w-[calc(100%+2rem)] max-sm:max-w-none max-sm:justify-self-stretch max-sm:aspect-auto max-sm:h-[min(100vw,36dvh)] max-sm:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]"), artSpring, cn("rounded-[var(--radius-card)]", artTint && "max-sm:rounded-none"))}
+          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5" data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art(cn("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw]", artTint && "max-sm:-mx-4 max-sm:-mt-4 max-sm:w-[calc(100%+2rem)] max-sm:max-w-none max-sm:justify-self-stretch max-sm:aspect-auto max-sm:h-[min(100vw,46dvh)] max-sm:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]"), artSpring, cn("rounded-[var(--radius-card)]", artTint && "max-sm:rounded-none"))}
           <div className="flex min-w-0 flex-col gap-5">
             <div className="min-w-0" data-slot="player-titles">
               <p className="truncate text-2xl font-bold tracking-tight">{title}</p>
@@ -1649,6 +1653,7 @@ export function Player(props: PlayerProps) {
               ) : null}
             </div>
             <div className="flex flex-wrap items-center justify-center gap-1" data-slot="player-tools">
+              {marks && marks.length > 0 ? <EpisodeMarks marks={marks} className="px-2" /> : null}
               {onLike ? (
                 <Button type="button" variant="ghost" size="icon" className={tool} aria-label={liked ? copy.unlike : copy.like} aria-pressed={liked} data-slot="player-like" onClick={() => { if (!liked) likeHaptic(); onLike(); }}>
                   <HeartGlyph key={likePops} aria-hidden className={cn("size-6", liked && "fill-current text-primary", liked && likePops > 0 && LIKE_POP_CLASS)} />

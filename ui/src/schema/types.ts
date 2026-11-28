@@ -358,6 +358,8 @@ export const PlayerNodeSchema = z.object({
   skip: z.object({ back: z.number().min(1).max(120), forward: z.number().min(1).max(120) }).strict().optional(),
   skip_ranges: BindingSchema.optional(),
   skip_bar: BindingSchema.optional(),
+  /** The item field holding status marks (see `episode_list.item_marks_field`), drawn in the audio player's tool row. */
+  marks_field: z.string().min(1).optional(),
   skip_actions: z.object({
     range_select: ActionSchema.optional(), undo: ActionSchema.optional(), skip_button: ActionSchema.optional(),
     hear_anyway: ActionSchema.optional(), wrong: ActionSchema.optional(), missed: ActionSchema.optional(),
