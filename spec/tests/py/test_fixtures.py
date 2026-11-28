@@ -504,7 +504,7 @@ def test_robot_offer_fixture():
 
 
 def test_sound_events_vocabulary_is_closed_and_ordered():
-    vocab = json.loads((ROOT / "vocab" / "sound-events.json").read_text())
+    vocab = json.loads((Path(__file__).resolve().parents[2] / "vocab" / "sound-events.json").read_text())
     assert [row["id"] for row in vocab["classes"]] == [
         "smoke_alarm", "siren", "glass_breaking", "doorbell", "door_knock",
         "dog_barking", "cat", "baby_crying", "shouting", "water_running",
