@@ -6,9 +6,30 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { cn, FOCUS_RING } from "@/kit/utils";
 
 export interface EpisodeMenuAction { label: string; icon?: ComponentType<{ className?: string }>; onSelect: () => void }
+/** One small status icon on a row: `tone` colours it (muted, warn, ok, accent); `badge` is a count over its corner; `busy` shows a ring. */
+export interface EpisodeMark { id: string; icon: string; label: string; tone?: "muted" | "warn" | "ok" | "accent"; badge?: number; busy?: boolean }
+const MARK_TONE: Record<NonNullable<EpisodeMark["tone"]>, string> = { muted: "text-muted-foreground", warn: "text-[var(--status-warn)]", ok: "text-[var(--status-ok)]", accent: "text-primary" };
+export function EpisodeMarks({ marks, onMark, className }: { marks: readonly EpisodeMark[]; onMark?: (id: string) => void; className?: string }) {
+  if (marks.length === 0) return null;
+  return <span data-slot="episode-marks" className={cn("flex shrink-0 items-center gap-1", className)}>
+    {marks.map((mark) => {
+      const Glyph = getIcon(mark.icon);
+      const tap = onMark ? (event: { stopPropagation(): void }) => { event.stopPropagation(); onMark(mark.id); } : undefined;
+      const glyph = <span className="relative inline-flex size-6 items-center justify-center">
+        <Glyph aria-hidden="true" className={cn("size-4", MARK_TONE[mark.tone ?? "muted"])} />
+        {mark.busy ? <span aria-hidden="true" data-slot="episode-mark-busy" className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-current text-primary motion-reduce:animate-none" /> : null}
+        {mark.badge && mark.badge > 0 ? <span aria-hidden="true" data-slot="episode-mark-badge" className="absolute -top-1 -right-1 flex min-w-3.5 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-[14px] font-bold text-primary-foreground">{mark.badge}</span> : null}
+      </span>;
+      return tap
+        ? <button key={mark.id} type="button" data-mark={mark.id} aria-label={mark.label} title={mark.label} onClick={tap} className={cn("pointer-events-auto relative z-20 rounded-full", FOCUS_RING)}>{glyph}</button>
+        : <span key={mark.id} data-mark={mark.id} role="img" aria-label={mark.label} title={mark.label}>{glyph}</span>;
+    })}
+  </span>;
+}
+
 export interface EpisodeRowProps {
   title: string; meta?: string; summary?: string; art?: string; duration?: number; progress?: number;
-  badge?: ReactNode; density?: "compact" | "roomy"; onSelect?: () => void; onPlay?: () => void; onPause?: () => void; playing?: boolean;
+  badge?: ReactNode; marks?: readonly EpisodeMark[]; onMark?: (id: string) => void; density?: "compact" | "roomy"; onSelect?: () => void; onPlay?: () => void; onPause?: () => void; playing?: boolean;
   actions?: EpisodeMenuAction[];
 }
 
@@ -24,12 +45,12 @@ const PlayIcon = getIcon("play");
 const PauseIcon = getIcon("pause");
 const MoreHorizontalIcon = getIcon("more-horizontal");
 
-export function EpisodeRow({ title, meta, summary, art, duration, progress = 0, badge, density = "roomy", onSelect, onPlay, onPause, playing = false, actions = [] }: EpisodeRowProps) {
+export function EpisodeRow({ title, meta, summary, art, duration, progress = 0, badge, marks = [], onMark, density = "roomy", onSelect, onPlay, onPause, playing = false, actions = [] }: EpisodeRowProps) {
   const length = episodeDuration(duration);
   const content = <>
     <SafeImage src={art} kind="music" tintSeed={title} initialOnly alt="" className={cn("size-[72px] shrink-0 rounded-[var(--radius)] object-cover", density === "roomy" && "sm:size-[90px]")} />
     <span className="flex min-w-0 flex-1 flex-col justify-center gap-1">
-      <span className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground"><span className="truncate">{meta}</span>{badge}</span>
+      <span className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground"><span className="truncate">{meta}</span>{badge}<EpisodeMarks marks={marks} onMark={onMark} className="ms-auto" /></span>
       <span className="truncate text-base font-semibold text-foreground">{title}</span>
       <span className="line-clamp-1 text-sm text-muted-foreground sm:line-clamp-2">{summary}</span>
       <span className="mt-1 flex items-center gap-2">

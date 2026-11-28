@@ -1,3 +1,7 @@
+## [ui-v0.5.773] - 2026-11-28
+
+- `episode_list` status marks: `item_marks_field` (rows hold `[{ id, icon, label, tone, badge?, busy? }]`) draws a strip of small icons at the end of the meta line (tone `muted`, `warn`, `ok`, `accent`; a count badge; a busy ring), and `on_mark` maps a mark id to the action its tap runs. Colours come from `--status-warn` and `--status-ok`.
+
 ## [ui-v0.5.772] - 2026-11-28
 
 - Phone Now Playing: the full-width art is capped at 36% of the screen height (cropped, still fading) so the scrubber and play controls are visible without scrolling.

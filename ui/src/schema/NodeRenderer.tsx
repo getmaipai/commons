@@ -10,6 +10,7 @@ import { List } from "@/kit/primitives/List";
 import { CardGrid } from "@/kit/primitives/CardGrid";
 import { MediaShelf } from "@/kit/primitives/MediaShelf";
 import { EpisodeList } from "@/kit/primitives/EpisodeList";
+import type { EpisodeMark } from "@/kit/primitives/EpisodeRow";
 import { LockTile, collapseLocked } from "@/kit/elements/adult-lock";
 import { LoopPoster } from "@/kit/primitives/LoopPoster";
 import { CategoryTiles, QuickTiles, TopResultCard, TrackRows } from "@/kit/primitives/MusicBlocks";
@@ -1601,6 +1602,17 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
   );
 }
 
+function parseMarks(value: unknown): EpisodeMark[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    if (!entry || typeof entry !== "object") return [];
+    const mark = entry as Record<string, unknown>;
+    if (typeof mark.id !== "string" || typeof mark.icon !== "string" || typeof mark.label !== "string") return [];
+    const tone = mark.tone === "warn" || mark.tone === "ok" || mark.tone === "accent" || mark.tone === "muted" ? mark.tone : undefined;
+    return [{ id: mark.id, icon: mark.icon, label: mark.label, tone, badge: typeof mark.badge === "number" ? mark.badge : undefined, busy: mark.busy === true }];
+  });
+}
+
 function EpisodeListNodeView({ node, state }: { node: EpisodeListNode; state: Row }) {
   const query = useBinding<Row[]>(node.bind, state);
   const { dispatch } = useDispatchAction();
@@ -1618,7 +1630,7 @@ function EpisodeListNodeView({ node, state }: { node: EpisodeListNode; state: Ro
         const title = String(readField(row, node.item_title_field) ?? "");
         const rawDuration = readField(row, node.item_duration_field);
         const actions = (node.menu ?? []).filter((item) => !item.condition_field || Boolean(readField(row, item.condition_field))).map((item) => ({ label: item.label, icon: item.icon ? getIcon(item.icon) : undefined, onSelect: () => dispatch(item.action, [row]) }));
-        return { title, meta: String(readField(row, node.item_meta_field) ?? ""), summary: String(readField(row, node.item_summary_field) ?? ""), art: localPicture(readField(row, node.item_media_field)) ?? undefined, duration: typeof rawDuration === "number" ? rawDuration : undefined, progress: node.item_progress_field ? Number(readField(row, node.item_progress_field) ?? 0) : 0, badge: node.item_badge_field && readField(row, node.item_badge_field) ? <Badge variant="secondary">{String(readField(row, node.item_badge_field))}</Badge> : undefined, density: node.density ?? "roomy", onSelect: node.on_select ? () => dispatch(node.on_select!, [row]) : undefined, onPlay: node.on_play ? () => dispatch(node.on_play!, [row]) : undefined, playing: (() => { const id = playId(row); return !!id && !!host?.playback?.isPlaying(id); })(), onPause: () => { const id = playId(row); if (id) host?.playback?.pause(id); }, actions };
+        return { title, meta: String(readField(row, node.item_meta_field) ?? ""), summary: String(readField(row, node.item_summary_field) ?? ""), art: localPicture(readField(row, node.item_media_field)) ?? undefined, duration: typeof rawDuration === "number" ? rawDuration : undefined, progress: node.item_progress_field ? Number(readField(row, node.item_progress_field) ?? 0) : 0, badge: node.item_badge_field && readField(row, node.item_badge_field) ? <Badge variant="secondary">{String(readField(row, node.item_badge_field))}</Badge> : undefined, marks: node.item_marks_field ? parseMarks(readField(row, node.item_marks_field)) : undefined, onMark: node.on_mark ? (id) => { const action = node.on_mark![id]; if (action) dispatch(action, [row]); } : undefined, density: node.density ?? "roomy", onSelect: node.on_select ? () => dispatch(node.on_select!, [row]) : undefined, onPlay: node.on_play ? () => dispatch(node.on_play!, [row]) : undefined, playing: (() => { const id = playId(row); return !!id && !!host?.playback?.isPlaying(id); })(), onPause: () => { const id = playId(row); if (id) host?.playback?.pause(id); }, actions };
       }} />
       {collapsed.hasLocked ? <LockTile shape="row" making={collapsed.making} /> : null}
     </>}

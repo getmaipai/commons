@@ -39,4 +39,17 @@ describe("EpisodeRow", () => {
     expect(container.querySelector('[data-slot="safe-image-initial"]')?.textContent).toBe("K");
     expect(container.querySelector('[data-slot="generated-cover"]')).toBeNull();
   });
+  test("status marks show icon, tone, count badge and busy ring, and a tap runs onMark without selecting the row", () => {
+    const mark = mock((_id: string) => {}); const select = mock(() => {});
+    const { container, getByRole } = render(<ul><EpisodeRow title="T" meta="m" summary="s" duration={60} onSelect={select} marks={[{ id: "played", icon: "check", label: "Played", tone: "muted" }, { id: "cleaned", icon: "sparkles", label: "Ads found", tone: "warn", badge: 3 }, { id: "busy", icon: "sparkles", label: "Analysing", busy: true }]} onMark={mark} /></ul>);
+    expect(container.querySelector('[data-slot="episode-mark-badge"]')?.textContent).toBe("3");
+    expect(container.querySelector('[data-slot="episode-mark-busy"]')).toBeTruthy();
+    fireEvent.click(getByRole("button", { name: "Ads found" }));
+    expect(mark).toHaveBeenCalledWith("cleaned"); expect(select).not.toHaveBeenCalled();
+  });
+  test("marks without onMark are plain labelled images", () => {
+    const { getByRole, queryAllByRole } = render(<ul><EpisodeRow title="T" marks={[{ id: "played", icon: "check", label: "Played" }]} /></ul>);
+    expect(getByRole("img", { name: "Played" })).toBeTruthy();
+    expect(queryAllByRole("button", { name: "Played" })).toHaveLength(0);
+  });
 });
