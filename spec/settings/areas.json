@@ -386,6 +386,13 @@
               "tab": "privacy"
             },
             {
+              "label": "Household sounds",
+              "group": "household.ambient",
+              "scope": "household",
+              "min_role": "admin",
+              "tab": "privacy"
+            },
+            {
               "label": "Manage",
               "links": [
                 {
@@ -1309,6 +1316,13 @@
       "device_kind": "robot",
       "label": "This robot",
       "group": "robot.hello",
+      "scope": "device",
+      "min_role": "admin"
+    },
+    {
+      "device_kind": "robot",
+      "label": "Household sounds",
+      "group": "device.ambient",
       "scope": "device",
       "min_role": "admin"
     }

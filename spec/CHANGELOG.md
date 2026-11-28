@@ -1,3 +1,7 @@
+## [spec-v0.1.496] - 2026-11-28
+
+- Household sound switches placed in settings.
+
 ## [spec-v0.1.495] - 2026-11-28
 
 - `generation.styles.civitai` (Use Civitai) now defaults to off, with the help text "Off until you turn it on". A stored value keeps its value; an unset one becomes off. Nothing reaches civitai.com until an admin switches it on.

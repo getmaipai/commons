@@ -4597,6 +4597,52 @@
     ]
   },
   {
+    "key": "device.ambient",
+    "scope": "device",
+    "selector": "select",
+    "range": {
+      "options": [
+        "none",
+        "continual",
+        "on_demand"
+      ]
+    },
+    "default": "none",
+    "label": "Listen for household sounds",
+    "help": "Let this device listen for a smoke alarm, glass breaking, a doorbell and a few other sounds. Nothing is recorded, and only the adults are told.",
+    "copy": {
+      "does": "Lets a robot or hub device listen for a few household sounds and tell the adults.",
+      "options": {
+        "none": "Off. Nothing is listened for.",
+        "continual": "Listens whenever the device's voice link is open.",
+        "on_demand": "Listens only during a turn (not built yet)."
+      }
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "device.ambient",
+    "honoured_by": [
+      "home"
+    ]
+  },
+  {
+    "key": "house.ambient.enabled",
+    "scope": "household",
+    "selector": "boolean",
+    "default": true,
+    "label": "Allow household sounds to be heard",
+    "help": "One switch for the whole home. Turn it off and no device listens for household sounds.",
+    "copy": {
+      "does": "Lets a device you turned on listen for household sounds. Off stops all of them."
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "household.ambient",
+    "honoured_by": [
+      "home"
+    ]
+  },
+  {
     "key": "voice.wakeword.enabled",
     "scope": "device",
     "selector": "boolean",

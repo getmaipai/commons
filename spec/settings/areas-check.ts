@@ -84,7 +84,7 @@ export const ROLES: readonly Role[] = defs.role.enum as Role[];
 /** Expert groups a non-developer section may draw (a Home page that has always shown one expert key, Network's hub port). Only shrinks. */
 export const EXPERT_OUTSIDE_DEVELOPER: readonly string[] = ["household.network_port"];
 
-export const HOUSEHOLD_CARD_ALLOWLIST: readonly string[] = ["news"];
+export const HOUSEHOLD_CARD_ALLOWLIST: readonly string[] = ["news", "household.ambient"];
 export const PAGE_COUNT_ENFORCED = true;
 export const SETTINGS_CAP_ENFORCED = false;
 export function checkPageCount(area: SettingsArea): string[] {
