@@ -55,7 +55,7 @@ export function EpisodeRow({ title, meta, summary, art, duration, progress = 0, 
   const content = <>
     <SafeImage src={art} kind="music" tintSeed={title} initialOnly alt="" className={cn("size-[72px] shrink-0 rounded-[var(--radius)] object-cover", density === "roomy" && "sm:size-[90px]")} />
     <span className="flex min-w-0 flex-1 flex-col justify-center gap-1">
-      <span className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground"><span className="truncate">{meta}</span>{badge}<EpisodeMarks marks={marks} onMark={onMark} className="ms-auto" /></span>
+      <span className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground"><span className="truncate">{meta}</span>{badge}</span>
       <span className="truncate text-base font-semibold text-foreground">{title}</span>
       <span className="line-clamp-1 text-sm text-muted-foreground sm:line-clamp-2">{summary}</span>
       <span className="mt-1 flex items-center gap-2">
@@ -63,6 +63,7 @@ export function EpisodeRow({ title, meta, summary, art, duration, progress = 0, 
           {playing ? <PauseIcon aria-hidden="true" className="size-3 fill-current" /> : <PlayIcon aria-hidden="true" className="size-3 fill-current" />}{playing ? "Pause" : length}
           {progress > 0 ? <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-primary" style={{ transform: `scaleX(${Math.min(1, Math.max(0, progress))})`, transformOrigin: "left" }} /> : null}
         </Button>
+        <EpisodeMarks marks={marks} onMark={onMark} className="ms-auto" />
       </span>
     </span>
   </>;

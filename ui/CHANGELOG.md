@@ -1,3 +1,7 @@
+## [ui-v0.5.774] - 2026-11-28
+
+- Episode row status marks sit on the play button's line (end side) instead of the meta line, so a phone keeps the whole date.
+
 ## [ui-v0.5.773] - 2026-11-28
 
 - `episode_list` status marks: `item_marks_field` (rows hold `[{ id, icon, label, tone, badge?, busy? }]`) draws a strip of small icons at the end of the meta line (tone `muted`, `warn`, `ok`, `accent`; a count badge; a busy ring), and `on_mark` maps a mark id to the action its tap runs. Colours come from `--status-warn` and `--status-ok`.
