@@ -25,4 +25,12 @@ describe("EpisodeRow", () => {
     expect(layer).toBeTruthy();
     expect(layer!.className).toContain("[&_button]:pointer-events-auto");
   });
+
+  test("a playing row shows Pause and pressing it pauses instead of playing", () => {
+    const play = mock(() => {}); const pause = mock(() => {});
+    const { getByRole } = render(<ul><EpisodeRow title="Now" duration={600} playing onPlay={play} onPause={pause} /></ul>);
+    fireEvent.click(getByRole("button", { name: "Pause Now" }));
+    expect(pause).toHaveBeenCalledTimes(1);
+    expect(play).not.toHaveBeenCalled();
+  });
 });

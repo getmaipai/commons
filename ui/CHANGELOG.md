@@ -1,3 +1,7 @@
+## [ui-v0.5.768] - 2026-11-28
+
+- `episode_list` rows follow the host's playback: the Play pill of the playing episode shows Pause and pausing works (`EpisodeRow` `playing`, `onPause`).
+
 ## [ui-v0.5.767] - 2026-11-28
 
 - Add optional `episode_list.group_field` headings when adjacent rows change grouping value; empty values are skipped.
