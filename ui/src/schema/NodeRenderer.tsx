@@ -1607,7 +1607,7 @@ function EpisodeListNodeView({ node, state }: { node: EpisodeListNode; state: Ro
   const rows = Array.isArray(query.data) ? query.data : query.data ? [query.data] : [];
   const collapsed = collapseLocked(rows, (row) => readField(row, node.locked_field ?? "locked") === true, (row) => readField(row, node.making_field ?? "making") === true);
   const openRows = collapsed.open;
-  return <AsyncState data={query.data} error={query.isError} isFetching={query.isFetching} onRetry={() => query.refetch()} errorLayout="row" isEmpty={(items) => (Array.isArray(items) ? items.length : 1) === 0 && !node.empty_state} emptyIcon={node.empty_state?.icon ?? "inbox"} emptyText={node.empty_state?.text ?? i18n._({ id: "ui.No episodes yet.", message: "No episodes yet." })} emptyActionLabel={node.empty_state?.action_label} onEmptyAction={node.empty_state?.action ? () => dispatch(node.empty_state!.action!) : undefined}>
+  return <AsyncState data={query.data} error={query.isError} isFetching={query.isFetching} onRetry={() => query.refetch()} errorLayout="row" isEmpty={(items) => Array.isArray(items) && items.length === 0} emptyIcon={node.empty_state?.icon ?? "inbox"} emptyText={node.empty_state?.text ?? i18n._({ id: "ui.No episodes yet.", message: "No episodes yet." })} emptyActionLabel={node.empty_state?.action_label} onEmptyAction={node.empty_state?.action ? () => dispatch(node.empty_state!.action!) : undefined}>
     {() => <>
       <EpisodeList items={openRows} getKey={(row) => String(readField(row, node.item_key_field))} renderEpisode={(row) => {
         const title = String(readField(row, node.item_title_field) ?? "");

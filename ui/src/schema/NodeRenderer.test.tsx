@@ -405,6 +405,15 @@ describe("NodeRenderer > episode_list", () => {
     expect(EpisodeListNodeSchema.safeParse({ ...node, density: "wide" }).success).toBe(false);
     expect(EpisodeListNodeSchema.safeParse({ ...node, menu: [{ label: "Save", action: { nonsense: true } }] }).success).toBe(false);
   });
+  test("an empty list draws its declared empty state", async () => {
+    const original = globalThis.fetch;
+    globalThis.fetch = mock(() => Promise.resolve(new Response("[]", { status: 200, headers: { "content-type": "application/json" } }))) as unknown as typeof fetch;
+    try {
+      const node = { type: "episode_list" as const, bind: { source: "route" as const, path: "/api/episodes", stream: false }, item_key_field: "id", item_title_field: "title", item_meta_field: "meta", item_summary_field: "summary", item_media_field: "art", item_duration_field: "duration_s", empty_state: { type: "empty_state" as const, icon: "layout-list", text: "Your queue is empty." } };
+      const { findByText } = renderNode(node);
+      expect(await findByText("Your queue is empty.")).toBeTruthy();
+    } finally { globalThis.fetch = original; }
+  });
   test("renders a bound episode, maps fields and dispatches play", async () => {
     const original = globalThis.fetch;
     globalThis.fetch = mock(() => Promise.resolve(new Response(JSON.stringify([{ id: "ep-1", title: "Fresh Start", published: "10h ago", summary: "A conversation about beginnings.", art: "/cover.png", duration_s: 10500, progress: 0.2 }]), { status: 200 }))) as unknown as typeof fetch;

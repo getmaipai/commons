@@ -1,3 +1,7 @@
+## [ui-v0.5.765] - 2026-11-28
+
+- Fix: an `episode_list` with no rows now draws its `empty_state` (it drew nothing when an empty state was declared).
+
 ## [ui-v0.5.764] - 2026-11-28
 
 - Add `EpisodeRow` and the bound `episode_list` UI schema node for podcast episode feeds, including playback progress, menus, empty state, and Adult Lock handling.
