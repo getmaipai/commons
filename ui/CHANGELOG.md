@@ -1,3 +1,7 @@
+## [ui-v0.5.772] - 2026-11-28
+
+- Phone Now Playing: the full-width art is capped at 36% of the screen height (cropped, still fading) so the scrubber and play controls are visible without scrolling.
+
 ## [ui-v0.5.771] - 2026-11-28
 
 - The phone Now Playing wash fades out at its bottom edge instead of ending in a hard line above the details.
