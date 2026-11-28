@@ -1609,7 +1609,7 @@ function parseMarks(value: unknown): EpisodeMark[] {
     const mark = entry as Record<string, unknown>;
     if (typeof mark.id !== "string" || typeof mark.icon !== "string" || typeof mark.label !== "string") return [];
     const tone = mark.tone === "warn" || mark.tone === "ok" || mark.tone === "accent" || mark.tone === "muted" ? mark.tone : undefined;
-    return [{ id: mark.id, icon: mark.icon, label: mark.label, tone, badge: typeof mark.badge === "number" ? mark.badge : undefined, busy: mark.busy === true }];
+    return [{ id: mark.id, icon: mark.icon, label: mark.label, tone, badge: typeof mark.badge === "number" ? mark.badge : undefined, busy: mark.busy === true, progress: typeof mark.progress === "number" ? mark.progress : undefined }];
   });
 }
 

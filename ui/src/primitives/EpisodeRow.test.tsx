@@ -52,4 +52,9 @@ describe("EpisodeRow", () => {
     expect(getByRole("img", { name: "Played" })).toBeTruthy();
     expect(queryAllByRole("button", { name: "Played" })).toHaveLength(0);
   });
+  test("a busy mark with a progress number draws a ring, not the endless spin", () => {
+    const { container } = render(<ul><EpisodeRow title="T" marks={[{ id: "ads", icon: "broom", label: "Transcribing 40%", busy: true, progress: 40 }]} /></ul>);
+    expect(container.querySelector('[data-slot="episode-mark-progress"]')).toBeTruthy();
+    expect(container.querySelector('[data-slot="episode-mark-busy"]')).toBeNull();
+  });
 });

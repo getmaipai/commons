@@ -7,7 +7,7 @@ import { cn, FOCUS_RING } from "@/kit/utils";
 
 export interface EpisodeMenuAction { label: string; icon?: ComponentType<{ className?: string }>; onSelect: () => void }
 /** One small status icon on a row: `tone` colours it (muted, warn, ok, accent); `badge` is a count over its corner; `busy` shows a ring. */
-export interface EpisodeMark { id: string; icon: string; label: string; tone?: "muted" | "warn" | "ok" | "accent"; badge?: number; busy?: boolean }
+export interface EpisodeMark { id: string; icon: string; label: string; tone?: "muted" | "warn" | "ok" | "accent"; badge?: number; busy?: boolean; /** 0 to 100: a progress ring instead of the endless spin. */ progress?: number }
 function markTone(tone: EpisodeMark["tone"]): string {
   if (tone === "warn") return "text-[var(--status-warn)]";
   if (tone === "ok") return "text-[var(--status-ok)]";
@@ -22,7 +22,12 @@ export function EpisodeMarks({ marks, onMark, className }: { marks: readonly Epi
       const tap = onMark ? (event: { stopPropagation(): void }) => { event.stopPropagation(); onMark(mark.id); } : undefined;
       const glyph = <span className="relative inline-flex size-6 items-center justify-center">
         <Glyph aria-hidden="true" className={cn("size-4", markTone(mark.tone))} />
-        {mark.busy ? <span aria-hidden="true" data-slot="episode-mark-busy" className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-current text-primary motion-reduce:animate-none" /> : null}
+        {mark.busy && typeof mark.progress === "number" ? (
+          <svg aria-hidden="true" data-slot="episode-mark-progress" viewBox="0 0 24 24" className="absolute inset-0 -rotate-90 text-primary">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" pathLength={100} strokeDasharray={`${Math.max(3, Math.min(100, mark.progress))} 100`} className="motion-safe:transition-[stroke-dasharray]" />
+          </svg>
+        ) : mark.busy ? <span aria-hidden="true" data-slot="episode-mark-busy" className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-current text-primary motion-reduce:animate-none" /> : null}
         {mark.badge && mark.badge > 0 ? <span aria-hidden="true" data-slot="episode-mark-badge" className="absolute -top-1 -right-1 flex min-w-3.5 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-[14px] font-bold text-primary-foreground">{mark.badge}</span> : null}
       </span>;
       return tap
