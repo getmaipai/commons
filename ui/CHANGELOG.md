@@ -1,3 +1,7 @@
+## [ui-v0.5.776] - 2026-11-28
+
+- Phone immersive Now Playing: tighter gaps and a 40%-height art so the title, scrubber, transport, volume and tool row all fit on one screen.
+
 ## [ui-v0.5.775] - 2026-11-28
 
 - Audio `Player`: `marks` (node `marks_field`) draws the status marks at the start of the tool row. Phone immersive Now Playing: the full-bleed art is 46% of the screen height (was 36%) now that the app header can step aside.
