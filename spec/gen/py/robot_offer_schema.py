@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, conint, constr
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, conint, constr
 
 
 class RobotOffer(BaseModel):
@@ -19,4 +19,7 @@ class RobotOffer(BaseModel):
     expires_at: AwareDatetime
     provenance: constr(min_length=1, max_length=300)
     hlc: constr(pattern=r'^[0-9]+:[0-9]+:[a-z0-9]{6,}$')
-    cue: Literal['turn_toward', 'alert_face', 'calm_face', 'none'] | None = None
+    cue: Literal['turn_toward', 'alert_face', 'calm_face', 'none'] | None = Field(
+        None,
+        description='A hint the robot may map to its own face or head motion; a robot that does not know it ignores it.',
+    )
