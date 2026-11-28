@@ -24,7 +24,7 @@ export function ArtGradient({ art, className, immersive = false }: { art?: strin
       data-slot="art-gradient"
       data-ready={tint ? "true" : "false"}
       style={style}
-      className={cn("pointer-events-none absolute inset-x-0 top-0 -z-10 h-[28rem] max-h-full bg-gradient-to-b from-[color-mix(in_srgb,var(--art-gradient-tint)_60%,transparent)] to-transparent motion-safe:transition-opacity", immersive && tint && "max-sm:-inset-x-4 max-sm:-top-16 max-sm:-bottom-32 max-sm:h-auto max-sm:max-h-none max-sm:from-[color-mix(in_srgb,var(--art-gradient-tint)_90%,var(--background))] max-sm:to-[color-mix(in_srgb,var(--art-gradient-tint)_45%,var(--background))]", className)}
+      className={cn("pointer-events-none absolute inset-x-0 top-0 -z-10 h-[28rem] max-h-full bg-gradient-to-b from-[color-mix(in_srgb,var(--art-gradient-tint)_60%,transparent)] to-transparent motion-safe:transition-opacity", immersive && tint && "max-sm:-inset-x-4 max-sm:-top-16 max-sm:-bottom-32 max-sm:h-auto max-sm:max-h-none max-sm:from-[color-mix(in_srgb,var(--art-gradient-tint)_90%,var(--background))] max-sm:to-[color-mix(in_srgb,var(--art-gradient-tint)_45%,var(--background))] max-sm:[mask-image:linear-gradient(to_bottom,black_80%,transparent)]", className)}
     />
   );
 }

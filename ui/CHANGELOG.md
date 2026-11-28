@@ -1,3 +1,7 @@
+## [ui-v0.5.771] - 2026-11-28
+
+- The phone Now Playing wash fades out at its bottom edge instead of ending in a hard line above the details.
+
 ## [ui-v0.5.770] - 2026-11-28
 
 - Phone Now Playing (audio `Player`): once the art's colour is read, the art runs full width at the top and fades into a wash that covers the whole screen (the art's tone at the top, deeper at the bottom), with light text, and the volume slider is a full-width row above the tool buttons. `ArtGradient` `immersive`. Wider screens are unchanged.
