@@ -848,6 +848,16 @@ export function Player(props: PlayerProps) {
 
   // ---- Cover color (audio layout accent) ----
   const [artTint, setArtTint] = useState<string | null>(null);
+  // A phone gets the immersive Now Playing look (light text on the art wash): the `dark` token scope is a class, so it follows the width in script.
+  const [immersivePhone, setImmersivePhone] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const query = window.matchMedia("(max-width: 639px)");
+    const update = () => setImmersivePhone(query.matches);
+    update();
+    query.addEventListener?.("change", update);
+    return () => query.removeEventListener?.("change", update);
+  }, []);
   useEffect(() => {
     setArtTint(null);
     if (layout !== "audio" || !poster) return;
@@ -1578,7 +1588,7 @@ export function Player(props: PlayerProps) {
   return withAmbient(
     // Shortcuts are delegated from the focused control inside, the way a media player takes them.
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
-    <div ref={rootRef} data-slot="player" data-layout="audio" data-immersive={artTint ? "true" : undefined} onKeyDown={onKeyDown} className={cn("relative isolate w-full", audioLayout === "container" && "@container/player", artTint && "max-sm:dark max-sm:min-h-[calc(100dvh-10rem)] max-sm:text-foreground")}>
+    <div ref={rootRef} data-slot="player" data-layout="audio" data-immersive={artTint ? "true" : undefined} onKeyDown={onKeyDown} className={cn("relative isolate w-full", audioLayout === "container" && "@container/player", artTint && immersivePhone && "dark min-h-[calc(100dvh-10rem)] text-foreground")}>
       <ArtGradient art={poster} immersive className="h-full" />
       {spectrum ? <div aria-hidden data-slot="player-spectrum-band" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-1/2"><PlayerSpectrum levels={spectrum.levels} active={playing} /></div> : null}
       <MediaController key="controller" ref={controllerRef as never} audio noHotkeys autohide="-1" defaultStreamType="on-demand" style={audioVars}>
