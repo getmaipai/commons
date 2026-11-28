@@ -19,4 +19,10 @@ describe("EpisodeRow", () => {
     fireEvent.click(getByRole("button", { name: "A long episode title" }));
     expect(select).toHaveBeenCalledTimes(1);
   });
+  test("the content layer lets clicks through to the row's click target, except on its own buttons", () => {
+    const { container } = render(<ul><EpisodeRow title="T" meta="m" summary="s" duration={60} onSelect={() => {}} onPlay={() => {}} /></ul>);
+    const layer = container.querySelector('[data-slot="episode-row"] .pointer-events-none');
+    expect(layer).toBeTruthy();
+    expect(layer!.className).toContain("[&_button]:pointer-events-auto");
+  });
 });

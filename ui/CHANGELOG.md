@@ -1,3 +1,7 @@
+## [ui-v0.5.766] - 2026-11-28
+
+- Fix: clicking anywhere on an `EpisodeRow` (art, title, summary, blank space) now opens the episode; the content layer sat above the row's click target and swallowed the click. The Play pill and the menu still work on their own.
+
 ## [ui-v0.5.765] - 2026-11-28
 
 - Fix: an `episode_list` with no rows now draws its `empty_state` (it drew nothing when an empty state was declared).

@@ -45,7 +45,7 @@ export function EpisodeRow({ title, meta, summary, art, duration, progress = 0, 
     </DropdownMenu>;
   return <li className="list-none border-b border-border py-3 last:border-b-0">
     <div className="group/episode flex min-h-[96px] min-w-0 items-center gap-3 rounded-xl px-2 transition-colors hover:bg-muted/50" data-slot="episode-row">
-      {onSelect ? <div className="relative flex min-w-0 flex-1 items-center gap-3"><button type="button" aria-label={title} onClick={onSelect} className={cn("absolute inset-0 z-0 rounded-lg", FOCUS_RING)} /><div className="relative z-10 flex min-w-0 flex-1 items-center gap-3">{content}</div></div> : <div className="flex min-w-0 flex-1 items-center gap-3">{content}</div>}
+      {onSelect ? <div className="relative flex min-w-0 flex-1 items-center gap-3"><button type="button" aria-label={title} onClick={onSelect} className={cn("absolute inset-0 z-0 rounded-lg", FOCUS_RING)} /><div className="pointer-events-none relative z-10 flex min-w-0 flex-1 items-center gap-3 [&_button]:pointer-events-auto">{content}</div></div> : <div className="flex min-w-0 flex-1 items-center gap-3">{content}</div>}
       <div className="relative z-20 shrink-0">{menu}</div>
     </div>
   </li>;
