@@ -6550,6 +6550,11 @@
           "type": "string",
           "minLength": 1
         },
+        "group_field": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional row field whose changes add a heading above the row. Null or empty values add no heading."
+        },
         "on_select": {
           "$ref": "#/$defs/action"
         },

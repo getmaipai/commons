@@ -1,3 +1,7 @@
+## [ui-v0.5.767] - 2026-11-28
+
+- Add optional `episode_list.group_field` headings when adjacent rows change grouping value; empty values are skipped.
+
 ## [ui-v0.5.766] - 2026-11-28
 
 - Fix: clicking anywhere on an `EpisodeRow` (art, title, summary, blank space) now opens the episode; the content layer sat above the row's click target and swallowed the click. The Play pill and the menu still work on their own.

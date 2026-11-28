@@ -16,9 +16,10 @@ const pageFiles = readdirSync(join(UI_DIR, "pages")).filter((f) => f.endsWith(".
 
 describe("UI schema", () => {
   test("PODCAST-EPISODES-01: episode_list accepts field maps and rejects bad mappings/actions", () => {
-    const node = { type: "episode_list", bind: { source: "package", path: "episodes" }, item_key_field: "id", item_title_field: "title", item_meta_field: "published", item_summary_field: "summary", item_media_field: "art", item_duration_field: "duration_s", item_progress_field: "progress", item_badge_field: "badge", on_select: { navigate: { to: "/apps/podcasts/episode?id={id}" } }, on_play: { play: { media_id: "{id}" } }, menu: [{ label: "Save", icon: "bookmark", action: { call: { target: "/api/plugins/podcasts/save", args: { id: "{id}" } } }, condition_field: "can_save" }], density: "roomy" };
+    const node = { type: "episode_list", bind: { source: "package", path: "episodes" }, item_key_field: "id", item_title_field: "title", item_meta_field: "published", item_summary_field: "summary", item_media_field: "art", item_duration_field: "duration_s", item_progress_field: "progress", item_badge_field: "badge", group_field: "year", on_select: { navigate: { to: "/apps/podcasts/episode?id={id}" } }, on_play: { play: { media_id: "{id}" } }, menu: [{ label: "Save", icon: "bookmark", action: { call: { target: "/api/plugins/podcasts/save", args: { id: "{id}" } } }, condition_field: "can_save" }], density: "roomy" };
     expect(validate(node)).toBe(true);
     expect(validate({ ...node, item_duration_field: "" })).toBe(false);
+    expect(validate({ ...node, group_field: "" })).toBe(false);
     expect(validate({ ...node, density: "wide" })).toBe(false);
     expect(validate({ ...node, menu: [{ label: "Save", action: { nonsense: true } }] })).toBe(false);
   });

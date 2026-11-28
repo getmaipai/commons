@@ -425,6 +425,22 @@ describe("NodeRenderer > episode_list", () => {
       expect(await findByRole("button", { name: "Play Fresh Start, 2h 55m" })).toBeTruthy();
     } finally { globalThis.fetch = original; }
   });
+  test("groups consecutive episodes by year and skips absent group values", async () => {
+    const original = globalThis.fetch;
+    globalThis.fetch = mock(() => Promise.resolve(new Response(JSON.stringify([
+      { id: "ep-1", title: "First", year: 2026 },
+      { id: "ep-2", title: "Second", year: 2026 },
+      { id: "ep-3", title: "Third", year: 2025 },
+      { id: "ep-4", title: "Fourth" },
+    ]), { status: 200 }))) as unknown as typeof fetch;
+    try {
+      const node = { type: "episode_list" as const, bind: { source: "route" as const, path: "/api/episodes", stream: false }, item_key_field: "id", item_title_field: "title", item_meta_field: "meta", item_summary_field: "summary", item_media_field: "art", item_duration_field: "duration_s", group_field: "year" };
+      const view = renderNode(node);
+      const headings = await view.findAllByRole("presentation");
+      expect(headings.map((heading) => heading.textContent)).toEqual(["2026", "2025"]);
+      expect(view.getByText("2026").compareDocumentPosition(view.getByText("2025")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    } finally { globalThis.fetch = original; }
+  });
 });
 
 describe("split_view phone aside sheet", () => {

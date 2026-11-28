@@ -124,7 +124,7 @@ function walk(node: unknown, packageId: string, data: Map<string, AppDataEntry>,
     checkBinding(node.bind, `${where} episode_list`, data, "list", out);
     checkAction(node.on_select, packageId, `${where} episode_list.on_select`, out, true);
     checkAction(node.on_play, packageId, `${where} episode_list.on_play`, out, true);
-    for (const field of ["item_key_field", "item_title_field", "item_meta_field", "item_summary_field", "item_media_field", "item_duration_field", "item_progress_field", "item_badge_field", "locked_field", "making_field"]) checkFieldPath(node[field], `${where} episode_list`, field, out);
+    for (const field of ["item_key_field", "item_title_field", "item_meta_field", "item_summary_field", "item_media_field", "item_duration_field", "item_progress_field", "item_badge_field", "group_field", "locked_field", "making_field"]) checkFieldPath(node[field], `${where} episode_list`, field, out);
     if (Array.isArray(node.menu)) node.menu.forEach((item, i) => { if (isObject(item)) { checkAction(item.action, packageId, `${where} episode_list.menu[${i}]`, out, true); checkFieldPath(item.condition_field, `${where} episode_list.menu[${i}]`, "condition_field", out); } });
   }
   if (type === "job_progress") {

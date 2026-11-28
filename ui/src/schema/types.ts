@@ -296,6 +296,7 @@ export const EpisodeListNodeSchema = z.object({
   item_key_field: z.string().min(1), item_title_field: z.string().min(1), item_meta_field: z.string().min(1),
   item_summary_field: z.string().min(1), item_media_field: z.string().min(1), item_duration_field: z.string().min(1),
   item_progress_field: z.string().min(1).optional(), item_badge_field: z.string().min(1).optional(),
+  group_field: z.string().min(1).optional(),
   on_select: ActionSchema.optional(), on_play: ActionSchema.optional(),
   menu: z.array(z.object({ label: z.string().min(1), icon: z.string().optional(), action: ActionSchema, condition_field: z.string().min(1).optional() }).strict()).max(8).optional(),
   empty_state: EmptyStateNodeSchema.optional(), density: z.enum(["compact", "roomy"]).default("roomy").optional(),

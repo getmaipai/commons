@@ -1609,7 +1609,7 @@ function EpisodeListNodeView({ node, state }: { node: EpisodeListNode; state: Ro
   const openRows = collapsed.open;
   return <AsyncState data={query.data} error={query.isError} isFetching={query.isFetching} onRetry={() => query.refetch()} errorLayout="row" isEmpty={(items) => Array.isArray(items) && items.length === 0} emptyIcon={node.empty_state?.icon ?? "inbox"} emptyText={node.empty_state?.text ?? i18n._({ id: "ui.No episodes yet.", message: "No episodes yet." })} emptyActionLabel={node.empty_state?.action_label} onEmptyAction={node.empty_state?.action ? () => dispatch(node.empty_state!.action!) : undefined}>
     {() => <>
-      <EpisodeList items={openRows} getKey={(row) => String(readField(row, node.item_key_field))} renderEpisode={(row) => {
+      <EpisodeList items={openRows} getKey={(row) => String(readField(row, node.item_key_field))} getGroup={node.group_field ? (row) => { const value = readField(row, node.group_field!); return value === null || value === undefined || value === "" ? undefined : String(value); } : undefined} renderEpisode={(row) => {
         const title = String(readField(row, node.item_title_field) ?? "");
         const rawDuration = readField(row, node.item_duration_field);
         const actions = (node.menu ?? []).filter((item) => !item.condition_field || Boolean(readField(row, item.condition_field))).map((item) => ({ label: item.label, icon: item.icon ? getIcon(item.icon) : undefined, onSelect: () => dispatch(item.action, [row]) }));

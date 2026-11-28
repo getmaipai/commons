@@ -1,6 +1,6 @@
 # The UI schema
 
-`episode_list` is the podcast-style vertical feed: it binds a list and maps each row's key, title, metadata, summary, artwork URL, duration (seconds), optional playback progress and badge. `on_select` opens the episode, `on_play` starts it, and `menu` declares row actions with an optional truthy `condition_field`. It uses the shared Adult Lock collapse behavior through `locked_field`/`making_field`, supports `compact` or `roomy` density, and has an optional `empty_state`. See `pages/podcasts-latest.json` for a conformance example.
+`episode_list` is the podcast-style vertical feed: it binds a list and maps each row's key, title, metadata, summary, artwork URL, duration (seconds), optional playback progress and badge. Optional `group_field` inserts a bold heading when its value changes between adjacent rows (for example, a year); null or empty values do not draw headings. `on_select` opens the episode, `on_play` starts it, and `menu` declares row actions with an optional truthy `condition_field`. It uses the shared Adult Lock collapse behavior through `locked_field`/`making_field`, supports `compact` or `roomy` density, and has an optional `empty_state`. See `pages/podcasts-latest.json` for a conformance example.
 
 `schema.json` is the source of truth: a JSON Schema 2020-12 document
 describing `UiNode`, a recursive tree of the kit's primitives and pattern

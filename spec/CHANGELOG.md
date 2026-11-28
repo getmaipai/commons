@@ -1,3 +1,7 @@
+## [spec-v0.1.493] - 2026-11-28
+
+- Add optional `episode_list.group_field` and document its adjacent-row heading behavior.
+
 ## [spec-v0.1.492] - 2026-11-28
 
 - Add the `episode_list` UI schema node and Podcasts Latest Episodes conformance page.
@@ -2203,4 +2207,6 @@ Additive throughout; every existing fixture still validates unchanged.
 ## [spec-v0.1.488] - 2026-11-27
 
 - MEDIA-SEGMENTS-01: add `MediaSegments`, keyed by stored file SHA-256 and duration (never episode), with segment kinds/sources/statuses, production stamp, provenance and clock fields. Add Stack `media.segments` request/result shapes plus pure `normalizeSegments` and `skipPlan` helpers with ported behavior tests. Reserved section kinds are documented for a future additive extension.
+
+## [spec-v0.1.493] - 2026-11-28
 
