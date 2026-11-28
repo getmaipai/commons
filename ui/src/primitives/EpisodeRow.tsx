@@ -8,7 +8,12 @@ import { cn, FOCUS_RING } from "@/kit/utils";
 export interface EpisodeMenuAction { label: string; icon?: ComponentType<{ className?: string }>; onSelect: () => void }
 /** One small status icon on a row: `tone` colours it (muted, warn, ok, accent); `badge` is a count over its corner; `busy` shows a ring. */
 export interface EpisodeMark { id: string; icon: string; label: string; tone?: "muted" | "warn" | "ok" | "accent"; badge?: number; busy?: boolean }
-const MARK_TONE: Record<NonNullable<EpisodeMark["tone"]>, string> = { muted: "text-muted-foreground", warn: "text-[var(--status-warn)]", ok: "text-[var(--status-ok)]", accent: "text-primary" };
+function markTone(tone: EpisodeMark["tone"]): string {
+  if (tone === "warn") return "text-[var(--status-warn)]";
+  if (tone === "ok") return "text-[var(--status-ok)]";
+  if (tone === "accent") return "text-primary";
+  return "text-muted-foreground";
+}
 export function EpisodeMarks({ marks, onMark, className }: { marks: readonly EpisodeMark[]; onMark?: (id: string) => void; className?: string }) {
   if (marks.length === 0) return null;
   return <span data-slot="episode-marks" className={cn("flex shrink-0 items-center gap-1", className)}>
@@ -16,7 +21,7 @@ export function EpisodeMarks({ marks, onMark, className }: { marks: readonly Epi
       const Glyph = getIcon(mark.icon);
       const tap = onMark ? (event: { stopPropagation(): void }) => { event.stopPropagation(); onMark(mark.id); } : undefined;
       const glyph = <span className="relative inline-flex size-6 items-center justify-center">
-        <Glyph aria-hidden="true" className={cn("size-4", MARK_TONE[mark.tone ?? "muted"])} />
+        <Glyph aria-hidden="true" className={cn("size-4", markTone(mark.tone))} />
         {mark.busy ? <span aria-hidden="true" data-slot="episode-mark-busy" className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-current text-primary motion-reduce:animate-none" /> : null}
         {mark.badge && mark.badge > 0 ? <span aria-hidden="true" data-slot="episode-mark-badge" className="absolute -top-1 -right-1 flex min-w-3.5 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-[14px] font-bold text-primary-foreground">{mark.badge}</span> : null}
       </span>;
