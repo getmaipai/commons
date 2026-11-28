@@ -2076,9 +2076,11 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
         const mediaItem = { id: String(readField(r, field("id", "id")) ?? ""), src, kind: node.kind, title, subtitle, poster };
         const external = adultOnly ? null : host?.mediaFor?.(mediaItem) ?? null;
         const voiceover = adultOnly ? undefined : host?.voiceoverFor?.(mediaItem);
+        const side = node.details_placement === "side" && node.details === true && audioLayout;
         return (
-          <>
+          <div className={side ? "lg:grid lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:items-start lg:gap-x-10 flex flex-col gap-6" : "contents"} data-slot={side ? "player-with-side-details" : undefined}>
             <Player
+              stacked={side}
               live={r.live === true}
               media={external}
               voiceover={voiceover}
@@ -2144,6 +2146,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
               actionsSlot={audioLayout ? editButton : undefined}
             />
             {node.details ? (
+              <div className={side ? "lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:min-w-0" : "contents"} data-slot={side ? "player-side-details" : undefined}>
               <PlayerDetails
                 title={title}
                 subtitle={subtitle}
@@ -2154,6 +2157,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
                 show={node.details_show}
                 transcript={node.details_show?.includes("transcript") ? { bind: node.transcript_bind, state, fallback: readField(r, field("transcript", "transcript")), getMedia: () => mediaEl.current, phone } : undefined}
               />
+              </div>
             ) : null}
             {node.actions && node.actions.length > 0 || (editButton && !audioLayout) ? <PlayerActions actions={node.actions ?? []} item={r} dispatch={dispatchPlayer} wrap={node.actions_wrap === true} getPosition={() => mediaEl.current?.currentTime ?? 0}>{!audioLayout ? editButton : null}</PlayerActions> : null}
             {node.marks ? <PlayerMarks config={node.marks} state={state} item={r} seek={(time) => { if (mediaEl.current) mediaEl.current.currentTime = time; }} /> : null}
@@ -2161,7 +2165,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
             <span role="status" aria-live="polite" className="sr-only">{announcement}</span>
             {lastError ? <p role="status" className="text-base text-destructive">{lastError}</p> : null}
             {castError ? <p role="status" className="text-base text-destructive">{castError}</p> : null}
-          </>
+          </div>
         );
       }}
     </AsyncState>

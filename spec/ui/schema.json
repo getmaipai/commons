@@ -3633,6 +3633,11 @@
           "minLength": 1,
           "description": "AD-MARK-01: the item field holding status marks (as `episode_list.item_marks_field`), drawn at the start of the audio player's tool row."
         },
+        "details_placement": {
+          "type": "string",
+          "enum": ["below", "side"],
+          "description": "`side` puts the details (description, chapters, transcript) in a column beside an audio player on wide screens. Default `below`."
+        },
         "skip_actions": {
           "type": "object",
           "additionalProperties": false,

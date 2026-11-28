@@ -236,6 +236,8 @@ export interface PlayerProps {
   skipOverlay?: ReactNode;
   /** Status marks (played, saved, ads) drawn at the start of the audio layout's tool row. */
   marks?: readonly EpisodeMark[];
+  /** Wide screens (lg and up): one column, the cover left-aligned over the controls, so the page can put the details in a column beside it. */
+  stacked?: boolean;
   /** A tap on one of `marks`; without it the marks are plain icons. */
   onMark?: (id: string) => void;
   compactSkipOverlay?: ReactNode;
@@ -509,6 +511,7 @@ export function Player(props: PlayerProps) {
     onRangeSelect,
     skipOverlay,
     marks,
+    stacked,
     onMark,
     compactSkipOverlay,
     timeline = "original",
@@ -1600,8 +1603,8 @@ export function Player(props: PlayerProps) {
       {spectrum ? <div aria-hidden data-slot="player-spectrum-band" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-1/2"><PlayerSpectrum levels={spectrum.levels} active={playing} /></div> : null}
       <MediaController key="controller" ref={controllerRef as never} audio noHotkeys autohide="-1" defaultStreamType="on-demand" style={audioVars}>
         {mediaElement}
-        <div className={cn(audioLayout === "container" ? "grid w-full gap-8 @md/player:grid-cols-2 @md/player:items-center" : "grid w-full gap-8 sm:grid-cols-2 sm:items-center", artTint && "max-sm:gap-3")}>
-          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5" data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art(cn("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw]", artTint && "max-sm:-mx-4 max-sm:-mt-4 max-sm:w-[calc(100%+2rem)] max-sm:max-w-none max-sm:justify-self-stretch max-sm:aspect-auto max-sm:h-[min(100vw,40dvh)] max-sm:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]"), artSpring, cn("rounded-[var(--radius-card)]", artTint && "max-sm:rounded-none"))}
+        <div className={cn(audioLayout === "container" ? "grid w-full gap-8 @md/player:grid-cols-2 @md/player:items-center" : "grid w-full gap-8 sm:grid-cols-2 sm:items-center", artTint && "max-sm:gap-3", stacked && "lg:grid-cols-1")}>
+          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5" data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art(cn("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw]", stacked && "lg:justify-self-start", artTint && "max-sm:-mx-4 max-sm:-mt-4 max-sm:w-[calc(100%+2rem)] max-sm:max-w-none max-sm:justify-self-stretch max-sm:aspect-auto max-sm:h-[min(100vw,40dvh)] max-sm:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]"), artSpring, cn("rounded-[var(--radius-card)]", artTint && "max-sm:rounded-none"))}
           <div className={cn("flex min-w-0 flex-col gap-5", artTint && "max-sm:gap-3")}>
             <div className="min-w-0" data-slot="player-titles">
               <p className="truncate text-2xl font-bold tracking-tight">{title}</p>

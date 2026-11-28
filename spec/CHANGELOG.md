@@ -1,3 +1,7 @@
+## [spec-v0.1.499] - 2026-11-28
+
+- `player.details_placement` (`below` or `side`), matching ui 0.5.779.
+
 ## [spec-v0.1.498] - 2026-11-28
 
 - `player` gains `marks_field` (status marks in the audio player's tool row), matching ui 0.5.775.

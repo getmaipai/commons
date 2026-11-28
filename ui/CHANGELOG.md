@@ -1,3 +1,8 @@
+## [ui-v0.5.779] - 2026-11-28
+
+- Audio `player` node: `details_placement: "side"` puts the description, chapters and transcript in a column beside the player on wide screens (the cover is left-aligned over the controls); the phone layout is unchanged.
+- Shelf rows no longer draw a horizontal scrollbar (they still scroll by touch, wheel, trackpad and keyboard).
+
 ## [ui-v0.5.778] - 2026-11-28
 
 - `MediaHost.markTap` handles a tap on a status mark (episode rows and the audio player's tool row), so the host can open its own details sheet; the player's marks become buttons when it is present.
