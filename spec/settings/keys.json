@@ -4611,11 +4611,11 @@
     "label": "Listen for household sounds",
     "help": "Let this device listen for a smoke alarm, glass breaking, a doorbell and a few other sounds. Nothing is recorded, and only the adults are told.",
     "copy": {
-      "does": "Lets a robot or hub device listen for a few household sounds and tell the adults.",
+      "does": "A smoke alarm, glass breaking or a doorbell sends a note to the people it is for.",
       "options": {
-        "none": "Off. Nothing is listened for.",
-        "continual": "Listens whenever the device's voice link is open.",
-        "on_demand": "Listens only during a turn (not built yet)."
+        "none": "Off, so nothing is heard.",
+        "continual": "On while the device's voice connection is open.",
+        "on_demand": "Only during a request (not built yet)."
       }
     },
     "level": "basic",
@@ -4633,7 +4633,7 @@
     "label": "Allow household sounds to be heard",
     "help": "One switch for the whole home. Turn it off and no device listens for household sounds.",
     "copy": {
-      "does": "Lets a device you turned on listen for household sounds. Off stops all of them."
+      "does": "Turn off to stop every device from hearing them."
     },
     "level": "basic",
     "secret": false,
