@@ -236,6 +236,8 @@ export interface PlayerProps {
   skipOverlay?: ReactNode;
   /** Status marks (played, saved, ads) drawn at the start of the audio layout's tool row. */
   marks?: readonly EpisodeMark[];
+  /** A tap on one of `marks`; without it the marks are plain icons. */
+  onMark?: (id: string) => void;
   compactSkipOverlay?: ReactNode;
   timeline?: "original" | "skipped";
   skipMap?: { toSkipped(t: number): number; toOriginal(t: number): number };
@@ -507,6 +509,7 @@ export function Player(props: PlayerProps) {
     onRangeSelect,
     skipOverlay,
     marks,
+    onMark,
     compactSkipOverlay,
     timeline = "original",
     skipMap,
@@ -1653,7 +1656,7 @@ export function Player(props: PlayerProps) {
               ) : null}
             </div>
             <div className="flex flex-wrap items-center justify-center gap-1" data-slot="player-tools">
-              {marks && marks.length > 0 ? <EpisodeMarks marks={marks} className="px-2" /> : null}
+              {marks && marks.length > 0 ? <EpisodeMarks marks={marks} onMark={onMark} className="px-2" /> : null}
               {onLike ? (
                 <Button type="button" variant="ghost" size="icon" className={tool} aria-label={liked ? copy.unlike : copy.like} aria-pressed={liked} data-slot="player-like" onClick={() => { if (!liked) likeHaptic(); onLike(); }}>
                   <HeartGlyph key={likePops} aria-hidden className={cn("size-6", liked && "fill-current text-primary", liked && likePops > 0 && LIKE_POP_CLASS)} />

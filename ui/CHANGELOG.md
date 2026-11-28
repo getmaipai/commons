@@ -1,3 +1,7 @@
+## [ui-v0.5.778] - 2026-11-28
+
+- `MediaHost.markTap` handles a tap on a status mark (episode rows and the audio player's tool row), so the host can open its own details sheet; the player's marks become buttons when it is present.
+
 ## [ui-v0.5.777] - 2026-11-28
 
 - Icon `broom` (clean-up, used for the ad status mark).

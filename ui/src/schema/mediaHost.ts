@@ -50,6 +50,8 @@ export interface MediaHost {
   /** Asks the host for a fresh secret tied to one row. The host owns the dialog and credential check; null means cancelled. */
   confirmFresh?(item: { id: string }, opts: { title?: string; description?: string; actionLabel?: string }): Promise<{ ticket: string } | null>;
   /** Lets a Play button show Pause for the item that is playing now. */
+  /** AD-MARK-01: a tap on a status mark (an episode row or the player's tool row). Return true when the host handled it (it opens its own sheet); false or absent lets the node's `on_mark` action run. */
+  markTap?(markId: string, item: Record<string, unknown>): boolean;
   playback?: { subscribe(listener: () => void): () => void; isPlaying(mediaId: string): boolean; pause(mediaId: string): void };
   /** `mediaId` is the action's `media_id` with its `{field}` placeholders filled; `item` is the bound row it fired for. */
   onPlay(mediaId: string, item: Record<string, unknown>, options?: MediaPlayOptions): void | Promise<void>;
