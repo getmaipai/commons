@@ -3,7 +3,7 @@ import { cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { renderWithQueryClient } from "../../tests/renderWithQueryClient";
 import { NodeRenderer, widgetRefetchInterval } from "@/kit/schema/NodeRenderer";
-import { EmptyStateNodeSchema } from "@/kit/schema/types";
+import { EmptyStateNodeSchema, EpisodeListNodeSchema } from "@/kit/schema/types";
 import type { FormNode, ListNode, SectionNode, WidgetCardNode, WidgetRowNode } from "@/kit/schema/types";
 import type { WidgetDescriptor, WidgetData } from "@/kit/widgets";
 
@@ -395,6 +395,26 @@ describe("NodeRenderer > list", () => {
     } finally {
       globalThis.fetch = original;
     }
+  });
+});
+
+describe("NodeRenderer > episode_list", () => {
+  test("runtime schema accepts valid nodes and rejects malformed fields", () => {
+    const node = { type: "episode_list", bind: { source: "route", path: "/episodes" }, item_key_field: "id", item_title_field: "title", item_meta_field: "meta", item_summary_field: "summary", item_media_field: "art", item_duration_field: "duration_s" };
+    expect(EpisodeListNodeSchema.safeParse(node).success).toBe(true);
+    expect(EpisodeListNodeSchema.safeParse({ ...node, density: "wide" }).success).toBe(false);
+    expect(EpisodeListNodeSchema.safeParse({ ...node, menu: [{ label: "Save", action: { nonsense: true } }] }).success).toBe(false);
+  });
+  test("renders a bound episode, maps fields and dispatches play", async () => {
+    const original = globalThis.fetch;
+    globalThis.fetch = mock(() => Promise.resolve(new Response(JSON.stringify([{ id: "ep-1", title: "Fresh Start", published: "10h ago", summary: "A conversation about beginnings.", art: "/cover.png", duration_s: 10500, progress: 0.2 }]), { status: 200 }))) as unknown as typeof fetch;
+    try {
+      const node = { type: "episode_list" as const, bind: { source: "route" as const, path: "/api/episodes", stream: false }, item_key_field: "id", item_title_field: "title", item_meta_field: "published", item_summary_field: "summary", item_media_field: "art", item_duration_field: "duration_s", item_progress_field: "progress", on_play: { play: { media_id: "{id}" } } };
+      const { findByText, findByRole } = renderNode(node);
+      await findByText("Fresh Start");
+      await findByText("A conversation about beginnings.");
+      expect(await findByRole("button", { name: "Play Fresh Start, 2h 55m" })).toBeTruthy();
+    } finally { globalThis.fetch = original; }
   });
 });
 

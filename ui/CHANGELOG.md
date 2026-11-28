@@ -1,3 +1,7 @@
+## [ui-v0.5.764] - 2026-11-28
+
+- Add `EpisodeRow` and the bound `episode_list` UI schema node for podcast episode feeds, including playback progress, menus, empty state, and Adult Lock handling.
+
 ## [ui-v0.5.763] - 2026-11-27
 
 - Fix: `SplitView` main and aside now switch to side-by-side based on the available container width, keeping the main column at least 520 px wide.

@@ -291,6 +291,18 @@ export const MediaShelfNodeSchema = z.object({
 });
 export type MediaShelfNode = z.infer<typeof MediaShelfNodeSchema>;
 
+export const EpisodeListNodeSchema = z.object({
+  type: z.literal("episode_list"), bind: BindingSchema,
+  item_key_field: z.string().min(1), item_title_field: z.string().min(1), item_meta_field: z.string().min(1),
+  item_summary_field: z.string().min(1), item_media_field: z.string().min(1), item_duration_field: z.string().min(1),
+  item_progress_field: z.string().min(1).optional(), item_badge_field: z.string().min(1).optional(),
+  on_select: ActionSchema.optional(), on_play: ActionSchema.optional(),
+  menu: z.array(z.object({ label: z.string().min(1), icon: z.string().optional(), action: ActionSchema, condition_field: z.string().min(1).optional() }).strict()).max(8).optional(),
+  empty_state: EmptyStateNodeSchema.optional(), density: z.enum(["compact", "roomy"]).default("roomy").optional(),
+  locked_field: z.string().min(1).optional(), making_field: z.string().min(1).optional(),
+}).strict();
+export type EpisodeListNode = z.infer<typeof EpisodeListNodeSchema>;
+
 // MEDIA-PLAYER-01: the Billboard and the Player as nodes (spec/ui/schema.json `billboard`, `player`).
 export const BillboardActionSchema = z.object({
   label: z.string().min(1).max(40),
@@ -1192,6 +1204,7 @@ export type UiNode =
   | ListNode
   | CardGridNode
   | MediaShelfNode
+  | EpisodeListNode
   | BillboardNode
   | PlayerNode
   | ReaderNode
@@ -1234,6 +1247,7 @@ export const UiNodeSchema: z.ZodType<UiNode> = z.lazy(() =>
     ListNodeSchema,
     CardGridNodeSchema,
     MediaShelfNodeSchema,
+    EpisodeListNodeSchema,
     BillboardNodeSchema,
     PlayerNodeSchema,
     ReaderNodeSchema,
@@ -1279,6 +1293,7 @@ export const NODE_TYPES = [
   "list",
   "card_grid",
   "media_shelf",
+  "episode_list",
   "billboard",
   "player",
   "reader",

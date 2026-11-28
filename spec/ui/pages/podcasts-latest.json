@@ -1,0 +1,25 @@
+{
+  "type": "page",
+  "id": "podcasts-latest",
+  "title": "Latest Episodes",
+  "body": [
+    {
+      "type": "episode_list",
+      "bind": { "source": "package", "path": "episodes" },
+      "item_key_field": "id",
+      "item_title_field": "title",
+      "item_meta_field": "published_label",
+      "item_summary_field": "summary",
+      "item_media_field": "art_url",
+      "item_duration_field": "duration_s",
+      "item_progress_field": "progress",
+      "item_badge_field": "badge",
+      "on_select": { "navigate": { "to": "/apps/podcasts/episode?id={id}" } },
+      "on_play": { "play": { "media_id": "{id}" } },
+      "menu": [
+        { "label": "Add to queue", "icon": "list-plus", "action": { "call": { "target": "/api/plugins/podcasts/queue", "args": { "id": "{id}" } } } },
+        { "label": "Save", "icon": "bookmark", "action": { "call": { "target": "/api/plugins/podcasts/save", "args": { "id": "{id}" } } }, "condition_field": "can_save" }
+      ]
+    }
+  ]
+}

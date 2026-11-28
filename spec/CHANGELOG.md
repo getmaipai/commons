@@ -1,3 +1,7 @@
+## [spec-v0.1.492] - 2026-11-28
+
+- Add the `episode_list` UI schema node and Podcasts Latest Episodes conformance page.
+
 ## [spec-v0.1.491] - 2026-11-27
 
 - UI action results may include `player` directives: `seek_to_sec`, `play_once_until_sec`, `resume_after`, `announce` and `refresh`. Generated TypeScript and Python models remain schema derived.

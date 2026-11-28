@@ -15,6 +15,13 @@ const validate = ajv.compile(schema);
 const pageFiles = readdirSync(join(UI_DIR, "pages")).filter((f) => f.endsWith(".json"));
 
 describe("UI schema", () => {
+  test("PODCAST-EPISODES-01: episode_list accepts field maps and rejects bad mappings/actions", () => {
+    const node = { type: "episode_list", bind: { source: "package", path: "episodes" }, item_key_field: "id", item_title_field: "title", item_meta_field: "published", item_summary_field: "summary", item_media_field: "art", item_duration_field: "duration_s", item_progress_field: "progress", item_badge_field: "badge", on_select: { navigate: { to: "/apps/podcasts/episode?id={id}" } }, on_play: { play: { media_id: "{id}" } }, menu: [{ label: "Save", icon: "bookmark", action: { call: { target: "/api/plugins/podcasts/save", args: { id: "{id}" } } }, condition_field: "can_save" }], density: "roomy" };
+    expect(validate(node)).toBe(true);
+    expect(validate({ ...node, item_duration_field: "" })).toBe(false);
+    expect(validate({ ...node, density: "wide" })).toBe(false);
+    expect(validate({ ...node, menu: [{ label: "Save", action: { nonsense: true } }] })).toBe(false);
+  });
   test("VIDEO-UI-15: fresh_confirm and conditional result-feed actions validate", () => {
     const callAction = ajv.compile({ $schema: schema.$schema, $id: "https://example.com/fresh-action.schema.json", $defs: schema.$defs, $ref: "#/$defs/action" });
     expect(callAction({ call: { target: "/mark", args: { id: "{id}", ticket: "{ticket}" }, fresh_confirm: { title: "Confirm", description: "Fresh check", action_label: "Continue" } } })).toBe(true);

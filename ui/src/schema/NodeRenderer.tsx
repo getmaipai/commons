@@ -9,6 +9,8 @@ import { cn } from "@/kit/utils";
 import { List } from "@/kit/primitives/List";
 import { CardGrid } from "@/kit/primitives/CardGrid";
 import { MediaShelf } from "@/kit/primitives/MediaShelf";
+import { EpisodeList } from "@/kit/primitives/EpisodeList";
+import { LockTile, collapseLocked } from "@/kit/elements/adult-lock";
 import { LoopPoster } from "@/kit/primitives/LoopPoster";
 import { CategoryTiles, QuickTiles, TopResultCard, TrackRows } from "@/kit/primitives/MusicBlocks";
 import { Billboard } from "@/kit/primitives/Billboard";
@@ -79,6 +81,7 @@ import type {
   ListNode,
   CardGridNode,
   MediaShelfNode,
+  EpisodeListNode,
   BillboardNode,
   PlayerNode,
   ReaderNode,
@@ -1598,6 +1601,25 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
   );
 }
 
+function EpisodeListNodeView({ node, state }: { node: EpisodeListNode; state: Row }) {
+  const query = useBinding<Row[]>(node.bind, state);
+  const { dispatch } = useDispatchAction();
+  const rows = Array.isArray(query.data) ? query.data : query.data ? [query.data] : [];
+  const collapsed = collapseLocked(rows, (row) => readField(row, node.locked_field ?? "locked") === true, (row) => readField(row, node.making_field ?? "making") === true);
+  const openRows = collapsed.open;
+  return <AsyncState data={query.data} error={query.isError} isFetching={query.isFetching} onRetry={() => query.refetch()} errorLayout="row" isEmpty={(items) => (Array.isArray(items) ? items.length : 1) === 0 && !node.empty_state} emptyIcon={node.empty_state?.icon ?? "inbox"} emptyText={node.empty_state?.text ?? i18n._({ id: "ui.No episodes yet.", message: "No episodes yet." })} emptyActionLabel={node.empty_state?.action_label} onEmptyAction={node.empty_state?.action ? () => dispatch(node.empty_state!.action!) : undefined}>
+    {() => <>
+      <EpisodeList items={openRows} getKey={(row) => String(readField(row, node.item_key_field))} renderEpisode={(row) => {
+        const title = String(readField(row, node.item_title_field) ?? "");
+        const rawDuration = readField(row, node.item_duration_field);
+        const actions = (node.menu ?? []).filter((item) => !item.condition_field || Boolean(readField(row, item.condition_field))).map((item) => ({ label: item.label, icon: item.icon ? getIcon(item.icon) : undefined, onSelect: () => dispatch(item.action, [row]) }));
+        return { title, meta: String(readField(row, node.item_meta_field) ?? ""), summary: String(readField(row, node.item_summary_field) ?? ""), art: localPicture(readField(row, node.item_media_field)) ?? undefined, duration: typeof rawDuration === "number" ? rawDuration : undefined, progress: node.item_progress_field ? Number(readField(row, node.item_progress_field) ?? 0) : 0, badge: node.item_badge_field && readField(row, node.item_badge_field) ? <Badge variant="secondary">{String(readField(row, node.item_badge_field))}</Badge> : undefined, density: node.density ?? "roomy", onSelect: node.on_select ? () => dispatch(node.on_select!, [row]) : undefined, onPlay: node.on_play ? () => dispatch(node.on_play!, [row]) : undefined, actions };
+      }} />
+      {collapsed.hasLocked ? <LockTile shape="row" making={collapsed.making} /> : null}
+    </>}
+  </AsyncState>;
+}
+
 function visibleShelfActions(row: Row, node: MediaShelfNode) {
   return (node.row_actions ?? []).flatMap((button, index) => {
     if (button.show_when_field && !readField(row, button.show_when_field)) return [];
@@ -2667,6 +2689,8 @@ export function NodeRenderer({ node, state = {} }: { node: UiNode; state?: Row }
       return <CardGridNodeView node={node} />;
     case "media_shelf":
       return <MediaShelfNodeView node={node} state={state} />;
+    case "episode_list":
+      return <EpisodeListNodeView node={node} state={state} />;
     case "billboard":
       return <BillboardNodeView node={node} state={state} />;
     case "player":

@@ -20,7 +20,7 @@ export interface AppContributes { pages?: AppPageEntry[]; data?: AppDataEntry[];
  * (message_thread, settings_editor) is refused: a package page draws only its
  * own data, through the package nodes and the layout nodes. MEDIA-POLISH-01: a
  * split_view is a layout node; its children are checked like any other. */
-export const PACKAGE_PAGE_NODE_TYPES: readonly string[] = ["page", "section", "empty_state", "progress", "answer_blocks", "picker", "search", "detail_pane", "tabs", "list", "media_shelf", "billboard", "player", "reader", "split_view", "creation_header", "prompt_bar", "quick_tiles", "top_result", "category_tiles", "track_rows", "result_feed", "studio", "clip_feed", "image_editor", "storyboard_player", "action_bar", "proposal_card", "voice_line", "media_stage", "job_progress", "clip_compare", "agent_thread", "code_changes", "terminal_log"];
+export const PACKAGE_PAGE_NODE_TYPES: readonly string[] = ["page", "section", "empty_state", "progress", "answer_blocks", "picker", "search", "detail_pane", "tabs", "list", "media_shelf", "episode_list", "billboard", "player", "reader", "split_view", "creation_header", "prompt_bar", "quick_tiles", "top_result", "category_tiles", "track_rows", "result_feed", "studio", "clip_feed", "image_editor", "storyboard_player", "action_bar", "proposal_card", "voice_line", "media_stage", "job_progress", "clip_compare", "agent_thread", "code_changes", "terminal_log"];
 
 /** The role ladder, highest first; a page's `min_role` may only sit at or above the package's. */
 export const ROLE_LADDER: readonly string[] = ["owner", "admin", "adult", "teen", "child", "guest"];
@@ -119,6 +119,13 @@ function walk(node: unknown, packageId: string, data: Map<string, AppDataEntry>,
     // ADULT-LOCK-01: the locked and making flags are paths.
     checkFieldPath(node.locked_field, `${where} media_shelf`, "locked_field", out);
     checkFieldPath(node.making_field, `${where} media_shelf`, "making_field", out);
+  }
+  if (type === "episode_list") {
+    checkBinding(node.bind, `${where} episode_list`, data, "list", out);
+    checkAction(node.on_select, packageId, `${where} episode_list.on_select`, out, true);
+    checkAction(node.on_play, packageId, `${where} episode_list.on_play`, out, true);
+    for (const field of ["item_key_field", "item_title_field", "item_meta_field", "item_summary_field", "item_media_field", "item_duration_field", "item_progress_field", "item_badge_field", "locked_field", "making_field"]) checkFieldPath(node[field], `${where} episode_list`, field, out);
+    if (Array.isArray(node.menu)) node.menu.forEach((item, i) => { if (isObject(item)) { checkAction(item.action, packageId, `${where} episode_list.menu[${i}]`, out, true); checkFieldPath(item.condition_field, `${where} episode_list.menu[${i}]`, "condition_field", out); } });
   }
   if (type === "job_progress") {
     checkBinding(node.bind, `${where} job_progress`, data, "list", out);
