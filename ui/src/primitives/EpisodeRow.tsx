@@ -15,14 +15,14 @@ function markTone(tone: EpisodeMark["tone"]): string {
   if (tone === "accent") return "text-primary";
   return "text-muted-foreground";
 }
-export function EpisodeMarks({ marks, onMark, className }: { marks: readonly EpisodeMark[]; onMark?: (id: string) => void; className?: string }) {
+export function EpisodeMarks({ marks, onMark, className, large = false }: { marks: readonly EpisodeMark[]; onMark?: (id: string) => void; className?: string; /** Bigger icons and touch targets, for the player's tool row on a phone. */ large?: boolean }) {
   if (marks.length === 0) return null;
   return <span data-slot="episode-marks" className={cn("flex shrink-0 items-center gap-1", className)}>
     {marks.map((mark) => {
       const Glyph = getIcon(mark.icon);
       const tap = onMark ? (event: { stopPropagation(): void }) => { event.stopPropagation(); onMark(mark.id); } : undefined;
-      const glyph = <span className="relative inline-flex size-6 items-center justify-center">
-        <Glyph aria-hidden="true" className={cn("size-4", markTone(mark.tone), mark.busy && "motion-safe:animate-pulse")} />
+      const glyph = <span className={cn("relative inline-flex size-6 items-center justify-center", large && "max-sm:size-12")}>
+        <Glyph aria-hidden="true" className={cn("size-4", large && "max-sm:size-6", markTone(mark.tone), mark.busy && "motion-safe:animate-pulse")} />
         {mark.busy && typeof mark.progress === "number" ? (
           <svg aria-hidden="true" data-slot="episode-mark-progress" viewBox="0 0 24 24" className="absolute inset-0 -rotate-90 text-primary">
             <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />

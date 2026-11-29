@@ -2160,6 +2160,8 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
               }
               onNext={node.on_next && upNext ? () => dispatch(node.on_next!, [upNext as unknown as Row]) : undefined}
               actionsSlot={audioLayout ? editButton : undefined}
+              metaLine={typeof r.meta_line === "string" && r.meta_line !== "" ? r.meta_line : undefined}
+              titleAction={host?.detailsTitleAction?.(r)}
               onSubtitle={typeof r.subtitle_href === "string" && r.subtitle_href ? () => dispatch({ navigate: { to: r.subtitle_href as string } }, [r]) : undefined}
             />
             {node.details ? (
@@ -2170,6 +2172,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
                 subtitle={subtitle}
                 facts={(readField(r, field("facts", "facts")) as string | undefined) ?? undefined}
                 description={(readField(r, field("description", "description")) as string | undefined) ?? undefined}
+                descriptionMore={typeof r.description_more === "string" && r.description_more !== "" ? r.description_more : undefined}
                 chapters={(readField(r, field("chapters", "chapters")) as PlayerChapter[] | undefined) ?? undefined}
                 seek={(time) => { if (mediaEl.current) mediaEl.current.currentTime = time; }}
                 show={node.details_show}
@@ -2259,7 +2262,9 @@ function BoundTranscript({ bind, state, ...rest }: { bind: NonNullable<PlayerNod
 }
 
 /** PARITY-01: the Transcript button under the player; it opens the reader in a dialog (a sheet on a phone). */
-function PlayerDetails({ title, subtitle, facts, description, chapters, seek, show, transcript, titleAction }: {
+function PlayerDetails({ title, subtitle, facts, description, descriptionMore, chapters, seek, show, transcript, titleAction }: {
+  /** The part of the notes that is not about the episode (links, promotions): kept behind a More button. */
+  descriptionMore?: string;
   /** A control the host draws at the end of the title row (Home puts an episode's 3-dot menu here). */
   titleAction?: ReactNode;
   transcript?: { bind?: PlayerNode["transcript_bind"]; state: Row; fallback: unknown; getMedia: () => HTMLMediaElement | null | undefined; phone: boolean };
@@ -2273,6 +2278,8 @@ function PlayerDetails({ title, subtitle, facts, description, chapters, seek, sh
 }) {
   // One text area for the notes and the transcript, on two tabs (About, Transcript), instead of the notes with a button under them that opens the transcript in a window.
   const [tab, setTab] = useState<"about" | "transcript">("about");
+  const [moreOpen, setMoreOpen] = useState(false);
+  const more = descriptionMore?.trim() && !/\{[^{}]+\}/.test(descriptionMore) ? descriptionMore.trim() : null;
   const detail = description?.trim() && !/\{[^{}]+\}/.test(description) ? description.trim() : null;
   const factLine = facts || subtitle;
   return (
@@ -2291,6 +2298,12 @@ function PlayerDetails({ title, subtitle, facts, description, chapters, seek, sh
       {(tab === "about" || !transcript) && (show ?? ["title", "facts", "description", "chapters"]).includes("description") && detail ? (
         <div>
           <p className="whitespace-pre-line text-base text-muted-foreground">{detail}</p>
+          {more ? (
+            <div>
+              <Button type="button" variant="link" height="auto" aria-expanded={moreOpen} onClick={() => setMoreOpen((value) => !value)}>{moreOpen ? i18n._({ id: "ui.Show less", message: "Show less" }) : i18n._({ id: "ui.More", message: "More" })}</Button>
+              {moreOpen ? <p className="whitespace-pre-line text-base text-muted-foreground" data-slot="player-details-more">{more}</p> : null}
+            </div>
+          ) : null}
           {(show ?? ["title", "facts", "description", "chapters"]).includes("chapters") && chapters?.length ? (
             <div className="flex flex-col" aria-label={i18n._({ id: "ui.Chapters", message: "Chapters" })}>
               {chapters.map((chapter) => <Button key={`${chapter.start_s}-${chapter.title}`} type="button" variant="ghost" size="sm" className="justify-start" onClick={() => seek(chapter.start_s)}>{formatTime(chapter.start_s)} {chapter.title}</Button>)}

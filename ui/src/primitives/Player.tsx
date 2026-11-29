@@ -220,6 +220,10 @@ export interface PlayerProps {
   subtitle?: string;
   /** When set, the subtitle (a podcast episode's show) is a link that runs this. */
   onSubtitle?: () => void;
+  /** One line under the title in place of the subtitle (a podcast episode's number, date and length). */
+  metaLine?: string;
+  /** A control at the end of the title row (an episode's 3-dot menu). */
+  titleAction?: ReactNode;
   /** The video poster, or the art for audio and the mini bar. */
   poster?: string;
   /** Alternative text for audio artwork. Decorative by default. */
@@ -394,7 +398,7 @@ function Icon({ name, className = "size-6", slot }: { name: string; className?: 
 function SkipGlyph({ name, seconds }: { name: string; seconds?: number }) {
   if (seconds === undefined) return <Icon slot="icon" name={name} />;
   return (
-    <span slot="icon" className="relative inline-flex size-6 items-center justify-center" data-slot="player-skip-glyph">
+    <span slot="icon" className="relative inline-flex size-6 items-center justify-center max-sm:size-8" data-slot="player-skip-glyph">
       <Icon name={name} />
       <span aria-hidden className="absolute text-[9px] leading-none font-bold tabular-nums">{seconds}</span>
     </span>
@@ -456,6 +460,8 @@ export function Player(props: PlayerProps) {
     title,
     subtitle,
     onSubtitle,
+    metaLine,
+    titleAction,
     poster,
     posterAlt = "",
     lyrics,
@@ -1601,7 +1607,7 @@ export function Player(props: PlayerProps) {
   // quiet row of tools. Wide screens put the cover on the left and the controls on the right.
   const musicMode = onShuffle !== undefined || onRepeat !== undefined;
   const seekButtons = !live && (skip !== undefined || !musicMode);
-  const tool = "";
+  const tool = "max-sm:size-12 max-sm:[&_svg]:size-6";
   const repeatMode = repeat ?? "off";
   const repeatLabel = repeatMode === "one" ? copy.repeatOne : repeatMode === "all" ? copy.repeatAll : copy.repeatOff;
   const HeartGlyph = getIcon("heart");
@@ -1614,11 +1620,14 @@ export function Player(props: PlayerProps) {
       <MediaController key="controller" ref={controllerRef as never} audio noHotkeys autohide="-1" defaultStreamType="on-demand" style={audioVars}>
         {mediaElement}
         <div className={cn(audioLayout === "container" ? "grid w-full gap-8 @md/player:grid-cols-2 @md/player:items-center" : "grid w-full gap-8 sm:grid-cols-2 sm:items-center", artTint && "max-sm:gap-3", stacked && "lg:grid-cols-1")}>
-          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5" data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art(cn("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] lg:justify-self-start", artTint && "max-sm:mt-10 max-sm:aspect-square max-sm:h-[min(calc(100vw-2rem),30dvh)] max-sm:w-auto max-sm:max-w-none max-sm:justify-self-center max-sm:shadow-xl"), artSpring, cn("rounded-[var(--radius-card)]", artTint && "max-sm:rounded-[var(--radius-card)]"))}
+          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5" data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art(cn("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] lg:justify-self-start", artTint && "max-sm:-mx-4 max-sm:aspect-auto max-sm:h-[min(100vw,42dvh)] max-sm:w-[calc(100%+2rem)] max-sm:max-w-none max-sm:justify-self-stretch max-sm:[-webkit-mask-image:linear-gradient(to_bottom,black_62%,transparent)] max-sm:[mask-image:linear-gradient(to_bottom,black_62%,transparent)]"), artSpring, cn("rounded-[var(--radius-card)]", artTint && "max-sm:rounded-none"))}
           <div className={cn("flex min-w-0 flex-col gap-5", artTint && "max-sm:gap-3")}>
-            <div className={cn("min-w-0", stacked && "lg:hidden")} data-slot="player-titles">
-              <p className="line-clamp-2 text-2xl font-bold tracking-tight lg:line-clamp-3">{title}</p>
-              {subtitle ? (onSubtitle ? <Button type="button" variant="link" height="auto" className="max-w-full justify-start truncate p-0 text-lg" data-slot="player-subtitle-link" onClick={onSubtitle}>{subtitle}</Button> : <p className="text-muted-foreground truncate text-lg">{subtitle}</p>) : null}
+            <div className={cn("min-w-0", stacked && "lg:hidden", artTint && "relative max-sm:-mt-12")} data-slot="player-titles">
+              <div className="flex items-start justify-between gap-2" data-slot="player-title-row">
+                <p className="line-clamp-3 min-w-0 text-2xl font-bold tracking-tight max-sm:text-3xl lg:line-clamp-3">{title}</p>
+                {titleAction ? <span className="shrink-0" data-slot="player-title-action">{titleAction}</span> : null}
+              </div>
+              {metaLine ? <p className="text-muted-foreground text-base" data-slot="player-meta-line">{metaLine}</p> : subtitle ? (onSubtitle ? <Button type="button" variant="link" height="auto" className="max-w-full justify-start truncate p-0 text-lg" data-slot="player-subtitle-link" onClick={onSubtitle}>{subtitle}</Button> : <p className="text-muted-foreground truncate text-lg">{subtitle}</p>) : null}
               {chapterIndex >= 0 ? <p className="text-muted-foreground truncate text-sm">{chapters[chapterIndex]!.title}</p> : null}
             </div>
             {live ? (
@@ -1646,13 +1655,13 @@ export function Player(props: PlayerProps) {
                 </Button>
               ) : null}
               {seekButtons ? (
-                <MediaSeekBackwardButton className="p-3" seekOffset={skip?.back ?? 15} aria-label={copy.back(skip?.back ?? 15)}>
+                <MediaSeekBackwardButton className="p-3 max-sm:p-4" seekOffset={skip?.back ?? 15} aria-label={copy.back(skip?.back ?? 15)}>
                   <SkipGlyph name="rotate-ccw" seconds={skip?.back} />
                 </MediaSeekBackwardButton>
               ) : null}
               {playButton(true)}
               {seekButtons ? (
-                <MediaSeekForwardButton className="p-3" seekOffset={skip?.forward ?? 30} aria-label={copy.ahead(skip?.forward ?? 30)}>
+                <MediaSeekForwardButton className="p-3 max-sm:p-4" seekOffset={skip?.forward ?? 30} aria-label={copy.ahead(skip?.forward ?? 30)}>
                   <SkipGlyph name="rotate-cw" seconds={skip?.forward} />
                 </MediaSeekForwardButton>
               ) : null}
@@ -1668,8 +1677,8 @@ export function Player(props: PlayerProps) {
                 </Button>
               ) : null}
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-1" data-slot="player-tools">
-              {marks && marks.length > 0 ? <EpisodeMarks marks={marks} onMark={onMark} className="px-2" /> : null}
+            <div className="flex flex-wrap items-center justify-center gap-1 max-sm:gap-2 max-sm:[&_button]:min-h-12 max-sm:[&_button]:min-w-12" data-slot="player-tools">
+              {marks && marks.length > 0 ? <EpisodeMarks marks={marks} onMark={onMark} className="px-2" large /> : null}
               {onLike ? (
                 <Button type="button" variant="ghost" size="icon" className={tool} aria-label={liked ? copy.unlike : copy.like} aria-pressed={liked} data-slot="player-like" onClick={() => { if (!liked) likeHaptic(); onLike(); }}>
                   <HeartGlyph key={likePops} aria-hidden className={cn("size-6", liked && "fill-current text-primary", liked && likePops > 0 && LIKE_POP_CLASS)} />
