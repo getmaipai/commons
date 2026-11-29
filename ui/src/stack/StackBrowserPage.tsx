@@ -70,6 +70,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const [choice, setChoice] = useState<string | null>(null);
   const [switching, setSwitching] = useState<string | null>(null);
   const started = useRef<string | null>(null);
+  const pageWidth = useRef(0);
   // An address typed into the empty frame: the new session goes there first, once.
   const typed = useRef<string | null>(null);
   const canvas = useRef<HTMLCanvasElement | null>(null);
@@ -122,7 +123,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     const target = pane.current;
     if (!target || !mine || link.phase !== "open" || typeof ResizeObserver === "undefined") return;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const send = () => { const box = target.getBoundingClientRect(); if (box.width > 50 && box.height > 50) stream.current?.send({ t: "resize", width: Math.round(box.width), height: Math.round(box.height) }); };
+    const send = () => { const box = target.getBoundingClientRect(); if (box.width > 50 && box.height > 50) { pageWidth.current = Math.min(1600, Math.max(320, Math.round(box.width))); stream.current?.send({ t: "resize", width: Math.round(box.width), height: Math.round(box.height), scale: Math.min(2, window.devicePixelRatio || 1) }); }; };
     const watcher = new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(send, 250); });
     watcher.observe(target); send();
     return () => { watcher.disconnect(); clearTimeout(timer); };
@@ -146,7 +147,9 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     const box = target.getBoundingClientRect();
     const scale = Math.min(box.width / Math.max(target.width, 1), box.height / Math.max(target.height, 1)) || 1;
     const left = box.left + (box.width - target.width * scale) / 2; const top = box.top + (box.height - target.height * scale) / 2;
-    return { x: (event.clientX - left) / scale, y: (event.clientY - top) / scale };
+    // The picture can be denser than the page (a sharp frame on a high-density screen): the page's own pixels are what the browser wants.
+    const density = pageWidth.current > 0 ? Math.max(1, target.width / pageWidth.current) : 1;
+    return { x: (event.clientX - left) / scale / density, y: (event.clientY - top) / scale / density };
   };
   const send = (input: Parameters<StackBrowserStream["send"]>[0]) => { if (mine && !locked) stream.current?.send(input); };
   const loading = busy !== null || (live?.loading ?? false);
@@ -185,7 +188,6 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
           </div>
           {!session && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create({ id: newId(), ...(choice === null ? {} : { egress: choice }) }); if (startAddress) await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
           <div className="ms-auto flex items-center gap-2 pb-1.5 text-xs">
-            {session && <span className={mine ? "font-medium text-foreground" : "text-muted-foreground"}>{mine ? i18n._({ id: "ui.You are in control", message: "You are in control" }) : i18n._({ id: "ui.The agent is in control", message: "The agent is in control" })}</span>}
             {session && session.resting_hosts.length > 0 && <Pill tone="warn">{i18n._({ id: "ui.Needs you on {sites}", message: "Needs you on {sites}", values: { sites: session.resting_hosts.join(", ") } })}</Pill>}
           </div>
         </div>
@@ -195,14 +197,14 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
           {live?.loading
             ? <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Stop loading", message: "Stop loading" })} disabled={!ready} onClick={() => send({ t: "stop" })}><StopIcon /></Button>
             : <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Reload", message: "Reload" })} disabled={!ready} onClick={() => send({ t: "reload" })}><ReloadIcon /></Button>}
-          <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 focus-within:ring-2 focus-within:ring-ring" onSubmit={(event) => { event.preventDefault(); if (address.trim() === "") return; if (!session) { if (busy === null && !locked) { setEditing(false); open(address.trim()); } return; } if (ready) { setEditing(false); send({ t: "nav", url: address }); } }}>
+          <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 transition-colors focus-within:bg-accent" onSubmit={(event) => { event.preventDefault(); if (address.trim() === "") return; if (!session) { if (busy === null && !locked) { setEditing(false); open(address.trim()); } return; } if (ready) { setEditing(false); send({ t: "nav", url: address }); } }}>
             {editing || !secure ? <SearchIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : <LockIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
             <Input
               aria-label={i18n._({ id: "ui.Address", message: "Address" })} value={address} disabled={(!!session && !mine) || !!locked || busy === "start"}
               placeholder={mine || !session ? i18n._({ id: "ui.Search or type an address", message: "Search or type an address" }) : ""}
               onFocus={(event) => { setEditing(true); event.currentTarget.select(); }} onBlur={() => setEditing(false)}
               onChange={(event) => setAddress(event.target.value)}
-              className="h-8 min-w-0 flex-1 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0"
+              className="h-8 min-w-0 flex-1 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:border-0 focus-visible:ring-0"
             />
             <button type="submit" className="sr-only" disabled={session ? !ready : busy !== null || !!locked}>{i18n._({ id: "ui.Go", message: "Go" })}</button>
           </form>
@@ -232,9 +234,6 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
               </DropdownMenuContent>
             </DropdownMenu>
           )}
-          {session && (mine
-            ? <Button variant="ghost" size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.resume(session.id))}><span className="max-sm:sr-only">{i18n._({ id: "ui.Give back to the agent", message: "Give back to the agent" })}</span><span aria-hidden="true" className="sm:hidden">{i18n._({ id: "ui.Give back", message: "Give back" })}</span></Button>
-            : <Button size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.handoff(session.id, "A person took over."))}>{i18n._({ id: "ui.Take over", message: "Take over" })}</Button>)}
           <Progress aria-label={i18n._({ id: "ui.Loading", message: "Loading" })} className={loading ? "absolute inset-x-0 -bottom-px h-0.5 rounded-none" : "absolute inset-x-0 -bottom-px h-0.5 rounded-none opacity-0"} value={loading ? 65 : 0} />
         </div>
         <div ref={pane} className="relative min-h-0 flex-1 bg-background">
@@ -257,6 +256,12 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                 }}
               />
               <div className="pointer-events-none absolute inset-x-0 top-2 flex flex-col items-center gap-2 px-3">
+                {!mine && !locked && link.phase === "open" && (
+                  <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">
+                    <p className="me-auto text-sm">{i18n._({ id: "ui.The assistant is using this browser.", message: "The assistant is using this browser." })}</p>
+                    <Button size="sm" disabled={busy !== null} onClick={() => void act("other", () => browser.handoff(session.id, "A person took over."))}>{i18n._({ id: "ui.Take over", message: "Take over" })}</Button>
+                  </div>
+                )}
                 {live?.error && <div className="pointer-events-auto max-w-xl"><NoticeLine notice={{ kind: "error", text: live.error }} /></div>}
                 {switching !== null && (
                   <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">

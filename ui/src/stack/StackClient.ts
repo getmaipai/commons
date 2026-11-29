@@ -103,7 +103,7 @@ export type StackBrowserInput =
   | { t: "nav"; url: string }
   /** The toolbar, and the pane's size in CSS pixels so the page window matches it (a sharp, unstretched picture). */
   | { t: "back" | "forward" | "reload" | "stop" }
-  | { t: "resize"; width: number; height: number };
+  | { t: "resize"; width: number; height: number; scale?: number };
 export interface StackBrowserStream { send(input: StackBrowserInput): void; close(): void }
 export interface StackBrowserClient {
   /** `GET /stack/v1/browser/sessions`. */
