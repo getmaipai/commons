@@ -1,3 +1,7 @@
+## [ui-v0.5.782] - 2026-11-28
+
+- Episode rows skip drawing while off screen (`content-visibility`), so a show with hundreds of episodes lists them all and still scrolls smoothly.
+
 ## [ui-v0.5.781] - 2026-11-28
 
 - Shelf rows scroll sideways only: they no longer move up and down under a finger or trackpad.

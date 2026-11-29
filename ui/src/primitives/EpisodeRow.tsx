@@ -76,7 +76,7 @@ export function EpisodeRow({ title, meta, summary, art, duration, progress = 0, 
       <DropdownMenuTrigger asChild><Button type="button" variant="ghost" size="icon" aria-label={`More actions for ${title}`} className={cn("pointer-events-auto shrink-0", FOCUS_RING)} onClick={(event) => event.stopPropagation()}><MoreHorizontalIcon aria-hidden="true" /></Button></DropdownMenuTrigger>
       <DropdownMenuContent align="end">{actions.map((action, index) => <DropdownMenuItem key={`${action.label}-${index}`} onClick={(event) => { event.stopPropagation(); action.onSelect(); }}>{action.icon ? <action.icon aria-hidden="true" className="size-4" /> : null}{action.label}</DropdownMenuItem>)}</DropdownMenuContent>
     </DropdownMenu>;
-  return <li className="list-none border-b border-border py-3 last:border-b-0">
+  return <li className="list-none border-b border-border py-3 last:border-b-0 [content-visibility:auto] [contain-intrinsic-size:auto_121px]">
     <div className="group/episode flex min-h-[96px] min-w-0 items-center gap-3 rounded-xl px-2 transition-colors hover:bg-muted/50" data-slot="episode-row">
       {onSelect ? <div className="relative flex min-w-0 flex-1 items-center gap-3"><button type="button" aria-label={title} onClick={onSelect} className={cn("absolute inset-0 z-0 rounded-lg", FOCUS_RING)} /><div className="pointer-events-none relative z-10 flex min-w-0 flex-1 items-center gap-3 [&_button]:pointer-events-auto">{content}</div></div> : <div className="flex min-w-0 flex-1 items-center gap-3">{content}</div>}
       <div className="relative z-20 shrink-0">{menu}</div>
