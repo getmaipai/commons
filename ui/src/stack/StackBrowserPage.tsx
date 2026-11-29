@@ -33,15 +33,21 @@ export interface StackBrowserPageProps {
   pollMs?: number;
   /** A sentence from a gate that forbids changes; every control is disabled and the sentence shown. */
   locked?: string | null;
+  /** Where a brand-new session goes first, so the picture is a real page and not a white `about:blank`. Sent once per session, only while the person is in control. */
+  startAddress?: string;
 }
 
-export function StackBrowserPage({ client, pollMs = 2000, locked = null }: StackBrowserPageProps) {
+export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAddress }: StackBrowserPageProps) {
   const browser = client.browser;
   const [sessions, setSessions] = useState<StackBrowserSession[] | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [busy, setBusy] = useState(false);
   const [address, setAddress] = useState("");
   const [live, setLive] = useState<{ controller: "agent" | "person"; address: string } | null>(null);
+  // The picture's own state: "connecting" until the socket says anything, "closed" with the reason when it ends, so a blank canvas is never unexplained.
+  const [link, setLink] = useState<{ phase: "connecting" } | { phase: "open" } | { phase: "closed"; reason: string }>({ phase: "connecting" });
+  const [attempt, setAttempt] = useState(0);
+  const started = useRef<string | null>(null);
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const stream = useRef<StackBrowserStream | null>(null);
   const session = sessions?.[0] ?? null;
@@ -58,18 +64,26 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null }: Stack
   const sessionId = session?.id ?? null;
   useEffect(() => {
     if (!browser || sessionId === null) return;
+    setLink({ phase: "connecting" });
     const opened = browser.openStream(sessionId, (event) => {
-      if (event.t === "state") { setLive({ controller: event.controller, address: event.address }); setAddress((now) => (now === "" ? event.address : now)); return; }
+      setLink((now) => (now.phase === "open" ? now : { phase: "open" }));
+      if (event.t === "state") {
+        setLive({ controller: event.controller, address: event.address });
+        const blank = event.address === "" || event.address === "about:blank";
+        if (blank && event.controller === "person" && startAddress && started.current !== sessionId) { started.current = sessionId; opened?.send({ t: "nav", url: startAddress }); }
+        setAddress((now) => (now === "" ? (blank ? "" : event.address) : now));
+        return;
+      }
       void createImageBitmap(event.jpeg).then((bitmap) => {
         const target = canvas.current; if (!target) return;
         target.width = bitmap.width; target.height = bitmap.height;
         target.getContext("2d")?.drawImage(bitmap, 0, 0);
         bitmap.close();
       }).catch(() => undefined);
-    }, () => setLive(null));
+    }, (why) => { setLive(null); setLink({ phase: "closed", reason: why?.reason?.trim() || "" }); });
     stream.current = opened;
     return () => { opened.close(); stream.current = null; };
-  }, [browser, sessionId]);
+  }, [browser, sessionId, startAddress, attempt]);
 
   const act = async (work: () => Promise<unknown>) => { setBusy(true); try { await work(); await refresh(); } catch (cause) { fail(cause); } finally { setBusy(false); } };
   if (!browser) return <NoticeLine notice={{ kind: "error", text: i18n._({ id: "ui.The browser is not available in this app yet.", message: "The browser is not available in this app yet." }) }} />;
@@ -118,6 +132,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null }: Stack
               <Button type="submit" variant="outline">{i18n._({ id: "ui.Go", message: "Go" })}</Button>
             </form>
           )}
+          <div className="relative">
           <canvas
             ref={canvas} tabIndex={0} role="img"
             aria-label={i18n._({ id: "ui.The hosted browser's page", message: "The hosted browser's page" })}
@@ -134,6 +149,19 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null }: Stack
               else { send({ t: "key", type: "down", key: event.key }); send({ t: "key", type: "up", key: event.key }); }
             }}
           />
+          {link.phase !== "open" && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-lg bg-muted p-4 text-center" role="status">
+              {link.phase === "connecting"
+                ? <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Connecting to the browser...", message: "Connecting to the browser..." })}</p>
+                : (
+                  <>
+                    <p className="text-sm text-muted-foreground">{link.reason || i18n._({ id: "ui.The live picture stopped. Check your connection, then reconnect.", message: "The live picture stopped. Check your connection, then reconnect." })}</p>
+                    <Button variant="outline" onClick={() => setAttempt((n) => n + 1)}>{i18n._({ id: "ui.Reconnect", message: "Reconnect" })}</Button>
+                  </>
+                )}
+            </div>
+          )}
+          </div>
           <p className="text-xs text-muted-foreground">{live?.address ?? session.address}</p>
         </Card>
       )}

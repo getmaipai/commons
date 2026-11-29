@@ -988,7 +988,7 @@ msgid "ui.Adding a picture is not available on this screen."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:117
+#: src/stack/StackBrowserPage.tsx:131
 msgid "ui.Address"
 msgstr ""
 
@@ -1179,7 +1179,7 @@ msgid "ui.Applying"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:111
+#: src/stack/StackBrowserPage.tsx:125
 msgid "ui.Approve"
 msgstr ""
 
@@ -1844,7 +1844,7 @@ msgid "ui.Close reader"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:105
+#: src/stack/StackBrowserPage.tsx:119
 msgid "ui.Close session"
 msgstr ""
 
@@ -2019,6 +2019,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/voice-conversation.tsx:14
 msgid "ui.Connecting"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:155
+msgid "ui.Connecting to the browser..."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -3288,7 +3293,7 @@ msgid "ui.Gift"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:103
+#: src/stack/StackBrowserPage.tsx:117
 msgid "ui.Give back to the agent"
 msgstr ""
 
@@ -3301,7 +3306,7 @@ msgstr ""
 #: src/schema/ClipFeedNodeView.tsx:24
 #: src/schema/ImageEditorNodeView.tsx:201
 #: src/schema/NodeRenderer.tsx:150
-#: src/stack/StackBrowserPage.tsx:118
+#: src/stack/StackBrowserPage.tsx:132
 msgid "ui.Go"
 msgstr ""
 
@@ -4664,7 +4669,7 @@ msgid "ui.Needs you"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:100
+#: src/stack/StackBrowserPage.tsx:114
 msgid "ui.Needs you on {sites}"
 msgstr ""
 
@@ -4814,7 +4819,7 @@ msgid "ui.No artifacts yet"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:93
+#: src/stack/StackBrowserPage.tsx:107
 msgid "ui.No browser session is open. Start one to watch a page or sign in to a site yourself."
 msgstr ""
 
@@ -6219,6 +6224,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/connection-state.tsx:51
+#: src/stack/StackBrowserPage.tsx:159
 msgid "ui.Reconnect"
 msgstr ""
 
@@ -6271,7 +6277,7 @@ msgid "ui.Refresh"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:112
+#: src/stack/StackBrowserPage.tsx:126
 msgid "ui.Refuse"
 msgstr ""
 
@@ -7561,7 +7567,7 @@ msgid "ui.Star"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:94
+#: src/stack/StackBrowserPage.tsx:108
 msgid "ui.Start a browser session"
 msgstr ""
 
@@ -7832,7 +7838,7 @@ msgid "ui.Table of contents"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:104
+#: src/stack/StackBrowserPage.tsx:118
 msgid "ui.Take over"
 msgstr ""
 
@@ -7972,12 +7978,12 @@ msgid "ui.That tool is not available right now."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:99
+#: src/stack/StackBrowserPage.tsx:113
 msgid "ui.The agent is in control"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:110
+#: src/stack/StackBrowserPage.tsx:124
 msgid "ui.The agent wants to {action}. Approve it?"
 msgstr ""
 
@@ -8002,7 +8008,7 @@ msgid "ui.The best this computer can do."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:75
+#: src/stack/StackBrowserPage.tsx:89
 msgid "ui.The browser is not available in this app yet."
 msgstr ""
 
@@ -8037,7 +8043,7 @@ msgid "ui.The file is deleted and cannot be brought back. You can add the style 
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:123
+#: src/stack/StackBrowserPage.tsx:138
 msgid "ui.The hosted browser's page"
 msgstr ""
 
@@ -8054,6 +8060,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/settings/PhraseListField.tsx:43
 msgid "ui.The list holds {max} at most. Remove one to add another."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:158
+msgid "ui.The live picture stopped. Check your connection, then reconnect."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -9253,7 +9264,7 @@ msgid "ui.you"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:99
+#: src/stack/StackBrowserPage.tsx:113
 msgid "ui.You are in control"
 msgstr ""
 

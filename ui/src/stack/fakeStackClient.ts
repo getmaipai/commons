@@ -38,7 +38,7 @@ export interface FakeStackClient extends StackClient {
   /** The style library, for assertions. A job it starts is over on the third read of `job`. */
   loras: NonNullable<StackClient["loras"]> & { snapshot(): StackLora[]; hasKey(site: "huggingface" | "civitai"): boolean };
   /** The hosted browser, in memory. `inputs` is what a person's pointer and keys sent; `push` plays a socket event to the open viewer. */
-  browser: NonNullable<StackClient["browser"]> & { sessions: StackBrowserSession[]; inputs: StackBrowserInput[]; push(event: StackBrowserStreamEvent): void };
+  browser: NonNullable<StackClient["browser"]> & { sessions: StackBrowserSession[]; inputs: StackBrowserInput[]; push(event: StackBrowserStreamEvent): void; dropStream(code?: number, reason?: string): void };
 }
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -201,7 +201,8 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     browser: (() => {
       const sessions: StackBrowserSession[] = [];
       const inputs: StackBrowserInput[] = [];
-      let listener: ((event: StackBrowserStreamEvent) => void) | null = null;
+    let closer: ((why?: { code: number; reason: string }) => void) | null = null;
+    let listener: ((event: StackBrowserStreamEvent) => void) | null = null;
       const need = (id: string) => { const found = sessions.find((x) => x.id === id); if (!found) throw new StackClientError("No browser session has this id. Reload the page.", "not_found"); return found; };
       return {
         sessions, inputs,
@@ -212,7 +213,9 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
         async resume(id) { await gate("browser.resume", [id]); const found = need(id); found.controller = "agent"; found.state = "ready"; return clone(found); },
         async answerHeld(id, approve) { await gate("browser.answerHeld", [id, approve]); need(id); },
         async close(id) { await gate("browser.close", [id]); need(id); sessions.splice(sessions.findIndex((x) => x.id === id), 1); },
-        openStream(id, onEvent, onClose) { calls.push({ method: "browser.openStream", args: [id] }); listener = onEvent; return { send: (input) => { inputs.push(input); }, close: () => { listener = null; void onClose; } }; },
+        openStream(id, onEvent, onClose) { calls.push({ method: "browser.openStream", args: [id] }); listener = onEvent; closer = onClose; return { send: (input) => { inputs.push(input); }, close: () => { listener = null; closer = null; } }; },
+        /** Test hook: the socket closes by itself with this code and reason. */
+        dropStream(code = 1006, reason = "") { const done = closer; listener = null; closer = null; done?.({ code, reason }); },
       } satisfies FakeStackClient["browser"];
     })(),
     failNext(method, message, code = "refused") { failures.set(method, new StackClientError(message, code)); },

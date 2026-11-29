@@ -66,4 +66,31 @@ describe("Browser page", () => {
     await click(screen.getByRole("button", { name: "Refuse" }));
     expect(client.calls.some((call) => call.method === "browser.answerHeld" && call.args[1] === false)).toBe(true);
   });
+
+  test("it says connecting until the socket speaks, and shows the reason with a Reconnect when it closes", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0004" });
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    expect(await screen.findByText("Connecting to the browser...")).toBeTruthy();
+    await act(async () => { client.browser.push({ t: "state", controller: "agent", address: "https://example.com/" }); });
+    expect(screen.queryByText("Connecting to the browser...")).toBeNull();
+    await act(async () => { client.browser.dropStream(1000, "Someone else opened this session."); });
+    expect(await screen.findByText("Someone else opened this session.")).toBeTruthy();
+    await click(screen.getByRole("button", { name: "Reconnect" }));
+    expect(await screen.findByText("Connecting to the browser...")).toBeTruthy();
+    expect(client.calls.filter((call) => call.method === "browser.openStream")).toHaveLength(2);
+    await act(async () => { client.browser.dropStream(1006, ""); });
+    expect(await screen.findByText(/live picture stopped/)).toBeTruthy();
+  });
+
+  test("a new session on about:blank is sent to the start address once, and an agent-driven one is left alone", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0005" });
+    client.browser.sessions[0]!.controller = "person";
+    render(<StackBrowserPage client={client} pollMs={0} startAddress="https://start.example/" />);
+    await screen.findByRole("img", { name: "The hosted browser's page" });
+    await act(async () => { client.browser.push({ t: "state", controller: "person", address: "about:blank" }); });
+    await act(async () => { client.browser.push({ t: "state", controller: "person", address: "about:blank" }); });
+    expect(client.browser.inputs.filter((input) => input.t === "nav")).toEqual([{ t: "nav", url: "https://start.example/" }]);
+  });
 });

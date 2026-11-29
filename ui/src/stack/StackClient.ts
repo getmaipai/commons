@@ -111,7 +111,8 @@ export interface StackBrowserClient {
   /** `DELETE /stack/v1/browser/sessions/{id}`. */
   close(id: string): Promise<void>;
   /** The viewer socket. The host builds the address (the Stack's own, or Home's relay) and adds its own credentials. */
-  openStream(id: string, onEvent: (event: StackBrowserStreamEvent) => void, onClose: () => void): StackBrowserStream;
+  /** `onClose` gets the socket's close code and reason (the Home relay sends a plain sentence as the reason; empty when the connection simply dropped). */
+  openStream(id: string, onEvent: (event: StackBrowserStreamEvent) => void, onClose: (why?: { code: number; reason: string }) => void): StackBrowserStream;
 }
 export interface StackLorasClient {
   /** `GET /stack/v1/loras`; `removed: true` lists the trash. A host that redacts may put one `{ locked: true }` tile in the list. */
