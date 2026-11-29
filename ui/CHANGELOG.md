@@ -1,3 +1,7 @@
+## [ui-v0.5.780] - 2026-11-28
+
+- Phone Now Playing: the cover is a whole square (no cropped top), centred under room for a Back button; the wash fills the screen down to the bottom edge (room kept for the phone nav).
+
 ## [ui-v0.5.779] - 2026-11-28
 
 - Audio `player` node: `details_placement: "side"` puts the description, chapters and transcript in a column beside the player on wide screens (the cover is left-aligned over the controls); the phone layout is unchanged.
