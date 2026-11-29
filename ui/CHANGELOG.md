@@ -1,3 +1,7 @@
+## [ui-v0.5.803] - 2026-11-29
+
+- Hosted browser page: the empty state is no longer a big sentence with a button. The browser frame (tab, address bar, page area) always shows, with a short start page that says what the browser is for. Type an address in the bar to start a session and open it; "Open a blank tab" starts one without an address.
+
 ## [ui-v0.5.795] - 2026-11-29
 
 - Player (audio): a row field `subtitle_href` turns the subtitle (a podcast episode's show) into a link that navigates there.

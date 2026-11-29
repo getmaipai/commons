@@ -14,15 +14,29 @@ describe("Browser page", () => {
     expect(await screen.findByText(/not available in this app yet/)).toBeTruthy();
   });
 
-  test("with no session it offers to start one, and a refusal shows the Stack's own sentence", async () => {
+  test("with no session the browser frame still shows, explains itself, and offers a blank tab; and a refusal shows the Stack's own sentence", async () => {
     const client = createFakeStackClient();
     render(<StackBrowserPage client={client} pollMs={0} />);
     client.failNext("browser.create" as never, "The hosted browser is switched off. Turn it on in Settings, Browser.", "browser_off");
-    await click(await screen.findByRole("button", { name: "Start a browser session" }));
+    await click(await screen.findByRole("button", { name: "Open a blank tab" }));
     expect(await screen.findByText(/switched off/)).toBeTruthy();
-    await click(screen.getByRole("button", { name: "Start a browser session" }));
+    await click(screen.getByRole("button", { name: "Open a blank tab" }));
     expect(await screen.findByRole("button", { name: "Take over" })).toBeTruthy();
     expect(client.browser.sessions).toHaveLength(1);
+  });
+
+  test("with no session there is no big empty-state sentence, and a typed address starts a session and opens there", async () => {
+    const client = createFakeStackClient();
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    expect(await screen.findByText("A browser that runs on this computer")).toBeTruthy();
+    expect(screen.queryByText(/No browser session is open/)).toBeNull();
+    const input = await screen.findByLabelText("Address");
+    expect((input as HTMLInputElement).disabled).toBe(false);
+    await act(async () => { fireEvent.change(input, { target: { value: "https://example.com/" } }); });
+    await click(screen.getByRole("button", { name: "Go" }));
+    expect(client.browser.sessions).toHaveLength(1);
+    await act(async () => { client.browser.push({ t: "state", controller: "person", address: "about:blank" }); });
+    expect(client.browser.inputs).toContainEqual({ t: "nav", url: "https://example.com/" });
   });
 
   test("while the agent drives, input is not sent; after Take over it is, and Give back stops it", async () => {
@@ -53,7 +67,7 @@ describe("Browser page", () => {
     await click(screen.getByRole("button", { name: "Go" }));
     expect(client.browser.inputs).toContainEqual({ t: "nav", url: "https://example.com/" });
     await click(screen.getByRole("button", { name: "Close session" }));
-    expect(await screen.findByRole("button", { name: "Start a browser session" })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Open a blank tab" })).toBeTruthy();
   });
 
   test("a held action shows Approve and Refuse, and each answers the Stack", async () => {
@@ -101,13 +115,13 @@ describe("Browser page", () => {
     render(<StackBrowserPage client={client} pollMs={0} />);
     expect(await screen.findByText(/engine is not answering/)).toBeTruthy();
     await click(screen.getByRole("button", { name: "Try again" }));
-    expect(await screen.findByRole("button", { name: "Start a browser session" })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Open a blank tab" })).toBeTruthy();
   });
 
   test("with a start address, Start hands the new session to the person so the address bar works at once", async () => {
     const client = createFakeStackClient();
     render(<StackBrowserPage client={client} pollMs={0} startAddress="https://start.example/" />);
-    await click(await screen.findByRole("button", { name: "Start a browser session" }));
+    await click(await screen.findByRole("button", { name: "Open a blank tab" }));
     expect(await screen.findByText("You are in control")).toBeTruthy();
     expect(client.calls.some((call) => call.method === "browser.handoff")).toBe(true);
   });
@@ -131,7 +145,7 @@ describe("Browser page", () => {
   test("Start shows that something is happening", async () => {
     const client = createFakeStackClient();
     render(<StackBrowserPage client={client} pollMs={0} />);
-    const start = await screen.findByRole("button", { name: "Start a browser session" });
+    const start = await screen.findByRole("button", { name: "Open a blank tab" });
     await act(async () => { fireEvent.click(start); });
     expect(await screen.findByRole("button", { name: "Take over" })).toBeTruthy();
   });

@@ -63,6 +63,8 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const [link, setLink] = useState<{ phase: "connecting" } | { phase: "open" } | { phase: "closed"; reason: string }>({ phase: "connecting" });
   const [attempt, setAttempt] = useState(0);
   const started = useRef<string | null>(null);
+  // An address typed into the empty frame: the new session goes there first, once.
+  const typed = useRef<string | null>(null);
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const pane = useRef<HTMLDivElement | null>(null);
   const stream = useRef<StackBrowserStream | null>(null);
@@ -85,7 +87,8 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       setLink((now) => (now.phase === "open" ? now : { phase: "open" }));
       if (event.t === "state") {
         setLive({ controller: event.controller, address: event.address, title: event.title ?? "", loading: event.loading ?? false, canBack: event.can_back ?? false, canForward: event.can_forward ?? false, error: event.error ?? null });
-        if (blank(event.address) && event.controller === "person" && startAddress && started.current !== sessionId) { started.current = sessionId; opened?.send({ t: "nav", url: startAddress }); }
+        const first = typed.current ?? startAddress;
+        if (blank(event.address) && event.controller === "person" && first && started.current !== sessionId) { started.current = sessionId; typed.current = null; opened?.send({ t: "nav", url: first }); }
         return;
       }
       void createImageBitmap(event.jpeg).then((bitmap) => {
@@ -117,6 +120,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     return () => { watcher.disconnect(); clearTimeout(timer); };
   }, [mine, link.phase, sessionId]);
 
+  const open = (where: string | null) => { typed.current = where; void act("start", async () => { const made = await browser.create({ id: newId() }); if (where || startAddress) await browser.handoff(made.id, "A person started this session."); }); };
   const act = async (kind: "start" | "close" | "other", work: () => Promise<unknown>) => { setBusy(kind); setNotice(null); try { await work(); await refresh(); } catch (cause) { fail(cause); } finally { setBusy(null); } };
   if (!browser) return <NoticeLine notice={{ kind: "error", text: i18n._({ id: "ui.The browser is not available in this app yet.", message: "The browser is not available in this app yet." }) }} />;
   // The first list failed: say why, with a retry, instead of a grey box that never ends.
@@ -166,16 +170,16 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
           {live?.loading
             ? <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Stop loading", message: "Stop loading" })} disabled={!ready} onClick={() => send({ t: "stop" })}><StopIcon /></Button>
             : <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Reload", message: "Reload" })} disabled={!ready} onClick={() => send({ t: "reload" })}><ReloadIcon /></Button>}
-          <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 focus-within:ring-2 focus-within:ring-ring" onSubmit={(event) => { event.preventDefault(); if (ready && address.trim() !== "") { setEditing(false); send({ t: "nav", url: address }); } }}>
+          <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 focus-within:ring-2 focus-within:ring-ring" onSubmit={(event) => { event.preventDefault(); if (address.trim() === "") return; if (!session) { if (busy === null && !locked) { setEditing(false); open(address.trim()); } return; } if (ready) { setEditing(false); send({ t: "nav", url: address }); } }}>
             {editing || !secure ? <SearchIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : <LockIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
             <Input
-              aria-label={i18n._({ id: "ui.Address", message: "Address" })} value={address} disabled={!mine || !!locked}
-              placeholder={mine ? i18n._({ id: "ui.Search or type an address", message: "Search or type an address" }) : ""}
+              aria-label={i18n._({ id: "ui.Address", message: "Address" })} value={address} disabled={(!!session && !mine) || !!locked || busy === "start"}
+              placeholder={mine || !session ? i18n._({ id: "ui.Search or type an address", message: "Search or type an address" }) : ""}
               onFocus={(event) => { setEditing(true); event.currentTarget.select(); }} onBlur={() => setEditing(false)}
               onChange={(event) => setAddress(event.target.value)}
               className="h-8 min-w-0 flex-1 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0"
             />
-            <button type="submit" className="sr-only" disabled={!ready}>{i18n._({ id: "ui.Go", message: "Go" })}</button>
+            <button type="submit" className="sr-only" disabled={session ? !ready : busy !== null || !!locked}>{i18n._({ id: "ui.Go", message: "Go" })}</button>
           </form>
           {session && (mine
             ? <Button variant="ghost" size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.resume(session.id))}><span className="max-sm:sr-only">{i18n._({ id: "ui.Give back to the agent", message: "Give back to the agent" })}</span><span aria-hidden="true" className="sm:hidden">{i18n._({ id: "ui.Give back", message: "Give back" })}</span></Button>
@@ -225,11 +229,21 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
               )}
             </>
           ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-              {busy === "start" ? <SpinIcon aria-hidden="true" className="size-8 animate-spin text-muted-foreground" /> : <GlobeIcon aria-hidden="true" className="size-10 text-muted-foreground" />}
-              <p className="max-w-sm text-sm text-muted-foreground">{busy === "start" ? i18n._({ id: "ui.Starting the browser. This can take up to a minute the first time.", message: "Starting the browser. This can take up to a minute the first time." }) : i18n._({ id: "ui.No browser session is open. Start one to watch a page or sign in to a site yourself.", message: "No browser session is open. Start one to watch a page or sign in to a site yourself." })}</p>
-              <Button disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create({ id: newId() }); if (startAddress) await browser.handoff(made.id, "A person started this session."); })}>
-                {busy === "start" ? i18n._({ id: "ui.Starting the browser...", message: "Starting the browser..." }) : i18n._({ id: "ui.Start a browser session", message: "Start a browser session" })}
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 overflow-auto p-6 text-center">
+              {busy === "start" ? <SpinIcon aria-hidden="true" className="size-8 animate-spin text-muted-foreground" /> : <GlobeIcon aria-hidden="true" className="size-8 text-muted-foreground" />}
+              <div className="flex max-w-md flex-col gap-1">
+                <h2 className="text-base font-medium">{busy === "start" ? i18n._({ id: "ui.Starting the browser...", message: "Starting the browser..." }) : i18n._({ id: "ui.A browser that runs on this computer", message: "A browser that runs on this computer" })}</h2>
+                <p className="text-sm text-muted-foreground">{busy === "start" ? i18n._({ id: "ui.Starting the browser. This can take up to a minute the first time.", message: "Starting the browser. This can take up to a minute the first time." }) : i18n._({ id: "ui.Type an address above to open it. Pages load here, never on your own device.", message: "Type an address above to open it. Pages load here, never on your own device." })}</p>
+              </div>
+              {busy !== "start" && (
+                <ul className="flex max-w-md flex-col gap-1.5 text-start text-sm text-muted-foreground">
+                  <li>{i18n._({ id: "ui.Watch the assistant browse, and step in whenever you want.", message: "Watch the assistant browse, and step in whenever you want." })}</li>
+                  <li>{i18n._({ id: "ui.Sign in to a site yourself; the password never reaches the assistant.", message: "Sign in to a site yourself; the password never reaches the assistant." })}</li>
+                  <li>{i18n._({ id: "ui.Approve or refuse anything the assistant asks to do.", message: "Approve or refuse anything the assistant asks to do." })}</li>
+                </ul>
+              )}
+              <Button variant="outline" disabled={busy !== null || !!locked} onClick={() => open(null)}>
+                {i18n._({ id: "ui.Open a blank tab", message: "Open a blank tab" })}
               </Button>
             </div>
           )}
