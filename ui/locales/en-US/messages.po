@@ -3305,6 +3305,11 @@ msgstr "Gift"
 
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:181
+msgid "ui.Give back"
+msgstr "Give back"
+
+#. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:181
 msgid "ui.Give back to the agent"
 msgstr "Give back to the agent"
 

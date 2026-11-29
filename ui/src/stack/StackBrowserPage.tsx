@@ -166,7 +166,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
           {live?.loading
             ? <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Stop loading", message: "Stop loading" })} disabled={!ready} onClick={() => send({ t: "stop" })}><StopIcon /></Button>
             : <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Reload", message: "Reload" })} disabled={!ready} onClick={() => send({ t: "reload" })}><ReloadIcon /></Button>}
-          <form className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-muted px-3 focus-within:ring-2 focus-within:ring-ring" onSubmit={(event) => { event.preventDefault(); if (ready && address.trim() !== "") { setEditing(false); send({ t: "nav", url: address }); } }}>
+          <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 focus-within:ring-2 focus-within:ring-ring" onSubmit={(event) => { event.preventDefault(); if (ready && address.trim() !== "") { setEditing(false); send({ t: "nav", url: address }); } }}>
             {editing || !secure ? <SearchIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : <LockIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
             <Input
               aria-label={i18n._({ id: "ui.Address", message: "Address" })} value={address} disabled={!mine || !!locked}
@@ -178,7 +178,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             <button type="submit" className="sr-only" disabled={!ready}>{i18n._({ id: "ui.Go", message: "Go" })}</button>
           </form>
           {session && (mine
-            ? <Button variant="ghost" size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.resume(session.id))}>{i18n._({ id: "ui.Give back to the agent", message: "Give back to the agent" })}</Button>
+            ? <Button variant="ghost" size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.resume(session.id))}><span className="max-sm:sr-only">{i18n._({ id: "ui.Give back to the agent", message: "Give back to the agent" })}</span><span aria-hidden="true" className="sm:hidden">{i18n._({ id: "ui.Give back", message: "Give back" })}</span></Button>
             : <Button size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.handoff(session.id, "A person took over."))}>{i18n._({ id: "ui.Take over", message: "Take over" })}</Button>)}
           <Progress aria-label={i18n._({ id: "ui.Loading", message: "Loading" })} className={loading ? "absolute inset-x-0 -bottom-px h-0.5 rounded-none" : "absolute inset-x-0 -bottom-px h-0.5 rounded-none opacity-0"} value={loading ? 65 : 0} />
         </div>
