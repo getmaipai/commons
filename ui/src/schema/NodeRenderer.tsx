@@ -2084,7 +2084,9 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
         const hasLyrics = Boolean(lyrics.text || lyrics.lines?.length);
         const audioLayout = node.layout ? node.layout === "audio" : node.kind === "audio";
         const canEdit = node.edit && readField(r, node.edit.visible_field ?? "can_edit") === true;
-        const editButton = canEdit && node.edit ? <Button type="button" variant="secondary" size="sm" className="shrink-0 rounded-full px-4" onClick={() => { setEditError(null); setEditValues(Object.fromEntries(node.edit!.fields.map(f => [f.name, readField(r, f.name) ?? ""]))); setEditOpen(true); }}>{node.edit.label}</Button> : null;
+        const editOpenFn = () => { setEditError(null); setEditValues(Object.fromEntries((node.edit?.fields ?? []).map(f => [f.name, readField(r, f.name) ?? ""]))); setEditOpen(true); };
+        const EditGlyph = getIcon("pencil");
+        const editButton = canEdit && node.edit ? (audioLayout ? <Button type="button" variant="ghost" size="icon" aria-label={node.edit.label} onClick={editOpenFn}><EditGlyph aria-hidden="true" /></Button> : <Button type="button" variant="secondary" size="sm" className="shrink-0 rounded-full px-4" onClick={editOpenFn}>{node.edit.label}</Button>) : null;
         // MEDIA-POLISH-01: the host may own the element, so playback outlives this page (the docked mini bar).
         // ADULT-LOCK-01: an adult-only item is never offered to the host: it plays in this page's own element and stops with the page.
         const adultOnly = readField(r, "adult_only") === true;
@@ -2160,6 +2162,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
               }
               onNext={node.on_next && upNext ? () => dispatch(node.on_next!, [upNext as unknown as Row]) : undefined}
               actionsSlot={audioLayout ? editButton : undefined}
+              metaEnd={typeof r.meta_end === "string" && r.meta_end !== "" ? r.meta_end : undefined}
               metaLine={typeof r.meta_line === "string" && r.meta_line !== "" ? r.meta_line : undefined}
               titleAction={host?.detailsTitleAction?.(r)}
               onSubtitle={typeof r.subtitle_href === "string" && r.subtitle_href ? () => dispatch({ navigate: { to: r.subtitle_href as string } }, [r]) : undefined}

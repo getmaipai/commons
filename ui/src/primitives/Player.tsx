@@ -222,6 +222,8 @@ export interface PlayerProps {
   onSubtitle?: () => void;
   /** One line under the title in place of the subtitle (a podcast episode's number, date and length). */
   metaLine?: string;
+  /** The end of the meta line, right-aligned (a podcast episode's number). */
+  metaEnd?: string;
   /** A control at the end of the title row (an episode's 3-dot menu). */
   titleAction?: ReactNode;
   /** The video poster, or the art for audio and the mini bar. */
@@ -395,12 +397,12 @@ function Icon({ name, className = "size-6", slot }: { name: string; className?: 
 }
 
 /** A seek button's icon. With `seconds` it carries the number inside the arrow (Apple's 15 and 30), as a slotted icon. */
-function SkipGlyph({ name, seconds }: { name: string; seconds?: number }) {
-  if (seconds === undefined) return <Icon slot="icon" name={name} />;
+function SkipGlyph({ name, seconds, big = false }: { name: string; seconds?: number; big?: boolean }) {
+  if (seconds === undefined) return <Icon slot="icon" name={name} className={big ? "size-10" : undefined} />;
   return (
-    <span slot="icon" className="relative inline-flex size-6 items-center justify-center max-sm:size-8" data-slot="player-skip-glyph">
-      <Icon name={name} />
-      <span aria-hidden className="absolute text-[9px] leading-none font-bold tabular-nums">{seconds}</span>
+    <span slot="icon" className={cn("relative inline-flex items-center justify-center", big ? "size-10" : "size-6")} data-slot="player-skip-glyph">
+      <Icon name={name} className={big ? "size-10" : undefined} />
+      <span aria-hidden className={cn("absolute leading-none font-bold tabular-nums", big ? "text-xs" : "text-[9px]")}>{seconds}</span>
     </span>
   );
 }
@@ -461,6 +463,7 @@ export function Player(props: PlayerProps) {
     subtitle,
     onSubtitle,
     metaLine,
+    metaEnd,
     titleAction,
     poster,
     posterAlt = "",
@@ -869,6 +872,9 @@ export function Player(props: PlayerProps) {
   const [artTint, setArtTint] = useState<string | null>(null);
   // A phone gets the immersive Now Playing look (light text on the art wash): the `dark` token scope is a class, so it follows the width in script.
   const [immersivePhone, setImmersivePhone] = useState(false);
+  // iPhones and iPads keep the volume to their own buttons: a page cannot set it, so a slider that does nothing is not drawn there.
+  const [volumeSettable, setVolumeSettable] = useState(true);
+  useEffect(() => { try { const probe = document.createElement("audio"); probe.volume = 0.5; setVolumeSettable(probe.volume === 0.5); } catch { /* keep the slider */ } }, []);
   // IMMERSIVE-01: while the phone Now Playing look is up the page says so on <html>, and tokens.css lets the app header step aside.
   useEffect(() => {
     if (!artTint || !immersivePhone || layout !== "audio") return;
@@ -1620,14 +1626,11 @@ export function Player(props: PlayerProps) {
       <MediaController key="controller" ref={controllerRef as never} audio noHotkeys autohide="-1" defaultStreamType="on-demand" style={audioVars}>
         {mediaElement}
         <div className={cn(audioLayout === "container" ? "grid w-full gap-8 @md/player:grid-cols-2 @md/player:items-center" : "grid w-full gap-8 sm:grid-cols-2 sm:items-center", artTint && "max-sm:gap-3", stacked && "lg:grid-cols-1")}>
-          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5" data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art(cn("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] lg:justify-self-start", artTint && "max-sm:-mx-4 max-sm:aspect-auto max-sm:h-[min(100vw,42dvh)] max-sm:w-[calc(100%+2rem)] max-sm:max-w-none max-sm:justify-self-stretch max-sm:[-webkit-mask-image:linear-gradient(to_bottom,black_62%,transparent)] max-sm:[mask-image:linear-gradient(to_bottom,black_62%,transparent)]"), artSpring, cn("rounded-[var(--radius-card)]", artTint && "max-sm:rounded-none"))}
+          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5" data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art(cn("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] lg:justify-self-start", artTint && "art-edge-fade max-sm:mt-3 max-sm:aspect-square max-sm:h-auto max-sm:w-[min(74vw,36dvh)] max-sm:max-w-none max-sm:justify-self-center"), artSpring, cn("rounded-[var(--radius-card)]", artTint && "max-sm:rounded-none"))}
           <div className={cn("flex min-w-0 flex-col gap-5", artTint && "max-sm:gap-3")}>
-            <div className={cn("min-w-0", stacked && "lg:hidden", artTint && "relative max-sm:-mt-12")} data-slot="player-titles">
-              <div className="flex items-start justify-between gap-2" data-slot="player-title-row">
-                <p className="line-clamp-3 min-w-0 text-2xl font-bold tracking-tight max-sm:text-3xl lg:line-clamp-3">{title}</p>
-                {titleAction ? <span className="shrink-0" data-slot="player-title-action">{titleAction}</span> : null}
-              </div>
-              {metaLine ? <p className="text-muted-foreground text-base" data-slot="player-meta-line">{metaLine}</p> : subtitle ? (onSubtitle ? <Button type="button" variant="link" height="auto" className="max-w-full justify-start truncate p-0 text-lg" data-slot="player-subtitle-link" onClick={onSubtitle}>{subtitle}</Button> : <p className="text-muted-foreground truncate text-lg">{subtitle}</p>) : null}
+            <div className={cn("min-w-0", stacked && "lg:hidden", artTint && "max-sm:mt-1")} data-slot="player-titles">
+              <p className="line-clamp-3 min-w-0 text-2xl font-bold tracking-tight max-sm:text-3xl lg:line-clamp-3">{title}</p>
+              {metaLine ? <div className="text-muted-foreground flex items-baseline justify-between gap-3 text-base" data-slot="player-meta-line"><span className="min-w-0 truncate">{metaLine}</span>{metaEnd ? <span className="shrink-0 tabular-nums">{metaEnd}</span> : null}</div> : subtitle ? (onSubtitle ? <Button type="button" variant="link" height="auto" className="max-w-full justify-start truncate p-0 text-lg" data-slot="player-subtitle-link" onClick={onSubtitle}>{subtitle}</Button> : <p className="text-muted-foreground truncate text-lg">{subtitle}</p>) : null}
               {chapterIndex >= 0 ? <p className="text-muted-foreground truncate text-sm">{chapters[chapterIndex]!.title}</p> : null}
             </div>
             {live ? (
@@ -1656,13 +1659,13 @@ export function Player(props: PlayerProps) {
               ) : null}
               {seekButtons ? (
                 <MediaSeekBackwardButton className="p-3 max-sm:p-4" seekOffset={skip?.back ?? 15} aria-label={copy.back(skip?.back ?? 15)}>
-                  <SkipGlyph name="rotate-ccw" seconds={skip?.back} />
+                  <SkipGlyph name="rotate-ccw" seconds={skip?.back} big={immersivePhone} />
                 </MediaSeekBackwardButton>
               ) : null}
               {playButton(true)}
               {seekButtons ? (
                 <MediaSeekForwardButton className="p-3 max-sm:p-4" seekOffset={skip?.forward ?? 30} aria-label={copy.ahead(skip?.forward ?? 30)}>
-                  <SkipGlyph name="rotate-cw" seconds={skip?.forward} />
+                  <SkipGlyph name="rotate-cw" seconds={skip?.forward} big={immersivePhone} />
                 </MediaSeekForwardButton>
               ) : null}
               {onNext ? (
@@ -1693,7 +1696,8 @@ export function Player(props: PlayerProps) {
               {rateMenu}
               {chapterMenu}
               {castButtons}
-              <span className="flex items-center max-sm:order-first max-sm:w-full" data-slot="player-volume">
+              {titleAction ? <span className="ms-auto flex items-center" data-slot="player-title-action">{titleAction}</span> : null}
+              {volumeSettable ? <span className="flex items-center max-sm:order-first max-sm:w-full" data-slot="player-volume">
                 <MediaMuteButton aria-label={copy.mute} className="p-3">
                   <Icon slot="off" name="volume-x" />
                   <Icon slot="low" name="volume-1" />
@@ -1701,7 +1705,7 @@ export function Player(props: PlayerProps) {
                   <Icon slot="high" name="volume-2" />
                 </MediaMuteButton>
                 <MediaVolumeRange className="p-2.5 max-sm:flex-1" />
-              </span>
+              </span> : null}
             </div>
             {resumeLine !== null ? (
               <div role="status" data-slot="player-resume" className="flex items-center justify-center gap-3 text-base">

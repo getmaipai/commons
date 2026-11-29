@@ -1,3 +1,7 @@
+## [ui-v0.5.819] - 2026-11-29
+
+- Phone Now Playing: the cover is smaller and fades into the page on every side (no overlap with the title); the meta line takes a right-aligned `meta_end` (an episode's number); the host's title action sits at the right end of the tool row; the edit control is an icon in the audio player; the seek buttons are larger; the volume slider is not drawn where a page cannot set the volume (iPhone, iPad); the seek and volume sliders let the page scroll on a vertical drag; the floating menu circle is hidden under a page's own Back button.
+
 ## [ui-v0.5.818] - 2026-11-29
 
 - Phone Now Playing (audio with a cover): the cover runs the full width at the top and fades into the background; the title is larger; a host can show a `meta_line` field under the title in place of the subtitle and a control at the end of the title row (`MediaHost.detailsTitleAction`); the seek buttons, tool buttons and status marks are bigger touch targets (`EpisodeMarks` takes `large`). Player details: a `description_more` field is kept behind a More button.
