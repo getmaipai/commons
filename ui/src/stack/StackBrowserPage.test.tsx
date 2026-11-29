@@ -149,4 +149,17 @@ describe("Browser page", () => {
     await act(async () => { fireEvent.click(start); });
     expect(await screen.findByRole("button", { name: "Take over" })).toBeTruthy();
   });
+
+  test("the connection button lists the Stack's connections, shows the one in use, and starting uses the chosen one", async () => {
+    const client = createFakeStackClient();
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    const button = await screen.findByRole("button", { name: "Connection: vpn-1" });
+    await act(async () => { fireEvent.pointerDown(button, { button: 0, ctrlKey: false, pointerId: 1 }); fireEvent.click(button); });
+    await click(await screen.findByRole("menuitemradio", { name: /vpn-3/ }));
+    expect(await screen.findByRole("button", { name: "Connection: vpn-3" })).toBeTruthy();
+    await click(screen.getByRole("button", { name: "Open a blank tab" }));
+    expect(await screen.findByRole("button", { name: "Take over" })).toBeTruthy();
+    expect(client.calls.find((call) => call.method === "browser.create")?.args[0]).toMatchObject({ egress: "vpn-3" });
+    expect(client.browser.sessions[0]!.egress).toBe("vpn-3");
+  });
 });

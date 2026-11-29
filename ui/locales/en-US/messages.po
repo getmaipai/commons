@@ -687,7 +687,7 @@ msgid "ui.A {site} key is saved."
 msgstr "A {site} key is saved."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:235
+#: src/stack/StackBrowserPage.tsx:293
 msgid "ui.A browser that runs on this computer"
 msgstr "A browser that runs on this computer"
 
@@ -792,7 +792,7 @@ msgid "ui.Account"
 msgstr "Account"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:37
+#: src/stack/StackBrowserPage.tsx:40
 msgid "ui.act on the page"
 msgstr "act on the page"
 
@@ -993,7 +993,7 @@ msgid "ui.Adding a picture is not available on this screen."
 msgstr "Adding a picture is not available on this screen."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:176
+#: src/stack/StackBrowserPage.tsx:201
 msgid "ui.Address"
 msgstr "Address"
 
@@ -1184,12 +1184,12 @@ msgid "ui.Applying"
 msgstr "Applying"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:213
+#: src/stack/StackBrowserPage.tsx:271
 msgid "ui.Approve"
 msgstr "Approve"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:242
+#: src/stack/StackBrowserPage.tsx:300
 msgid "ui.Approve or refuse anything the assistant asks to do."
 msgstr "Approve or refuse anything the assistant asks to do."
 
@@ -1311,6 +1311,11 @@ msgid "ui.Auto tone"
 msgstr "Auto tone"
 
 #. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:222
+msgid "ui.Automatic ({name})"
+msgstr "Automatic ({name})"
+
+#. js-lingui-explicit-id
 #: src/elements/project-mark.tsx:110
 msgid "ui.Baby"
 msgstr "Baby"
@@ -1326,7 +1331,7 @@ msgstr "Baby"
 #: src/primitives/DetailPane.tsx:31
 #: src/primitives/Tour.tsx:45
 #: src/primitives/Wizard.tsx:344
-#: src/stack/StackBrowserPage.tsx:168
+#: src/stack/StackBrowserPage.tsx:193
 msgid "ui.Back"
 msgstr "Back"
 
@@ -1529,6 +1534,7 @@ msgstr "Can view"
 #: src/settings/SettingRow.tsx:277
 #: src/settings/SettingRow.tsx:376
 #: src/stack/StackAddModel.tsx:73
+#: src/stack/StackBrowserPage.tsx:265
 #: src/stack/StackDrives.tsx:91
 #: src/stack/StackFreeSpace.tsx:110
 #: src/stack/StackLoraAdd.tsx:64
@@ -1711,7 +1717,7 @@ msgid "ui.Choose a drive"
 msgstr "Choose a drive"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:34
+#: src/stack/StackBrowserPage.tsx:37
 msgid "ui.choose an option on the page"
 msgstr "choose an option on the page"
 
@@ -1787,7 +1793,7 @@ msgid "ui.Click a spot or drag a box on the picture"
 msgstr "Click a spot or drag a box on the picture"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:32
+#: src/stack/StackBrowserPage.tsx:35
 msgid "ui.click something on the page"
 msgstr "click something on the page"
 
@@ -1855,7 +1861,7 @@ msgid "ui.Close reader"
 msgstr "Close reader"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:159
+#: src/stack/StackBrowserPage.tsx:184
 msgid "ui.Close session"
 msgstr "Close session"
 
@@ -1880,7 +1886,7 @@ msgid "ui.Closed"
 msgstr "Closed"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:146
+#: src/stack/StackBrowserPage.tsx:154
 msgid "ui.Closing..."
 msgstr "Closing..."
 
@@ -2038,14 +2044,24 @@ msgid "ui.Connecting"
 msgstr "Connecting"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:221
+#: src/stack/StackBrowserPage.tsx:279
 msgid "ui.Connecting to the browser..."
 msgstr "Connecting to the browser..."
+
+#. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:220
+msgid "ui.Connection"
+msgstr "Connection"
 
 #. js-lingui-explicit-id
 #: src/elements/connection-state.tsx:44
 msgid "ui.Connection lost. The run kept going on the server."
 msgstr "Connection lost. The run kept going on the server."
+
+#. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:212
+msgid "ui.Connection: {name}"
+msgstr "Connection: {name}"
 
 #. js-lingui-explicit-id
 #: src/primitives/articleReader.tsx:96
@@ -2517,6 +2533,16 @@ msgstr "Dip to black"
 #: src/elements/track-studio-model.ts:32
 msgid "ui.Dip to white"
 msgstr "Dip to white"
+
+#. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:157
+msgid "ui.Direct"
+msgstr "Direct"
+
+#. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:230
+msgid "ui.Direct (no VPN)"
+msgstr "Direct (no VPN)"
 
 #. js-lingui-explicit-id
 #: src/elements/album.tsx:36
@@ -3236,7 +3262,7 @@ msgid "ui.Formatting message"
 msgstr "Formatting message"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:169
+#: src/stack/StackBrowserPage.tsx:194
 msgid "ui.Forward"
 msgstr "Forward"
 
@@ -3314,12 +3340,12 @@ msgid "ui.Gift"
 msgstr "Gift"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:185
+#: src/stack/StackBrowserPage.tsx:236
 msgid "ui.Give back"
 msgstr "Give back"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:185
+#: src/stack/StackBrowserPage.tsx:236
 msgid "ui.Give back to the agent"
 msgstr "Give back to the agent"
 
@@ -3332,7 +3358,7 @@ msgstr "Globe"
 #: src/schema/ClipFeedNodeView.tsx:24
 #: src/schema/ImageEditorNodeView.tsx:201
 #: src/schema/NodeRenderer.tsx:150
-#: src/stack/StackBrowserPage.tsx:182
+#: src/stack/StackBrowserPage.tsx:207
 msgid "ui.Go"
 msgstr "Go"
 
@@ -4023,7 +4049,7 @@ msgstr "loading"
 #: src/primitives/PageSkeleton.tsx:22
 #: src/primitives/RouteSkeleton.tsx:15
 #: src/schema/MediaStageNodeView.tsx:38
-#: src/stack/StackBrowserPage.tsx:187
+#: src/stack/StackBrowserPage.tsx:238
 #: src/stack/StackModelsPage.tsx:224
 msgid "ui.Loading"
 msgstr "Loading"
@@ -4696,7 +4722,7 @@ msgid "ui.Needs you"
 msgstr "Needs you"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:164
+#: src/stack/StackBrowserPage.tsx:189
 msgid "ui.Needs you on {sites}"
 msgstr "Needs you on {sites}"
 
@@ -4760,9 +4786,9 @@ msgid "ui.New stories from your sources show up here."
 msgstr "New stories from your sources show up here."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:146
-#: src/stack/StackBrowserPage.tsx:146
-#: src/stack/StackBrowserPage.tsx:161
+#: src/stack/StackBrowserPage.tsx:154
+#: src/stack/StackBrowserPage.tsx:154
+#: src/stack/StackBrowserPage.tsx:186
 msgid "ui.New tab"
 msgstr "New tab"
 
@@ -5049,6 +5075,11 @@ msgid "ui.Normal"
 msgstr "Normal"
 
 #. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:226
+msgid "ui.Not answering"
+msgstr "Not answering"
+
+#. js-lingui-explicit-id
 #: src/stack/stackWords.ts:46
 msgid "ui.Not available here"
 msgstr "Not available here"
@@ -5132,6 +5163,11 @@ msgstr "Not set up yet."
 #: src/settings/SettingRow.tsx:416
 msgid "ui.Not supported in this hub version yet."
 msgstr "Not supported in this hub version yet."
+
+#. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:226
+msgid "ui.Not tested yet"
+msgstr "Not tested yet"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:502
@@ -5377,7 +5413,7 @@ msgid "ui.Open {percent}%"
 msgstr "Open {percent}%"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:246
+#: src/stack/StackBrowserPage.tsx:304
 msgid "ui.Open a blank tab"
 msgstr "Open a blank tab"
 
@@ -5651,6 +5687,7 @@ msgstr "paused"
 #. js-lingui-explicit-id
 #: src/primitives/ArticleView.tsx:438
 #: src/primitives/ArticleView.tsx:537
+#: src/stack/StackBrowserPage.tsx:226
 msgid "ui.Paused"
 msgstr "Paused"
 
@@ -5980,7 +6017,7 @@ msgid "ui.Presets"
 msgstr "Presets"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:35
+#: src/stack/StackBrowserPage.tsx:38
 msgid "ui.press a key"
 msgstr "press a key"
 
@@ -6258,7 +6295,7 @@ msgstr "Recommended: {model}"
 
 #. js-lingui-explicit-id
 #: src/elements/connection-state.tsx:51
-#: src/stack/StackBrowserPage.tsx:225
+#: src/stack/StackBrowserPage.tsx:283
 msgid "ui.Reconnect"
 msgstr "Reconnect"
 
@@ -6311,7 +6348,7 @@ msgid "ui.Refresh"
 msgstr "Refresh"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:214
+#: src/stack/StackBrowserPage.tsx:272
 msgid "ui.Refuse"
 msgstr "Refuse"
 
@@ -6341,7 +6378,7 @@ msgstr "Release Max"
 
 #. js-lingui-explicit-id
 #: src/primitives/ErrorBoundary.tsx:49
-#: src/stack/StackBrowserPage.tsx:172
+#: src/stack/StackBrowserPage.tsx:197
 msgid "ui.Reload"
 msgstr "Reload"
 
@@ -6877,7 +6914,7 @@ msgid "ui.Scroll right"
 msgstr "Scroll right"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:36
+#: src/stack/StackBrowserPage.tsx:39
 msgid "ui.scroll the page"
 msgstr "scroll the page"
 
@@ -6967,7 +7004,7 @@ msgid "ui.Search on"
 msgstr "Search on"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:177
+#: src/stack/StackBrowserPage.tsx:202
 msgid "ui.Search or type an address"
 msgstr "Search or type an address"
 
@@ -7386,7 +7423,7 @@ msgid "ui.Sidebar"
 msgstr "Sidebar"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:241
+#: src/stack/StackBrowserPage.tsx:299
 msgid "ui.Sign in to a site yourself; the password never reaches the assistant."
 msgstr "Sign in to a site yourself; the password never reaches the assistant."
 
@@ -7640,12 +7677,12 @@ msgid "ui.Start voice input"
 msgstr "Start voice input"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:236
+#: src/stack/StackBrowserPage.tsx:294
 msgid "ui.Starting the browser. This can take up to a minute the first time."
 msgstr "Starting the browser. This can take up to a minute the first time."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:235
+#: src/stack/StackBrowserPage.tsx:293
 msgid "ui.Starting the browser..."
 msgstr "Starting the browser..."
 
@@ -7655,7 +7692,7 @@ msgid "ui.Starting the export."
 msgstr "Starting the export."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:146
+#: src/stack/StackBrowserPage.tsx:154
 msgid "ui.Starting..."
 msgstr "Starting..."
 
@@ -7724,7 +7761,7 @@ msgid "ui.Stop generating"
 msgstr "Stop generating"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:171
+#: src/stack/StackBrowserPage.tsx:196
 msgid "ui.Stop loading"
 msgstr "Stop loading"
 
@@ -7877,6 +7914,16 @@ msgid "ui.Sunset"
 msgstr "Sunset"
 
 #. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:264
+msgid "ui.Switch"
+msgstr "Switch"
+
+#. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:263
+msgid "ui.Switching to {name} restarts the browser and closes this page."
+msgstr "Switching to {name} restarts the browser and closes this page."
+
+#. js-lingui-explicit-id
 #: src/elements/composer.tsx:508
 #: src/settings/groupSettings.ts:24
 msgid "ui.System"
@@ -7898,7 +7945,7 @@ msgid "ui.Table of contents"
 msgstr "Table of contents"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:186
+#: src/stack/StackBrowserPage.tsx:237
 msgid "ui.Take over"
 msgstr "Take over"
 
@@ -7979,7 +8026,7 @@ msgid "ui.That could not be saved. Nothing was changed. Try again."
 msgstr "That could not be saved. Nothing was changed. Try again."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:26
+#: src/stack/StackBrowserPage.tsx:29
 #: src/stack/StackDrives.tsx:17
 #: src/stack/StackLicences.tsx:11
 #: src/stack/StackLoraAdd.tsx:19
@@ -8038,12 +8085,12 @@ msgid "ui.That tool is not available right now."
 msgstr "That tool is not available right now."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:163
+#: src/stack/StackBrowserPage.tsx:188
 msgid "ui.The agent is in control"
 msgstr "The agent is in control"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:212
+#: src/stack/StackBrowserPage.tsx:270
 msgid "ui.The agent wants to {action}. Approve it?"
 msgstr "The agent wants to {action}. Approve it?"
 
@@ -8068,7 +8115,7 @@ msgid "ui.The best this computer can do."
 msgstr "The best this computer can do."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:125
+#: src/stack/StackBrowserPage.tsx:133
 msgid "ui.The browser is not available in this app yet."
 msgstr "The browser is not available in this app yet."
 
@@ -8103,7 +8150,7 @@ msgid "ui.The file is deleted and cannot be brought back. You can add the style 
 msgstr "The file is deleted and cannot be brought back. You can add the style again from its source."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:194
+#: src/stack/StackBrowserPage.tsx:245
 msgid "ui.The hosted browser's page"
 msgstr "The hosted browser's page"
 
@@ -8123,7 +8170,7 @@ msgid "ui.The list holds {max} at most. Remove one to add another."
 msgstr "The list holds {max} at most. Remove one to add another."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:224
+#: src/stack/StackBrowserPage.tsx:282
 msgid "ui.The live picture stopped. Check your connection, then reconnect."
 msgstr "The live picture stopped. Check your connection, then reconnect."
 
@@ -8606,7 +8653,7 @@ msgstr "Trim start of {label}"
 #: src/elements/music-track.tsx:35
 #: src/elements/video-player.tsx:118
 #: src/primitives/AsyncState.tsx:85
-#: src/stack/StackBrowserPage.tsx:130
+#: src/stack/StackBrowserPage.tsx:138
 #: src/stack/StackModelsPage.tsx:233
 msgid "ui.Try again"
 msgstr "Try again"
@@ -8665,7 +8712,7 @@ msgid "ui.Type a command"
 msgstr "Type a command"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:236
+#: src/stack/StackBrowserPage.tsx:294
 msgid "ui.Type an address above to open it. Pages load here, never on your own device."
 msgstr "Type an address above to open it. Pages load here, never on your own device."
 
@@ -8675,7 +8722,7 @@ msgid "ui.Type at least two letters."
 msgstr "Type at least two letters."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:33
+#: src/stack/StackBrowserPage.tsx:36
 msgid "ui.type into the page"
 msgstr "type into the page"
 
@@ -9068,7 +9115,7 @@ msgid "ui.Warmth"
 msgstr "Warmth"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:240
+#: src/stack/StackBrowserPage.tsx:298
 msgid "ui.Watch the assistant browse, and step in whenever you want."
 msgstr "Watch the assistant browse, and step in whenever you want."
 
@@ -9268,6 +9315,7 @@ msgstr "working"
 #: src/elements/activity-feed.tsx:33
 #: src/elements/companion-stage.tsx:96
 #: src/elements/job-progress.tsx:97
+#: src/stack/StackBrowserPage.tsx:226
 msgid "ui.Working"
 msgstr "Working"
 
@@ -9335,7 +9383,7 @@ msgid "ui.you"
 msgstr "you"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:163
+#: src/stack/StackBrowserPage.tsx:188
 msgid "ui.You are in control"
 msgstr "You are in control"
 

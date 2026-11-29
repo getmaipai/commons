@@ -7,9 +7,10 @@ import { Progress } from "@/kit/ui/progress";
 import { Button } from "@/kit/ui/button";
 import { Input } from "@/kit/ui/input";
 import { Skeleton } from "@/kit/ui/skeleton";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
 import { i18n } from "@/kit/i18n";
 import { sentenceOf } from "./StackClient";
-import type { StackBrowserSession, StackBrowserStream, StackClient } from "./StackClient";
+import type { StackBrowserConnections, StackBrowserSession, StackBrowserStream, StackClient } from "./StackClient";
 import { NoticeLine, Pill } from "./StackParts";
 import type { Notice } from "./StackParts";
 
@@ -22,6 +23,8 @@ const GlobeIcon = getIcon("globe");
 const LockIcon = getIcon("lock");
 const SearchIcon = getIcon("search");
 const PlusIcon = getIcon("plus");
+const ShieldIcon = getIcon("shield-check");
+const ChevronIcon = getIcon("chevron-down");
 
 const fallback = () => i18n._({ id: "ui.That could not be saved. Try again.", message: "That could not be saved. Try again." });
 const newId = () => `person-${Math.random().toString(36).slice(2, 10).padEnd(8, "0")}`;
@@ -62,6 +65,10 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   // The picture's own state: "connecting" until the socket says anything, "closed" with the reason when it ends, so a blank canvas is never unexplained.
   const [link, setLink] = useState<{ phase: "connecting" } | { phase: "open" } | { phase: "closed"; reason: string }>({ phase: "connecting" });
   const [attempt, setAttempt] = useState(0);
+  // The connection: null is "automatic" (the Stack's rules), otherwise a route name or `direct`. `switching` is a choice waiting for a yes, because it restarts the browser.
+  const [connections, setConnections] = useState<StackBrowserConnections | null>(null);
+  const [choice, setChoice] = useState<string | null>(null);
+  const [switching, setSwitching] = useState<string | null>(null);
   const started = useRef<string | null>(null);
   // An address typed into the empty frame: the new session goes there first, once.
   const typed = useRef<string | null>(null);
@@ -73,6 +80,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
 
   const refresh = useCallback(async () => { if (browser) setSessions((await browser.list()).sessions); }, [browser]);
   useEffect(() => { void refresh().catch(fail); }, [refresh]);
+  useEffect(() => { void browser?.connections?.().then(setConnections).catch(() => undefined); }, [browser]);
   useEffect(() => {
     if (pollMs <= 0) return;
     const timer = window.setInterval(() => { void refresh().catch(() => undefined); }, pollMs);
@@ -120,7 +128,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     return () => { watcher.disconnect(); clearTimeout(timer); };
   }, [mine, link.phase, sessionId]);
 
-  const open = (where: string | null) => { if (!browser) return; typed.current = where; void act("start", async () => { const made = await browser.create({ id: newId() }); if (where || startAddress) await browser.handoff(made.id, "A person started this session."); }); };
+  const open = (where: string | null) => { if (!browser) return; typed.current = where; void act("start", async () => { const made = await browser.create({ id: newId(), ...(choice === null ? {} : { egress: choice }) }); if (where || startAddress) await browser.handoff(made.id, "A person started this session."); }); };
   const act = async (kind: "start" | "close" | "other", work: () => Promise<unknown>) => { setBusy(kind); setNotice(null); try { await work(); await refresh(); } catch (cause) { fail(cause); } finally { setBusy(null); } };
   if (!browser) return <NoticeLine notice={{ kind: "error", text: i18n._({ id: "ui.The browser is not available in this app yet.", message: "The browser is not available in this app yet." }) }} />;
   // The first list failed: say why, with a retry, instead of a grey box that never ends.
@@ -145,6 +153,23 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const secure = (live?.address ?? "").startsWith("https:");
   const tabTitle = busy === "start" ? i18n._({ id: "ui.Starting...", message: "Starting..." }) : busy === "close" ? i18n._({ id: "ui.Closing...", message: "Closing..." }) : !session ? i18n._({ id: "ui.New tab", message: "New tab" }) : live?.title || (blank(live?.address ?? "") ? i18n._({ id: "ui.New tab", message: "New tab" }) : live?.address ?? "");
   const tool = "text-muted-foreground hover:text-foreground";
+  const automatic = connections?.default.route ?? "";
+  const direct = i18n._({ id: "ui.Direct", message: "Direct" });
+  const nameOf = (value: string | null) => (value === null || value === "default" ? (automatic === "" || automatic === "direct" ? direct : automatic) : value === "direct" ? direct : value);
+  const active = session ? (session.egress ?? null) : choice;
+  const stateOf = (name: string) => (name === "direct" ? "up" : connections?.routes.find((route) => route.name === name)?.state ?? "unknown");
+  const lit = stateOf(active ?? automatic) === "up" ? "bg-[color:var(--status-ok)]" : stateOf(active ?? automatic) === "down" ? "bg-[color:var(--status-error)]" : "bg-muted-foreground";
+  const pick = (value: string) => {
+    const next = value === "default" ? null : value;
+    if (next === active) return;
+    if (!session) { setChoice(next); return; }
+    setSwitching(value);
+  };
+  const confirmSwitch = () => {
+    const value = switching; setSwitching(null); if (value === null || !session) return;
+    const next = value === "default" ? null : value;
+    void act("start", async () => { await browser.close(session.id); setChoice(next); const made = await browser.create({ id: newId(), ...(next === null ? {} : { egress: next }) }); if (startAddress) await browser.handoff(made.id, "A person started this session."); });
+  };
 
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
@@ -158,7 +183,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             <span className="min-w-0 truncate">{tabTitle}</span>
             {session && <button type="button" aria-label={i18n._({ id: "ui.Close session", message: "Close session" })} disabled={busy !== null || !!locked} onClick={() => void act("close", () => browser.close(session.id))} className="-me-1 grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"><StopIcon aria-hidden="true" className="size-3" /></button>}
           </div>
-          {!session && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create({ id: newId() }); if (startAddress) await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
+          {!session && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create({ id: newId(), ...(choice === null ? {} : { egress: choice }) }); if (startAddress) await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
           <div className="ms-auto flex items-center gap-2 pb-1.5 text-xs">
             {session && <span className={mine ? "font-medium text-foreground" : "text-muted-foreground"}>{mine ? i18n._({ id: "ui.You are in control", message: "You are in control" }) : i18n._({ id: "ui.The agent is in control", message: "The agent is in control" })}</span>}
             {session && session.resting_hosts.length > 0 && <Pill tone="warn">{i18n._({ id: "ui.Needs you on {sites}", message: "Needs you on {sites}", values: { sites: session.resting_hosts.join(", ") } })}</Pill>}
@@ -181,6 +206,32 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             />
             <button type="submit" className="sr-only" disabled={session ? !ready : busy !== null || !!locked}>{i18n._({ id: "ui.Go", message: "Go" })}</button>
           </form>
+          {connections && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" aria-label={i18n._({ id: "ui.Connection: {name}", message: "Connection: {name}", values: { name: nameOf(active) } })} disabled={busy !== null || !!locked} className="max-w-40 shrink-0 gap-1.5">
+                  <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${lit}`} />
+                  <ShieldIcon aria-hidden="true" className="max-sm:hidden" />
+                  <span className="min-w-0 truncate max-sm:sr-only">{nameOf(active)}</span>
+                  <ChevronIcon aria-hidden="true" className="size-3 max-sm:hidden" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-56">
+                <DropdownMenuLabel>{i18n._({ id: "ui.Connection", message: "Connection" })}</DropdownMenuLabel>
+                <DropdownMenuRadioGroup value={active === null ? "default" : active} onValueChange={pick}>
+                  <DropdownMenuRadioItem value="default">{i18n._({ id: "ui.Automatic ({name})", message: "Automatic ({name})", values: { name: nameOf(null) } })}</DropdownMenuRadioItem>
+                  <DropdownMenuSeparator />
+                  {connections.routes.map((route) => (
+                    <DropdownMenuRadioItem key={route.name} value={route.name} disabled={route.paused}>
+                      <span className="flex min-w-0 flex-col"><span className="truncate">{route.name}{route.exit_hint ? ` · ${route.exit_hint}` : ""}</span><span className="text-xs text-muted-foreground">{route.paused ? i18n._({ id: "ui.Paused", message: "Paused" }) : route.state === "up" ? i18n._({ id: "ui.Working", message: "Working" }) : route.state === "down" ? i18n._({ id: "ui.Not answering", message: "Not answering" }) : i18n._({ id: "ui.Not tested yet", message: "Not tested yet" })}</span></span>
+                    </DropdownMenuRadioItem>
+                  ))}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuRadioItem value="direct">{i18n._({ id: "ui.Direct (no VPN)", message: "Direct (no VPN)" })}</DropdownMenuRadioItem>
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
           {session && (mine
             ? <Button variant="ghost" size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.resume(session.id))}><span className="max-sm:sr-only">{i18n._({ id: "ui.Give back to the agent", message: "Give back to the agent" })}</span><span aria-hidden="true" className="sm:hidden">{i18n._({ id: "ui.Give back", message: "Give back" })}</span></Button>
             : <Button size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.handoff(session.id, "A person took over."))}>{i18n._({ id: "ui.Take over", message: "Take over" })}</Button>)}
@@ -207,6 +258,13 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
               />
               <div className="pointer-events-none absolute inset-x-0 top-2 flex flex-col items-center gap-2 px-3">
                 {live?.error && <div className="pointer-events-auto max-w-xl"><NoticeLine notice={{ kind: "error", text: live.error }} /></div>}
+                {switching !== null && (
+                  <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">
+                    <p className="me-auto text-sm">{i18n._({ id: "ui.Switching to {name} restarts the browser and closes this page.", message: "Switching to {name} restarts the browser and closes this page.", values: { name: nameOf(switching) } })}</p>
+                    <Button size="sm" onClick={confirmSwitch}>{i18n._({ id: "ui.Switch", message: "Switch" })}</Button>
+                    <Button size="sm" variant="outline" onClick={() => setSwitching(null)}>{i18n._({ id: "ui.Cancel", message: "Cancel" })}</Button>
+                  </div>
+                )}
                 {session.held && (
                   <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">
                     <p className="me-auto text-sm">{i18n._({ id: "ui.The agent wants to {action}. Approve it?", message: "The agent wants to {action}. Approve it?", values: { action: heldWords(session.held.action) } })}</p>

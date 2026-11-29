@@ -87,7 +87,9 @@ export interface StackLoraInstallBody { media: StackLoraMedia; source: StackLora
 /** The part of a Stack job the page shows (`GET /stack/v1/jobs/{id}`). */
 export interface StackLoraJob { id: string; state: "queued" | "running" | "waiting_for_you" | "paused" | "stalled" | "done" | "failed" | "cancelled"; percent: number; status: string; reason: string | null }
 /** One hosted browser session as the Browser page shows it (`GET /stack/v1/browser/sessions`). Page text never travels in this shape. */
-export interface StackBrowserSession { id: string; state: "ready" | "waiting_for_you" | "closed"; controller: "agent" | "person"; confirm: "none" | "all-actions"; resting_hosts: string[]; address: string; /** The one action waiting for a person, as plain words (never page text). */ held: { action: string; ref: string | null } | null }
+export interface StackBrowserSession { id: string; state: "ready" | "waiting_for_you" | "closed"; controller: "agent" | "person"; confirm: "none" | "all-actions"; resting_hosts: string[]; address: string; /** The one action waiting for a person, as plain words (never page text). */ held: { action: string; ref: string | null } | null; /** The connection it was started on: a route name, `direct`, or null when the Stack's rules chose (a newer Stack sends it). */ egress?: string | null }
+/** The connections a session can start on, and the one the Stack's rules pick when none is named. `direct` is always a choice and is not listed. */
+export interface StackBrowserConnections { default: { route: string; state: string }; routes: Array<{ name: string; exit_hint: string; state: string; paused: boolean }> }
 /** What the viewer's socket tells the page. Pictures are JPEG bytes, shown as they arrive. */
 export type StackBrowserStreamEvent =
   /** `title`, `loading`, `can_back`, `can_forward` and `error` come from a newer Stack; an older one sends only controller and address. `error` is the sentence for an address that would not open. */
@@ -107,6 +109,8 @@ export interface StackBrowserClient {
   /** `GET /stack/v1/browser/sessions`. */
   list(): Promise<{ sessions: StackBrowserSession[] }>;
   /** `POST /stack/v1/browser/sessions` with `driver: "person"`. Refused with the Stack's own sentence when the browser is off or the limit is reached. */
+  /** `GET` the connections (routes and the default). A host that cannot list them leaves this out and the page shows no connection button. */
+  connections?(): Promise<StackBrowserConnections>;
   create(body: { id: string; egress?: string; allow_hosts?: string[]; deny_hosts?: string[] }): Promise<StackBrowserSession>;
   /** `POST /stack/v1/browser/sessions/{id}/handoff`: a person takes control (the agent is locked out until `resume`). */
   handoff(id: string, reason: string): Promise<StackBrowserSession>;
