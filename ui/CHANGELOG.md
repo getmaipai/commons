@@ -1,3 +1,7 @@
+## [ui-v0.5.786] - 2026-11-28
+
+- Audio player on a wide screen: the cover sits at the start of its column instead of floating in the middle.
+
 ## [ui-v0.5.785] - 2026-11-28
 
 - Audio player with `details_placement: side` on a wide screen: the whole page takes the cover art's colour as a soft wash, and the title is shown once (in the details column), not twice.
