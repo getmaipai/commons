@@ -236,3 +236,60 @@ describe("Browser page", () => {
     expect(client.browser.inputs.filter((input) => input.t === "pointer" && input.type === "move").length).toBeLessThan(5);
   });
 });
+
+describe("Browser page sound", () => {
+  const played: Uint8Array[] = [];
+  const g = globalThis as Record<string, unknown>;
+  const stub = () => {
+    g.AudioContext = class { currentTime = 0; destination = {}; resume() { return Promise.resolve(); } close() { return Promise.resolve(); } createBuffer() { return {}; } };
+    g.EncodedAudioChunk = class { constructor(public init: { data: Uint8Array }) { played.push(init.data); } };
+    g.AudioDecoder = class { state = "configured"; configure() { /* ok */ } decode(chunk: { init: { data: Uint8Array } }) { void chunk; } close() { /* ok */ } };
+  };
+  const unstub = () => { delete g.AudioContext; delete g.EncodedAudioChunk; delete g.AudioDecoder; played.length = 0; };
+
+  test("sound is muted by default, asks the Stack only when switched on, and plays packets until muted again", async () => {
+    stub();
+    try {
+      const client = createFakeStackClient();
+      client.browser.sessions.push({ id: "s1", state: "ready", controller: "person", confirm: "none", resting_hosts: [], address: "https://example.com/", held: null });
+      render(<StackBrowserPage client={client} pollMs={0} />);
+      await waitFor(() => expect(client.calls.some((call) => call.method === "browser.openStream")).toBe(true));
+      await said(client, "person");
+      const button = await screen.findByRole("button", { name: "Unmute sound" });
+      expect(client.browser.inputs.some((i) => i.t === "audio")).toBe(false);
+      await click(button);
+      expect(client.browser.inputs).toContainEqual({ t: "audio", on: true });
+      await act(async () => { client.browser.push({ t: "sound", at: 1, packet: new Uint8Array([1, 2]) }); });
+      expect(played).toHaveLength(1);
+      await click(await screen.findByRole("button", { name: "Mute sound" }));
+      expect(client.browser.inputs).toContainEqual({ t: "audio", on: false });
+      await act(async () => { client.browser.push({ t: "sound", at: 2, packet: new Uint8Array([3]) }); });
+      expect(played).toHaveLength(1);
+    } finally { unstub(); }
+  });
+
+  test("when the Stack says sound is unavailable the button is disabled with a plain reason", async () => {
+    stub();
+    try {
+      const client = createFakeStackClient();
+      client.browser.sessions.push({ id: "s1", state: "ready", controller: "person", confirm: "none", resting_hosts: [], address: "https://example.com/", held: null });
+      render(<StackBrowserPage client={client} pollMs={0} />);
+      await waitFor(() => expect(client.calls.some((call) => call.method === "browser.openStream")).toBe(true));
+      await said(client, "person");
+      await click(await screen.findByRole("button", { name: "Unmute sound" }));
+      await act(async () => { client.browser.push({ t: "audio", state: "unavailable" }); });
+      const off = await screen.findByRole("button", { name: "Unmute sound" });
+      expect((off as HTMLButtonElement).disabled).toBe(true);
+      expect(off.getAttribute("title")).toBe("Sound is not available here");
+    } finally { unstub(); }
+  });
+
+  test("a browser without audio decoding gets a disabled speaker, not a broken one", async () => {
+    const client = createFakeStackClient();
+    client.browser.sessions.push({ id: "s1", state: "ready", controller: "person", confirm: "none", resting_hosts: [], address: "https://example.com/", held: null });
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    await waitFor(() => expect(client.calls.some((call) => call.method === "browser.openStream")).toBe(true));
+    await said(client, "person");
+    expect(((await screen.findByRole("button", { name: "Unmute sound" })) as HTMLButtonElement).disabled).toBe(true);
+  });
+});

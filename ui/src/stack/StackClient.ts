@@ -94,7 +94,10 @@ export interface StackBrowserConnections { default: { route: string; state: stri
 export type StackBrowserStreamEvent =
   /** `title`, `loading`, `can_back`, `can_forward` and `error` come from a newer Stack; an older one sends only controller and address. `error` is the sentence for an address that would not open. */
   | { t: "state"; controller: "agent" | "person"; address: string; title?: string; loading?: boolean; can_back?: boolean; can_forward?: boolean; error?: string | null }
-  | { t: "frame"; jpeg: Blob };
+  | { t: "frame"; jpeg: Blob }
+  /** Sound (BROWSER-14, a newer Stack): `state` answers a switch; `sound` is one 20 ms Opus packet with the Stack's capture time in ms. Clients build these with `decodeBrowserStreamMessage`. */
+  | { t: "audio"; state: "on" | "off" | "unavailable" }
+  | { t: "sound"; at: number; packet: Uint8Array };
 /** What a person's pointer and keys send back, in page pixels. */
 export type StackBrowserInput =
   | { t: "pointer"; type: "move" | "down" | "up" | "wheel"; x: number; y: number; button?: "left" | "right" | "middle"; dy?: number }
@@ -103,7 +106,9 @@ export type StackBrowserInput =
   | { t: "nav"; url: string }
   /** The toolbar, and the pane's size in CSS pixels so the page window matches it (a sharp, unstretched picture). */
   | { t: "back" | "forward" | "reload" | "stop" }
-  | { t: "resize"; width: number; height: number; scale?: number };
+  | { t: "resize"; width: number; height: number; scale?: number }
+  /** Sound on or off for this viewer. The Stack captures audio only while it is on. */
+  | { t: "audio"; on: boolean };
 export interface StackBrowserStream { send(input: StackBrowserInput): void; close(): void }
 /** A saved sign-in (`GET /stack/v1/browser/sessions/profiles`): a name and a size, never the state itself. */
 export interface StackBrowserProfile { name: string; bytes: number; updated_at: string; in_use: boolean }

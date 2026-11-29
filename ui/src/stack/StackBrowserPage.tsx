@@ -13,6 +13,7 @@ import { sentenceOf } from "./StackClient";
 import { Checkbox } from "@/kit/ui/checkbox";
 import type { StackBrowserConnections, StackBrowserDownload, StackBrowserProfile, StackBrowserSession, StackBrowserStream, StackClient } from "./StackClient";
 import { NoticeLine, Pill } from "./StackParts";
+import { audioSupported, createBrowserAudioPlayer, type BrowserAudioPlayer } from "./browserAudio";
 import type { Notice } from "./StackParts";
 
 const BackIcon = getIcon("arrow-left");
@@ -21,6 +22,8 @@ const ReloadIcon = getIcon("rotate-cw");
 const StopIcon = getIcon("x");
 const SpinIcon = getIcon("refresh-cw");
 const GlobeIcon = getIcon("globe");
+const SoundOnIcon = getIcon("volume-2");
+const SoundOffIcon = getIcon("volume-x");
 const LockIcon = getIcon("lock");
 const SearchIcon = getIcon("search");
 const PlusIcon = getIcon("plus");
@@ -87,6 +90,10 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const pane = useRef<HTMLDivElement | null>(null);
   const stream = useRef<StackBrowserStream | null>(null);
+  // Sound is off whenever a session or its socket is new (the Stack captures nothing until it is asked). "off" is the default; "unavailable" is the Stack's or this browser's answer.
+  const [sound, setSound] = useState<"off" | "on" | "unavailable">("off");
+  const player = useRef<BrowserAudioPlayer | null>(null);
+  const stopSound = () => { player.current?.close(); player.current = null; };
   const session = sessions?.[0] ?? null;
   const fail = (cause: unknown) => setNotice({ kind: "error", text: sentenceOf(cause, fallback()) });
 
@@ -114,23 +121,29 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   useEffect(() => {
     if (!browser || sessionId === null) return;
     setLink({ phase: "connecting" });
+    stopSound(); setSound("off");
     const opened = browser.openStream(sessionId, (event) => {
       setLink((now) => (now.phase === "open" ? now : { phase: "open" }));
+      if (event.t === "sound") { player.current?.push(event.packet); return; }
+      if (event.t === "audio") { if (event.state !== "on") { stopSound(); setSound(event.state === "unavailable" ? "unavailable" : "off"); } return; }
+      if (event.t === "frame") {
+        void createImageBitmap(event.jpeg).then((bitmap) => {
+          const target = canvas.current; if (!target) return;
+          if (target.width !== bitmap.width || target.height !== bitmap.height) { target.width = bitmap.width; target.height = bitmap.height; }
+          target.getContext("2d")?.drawImage(bitmap, 0, 0);
+          bitmap.close();
+        }).catch(() => undefined);
+        return;
+      }
       if (event.t === "state") {
         setLive({ controller: event.controller, address: event.address, title: event.title ?? "", loading: event.loading ?? false, canBack: event.can_back ?? false, canForward: event.can_forward ?? false, error: event.error ?? null });
         const first = typed.current ?? startAddress;
         if (blank(event.address) && event.controller === "person" && first && started.current !== sessionId) { started.current = sessionId; typed.current = null; opened?.send({ t: "nav", url: first }); }
         return;
       }
-      void createImageBitmap(event.jpeg).then((bitmap) => {
-        const target = canvas.current; if (!target) return;
-        if (target.width !== bitmap.width || target.height !== bitmap.height) { target.width = bitmap.width; target.height = bitmap.height; }
-        target.getContext("2d")?.drawImage(bitmap, 0, 0);
-        bitmap.close();
-      }).catch(() => undefined);
     }, (why) => { setLive(null); setLink({ phase: "closed", reason: why?.reason?.trim() || "" }); });
     stream.current = opened;
-    return () => { opened.close(); stream.current = null; };
+    return () => { opened.close(); stream.current = null; stopSound(); };
   }, [browser, sessionId, startAddress, attempt]);
 
   // The address bar follows the page until the person starts typing in it.
@@ -253,6 +266,19 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
           {live?.loading
             ? <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Stop loading", message: "Stop loading" })} disabled={!ready} onClick={() => send({ t: "stop" })}><StopIcon /></Button>
             : <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Reload", message: "Reload" })} disabled={!ready} onClick={() => send({ t: "reload" })}><ReloadIcon /></Button>}
+          <Button
+            variant="ghost" size="icon-sm" className={tool}
+            aria-label={sound === "on" ? i18n._({ id: "ui.Mute sound", message: "Mute sound" }) : i18n._({ id: "ui.Unmute sound", message: "Unmute sound" })}
+            aria-pressed={sound === "on"}
+            title={sound === "unavailable" || !audioSupported() ? i18n._({ id: "ui.Sound is not available here", message: "Sound is not available here" }) : sound === "on" ? i18n._({ id: "ui.Sound is on", message: "Sound is on" }) : i18n._({ id: "ui.Sound is muted", message: "Sound is muted" })}
+            disabled={!session || link.phase !== "open" || sound === "unavailable" || !audioSupported()}
+            onClick={() => {
+              if (sound === "on") { stopSound(); setSound("off"); stream.current?.send({ t: "audio", on: false }); return; }
+              const made = createBrowserAudioPlayer(); // made inside the click: a browser only lets sound start after one
+              if (made === null) { setSound("unavailable"); return; }
+              player.current = made; setSound("on"); stream.current?.send({ t: "audio", on: true });
+            }}
+          >{sound === "on" ? <SoundOnIcon /> : <SoundOffIcon />}</Button>
           <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 transition-colors focus-within:bg-accent" onSubmit={(event) => { event.preventDefault(); if (address.trim() === "") return; if (!session) { if (busy === null && !locked) { setEditing(false); open(address.trim()); } return; } if (ready) { setEditing(false); setPending({ text: address, from: live?.address ?? "", sawLoading: false }); send({ t: "nav", url: address }); } }}>
             {editing || !secure ? <SearchIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : <LockIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
             <Input

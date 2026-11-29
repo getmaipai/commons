@@ -1,0 +1,68 @@
+// BROWSER-14: the hosted browser's sound in the page. The Stack sends Opus packets on the viewer socket only while sound is on:
+// a marker byte, the capture time in milliseconds (float64), the packet. They are decoded with WebCodecs and scheduled on a Web Audio clock.
+// Sync with the picture: pictures are drawn on arrival, so sound is held back by a small fixed lead (`LEAD_SECONDS`) that also absorbs jitter,
+// and a backlog or an underrun restarts from the lead instead of drifting.
+import type { StackBrowserStreamEvent } from "./StackClient";
+
+export const AUDIO_MARKER = 0x41;
+export const LEAD_SECONDS = 0.12;
+const MAX_BACKLOG_SECONDS = 0.5;
+
+/** One viewer-socket message as an event: text is JSON, a marker-led binary message is sound, any other binary message is a picture. */
+export function decodeBrowserStreamMessage(data: string | ArrayBuffer): StackBrowserStreamEvent | null {
+  if (typeof data === "string") { try { return JSON.parse(data) as StackBrowserStreamEvent; } catch { return null; } }
+  const bytes = new Uint8Array(data);
+  if (bytes.length > 9 && bytes[0] === AUDIO_MARKER) return { t: "sound", at: new DataView(data).getFloat64(1), packet: bytes.slice(9) };
+  return { t: "frame", jpeg: new Blob([data], { type: "image/jpeg" }) };
+}
+
+/** Where on the audio clock the next packet goes. */
+export class AudioSchedule {
+  private playhead = 0;
+  constructor(private readonly lead = LEAD_SECONDS, private readonly maxBacklog = MAX_BACKLOG_SECONDS) {}
+  place(now: number, duration: number): number {
+    if (this.playhead < now || this.playhead - now > this.maxBacklog) this.playhead = now + this.lead;
+    const start = this.playhead;
+    this.playhead += duration;
+    return start;
+  }
+}
+
+export interface BrowserAudioPlayer { push(packet: Uint8Array): void; close(): void }
+
+/** Whether this browser can decode Opus with WebCodecs and play it with Web Audio. */
+export const audioSupported = (): boolean => typeof AudioDecoder !== "undefined" && typeof AudioContext !== "undefined";
+
+/** Starts playback. Call it from a click (a browser only lets sound start after one). Returns null where it is not supported. */
+export function createBrowserAudioPlayer(): BrowserAudioPlayer | null {
+  if (!audioSupported()) return null;
+  const context = new AudioContext({ sampleRate: 48_000, latencyHint: "interactive" });
+  void context.resume().catch(() => undefined);
+  const schedule = new AudioSchedule();
+  let timestamp = 0;
+  const decoder = new AudioDecoder({
+    output: (data) => {
+      const buffer = context.createBuffer(data.numberOfChannels, data.numberOfFrames, data.sampleRate);
+      for (let channel = 0; channel < data.numberOfChannels; channel += 1) {
+        const plane = new Float32Array(data.numberOfFrames);
+        data.copyTo(plane, { planeIndex: channel, format: "f32-planar" });
+        buffer.copyToChannel(plane, channel);
+      }
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.connect(context.destination);
+      source.start(schedule.place(context.currentTime, buffer.duration));
+      data.close();
+    },
+    error: () => undefined,
+  });
+  decoder.configure({ codec: "opus", sampleRate: 48_000, numberOfChannels: 2 });
+  return {
+    push(packet) {
+      if (decoder.state !== "configured") return;
+      decoder.decode(new EncodedAudioChunk({ type: "key", timestamp, data: packet }));
+      timestamp += 20_000;
+    },
+    close() { try { decoder.close(); } catch { /* already closed */ } void context.close().catch(() => undefined); },
+  };
+}
