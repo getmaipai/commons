@@ -1,3 +1,4 @@
+import { i18n } from "@/kit/i18n";
 import type { ComponentType, ReactNode } from "react";
 import { getIcon } from "@/kit/icons";
 import { Button } from "@/kit/ui/button";
@@ -64,8 +65,8 @@ export function EpisodeRow({ title, meta, summary, art, duration, progress = 0, 
       <span className="truncate text-base font-semibold text-foreground">{title}</span>
       <span className="line-clamp-1 text-sm text-muted-foreground sm:line-clamp-2">{summary}</span>
       <span className="mt-1 flex items-center gap-2">
-        <Button type="button" variant="secondary" size="sm" aria-label={playing ? `Pause ${title}` : `Play ${title}, ${length}`} className="relative h-8 overflow-hidden rounded-full px-3" onClick={(event) => { event.stopPropagation(); if (playing) onPause?.(); else onPlay?.(); }}>
-          {playing ? <PauseIcon aria-hidden="true" className="size-3 fill-current" /> : <PlayIcon aria-hidden="true" className="size-3 fill-current" />}{playing ? "Pause" : length}
+        <Button type="button" variant="secondary" size="sm" aria-label={playing ? i18n._({ id: "ui.Pause {title}", message: "Pause {title}", values: { title } }) : i18n._({ id: "ui.Play {title}, {length}", message: "Play {title}, {length}", values: { title, length } })} className="relative h-8 overflow-hidden rounded-full px-3" onClick={(event) => { event.stopPropagation(); if (playing) onPause?.(); else onPlay?.(); }}>
+          {playing ? <PauseIcon aria-hidden="true" className="size-3 fill-current" /> : <PlayIcon aria-hidden="true" className="size-3 fill-current" />}{playing ? i18n._({ id: "ui.Pause", message: "Pause" }) : length}
           {progress > 0 ? <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-primary" style={{ transform: `scaleX(${Math.min(1, Math.max(0, progress))})`, transformOrigin: "left" }} /> : null}
         </Button>
         <EpisodeMarks marks={marks} onMark={onMark} className="ms-auto" />
@@ -73,7 +74,7 @@ export function EpisodeRow({ title, meta, summary, art, duration, progress = 0, 
     </span>
   </>;
   const menu = <DropdownMenu>
-      <DropdownMenuTrigger asChild><Button type="button" variant="ghost" size="icon" aria-label={`More actions for ${title}`} className={cn("pointer-events-auto shrink-0", FOCUS_RING)} onClick={(event) => event.stopPropagation()}><MoreHorizontalIcon aria-hidden="true" /></Button></DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild><Button type="button" variant="ghost" size="icon" aria-label={i18n._({ id: "ui.More actions for {title}", message: "More actions for {title}", values: { title } })} className={cn("pointer-events-auto shrink-0", FOCUS_RING)} onClick={(event) => event.stopPropagation()}><MoreHorizontalIcon aria-hidden="true" /></Button></DropdownMenuTrigger>
       <DropdownMenuContent align="end">{actions.map((action, index) => <DropdownMenuItem key={`${action.label}-${index}`} onClick={(event) => { event.stopPropagation(); action.onSelect(); }}>{action.icon ? <action.icon aria-hidden="true" className="size-4" /> : null}{action.label}</DropdownMenuItem>)}</DropdownMenuContent>
     </DropdownMenu>;
   return <li className="list-none border-b border-border py-3 last:border-b-0 [content-visibility:auto] [contain-intrinsic-size:auto_121px]">
