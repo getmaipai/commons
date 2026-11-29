@@ -1,4 +1,4 @@
-## [ui-v0.5.816] - 2026-11-29
+## [ui-v0.5.817] - 2026-11-29
 
 - Player details: the whole description shows (no clamp, no Show more) and the chapters list under it; the facts line wraps instead of cutting off; a host can draw a control at the end of the title row (`MediaHost.detailsTitleAction`). On a phone the Now Playing cover is smaller (30% of the screen height) and the page keeps more room under the controls, so the tool row clears the phone bar.
 
