@@ -218,6 +218,8 @@ export interface PlayerProps {
   /** Optional spoken line mixed over the music. */
   voiceover?: PlayerVoiceover;
   subtitle?: string;
+  /** When set, the subtitle (a podcast episode's show) is a link that runs this. */
+  onSubtitle?: () => void;
   /** The video poster, or the art for audio and the mini bar. */
   poster?: string;
   /** Alternative text for audio artwork. Decorative by default. */
@@ -453,6 +455,7 @@ export function Player(props: PlayerProps) {
     type,
     title,
     subtitle,
+    onSubtitle,
     poster,
     posterAlt = "",
     lyrics,
@@ -1615,7 +1618,7 @@ export function Player(props: PlayerProps) {
           <div className={cn("flex min-w-0 flex-col gap-5", artTint && "max-sm:gap-3")}>
             <div className={cn("min-w-0", stacked && "lg:hidden")} data-slot="player-titles">
               <p className="line-clamp-2 text-2xl font-bold tracking-tight lg:line-clamp-3">{title}</p>
-              {subtitle ? <p className="text-muted-foreground truncate text-lg">{subtitle}</p> : null}
+              {subtitle ? (onSubtitle ? <Button type="button" variant="link" height="auto" className="max-w-full justify-start truncate p-0 text-lg" data-slot="player-subtitle-link" onClick={onSubtitle}>{subtitle}</Button> : <p className="text-muted-foreground truncate text-lg">{subtitle}</p>) : null}
               {chapterIndex >= 0 ? <p className="text-muted-foreground truncate text-sm">{chapters[chapterIndex]!.title}</p> : null}
             </div>
             {live ? (

@@ -1,3 +1,7 @@
+## [ui-v0.5.795] - 2026-11-29
+
+- Player (audio): a row field `subtitle_href` turns the subtitle (a podcast episode's show) into a link that navigates there.
+
 ## [ui-v0.5.794] - 2026-11-29
 
 - Player details: the About and Transcript tabs are underlined tabs, not pill buttons.

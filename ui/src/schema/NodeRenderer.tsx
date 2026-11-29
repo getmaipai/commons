@@ -2160,6 +2160,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
               }
               onNext={node.on_next && upNext ? () => dispatch(node.on_next!, [upNext as unknown as Row]) : undefined}
               actionsSlot={audioLayout ? editButton : undefined}
+              onSubtitle={typeof r.subtitle_href === "string" && r.subtitle_href ? () => dispatch({ navigate: { to: r.subtitle_href as string } }, [r]) : undefined}
             />
             {node.details ? (
               <div className={side ? "lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:min-w-0" : "contents"} data-slot={side ? "player-side-details" : undefined}>

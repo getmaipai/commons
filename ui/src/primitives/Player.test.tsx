@@ -616,3 +616,15 @@ describe("Player audio spectrum", () => {
   });
 });
 });
+
+describe("Player subtitle link", () => {
+  test("the audio subtitle is a link that runs onSubtitle, and plain text without it", () => {
+    const onSubtitle = mock(() => {});
+    const linked = render(<Player src="/a" kind="audio" layout="audio" title="Episode" subtitle="The Show" onSubtitle={onSubtitle} />);
+    fireEvent.click(linked.container.querySelector("[data-slot=player-subtitle-link]")!);
+    expect(onSubtitle).toHaveBeenCalledTimes(1);
+    linked.unmount();
+    const plain = render(<Player src="/a" kind="audio" layout="audio" title="Episode" subtitle="The Show" />);
+    expect(plain.container.querySelector("[data-slot=player-subtitle-link]")).toBeNull();
+  });
+});
