@@ -120,7 +120,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     return () => { watcher.disconnect(); clearTimeout(timer); };
   }, [mine, link.phase, sessionId]);
 
-  const open = (where: string | null) => { typed.current = where; void act("start", async () => { const made = await browser.create({ id: newId() }); if (where || startAddress) await browser.handoff(made.id, "A person started this session."); }); };
+  const open = (where: string | null) => { if (!browser) return; typed.current = where; void act("start", async () => { const made = await browser.create({ id: newId() }); if (where || startAddress) await browser.handoff(made.id, "A person started this session."); }); };
   const act = async (kind: "start" | "close" | "other", work: () => Promise<unknown>) => { setBusy(kind); setNotice(null); try { await work(); await refresh(); } catch (cause) { fail(cause); } finally { setBusy(null); } };
   if (!browser) return <NoticeLine notice={{ kind: "error", text: i18n._({ id: "ui.The browser is not available in this app yet.", message: "The browser is not available in this app yet." }) }} />;
   // The first list failed: say why, with a retry, instead of a grey box that never ends.
