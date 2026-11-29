@@ -164,4 +164,17 @@ describe("Browser page", () => {
     expect(client.calls.find((call) => call.method === "browser.create")?.args[0]).toMatchObject({ egress: "vpn-3" });
     expect(client.browser.sessions[0]!.egress).toBe("vpn-3");
   });
+
+  test("wheel turns are added up and sent once per frame, and only while the person drives", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0007" });
+    client.browser.sessions[0]!.controller = "person";
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    const view = await screen.findByRole("img", { name: "The hosted browser's page" });
+    await act(async () => { client.browser.push({ t: "state", controller: "person", address: "https://example.com/" }); });
+    await act(async () => { for (const dy of [40, 40, 20]) view.dispatchEvent(new WheelEvent("wheel", { deltaY: dy, bubbles: true, cancelable: true })); await new Promise((resolve) => requestAnimationFrame(() => resolve(null))); });
+    const wheels = client.browser.inputs.filter((input) => input.t === "pointer" && input.type === "wheel");
+    expect(wheels).toHaveLength(1);
+    expect(wheels[0]).toMatchObject({ dy: 100 });
+  });
 });

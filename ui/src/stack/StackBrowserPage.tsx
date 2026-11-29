@@ -71,6 +71,8 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const [switching, setSwitching] = useState<string | null>(null);
   const started = useRef<string | null>(null);
   const pageWidth = useRef(0);
+  const onWheel = useRef<(event: WheelEvent) => void>(() => undefined);
+  const wheel = useRef<{ dy: number; x: number; y: number; frame: number | null }>({ dy: 0, x: 0, y: 0, frame: null });
   // An address typed into the empty frame: the new session goes there first, once.
   const typed = useRef<string | null>(null);
   const canvas = useRef<HTMLCanvasElement | null>(null);
@@ -130,6 +132,12 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   }, [mine, link.phase, sessionId]);
 
   const open = (where: string | null) => { if (!browser) return; typed.current = where; void act("start", async () => { const made = await browser.create({ id: newId(), ...(choice === null ? {} : { egress: choice }) }); if (where || startAddress) await browser.handoff(made.id, "A person started this session."); }); };
+  useEffect(() => {
+    const target = canvas.current; if (!target) return;
+    const listener = (event: WheelEvent) => onWheel.current(event);
+    target.addEventListener("wheel", listener, { passive: false });
+    return () => target.removeEventListener("wheel", listener);
+  }, [sessionId]);
   const act = async (kind: "start" | "close" | "other", work: () => Promise<unknown>) => { setBusy(kind); setNotice(null); try { await work(); await refresh(); } catch (cause) { fail(cause); } finally { setBusy(null); } };
   if (!browser) return <NoticeLine notice={{ kind: "error", text: i18n._({ id: "ui.The browser is not available in this app yet.", message: "The browser is not available in this app yet." }) }} />;
   // The first list failed: say why, with a retry, instead of a grey box that never ends.
@@ -152,6 +160,15 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     return { x: (event.clientX - left) / scale / density, y: (event.clientY - top) / scale / density };
   };
   const send = (input: Parameters<StackBrowserStream["send"]>[0]) => { if (mine && !locked) stream.current?.send(input); };
+  // Scrolling: wheel turns are added up and sent once per screen frame (a trackpad fires far more than the page can draw), and the page behind never scrolls along.
+  onWheel.current = (event) => {
+    event.preventDefault();
+    if (!mine || locked) return;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 700 : 1;
+    const pending = wheel.current;
+    pending.dy += event.deltaY * unit; Object.assign(pending, at(event));
+    if (pending.frame === null) pending.frame = requestAnimationFrame(() => { pending.frame = null; const dy = pending.dy; pending.dy = 0; if (dy !== 0) send({ t: "pointer", type: "wheel", dy, x: pending.x, y: pending.y }); });
+  };
   const loading = busy !== null || (live?.loading ?? false);
   const secure = (live?.address ?? "").startsWith("https:");
   const tabTitle = busy === "start" ? i18n._({ id: "ui.Starting...", message: "Starting..." }) : busy === "close" ? i18n._({ id: "ui.Closing...", message: "Closing..." }) : !session ? i18n._({ id: "ui.New tab", message: "New tab" }) : live?.title || (blank(live?.address ?? "") ? i18n._({ id: "ui.New tab", message: "New tab" }) : live?.address ?? "");
@@ -246,7 +263,6 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                 onPointerMove={(event) => send({ t: "pointer", type: "move", ...at(event) })}
                 onPointerDown={(event) => { event.currentTarget.focus(); send({ t: "pointer", type: "down", button: event.button === 2 ? "right" : "left", ...at(event) }); }}
                 onPointerUp={(event) => send({ t: "pointer", type: "up", button: event.button === 2 ? "right" : "left", ...at(event) })}
-                onWheel={(event) => send({ t: "pointer", type: "wheel", dy: event.deltaY, ...at(event) })}
                 onContextMenu={(event) => event.preventDefault()}
                 onKeyDown={(event) => {
                   if (!mine) return;
