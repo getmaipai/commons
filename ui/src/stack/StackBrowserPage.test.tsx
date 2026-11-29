@@ -61,6 +61,7 @@ describe("Browser page", () => {
     const client = createFakeStackClient();
     await client.browser.create({ id: "person-test0002" });
     render(<StackBrowserPage client={client} pollMs={0} />);
+    await screen.findByRole("img", { name: "The hosted browser's page" });
     await said(client, "agent");
     await click(await screen.findByRole("button", { name: "Take over" }));
     await said(client, "person");
