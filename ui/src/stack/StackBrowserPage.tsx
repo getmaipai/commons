@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getIcon } from "@/kit/icons";
 import { Progress } from "@/kit/ui/progress";
 import { Button } from "@/kit/ui/button";
-import { Card } from "@/kit/ui/card";
 import { Input } from "@/kit/ui/input";
 import { Skeleton } from "@/kit/ui/skeleton";
 import { i18n } from "@/kit/i18n";
@@ -19,6 +18,10 @@ const ForwardIcon = getIcon("arrow-right");
 const ReloadIcon = getIcon("rotate-cw");
 const StopIcon = getIcon("x");
 const SpinIcon = getIcon("refresh-cw");
+const GlobeIcon = getIcon("globe");
+const LockIcon = getIcon("lock");
+const SearchIcon = getIcon("search");
+const PlusIcon = getIcon("plus");
 
 const fallback = () => i18n._({ id: "ui.That could not be saved. Try again.", message: "That could not be saved. Try again." });
 const newId = () => `person-${Math.random().toString(36).slice(2, 10).padEnd(8, "0")}`;
@@ -135,88 +138,103 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   };
   const send = (input: Parameters<StackBrowserStream["send"]>[0]) => { if (mine && !locked) stream.current?.send(input); };
   const loading = busy !== null || (live?.loading ?? false);
+  const secure = (live?.address ?? "").startsWith("https:");
+  const tabTitle = busy === "start" ? i18n._({ id: "ui.Starting...", message: "Starting..." }) : busy === "close" ? i18n._({ id: "ui.Closing...", message: "Closing..." }) : !session ? i18n._({ id: "ui.New tab", message: "New tab" }) : live?.title || (blank(live?.address ?? "") ? i18n._({ id: "ui.New tab", message: "New tab" }) : live?.address ?? "");
+  const tool = "text-muted-foreground hover:text-foreground";
 
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
       {notice && <NoticeLine notice={notice} />}
       {locked && <NoticeLine notice={{ kind: "error", text: locked }} />}
-      {!session ? (
-        <Card className="flex flex-col items-start gap-3 p-6">
-          <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.No browser session is open. Start one to watch a page or sign in to a site yourself.", message: "No browser session is open. Start one to watch a page or sign in to a site yourself." })}</p>
-          <Button disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create({ id: newId() }); if (startAddress) await browser.handoff(made.id, "A person started this session."); })}>
-            {busy === "start" && <SpinIcon aria-hidden="true" className="animate-spin" />}
-            {busy === "start" ? i18n._({ id: "ui.Starting the browser...", message: "Starting the browser..." }) : i18n._({ id: "ui.Start a browser session", message: "Start a browser session" })}
-          </Button>
-          {busy === "start" && <p role="status" className="text-xs text-muted-foreground">{i18n._({ id: "ui.This can take up to a minute the first time.", message: "This can take up to a minute the first time." })}</p>}
-        </Card>
-      ) : (
-        <>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Button variant="ghost" size="icon-sm" aria-label={i18n._({ id: "ui.Back", message: "Back" })} disabled={!ready || !live?.canBack} onClick={() => send({ t: "back" })}><BackIcon /></Button>
-            <Button variant="ghost" size="icon-sm" aria-label={i18n._({ id: "ui.Forward", message: "Forward" })} disabled={!ready || !live?.canForward} onClick={() => send({ t: "forward" })}><ForwardIcon /></Button>
-            {live?.loading
-              ? <Button variant="ghost" size="icon-sm" aria-label={i18n._({ id: "ui.Stop loading", message: "Stop loading" })} disabled={!ready} onClick={() => send({ t: "stop" })}><StopIcon /></Button>
-              : <Button variant="ghost" size="icon-sm" aria-label={i18n._({ id: "ui.Reload", message: "Reload" })} disabled={!ready} onClick={() => send({ t: "reload" })}><ReloadIcon /></Button>}
-            <form className="flex min-w-[12rem] flex-1 gap-1.5" onSubmit={(event) => { event.preventDefault(); if (ready && address.trim() !== "") { setEditing(false); send({ t: "nav", url: address }); } }}>
-              <Input
-                aria-label={i18n._({ id: "ui.Address", message: "Address" })} value={address} disabled={!mine || !!locked}
-                placeholder={mine ? i18n._({ id: "ui.Search or type an address", message: "Search or type an address" }) : ""}
-                onFocus={(event) => { setEditing(true); event.currentTarget.select(); }} onBlur={() => setEditing(false)}
-                onChange={(event) => setAddress(event.target.value)}
+      {/* One window, like a browser: a tab strip, a toolbar with the address bar, and the page under it. */}
+      <div className="flex min-h-[20rem] flex-1 flex-col overflow-hidden rounded-xl border bg-card">
+        <div className="flex h-10 shrink-0 items-end gap-2 bg-muted px-2 pt-1.5">
+          <div className="flex h-8.5 min-w-0 max-w-64 items-center gap-2 rounded-t-lg bg-card px-3 text-sm">
+            {loading ? <SpinIcon aria-hidden="true" className="size-3.5 shrink-0 animate-spin text-muted-foreground" /> : <GlobeIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
+            <span className="min-w-0 truncate">{tabTitle}</span>
+            {session && <button type="button" aria-label={i18n._({ id: "ui.Close session", message: "Close session" })} disabled={busy !== null || !!locked} onClick={() => void act("close", () => browser.close(session.id))} className="-me-1 grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"><StopIcon aria-hidden="true" className="size-3" /></button>}
+          </div>
+          {!session && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create({ id: newId() }); if (startAddress) await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
+          <div className="ms-auto flex items-center gap-2 pb-1.5 text-xs">
+            {session && <span className={mine ? "font-medium text-foreground" : "text-muted-foreground"}>{mine ? i18n._({ id: "ui.You are in control", message: "You are in control" }) : i18n._({ id: "ui.The agent is in control", message: "The agent is in control" })}</span>}
+            {session && session.resting_hosts.length > 0 && <Pill tone="warn">{i18n._({ id: "ui.Needs you on {sites}", message: "Needs you on {sites}", values: { sites: session.resting_hosts.join(", ") } })}</Pill>}
+          </div>
+        </div>
+        <div className="relative flex h-11 shrink-0 items-center gap-1 border-b px-2">
+          <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Back", message: "Back" })} disabled={!ready || !live?.canBack} onClick={() => send({ t: "back" })}><BackIcon /></Button>
+          <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Forward", message: "Forward" })} disabled={!ready || !live?.canForward} onClick={() => send({ t: "forward" })}><ForwardIcon /></Button>
+          {live?.loading
+            ? <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Stop loading", message: "Stop loading" })} disabled={!ready} onClick={() => send({ t: "stop" })}><StopIcon /></Button>
+            : <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Reload", message: "Reload" })} disabled={!ready} onClick={() => send({ t: "reload" })}><ReloadIcon /></Button>}
+          <form className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-muted px-3 focus-within:ring-2 focus-within:ring-ring" onSubmit={(event) => { event.preventDefault(); if (ready && address.trim() !== "") { setEditing(false); send({ t: "nav", url: address }); } }}>
+            {editing || !secure ? <SearchIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : <LockIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
+            <Input
+              aria-label={i18n._({ id: "ui.Address", message: "Address" })} value={address} disabled={!mine || !!locked}
+              placeholder={mine ? i18n._({ id: "ui.Search or type an address", message: "Search or type an address" }) : ""}
+              onFocus={(event) => { setEditing(true); event.currentTarget.select(); }} onBlur={() => setEditing(false)}
+              onChange={(event) => setAddress(event.target.value)}
+              className="h-8 min-w-0 flex-1 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0"
+            />
+            <button type="submit" className="sr-only" disabled={!ready}>{i18n._({ id: "ui.Go", message: "Go" })}</button>
+          </form>
+          {session && (mine
+            ? <Button variant="ghost" size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.resume(session.id))}>{i18n._({ id: "ui.Give back to the agent", message: "Give back to the agent" })}</Button>
+            : <Button size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.handoff(session.id, "A person took over."))}>{i18n._({ id: "ui.Take over", message: "Take over" })}</Button>)}
+          <Progress aria-label={i18n._({ id: "ui.Loading", message: "Loading" })} className={loading ? "absolute inset-x-0 -bottom-px h-0.5 rounded-none" : "absolute inset-x-0 -bottom-px h-0.5 rounded-none opacity-0"} value={loading ? 65 : 0} />
+        </div>
+        <div ref={pane} className="relative min-h-0 flex-1 bg-background">
+          {session ? (
+            <>
+              <canvas
+                ref={canvas} tabIndex={0} role="img"
+                aria-label={i18n._({ id: "ui.The hosted browser's page", message: "The hosted browser's page" })}
+                className="absolute inset-0 size-full object-contain outline-none"
+                onPointerMove={(event) => send({ t: "pointer", type: "move", ...at(event) })}
+                onPointerDown={(event) => { event.currentTarget.focus(); send({ t: "pointer", type: "down", button: event.button === 2 ? "right" : "left", ...at(event) }); }}
+                onPointerUp={(event) => send({ t: "pointer", type: "up", button: event.button === 2 ? "right" : "left", ...at(event) })}
+                onWheel={(event) => send({ t: "pointer", type: "wheel", dy: event.deltaY, ...at(event) })}
+                onContextMenu={(event) => event.preventDefault()}
+                onKeyDown={(event) => {
+                  if (!mine) return;
+                  event.preventDefault();
+                  if (event.key.length === 1 && !event.ctrlKey && !event.metaKey) send({ t: "key", type: "char", key: event.key, text: event.key });
+                  else { send({ t: "key", type: "down", key: event.key }); send({ t: "key", type: "up", key: event.key }); }
+                }}
               />
-              <Button type="submit" variant="outline" disabled={!ready}>{i18n._({ id: "ui.Go", message: "Go" })}</Button>
-            </form>
-            {mine
-              ? <Button variant="outline" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.resume(session.id))}>{i18n._({ id: "ui.Give back to the agent", message: "Give back to the agent" })}</Button>
-              : <Button disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.handoff(session.id, "A person took over."))}>{i18n._({ id: "ui.Take over", message: "Take over" })}</Button>}
-            <Button variant="outline" disabled={busy !== null || !!locked} onClick={() => void act("close", () => browser.close(session.id))}>{busy === "close" ? i18n._({ id: "ui.Closing...", message: "Closing..." }) : i18n._({ id: "ui.Close session", message: "Close session" })}</Button>
-          </div>
-          <div className="flex min-h-4 items-center gap-2 text-xs text-muted-foreground">
-            <span className={mine ? "font-medium text-foreground" : ""}>{mine ? i18n._({ id: "ui.You are in control", message: "You are in control" }) : i18n._({ id: "ui.The agent is in control", message: "The agent is in control" })}</span>
-            {session.resting_hosts.length > 0 && <Pill tone="warn">{i18n._({ id: "ui.Needs you on {sites}", message: "Needs you on {sites}", values: { sites: session.resting_hosts.join(", ") } })}</Pill>}
-            {live?.title ? <span className="min-w-0 truncate">{live.title}</span> : null}
-          </div>
-          <Progress aria-label={i18n._({ id: "ui.Loading", message: "Loading" })} className={loading ? "h-0.5" : "h-0.5 opacity-0"} value={loading ? 65 : 0} />
-          {live?.error && <NoticeLine notice={{ kind: "error", text: live.error }} />}
-          {session.held && (
-            <div className="flex flex-wrap items-center gap-2 rounded-lg border p-3">
-              <p className="me-auto text-sm">{i18n._({ id: "ui.The agent wants to {action}. Approve it?", message: "The agent wants to {action}. Approve it?", values: { action: heldWords(session.held.action) } })}</p>
-              <Button disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.answerHeld(session.id, true))}>{i18n._({ id: "ui.Approve", message: "Approve" })}</Button>
-              <Button variant="outline" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.answerHeld(session.id, false))}>{i18n._({ id: "ui.Refuse", message: "Refuse" })}</Button>
+              <div className="pointer-events-none absolute inset-x-0 top-2 flex flex-col items-center gap-2 px-3">
+                {live?.error && <div className="pointer-events-auto max-w-xl"><NoticeLine notice={{ kind: "error", text: live.error }} /></div>}
+                {session.held && (
+                  <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">
+                    <p className="me-auto text-sm">{i18n._({ id: "ui.The agent wants to {action}. Approve it?", message: "The agent wants to {action}. Approve it?", values: { action: heldWords(session.held.action) } })}</p>
+                    <Button size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.answerHeld(session.id, true))}>{i18n._({ id: "ui.Approve", message: "Approve" })}</Button>
+                    <Button size="sm" variant="outline" disabled={busy !== null || !!locked} onClick={() => void act("other", () => browser.answerHeld(session.id, false))}>{i18n._({ id: "ui.Refuse", message: "Refuse" })}</Button>
+                  </div>
+                )}
+              </div>
+              {link.phase !== "open" && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background p-4 text-center" role="status">
+                  {link.phase === "connecting"
+                    ? <><SpinIcon aria-hidden="true" className="size-5 animate-spin text-muted-foreground" /><p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Connecting to the browser...", message: "Connecting to the browser..." })}</p></>
+                    : (
+                      <>
+                        <p className="text-sm text-muted-foreground">{link.reason || i18n._({ id: "ui.The live picture stopped. Check your connection, then reconnect.", message: "The live picture stopped. Check your connection, then reconnect." })}</p>
+                        <Button variant="outline" onClick={() => setAttempt((n) => n + 1)}>{i18n._({ id: "ui.Reconnect", message: "Reconnect" })}</Button>
+                      </>
+                    )}
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
+              {busy === "start" ? <SpinIcon aria-hidden="true" className="size-8 animate-spin text-muted-foreground" /> : <GlobeIcon aria-hidden="true" className="size-10 text-muted-foreground" />}
+              <p className="max-w-sm text-sm text-muted-foreground">{busy === "start" ? i18n._({ id: "ui.Starting the browser. This can take up to a minute the first time.", message: "Starting the browser. This can take up to a minute the first time." }) : i18n._({ id: "ui.No browser session is open. Start one to watch a page or sign in to a site yourself.", message: "No browser session is open. Start one to watch a page or sign in to a site yourself." })}</p>
+              <Button disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create({ id: newId() }); if (startAddress) await browser.handoff(made.id, "A person started this session."); })}>
+                {busy === "start" ? i18n._({ id: "ui.Starting the browser...", message: "Starting the browser..." }) : i18n._({ id: "ui.Start a browser session", message: "Start a browser session" })}
+              </Button>
             </div>
           )}
-          <div ref={pane} className="relative min-h-[20rem] flex-1 overflow-hidden rounded-lg border bg-muted">
-            <canvas
-              ref={canvas} tabIndex={0} role="img"
-              aria-label={i18n._({ id: "ui.The hosted browser's page", message: "The hosted browser's page" })}
-              className="absolute inset-0 size-full object-contain outline-none focus-visible:ring-2"
-              onPointerMove={(event) => send({ t: "pointer", type: "move", ...at(event) })}
-              onPointerDown={(event) => { event.currentTarget.focus(); send({ t: "pointer", type: "down", button: event.button === 2 ? "right" : "left", ...at(event) }); }}
-              onPointerUp={(event) => send({ t: "pointer", type: "up", button: event.button === 2 ? "right" : "left", ...at(event) })}
-              onWheel={(event) => send({ t: "pointer", type: "wheel", dy: event.deltaY, ...at(event) })}
-              onContextMenu={(event) => event.preventDefault()}
-              onKeyDown={(event) => {
-                if (!mine) return;
-                event.preventDefault();
-                if (event.key.length === 1 && !event.ctrlKey && !event.metaKey) send({ t: "key", type: "char", key: event.key, text: event.key });
-                else { send({ t: "key", type: "down", key: event.key }); send({ t: "key", type: "up", key: event.key }); }
-              }}
-            />
-            {link.phase !== "open" && (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-muted p-4 text-center" role="status">
-                {link.phase === "connecting"
-                  ? <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Connecting to the browser...", message: "Connecting to the browser..." })}</p>
-                  : (
-                    <>
-                      <p className="text-sm text-muted-foreground">{link.reason || i18n._({ id: "ui.The live picture stopped. Check your connection, then reconnect.", message: "The live picture stopped. Check your connection, then reconnect." })}</p>
-                      <Button variant="outline" onClick={() => setAttempt((n) => n + 1)}>{i18n._({ id: "ui.Reconnect", message: "Reconnect" })}</Button>
-                    </>
-                  )}
-              </div>
-            )}
-          </div>
-        </>
-      )}
+        </div>
+      </div>
     </div>
   );
 }
