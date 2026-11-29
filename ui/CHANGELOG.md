@@ -1,3 +1,7 @@
+## [ui-v0.5.811] - 2026-11-29
+
+- `StackConnectionsPage` no longer draws its own title and sentence; the host's shell supplies them (it showed twice in the Stack admin page).
+
 ## [ui-v0.5.810] - 2026-11-29
 
 - New `StackConnectionsPage` (paired Homes, MCP servers, network routes, and host extra sections) and `StackNetworkRoutes` (proxy routes, rules, dry run), over new optional `StackClient.connections` and `StackClient.egress`; the fake client carries both. The route login is write-only.

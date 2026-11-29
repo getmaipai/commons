@@ -1,7 +1,7 @@
 // CONN-UI-02. The one Connections page: paired Homes, custom MCP servers and the Stack's network routes, as sections of one screen. It takes a `StackClient`
 // (its optional `connections` and `egress`), never `fetch`, and is mounted by the Stack admin page and by Home through `screens.json`. The record rows copy
 // `StackLorasPage` rows. A secret never reaches the page: an MCP token is named by a reference the Stack keeps, and a Home shows only its key fingerprint.
-// `extraSections` lets the host add what only it has (the Stack admin adds the app keys).
+// The host's shell supplies the page title and question (as for the Browser page). `extraSections` lets the host add what only it has (the Stack admin adds the app keys).
 import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Button } from "@/kit/ui/button";
@@ -106,10 +106,6 @@ export function StackConnectionsPage({ client, extraSections = [] }: { client: S
   async function change(text: string, work: () => Promise<unknown>) { try { await work(); await refresh(); setNotice({ kind: "ok", text }); } catch (cause) { fail(cause); } }
   async function test(c: StackConnectionRecord) { try { const r = await connections!.test(c.id); setNotice({ kind: r.ok ? "ok" : "error", text: r.message }); } catch (cause) { fail(cause); } }
 
-  const header = <div className="flex min-w-0 flex-col gap-1">
-    <h2 className="text-lg font-semibold">{i18n._({ id: "ui.Connections", message: "Connections" })}</h2>
-    <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Which Homes and tools can use this Stack, and which proxy routes its web traffic can take.", message: "Which Homes and tools can use this Stack, and which proxy routes its web traffic can take." })}</p>
-  </div>;
   const list = (items: StackConnectionRecord[], label: string, empty: string, actions: (c: StackConnectionRecord) => ReactNode) => items.length === 0
     ? <p className="rounded-xl bg-muted/40 p-4 text-sm text-muted-foreground">{empty}</p>
     : <ul className="flex min-w-0 flex-col gap-2" aria-label={label}>{items.map((c) => <Row key={c.id} record={c}>{actions(c)}</Row>)}</ul>;
@@ -117,7 +113,6 @@ export function StackConnectionsPage({ client, extraSections = [] }: { client: S
 
   const homes = (records ?? []).filter((c) => c.kind === "home"); const servers = (records ?? []).filter((c) => c.kind === "mcp");
   return <div className="flex min-w-0 flex-col gap-8">
-    {header}
     {connections && <>
       <NoticeLine notice={notice} onDismiss={() => setNotice(null)} />
       {loadError && !records && <p role="alert" className="text-sm text-destructive">{loadError}</p>}

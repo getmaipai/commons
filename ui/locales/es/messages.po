@@ -818,7 +818,7 @@ msgid "ui.A film can have {count} voices. Delete one to add another."
 msgstr "Una película puede tener {count} voces. Elimina una para añadir otra."
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:127
+#: src/stack/StackConnectionsPage.tsx:122
 msgid "ui.A Home pairs itself when it is installed. Pausing one makes the Stack refuse its requests until you resume it."
 msgstr ""
 
@@ -1060,7 +1060,7 @@ msgstr "Añadir una voz"
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:61
-#: src/stack/StackConnectionsPage.tsx:133
+#: src/stack/StackConnectionsPage.tsx:128
 msgid "ui.Add an MCP server"
 msgstr ""
 
@@ -1787,7 +1787,7 @@ msgstr "Puede ver"
 #: src/stack/StackAddModel.tsx:73
 #: src/stack/StackBrowserPage.tsx:286
 #: src/stack/StackConnectionsPage.tsx:74
-#: src/stack/StackConnectionsPage.tsx:149
+#: src/stack/StackConnectionsPage.tsx:144
 #: src/stack/StackDrives.tsx:91
 #: src/stack/StackFreeSpace.tsx:110
 #: src/stack/StackLoraAdd.tsx:64
@@ -2380,11 +2380,6 @@ msgstr "Conexión perdida. La ejecución siguió en el servidor."
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:231
 msgid "ui.Connection: {name}"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:110
-msgid "ui.Connections"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -5021,13 +5016,13 @@ msgid "ui.Max"
 msgstr "Max"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:145
+#: src/stack/StackConnectionsPage.tsx:140
 msgid "ui.MCP server added."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:132
-#: src/stack/StackConnectionsPage.tsx:135
+#: src/stack/StackConnectionsPage.tsx:127
+#: src/stack/StackConnectionsPage.tsx:130
 msgid "ui.MCP servers"
 msgstr ""
 
@@ -5725,7 +5720,7 @@ msgid "ui.No exit hint"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:128
+#: src/stack/StackConnectionsPage.tsx:123
 msgid "ui.No Home is paired with this Stack."
 msgstr ""
 
@@ -5747,7 +5742,7 @@ msgid "ui.No matching rule means the default route, which is direct unless you c
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:135
+#: src/stack/StackConnectionsPage.tsx:130
 msgid "ui.No MCP servers yet."
 msgstr ""
 
@@ -6310,7 +6305,7 @@ msgid "ui.Only leftover files will be cleared."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:148
+#: src/stack/StackConnectionsPage.tsx:143
 msgid "ui.Only the Stack's record is removed. The server itself is not touched."
 msgstr ""
 
@@ -6577,8 +6572,8 @@ msgid "ui.Paired {date}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:127
-#: src/stack/StackConnectionsPage.tsx:128
+#: src/stack/StackConnectionsPage.tsx:122
+#: src/stack/StackConnectionsPage.tsx:123
 msgid "ui.Paired Homes"
 msgstr ""
 
@@ -6646,7 +6641,7 @@ msgstr "Pega el nuevo valor"
 #: src/primitives/EpisodeRow.tsx:70
 #: src/primitives/Player.tsx:170
 #: src/schema/NodeRenderer.tsx:1926
-#: src/stack/StackConnectionsPage.tsx:116
+#: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackNetworkRoutes.tsx:167
 #, needs-review
 msgid "ui.Pause"
@@ -6682,7 +6677,7 @@ msgid "ui.Paused"
 msgstr "En pausa"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:116
+#: src/stack/StackConnectionsPage.tsx:112
 msgid "ui.Paused {name}."
 msgstr ""
 
@@ -7532,8 +7527,8 @@ msgstr "recordado {fresh}"
 #: src/primitives/Chip.tsx:77
 #: src/settings/LocationField.tsx:279
 #: src/settings/LocationField.tsx:307
-#: src/stack/StackConnectionsPage.tsx:138
-#: src/stack/StackConnectionsPage.tsx:149
+#: src/stack/StackConnectionsPage.tsx:133
+#: src/stack/StackConnectionsPage.tsx:144
 #: src/stack/StackDrives.tsx:63
 #: src/stack/StackFreeSpace.tsx:111
 #: src/stack/StackFreeSpace.tsx:119
@@ -7599,7 +7594,7 @@ msgid "ui.Remove {name} from favorites"
 msgstr "Quita {name} de favoritos"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:148
+#: src/stack/StackConnectionsPage.tsx:143
 msgid "ui.Remove {name}?"
 msgstr ""
 
@@ -7710,7 +7705,7 @@ msgid "ui.Removed \"{phrase}\". {count} in the list."
 msgstr "Quitado \"{phrase}\". Hay {count} en la lista."
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:149
+#: src/stack/StackConnectionsPage.tsx:144
 msgid "ui.Removed {name}."
 msgstr ""
 
@@ -7880,7 +7875,7 @@ msgstr "Resultados"
 #. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:306
 #: src/elements/job-progress.tsx:377
-#: src/stack/StackConnectionsPage.tsx:116
+#: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackNetworkRoutes.tsx:167
 #, needs-review
 msgid "ui.Resume"
@@ -7893,7 +7888,7 @@ msgid "ui.Resume {name}"
 msgstr "Reanudar {name}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:116
+#: src/stack/StackConnectionsPage.tsx:112
 msgid "ui.Resumed {name}."
 msgstr ""
 
@@ -9389,7 +9384,7 @@ msgid "ui.ten"
 msgstr "diez"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:136
+#: src/stack/StackConnectionsPage.tsx:131
 #: src/stack/StackNetworkRoutes.tsx:166
 msgid "ui.Test"
 msgstr ""
@@ -10045,7 +10040,7 @@ msgid "ui.Tools"
 msgstr "Herramientas"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:132
+#: src/stack/StackConnectionsPage.tsx:127
 msgid "ui.Tools other programs offer. The Stack keeps a record of each one."
 msgstr ""
 
@@ -10827,11 +10822,6 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackModelsPage.tsx:142
 msgid "ui.Which feature goes first"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:111
-msgid "ui.Which Homes and tools can use this Stack, and which proxy routes its web traffic can take."
 msgstr ""
 
 #. js-lingui-explicit-id

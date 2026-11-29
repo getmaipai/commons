@@ -717,7 +717,7 @@ msgid "ui.A film can have {count} voices. Delete one to add another."
 msgstr "A film can have {count} voices. Delete one to add another."
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:127
+#: src/stack/StackConnectionsPage.tsx:122
 msgid "ui.A Home pairs itself when it is installed. Pausing one makes the Stack refuse its requests until you resume it."
 msgstr "A Home pairs itself when it is installed. Pausing one makes the Stack refuse its requests until you resume it."
 
@@ -939,7 +939,7 @@ msgstr "Add a voice"
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:61
-#: src/stack/StackConnectionsPage.tsx:133
+#: src/stack/StackConnectionsPage.tsx:128
 msgid "ui.Add an MCP server"
 msgstr "Add an MCP server"
 
@@ -1590,7 +1590,7 @@ msgstr "Can view"
 #: src/stack/StackAddModel.tsx:73
 #: src/stack/StackBrowserPage.tsx:286
 #: src/stack/StackConnectionsPage.tsx:74
-#: src/stack/StackConnectionsPage.tsx:149
+#: src/stack/StackConnectionsPage.tsx:144
 #: src/stack/StackDrives.tsx:91
 #: src/stack/StackFreeSpace.tsx:110
 #: src/stack/StackLoraAdd.tsx:64
@@ -2132,11 +2132,6 @@ msgstr "Connection lost. The run kept going on the server."
 #: src/stack/StackBrowserPage.tsx:231
 msgid "ui.Connection: {name}"
 msgstr "Connection: {name}"
-
-#. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:110
-msgid "ui.Connections"
-msgstr "Connections"
 
 #. js-lingui-explicit-id
 #: src/primitives/articleReader.tsx:96
@@ -4463,13 +4458,13 @@ msgid "ui.Max"
 msgstr "Max"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:145
+#: src/stack/StackConnectionsPage.tsx:140
 msgid "ui.MCP server added."
 msgstr "MCP server added."
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:132
-#: src/stack/StackConnectionsPage.tsx:135
+#: src/stack/StackConnectionsPage.tsx:127
+#: src/stack/StackConnectionsPage.tsx:130
 msgid "ui.MCP servers"
 msgstr "MCP servers"
 
@@ -5098,7 +5093,7 @@ msgid "ui.No exit hint"
 msgstr "No exit hint"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:128
+#: src/stack/StackConnectionsPage.tsx:123
 msgid "ui.No Home is paired with this Stack."
 msgstr "No Home is paired with this Stack."
 
@@ -5118,7 +5113,7 @@ msgid "ui.No matching rule means the default route, which is direct unless you c
 msgstr "No matching rule means the default route, which is direct unless you change it."
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:135
+#: src/stack/StackConnectionsPage.tsx:130
 msgid "ui.No MCP servers yet."
 msgstr "No MCP servers yet."
 
@@ -5634,7 +5629,7 @@ msgid "ui.Only leftover files will be cleared."
 msgstr "Only leftover files will be cleared."
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:148
+#: src/stack/StackConnectionsPage.tsx:143
 msgid "ui.Only the Stack's record is removed. The server itself is not touched."
 msgstr "Only the Stack's record is removed. The server itself is not touched."
 
@@ -5871,8 +5866,8 @@ msgid "ui.Paired {date}"
 msgstr "Paired {date}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:127
-#: src/stack/StackConnectionsPage.tsx:128
+#: src/stack/StackConnectionsPage.tsx:122
+#: src/stack/StackConnectionsPage.tsx:123
 msgid "ui.Paired Homes"
 msgstr "Paired Homes"
 
@@ -5934,7 +5929,7 @@ msgstr "Paste the new value"
 #: src/primitives/EpisodeRow.tsx:70
 #: src/primitives/Player.tsx:170
 #: src/schema/NodeRenderer.tsx:1926
-#: src/stack/StackConnectionsPage.tsx:116
+#: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackNetworkRoutes.tsx:167
 msgid "ui.Pause"
 msgstr "Pause"
@@ -5966,7 +5961,7 @@ msgid "ui.Paused"
 msgstr "Paused"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:116
+#: src/stack/StackConnectionsPage.tsx:112
 msgid "ui.Paused {name}."
 msgstr "Paused {name}."
 
@@ -6713,8 +6708,8 @@ msgstr "remembered {fresh}"
 #: src/primitives/Chip.tsx:77
 #: src/settings/LocationField.tsx:279
 #: src/settings/LocationField.tsx:307
-#: src/stack/StackConnectionsPage.tsx:138
-#: src/stack/StackConnectionsPage.tsx:149
+#: src/stack/StackConnectionsPage.tsx:133
+#: src/stack/StackConnectionsPage.tsx:144
 #: src/stack/StackDrives.tsx:63
 #: src/stack/StackFreeSpace.tsx:111
 #: src/stack/StackFreeSpace.tsx:119
@@ -6775,7 +6770,7 @@ msgid "ui.Remove {name} from favorites"
 msgstr "Remove {name} from favorites"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:148
+#: src/stack/StackConnectionsPage.tsx:143
 msgid "ui.Remove {name}?"
 msgstr "Remove {name}?"
 
@@ -6874,7 +6869,7 @@ msgid "ui.Removed \"{phrase}\". {count} in the list."
 msgstr "Removed \"{phrase}\". {count} in the list."
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:149
+#: src/stack/StackConnectionsPage.tsx:144
 msgid "ui.Removed {name}."
 msgstr "Removed {name}."
 
@@ -7023,7 +7018,7 @@ msgstr "Results"
 #. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:306
 #: src/elements/job-progress.tsx:377
-#: src/stack/StackConnectionsPage.tsx:116
+#: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackNetworkRoutes.tsx:167
 msgid "ui.Resume"
 msgstr "Resume"
@@ -7034,7 +7029,7 @@ msgid "ui.Resume {name}"
 msgstr "Resume {name}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:116
+#: src/stack/StackConnectionsPage.tsx:112
 msgid "ui.Resumed {name}."
 msgstr "Resumed {name}."
 
@@ -8369,7 +8364,7 @@ msgid "ui.ten"
 msgstr "ten"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:136
+#: src/stack/StackConnectionsPage.tsx:131
 #: src/stack/StackNetworkRoutes.tsx:166
 msgid "ui.Test"
 msgstr "Test"
@@ -8971,7 +8966,7 @@ msgid "ui.Tools"
 msgstr "Tools"
 
 #. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:132
+#: src/stack/StackConnectionsPage.tsx:127
 msgid "ui.Tools other programs offer. The Stack keeps a record of each one."
 msgstr "Tools other programs offer. The Stack keeps a record of each one."
 
@@ -9667,11 +9662,6 @@ msgstr "Where traffic goes"
 #: src/stack/StackModelsPage.tsx:142
 msgid "ui.Which feature goes first"
 msgstr "Which feature goes first"
-
-#. js-lingui-explicit-id
-#: src/stack/StackConnectionsPage.tsx:111
-msgid "ui.Which Homes and tools can use this Stack, and which proxy routes its web traffic can take."
-msgstr "Which Homes and tools can use this Stack, and which proxy routes its web traffic can take."
 
 #. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:136
