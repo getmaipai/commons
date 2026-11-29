@@ -3576,13 +3576,6 @@ html[data-ease-motion="calm"] *::after {
 }
 /* EASE-GENERATED:END */
 
-/* NOWPLAYING-02: the phone cover fades into the page on every side, so it needs no frame, and the title below it never overlaps it. */
-.art-edge-fade {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent);
-  mask-composite: intersect;
-}
 /* NOWPLAYING-02: the seek and volume sliders let the page scroll when a finger drags up or down on them (Media Chrome sets touch-action none, which made the
  * player page hard to scroll because most of it is sliders); a sideways drag still moves the slider. */
 media-time-range, media-volume-range { touch-action: pan-y; }
