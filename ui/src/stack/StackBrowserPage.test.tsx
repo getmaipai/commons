@@ -28,7 +28,7 @@ describe("Browser page", () => {
   test("with no session there is no big empty-state sentence, and a typed address starts a session and opens there", async () => {
     const client = createFakeStackClient();
     render(<StackBrowserPage client={client} pollMs={0} />);
-    expect(await screen.findByText("A browser that runs on this computer")).toBeTruthy();
+    expect(await screen.findByText("Your private browser")).toBeTruthy();
     expect(screen.queryByText(/No browser session is open/)).toBeNull();
     const input = await screen.findByLabelText("Address");
     expect((input as HTMLInputElement).disabled).toBe(false);

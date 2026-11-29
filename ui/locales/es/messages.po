@@ -784,11 +784,6 @@ msgid "ui.A {site} key is saved."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:314
-msgid "ui.A browser that runs on this computer"
-msgstr ""
-
-#. js-lingui-explicit-id
 #: src/elements/track-studio-edit.ts:61
 #, needs-review
 msgid "ui.A film can be {seconds} seconds long. Shorten a piece to add more."
@@ -1340,11 +1335,6 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:292
 msgid "ui.Approve"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:321
-msgid "ui.Approve or refuse anything the assistant asks to do."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -4220,6 +4210,11 @@ msgid "ui.It is downloading first and starts being used when it is ready."
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:315
+msgid "ui.It runs on your own computer, so sites see your home connection, not the network you are on. Type an address above."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/primitives/MediaShelf.tsx:217
 #: src/primitives/MediaShelf.tsx:435
 #: src/schema/NodeRenderer.tsx:1487
@@ -6023,6 +6018,11 @@ msgid "ui.On"
 msgstr "Encendido"
 
 #. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:319
+msgid "ui.On school or work Wi-Fi that blocks sites? Open them from home instead."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/track-studio-edit.ts:64
 #, needs-review
 msgid "ui.one"
@@ -6494,6 +6494,11 @@ msgstr "Elige una pieza para cambiar su volumen."
 #, needs-review
 msgid "ui.Pick a piece to fade it."
 msgstr "Elige una pieza para aplicarle fundido."
+
+#. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:320
+msgid "ui.Pick a VPN to browse from another country."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/connection-state.tsx:74
@@ -8363,8 +8368,8 @@ msgid "ui.Sidebar"
 msgstr "Barra lateral"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:320
-msgid "ui.Sign in to a site yourself; the password never reaches the assistant."
+#: src/stack/StackBrowserPage.tsx:321
+msgid "ui.Sign in yourself, then let the assistant use the page. It never sees your password."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -9794,11 +9799,6 @@ msgid "ui.Type a command"
 msgstr "Escribe un comando"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:315
-msgid "ui.Type an address above to open it. Pages load here, never on your own device."
-msgstr ""
-
-#. js-lingui-explicit-id
 #: src/settings/LocationField.tsx:131
 #, needs-review
 msgid "ui.Type at least two letters."
@@ -10253,11 +10253,6 @@ msgid "ui.Warmth"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:319
-msgid "ui.Watch the assistant browse, and step in whenever you want."
-msgstr ""
-
-#. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:91
 msgid "ui.watercolor"
 msgstr ""
@@ -10572,6 +10567,11 @@ msgstr ""
 #: src/stack/StackFeatureLocation.tsx:49
 #: src/stack/StackMoveDialog.tsx:55
 msgid "ui.Your files are still where they were."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx:314
+msgid "ui.Your private browser"
 msgstr ""
 
 #. js-lingui-explicit-id

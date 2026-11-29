@@ -311,14 +311,14 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             <div className="absolute inset-0 flex flex-col items-center overflow-auto p-6 text-center"><div className="m-auto flex flex-col items-center gap-5">
               {busy === "start" ? <SpinIcon aria-hidden="true" className="size-8 animate-spin text-muted-foreground" /> : <GlobeIcon aria-hidden="true" className="size-8 text-muted-foreground" />}
               <div className="flex max-w-md flex-col gap-1">
-                <h2 className="text-base font-medium">{busy === "start" ? i18n._({ id: "ui.Starting the browser...", message: "Starting the browser..." }) : i18n._({ id: "ui.A browser that runs on this computer", message: "A browser that runs on this computer" })}</h2>
-                <p className="text-sm text-muted-foreground">{busy === "start" ? i18n._({ id: "ui.Starting the browser. This can take up to a minute the first time.", message: "Starting the browser. This can take up to a minute the first time." }) : i18n._({ id: "ui.Type an address above to open it. Pages load here, never on your own device.", message: "Type an address above to open it. Pages load here, never on your own device." })}</p>
+                <h2 className="text-base font-medium">{busy === "start" ? i18n._({ id: "ui.Starting the browser...", message: "Starting the browser..." }) : i18n._({ id: "ui.Your private browser", message: "Your private browser" })}</h2>
+                <p className="text-sm text-muted-foreground">{busy === "start" ? i18n._({ id: "ui.Starting the browser. This can take up to a minute the first time.", message: "Starting the browser. This can take up to a minute the first time." }) : i18n._({ id: "ui.It runs on your own computer, so sites see your home connection, not the network you are on. Type an address above.", message: "It runs on your own computer, so sites see your home connection, not the network you are on. Type an address above." })}</p>
               </div>
               {busy !== "start" && (
                 <ul className="flex max-w-md flex-col gap-1.5 text-start text-sm text-muted-foreground">
-                  <li>{i18n._({ id: "ui.Watch the assistant browse, and step in whenever you want.", message: "Watch the assistant browse, and step in whenever you want." })}</li>
-                  <li>{i18n._({ id: "ui.Sign in to a site yourself; the password never reaches the assistant.", message: "Sign in to a site yourself; the password never reaches the assistant." })}</li>
-                  <li>{i18n._({ id: "ui.Approve or refuse anything the assistant asks to do.", message: "Approve or refuse anything the assistant asks to do." })}</li>
+                  <li>{i18n._({ id: "ui.On school or work Wi-Fi that blocks sites? Open them from home instead.", message: "On school or work Wi-Fi that blocks sites? Open them from home instead." })}</li>
+                  <li>{i18n._({ id: "ui.Pick a VPN to browse from another country.", message: "Pick a VPN to browse from another country." })}</li>
+                  <li>{i18n._({ id: "ui.Sign in yourself, then let the assistant use the page. It never sees your password.", message: "Sign in yourself, then let the assistant use the page. It never sees your password." })}</li>
                 </ul>
               )}
               <Button variant="outline" disabled={busy !== null || !!locked} onClick={() => open(null)}>
