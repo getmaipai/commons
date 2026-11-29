@@ -1,3 +1,7 @@
+## [ui-v0.5.794] - 2026-11-29
+
+- Player details: the About and Transcript tabs are underlined tabs, not pill buttons.
+
 ## [ui-v0.5.793] - 2026-11-29
 
 - Player details: the notes and the transcript share one area on two tabs (About, Transcript), instead of a Transcript button that opens a window.

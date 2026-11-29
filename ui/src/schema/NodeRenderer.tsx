@@ -2277,10 +2277,12 @@ function PlayerDetails({ title, subtitle, facts, description, chapters, seek, sh
       {(show ?? ["title", "facts", "description", "chapters"]).includes("title") ? <h2 className="text-xl font-bold tracking-tight text-foreground">{title}</h2> : null}
       {(show ?? ["title", "facts", "description", "chapters"]).includes("facts") && factLine ? <p className="truncate whitespace-nowrap text-sm text-muted-foreground">{factLine}</p> : null}
       {transcript && detail ? (
-        <div role="tablist" className="flex gap-1 py-1" data-slot="player-details-tabs">
-          <Button type="button" role="tab" aria-selected={tab === "about"} variant={tab === "about" ? "secondary" : "ghost"} size="sm" className="rounded-full px-4" onClick={() => setTab("about")}>{i18n._({ id: "ui.About", message: "About" })}</Button>
-          <Button type="button" role="tab" aria-selected={tab === "transcript"} variant={tab === "transcript" ? "secondary" : "ghost"} size="sm" className="rounded-full px-4" data-slot="player-transcript-open" onClick={() => setTab("transcript")}>{i18n._({ id: "ui.Transcript", message: "Transcript" })}</Button>
-        </div>
+        <Tabs value={tab} onValueChange={(value) => setTab(value === "transcript" ? "transcript" : "about")} data-slot="player-details-tabs">
+          <TabsList variant="line" aria-label={i18n._({ id: "ui.About or transcript", message: "About or transcript" })}>
+            <TabsTrigger value="about">{i18n._({ id: "ui.About", message: "About" })}</TabsTrigger>
+            <TabsTrigger value="transcript" data-slot="player-transcript-open">{i18n._({ id: "ui.Transcript", message: "Transcript" })}</TabsTrigger>
+          </TabsList>
+        </Tabs>
       ) : null}
       {transcript && !detail ? <Button type="button" variant={tab === "transcript" ? "secondary" : "ghost"} size="sm" className="self-start rounded-full px-4" data-slot="player-transcript-open" onClick={() => setTab(tab === "transcript" ? "about" : "transcript")}>{i18n._({ id: "ui.Transcript", message: "Transcript" })}</Button> : null}
       {(tab === "about" || !transcript) && (show ?? ["title", "facts", "description", "chapters"]).includes("description") && detail ? (
