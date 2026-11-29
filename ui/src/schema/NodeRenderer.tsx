@@ -660,6 +660,9 @@ function SearchControl({ node, state, recents }: { node: SearchNode; state: Row;
     if (fromState !== text) setText(fromState);
   }
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  // SEARCH-FOCUS-01: a search page opens with the cursor in the box.
+  const field = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (node.autofocus) field.current?.focus(); }, [node.autofocus]);
 
   function write(value: string) {
     if (timer.current) clearTimeout(timer.current);
@@ -696,6 +699,7 @@ function SearchControl({ node, state, recents }: { node: SearchNode; state: Row;
   return (
     <div role="search" data-slot="search-node" className="flex min-w-0 flex-col gap-2">
       <Input
+        ref={field}
         type="search"
         value={text}
         aria-label={node.label ?? i18n._({ id: "ui.Search", message: "Search" })}

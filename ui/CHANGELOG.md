@@ -1,3 +1,8 @@
+## [ui-v0.5.781] - 2026-11-28
+
+- Shelf rows scroll sideways only: they no longer move up and down under a finger or trackpad.
+- `search` node: `autofocus` puts the cursor in the field when the page opens.
+
 ## [ui-v0.5.780] - 2026-11-28
 
 - Phone Now Playing: the cover is a whole square (no cropped top), centred under room for a Back button; the wash fills the screen down to the bottom edge (room kept for the phone nav).

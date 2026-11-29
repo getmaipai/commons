@@ -1,3 +1,7 @@
+## [spec-v0.1.500] - 2026-11-28
+
+- `search.autofocus`, matching ui 0.5.781.
+
 ## [spec-v0.1.499] - 2026-11-28
 
 - `player.details_placement` (`below` or `side`), matching ui 0.5.779.

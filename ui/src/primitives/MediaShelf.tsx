@@ -376,7 +376,7 @@ export function MediaShelf<T>({
       className={cn(
         layout === "grid"
           ? ["grid min-w-0 list-none gap-3 p-1.5", gridColumns]
-          : ["flex min-w-0 list-none snap-x snap-mandatory gap-3 overflow-x-auto p-1.5", proTiles && "gap-3", bleed && "-mr-4 pr-4", proTiles && "-mr-4 pr-4", "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"],
+          : ["flex min-w-0 list-none snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden p-1.5", proTiles && "gap-3", bleed && "-mr-4 pr-4", proTiles && "-mr-4 pr-4", "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"],
         FOCUS_RING,
       )}
     >

@@ -548,6 +548,8 @@ export const SearchNodeSchema = z.object({
   state: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40).optional(),
   label: z.string().min(1).max(40).optional(),
   placeholder: z.string().min(1).max(60).optional(),
+  /** Put the cursor in the field when the page opens (a page whose whole job is searching). */
+  autofocus: z.boolean().optional(),
   recents: PackageBindingSchema.optional(),
   item_key_field: z.string().optional(),
   item_label_field: z.string().optional(),

@@ -6384,6 +6384,10 @@
           "minLength": 1,
           "maxLength": 60
         },
+        "autofocus": {
+          "type": "boolean",
+          "description": "Put the cursor in the field when the page opens."
+        },
         "recents": {
           "$ref": "#/$defs/package_binding"
         },
