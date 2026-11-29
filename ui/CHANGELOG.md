@@ -1,3 +1,7 @@
+## [ui-v0.5.791] - 2026-11-29
+
+- Episode row: a part-played episode's pill says how much is left ("42m left") over a thicker progress bar; a status mark's badge may be text (a "?"); the progress ring eases between reports instead of jumping.
+
 ## [ui-v0.5.790] - 2026-11-29
 
 - Browser page: when the agent's action is held for approval, the page shows it in plain words with Approve and Refuse.

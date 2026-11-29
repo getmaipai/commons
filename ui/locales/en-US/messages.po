@@ -543,6 +543,11 @@ msgid "ui.{summary} Takes {eta}."
 msgstr "{summary} Takes {eta}."
 
 #. js-lingui-explicit-id
+#: src/primitives/EpisodeRow.tsx:61
+msgid "ui.{time} left"
+msgstr "{time} left"
+
+#. js-lingui-explicit-id
 #: src/elements/clip-compare.tsx:67
 msgid "ui.{time} of {total}"
 msgstr "{time} of {total}"
@@ -4413,7 +4418,7 @@ msgid "ui.More actions for {name}"
 msgstr "More actions for {name}"
 
 #. js-lingui-explicit-id
-#: src/primitives/EpisodeRow.tsx:77
+#: src/primitives/EpisodeRow.tsx:78
 #: src/primitives/MusicBlocks.tsx:229
 msgid "ui.More actions for {title}"
 msgstr "More actions for {title}"
@@ -5571,7 +5576,7 @@ msgstr "Paste the new value"
 #: src/elements/track-studio-compare-bar.tsx:62
 #: src/elements/track-studio.tsx:525
 #: src/elements/track-studio.tsx:525
-#: src/primitives/EpisodeRow.tsx:69
+#: src/primitives/EpisodeRow.tsx:70
 #: src/primitives/Player.tsx:170
 #: src/schema/NodeRenderer.tsx:1926
 msgid "ui.Pause"
@@ -5584,7 +5589,7 @@ msgid "ui.Pause {name}"
 msgstr "Pause {name}"
 
 #. js-lingui-explicit-id
-#: src/primitives/EpisodeRow.tsx:68
+#: src/primitives/EpisodeRow.tsx:69
 msgid "ui.Pause {title}"
 msgstr "Pause {title}"
 
@@ -5830,7 +5835,7 @@ msgid "ui.Play {title}"
 msgstr "Play {title}"
 
 #. js-lingui-explicit-id
-#: src/primitives/EpisodeRow.tsx:68
+#: src/primitives/EpisodeRow.tsx:69
 msgid "ui.Play {title}, {length}"
 msgstr "Play {title}, {length}"
 

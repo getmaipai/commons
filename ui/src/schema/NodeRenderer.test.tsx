@@ -422,7 +422,7 @@ describe("NodeRenderer > episode_list", () => {
       const { findByText, findByRole } = renderNode(node);
       await findByText("Fresh Start");
       await findByText("A conversation about beginnings.");
-      expect(await findByRole("button", { name: "Play Fresh Start, 2h 55m" })).toBeTruthy();
+      expect(await findByRole("button", { name: "Play Fresh Start, 2h 20m left" })).toBeTruthy();
     } finally { globalThis.fetch = original; }
   });
   test("groups consecutive episodes by year and skips absent group values", async () => {

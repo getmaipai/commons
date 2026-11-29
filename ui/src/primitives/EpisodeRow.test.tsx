@@ -11,7 +11,7 @@ describe("EpisodeRow", () => {
     const { container, getByText, getByRole } = render(<ul><EpisodeRow title="A long episode title" meta="10h ago" summary="Two line description" duration={10500} progress={0.4} onSelect={select} onPlay={play} actions={[{ label: "Save", icon: getIcon("bookmark"), onSelect: save }]} /></ul>);
     expect(getByText("A long episode title")).toBeTruthy();
     expect(getByText("Two line description").className).toContain("line-clamp-2");
-    fireEvent.click(getByRole("button", { name: "Play A long episode title, 2h 55m" }));
+    fireEvent.click(getByRole("button", { name: "Play A long episode title, 1h 45m left" }));
     expect(play).toHaveBeenCalledTimes(1); expect(select).not.toHaveBeenCalled();
     expect(container.querySelector('[data-slot="episode-row"] span[aria-hidden="true"]')).toBeTruthy();
     fireEvent.click(getByRole("button", { name: "More actions for A long episode title" }));
