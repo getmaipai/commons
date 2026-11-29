@@ -390,7 +390,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             {files.map((f) => (
               <li key={f.id} className="flex flex-wrap items-center gap-2">
                 <span className="min-w-0 flex-1 truncate">{f.untrusted_content.name}</span>
-                <span className="text-xs text-muted-foreground">{f.state === "ready" ? `${(f.bytes / 1048576).toFixed(1)} MB` : f.state === "downloading" ? i18n._({ id: "ui.Downloading...", message: "Downloading..." }) : f.reason}</span>
+                <span className="text-xs text-muted-foreground">{f.state === "ready" ? (f.bytes < 1048576 ? `${Math.max(1, Math.round(f.bytes / 1024))} KB` : `${(f.bytes / 1048576).toFixed(1)} MB`) : f.state === "downloading" ? i18n._({ id: "ui.Downloading...", message: "Downloading..." }) : f.reason}</span>
                 {f.state === "ready" && <Button size="sm" variant="outline" disabled={!mine || !!locked || !browser.saveDownload} title={mine ? undefined : i18n._({ id: "ui.Take over to save a file.", message: "Take over to save a file." })} onClick={() => void saveFile(f.id)}>{i18n._({ id: "ui.Save", message: "Save" })}</Button>}
               </li>
             ))}
