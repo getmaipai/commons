@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { keepPreviousData, useQuery, type UseQueryResult } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery, useQuery, type InfiniteData, type UseQueryResult } from "@tanstack/react-query";
 import { request } from "@/kit/http";
 import type { Binding } from "@/kit/schema/types";
 import {
@@ -57,4 +57,49 @@ export function useBinding<T>(binding: Binding, state: Record<string, unknown> =
       return request<T>(binding.path);
     },
   });
+}
+
+/** MEDIA-SCALE-01: how a long list asks for more. The data route answers `limit` rows at a time, each carrying a position (`cursor_field`); the next
+ * request sends the last row's position back as `param`. A page shorter than `page_size` is the end. */
+export interface PagingConfig { param?: string; cursor_field?: string; page_size?: number }
+
+/** A list binding that may be paged: the rows of every page loaded so far, in order, plus what the list needs to load the next. Without `paging` it is one request, as `useBinding`. */
+export function useListBinding<T extends Record<string, unknown>>(binding: Binding, state: Record<string, unknown> = {}, paging?: PagingConfig) {
+  if (binding.source === "host") {
+    throw new Error(`kit/schema: binding.source "host" has no interpreter support yet (bound path: ${binding.path})`);
+  }
+  const scope = useContext(PackageScopeContext);
+  const allowed = binding.source === "package" ? scope !== null : scope === null || underPluginApi(binding.path, scope.packageId);
+  const resolved = binding.source === "package" ? resolveParams(binding.params, state) : null;
+  const key = !allowed
+    ? ["schema-binding", "refused"]
+    : binding.source === "package" && scope
+      ? ["schema-binding", "package", scope.packageId, binding.path, resolved!.keyParams, resolved!.nonces]
+      : ["schema-binding", binding.path];
+  const param = paging?.param ?? "after";
+  const cursorField = paging?.cursor_field ?? "cursor";
+  const size = paging?.page_size ?? 50;
+  const query = useInfiniteQuery<unknown, Error, InfiniteData<unknown>, unknown[], string | null>({
+    queryKey: [...key, paging ? "paged" : "all", paging ? size : 0],
+    initialPageParam: null,
+    placeholderData: keepPreviousData,
+    queryFn: ({ pageParam }) => {
+      if (!allowed || (binding.source === "package" && !scope)) {
+        reportPageRejected();
+        throw new Error(packageBindingRefused());
+      }
+      if (binding.source === "package") {
+        const body = paging ? { ...(resolved!.body as Record<string, unknown>), limit: size, ...(pageParam ? { [param]: pageParam } : {}) } : resolved!.body;
+        return request<unknown>(`/api/plugins/${scope!.packageId}/data/${binding.path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      }
+      return request<unknown>(binding.path);
+    },
+    getNextPageParam: (last) => {
+      if (!paging || !Array.isArray(last) || last.length < size) return undefined;
+      const cursor = (last[last.length - 1] as Record<string, unknown> | undefined)?.[cursorField];
+      return typeof cursor === "string" && cursor !== "" ? cursor : undefined;
+    },
+  });
+  const data = query.data ? (query.data.pages.flatMap((page) => (Array.isArray(page) ? page : page === undefined || page === null ? [] : [page])) as T[]) : undefined;
+  return { data, isError: query.isError, isFetching: query.isFetching, refetch: query.refetch, fetchNextPage: query.fetchNextPage, hasNextPage: query.hasNextPage, isFetchingNextPage: query.isFetchingNextPage };
 }

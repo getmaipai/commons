@@ -6576,6 +6576,16 @@
             "$ref": "#/$defs/action"
           }
         },
+        "paging": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "MEDIA-SCALE-01: a long list asks for `page_size` rows at a time and loads the next page as the person nears the end. Each row carries its position in `cursor_field`; the request sends the last row's position back as `param`, with `limit`. A page shorter than `page_size` is the end.",
+          "properties": {
+            "param": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 40, "default": "after" },
+            "cursor_field": { "type": "string", "minLength": 1, "maxLength": 40, "default": "cursor" },
+            "page_size": { "type": "integer", "minimum": 10, "maximum": 200, "default": 50 }
+          }
+        },
         "group_field": {
           "type": "string",
           "minLength": 1,

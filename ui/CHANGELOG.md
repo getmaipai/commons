@@ -1,3 +1,7 @@
+## [ui-v0.5.784] - 2026-11-28
+
+- `episode_list` `paging`: the list asks for a page at a time, sends the last row's position back, and loads the next page as the end nears the screen (`useListBinding`). Lists without `paging` are unchanged.
+
 ## [ui-v0.5.783] - 2026-11-28
 
 - Phone Now Playing: the audio Player marks `<html data-immersive-player>` while the immersive look is up, and the kit stylesheet hides the app header and section tabs and drops the page padding then (it was a Home stylesheet rule).

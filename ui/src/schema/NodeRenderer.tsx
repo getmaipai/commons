@@ -56,7 +56,7 @@ import { PackageScopeContext, PageSidebarContext, PageStateContext, resolveParam
 import { MediaHostContext, type CastTarget, type MediaHost } from "@/kit/schema/mediaHost";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
 import type { Action } from "@/kit/schema/types";
-import { useBinding } from "@/kit/schema/binding";
+import { useBinding, useListBinding } from "@/kit/schema/binding";
 import { useDispatchAction } from "@/kit/schema/actions";
 import { ConfirmDialog } from "@/kit/schema/ConfirmDialog";
 import { ReorderFailure, type ReorderConfig } from "@/kit/primitives/reorder";
@@ -1618,9 +1618,19 @@ function parseMarks(value: unknown): EpisodeMark[] {
 }
 
 function EpisodeListNodeView({ node, state }: { node: EpisodeListNode; state: Row }) {
-  const query = useBinding<Row[]>(node.bind, state);
+  const query = useListBinding<Row>(node.bind, state, node.paging);
   const { dispatch } = useDispatchAction();
-  const rows = Array.isArray(query.data) ? query.data : query.data ? [query.data] : [];
+  const rows = query.data ?? [];
+  // MEDIA-SCALE-01: the next page loads when the end of the list nears the screen (never on a list without `paging`).
+  const more = useRef<HTMLDivElement>(null);
+  const { hasNextPage, isFetchingNextPage, fetchNextPage } = query;
+  useEffect(() => {
+    const target = more.current;
+    if (!node.paging || !hasNextPage || isFetchingNextPage || !target || typeof IntersectionObserver === "undefined") return;
+    const watcher = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) void fetchNextPage(); }, { rootMargin: "800px 0px" });
+    watcher.observe(target);
+    return () => watcher.disconnect();
+  }, [node.paging, hasNextPage, isFetchingNextPage, fetchNextPage, rows.length]);
   const collapsed = collapseLocked(rows, (row) => readField(row, node.locked_field ?? "locked") === true, (row) => readField(row, node.making_field ?? "making") === true);
   const openRows = collapsed.open;
   const host = useContext(MediaHostContext);
@@ -1637,6 +1647,7 @@ function EpisodeListNodeView({ node, state }: { node: EpisodeListNode; state: Ro
         return { title, meta: String(readField(row, node.item_meta_field) ?? ""), summary: String(readField(row, node.item_summary_field) ?? ""), art: localPicture(readField(row, node.item_media_field)) ?? undefined, duration: typeof rawDuration === "number" ? rawDuration : undefined, progress: node.item_progress_field ? Number(readField(row, node.item_progress_field) ?? 0) : 0, badge: node.item_badge_field && readField(row, node.item_badge_field) ? <Badge variant="secondary">{String(readField(row, node.item_badge_field))}</Badge> : undefined, marks: node.item_marks_field ? parseMarks(readField(row, node.item_marks_field)) : undefined, onMark: node.on_mark || host?.markTap ? (id) => { if (host?.markTap?.(id, row)) return; const action = node.on_mark?.[id]; if (action) dispatch(action, [row]); } : undefined, density: node.density ?? "roomy", onSelect: node.on_select ? () => dispatch(node.on_select!, [row]) : undefined, onPlay: node.on_play ? () => dispatch(node.on_play!, [row]) : undefined, playing: (() => { const id = playId(row); return !!id && !!host?.playback?.isPlaying(id); })(), onPause: () => { const id = playId(row); if (id) host?.playback?.pause(id); }, actions };
       }} />
       {collapsed.hasLocked ? <LockTile shape="row" making={collapsed.making} /> : null}
+      {node.paging && hasNextPage ? <div ref={more} data-slot="list-more" aria-hidden="true" className="h-px w-full" /> : null}
     </>}
   </AsyncState>;
 }

@@ -1,3 +1,7 @@
+## [spec-v0.1.501] - 2026-11-28
+
+- `episode_list.paging` (`param`, `cursor_field`, `page_size`), matching ui 0.5.784.
+
 ## [spec-v0.1.500] - 2026-11-28
 
 - `search.autofocus`, matching ui 0.5.781.
