@@ -33,7 +33,7 @@ export interface StackBrowserPageProps {
   pollMs?: number;
   /** A sentence from a gate that forbids changes; every control is disabled and the sentence shown. */
   locked?: string | null;
-  /** Where a brand-new session goes first, so the picture is a real page and not a white `about:blank`. Sent once per session, only while the person is in control. */
+  /** Where a brand-new session goes first, so the picture is a real page and not a white `about:blank`. Sent once per session, only while the person is in control; with it set, a session this page starts is handed to the person at once (the Stack starts every session with the agent in control). */
   startAddress?: string;
 }
 
@@ -112,7 +112,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       {!session ? (
         <Card className="flex flex-col items-start gap-3 p-6">
           <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.No browser session is open. Start one to watch a page or sign in to a site yourself.", message: "No browser session is open. Start one to watch a page or sign in to a site yourself." })}</p>
-          <Button disabled={busy || !!locked} onClick={() => void act(async () => { await browser.create({ id: newId() }); })}>{i18n._({ id: "ui.Start a browser session", message: "Start a browser session" })}</Button>
+          <Button disabled={busy || !!locked} onClick={() => void act(async () => { const made = await browser.create({ id: newId() }); if (startAddress) await browser.handoff(made.id, "A person started this session."); })}>{i18n._({ id: "ui.Start a browser session", message: "Start a browser session" })}</Button>
         </Card>
       ) : (
         <Card className="flex flex-col gap-3 p-4">

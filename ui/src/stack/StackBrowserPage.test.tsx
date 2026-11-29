@@ -102,4 +102,12 @@ describe("Browser page", () => {
     await click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByRole("button", { name: "Start a browser session" })).toBeTruthy();
   });
+
+  test("with a start address, Start hands the new session to the person so the address bar works at once", async () => {
+    const client = createFakeStackClient();
+    render(<StackBrowserPage client={client} pollMs={0} startAddress="https://start.example/" />);
+    await click(await screen.findByRole("button", { name: "Start a browser session" }));
+    expect(await screen.findByText("You are in control")).toBeTruthy();
+    expect(client.calls.some((call) => call.method === "browser.handoff")).toBe(true);
+  });
 });
