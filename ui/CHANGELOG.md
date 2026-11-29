@@ -1,3 +1,7 @@
+## [ui-v0.5.815] - 2026-11-29
+
+- Episode row marks: the icon of a busy mark (the broom while a scan runs) also pulses, so a started scan is seen at once.
+
 ## [ui-v0.5.813] - 2026-11-29
 
 - Hosted browser page: a download under 1 MB shows its size in KB, not "0.0 MB".

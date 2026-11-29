@@ -22,7 +22,7 @@ export function EpisodeMarks({ marks, onMark, className }: { marks: readonly Epi
       const Glyph = getIcon(mark.icon);
       const tap = onMark ? (event: { stopPropagation(): void }) => { event.stopPropagation(); onMark(mark.id); } : undefined;
       const glyph = <span className="relative inline-flex size-6 items-center justify-center">
-        <Glyph aria-hidden="true" className={cn("size-4", markTone(mark.tone))} />
+        <Glyph aria-hidden="true" className={cn("size-4", markTone(mark.tone), mark.busy && "motion-safe:animate-pulse")} />
         {mark.busy && typeof mark.progress === "number" ? (
           <svg aria-hidden="true" data-slot="episode-mark-progress" viewBox="0 0 24 24" className="absolute inset-0 -rotate-90 text-primary">
             <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2" />
