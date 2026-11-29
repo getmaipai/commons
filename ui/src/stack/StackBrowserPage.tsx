@@ -87,6 +87,13 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
 
   const act = async (work: () => Promise<unknown>) => { setBusy(true); try { await work(); await refresh(); } catch (cause) { fail(cause); } finally { setBusy(false); } };
   if (!browser) return <NoticeLine notice={{ kind: "error", text: i18n._({ id: "ui.The browser is not available in this app yet.", message: "The browser is not available in this app yet." }) }} />;
+  // The first list failed: say why, with a retry, instead of a grey box that never ends.
+  if (sessions === null && notice) return (
+    <div className="flex flex-col items-start gap-3">
+      <NoticeLine notice={notice} />
+      <Button variant="outline" onClick={() => { setNotice(null); void refresh().catch(fail); }}>{i18n._({ id: "ui.Try again", message: "Try again" })}</Button>
+    </div>
+  );
   if (sessions === null) return <Skeleton className="h-64 w-full" />;
 
   const controller = live?.controller ?? session?.controller ?? "agent";

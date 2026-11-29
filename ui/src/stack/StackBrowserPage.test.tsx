@@ -93,4 +93,13 @@ describe("Browser page", () => {
     await act(async () => { client.browser.push({ t: "state", controller: "person", address: "about:blank" }); });
     expect(client.browser.inputs.filter((input) => input.t === "nav")).toEqual([{ t: "nav", url: "https://start.example/" }]);
   });
+
+  test("when the first session list fails the page shows the sentence and Try again, not a skeleton", async () => {
+    const client = createFakeStackClient();
+    client.failNext("browser.list" as never, "The engine is not answering. Check that it is on.", "unavailable");
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    expect(await screen.findByText(/engine is not answering/)).toBeTruthy();
+    await click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByRole("button", { name: "Start a browser session" })).toBeTruthy();
+  });
 });

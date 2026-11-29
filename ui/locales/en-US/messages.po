@@ -988,7 +988,7 @@ msgid "ui.Adding a picture is not available on this screen."
 msgstr "Adding a picture is not available on this screen."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:131
+#: src/stack/StackBrowserPage.tsx:138
 msgid "ui.Address"
 msgstr "Address"
 
@@ -1179,7 +1179,7 @@ msgid "ui.Applying"
 msgstr "Applying"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:125
+#: src/stack/StackBrowserPage.tsx:132
 msgid "ui.Approve"
 msgstr "Approve"
 
@@ -1844,7 +1844,7 @@ msgid "ui.Close reader"
 msgstr "Close reader"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:119
+#: src/stack/StackBrowserPage.tsx:126
 msgid "ui.Close session"
 msgstr "Close session"
 
@@ -2022,7 +2022,7 @@ msgid "ui.Connecting"
 msgstr "Connecting"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:155
+#: src/stack/StackBrowserPage.tsx:162
 msgid "ui.Connecting to the browser..."
 msgstr "Connecting to the browser..."
 
@@ -3293,7 +3293,7 @@ msgid "ui.Gift"
 msgstr "Gift"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:117
+#: src/stack/StackBrowserPage.tsx:124
 msgid "ui.Give back to the agent"
 msgstr "Give back to the agent"
 
@@ -3306,7 +3306,7 @@ msgstr "Globe"
 #: src/schema/ClipFeedNodeView.tsx:24
 #: src/schema/ImageEditorNodeView.tsx:201
 #: src/schema/NodeRenderer.tsx:150
-#: src/stack/StackBrowserPage.tsx:132
+#: src/stack/StackBrowserPage.tsx:139
 msgid "ui.Go"
 msgstr "Go"
 
@@ -4669,7 +4669,7 @@ msgid "ui.Needs you"
 msgstr "Needs you"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:114
+#: src/stack/StackBrowserPage.tsx:121
 msgid "ui.Needs you on {sites}"
 msgstr "Needs you on {sites}"
 
@@ -4819,7 +4819,7 @@ msgid "ui.No artifacts yet"
 msgstr "No artifacts yet"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:107
+#: src/stack/StackBrowserPage.tsx:114
 msgid "ui.No browser session is open. Start one to watch a page or sign in to a site yourself."
 msgstr "No browser session is open. Start one to watch a page or sign in to a site yourself."
 
@@ -6224,7 +6224,7 @@ msgstr "Recommended: {model}"
 
 #. js-lingui-explicit-id
 #: src/elements/connection-state.tsx:51
-#: src/stack/StackBrowserPage.tsx:159
+#: src/stack/StackBrowserPage.tsx:166
 msgid "ui.Reconnect"
 msgstr "Reconnect"
 
@@ -6277,7 +6277,7 @@ msgid "ui.Refresh"
 msgstr "Refresh"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:126
+#: src/stack/StackBrowserPage.tsx:133
 msgid "ui.Refuse"
 msgstr "Refuse"
 
@@ -7567,7 +7567,7 @@ msgid "ui.Star"
 msgstr "Star"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:108
+#: src/stack/StackBrowserPage.tsx:115
 msgid "ui.Start a browser session"
 msgstr "Start a browser session"
 
@@ -7838,7 +7838,7 @@ msgid "ui.Table of contents"
 msgstr "Table of contents"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:118
+#: src/stack/StackBrowserPage.tsx:125
 msgid "ui.Take over"
 msgstr "Take over"
 
@@ -7978,12 +7978,12 @@ msgid "ui.That tool is not available right now."
 msgstr "That tool is not available right now."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:113
+#: src/stack/StackBrowserPage.tsx:120
 msgid "ui.The agent is in control"
 msgstr "The agent is in control"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:124
+#: src/stack/StackBrowserPage.tsx:131
 msgid "ui.The agent wants to {action}. Approve it?"
 msgstr "The agent wants to {action}. Approve it?"
 
@@ -8043,7 +8043,7 @@ msgid "ui.The file is deleted and cannot be brought back. You can add the style 
 msgstr "The file is deleted and cannot be brought back. You can add the style again from its source."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:138
+#: src/stack/StackBrowserPage.tsx:145
 msgid "ui.The hosted browser's page"
 msgstr "The hosted browser's page"
 
@@ -8063,7 +8063,7 @@ msgid "ui.The list holds {max} at most. Remove one to add another."
 msgstr "The list holds {max} at most. Remove one to add another."
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:158
+#: src/stack/StackBrowserPage.tsx:165
 msgid "ui.The live picture stopped. Check your connection, then reconnect."
 msgstr "The live picture stopped. Check your connection, then reconnect."
 
@@ -8546,6 +8546,7 @@ msgstr "Trim start of {label}"
 #: src/elements/music-track.tsx:35
 #: src/elements/video-player.tsx:118
 #: src/primitives/AsyncState.tsx:85
+#: src/stack/StackBrowserPage.tsx:94
 #: src/stack/StackModelsPage.tsx:233
 msgid "ui.Try again"
 msgstr "Try again"
@@ -9264,7 +9265,7 @@ msgid "ui.you"
 msgstr "you"
 
 #. js-lingui-explicit-id
-#: src/stack/StackBrowserPage.tsx:113
+#: src/stack/StackBrowserPage.tsx:120
 msgid "ui.You are in control"
 msgstr "You are in control"
 
