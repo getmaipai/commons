@@ -137,7 +137,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const loading = busy !== null || (live?.loading ?? false);
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2">
+    <div className="flex h-full min-h-0 flex-1 flex-col gap-2">
       {notice && <NoticeLine notice={notice} />}
       {locked && <NoticeLine notice={{ kind: "error", text: locked }} />}
       {!session ? (
