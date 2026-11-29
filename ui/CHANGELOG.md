@@ -1,3 +1,7 @@
+## [ui-v0.5.787] - 2026-11-28
+
+- Audio player: a long title wraps to two lines (three on a wide screen) instead of being cut off with an ellipsis.
+
 ## [ui-v0.5.786] - 2026-11-28
 
 - Audio player on a wide screen: the cover sits at the start of its column instead of floating in the middle.
