@@ -1,3 +1,7 @@
+## [ui-v0.5.792] - 2026-11-29
+
+- An app's own search box (`scope`) lists its groups exactly as the caller ranked them, with no separate "Top hit" row pulled out of the first group.
+
 ## [ui-v0.5.791] - 2026-11-29
 
 - Episode row: a part-played episode's pill says how much is left ("42m left") over a thicker progress bar; a status mark's badge may be text (a "?"); the progress ring eases between reports instead of jumping.

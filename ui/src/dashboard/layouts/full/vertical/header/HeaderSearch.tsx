@@ -341,7 +341,7 @@ const HeaderSearch = ({ remote, recents: recentsProp, onAsk: onAskProp, webSearc
         prefiltered
         size={size}
         variant="spotlight"
-        topHitLabel={commands[0] && commands[0].id !== ASK_ID && !onWebTab ? i18n._({ id: "ui.Top hit", message: "Top hit" }) : undefined}
+        topHitLabel={commands[0] && commands[0].id !== ASK_ID && !onWebTab && !scope ? i18n._({ id: "ui.Top hit", message: "Top hit" }) : undefined}
         commands={commands}
         query={query}
         activeId={activeId}
