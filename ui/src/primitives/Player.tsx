@@ -860,6 +860,13 @@ export function Player(props: PlayerProps) {
   const [artTint, setArtTint] = useState<string | null>(null);
   // A phone gets the immersive Now Playing look (light text on the art wash): the `dark` token scope is a class, so it follows the width in script.
   const [immersivePhone, setImmersivePhone] = useState(false);
+  // IMMERSIVE-01: while the phone Now Playing look is up the page says so on <html>, and tokens.css lets the app header step aside.
+  useEffect(() => {
+    if (!artTint || !immersivePhone || layout !== "audio") return;
+    const root = document.documentElement;
+    root.setAttribute("data-immersive-player", "");
+    return () => root.removeAttribute("data-immersive-player");
+  }, [artTint, immersivePhone, layout]);
   useEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
     const query = window.matchMedia("(max-width: 639px)");

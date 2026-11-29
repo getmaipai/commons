@@ -1,3 +1,7 @@
+## [ui-v0.5.783] - 2026-11-28
+
+- Phone Now Playing: the audio Player marks `<html data-immersive-player>` while the immersive look is up, and the kit stylesheet hides the app header and section tabs and drops the page padding then (it was a Home stylesheet rule).
+
 ## [ui-v0.5.782] - 2026-11-28
 
 - Episode rows skip drawing while off screen (`content-visibility`), so a show with hundreds of episodes lists them all and still scrolls smoothly.

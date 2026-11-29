@@ -3034,6 +3034,16 @@ html:has([data-slot="phone-nav"][data-floating]) { --phone-nav-offset: calc(5rem
 html[data-pro-look]:has([data-slot="phone-nav"][data-floating]) { --phone-nav-offset: calc(5.75rem + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 640px) { :root, html:has([data-slot="phone-nav"]), html[data-pro-look]:has([data-slot="phone-nav"][data-floating]) { --phone-nav-offset: 0px; } }
 html[data-pro-look] [data-slot="global-mini-player"] { bottom: var(--phone-nav-offset); }
+/* IMMERSIVE-01: the phone Now Playing screen (the audio Player marks <html data-immersive-player> while it is up) is the whole screen: the app header and
+ * section tabs step aside and the page's padding goes, so the cover and the wash reach the edges. The Player keeps its own room for the phone nav. */
+@media (max-width: 639.98px) {
+  html[data-immersive-player] [data-slot="rail-page-header"],
+  html[data-immersive-player] [data-slot="app-section-tabs"] { display: none; }
+  html[data-immersive-player] [data-slot="rail-body"],
+  html[data-immersive-player] [data-slot="rail-body"] > div,
+  html[data-immersive-player] [data-slot="package-app-frame"] > div,
+  html[data-immersive-player] [data-slot="schema-page-body"] { padding-top: 0; padding-bottom: 0; }
+}
 
 /* PRO-LOOK-PHONE-2: with no section open, the phone's settings column fills the screen (no blank box under the rows). */
 @media (max-width: 1023.98px) {
