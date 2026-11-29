@@ -1,3 +1,7 @@
+## [ui-v0.5.804] - 2026-11-29
+
+- Hosted browser page: the start page fits its frame (taller frame, content centred and scrollable), so nothing is cut off on a phone.
+
 ## [ui-v0.5.803] - 2026-11-29
 
 - Hosted browser page: the empty state is no longer a big sentence with a button. The browser frame (tab, address bar, page area) always shows, with a short start page that says what the browser is for. Type an address in the bar to start a session and open it; "Open a blank tab" starts one without an address.

@@ -151,7 +151,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       {notice && <NoticeLine notice={notice} />}
       {locked && <NoticeLine notice={{ kind: "error", text: locked }} />}
       {/* One window, like a browser: a tab strip, a toolbar with the address bar, and the page under it. */}
-      <div className="flex min-h-[20rem] flex-1 flex-col overflow-hidden rounded-xl border bg-card">
+      <div className="flex min-h-[30rem] flex-1 flex-col overflow-hidden rounded-xl border bg-card">
         <div className="flex h-10 shrink-0 items-end gap-2 bg-muted px-2 pt-1.5">
           <div className="flex h-8.5 min-w-0 max-w-64 items-center gap-2 rounded-t-lg bg-card px-3 text-sm">
             {loading ? <SpinIcon aria-hidden="true" className="size-3.5 shrink-0 animate-spin text-muted-foreground" /> : <GlobeIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
@@ -229,7 +229,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
               )}
             </>
           ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 overflow-auto p-6 text-center">
+            <div className="absolute inset-0 flex flex-col items-center overflow-auto p-6 text-center"><div className="m-auto flex flex-col items-center gap-5">
               {busy === "start" ? <SpinIcon aria-hidden="true" className="size-8 animate-spin text-muted-foreground" /> : <GlobeIcon aria-hidden="true" className="size-8 text-muted-foreground" />}
               <div className="flex max-w-md flex-col gap-1">
                 <h2 className="text-base font-medium">{busy === "start" ? i18n._({ id: "ui.Starting the browser...", message: "Starting the browser..." }) : i18n._({ id: "ui.A browser that runs on this computer", message: "A browser that runs on this computer" })}</h2>
@@ -245,6 +245,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
               <Button variant="outline" disabled={busy !== null || !!locked} onClick={() => open(null)}>
                 {i18n._({ id: "ui.Open a blank tab", message: "Open a blank tab" })}
               </Button>
+              </div>
             </div>
           )}
         </div>
