@@ -1,3 +1,7 @@
+## [ui-v0.5.789] - 2026-11-29
+
+- Browser page: the controls wrap on a phone instead of running off the side.
+
 ## [ui-v0.5.788] - 2026-11-29
 
 - Stack: the Browser page (`StackBrowserPage`) and an optional `browser` client on `StackClient`: watch the Stack's hosted browser, take over to sign in or click, give it back to the agent, close the session.

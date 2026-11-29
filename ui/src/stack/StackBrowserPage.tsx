@@ -86,7 +86,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null }: Stack
           <div className="flex flex-wrap items-center gap-2">
             <Pill tone={mine ? "primary" : "muted"}>{mine ? i18n._({ id: "ui.You are in control", message: "You are in control" }) : i18n._({ id: "ui.The agent is in control", message: "The agent is in control" })}</Pill>
             {session.resting_hosts.length > 0 && <Pill tone="warn">{i18n._({ id: "ui.Needs you on {sites}", message: "Needs you on {sites}", values: { sites: session.resting_hosts.join(", ") } })}</Pill>}
-            <div className="ml-auto flex gap-2">
+            <div className="ml-auto flex flex-wrap gap-2">
               {mine
                 ? <Button variant="outline" disabled={busy || !!locked} onClick={() => void act(() => browser.resume(session.id))}>{i18n._({ id: "ui.Give back to the agent", message: "Give back to the agent" })}</Button>
                 : <Button disabled={busy || !!locked} onClick={() => void act(() => browser.handoff(session.id, "A person took over."))}>{i18n._({ id: "ui.Take over", message: "Take over" })}</Button>}
