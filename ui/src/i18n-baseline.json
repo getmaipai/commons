@@ -103,6 +103,7 @@
   "primitives/WizardCenteredShowcase.tsx": 9,
   "search/SearchResultGroups.tsx": 4,
   "settings/PhraseListFieldShowcase.tsx": 4,
+  "stack/fakeConnections.ts": 8,
   "stack/fakeStackClient.ts": 10,
   "stack/fakeStackData.ts": 11,
   "status.ts": 10,

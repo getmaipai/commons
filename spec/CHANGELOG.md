@@ -1,3 +1,7 @@
+## [spec-v0.1.504] - 2026-11-29
+
+- `stack/screens.json`: the `connections` screen now has kit `StackConnectionsPage` (matching ui 0.5.810) and a question that mentions proxy routes.
+
 ## [spec-v0.1.503] - 2026-11-29
 
 - `stack/screens.json`: the `browser` screen is labelled "Hosted browser" (the Stack has capabilities, not apps), matching ui 0.5.790.

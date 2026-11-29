@@ -149,7 +149,52 @@ export interface StackLorasClient {
   previewUrl?(id: string): string | null;
 }
 
+/** CONN-UI-01. One proxy route as `GET /stack/v1/egress/routes` sends it. The login is never returned, only `has_login`. */
+export interface StackEgressRoute { id: string; name: string; kind: "http"; url: string; has_login: boolean; exit_hint: string; paused: boolean; status_url: string | null; has_status_key: boolean; state: string; state_since: string | null }
+export type StackEgressMatch = { kind: "default" } | { kind: "purpose"; purpose: string } | { kind: "host"; pattern: string };
+export interface StackEgressRule { match: StackEgressMatch; route: string; strict: boolean }
+export interface StackEgressPurpose { id: string; label: string; routable: boolean }
+export interface StackEgressCheck { id: string; label: string; ok: boolean; warning?: string; message: string; ms?: number }
+export interface StackEgressRouteBody { name: string; url: string; exit_hint?: string; status_url?: string | null; /** Omit to keep a saved login. */ login?: { username: string; password: string } | null }
+/** The routes, rules and dry run of `StackNetworkRoutes`. Every method is one `/stack/v1/egress/*` call. */
+export interface StackEgressClient {
+  routes(): Promise<{ routes: StackEgressRoute[] }>;
+  rules(): Promise<{ rules: StackEgressRule[] }>;
+  purposes(): Promise<{ purposes: StackEgressPurpose[] }>;
+  createRoute(body: StackEgressRouteBody): Promise<StackEgressRoute>;
+  updateRoute(id: string, body: Partial<StackEgressRouteBody>): Promise<StackEgressRoute>;
+  deleteRoute(id: string): Promise<{ ok: true }>;
+  pauseRoute(id: string): Promise<StackEgressRoute>;
+  resumeRoute(id: string): Promise<StackEgressRoute>;
+  testRoute(id: string): Promise<{ route: string; checks: StackEgressCheck[] }>;
+  putRule(body: StackEgressRule): Promise<{ rule: StackEgressRule }>;
+  /** `match` is `default`, `purpose:<id>` or `host:<pattern>`. */
+  deleteRule(match: string): Promise<{ rules: StackEgressRule[] }>;
+  /** A dry run: which route a call would use. Sends nothing. */
+  resolve(query: { purpose: string; egress?: string; host?: string }): Promise<{ route: string; rule: "call" | "host" | "purpose" | "default"; state: string }>;
+}
+
+/** CONN-UI-02. One record of `GET /stack/v1/connections`: a paired Home or a custom MCP server. A secret is never returned. */
+export interface StackConnectionRecord {
+  id: string; kind: "home" | "mcp"; name: string; reach: "this_computer" | "home_network" | "tailscale" | "command" | "url";
+  state: "connected" | "not_seen_lately" | "paused" | "not_tested"; last_seen_at?: string | null; last_used_at?: string | null; paired_at?: string | null; key_fingerprint?: string | null;
+  endpoint?: { type: "command"; command: string; args?: string[] } | { type: "url"; url: string }; tools?: Array<{ name: string; description?: string }>;
+}
+export interface StackConnectionsClient {
+  list(): Promise<{ connections: StackConnectionRecord[] }>;
+  addMcp(body: { name: string; endpoint: NonNullable<StackConnectionRecord["endpoint"]> }): Promise<StackConnectionRecord>;
+  pause(id: string): Promise<StackConnectionRecord>;
+  resume(id: string): Promise<StackConnectionRecord>;
+  remove(id: string): Promise<{ ok: true }>;
+  /** Says plainly when testing is not available yet. */
+  test(id: string): Promise<{ ok: boolean; available: boolean; message: string }>;
+}
+
 export interface StackClient {
+  /** Optional proxy routes, rules and dry run for `StackNetworkRoutes` and `StackConnectionsPage`. */
+  egress?: StackEgressClient;
+  /** Optional paired Homes and MCP servers for `StackConnectionsPage`. */
+  connections?: StackConnectionsClient;
   /** Optional drive management routes. Hosts without them keep the existing page unchanged. */
   drives?: StackDrivesClient;
   /** Optional model-licence card. Hosts without it keep the existing page unchanged. */

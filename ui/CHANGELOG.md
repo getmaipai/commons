@@ -1,3 +1,7 @@
+## [ui-v0.5.810] - 2026-11-29
+
+- New `StackConnectionsPage` (paired Homes, MCP servers, network routes, and host extra sections) and `StackNetworkRoutes` (proxy routes, rules, dry run), over new optional `StackClient.connections` and `StackClient.egress`; the fake client carries both. The route login is write-only.
+
 ## [ui-v0.5.804] - 2026-11-29
 
 - Hosted browser page: the start page fits its frame (taller frame, content centred and scrollable), so nothing is cut off on a phone.

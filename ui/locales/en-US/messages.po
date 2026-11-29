@@ -487,6 +487,11 @@ msgid "ui.{releaseLabel}: {words}"
 msgstr "{releaseLabel}: {words}"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:135
+msgid "ui.{route}, chosen by the {rule} rule. State: {state}."
+msgstr "{route}, chosen by the {rule} rule. State: {state}."
+
+#. js-lingui-explicit-id
 #: src/elements/background-inbox.tsx:67
 msgid "ui.{running} in flight"
 msgstr "{running} in flight"
@@ -687,6 +692,11 @@ msgid "ui.A {site} key is saved."
 msgstr "A {site} key is saved."
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:67
+msgid "ui.A command"
+msgstr "A command"
+
+#. js-lingui-explicit-id
 #: src/elements/track-studio-edit.ts:61
 msgid "ui.A film can be {seconds} seconds long. Shorten a piece to add more."
 msgstr "A film can be {seconds} seconds long. Shorten a piece to add more."
@@ -707,9 +717,19 @@ msgid "ui.A film can have {count} voices. Delete one to add another."
 msgstr "A film can have {count} voices. Delete one to add another."
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:127
+msgid "ui.A Home pairs itself when it is installed. Pausing one makes the Stack refuse its requests until you resume it."
+msgstr "A Home pairs itself when it is installed. Pausing one makes the Stack refuse its requests until you resume it."
+
+#. js-lingui-explicit-id
 #: src/elements/track-studio.tsx:734
 msgid "ui.A lead clears the crossfade; a crossfade clears the lead. The preview plays in step; the export applies the lead."
 msgstr "A lead clears the crossfade; a crossfade clears the lead. The preview plays in step; the export applies the lead."
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:61
+msgid "ui.A login is already saved. Leave these fields empty to keep it."
+msgstr "A login is already saved. Leave these fields empty to keep it."
 
 #. js-lingui-explicit-id
 #: src/elements/song-style.tsx:55
@@ -725,6 +745,11 @@ msgstr "a model"
 #: src/settings/SettingsShowcase.tsx:37
 msgid "ui.A number of words to aim for."
 msgstr "A number of words to aim for."
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:147
+msgid "ui.A route is an HTTP proxy someone else runs. The Stack does not start the proxy or its tunnel."
+msgstr "A route is an HTTP proxy someone else runs. The Stack does not start the proxy or its tunnel."
 
 #. js-lingui-explicit-id
 #: src/elements/project-settings.tsx:66
@@ -897,6 +922,12 @@ msgid "ui.Add a reference picture"
 msgstr "Add a reference picture"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:51
+#: src/stack/StackNetworkRoutes.tsx:149
+msgid "ui.Add a route"
+msgstr "Add a route"
+
+#. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:87
 msgid "ui.Add a style"
 msgstr "Add a style"
@@ -905,6 +936,12 @@ msgstr "Add a style"
 #: src/elements/track-studio.tsx:413
 msgid "ui.Add a voice"
 msgstr "Add a voice"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:61
+#: src/stack/StackConnectionsPage.tsx:133
+msgid "ui.Add an MCP server"
+msgstr "Add an MCP server"
 
 #. js-lingui-explicit-id
 #: src/elements/composer.tsx:434
@@ -923,6 +960,16 @@ msgid "ui.Add files"
 msgstr "Add files"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:187
+msgid "ui.Add host"
+msgstr "Add host"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:185
+msgid "ui.Add host rule"
+msgstr "Add host rule"
+
+#. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:63
 msgid "ui.Add location"
 msgstr "Add location"
@@ -936,6 +983,11 @@ msgstr "Add model"
 #: src/elements/track-studio.tsx:414
 msgid "ui.Add music"
 msgstr "Add music"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:75
+msgid "ui.Add server"
+msgstr "Add server"
 
 #. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:64
@@ -989,6 +1041,7 @@ msgstr "Adding a picture is not available on this screen."
 
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:220
+#: src/stack/StackConnectionsPage.tsx:70
 msgid "ui.Address"
 msgstr "Address"
 
@@ -1129,6 +1182,11 @@ msgstr "Always allow"
 #: src/elements/tool-fallback.aui.tsx:329
 msgid "ui.Always deny"
 msgstr "Always deny"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:68
+msgid "ui.An address"
+msgstr "An address"
 
 #. js-lingui-explicit-id
 #: src/elements/video-player.tsx:122
@@ -1493,6 +1551,12 @@ msgid "ui.Call {name}"
 msgstr "Call {name}"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:197
+#: src/stack/StackNetworkRoutes.tsx:197
+msgid "ui.Call route (optional)"
+msgstr "Call route (optional)"
+
+#. js-lingui-explicit-id
 #: src/elements/project-mark.tsx:96
 msgid "ui.Camera"
 msgstr "Camera"
@@ -1525,6 +1589,8 @@ msgstr "Can view"
 #: src/settings/SettingRow.tsx:376
 #: src/stack/StackAddModel.tsx:73
 #: src/stack/StackBrowserPage.tsx:286
+#: src/stack/StackConnectionsPage.tsx:74
+#: src/stack/StackConnectionsPage.tsx:149
 #: src/stack/StackDrives.tsx:91
 #: src/stack/StackFreeSpace.tsx:110
 #: src/stack/StackLoraAdd.tsx:64
@@ -1533,6 +1599,8 @@ msgstr "Can view"
 #: src/stack/StackLoraDialogs.tsx:102
 #: src/stack/StackLoraDialogs.tsx:126
 #: src/stack/StackMoveDialog.tsx:57
+#: src/stack/StackNetworkRoutes.tsx:69
+#: src/stack/StackNetworkRoutes.tsx:84
 msgid "ui.Cancel"
 msgstr "Cancel"
 
@@ -1669,7 +1737,13 @@ msgid "ui.Chats"
 msgstr "Chats"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:194
+msgid "ui.Check which route a call would use without sending a request."
+msgstr "Check which route a call would use without sending a request."
+
+#. js-lingui-explicit-id
 #: src/elements/adult-lock.tsx:377
+#: src/stack/StackNetworkRoutes.tsx:199
 msgid "ui.Checking"
 msgstr "Checking"
 
@@ -1916,6 +1990,11 @@ msgid "ui.Comfortable humidity"
 msgstr "Comfortable humidity"
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:70
+msgid "ui.Command"
+msgstr "Command"
+
+#. js-lingui-explicit-id
 #: src/dashboard/components/ui/command.tsx:38
 msgid "ui.Command Palette"
 msgstr "Command Palette"
@@ -2024,6 +2103,7 @@ msgid "ui.Confirm {label}"
 msgstr "Confirm {label}"
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:29
 #: src/stack/StackFeatureLocation.tsx:42
 msgid "ui.Connected"
 msgstr "Connected"
@@ -2052,6 +2132,11 @@ msgstr "Connection lost. The run kept going on the server."
 #: src/stack/StackBrowserPage.tsx:231
 msgid "ui.Connection: {name}"
 msgstr "Connection: {name}"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:110
+msgid "ui.Connections"
+msgstr "Connections"
 
 #. js-lingui-explicit-id
 #: src/primitives/articleReader.tsx:96
@@ -2365,6 +2450,7 @@ msgstr "Declined"
 #. js-lingui-explicit-id
 #: src/elements/project-settings.tsx:78
 #: src/primitives/ReadingSettings.tsx:57
+#: src/stack/StackNetworkRoutes.tsx:181
 msgid "ui.Default"
 msgstr "Default"
 
@@ -2391,8 +2477,14 @@ msgstr "degrees Fahrenheit"
 #. js-lingui-explicit-id
 #: src/elements/thread-list.aui.tsx:188
 #: src/elements/thread-list.aui.tsx:1386
+#: src/stack/StackNetworkRoutes.tsx:169
 msgid "ui.Delete"
 msgstr "Delete"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:80
+msgid "ui.Delete {route}?"
+msgstr "Delete {route}?"
 
 #. js-lingui-explicit-id
 #: src/stack/StackLorasPage.tsx:118
@@ -2421,6 +2513,11 @@ msgstr "Delete piece"
 #: src/elements/project-settings.tsx:73
 msgid "ui.Delete project"
 msgstr "Delete project"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:85
+msgid "ui.Delete route"
+msgstr "Delete route"
 
 #. js-lingui-explicit-id
 #: src/elements/project-home-page.tsx:27
@@ -2526,6 +2623,7 @@ msgstr "Dip to white"
 
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:177
+#: src/stack/StackNetworkRoutes.tsx:92
 msgid "ui.Direct"
 msgstr "Direct"
 
@@ -2625,6 +2723,11 @@ msgstr "Done"
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:69
 msgid "ui.down"
 msgstr "down"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:28
+msgid "ui.Down"
+msgstr "Down"
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1091
@@ -2794,6 +2897,7 @@ msgstr "Earlier in {label}"
 #: src/elements/track-studio.tsx:409
 #: src/elements/track-studio.tsx:499
 #: src/stack/StackLoraRow.tsx:68
+#: src/stack/StackNetworkRoutes.tsx:168
 msgid "ui.Edit"
 msgstr "Edit"
 
@@ -2833,6 +2937,11 @@ msgstr "Edit picture: {title}"
 #: src/elements/thread-list.aui.tsx:195
 msgid "ui.Edit project"
 msgstr "Edit project"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:51
+msgid "ui.Edit route"
+msgstr "Edit route"
 
 #. js-lingui-explicit-id
 #: src/elements/song-style.tsx:67
@@ -2896,6 +3005,11 @@ msgstr "Enter a number at least {min}."
 #: src/elements/elicitation-form.tsx:106
 msgid "ui.Enter a number no greater than {max}."
 msgstr "Enter a number no greater than {max}."
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:41
+msgid "ui.Enter a proxy address that starts with http:// or https://. SOCKS proxies are not supported yet; use the proxy's HTTP port (8888 on gluetun)."
+msgstr "Enter a proxy address that starts with http:// or https://. SOCKS proxies are not supported yet; use the proxy's HTTP port (8888 on gluetun)."
 
 #. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:104
@@ -2965,6 +3079,16 @@ msgstr "Esc"
 #: src/elements/share-dialog.tsx:128
 msgid "ui.Everyone in the home"
 msgstr "Everyone in the home"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:185
+msgid "ui.example.com or *.example.com"
+msgstr "example.com or *.example.com"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:63
+msgid "ui.Exit hint"
+msgstr "Exit hint"
 
 #. js-lingui-explicit-id
 #: src/elements/mermaid-diagram.tsx:170
@@ -3505,6 +3629,16 @@ msgid "ui.Home"
 msgstr "Home"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:198
+msgid "ui.Host (optional)"
+msgstr "Host (optional)"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:183
+msgid "ui.Host rule removed."
+msgstr "Host rule removed."
+
+#. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:42
 msgid "ui.Hourly Forecast"
 msgstr "Hourly Forecast"
@@ -3529,6 +3663,11 @@ msgstr "How loud the voice and music sit against the clip's own sound."
 #: src/settings/SettingsShowcase.tsx:35
 msgid "ui.How strictly web results are filtered."
 msgstr "How strictly web results are filtered."
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:66
+msgid "ui.How the Stack reaches it"
+msgstr "How the Stack reaches it"
 
 #. js-lingui-explicit-id
 #: src/stack/StackAddModel.tsx:53
@@ -3869,6 +4008,11 @@ msgid "ui.Last Quarter"
 msgstr "Last Quarter"
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:86
+msgid "ui.Last used {date}"
+msgstr "Last used {date}"
+
+#. js-lingui-explicit-id
 #: src/ui/media-tiles.tsx:80
 msgid "ui.Later in {label}"
 msgstr "Later in {label}"
@@ -4124,6 +4268,11 @@ msgid "ui.Log out"
 msgstr "Log out"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:162
+msgid "ui.Login saved"
+msgstr "Login saved"
+
+#. js-lingui-explicit-id
 #: src/elements/album.tsx:73
 #: src/elements/band.tsx:60
 #: src/settings/SettingsShellShowcase.tsx:23
@@ -4312,6 +4461,17 @@ msgstr "max"
 #: src/stack/stackWords.ts:13
 msgid "ui.Max"
 msgstr "Max"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:145
+msgid "ui.MCP server added."
+msgstr "MCP server added."
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:132
+#: src/stack/StackConnectionsPage.tsx:135
+msgid "ui.MCP servers"
+msgstr "MCP servers"
 
 #. js-lingui-explicit-id
 #: src/primitives/MediaGrid.tsx:35
@@ -4675,9 +4835,11 @@ msgid "ui.N (compass north)"
 msgstr "N"
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:65
 #: src/stack/StackDrives.tsx:86
 #: src/stack/StackLoraAdd.tsx:55
 #: src/stack/StackLoraDialogs.tsx:46
+#: src/stack/StackNetworkRoutes.tsx:55
 msgid "ui.Name"
 msgstr "Name"
 
@@ -4697,9 +4859,19 @@ msgid "ui.Needs a look"
 msgstr "Needs a look"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:172
+msgid "ui.Needs attention"
+msgstr "Needs attention"
+
+#. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:137
 msgid "ui.needs input"
 msgstr "needs input"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:29
+msgid "ui.Needs login"
+msgstr "Needs login"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:32
@@ -4715,6 +4887,18 @@ msgstr "Needs you on {sites}"
 #: src/stack/StackRecommended.tsx:106
 msgid "ui.Needs your OK first"
 msgstr "Needs your OK first"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:122
+#: src/stack/StackNetworkRoutes.tsx:146
+#: src/stack/StackNetworkRoutes.tsx:155
+msgid "ui.Network routes"
+msgstr "Network routes"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:120
+msgid "ui.Network routes could not be read. Reload the page."
+msgstr "Network routes could not be read. Reload the page."
 
 #. js-lingui-explicit-id
 #: src/elements/project-mark.tsx:74
@@ -4909,6 +5093,16 @@ msgid "ui.No episodes yet."
 msgstr "No episodes yet."
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:163
+msgid "ui.No exit hint"
+msgstr "No exit hint"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:128
+msgid "ui.No Home is paired with this Stack."
+msgstr "No Home is paired with this Stack."
+
+#. js-lingui-explicit-id
 #: src/elements/composer-trigger-popover.aui.tsx:195
 msgid "ui.No items available"
 msgstr "No items available"
@@ -4917,6 +5111,16 @@ msgstr "No items available"
 #: src/elements/composer-trigger-popover.aui.tsx:196
 msgid "ui.No matching items"
 msgstr "No matching items"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:179
+msgid "ui.No matching rule means the default route, which is direct unless you change it."
+msgstr "No matching rule means the default route, which is direct unless you change it."
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:135
+msgid "ui.No MCP servers yet."
+msgstr "No MCP servers yet."
 
 #. js-lingui-explicit-id
 #: src/stack/StackModelsPage.tsx:103
@@ -4972,6 +5176,11 @@ msgstr "No reading yet"
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:308
 msgid "ui.No results found."
 msgstr "No results found."
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:154
+msgid "ui.No routes yet. Add the address of an HTTP proxy you run. Routes start unused; the default rule sends traffic directly."
+msgstr "No routes yet. Add the address of an HTTP proxy you run. Routes start unused; the default rule sends traffic directly."
 
 #. js-lingui-explicit-id
 #: src/settings/LocationField.tsx:272
@@ -5081,6 +5290,11 @@ msgid "ui.Not available yet"
 msgstr "Not available yet"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:30
+msgid "ui.Not checked yet"
+msgstr "Not checked yet"
+
+#. js-lingui-explicit-id
 #: src/stack/StackDrives.tsx:62
 #: src/stack/StackFeatureLocation.tsx:42
 msgid "ui.Not connected"
@@ -5128,6 +5342,11 @@ msgid "ui.Not reported"
 msgstr "Not reported"
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:31
+msgid "ui.Not seen lately"
+msgstr "Not seen lately"
+
+#. js-lingui-explicit-id
 #: src/settings/LocationField.tsx:247
 #: src/settings/SettingRow.tsx:170
 #: src/settings/SettingRow.tsx:203
@@ -5150,9 +5369,19 @@ msgid "ui.Not supported in this hub version yet."
 msgstr "Not supported in this hub version yet."
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:32
+msgid "ui.Not tested"
+msgstr "Not tested"
+
+#. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:245
 msgid "ui.Not tested yet"
 msgstr "Not tested yet"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:86
+msgid "ui.Not used yet"
+msgstr "Not used yet"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:502
@@ -5286,6 +5515,11 @@ msgid "ui.Now {current}{unit}"
 msgstr "Now {current}{unit}"
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:70
+msgid "ui.npx some-mcp-server"
+msgstr "npx some-mcp-server"
+
+#. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:805
 msgid "ui.Object erased"
 msgstr "Object erased"
@@ -5331,6 +5565,11 @@ msgid "ui.ok"
 msgstr "ok"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:172
+msgid "ui.OK"
+msgstr "OK"
+
+#. js-lingui-explicit-id
 #: src/elements/fan-tile.tsx:43
 #: src/elements/switch-tile.tsx:6
 msgid "ui.on"
@@ -5348,6 +5587,11 @@ msgstr "On"
 #: src/stack/StackBrowserPage.tsx:319
 msgid "ui.On school or work Wi-Fi that blocks sites? Open them from home instead."
 msgstr "On school or work Wi-Fi that blocks sites? Open them from home instead."
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:37
+msgid "ui.On this computer"
+msgstr "On this computer"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-edit.ts:64
@@ -5380,9 +5624,19 @@ msgid "ui.Only Home can mark an adults only style as all ages, because it asks f
 msgstr "Only Home can mark an adults only style as all ages, because it asks for the adult lock first."
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:52
+msgid "ui.Only HTTP proxies work today. Use the proxy's HTTP port (8888 on gluetun)."
+msgstr "Only HTTP proxies work today. Use the proxy's HTTP port (8888 on gluetun)."
+
+#. js-lingui-explicit-id
 #: src/stack/StackFreeSpace.tsx:118
 msgid "ui.Only leftover files will be cleared."
 msgstr "Only leftover files will be cleared."
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:148
+msgid "ui.Only the Stack's record is removed. The server itself is not touched."
+msgstr "Only the Stack's record is removed. The server itself is not touched."
 
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:82
@@ -5561,6 +5815,16 @@ msgid "ui.Output"
 msgstr "Output"
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:38
+msgid "ui.Over the home network"
+msgstr "Over the home network"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:39
+msgid "ui.Over your Tailscale network"
+msgstr "Over your Tailscale network"
+
+#. js-lingui-explicit-id
 #: src/settings/SettingsShellShowcase.tsx:48
 msgid "ui.Overview"
 msgstr "Overview"
@@ -5602,6 +5866,17 @@ msgid "ui.Paint where the change goes"
 msgstr "Paint where the change goes"
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:84
+msgid "ui.Paired {date}"
+msgstr "Paired {date}"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:127
+#: src/stack/StackConnectionsPage.tsx:128
+msgid "ui.Paired Homes"
+msgstr "Paired Homes"
+
+#. js-lingui-explicit-id
 #: src/elements/project-mark.tsx:105
 msgid "ui.Palette"
 msgstr "Palette"
@@ -5625,6 +5900,11 @@ msgstr "passcode"
 #: src/elements/adult-lock.tsx:228
 msgid "ui.password"
 msgstr "password"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:59
+msgid "ui.Password (optional)"
+msgstr "Password (optional)"
 
 #. js-lingui-explicit-id
 #: src/stack/StackAddModel.tsx:31
@@ -5654,6 +5934,8 @@ msgstr "Paste the new value"
 #: src/primitives/EpisodeRow.tsx:70
 #: src/primitives/Player.tsx:170
 #: src/schema/NodeRenderer.tsx:1926
+#: src/stack/StackConnectionsPage.tsx:116
+#: src/stack/StackNetworkRoutes.tsx:167
 msgid "ui.Pause"
 msgstr "Pause"
 
@@ -5678,8 +5960,15 @@ msgstr "paused"
 #: src/primitives/ArticleView.tsx:438
 #: src/primitives/ArticleView.tsx:537
 #: src/stack/StackBrowserPage.tsx:245
+#: src/stack/StackConnectionsPage.tsx:30
+#: src/stack/StackNetworkRoutes.tsx:26
 msgid "ui.Paused"
 msgstr "Paused"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:116
+msgid "ui.Paused {name}."
+msgstr "Paused {name}."
 
 #. js-lingui-explicit-id
 #: src/elements/project-mark.tsx:103
@@ -6153,6 +6442,17 @@ msgid "ui.Projects"
 msgstr "Projects"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:56
+msgid "ui.Proxy address"
+msgstr "Proxy address"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:196
+#: src/stack/StackNetworkRoutes.tsx:196
+msgid "ui.Purpose"
+msgstr "Purpose"
+
+#. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:138
 #: src/elements/tier-segment.tsx:55
 msgid "ui.Quality"
@@ -6201,6 +6501,11 @@ msgid "ui.Ratio"
 msgstr "Ratio"
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:41
+msgid "ui.Reached by address"
+msgstr "Reached by address"
+
+#. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:1439
 msgid "ui.Read aloud"
 msgstr "Read aloud"
@@ -6236,6 +6541,7 @@ msgstr "ready"
 #: src/elements/companion-preview.tsx:45
 #: src/elements/job-progress.tsx:98
 #: src/stack/StackLoraRow.tsx:53
+#: src/stack/StackNetworkRoutes.tsx:27
 #: src/stack/stackWords.ts:40
 #: src/stack/stackWords.ts:53
 msgid "ui.Ready"
@@ -6407,12 +6713,15 @@ msgstr "remembered {fresh}"
 #: src/primitives/Chip.tsx:77
 #: src/settings/LocationField.tsx:279
 #: src/settings/LocationField.tsx:307
+#: src/stack/StackConnectionsPage.tsx:138
+#: src/stack/StackConnectionsPage.tsx:149
 #: src/stack/StackDrives.tsx:63
 #: src/stack/StackFreeSpace.tsx:111
 #: src/stack/StackFreeSpace.tsx:119
 #: src/stack/StackLoraRow.tsx:70
 #: src/stack/StackModelList.tsx:70
 #: src/stack/StackModelList.tsx:93
+#: src/stack/StackNetworkRoutes.tsx:100
 msgid "ui.Remove"
 msgstr "Remove"
 
@@ -6466,6 +6775,11 @@ msgid "ui.Remove {name} from favorites"
 msgstr "Remove {name} from favorites"
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:148
+msgid "ui.Remove {name}?"
+msgstr "Remove {name}?"
+
+#. js-lingui-explicit-id
 #: src/settings/PhraseListField.tsx:183
 #: src/settings/PhraseListField.tsx:283
 msgid "ui.Remove {phrase}"
@@ -6475,6 +6789,11 @@ msgstr "Remove {phrase}"
 #: src/settings/LocationField.tsx:277
 msgid "ui.Remove {place}?"
 msgstr "Remove {place}?"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:100
+msgid "ui.Remove {rule}"
+msgstr "Remove {rule}"
 
 #. js-lingui-explicit-id
 #: src/stack/StackLoraRow.tsx:70
@@ -6553,6 +6872,11 @@ msgstr "Removed"
 #: src/settings/PhraseListField.tsx:265
 msgid "ui.Removed \"{phrase}\". {count} in the list."
 msgstr "Removed \"{phrase}\". {count} in the list."
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:149
+msgid "ui.Removed {name}."
+msgstr "Removed {name}."
 
 #. js-lingui-explicit-id
 #: src/settings/LocationField.tsx:280
@@ -6699,6 +7023,8 @@ msgstr "Results"
 #. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:306
 #: src/elements/job-progress.tsx:377
+#: src/stack/StackConnectionsPage.tsx:116
+#: src/stack/StackNetworkRoutes.tsx:167
 msgid "ui.Resume"
 msgstr "Resume"
 
@@ -6706,6 +7032,11 @@ msgstr "Resume"
 #: src/elements/schedule-card.tsx:64
 msgid "ui.Resume {name}"
 msgstr "Resume {name}"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:116
+msgid "ui.Resumed {name}."
+msgstr "Resumed {name}."
 
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:185
@@ -6757,6 +7088,41 @@ msgid "ui.Rotate right"
 msgstr "Rotate right"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:205
+msgid "ui.Route deleted."
+msgstr "Route deleted."
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:98
+msgid "ui.Route for {rule}"
+msgstr "Route for {rule}"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:186
+msgid "ui.Route for the new host rule"
+msgstr "Route for the new host rule"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:167
+msgid "ui.Route paused."
+msgstr "Route paused."
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:167
+msgid "ui.Route resumed."
+msgstr "Route resumed."
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:204
+msgid "ui.Route saved."
+msgstr "Route saved."
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:128
+msgid "ui.Rule saved."
+msgstr "Rule saved."
+
+#. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:78
 #: src/elements/message-queue.tsx:43
 #: src/elements/trace-waterfall.tsx:29
@@ -6772,6 +7138,11 @@ msgstr "Running"
 #: src/elements/background-inbox.tsx:55
 msgid "ui.Running elsewhere"
 msgstr "Running elsewhere"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:40
+msgid "ui.Runs a command"
+msgstr "Runs a command"
 
 #. js-lingui-explicit-id
 #: src/stack/StackParts.tsx:98
@@ -6826,6 +7197,11 @@ msgid "ui.Save"
 msgstr "Save"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:70
+msgid "ui.Save route"
+msgstr "Save route"
+
+#. js-lingui-explicit-id
 #: src/elements/proposal-card.tsx:101
 msgid "ui.Save this look"
 msgstr "Save this look"
@@ -6870,6 +7246,8 @@ msgstr "Saved."
 #. js-lingui-explicit-id
 #: src/elements/proposal-card.tsx:73
 #: src/elements/ProposalCardShowcase.tsx:64
+#: src/stack/StackConnectionsPage.tsx:75
+#: src/stack/StackNetworkRoutes.tsx:70
 msgid "ui.Saving"
 msgstr "Saving"
 
@@ -7713,6 +8091,11 @@ msgid "ui.Starts at, seconds"
 msgstr "Starts at, seconds"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:64
+msgid "ui.Status address (optional)"
+msgstr "Status address (optional)"
+
+#. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:107
 msgid "ui.steady"
 msgstr "steady"
@@ -7815,8 +8198,14 @@ msgstr "Strength (0 to 2)"
 
 #. js-lingui-explicit-id
 #: src/settings/SettingsShowcase.tsx:54
+#: src/stack/StackNetworkRoutes.tsx:99
 msgid "ui.Strict"
 msgstr "Strict"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:99
+msgid "ui.Strict for {rule}"
+msgstr "Strict for {rule}"
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1201
@@ -7980,6 +8369,17 @@ msgid "ui.ten"
 msgstr "ten"
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:136
+#: src/stack/StackNetworkRoutes.tsx:166
+msgid "ui.Test"
+msgstr "Test"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:172
+msgid "ui.Test result for {route}"
+msgstr "Test result for {route}"
+
+#. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:317
 msgid "ui.Text"
 msgstr "Text"
@@ -8022,12 +8422,14 @@ msgstr "That could not be saved. Nothing was changed. Try again."
 
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:29
+#: src/stack/StackConnectionsPage.tsx:23
 #: src/stack/StackDrives.tsx:17
 #: src/stack/StackLicences.tsx:11
 #: src/stack/StackLoraAdd.tsx:19
 #: src/stack/StackLoraDialogs.tsx:13
 #: src/stack/StackLorasPage.tsx:24
 #: src/stack/StackMoveDialog.tsx:11
+#: src/stack/StackNetworkRoutes.tsx:22
 msgid "ui.That could not be saved. Try again."
 msgstr "That could not be saved. Try again."
 
@@ -8120,6 +8522,11 @@ msgid "ui.The choices kept for each amount of memory. They apply if this setup m
 msgstr "The choices kept for each amount of memory. They apply if this setup moves to a bigger or smaller computer."
 
 #. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:103
+msgid "ui.The connections could not be read. Reload the page."
+msgstr "The connections could not be read. Reload the page."
+
+#. js-lingui-explicit-id
 #: src/elements/track-studio-compare-bar.tsx:67
 msgid "ui.The current version"
 msgstr "The current version"
@@ -8128,6 +8535,11 @@ msgstr "The current version"
 #: src/stack/StackLoraRow.tsx:33
 msgid "ui.The download did not finish. Add the style again."
 msgstr "The download did not finish. Add the style again."
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:136
+msgid "ui.The dry run could not be completed. Check the purpose and try again."
+msgstr "The dry run could not be completed. Check the purpose and try again."
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-compare-bar.tsx:67
@@ -8240,6 +8652,16 @@ msgid "ui.The recommended setup is saved. {count, plural, one {# download has} o
 msgstr "The recommended setup is saved. {count, plural, one {# download has} other {# downloads have}} started."
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:81
+msgid "ui.The route and its saved login are removed. A rule that uses it must be moved first."
+msgstr "The route and its saved login are removed. A rule that uses it must be moved first."
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:45
+msgid "ui.The route could not be saved. Check the fields and try again."
+msgstr "The route could not be saved. Check the fields and try again."
+
+#. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:82
 msgid "ui.The search did not work. Try again in a moment."
 msgstr "The search did not work. Try again in a moment."
@@ -8253,6 +8675,11 @@ msgstr "The Stack downloads it, checks it and keeps it on the drive you choose."
 #: src/stack/StackMemoryNow.tsx:112
 msgid "ui.The Stack has not taken its first memory reading yet. It samples every 5 seconds, so this fills in on its own."
 msgstr "The Stack has not taken its first memory reading yet. It samples every 5 seconds, so this fills in on its own."
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:62
+msgid "ui.The Stack keeps the record only. It does not run the server yet."
+msgstr "The Stack keeps the record only. It does not run the server yet."
 
 #. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:160
@@ -8410,6 +8837,11 @@ msgid "ui.this site"
 msgstr "this site"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:122
+msgid "ui.This Stack does not manage network routes yet."
+msgstr "This Stack does not manage network routes yet."
+
+#. js-lingui-explicit-id
 #: src/stack/StackLorasPage.tsx:74
 msgid "ui.This Stack does not manage styles yet. Update the Stack to use this page."
 msgstr "This Stack does not manage styles yet. Update the Stack to use this page."
@@ -8537,6 +8969,11 @@ msgstr "Too many wrong tries. Unlocking is paused: wait for the timer, then try 
 #: src/elements/composer.tsx:509
 msgid "ui.Tools"
 msgstr "Tools"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:132
+msgid "ui.Tools other programs offer. The Stack keeps a record of each one."
+msgstr "Tools other programs offer. The Stack keeps a record of each one."
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio.tsx:750
@@ -8930,6 +9367,11 @@ msgid "ui.Use microphone"
 msgstr "Use microphone"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:197
+msgid "ui.Use rules"
+msgstr "Use rules"
+
+#. js-lingui-explicit-id
 #: src/elements/media-viewer.tsx:120
 msgid "ui.Use the left and right arrow keys to move between files. Plus and minus zoom a picture. Escape closes."
 msgstr "Use the left and right arrow keys to move between files. Plus and minus zoom a picture. Escape closes."
@@ -8959,6 +9401,11 @@ msgstr "Used for"
 #: src/elements/tool-fallback.aui.tsx:146
 msgid "ui.Used tool"
 msgstr "Used tool"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:58
+msgid "ui.User name (optional)"
+msgstr "User name (optional)"
 
 #. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:51
@@ -9191,6 +9638,12 @@ msgid "ui.What would change"
 msgstr "What would change"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:193
+#: src/stack/StackNetworkRoutes.tsx:199
+msgid "ui.What would happen"
+msgstr "What would happen"
+
+#. js-lingui-explicit-id
 #: src/stack/StackModelsPage.tsx:143
 msgid "ui.When memory is tight, features higher in this list are served first."
 msgstr "When memory is tight, features higher in this list are served first."
@@ -9206,9 +9659,19 @@ msgid "ui.Where the reference library lives."
 msgstr "Where the reference library lives."
 
 #. js-lingui-explicit-id
+#: src/stack/StackNetworkRoutes.tsx:178
+msgid "ui.Where traffic goes"
+msgstr "Where traffic goes"
+
+#. js-lingui-explicit-id
 #: src/stack/StackModelsPage.tsx:142
 msgid "ui.Which feature goes first"
 msgstr "Which feature goes first"
+
+#. js-lingui-explicit-id
+#: src/stack/StackConnectionsPage.tsx:111
+msgid "ui.Which Homes and tools can use this Stack, and which proxy routes its web traffic can take."
+msgstr "Which Homes and tools can use this Stack, and which proxy routes its web traffic can take."
 
 #. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:136

@@ -9,6 +9,8 @@ import type {
   StackBrowserInput, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
 } from "./StackClient";
 import { seedChoicesView, seedUnused } from "./fakeStackData";
+import { createFakeConnections, createFakeEgress } from "./fakeConnections";
+import type { FakeConnections, FakeEgress } from "./fakeConnections";
 
 const GB = 1024 ** 3;
 
@@ -27,7 +29,7 @@ export interface FakeStackClient extends StackClient {
   /** Every call the page made, in order. */
   readonly calls: FakeCall[];
   /** Make the next call to `method` fail with this sentence and code. */
-  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | `loras.${string}`, message: string, code?: string): void;
+  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | `loras.${string}` | `egress.${string}` | `connections.${string}`, message: string, code?: string): void;
   /** The current state, for assertions. */
   snapshot(): StackChoicesView;
   /** Call every subscriber, as the Stack's event feed would. */
@@ -37,6 +39,10 @@ export interface FakeStackClient extends StackClient {
   licences: NonNullable<StackClient["licences"]> & { snapshot(): StackLicences };
   /** The style library, for assertions. A job it starts is over on the third read of `job`. */
   loras: NonNullable<StackClient["loras"]> & { snapshot(): StackLora[]; hasKey(site: "huggingface" | "civitai"): boolean };
+  /** Proxy routes and rules, in memory (`snapshot()` for assertions). */
+  egress: FakeEgress;
+  /** Paired Homes and MCP servers, in memory. */
+  connections: FakeConnections;
   /** The hosted browser, in memory. `inputs` is what a person's pointer and keys sent; `push` plays a socket event to the open viewer. */
   browser: NonNullable<StackClient["browser"]> & { sessions: StackBrowserSession[]; inputs: StackBrowserInput[]; push(event: StackBrowserStreamEvent): void; dropStream(code?: number, reason?: string): void };
 }
@@ -198,6 +204,8 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     drives: driveApi,
     licences: licenceApi,
     loras: loraApi,
+    egress: createFakeEgress(gate),
+    connections: createFakeConnections(gate),
     browser: (() => {
       const sessions: StackBrowserSession[] = [];
       const inputs: StackBrowserInput[] = [];
