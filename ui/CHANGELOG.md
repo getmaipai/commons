@@ -1,3 +1,8 @@
+## [ui-v0.5.793] - 2026-11-29
+
+- Player details: the notes and the transcript share one area on two tabs (About, Transcript), instead of a Transcript button that opens a window.
+- Episode row: a part-played episode's pill is tinted with the accent colour, so it stands out from episodes not started.
+
 ## [ui-v0.5.792] - 2026-11-29
 
 - An app's own search box (`scope`) lists its groups exactly as the caller ranked them, with no separate "Top hit" row pulled out of the first group.

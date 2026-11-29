@@ -2257,26 +2257,6 @@ function BoundTranscript({ bind, state, ...rest }: { bind: NonNullable<PlayerNod
 }
 
 /** PARITY-01: the Transcript button under the player; it opens the reader in a dialog (a sheet on a phone). */
-function TranscriptButton({ transcript, seek }: { transcript: NonNullable<Parameters<typeof PlayerDetails>[0]["transcript"]>; seek: (time: number) => void }) {
-  const [open, setOpen] = useState(false);
-  const label = i18n._({ id: "ui.Transcript", message: "Transcript" });
-  const body = open ? (
-    <div className="flex max-h-[70dvh] min-h-0 flex-col p-4">
-      {transcript.bind
-        ? <BoundTranscript bind={transcript.bind} state={transcript.state} getMedia={transcript.getMedia} onSeek={seek} />
-        : <TranscriptPanel lines={toTranscriptLines(transcript.fallback)} getMedia={transcript.getMedia} onSeek={seek} />}
-    </div>
-  ) : null;
-  return (
-    <>
-      <Button type="button" variant="secondary" size="sm" className="self-start rounded-full px-4" data-slot="player-transcript-open" onClick={() => setOpen(true)}>{label}</Button>
-      {transcript.phone
-        ? <Drawer open={open} onOpenChange={setOpen}><DrawerContent><DrawerHeader><DrawerTitle>{label}</DrawerTitle></DrawerHeader>{body}</DrawerContent></Drawer>
-        : <Dialog open={open} onOpenChange={setOpen}><DialogContent><DialogHeader><DialogTitle>{label}</DialogTitle></DialogHeader>{body}</DialogContent></Dialog>}
-    </>
-  );
-}
-
 function PlayerDetails({ title, subtitle, facts, description, chapters, seek, show, transcript }: {
   transcript?: { bind?: PlayerNode["transcript_bind"]; state: Row; fallback: unknown; getMedia: () => HTMLMediaElement | null | undefined; phone: boolean };
   title: string;
@@ -2288,13 +2268,22 @@ function PlayerDetails({ title, subtitle, facts, description, chapters, seek, sh
   show?: Array<"title" | "facts" | "description" | "chapters" | "transcript">;
 }) {
   const [expanded, setExpanded] = useState(false);
+  // One text area for the notes and the transcript, on two tabs (About, Transcript), instead of the notes with a button under them that opens the transcript in a window.
+  const [tab, setTab] = useState<"about" | "transcript">("about");
   const detail = description?.trim() && !/\{[^{}]+\}/.test(description) ? description.trim() : null;
   const factLine = facts || subtitle;
   return (
     <div className="flex min-w-0 flex-col gap-1" data-slot="player-details">
       {(show ?? ["title", "facts", "description", "chapters"]).includes("title") ? <h2 className="text-xl font-bold tracking-tight text-foreground">{title}</h2> : null}
       {(show ?? ["title", "facts", "description", "chapters"]).includes("facts") && factLine ? <p className="truncate whitespace-nowrap text-sm text-muted-foreground">{factLine}</p> : null}
-      {(show ?? ["title", "facts", "description", "chapters"]).includes("description") && detail ? (
+      {transcript && detail ? (
+        <div role="tablist" className="flex gap-1 py-1" data-slot="player-details-tabs">
+          <Button type="button" role="tab" aria-selected={tab === "about"} variant={tab === "about" ? "secondary" : "ghost"} size="sm" className="rounded-full px-4" onClick={() => setTab("about")}>{i18n._({ id: "ui.About", message: "About" })}</Button>
+          <Button type="button" role="tab" aria-selected={tab === "transcript"} variant={tab === "transcript" ? "secondary" : "ghost"} size="sm" className="rounded-full px-4" data-slot="player-transcript-open" onClick={() => setTab("transcript")}>{i18n._({ id: "ui.Transcript", message: "Transcript" })}</Button>
+        </div>
+      ) : null}
+      {transcript && !detail ? <Button type="button" variant={tab === "transcript" ? "secondary" : "ghost"} size="sm" className="self-start rounded-full px-4" data-slot="player-transcript-open" onClick={() => setTab(tab === "transcript" ? "about" : "transcript")}>{i18n._({ id: "ui.Transcript", message: "Transcript" })}</Button> : null}
+      {(tab === "about" || !transcript) && (show ?? ["title", "facts", "description", "chapters"]).includes("description") && detail ? (
         <div>
           <p className={expanded ? "text-base text-muted-foreground" : "line-clamp-2 text-base text-muted-foreground"}>{detail}</p>
           <Button type="button" variant="link" height="auto" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>{expanded ? i18n._({ id: "ui.Show less", message: "Show less" }) : i18n._({ id: "ui.Show more", message: "Show more" })}</Button>
@@ -2305,7 +2294,13 @@ function PlayerDetails({ title, subtitle, facts, description, chapters, seek, sh
           ) : null}
         </div>
       ) : null}
-      {transcript ? <TranscriptButton transcript={transcript} seek={seek} /> : null}
+      {transcript && tab === "transcript" ? (
+        <div className="flex max-h-[60dvh] min-h-0 flex-col py-2" data-slot="player-transcript-inline">
+          {transcript.bind
+            ? <BoundTranscript bind={transcript.bind} state={transcript.state} getMedia={transcript.getMedia} onSeek={seek} />
+            : <TranscriptPanel lines={toTranscriptLines(transcript.fallback)} getMedia={transcript.getMedia} onSeek={seek} />}
+        </div>
+      ) : null}
       {(show ?? ["title", "facts", "description", "chapters"]).includes("chapters") && !detail && chapters?.length ? <div className="flex flex-col" aria-label={i18n._({ id: "ui.Chapters", message: "Chapters" })}>{chapters.map((chapter) => <Button key={`${chapter.start_s}-${chapter.title}`} type="button" variant="ghost" size="sm" className="justify-start" onClick={() => seek(chapter.start_s)}>{formatTime(chapter.start_s)} {chapter.title}</Button>)}</div> : null}
     </div>
   );

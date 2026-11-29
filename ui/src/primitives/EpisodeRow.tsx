@@ -66,7 +66,7 @@ export function EpisodeRow({ title, meta, summary, art, duration, progress = 0, 
       <span className="truncate text-base font-semibold text-foreground">{title}</span>
       <span className="line-clamp-1 text-sm text-muted-foreground sm:line-clamp-2">{summary}</span>
       <span className="mt-1 flex items-center gap-2">
-        <Button type="button" variant="secondary" size="sm" aria-label={playing ? i18n._({ id: "ui.Pause {title}", message: "Pause {title}", values: { title } }) : i18n._({ id: "ui.Play {title}, {length}", message: "Play {title}, {length}", values: { title, length } })} className="relative h-8 overflow-hidden rounded-full px-3" onClick={(event) => { event.stopPropagation(); if (playing) onPause?.(); else onPlay?.(); }}>
+        <Button type="button" variant="secondary" size="sm" aria-label={playing ? i18n._({ id: "ui.Pause {title}", message: "Pause {title}", values: { title } }) : i18n._({ id: "ui.Play {title}, {length}", message: "Play {title}, {length}", values: { title, length } })} className={cn("relative h-8 overflow-hidden rounded-full px-3", left && "bg-primary/15 text-primary")} onClick={(event) => { event.stopPropagation(); if (playing) onPause?.(); else onPlay?.(); }}>
           {playing ? <PauseIcon aria-hidden="true" className="size-3 fill-current" /> : <PlayIcon aria-hidden="true" className="size-3 fill-current" />}{playing ? i18n._({ id: "ui.Pause", message: "Pause" }) : length}
           {progress > 0 ? <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-primary" style={{ transform: `scaleX(${Math.min(1, Math.max(0, progress))})`, transformOrigin: "left" }} /> : null}
         </Button>

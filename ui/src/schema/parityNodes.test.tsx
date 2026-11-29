@@ -154,9 +154,9 @@ describe("search type chips, header backdrop, share and transcript", () => {
       else delete (globalThis.navigator as unknown as Record<string, unknown>).share;
     }
   });
-  test("the player details show a Transcript button that opens the reader fed by transcript_bind", async () => {
+  test("the player details show a Transcript tab that opens the reader fed by transcript_bind", async () => {
     const view = mount(page.body[3]!, { id: "e1" });
-    const open = await view.findByRole("button", { name: "Transcript" });
+    const open = await view.findByText("Transcript");
     fireEvent.click(open);
     expect(await within(document.body).findByRole("button", { name: "Second paragraph" })).toBeTruthy();
     expect(calls.some((call) => call.url.endsWith("/data/transcript"))).toBe(true);
