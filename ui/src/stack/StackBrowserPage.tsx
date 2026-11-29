@@ -62,6 +62,8 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const [busy, setBusy] = useState<"start" | "close" | "other" | null>(null);
   const [address, setAddress] = useState("");
   const [editing, setEditing] = useState(false);
+  // An address just sent: like any browser, the bar keeps what was typed and the tab says it is loading until the page has moved, however long the site takes.
+  const [pending, setPending] = useState<{ text: string; from: string; sawLoading: boolean } | null>(null);
   const [live, setLive] = useState<Live | null>(null);
   // The picture's own state: "connecting" until the socket says anything, "closed" with the reason when it ends, so a blank canvas is never unexplained.
   const [link, setLink] = useState<{ phase: "connecting" } | { phase: "open" } | { phase: "closed"; reason: string }>({ phase: "connecting" });
@@ -77,6 +79,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const [files, setFiles] = useState<StackBrowserDownload[]>([]);
   const started = useRef<string | null>(null);
   const pageWidth = useRef(0);
+  const lastMove = useRef(0);
   const onWheel = useRef<(event: WheelEvent) => void>(() => undefined);
   const wheel = useRef<{ dy: number; x: number; y: number; frame: number | null }>({ dy: 0, x: 0, y: 0, frame: null });
   // An address typed into the empty frame: the new session goes there first, once.
@@ -131,7 +134,13 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   }, [browser, sessionId, startAddress, attempt]);
 
   // The address bar follows the page until the person starts typing in it.
-  useEffect(() => { if (!editing && live) setAddress(blank(live.address) ? "" : live.address); }, [live?.address, editing]);
+  useEffect(() => { if (!editing && live && pending === null) setAddress(blank(live.address) ? "" : live.address); }, [live?.address, editing, pending]);
+  useEffect(() => {
+    if (pending === null || !live) return;
+    if (live.loading && !pending.sawLoading) { setPending({ ...pending, sawLoading: true }); return; }
+    if (live.error || (!live.loading && (pending.sawLoading || live.address !== pending.from))) setPending(null);
+  }, [live?.loading, live?.address, live?.error, pending]);
+  useEffect(() => { if (pending === null) return; const timer = window.setTimeout(() => setPending(null), 30_000); return () => window.clearTimeout(timer); }, [pending === null]);
 
   const controller = live?.controller ?? session?.controller ?? "agent";
   const mine = controller === "person";
@@ -199,9 +208,9 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     pending.dy += event.deltaY * unit; Object.assign(pending, at(event));
     if (pending.frame === null) pending.frame = requestAnimationFrame(() => { pending.frame = null; const dy = pending.dy; pending.dy = 0; if (dy !== 0) send({ t: "pointer", type: "wheel", dy, x: pending.x, y: pending.y }); });
   };
-  const loading = busy !== null || (live?.loading ?? false);
+  const loading = busy !== null || pending !== null || (live?.loading ?? false);
   const secure = (live?.address ?? "").startsWith("https:");
-  const tabTitle = busy === "start" ? i18n._({ id: "ui.Starting...", message: "Starting..." }) : busy === "close" ? i18n._({ id: "ui.Closing...", message: "Closing..." }) : !session ? i18n._({ id: "ui.New tab", message: "New tab" }) : live?.title || (blank(live?.address ?? "") ? i18n._({ id: "ui.New tab", message: "New tab" }) : live?.address ?? "");
+  const tabTitle = busy === "start" ? i18n._({ id: "ui.Starting...", message: "Starting..." }) : busy === "close" ? i18n._({ id: "ui.Closing...", message: "Closing..." }) : !session ? i18n._({ id: "ui.New tab", message: "New tab" }) : pending !== null ? i18n._({ id: "ui.Loading...", message: "Loading..." }) : live?.title || (blank(live?.address ?? "") ? i18n._({ id: "ui.New tab", message: "New tab" }) : live?.address ?? "");
   const tool = "text-muted-foreground hover:text-foreground";
   const automatic = connections?.default.route ?? "";
   const direct = i18n._({ id: "ui.Direct", message: "Direct" });
@@ -244,7 +253,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
           {live?.loading
             ? <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Stop loading", message: "Stop loading" })} disabled={!ready} onClick={() => send({ t: "stop" })}><StopIcon /></Button>
             : <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Reload", message: "Reload" })} disabled={!ready} onClick={() => send({ t: "reload" })}><ReloadIcon /></Button>}
-          <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 transition-colors focus-within:bg-accent" onSubmit={(event) => { event.preventDefault(); if (address.trim() === "") return; if (!session) { if (busy === null && !locked) { setEditing(false); open(address.trim()); } return; } if (ready) { setEditing(false); send({ t: "nav", url: address }); } }}>
+          <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 transition-colors focus-within:bg-accent" onSubmit={(event) => { event.preventDefault(); if (address.trim() === "") return; if (!session) { if (busy === null && !locked) { setEditing(false); open(address.trim()); } return; } if (ready) { setEditing(false); setPending({ text: address, from: live?.address ?? "", sawLoading: false }); send({ t: "nav", url: address }); } }}>
             {editing || !secure ? <SearchIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : <LockIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
             <Input
               aria-label={i18n._({ id: "ui.Address", message: "Address" })} value={address} disabled={(!!session && !mine) || !!locked || busy === "start"}
@@ -290,7 +299,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                 ref={canvas} tabIndex={0} role="img"
                 aria-label={i18n._({ id: "ui.The hosted browser's page", message: "The hosted browser's page" })}
                 className="absolute inset-0 size-full object-contain outline-none"
-                onPointerMove={(event) => send({ t: "pointer", type: "move", ...at(event) })}
+                onPointerMove={(event) => { const now = performance.now(); if (now - lastMove.current < 33) return; lastMove.current = now; send({ t: "pointer", type: "move", ...at(event) }); }}
                 onPointerDown={(event) => { event.currentTarget.focus(); send({ t: "pointer", type: "down", button: event.button === 2 ? "right" : "left", ...at(event) }); }}
                 onPointerUp={(event) => send({ t: "pointer", type: "up", button: event.button === 2 ? "right" : "left", ...at(event) })}
                 onContextMenu={(event) => event.preventDefault()}

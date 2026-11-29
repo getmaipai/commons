@@ -205,4 +205,34 @@ describe("Browser page", () => {
     await said(client, "person");
     await waitFor(() => expect((screen.getByRole("button", { name: "Save" }) as HTMLButtonElement).disabled).toBe(false));
   });
+
+  test("after Go the bar keeps what was typed and the tab says Loading until the page has moved", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0008" });
+    client.browser.sessions[0]!.controller = "person";
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    await screen.findByRole("img", { name: "The hosted browser's page" });
+    await said(client, "person", "https://old.example/");
+    const input = (await screen.findByLabelText("Address")) as HTMLInputElement;
+    await act(async () => { fireEvent.change(input, { target: { value: "new.example" } }); });
+    await click(screen.getByRole("button", { name: "Go" }));
+    await act(async () => { client.browser.push({ t: "state", controller: "person", address: "https://old.example/", title: "Old", loading: false }); });
+    expect(input.value).toBe("new.example");
+    expect(screen.getAllByText("Loading...").length).toBeGreaterThan(0);
+    await act(async () => { client.browser.push({ t: "state", controller: "person", address: "https://old.example/", title: "Old", loading: true }); });
+    await act(async () => { client.browser.push({ t: "state", controller: "person", address: "https://new.example/", title: "New", loading: false }); });
+    expect(screen.queryByText("Loading...")).toBeNull();
+    expect(input.value).toBe("https://new.example/");
+  });
+
+  test("pointer moves are thinned out so keys are never starved", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0009" });
+    client.browser.sessions[0]!.controller = "person";
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    const view = await screen.findByRole("img", { name: "The hosted browser's page" });
+    await said(client, "person");
+    await act(async () => { for (let i = 0; i < 50; i++) fireEvent.pointerMove(view, { clientX: i, clientY: i }); });
+    expect(client.browser.inputs.filter((input) => input.t === "pointer" && input.type === "move").length).toBeLessThan(5);
+  });
 });
