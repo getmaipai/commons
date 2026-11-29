@@ -87,7 +87,7 @@ export interface StackLoraInstallBody { media: StackLoraMedia; source: StackLora
 /** The part of a Stack job the page shows (`GET /stack/v1/jobs/{id}`). */
 export interface StackLoraJob { id: string; state: "queued" | "running" | "waiting_for_you" | "paused" | "stalled" | "done" | "failed" | "cancelled"; percent: number; status: string; reason: string | null }
 /** One hosted browser session as the Browser page shows it (`GET /stack/v1/browser/sessions`). Page text never travels in this shape. */
-export interface StackBrowserSession { id: string; state: "ready" | "waiting_for_you" | "closed"; controller: "agent" | "person"; confirm: "none" | "all-actions"; resting_hosts: string[]; address: string }
+export interface StackBrowserSession { id: string; state: "ready" | "waiting_for_you" | "closed"; controller: "agent" | "person"; confirm: "none" | "all-actions"; resting_hosts: string[]; address: string; /** The one action waiting for a person, as plain words (never page text). */ held: { action: string; ref: string | null } | null }
 /** What the viewer's socket tells the page. Pictures are JPEG bytes, shown as they arrive. */
 export type StackBrowserStreamEvent = { t: "state"; controller: "agent" | "person"; address: string } | { t: "frame"; jpeg: Blob };
 /** What a person's pointer and keys send back, in page pixels. */

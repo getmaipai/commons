@@ -50,7 +50,7 @@
     },
     {
       "id": "browser",
-      "label": "Browser",
+      "label": "Hosted browser",
       "question": "What is the hosted browser doing, and do you want to take over?",
       "group": "setup",
       "tab": "models",

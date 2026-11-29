@@ -1,3 +1,7 @@
+## [spec-v0.1.503] - 2026-11-29
+
+- `stack/screens.json`: the `browser` screen is labelled "Hosted browser" (the Stack has capabilities, not apps), matching ui 0.5.790.
+
 ## [spec-v0.1.502] - 2026-11-29
 
 - `stack/screens.json`: the Browser screen (`browser`, kit `StackBrowserPage`), matching ui 0.5.788.

@@ -15,6 +15,18 @@ import type { Notice } from "./StackParts";
 const fallback = () => i18n._({ id: "ui.That could not be saved. Try again.", message: "That could not be saved. Try again." });
 const newId = () => `person-${Math.random().toString(36).slice(2, 10).padEnd(8, "0")}`;
 
+/** The held action in the words a person reads. */
+function heldWords(action: string): string {
+  switch (action) {
+    case "click": return i18n._({ id: "ui.click something on the page", message: "click something on the page" });
+    case "type": return i18n._({ id: "ui.type into the page", message: "type into the page" });
+    case "select": return i18n._({ id: "ui.choose an option on the page", message: "choose an option on the page" });
+    case "press": return i18n._({ id: "ui.press a key", message: "press a key" });
+    case "scroll": return i18n._({ id: "ui.scroll the page", message: "scroll the page" });
+    default: return i18n._({ id: "ui.act on the page", message: "act on the page" });
+  }
+}
+
 export interface StackBrowserPageProps {
   client: StackClient;
   /** How often to ask for the session list again (default 2000; 0 turns it off). */
@@ -93,6 +105,13 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null }: Stack
               <Button variant="outline" disabled={busy || !!locked} onClick={() => void act(() => browser.close(session.id))}>{i18n._({ id: "ui.Close session", message: "Close session" })}</Button>
             </div>
           </div>
+          {session.held && (
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border p-3">
+              <p className="me-auto text-sm">{i18n._({ id: "ui.The agent wants to {action}. Approve it?", message: "The agent wants to {action}. Approve it?", values: { action: heldWords(session.held.action) } })}</p>
+              <Button disabled={busy || !!locked} onClick={() => void act(() => browser.answerHeld(session.id, true))}>{i18n._({ id: "ui.Approve", message: "Approve" })}</Button>
+              <Button variant="outline" disabled={busy || !!locked} onClick={() => void act(() => browser.answerHeld(session.id, false))}>{i18n._({ id: "ui.Refuse", message: "Refuse" })}</Button>
+            </div>
+          )}
           {mine && (
             <form className="flex gap-2" onSubmit={(event) => { event.preventDefault(); send({ t: "nav", url: address }); }}>
               <Input aria-label={i18n._({ id: "ui.Address", message: "Address" })} value={address} onChange={(event) => setAddress(event.target.value)} />

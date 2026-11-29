@@ -54,4 +54,16 @@ describe("Browser page", () => {
     await click(screen.getByRole("button", { name: "Close session" }));
     expect(await screen.findByRole("button", { name: "Start a browser session" })).toBeTruthy();
   });
+
+  test("a held action shows Approve and Refuse, and each answers the Stack", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0003" });
+    client.browser.sessions[0]!.held = { action: "click", ref: "e7" };
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    expect(await screen.findByText("The agent wants to click something on the page. Approve it?")).toBeTruthy();
+    await click(screen.getByRole("button", { name: "Approve" }));
+    expect(client.calls.some((call) => call.method === "browser.answerHeld" && call.args[1] === true)).toBe(true);
+    await click(screen.getByRole("button", { name: "Refuse" }));
+    expect(client.calls.some((call) => call.method === "browser.answerHeld" && call.args[1] === false)).toBe(true);
+  });
 });

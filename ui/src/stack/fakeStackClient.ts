@@ -207,7 +207,7 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
         sessions, inputs,
         push: (event: StackBrowserStreamEvent) => listener?.(event),
         async list() { await gate("browser.list", []); return { sessions: clone(sessions) }; },
-        async create(body) { await gate("browser.create", [body]); const made: StackBrowserSession = { id: body.id, state: "ready", controller: "agent", confirm: "none", resting_hosts: [], address: "about:blank" }; sessions.push(made); return clone(made); },
+        async create(body) { await gate("browser.create", [body]); const made: StackBrowserSession = { id: body.id, state: "ready", controller: "agent", confirm: "none", resting_hosts: [], address: "about:blank", held: null }; sessions.push(made); return clone(made); },
         async handoff(id, reason) { await gate("browser.handoff", [id, reason]); const found = need(id); found.controller = "person"; found.state = "waiting_for_you"; return clone(found); },
         async resume(id) { await gate("browser.resume", [id]); const found = need(id); found.controller = "agent"; found.state = "ready"; return clone(found); },
         async answerHeld(id, approve) { await gate("browser.answerHeld", [id, approve]); need(id); },

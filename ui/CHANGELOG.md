@@ -1,3 +1,7 @@
+## [ui-v0.5.790] - 2026-11-29
+
+- Browser page: when the agent's action is held for approval, the page shows it in plain words with Approve and Refuse.
+
 ## [ui-v0.5.789] - 2026-11-29
 
 - Browser page: the controls wrap on a phone instead of running off the side.
