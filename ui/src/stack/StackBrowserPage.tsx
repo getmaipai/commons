@@ -10,7 +10,8 @@ import { Skeleton } from "@/kit/ui/skeleton";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
 import { i18n } from "@/kit/i18n";
 import { sentenceOf } from "./StackClient";
-import type { StackBrowserConnections, StackBrowserSession, StackBrowserStream, StackClient } from "./StackClient";
+import { Checkbox } from "@/kit/ui/checkbox";
+import type { StackBrowserConnections, StackBrowserDownload, StackBrowserProfile, StackBrowserSession, StackBrowserStream, StackClient } from "./StackClient";
 import { NoticeLine, Pill } from "./StackParts";
 import type { Notice } from "./StackParts";
 
@@ -69,6 +70,11 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const [connections, setConnections] = useState<StackBrowserConnections | null>(null);
   const [choice, setChoice] = useState<string | null>(null);
   const [switching, setSwitching] = useState<string | null>(null);
+  // Saved sign-ins and downloads (BROWSER-05, BROWSER-07): chosen before a session starts, shown while it runs.
+  const [profiles, setProfiles] = useState<StackBrowserProfile[]>([]);
+  const [profileName, setProfileName] = useState("");
+  const [keepDownloads, setKeepDownloads] = useState(false);
+  const [files, setFiles] = useState<StackBrowserDownload[]>([]);
   const started = useRef<string | null>(null);
   const pageWidth = useRef(0);
   const onWheel = useRef<(event: WheelEvent) => void>(() => undefined);
@@ -84,6 +90,17 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const refresh = useCallback(async () => { if (browser) setSessions((await browser.list()).sessions); }, [browser]);
   useEffect(() => { void refresh().catch(fail); }, [refresh]);
   useEffect(() => { void browser?.connections?.().then(setConnections).catch(() => undefined); }, [browser]);
+  const sessionKey = sessions?.[0]?.id ?? null;
+  useEffect(() => { void browser?.profiles?.().then((r) => setProfiles(r.profiles)).catch(() => undefined); }, [browser, sessionKey]);
+  const keeps = sessions?.[0]?.downloads === true;
+  useEffect(() => {
+    if (!browser?.downloads || sessionKey === null || !keeps) { setFiles([]); return; }
+    let alive = true;
+    const load = () => { void browser.downloads!(sessionKey).then((r) => { if (alive) setFiles(r.files); }).catch(() => undefined); };
+    load();
+    const timer = window.setInterval(load, 2000);
+    return () => { alive = false; window.clearInterval(timer); };
+  }, [browser, sessionKey, keeps]);
   useEffect(() => {
     if (pollMs <= 0) return;
     const timer = window.setInterval(() => { void refresh().catch(() => undefined); }, pollMs);
@@ -131,7 +148,20 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     return () => { watcher.disconnect(); clearTimeout(timer); };
   }, [mine, link.phase, sessionId]);
 
-  const open = (where: string | null) => { if (!browser) return; typed.current = where; void act("start", async () => { const made = await browser.create({ id: newId(), ...(choice === null ? {} : { egress: choice }) }); if (where || startAddress) await browser.handoff(made.id, "A person started this session."); }); };
+  // What a new session starts with: the chosen connection, whether to keep downloads, and the saved sign-in named (blank means none).
+  const startBody = (egress: string | null = choice, carry?: { profile: string | null; downloads: boolean }) => {
+    const profile = carry ? carry.profile : profileName.trim(); const downloads = carry ? carry.downloads : keepDownloads;
+    return { id: newId(), ...(egress === null ? {} : { egress }), ...(downloads ? { downloads: true } : {}), ...(profile ? { profile } : {}) };
+  };
+  const saveFile = async (downloadId: string) => {
+    if (!browser?.saveDownload || !session) return;
+    try {
+      const { name, blob } = await browser.saveDownload(session.id, downloadId);
+      const url = URL.createObjectURL(blob); const link = document.createElement("a");
+      link.href = url; link.download = name; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch (cause) { fail(cause); }
+  };
+  const open = (where: string | null) => { if (!browser) return; typed.current = where; void act("start", async () => { const made = await browser.create(startBody()); if (where || startAddress) await browser.handoff(made.id, "A person started this session."); }); };
   useEffect(() => {
     const target = canvas.current; if (!target) return;
     const listener = (event: WheelEvent) => onWheel.current(event);
@@ -188,7 +218,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const confirmSwitch = () => {
     const value = switching; setSwitching(null); if (value === null || !session) return;
     const next = value === "default" ? null : value;
-    void act("start", async () => { await browser.close(session.id); setChoice(next); const made = await browser.create({ id: newId(), ...(next === null ? {} : { egress: next }) }); if (startAddress) await browser.handoff(made.id, "A person started this session."); });
+    void act("start", async () => { await browser.close(session.id); setChoice(next); const made = await browser.create(startBody(next, { profile: session.profile ?? null, downloads: session.downloads === true })); if (startAddress) await browser.handoff(made.id, "A person started this session."); });
   };
 
   return (
@@ -203,7 +233,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             <span className="min-w-0 truncate">{tabTitle}</span>
             {session && <button type="button" aria-label={i18n._({ id: "ui.Close session", message: "Close session" })} disabled={busy !== null || !!locked} onClick={() => void act("close", () => browser.close(session.id))} className="-me-1 grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"><StopIcon aria-hidden="true" className="size-3" /></button>}
           </div>
-          {!session && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create({ id: newId(), ...(choice === null ? {} : { egress: choice }) }); if (startAddress) await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
+          {!session && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create(startBody()); if (startAddress) await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
           <div className="ms-auto flex items-center gap-2 pb-1.5 text-xs">
             {session && session.resting_hosts.length > 0 && <Pill tone="warn">{i18n._({ id: "ui.Needs you on {sites}", message: "Needs you on {sites}", values: { sites: session.resting_hosts.join(", ") } })}</Pill>}
           </div>
@@ -321,6 +351,33 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                   <li>{i18n._({ id: "ui.Sign in yourself, then let the assistant use the page. It never sees your password.", message: "Sign in yourself, then let the assistant use the page. It never sees your password." })}</li>
                 </ul>
               )}
+              {busy !== "start" && (browser.profiles || browser.downloads) && (
+                <div className="flex w-full max-w-md flex-col gap-2 text-start">
+                  {browser.profiles && (
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-sm font-medium" htmlFor="browser-signin-name">{i18n._({ id: "ui.Saved sign-in (optional)", message: "Saved sign-in (optional)" })}</label>
+                      <Input id="browser-signin-name" value={profileName} maxLength={40} placeholder={i18n._({ id: "ui.A name, like home-accounts", message: "A name, like home-accounts" })} disabled={busy !== null || !!locked} onChange={(event) => setProfileName(event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} />
+                      <p className="text-xs text-muted-foreground">{i18n._({ id: "ui.Keeps your sign-ins for next time, stored encrypted on this computer. Sites may ask you to sign in again sooner than in your own browser.", message: "Keeps your sign-ins for next time, stored encrypted on this computer. Sites may ask you to sign in again sooner than in your own browser." })}</p>
+                      {profiles.length > 0 && (
+                        <ul className="flex flex-wrap gap-1.5">
+                          {profiles.map((p) => (
+                            <li key={p.name} className="flex items-center gap-1 rounded-full border bg-card ps-2.5 pe-1 text-sm">
+                              <button type="button" className="py-0.5" disabled={busy !== null || !!locked || p.in_use} aria-pressed={profileName === p.name} onClick={() => setProfileName(p.name)}>{p.name}</button>
+                              {browser.deleteProfile && <button type="button" aria-label={i18n._({ id: "ui.Forget the saved sign-in {name}", message: "Forget the saved sign-in {name}", values: { name: p.name } })} className="grid size-5 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50" disabled={busy !== null || !!locked || p.in_use} onClick={() => void act("other", async () => { await browser.deleteProfile!(p.name); if (profileName === p.name) setProfileName(""); const r = await browser.profiles!(); setProfiles(r.profiles); })}><StopIcon aria-hidden="true" className="size-3" /></button>}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+                  {browser.downloads && (
+                    <label className="flex items-start gap-2 text-sm">
+                      <Checkbox checked={keepDownloads} disabled={busy !== null || !!locked} onCheckedChange={(on) => setKeepDownloads(on === true)} />
+                      <span>{i18n._({ id: "ui.Keep downloads. Files wait in a locked folder, are never opened, and are removed when you close the browser. Take over to save one.", message: "Keep downloads. Files wait in a locked folder, are never opened, and are removed when you close the browser. Take over to save one." })}</span>
+                    </label>
+                  )}
+                </div>
+              )}
               <Button variant="outline" disabled={busy !== null || !!locked} onClick={() => open(null)}>
                 {i18n._({ id: "ui.Open a blank tab", message: "Open a blank tab" })}
               </Button>
@@ -328,6 +385,17 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             </div>
           )}
         </div>
+        {session && files.length > 0 && (
+          <ul className="flex shrink-0 flex-col gap-1 border-t bg-card p-2 text-sm" aria-label={i18n._({ id: "ui.Downloads", message: "Downloads" })}>
+            {files.map((f) => (
+              <li key={f.id} className="flex flex-wrap items-center gap-2">
+                <span className="min-w-0 flex-1 truncate">{f.untrusted_content.name}</span>
+                <span className="text-xs text-muted-foreground">{f.state === "ready" ? `${(f.bytes / 1048576).toFixed(1)} MB` : f.state === "downloading" ? i18n._({ id: "ui.Downloading...", message: "Downloading..." }) : f.reason}</span>
+                {f.state === "ready" && <Button size="sm" variant="outline" disabled={!mine || !!locked || !browser.saveDownload} title={mine ? undefined : i18n._({ id: "ui.Take over to save a file.", message: "Take over to save a file." })} onClick={() => void saveFile(f.id)}>{i18n._({ id: "ui.Save", message: "Save" })}</Button>}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );

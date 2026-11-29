@@ -6,7 +6,7 @@ import { StackClientError } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
   StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
-  StackBrowserInput, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
+  StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
 } from "./StackClient";
 import { seedChoicesView, seedUnused } from "./fakeStackData";
 import { createFakeConnections, createFakeEgress } from "./fakeConnections";
@@ -44,7 +44,7 @@ export interface FakeStackClient extends StackClient {
   /** Paired Homes and MCP servers, in memory. */
   connections: FakeConnections;
   /** The hosted browser, in memory. `inputs` is what a person's pointer and keys sent; `push` plays a socket event to the open viewer. */
-  browser: NonNullable<StackClient["browser"]> & { sessions: StackBrowserSession[]; inputs: StackBrowserInput[]; push(event: StackBrowserStreamEvent): void; dropStream(code?: number, reason?: string): void };
+  browser: NonNullable<StackClient["browser"]> & { sessions: StackBrowserSession[]; files: StackBrowserDownload[]; inputs: StackBrowserInput[]; push(event: StackBrowserStreamEvent): void; dropStream(code?: number, reason?: string): void };
 }
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -209,15 +209,22 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     browser: (() => {
       const sessions: StackBrowserSession[] = [];
       const inputs: StackBrowserInput[] = [];
+      const profileRows: StackBrowserProfile[] = [];
+      const fileRows: StackBrowserDownload[] = [];
     let closer: ((why?: { code: number; reason: string }) => void) | null = null;
     let listener: ((event: StackBrowserStreamEvent) => void) | null = null;
       const need = (id: string) => { const found = sessions.find((x) => x.id === id); if (!found) throw new StackClientError("No browser session has this id. Reload the page.", "not_found"); return found; };
       return {
         sessions, inputs,
         push: (event: StackBrowserStreamEvent) => listener?.(event),
+        async profiles() { await gate("browser.profiles", []); return { profiles: clone(profileRows) }; },
+        async deleteProfile(name) { await gate("browser.deleteProfile", [name]); const at = profileRows.findIndex((x) => x.name === name); if (at >= 0) profileRows.splice(at, 1); },
+        async downloads(id) { await gate("browser.downloads", [id]); need(id); return { cap_bytes: 209715200, files: clone(fileRows) }; },
+        async saveDownload(id, downloadId) { await gate("browser.saveDownload", [id, downloadId]); const f = fileRows.find((x) => x.id === downloadId); if (!f) throw new StackClientError("That file is gone.", "not_found"); return { name: f.untrusted_content.name, blob: new Blob(["data"]) }; },
+        files: fileRows,
         async list() { await gate("browser.list", []); return { sessions: clone(sessions) }; },
         async connections() { await gate("browser.connections", []); return { default: { route: "vpn-1", state: "up" }, routes: [{ name: "vpn-1", exit_hint: "Netherlands", state: "up", paused: false }, { name: "vpn-3", exit_hint: "Switzerland", state: "up", paused: false }, { name: "vpn-old", exit_hint: "", state: "down", paused: true }] }; },
-        async create(body) { await gate("browser.create", [body]); const made: StackBrowserSession = { id: body.id, state: "ready", controller: "agent", confirm: "none", resting_hosts: [], address: "about:blank", held: null, egress: body.egress ?? null }; sessions.push(made); return clone(made); },
+        async create(body) { await gate("browser.create", [body]); const made: StackBrowserSession = { id: body.id, state: "ready", controller: "agent", confirm: "none", resting_hosts: [], address: "about:blank", held: null, egress: body.egress ?? null, downloads: body.downloads === true, profile: body.profile ?? null }; if (body.profile && !profileRows.some((x) => x.name === body.profile)) profileRows.push({ name: body.profile, bytes: 1200, updated_at: "2026-11-29T00:00:00Z", in_use: false }); sessions.push(made); return clone(made); },
         async handoff(id, reason) { await gate("browser.handoff", [id, reason]); const found = need(id); found.controller = "person"; found.state = "waiting_for_you"; return clone(found); },
         async resume(id) { await gate("browser.resume", [id]); const found = need(id); found.controller = "agent"; found.state = "ready"; return clone(found); },
         async answerHeld(id, approve) { await gate("browser.answerHeld", [id, approve]); need(id); },

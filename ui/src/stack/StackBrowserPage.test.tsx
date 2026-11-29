@@ -177,4 +177,32 @@ describe("Browser page", () => {
     expect(wheels).toHaveLength(1);
     expect(wheels[0]).toMatchObject({ dy: 100 });
   });
+
+  test("a saved sign-in name and keep-downloads are sent at start; a saved sign-in can be forgotten", async () => {
+    const client = createFakeStackClient();
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    fireEvent.change(await screen.findByLabelText("Saved sign-in (optional)"), { target: { value: "Home Accounts" } });
+    await click(screen.getByRole("checkbox"));
+    await click(screen.getByRole("button", { name: "Open a blank tab" }));
+    await waitFor(() => expect(client.browser.sessions).toHaveLength(1));
+    expect(client.browser.sessions[0]).toMatchObject({ profile: "home-accounts", downloads: true });
+    await click(await screen.findByRole("button", { name: "Close session" }));
+    await waitFor(() => expect(client.browser.sessions).toHaveLength(0));
+    await click(await screen.findByRole("button", { name: "Forget the saved sign-in home-accounts" }));
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Forget the saved sign-in home-accounts" })).toBeNull());
+  });
+
+  test("a download waits in the list and can be saved only while a person has control", async () => {
+    const client = createFakeStackClient();
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    await click(await screen.findByRole("checkbox"));
+    await click(screen.getByRole("button", { name: "Open a blank tab" }));
+    await waitFor(() => expect(client.browser.sessions).toHaveLength(1));
+    client.browser.files.push({ id: "d-1", state: "ready", bytes: 2097152, sha256: "a".repeat(64), reason: null, untrusted_content: { name: "invoice.pdf" } });
+    const save = await screen.findByRole("button", { name: "Save" }, { timeout: 4000 });
+    expect((save as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByText("invoice.pdf")).toBeTruthy();
+    await said(client, "person");
+    await waitFor(() => expect((screen.getByRole("button", { name: "Save" }) as HTMLButtonElement).disabled).toBe(false));
+  });
 });

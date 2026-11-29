@@ -1,3 +1,7 @@
+## [ui-v0.5.812] - 2026-11-29
+
+- Hosted browser page: a "Saved sign-in" name (with chips to reuse or forget one) and a "Keep downloads" checkbox before a session starts, and a downloads list under the page with a Save button that works only while a person has control (BROWSER-05, BROWSER-07). New optional `StackBrowserClient.profiles`, `deleteProfile`, `downloads` and `saveDownload`, and `downloads` and `profile` on a session; the fake client carries them. A host without them shows neither control.
+
 ## [ui-v0.5.811] - 2026-11-29
 
 - `StackConnectionsPage` no longer draws its own title and sentence; the host's shell supplies them (it showed twice in the Stack admin page).

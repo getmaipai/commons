@@ -87,7 +87,7 @@ export interface StackLoraInstallBody { media: StackLoraMedia; source: StackLora
 /** The part of a Stack job the page shows (`GET /stack/v1/jobs/{id}`). */
 export interface StackLoraJob { id: string; state: "queued" | "running" | "waiting_for_you" | "paused" | "stalled" | "done" | "failed" | "cancelled"; percent: number; status: string; reason: string | null }
 /** One hosted browser session as the Browser page shows it (`GET /stack/v1/browser/sessions`). Page text never travels in this shape. */
-export interface StackBrowserSession { id: string; state: "ready" | "waiting_for_you" | "closed"; controller: "agent" | "person"; confirm: "none" | "all-actions"; resting_hosts: string[]; address: string; /** The one action waiting for a person, as plain words (never page text). */ held: { action: string; ref: string | null } | null; /** The connection it was started on: a route name, `direct`, or null when the Stack's rules chose (a newer Stack sends it). */ egress?: string | null }
+export interface StackBrowserSession { id: string; state: "ready" | "waiting_for_you" | "closed"; controller: "agent" | "person"; confirm: "none" | "all-actions"; resting_hosts: string[]; address: string; /** The one action waiting for a person, as plain words (never page text). */ held: { action: string; ref: string | null } | null; /** The connection it was started on: a route name, `direct`, or null when the Stack's rules chose (a newer Stack sends it). */ egress?: string | null; /** Whether downloads are kept, and the saved sign-in this session uses (a newer Stack sends them). */ downloads?: boolean; profile?: string | null }
 /** The connections a session can start on, and the one the Stack's rules pick when none is named. `direct` is always a choice and is not listed. */
 export interface StackBrowserConnections { default: { route: string; state: string }; routes: Array<{ name: string; exit_hint: string; state: string; paused: boolean }> }
 /** What the viewer's socket tells the page. Pictures are JPEG bytes, shown as they arrive. */
@@ -105,13 +105,23 @@ export type StackBrowserInput =
   | { t: "back" | "forward" | "reload" | "stop" }
   | { t: "resize"; width: number; height: number; scale?: number };
 export interface StackBrowserStream { send(input: StackBrowserInput): void; close(): void }
+/** A saved sign-in (`GET /stack/v1/browser/sessions/profiles`): a name and a size, never the state itself. */
+export interface StackBrowserProfile { name: string; bytes: number; updated_at: string; in_use: boolean }
+/** One file in a session's download quarantine. The Stack never opens it; `untrusted_content.name` is the name the site suggested. */
+export interface StackBrowserDownload { id: string; state: "downloading" | "ready" | "refused" | "failed"; bytes: number; sha256: string | null; reason: string | null; untrusted_content: { name: string } }
 export interface StackBrowserClient {
   /** `GET /stack/v1/browser/sessions`. */
   list(): Promise<{ sessions: StackBrowserSession[] }>;
   /** `POST /stack/v1/browser/sessions` with `driver: "person"`. Refused with the Stack's own sentence when the browser is off or the limit is reached. */
   /** `GET` the connections (routes and the default). A host that cannot list them leaves this out and the page shows no connection button. */
   connections?(): Promise<StackBrowserConnections>;
-  create(body: { id: string; egress?: string; allow_hosts?: string[]; deny_hosts?: string[] }): Promise<StackBrowserSession>;
+  create(body: { id: string; egress?: string; allow_hosts?: string[]; deny_hosts?: string[]; downloads?: boolean; profile?: string }): Promise<StackBrowserSession>;
+  /** Saved sign-ins and forgetting one. A host that has no profiles leaves these out and the page shows no sign-in field. */
+  profiles?(): Promise<{ profiles: StackBrowserProfile[] }>;
+  deleteProfile?(name: string): Promise<void>;
+  /** The session's download quarantine, and copying one file out (only while a person holds control). A host without them shows no downloads. */
+  downloads?(id: string): Promise<{ cap_bytes: number; files: StackBrowserDownload[] }>;
+  saveDownload?(id: string, downloadId: string): Promise<{ name: string; blob: Blob }>;
   /** `POST /stack/v1/browser/sessions/{id}/handoff`: a person takes control (the agent is locked out until `resume`). */
   handoff(id: string, reason: string): Promise<StackBrowserSession>;
   /** `POST /stack/v1/browser/sessions/{id}/resume`: control goes back to the agent. */
