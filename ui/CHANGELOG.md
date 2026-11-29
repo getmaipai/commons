@@ -1,3 +1,7 @@
+## [ui-v0.5.785] - 2026-11-28
+
+- Audio player with `details_placement: side` on a wide screen: the whole page takes the cover art's colour as a soft wash, and the title is shown once (in the details column), not twice.
+
 ## [ui-v0.5.784] - 2026-11-28
 
 - `episode_list` `paging`: the list asks for a page at a time, sends the last row's position back, and loads the next page as the end nears the screen (`useListBinding`). Lists without `paging` are unchanged.

@@ -2093,7 +2093,8 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
         const voiceover = adultOnly ? undefined : host?.voiceoverFor?.(mediaItem);
         const side = node.details_placement === "side" && node.details === true && audioLayout;
         return (
-          <div className={side ? "lg:grid lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:items-start lg:gap-x-10 flex flex-col gap-6" : "contents"} data-slot={side ? "player-with-side-details" : undefined}>
+          <div className={side ? "relative isolate lg:grid lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:items-start lg:gap-x-10 flex flex-col gap-6" : "contents"} data-slot={side ? "player-with-side-details" : undefined}>
+            {side ? <ArtGradient art={localPicture(readField(r, field("poster", "poster"))) ?? null} className="max-lg:hidden -inset-x-4 -top-4 h-[calc(100%+2rem)] max-h-none min-h-[100dvh]" /> : null}
             <Player
               stacked={side}
               live={r.live === true}
