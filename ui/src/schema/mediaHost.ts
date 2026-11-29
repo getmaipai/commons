@@ -1,4 +1,4 @@
-import { createContext } from "react";
+import { createContext, type ReactNode } from "react";
 import type { PlayerVoiceover } from "@/kit/primitives/Player";
 import { i18n } from "@/kit/i18n";
 
@@ -52,6 +52,8 @@ export interface MediaHost {
   /** Lets a Play button show Pause for the item that is playing now. */
   /** AD-MARK-01: a tap on a status mark (an episode row or the player's tool row). Return true when the host handled it (it opens its own sheet); false or absent lets the node's `on_mark` action run. */
   markTap?(markId: string, item: Record<string, unknown>): boolean;
+  /** A control drawn at the end of the title row under a player (Home's episode 3-dot menu). Called during render with the bound item. */
+  detailsTitleAction?(item: Record<string, unknown>): ReactNode;
   playback?: { subscribe(listener: () => void): () => void; isPlaying(mediaId: string): boolean; pause(mediaId: string): void };
   /** `mediaId` is the action's `media_id` with its `{field}` placeholders filled; `item` is the bound row it fired for. */
   onPlay(mediaId: string, item: Record<string, unknown>, options?: MediaPlayOptions): void | Promise<void>;

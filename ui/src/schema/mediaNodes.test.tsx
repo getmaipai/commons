@@ -388,11 +388,9 @@ describe("MEDIA-POLISH-01", () => {
     try {
       const view = inVideos(player, { onPlay: () => {} });
       expect(await view.findByText("12 min · 4 chapters")).toBeTruthy();
-      expect(view.getByText("A careful build from start to finish.").className).toContain("line-clamp-2");
-      const more = view.getByRole("button", { name: "Show more" });
-      expect(more.getAttribute("aria-expanded")).toBe("false");
-      fireEvent.click(more);
-      expect(view.getByRole("button", { name: "Show less" }).getAttribute("aria-expanded")).toBe("true");
+      // The whole description shows at once: no clamp and no Show more button.
+      expect(view.getByText("A careful build from start to finish.").className).not.toContain("line-clamp");
+      expect(view.queryByRole("button", { name: "Show more" })).toBeNull();
       expect(view.getByRole("button", { name: "0:00 Intro" })).toBeTruthy();
       const video = view.container.querySelector("video")!;
       // The rendered chapter seeks the existing media element.
