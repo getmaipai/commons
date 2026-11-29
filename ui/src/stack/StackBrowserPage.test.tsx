@@ -47,6 +47,7 @@ describe("Browser page", () => {
     await client.browser.create({ id: "person-test0002" });
     render(<StackBrowserPage client={client} pollMs={0} />);
     await click(await screen.findByRole("button", { name: "Take over" }));
+    await act(async () => { client.browser.push({ t: "state", controller: "person", address: "https://example.com/" }); });
     const input = await screen.findByLabelText("Address");
     await act(async () => { fireEvent.change(input, { target: { value: "https://example.com/" } }); });
     await click(screen.getByRole("button", { name: "Go" }));
@@ -109,5 +110,29 @@ describe("Browser page", () => {
     await click(await screen.findByRole("button", { name: "Start a browser session" }));
     expect(await screen.findByText("You are in control")).toBeTruthy();
     expect(client.calls.some((call) => call.method === "browser.handoff")).toBe(true);
+  });
+
+  test("the toolbar: Back, Forward and Reload send their inputs only when they can, a failed address shows its sentence, and loading turns Reload into Stop", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0006" });
+    client.browser.sessions[0]!.controller = "person";
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    await screen.findByRole("img", { name: "The hosted browser's page" });
+    await act(async () => { client.browser.push({ t: "state", controller: "person", address: "https://example.com/", can_back: true, can_forward: false, loading: false }); });
+    await click(screen.getByRole("button", { name: "Back" }));
+    expect((screen.getByRole("button", { name: "Forward" }) as HTMLButtonElement).disabled).toBe(true);
+    await click(screen.getByRole("button", { name: "Reload" }));
+    expect(client.browser.inputs.filter((input) => input.t === "back" || input.t === "reload").map((input) => input.t)).toEqual(["back", "reload"]);
+    await act(async () => { client.browser.push({ t: "state", controller: "person", address: "https://example.com/", loading: true, error: "That address did not open (no route)." }); });
+    expect(screen.getByRole("button", { name: "Stop loading" })).toBeTruthy();
+    expect(screen.getByText(/did not open/)).toBeTruthy();
+  });
+
+  test("Start shows that something is happening", async () => {
+    const client = createFakeStackClient();
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    const start = await screen.findByRole("button", { name: "Start a browser session" });
+    await act(async () => { fireEvent.click(start); });
+    expect(await screen.findByRole("button", { name: "Take over" })).toBeTruthy();
   });
 });

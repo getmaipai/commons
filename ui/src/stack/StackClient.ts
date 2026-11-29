@@ -89,13 +89,19 @@ export interface StackLoraJob { id: string; state: "queued" | "running" | "waiti
 /** One hosted browser session as the Browser page shows it (`GET /stack/v1/browser/sessions`). Page text never travels in this shape. */
 export interface StackBrowserSession { id: string; state: "ready" | "waiting_for_you" | "closed"; controller: "agent" | "person"; confirm: "none" | "all-actions"; resting_hosts: string[]; address: string; /** The one action waiting for a person, as plain words (never page text). */ held: { action: string; ref: string | null } | null }
 /** What the viewer's socket tells the page. Pictures are JPEG bytes, shown as they arrive. */
-export type StackBrowserStreamEvent = { t: "state"; controller: "agent" | "person"; address: string } | { t: "frame"; jpeg: Blob };
+export type StackBrowserStreamEvent =
+  /** `title`, `loading`, `can_back`, `can_forward` and `error` come from a newer Stack; an older one sends only controller and address. `error` is the sentence for an address that would not open. */
+  | { t: "state"; controller: "agent" | "person"; address: string; title?: string; loading?: boolean; can_back?: boolean; can_forward?: boolean; error?: string | null }
+  | { t: "frame"; jpeg: Blob };
 /** What a person's pointer and keys send back, in page pixels. */
 export type StackBrowserInput =
   | { t: "pointer"; type: "move" | "down" | "up" | "wheel"; x: number; y: number; button?: "left" | "right" | "middle"; dy?: number }
   | { t: "key"; type: "down" | "up" | "char"; key: string; text?: string }
-  /** A person types an address: only http and https are opened, and only while the person holds control. */
-  | { t: "nav"; url: string };
+  /** A person types an address or a search: a site gets https, other text is searched, and only while the person holds control. */
+  | { t: "nav"; url: string }
+  /** The toolbar, and the pane's size in CSS pixels so the page window matches it (a sharp, unstretched picture). */
+  | { t: "back" | "forward" | "reload" | "stop" }
+  | { t: "resize"; width: number; height: number };
 export interface StackBrowserStream { send(input: StackBrowserInput): void; close(): void }
 export interface StackBrowserClient {
   /** `GET /stack/v1/browser/sessions`. */
