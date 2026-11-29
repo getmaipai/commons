@@ -1,3 +1,7 @@
+## [ui-v0.5.820] - 2026-11-29
+
+- Player details, Transcript tab: when there is no transcript the host can say how to get one. An item's `transcript_empty` text shows in its place, with a button (`transcript_empty_action`) that calls the host's mark tap (`transcript_empty_mark`, default `ads`). A search with no match still says nothing matches.
+
 ## [ui-v0.5.819] - 2026-11-29
 
 - Phone Now Playing: the cover is smaller and fades into the page on every side (no overlap with the title); the meta line takes a right-aligned `meta_end` (an episode's number); the host's title action sits at the right end of the tool row; the edit control is an icon in the audio player; the seek buttons are larger; the volume slider is not drawn where a page cannot set the volume (iPhone, iPad); the seek and volume sliders let the page scroll on a vertical drag; the floating menu circle is hidden under a page's own Back button.

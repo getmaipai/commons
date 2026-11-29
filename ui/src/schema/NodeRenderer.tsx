@@ -2179,7 +2179,12 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
                 chapters={(readField(r, field("chapters", "chapters")) as PlayerChapter[] | undefined) ?? undefined}
                 seek={(time) => { if (mediaEl.current) mediaEl.current.currentTime = time; }}
                 show={node.details_show}
-                transcript={node.details_show?.includes("transcript") ? { bind: node.transcript_bind, state, fallback: readField(r, field("transcript", "transcript")), getMedia: () => mediaEl.current, phone } : undefined}
+                transcript={node.details_show?.includes("transcript") ? { bind: node.transcript_bind, state, fallback: readField(r, field("transcript", "transcript")), getMedia: () => mediaEl.current, phone, empty: typeof r.transcript_empty === "string" && r.transcript_empty !== "" ? (
+                  <span className="flex flex-col items-start gap-2">
+                    <span>{r.transcript_empty}</span>
+                    {typeof r.transcript_empty_action === "string" && host?.markTap ? <Button type="button" variant="secondary" size="sm" onClick={() => { host.markTap!(typeof r.transcript_empty_mark === "string" ? r.transcript_empty_mark : "ads", r); }}>{r.transcript_empty_action}</Button> : null}
+                  </span>
+                ) : undefined } : undefined}
               />
               </div>
             ) : null}
@@ -2258,7 +2263,7 @@ function toTranscriptLines(value: unknown): TranscriptLine[] {
   return rows.filter((row): row is TranscriptLine => !!row && typeof row === "object" && typeof (row as Row).start_s === "number" && typeof (row as Row).text === "string");
 }
 
-function BoundTranscript({ bind, state, ...rest }: { bind: NonNullable<PlayerNode["transcript_bind"]>; state: Row; getMedia: () => HTMLMediaElement | null | undefined; onSeek: (s: number) => void }) {
+function BoundTranscript({ bind, state, ...rest }: { bind: NonNullable<PlayerNode["transcript_bind"]>; state: Row; emptyText?: ReactNode; getMedia: () => HTMLMediaElement | null | undefined; onSeek: (s: number) => void }) {
   const query = useBinding<unknown>(bind, state);
   if (query.isError) return <p role="status" className="text-base text-destructive">{i18n._({ id: "ui.Could not load the transcript. Check that you are online, then try again.", message: "Could not load the transcript. Check that you are online, then try again." })}</p>;
   return <TranscriptPanel lines={toTranscriptLines(query.data)} {...rest} />;
@@ -2270,7 +2275,7 @@ function PlayerDetails({ title, subtitle, facts, description, descriptionMore, c
   descriptionMore?: string;
   /** A control the host draws at the end of the title row (Home puts an episode's 3-dot menu here). */
   titleAction?: ReactNode;
-  transcript?: { bind?: PlayerNode["transcript_bind"]; state: Row; fallback: unknown; getMedia: () => HTMLMediaElement | null | undefined; phone: boolean };
+  transcript?: { bind?: PlayerNode["transcript_bind"]; state: Row; fallback: unknown; getMedia: () => HTMLMediaElement | null | undefined; phone: boolean; /** Shown in place of "No transcript" when there is none (a host can offer how to get one). */ empty?: ReactNode };
   title: string;
   subtitle?: string;
   facts?: string;
@@ -2317,8 +2322,8 @@ function PlayerDetails({ title, subtitle, facts, description, descriptionMore, c
       {transcript && tab === "transcript" ? (
         <div className="flex max-h-[60dvh] min-h-0 flex-col py-2" data-slot="player-transcript-inline">
           {transcript.bind
-            ? <BoundTranscript bind={transcript.bind} state={transcript.state} getMedia={transcript.getMedia} onSeek={seek} />
-            : <TranscriptPanel lines={toTranscriptLines(transcript.fallback)} getMedia={transcript.getMedia} onSeek={seek} />}
+            ? <BoundTranscript bind={transcript.bind} state={transcript.state} emptyText={transcript.empty} getMedia={transcript.getMedia} onSeek={seek} />
+            : <TranscriptPanel lines={toTranscriptLines(transcript.fallback)} emptyText={transcript.empty} getMedia={transcript.getMedia} onSeek={seek} />}
         </div>
       ) : null}
       {(show ?? ["title", "facts", "description", "chapters"]).includes("chapters") && !detail && chapters?.length ? <div className="flex flex-col" aria-label={i18n._({ id: "ui.Chapters", message: "Chapters" })}>{chapters.map((chapter) => <Button key={`${chapter.start_s}-${chapter.title}`} type="button" variant="ghost" size="sm" className="justify-start" onClick={() => seek(chapter.start_s)}>{formatTime(chapter.start_s)} {chapter.title}</Button>)}</div> : null}

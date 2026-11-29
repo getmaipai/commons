@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { i18n } from "@/kit/i18n";
 import { Input } from "@/kit/ui/input";
 import { cn } from "@/kit/utils";
@@ -47,7 +47,7 @@ export function TranscriptPanel({ lines, currentTime, getMedia, onSeek, label, s
   onSeek: (seconds: number) => void;
   label?: string;
   searchLabel?: string;
-  emptyText?: string;
+  emptyText?: ReactNode;
   className?: string;
 }) {
   const all = useMemo(() => normalizeTranscript(lines), [lines]);
@@ -75,7 +75,7 @@ export function TranscriptPanel({ lines, currentTime, getMedia, onSeek, label, s
     <section aria-label={label ?? i18n._({ id: "ui.Transcript", message: "Transcript" })} data-slot="transcript" className={cn("flex min-h-0 min-w-0 flex-col gap-3", className)}>
       <Input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label={searchLabel ?? i18n._({ id: "ui.Search the transcript", message: "Search the transcript" })} placeholder={searchLabel ?? i18n._({ id: "ui.Search the transcript", message: "Search the transcript" })} />
       {all.length === 0 || shown.length === 0 ? (
-        <p role="status" className="text-muted-foreground text-base">{emptyText ?? (all.length === 0 ? i18n._({ id: "ui.No transcript for this episode yet.", message: "No transcript for this episode yet." }) : i18n._({ id: "ui.Nothing in the transcript matches.", message: "Nothing in the transcript matches." }))}</p>
+        <div role="status" className="text-muted-foreground text-base">{all.length === 0 ? (emptyText ?? i18n._({ id: "ui.No transcript for this episode yet.", message: "No transcript for this episode yet." })) : i18n._({ id: "ui.Nothing in the transcript matches.", message: "Nothing in the transcript matches." })}</div>
       ) : (
         <ol className="flex min-h-0 flex-col gap-1 overflow-y-auto" data-slot="transcript-lines">
           {shown.map((line) => {
