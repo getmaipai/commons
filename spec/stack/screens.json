@@ -49,6 +49,14 @@
       "kit": null
     },
     {
+      "id": "browser",
+      "label": "Browser",
+      "question": "What is the hosted browser doing, and do you want to take over?",
+      "group": "setup",
+      "tab": "models",
+      "kit": "StackBrowserPage"
+    },
+    {
       "id": "drives",
       "label": "Drives",
       "question": "Where the Stack keeps its files, and how full each drive is.",

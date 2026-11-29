@@ -1,3 +1,7 @@
+## [ui-v0.5.788] - 2026-11-29
+
+- Stack: the Browser page (`StackBrowserPage`) and an optional `browser` client on `StackClient`: watch the Stack's hosted browser, take over to sign in or click, give it back to the agent, close the session.
+
 ## [ui-v0.5.787] - 2026-11-28
 
 - Audio player: a long title wraps to two lines (three on a wide screen) instead of being cut off with an ellipsis.

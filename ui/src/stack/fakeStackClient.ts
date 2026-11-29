@@ -6,7 +6,7 @@ import { StackClientError } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
   StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
-  StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
+  StackBrowserInput, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
 } from "./StackClient";
 import { seedChoicesView, seedUnused } from "./fakeStackData";
 
@@ -37,6 +37,8 @@ export interface FakeStackClient extends StackClient {
   licences: NonNullable<StackClient["licences"]> & { snapshot(): StackLicences };
   /** The style library, for assertions. A job it starts is over on the third read of `job`. */
   loras: NonNullable<StackClient["loras"]> & { snapshot(): StackLora[]; hasKey(site: "huggingface" | "civitai"): boolean };
+  /** The hosted browser, in memory. `inputs` is what a person's pointer and keys sent; `push` plays a socket event to the open viewer. */
+  browser: NonNullable<StackClient["browser"]> & { sessions: StackBrowserSession[]; inputs: StackBrowserInput[]; push(event: StackBrowserStreamEvent): void };
 }
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -196,6 +198,23 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     drives: driveApi,
     licences: licenceApi,
     loras: loraApi,
+    browser: (() => {
+      const sessions: StackBrowserSession[] = [];
+      const inputs: StackBrowserInput[] = [];
+      let listener: ((event: StackBrowserStreamEvent) => void) | null = null;
+      const need = (id: string) => { const found = sessions.find((x) => x.id === id); if (!found) throw new StackClientError("No browser session has this id. Reload the page.", "not_found"); return found; };
+      return {
+        sessions, inputs,
+        push: (event: StackBrowserStreamEvent) => listener?.(event),
+        async list() { await gate("browser.list", []); return { sessions: clone(sessions) }; },
+        async create(body) { await gate("browser.create", [body]); const made: StackBrowserSession = { id: body.id, state: "ready", controller: "agent", confirm: "none", resting_hosts: [], address: "about:blank" }; sessions.push(made); return clone(made); },
+        async handoff(id, reason) { await gate("browser.handoff", [id, reason]); const found = need(id); found.controller = "person"; found.state = "waiting_for_you"; return clone(found); },
+        async resume(id) { await gate("browser.resume", [id]); const found = need(id); found.controller = "agent"; found.state = "ready"; return clone(found); },
+        async answerHeld(id, approve) { await gate("browser.answerHeld", [id, approve]); need(id); },
+        async close(id) { await gate("browser.close", [id]); need(id); sessions.splice(sessions.findIndex((x) => x.id === id), 1); },
+        openStream(id, onEvent, onClose) { calls.push({ method: "browser.openStream", args: [id] }); listener = onEvent; return { send: (input) => { inputs.push(input); }, close: () => { listener = null; void onClose; } }; },
+      } satisfies FakeStackClient["browser"];
+    })(),
     failNext(method, message, code = "refused") { failures.set(method, new StackClientError(message, code)); },
     snapshot: () => clone(view),
     emitChange: emit,

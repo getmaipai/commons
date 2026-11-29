@@ -1,0 +1,57 @@
+import { afterEach, describe, expect, test } from "bun:test";
+import { act, cleanup, fireEvent, render, within } from "@testing-library/react";
+import { StackBrowserPage } from "./StackBrowserPage";
+import { createFakeStackClient } from "./fakeStackClient";
+
+afterEach(cleanup);
+const screen = within(document.body);
+const click = (element: HTMLElement) => act(async () => { fireEvent.click(element); });
+
+describe("Browser page", () => {
+  test("a host without a browser client gets one plain sentence", async () => {
+    const client = createFakeStackClient(); (client as { browser?: unknown }).browser = undefined;
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    expect(await screen.findByText(/not available in this app yet/)).toBeTruthy();
+  });
+
+  test("with no session it offers to start one, and a refusal shows the Stack's own sentence", async () => {
+    const client = createFakeStackClient();
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    client.failNext("browser.create" as never, "The hosted browser is switched off. Turn it on in Settings, Browser.", "browser_off");
+    await click(await screen.findByRole("button", { name: "Start a browser session" }));
+    expect(await screen.findByText(/switched off/)).toBeTruthy();
+    await click(screen.getByRole("button", { name: "Start a browser session" }));
+    expect(await screen.findByRole("button", { name: "Take over" })).toBeTruthy();
+    expect(client.browser.sessions).toHaveLength(1);
+  });
+
+  test("while the agent drives, input is not sent; after Take over it is, and Give back stops it", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0001" });
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    const view = await screen.findByRole("img", { name: "The hosted browser's page" });
+    await act(async () => { fireEvent.pointerDown(view, { clientX: 5, clientY: 5 }); });
+    expect(client.browser.inputs).toHaveLength(0);
+    await click(screen.getByRole("button", { name: "Take over" }));
+    expect(await screen.findByText("You are in control")).toBeTruthy();
+    await act(async () => { fireEvent.keyDown(view, { key: "a" }); });
+    expect(client.browser.inputs.some((input) => input.t === "key" && input.type === "char" && input.text === "a")).toBe(true);
+    await click(screen.getByRole("button", { name: "Give back to the agent" }));
+    const before = client.browser.inputs.length;
+    await act(async () => { fireEvent.keyDown(view, { key: "b" }); });
+    expect(client.browser.inputs).toHaveLength(before);
+  });
+
+  test("the address bar sends a nav only while the person holds control, and Close removes the session", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0002" });
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    await click(await screen.findByRole("button", { name: "Take over" }));
+    const input = await screen.findByLabelText("Address");
+    await act(async () => { fireEvent.change(input, { target: { value: "https://example.com/" } }); });
+    await click(screen.getByRole("button", { name: "Go" }));
+    expect(client.browser.inputs).toContainEqual({ t: "nav", url: "https://example.com/" });
+    await click(screen.getByRole("button", { name: "Close session" }));
+    expect(await screen.findByRole("button", { name: "Start a browser session" })).toBeTruthy();
+  });
+});

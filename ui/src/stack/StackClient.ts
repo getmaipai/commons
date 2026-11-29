@@ -86,6 +86,33 @@ export interface StackLoraPatch { name?: string; classification?: StackLoraClass
 export interface StackLoraInstallBody { media: StackLoraMedia; source: StackLoraSite; url: string; name: string; licence?: string; audience?: StackLoraClass; strength_default?: number; trigger_words?: string[]; disk_id?: string | null; sha256?: string; source_url?: string; base_model?: string | null }
 /** The part of a Stack job the page shows (`GET /stack/v1/jobs/{id}`). */
 export interface StackLoraJob { id: string; state: "queued" | "running" | "waiting_for_you" | "paused" | "stalled" | "done" | "failed" | "cancelled"; percent: number; status: string; reason: string | null }
+/** One hosted browser session as the Browser page shows it (`GET /stack/v1/browser/sessions`). Page text never travels in this shape. */
+export interface StackBrowserSession { id: string; state: "ready" | "waiting_for_you" | "closed"; controller: "agent" | "person"; confirm: "none" | "all-actions"; resting_hosts: string[]; address: string }
+/** What the viewer's socket tells the page. Pictures are JPEG bytes, shown as they arrive. */
+export type StackBrowserStreamEvent = { t: "state"; controller: "agent" | "person"; address: string } | { t: "frame"; jpeg: Blob };
+/** What a person's pointer and keys send back, in page pixels. */
+export type StackBrowserInput =
+  | { t: "pointer"; type: "move" | "down" | "up" | "wheel"; x: number; y: number; button?: "left" | "right" | "middle"; dy?: number }
+  | { t: "key"; type: "down" | "up" | "char"; key: string; text?: string }
+  /** A person types an address: only http and https are opened, and only while the person holds control. */
+  | { t: "nav"; url: string };
+export interface StackBrowserStream { send(input: StackBrowserInput): void; close(): void }
+export interface StackBrowserClient {
+  /** `GET /stack/v1/browser/sessions`. */
+  list(): Promise<{ sessions: StackBrowserSession[] }>;
+  /** `POST /stack/v1/browser/sessions` with `driver: "person"`. Refused with the Stack's own sentence when the browser is off or the limit is reached. */
+  create(body: { id: string; egress?: string; allow_hosts?: string[]; deny_hosts?: string[] }): Promise<StackBrowserSession>;
+  /** `POST /stack/v1/browser/sessions/{id}/handoff`: a person takes control (the agent is locked out until `resume`). */
+  handoff(id: string, reason: string): Promise<StackBrowserSession>;
+  /** `POST /stack/v1/browser/sessions/{id}/resume`: control goes back to the agent. */
+  resume(id: string): Promise<StackBrowserSession>;
+  /** `POST /stack/v1/browser/sessions/{id}/approve` and `/refuse`: the one held action. */
+  answerHeld(id: string, approve: boolean): Promise<void>;
+  /** `DELETE /stack/v1/browser/sessions/{id}`. */
+  close(id: string): Promise<void>;
+  /** The viewer socket. The host builds the address (the Stack's own, or Home's relay) and adds its own credentials. */
+  openStream(id: string, onEvent: (event: StackBrowserStreamEvent) => void, onClose: () => void): StackBrowserStream;
+}
 export interface StackLorasClient {
   /** `GET /stack/v1/loras`; `removed: true` lists the trash. A host that redacts may put one `{ locked: true }` tile in the list. */
   list(options?: { removed?: boolean }): Promise<{ loras: Array<StackLora | StackLoraLocked>; trash_days: number }>;
@@ -118,6 +145,8 @@ export interface StackClient {
   licences?: StackLicencesClient;
   /** Optional style (LoRA) library for `StackLorasPage`. Hosts without it keep every other page unchanged. */
   loras?: StackLorasClient;
+  /** Optional hosted browser for `StackBrowserPage`. Hosts without it keep every other page unchanged. */
+  browser?: StackBrowserClient;
   /** `GET /stack/v1/choices`: everything the page shows, in one read. Starts no work. */
   readChoices(): Promise<StackChoicesView>;
   /** `PUT /stack/v1/settings` with `stack.roles.<role>.enabled`. */

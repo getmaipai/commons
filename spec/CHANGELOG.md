@@ -1,3 +1,7 @@
+## [spec-v0.1.502] - 2026-11-29
+
+- `stack/screens.json`: the Browser screen (`browser`, kit `StackBrowserPage`), matching ui 0.5.788.
+
 ## [spec-v0.1.501] - 2026-11-28
 
 - `episode_list.paging` (`param`, `cursor_field`, `page_size`), matching ui 0.5.784.
