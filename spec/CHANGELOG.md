@@ -1,3 +1,7 @@
+## [spec-v0.1.517] - 2026-11-30
+
+- `ui/schema.json` `studio`: `layout` (`stack`, `workspace`) and `on_back`; `image_editor`: `layout` (`toolbar`, `workspace`).
+
 ## [spec-v0.1.516] - 2026-11-30
 
 - `ui/schema.json` `prompt_bar.writer`: `target`, `surface` (video, image, film) and optional `seconds_state`, `previous_state`, `cast_states`.

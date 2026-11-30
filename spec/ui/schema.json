@@ -2860,6 +2860,14 @@
           "default": false,
           "description": "Draw nothing when the bound data has no row (the page's picker is shown instead). A placeholder row still draws `empty_state`."
         },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "toolbar",
+            "workspace"
+          ],
+          "description": "`workspace` draws tool tiles with one-line descriptions on the right and a version strip under the picture."
+        },
         "initial_tool": {
           "type": "string",
           "enum": [
@@ -3245,6 +3253,17 @@
           "minLength": 1,
           "maxLength": 40,
           "default": "Export for editing"
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "stack",
+            "workspace"
+          ],
+          "description": "`workspace` draws one editor screen: a compact bar, the preview, a right panel of tool tiles and property tabs, the timeline docked below."
+        },
+        "on_back": {
+          "$ref": "#/$defs/action"
         },
         "export_placement": {
           "type": "string",
