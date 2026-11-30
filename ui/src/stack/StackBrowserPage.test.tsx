@@ -259,7 +259,7 @@ describe("Browser page sound", () => {
   };
   const unstub = () => { delete g.AudioContext; delete g.EncodedAudioChunk; delete g.AudioDecoder; played.length = 0; };
 
-  test("sound is muted by default, asks the Stack only when switched on, and plays packets until muted again", async () => {
+  test("sound is on by default: the page asks the Stack for it as soon as the picture connects, plays packets, and a click on the speaker mutes and unmutes", async () => {
     stub();
     try {
       const client = createFakeStackClient();
@@ -267,16 +267,69 @@ describe("Browser page sound", () => {
       render(<StackBrowserPage client={client} pollMs={0} />);
       await waitFor(() => expect(client.calls.some((call) => call.method === "browser.openStream")).toBe(true));
       await said(client, "person");
-      const button = await screen.findByRole("button", { name: "Unmute sound" });
-      expect(client.browser.inputs.some((i) => i.t === "audio")).toBe(false);
-      await click(button);
+      const button = await screen.findByRole("button", { name: "Mute sound" });
       expect(client.browser.inputs).toContainEqual({ t: "audio", on: true });
       await act(async () => { client.browser.push({ t: "sound", at: 1, packet: new Uint8Array([1, 2]) }); });
       expect(played).toHaveLength(1);
-      await click(await screen.findByRole("button", { name: "Mute sound" }));
+      await click(button);
       expect(client.browser.inputs).toContainEqual({ t: "audio", on: false });
       await act(async () => { client.browser.push({ t: "sound", at: 2, packet: new Uint8Array([3]) }); });
       expect(played).toHaveLength(1);
+      await click(await screen.findByRole("button", { name: "Unmute sound" }));
+      expect(client.browser.inputs.filter((i) => i.t === "audio" && i.on === true)).toHaveLength(2);
+    } finally { unstub(); }
+  });
+
+  test("a person who muted stays muted when the picture reconnects", async () => {
+    stub();
+    try {
+      const client = createFakeStackClient();
+      client.browser.sessions.push({ id: "s1", state: "ready", controller: "person", confirm: "none", resting_hosts: [], address: "https://example.com/", held: null });
+      render(<StackBrowserPage client={client} pollMs={0} />);
+      await waitFor(() => expect(client.calls.some((call) => call.method === "browser.openStream")).toBe(true));
+      await said(client, "person");
+      await click(await screen.findByRole("button", { name: "Mute sound" }));
+      await act(async () => { client.browser.dropStream(); });
+      await click(await screen.findByRole("button", { name: /Reconnect/ }));
+      await said(client, "person");
+      expect(await screen.findByRole("button", { name: "Unmute sound" })).toBeTruthy();
+      expect(client.browser.inputs.filter((i) => i.t === "audio" && i.on === true)).toHaveLength(1);
+    } finally { unstub(); }
+  });
+
+  test("a browser that holds sound back until a click says so, and the first click anywhere on the page lets it play", async () => {
+    stub();
+    const resumed: number[] = [];
+    let clicked = false;
+    document.addEventListener("pointerdown", () => { clicked = true; }, { capture: true, once: true });
+    g.AudioContext = class { currentTime = 0; destination = {}; state = "suspended"; resume() { resumed.push(1); if (clicked) this.state = "running"; return Promise.resolve(); } close() { return Promise.resolve(); } createBuffer() { return {}; } };
+    try {
+      const client = createFakeStackClient();
+      client.browser.sessions.push({ id: "s1", state: "ready", controller: "person", confirm: "none", resting_hosts: [], address: "https://example.com/", held: null });
+      render(<StackBrowserPage client={client} pollMs={0} />);
+      await waitFor(() => expect(client.calls.some((call) => call.method === "browser.openStream")).toBe(true));
+      await said(client, "person");
+      expect(await screen.findByText("Click anywhere to hear sound. Your browser waits for a click first.")).toBeTruthy();
+      await act(async () => { fireEvent.pointerDown(document.body); });
+      expect(resumed.length).toBeGreaterThan(0);
+      await waitFor(() => expect(screen.queryByText(/Click anywhere to hear sound/)).toBeNull());
+    } finally { unstub(); }
+  });
+
+  test("the speaker is green-ink when sound is on and amber-ink when muted, from kit tokens only", async () => {
+    stub();
+    try {
+      const client = createFakeStackClient();
+      client.browser.sessions.push({ id: "s1", state: "ready", controller: "person", confirm: "none", resting_hosts: [], address: "https://example.com/", held: null });
+      render(<StackBrowserPage client={client} pollMs={0} />);
+      await waitFor(() => expect(client.calls.some((call) => call.method === "browser.openStream")).toBe(true));
+      await said(client, "person");
+      const on = await screen.findByRole("button", { name: "Mute sound" });
+      expect(on.className).toContain("text-status-ok-ink");
+      await click(on);
+      const off = await screen.findByRole("button", { name: "Unmute sound" });
+      expect(off.className).toContain("text-status-warning-ink");
+      expect(off.className).not.toMatch(/#|rgb|oklch/);
     } finally { unstub(); }
   });
 
@@ -288,7 +341,7 @@ describe("Browser page sound", () => {
       render(<StackBrowserPage client={client} pollMs={0} />);
       await waitFor(() => expect(client.calls.some((call) => call.method === "browser.openStream")).toBe(true));
       await said(client, "person");
-      await click(await screen.findByRole("button", { name: "Unmute sound" }));
+      await screen.findByRole("button", { name: "Mute sound" });
       await act(async () => { client.browser.push({ t: "audio", state: "unavailable" }); });
       const off = await screen.findByRole("button", { name: "Unmute sound" });
       expect((off as HTMLButtonElement).disabled).toBe(true);
@@ -303,5 +356,57 @@ describe("Browser page sound", () => {
     await waitFor(() => expect(client.calls.some((call) => call.method === "browser.openStream")).toBe(true));
     await said(client, "person");
     expect(((await screen.findByRole("button", { name: "Unmute sound" })) as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+
+describe("Browser page address suggestions", () => {
+  const withSuggest = (rows: Array<{ address: string; title?: string; kind: "visited" | "site" }>) => {
+    const client = createFakeStackClient();
+    const asked: string[] = [];
+    (client.browser as { suggest?: unknown }).suggest = async (_id: string, text: string) => { asked.push(text); return { suggestions: rows.filter((r) => r.address.includes(text)) }; };
+    client.browser.sessions.push({ id: "s1", state: "ready", controller: "person", confirm: "none", resting_hosts: [], address: "about:blank", held: null });
+    return { client, asked };
+  };
+  const open = async (client: ReturnType<typeof createFakeStackClient>) => {
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    await waitFor(() => expect(client.calls.some((call) => call.method === "browser.openStream")).toBe(true));
+    await said(client, "person", "about:blank");
+    return (await screen.findByLabelText("Address")) as HTMLInputElement;
+  };
+
+  test("typing lists real addresses the Stack knows, and picking one opens it", async () => {
+    const { client, asked } = withSuggest([{ address: "https://news.example.com/world", title: "World news", kind: "visited" }, { address: "https://www.example.org/", kind: "site" }]);
+    const input = await open(client);
+    await act(async () => { fireEvent.focus(input); fireEvent.change(input, { target: { value: "example" } }); });
+    expect(await screen.findByRole("option", { name: /news\.example\.com\/world/ })).toBeTruthy();
+    expect(screen.getByRole("option", { name: /www\.example\.org/ })).toBeTruthy();
+    expect(asked).toContain("example");
+    await click(screen.getByRole("option", { name: /news\.example\.com\/world/ }));
+    expect(client.browser.inputs).toContainEqual({ t: "nav", url: "https://news.example.com/world" });
+  });
+
+  test("arrow keys move through the list and Enter opens the chosen one; Escape closes it", async () => {
+    const { client } = withSuggest([{ address: "https://a.example.com/", kind: "visited" }, { address: "https://b.example.com/", kind: "visited" }]);
+    const input = await open(client);
+    await act(async () => { fireEvent.focus(input); fireEvent.change(input, { target: { value: "example" } }); });
+    await screen.findAllByRole("option");
+    await act(async () => { fireEvent.keyDown(input, { key: "ArrowDown" }); });
+    await act(async () => { fireEvent.keyDown(input, { key: "ArrowDown" }); });
+    await act(async () => { fireEvent.keyDown(input, { key: "Enter" }); });
+    expect(client.browser.inputs).toContainEqual({ t: "nav", url: "https://b.example.com/" });
+    await act(async () => { fireEvent.focus(input); fireEvent.change(input, { target: { value: "example" } }); });
+    await screen.findAllByRole("option");
+    await act(async () => { fireEvent.keyDown(input, { key: "Escape" }); });
+    expect(screen.queryAllByRole("option")).toHaveLength(0);
+  });
+
+  test("a host without suggestions, or a Stack that fails to answer, leaves the plain address bar", async () => {
+    const client = createFakeStackClient();
+    client.browser.sessions.push({ id: "s1", state: "ready", controller: "person", confirm: "none", resting_hosts: [], address: "about:blank", held: null });
+    (client.browser as { suggest?: unknown }).suggest = async () => { throw new Error("down"); };
+    const input = await open(client);
+    await act(async () => { fireEvent.focus(input); fireEvent.change(input, { target: { value: "exa" } }); });
+    expect(screen.queryAllByRole("option")).toHaveLength(0);
+    expect(input.value).toBe("exa");
   });
 });

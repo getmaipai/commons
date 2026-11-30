@@ -6,7 +6,7 @@ import { StackClientError } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackGatedDownload, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
   StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
-  StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackHealthItem, StackCare, StackOsUpdates, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
+  StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackBrowserSuggestion, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackHealthItem, StackCare, StackOsUpdates, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
 } from "./StackClient";
 import { seedChoicesView, seedUnused } from "./fakeStackData";
 import { createFakeConnections, createFakeEgress } from "./fakeConnections";
@@ -332,6 +332,7 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
         async saveDownload(id, downloadId) { await gate("browser.saveDownload", [id, downloadId]); const f = fileRows.find((x) => x.id === downloadId); if (!f) throw new StackClientError("That file is gone.", "not_found"); return { name: f.untrusted_content.name, blob: new Blob(["data"]) }; },
         files: fileRows,
         async list() { await gate("browser.list", []); return { sessions: clone(sessions) }; },
+        async suggest(id, text) { await gate("browser.suggest", [id, text]); need(id); const pool: StackBrowserSuggestion[] = [{ address: "https://en.wikipedia.org/wiki/Main_Page", kind: "visited" }, { address: "https://www.wikipedia.org/", kind: "site" }, { address: "https://www.youtube.com/", kind: "site" }, { address: "https://github.com/", kind: "site" }]; const q = text.toLowerCase(); return { suggestions: pool.filter((r) => r.address.toLowerCase().includes(q) || (r.title ?? "").toLowerCase().includes(q)) }; },
         async connections() { await gate("browser.connections", []); return { default: { route: "vpn-1", state: "up" }, routes: [{ name: "vpn-1", exit_hint: "Netherlands", state: "up", paused: false }, { name: "vpn-3", exit_hint: "Switzerland", state: "up", paused: false }, { name: "vpn-old", exit_hint: "", state: "down", paused: true }] }; },
         async create(body) { await gate("browser.create", [body]); const made: StackBrowserSession = { id: body.id, state: "ready", controller: "agent", confirm: "none", resting_hosts: [], address: "about:blank", held: null, egress: body.egress ?? null, downloads: body.downloads === true, profile: body.profile ?? null }; if (body.profile && !profileRows.some((x) => x.name === body.profile)) profileRows.push({ name: body.profile, bytes: 1200, updated_at: "2026-11-29T00:00:00Z", in_use: false }); sessions.push(made); return clone(made); },
         async handoff(id, reason) { await gate("browser.handoff", [id, reason]); const found = need(id); found.controller = "person"; found.state = "waiting_for_you"; return clone(found); },

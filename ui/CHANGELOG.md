@@ -1,3 +1,8 @@
+## [ui-v0.5.843] - 2026-11-30
+
+- Hosted browser page: sound is on by default (a browser that holds sound back until a click says so in a pill, and the first click or key press anywhere unlocks it; a person who muted stays muted). The speaker takes the ok colour when on and the warning colour when muted, from kit tokens.
+- Hosted browser page: the address bar completes while typing, from the Stack's visited pages and common sites (`StackBrowserClient.suggest`, kit `Command` list with arrow keys, Enter and Escape). Hosts without `suggest` keep the plain bar.
+
 ## [ui-v0.5.842] - 2026-11-30
 
 - `prompt_bar` node `writer` (and `PromptBar` prop `writer`): a "Write it for me" button under the box posts the words, chips, cast, length and previous shot to the page's target and puts the written paragraph in the box, marked "Written for you" with Undo and Write another. Pressing Make on an empty box writes first and makes nothing.
@@ -9,6 +14,7 @@
 ## [ui-v0.5.840] - 2026-11-30
 
 - New `StackHealthPage` (NEEDS-ATTENTION-01): the Stack's needs-attention list, worst first (critical, error, warning) with a severity word, the plain message, the cause and the one fix; good-to-know items sit in a quiet list; Remind me tomorrow where the Stack allows it. Takes `StackClient.health` (`read`, `fix`, `snooze`) and an `onOpenScreen` for `open_screen` fixes. `healthCounts` and `healthLine` give the one status line ("1 critical, 1 to look at"). Fake client and tests included.
+
 ## [ui-v0.5.839] - 2026-11-30
 
 - Hosted browser picture: a real jitter buffer. The playout delay grows to cover how late pictures and sound actually arrive (up to 700 ms, back down after 30 s of calm), pictures are shown in order one per paint and dropped only when 250 ms behind, and the page reports paint gap and delay. A 500 ms stall every 5 s now paints 30 pictures a second (was 24 with 187 dropped in 30 s).

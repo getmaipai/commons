@@ -6,12 +6,13 @@ import { getIcon } from "@/kit/icons";
 import { Progress } from "@/kit/ui/progress";
 import { Button } from "@/kit/ui/button";
 import { Input } from "@/kit/ui/input";
+import { Command, CommandItem, CommandList } from "@/kit/ui/command";
 import { Skeleton } from "@/kit/ui/skeleton";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
 import { i18n } from "@/kit/i18n";
 import { sentenceOf } from "./StackClient";
 import { Checkbox } from "@/kit/ui/checkbox";
-import type { StackBrowserConnections, StackBrowserDownload, StackBrowserProfile, StackBrowserSession, StackBrowserStream, StackClient } from "./StackClient";
+import type { StackBrowserConnections, StackBrowserDownload, StackBrowserProfile, StackBrowserSession, StackBrowserStream, StackBrowserSuggestion, StackClient } from "./StackClient";
 import { NoticeLine, Pill } from "./StackParts";
 import { MasterClock, MediaClock, MediaStats } from "./browserSync";
 import { createBrowserVideoPlayer, videoSupported, type BrowserVideoPlayer } from "./browserVideo";
@@ -24,6 +25,7 @@ const ReloadIcon = getIcon("rotate-cw");
 const StopIcon = getIcon("x");
 const SpinIcon = getIcon("refresh-cw");
 const GlobeIcon = getIcon("globe");
+const HistoryIcon = getIcon("history");
 const SoundOnIcon = getIcon("volume-2");
 const SoundOffIcon = getIcon("volume-x");
 const LockIcon = getIcon("lock");
@@ -67,6 +69,10 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const [busy, setBusy] = useState<"start" | "close" | "other" | null>(null);
   const [address, setAddress] = useState("");
   const [editing, setEditing] = useState(false);
+  // Address suggestions: asked of the Stack (it owns the visited list) while the person types, like any browser's bar.
+  const [suggestions, setSuggestions] = useState<StackBrowserSuggestion[]>([]);
+  const [chosen, setChosen] = useState(-1);
+  const typedByPerson = useRef(false);
   // An address just sent: like any browser, the bar keeps what was typed and the tab says it is loading until the page has moved, however long the site takes.
   const [pending, setPending] = useState<{ text: string; from: string; sawLoading: boolean } | null>(null);
   const [live, setLive] = useState<Live | null>(null);
@@ -95,7 +101,24 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   // Sound is off whenever a session or its socket is new (the Stack captures nothing until it is asked). "off" is the default; "unavailable" is the Stack's or this browser's answer.
   const [sound, setSound] = useState<"off" | "on" | "unavailable">("off");
   const player = useRef<BrowserAudioPlayer | null>(null);
-  const stopSound = () => { player.current?.close(); player.current = null; clock.current.delayMs = 60; };
+  // Sound is on unless the person muted it: a browser keeps it silent until the first click, so `blocked` says so and the first click anywhere unlocks it.
+  const wantSound = useRef(true);
+  const [blocked, setBlocked] = useState(false);
+  const stopSound = () => { player.current?.close(); player.current = null; clock.current.delayMs = 60; setBlocked(false); };
+  const startSound = (): boolean => {
+    clock.current.delayMs = 160;
+    const made = createBrowserAudioPlayer(clock.current, master.current);
+    if (made === null) { clock.current.delayMs = 60; return false; }
+    player.current = made; setSound("on"); setBlocked(!made.running()); stream.current?.send({ t: "audio", on: true });
+    return true;
+  };
+  useEffect(() => {
+    if (!blocked) return;
+    const unlock = () => { void player.current?.resume().then((ok) => { if (ok) setBlocked(false); }); };
+    const events = ["pointerdown", "keydown", "touchend"] as const;
+    for (const name of events) document.addEventListener(name, unlock, true);
+    return () => { for (const name of events) document.removeEventListener(name, unlock, true); };
+  }, [blocked]);
   // BROWSER-16: H.264 video when this browser can decode it and the Stack can encode it; otherwise JPEG pictures as before.
   const video = useRef<BrowserVideoPlayer | null>(null);
   // One clock for sound and picture (BROWSER-17): both are shown at their capture time plus a short shared delay. Sound on needs a little more of it.
@@ -165,6 +188,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       setLink((now) => (now.phase === "open" ? now : { phase: "open" }));
       if (!askedVideo) { // the first message means the socket is open
         askedVideo = true;
+        if (wantSound.current && audioSupported()) startSound();
         if (videoSupported()) { video.current = createBrowserVideoPlayer(drawFrame, () => stream.current?.send({ t: "keyframe" }), clock.current, stats.current, { now: () => master.current.nowMs() }); if (video.current) stream.current?.send({ t: "video", on: true }); }
       }
       if (event.t === "video_frame") { video.current?.push(event); return; }
@@ -185,6 +209,15 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     stream.current = opened;
     return () => { opened.close(); stream.current = null; stopSound(); video.current?.close(); video.current = null; };
   }, [browser, sessionId, startAddress, attempt]);
+
+  useEffect(() => {
+    const ask = browser?.suggest;
+    const text = address.trim();
+    if (!ask || sessionId === null || !editing || !typedByPerson.current || text === "") { setSuggestions([]); setChosen(-1); return; }
+    let alive = true;
+    const timer = window.setTimeout(() => { void ask.call(browser, sessionId, text).then((r) => { if (alive) { setSuggestions(r.suggestions.slice(0, 8)); setChosen(-1); } }).catch(() => { if (alive) setSuggestions([]); }); }, 120);
+    return () => { alive = false; window.clearTimeout(timer); };
+  }, [address, editing, browser, sessionId]);
 
   // The address bar follows the page until the person starts typing in it.
   useEffect(() => { if (!editing && live && pending === null) setAddress(blank(live.address) ? "" : live.address); }, [live?.address, editing, pending]);
@@ -262,6 +295,12 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     if (pending.frame === null) pending.frame = requestAnimationFrame(() => { pending.frame = null; const dy = pending.dy; pending.dy = 0; if (dy !== 0) send({ t: "pointer", type: "wheel", dy, x: pending.x, y: pending.y }); });
   };
   const loading = busy !== null || pending !== null || (live?.loading ?? false);
+  const go = (text: string) => {
+    typedByPerson.current = false; setSuggestions([]); setChosen(-1);
+    if (text.trim() === "") return;
+    if (!session) { if (busy === null && !locked) { setEditing(false); open(text.trim()); } return; }
+    if (ready) { setEditing(false); setAddress(text); setPending({ text, from: live?.address ?? "", sawLoading: false }); send({ t: "nav", url: text }); }
+  };
   const secure = (live?.address ?? "").startsWith("https:");
   const tabTitle = busy === "start" ? i18n._({ id: "ui.Starting...", message: "Starting..." }) : busy === "close" ? i18n._({ id: "ui.Closing...", message: "Closing..." }) : !session ? i18n._({ id: "ui.New tab", message: "New tab" }) : pending !== null ? i18n._({ id: "ui.Loading...", message: "Loading..." }) : live?.title || (blank(live?.address ?? "") ? i18n._({ id: "ui.New tab", message: "New tab" }) : live?.address ?? "");
   const tool = "text-muted-foreground hover:text-foreground";
@@ -297,6 +336,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
           </div>
           {!session && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create(startBody()); if (startAddress) await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
           <div className="ms-auto flex items-center gap-2 pb-1.5 text-xs">
+            {session && sound === "on" && blocked && <Pill tone="warn">{i18n._({ id: "ui.Click anywhere to hear sound. Your browser waits for a click first.", message: "Click anywhere to hear sound. Your browser waits for a click first." })}</Pill>}
             {session && session.resting_hosts.length > 0 && <Pill tone="warn">{i18n._({ id: "ui.Needs you on {sites}", message: "Needs you on {sites}", values: { sites: session.resting_hosts.join(", ") } })}</Pill>}
           </div>
         </div>
@@ -307,30 +347,48 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             ? <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Stop loading", message: "Stop loading" })} disabled={!ready} onClick={() => send({ t: "stop" })}><StopIcon /></Button>
             : <Button variant="ghost" size="icon-sm" className={tool} aria-label={i18n._({ id: "ui.Reload", message: "Reload" })} disabled={!ready} onClick={() => send({ t: "reload" })}><ReloadIcon /></Button>}
           <Button
-            variant="ghost" size="icon-sm" className={tool}
+            variant="ghost" size="icon-sm" className={sound === "on" ? "text-status-ok-ink hover:text-status-ok-ink" : "text-status-warning-ink hover:text-status-warning-ink"}
             aria-label={sound === "on" ? i18n._({ id: "ui.Mute sound", message: "Mute sound" }) : i18n._({ id: "ui.Unmute sound", message: "Unmute sound" })}
             aria-pressed={sound === "on"}
             title={sound === "unavailable" || !audioSupported() ? i18n._({ id: "ui.Sound is not available here", message: "Sound is not available here" }) : sound === "on" ? i18n._({ id: "ui.Sound is on", message: "Sound is on" }) : i18n._({ id: "ui.Sound is muted", message: "Sound is muted" })}
             disabled={!session || link.phase !== "open" || sound === "unavailable" || !audioSupported()}
             onClick={() => {
-              if (sound === "on") { stopSound(); setSound("off"); stream.current?.send({ t: "audio", on: false }); return; }
-              clock.current.delayMs = 160;
-              const made = createBrowserAudioPlayer(clock.current, master.current); // made inside the click: a browser only lets sound start after one
-              if (made === null) { setSound("unavailable"); return; }
-              player.current = made; setSound("on"); stream.current?.send({ t: "audio", on: true });
+              if (sound === "on") { wantSound.current = false; stopSound(); setSound("off"); stream.current?.send({ t: "audio", on: false }); return; }
+              wantSound.current = true;
+              if (!startSound()) setSound("unavailable"); // started inside the click: a browser only lets sound start after one
             }}
           >{sound === "on" ? <SoundOnIcon /> : <SoundOffIcon />}</Button>
-          <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 transition-colors focus-within:bg-accent" onSubmit={(event) => { event.preventDefault(); if (address.trim() === "") return; if (!session) { if (busy === null && !locked) { setEditing(false); open(address.trim()); } return; } if (ready) { setEditing(false); setPending({ text: address, from: live?.address ?? "", sawLoading: false }); send({ t: "nav", url: address }); } }}>
+          <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 transition-colors focus-within:bg-accent" onSubmit={(event) => { event.preventDefault(); go(address); }}>
             {editing || !secure ? <SearchIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : <LockIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
             <Input
               aria-label={i18n._({ id: "ui.Address", message: "Address" })} value={address} disabled={(!!session && !mine) || !!locked || busy === "start"}
               placeholder={mine || !session ? i18n._({ id: "ui.Search or type an address", message: "Search or type an address" }) : ""}
               onFocus={(event) => { setEditing(true); event.currentTarget.select(); }} onBlur={() => setEditing(false)}
-              onChange={(event) => setAddress(event.target.value)}
+              role={suggestions.length > 0 ? "combobox" : undefined} aria-expanded={suggestions.length > 0} aria-autocomplete="list" autoComplete="off"
+              onChange={(event) => { typedByPerson.current = true; setAddress(event.target.value); }}
+              onKeyDown={(event) => {
+                if (suggestions.length === 0) return;
+                if (event.key === "ArrowDown") { event.preventDefault(); setChosen((n) => (n + 1) % suggestions.length); }
+                else if (event.key === "ArrowUp") { event.preventDefault(); setChosen((n) => (n <= 0 ? suggestions.length - 1 : n - 1)); }
+                else if (event.key === "Escape") { event.preventDefault(); setSuggestions([]); setChosen(-1); }
+                else if (event.key === "Enter" && chosen >= 0) { event.preventDefault(); go(suggestions[chosen]!.address); }
+              }}
               className="h-8 min-w-0 flex-1 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:border-0 focus-visible:ring-0"
             />
             <button type="submit" className="sr-only" disabled={session ? !ready : busy !== null || !!locked}>{i18n._({ id: "ui.Go", message: "Go" })}</button>
           </form>
+          {suggestions.length > 0 && (
+            <Command shouldFilter={false} value={suggestions[chosen]?.address ?? ""} className="absolute inset-x-2 top-full z-30 h-auto rounded-b-lg border bg-popover shadow-md" onMouseDown={(event) => event.preventDefault()}>
+              <CommandList aria-label={i18n._({ id: "ui.Address suggestions", message: "Address suggestions" })}>
+                {suggestions.map((row) => (
+                  <CommandItem key={row.address} value={row.address} onSelect={() => go(row.address)} className="gap-2">
+                    {row.kind === "visited" ? <HistoryIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : <GlobeIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
+                    <span className="min-w-0 flex-1 truncate">{row.title ? `${row.title} ` : ""}<span className="text-muted-foreground">{row.address}</span></span>
+                  </CommandItem>
+                ))}
+              </CommandList>
+            </Command>
+          )}
           {connections && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

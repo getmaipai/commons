@@ -151,6 +151,8 @@ export type StackBrowserInput =
   | { t: "keyframe" };
 export interface StackBrowserStream { send(input: StackBrowserInput): void; close(): void }
 /** A saved sign-in (`GET /stack/v1/browser/sessions/profiles`): a name and a size, never the state itself. */
+/** One address offered while typing: a page this browser (its saved sign-in, or this session) visited, or a common site. */
+export interface StackBrowserSuggestion { address: string; title?: string; kind: "visited" | "site" }
 export interface StackBrowserProfile { name: string; bytes: number; updated_at: string; in_use: boolean }
 /** One file in a session's download quarantine. The Stack never opens it; `untrusted_content.name` is the name the site suggested. */
 export interface StackBrowserDownload { id: string; state: "downloading" | "ready" | "refused" | "failed"; bytes: number; sha256: string | null; reason: string | null; untrusted_content: { name: string } }
@@ -187,6 +189,8 @@ export interface StackBrowserClient {
   /** `GET` the connections (routes and the default). A host that cannot list them leaves this out and the page shows no connection button. */
   connections?(): Promise<StackBrowserConnections>;
   create(body: { id: string; egress?: string; allow_hosts?: string[]; deny_hosts?: string[]; downloads?: boolean; profile?: string }): Promise<StackBrowserSession>;
+  /** `GET /stack/v1/browser/sessions/{id}/suggest?q=`: addresses that complete what is typed (visited pages first, then common sites). A host without it shows a plain address bar. */
+  suggest?(id: string, text: string): Promise<{ suggestions: StackBrowserSuggestion[] }>;
   /** Saved sign-ins and forgetting one. A host that has no profiles leaves these out and the page shows no sign-in field. */
   profiles?(): Promise<{ profiles: StackBrowserProfile[] }>;
   deleteProfile?(name: string): Promise<void>;

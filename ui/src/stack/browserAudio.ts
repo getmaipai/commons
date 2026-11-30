@@ -43,7 +43,14 @@ export class AudioSchedule {
   }
 }
 
-export interface BrowserAudioPlayer { push(packet: Uint8Array, at?: number): void; close(): void }
+export interface BrowserAudioPlayer {
+  push(packet: Uint8Array, at?: number): void;
+  close(): void;
+  /** False while the browser holds sound back until the person has clicked or pressed a key on the page. */
+  running(): boolean;
+  /** Asks the browser to let sound play; call it from a click or key press. Resolves to whether sound is now playing. */
+  resume(): Promise<boolean>;
+}
 
 /** Whether this browser can decode Opus with WebCodecs and play it with Web Audio. */
 export const audioSupported = (): boolean => typeof AudioDecoder !== "undefined" && typeof AudioContext !== "undefined";
@@ -89,6 +96,8 @@ export function createBrowserAudioPlayer(clock?: MediaClock, master?: MasterCloc
       decoder.decode(new EncodedAudioChunk({ type: "key", timestamp, data: packet }));
       timestamp += 20_000;
     },
+    running: () => (context.state as string) !== "suspended",
+    resume: () => context.resume().then(() => (context.state as string) !== "suspended", () => false),
     close() { master?.detach(); try { decoder.close(); } catch { /* already closed */ } void context.close().catch(() => undefined); },
   };
 }
