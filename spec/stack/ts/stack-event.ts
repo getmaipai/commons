@@ -19,7 +19,7 @@ export const StackEventData = {
   "update.available": z.object({ kind: z.enum(["engine", "model"]), name: z.string(), installed: z.string().nullable().optional(), available: z.string() }).passthrough(),
   "update.applied": z.object({ kind: z.enum(["engine", "model"]), name: z.string(), tag: z.string() }).passthrough(),
   "update.failed": z.object({ kind: z.enum(["engine", "model"]), name: z.string().optional(), reason: z.string() }).passthrough(),
-  "health.changed": z.object({ code: z.string(), severity: z.enum(["critical", "error", "warning"]), title: z.string(), open: z.boolean() }).passthrough(),
+  "health.changed": z.object({ code: z.string(), severity: z.enum(["critical", "error", "warning", "info"]), title: z.string(), open: z.boolean(), needs: z.number().int().min(0).optional(), info: z.number().int().min(0).optional() }).passthrough(),
 } as const;
 
 const Envelope = z.object({ id: StackEventId, at: dateTime, seq: z.number().int().min(1), data: z.record(z.string(), z.unknown()) }).strict();

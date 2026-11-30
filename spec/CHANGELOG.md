@@ -1,3 +1,7 @@
+## [spec-v0.1.513] - 2026-11-30
+
+- `stack-event` `health.changed`: severity `info`, and optional `needs` and `info` counts of open items after the change.
+
 ## [spec-v0.1.512] - 2026-11-30
 
 - `health-item`: severity `info` (good to know, never counted as a problem), fix action `open_screen` with a `screen` id, and optional `snoozable`.

@@ -6,6 +6,8 @@
     "code": "engine.crashed.chat",
     "severity": "error",
     "title": "The chat engine crashed",
-    "open": true
+    "open": true,
+    "needs": 1,
+    "info": 2
   }
 }
