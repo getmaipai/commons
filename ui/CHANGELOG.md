@@ -1,3 +1,7 @@
+## [ui-v0.5.857] - 2026-11-30
+
+- The hosted browser has a full screen button next to the speaker. It puts the whole browser window full screen, sizes the hosted page to the screen and back to the pane on exit, and slides the toolbar away after three seconds without a mouse move (it returns when the pointer reaches the top edge). The button is hidden where the browser cannot do full screen. The "Click anywhere to hear sound" message is gone: sound unlocks silently on the first click or key press, and the speaker icon shows the state.
+
 ## [ui-v0.5.856] - 2026-11-30
 
 - The Recommended setup sheet shows where memory goes: one bar per graphics card and for system memory, the models placed on each, a hatched block held for on-demand features, and what is free, with a totals line and a "If the external cards are removed" toggle. Each change row names its device ("on RTX 2070 Super, 6.4 of 7.2 GB"). It appears only when the host's client has the optional `fitSolverPreview` method (Stack route `POST /stack/v1/fit-solver/preview`).
