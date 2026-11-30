@@ -6,7 +6,7 @@ import { StackClientError } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
   StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
-  StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
+  StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
 } from "./StackClient";
 import { seedChoicesView, seedUnused } from "./fakeStackData";
 import { createFakeConnections, createFakeEgress } from "./fakeConnections";
@@ -29,7 +29,7 @@ export interface FakeStackClient extends StackClient {
   /** Every call the page made, in order. */
   readonly calls: FakeCall[];
   /** Make the next call to `method` fail with this sentence and code. */
-  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword", message: string, code?: string): void;
+  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword", message: string, code?: string): void;
   /** The current state, for assertions. */
   snapshot(): StackChoicesView;
   /** Call every subscriber, as the Stack's event feed would. */
@@ -37,6 +37,8 @@ export interface FakeStackClient extends StackClient {
   drives: NonNullable<StackClient["drives"]> & { failMoveWith(sentence: string): void };
   /** The licence state, for assertions (`accepted`, `accepted_at`). */
   licences: NonNullable<StackClient["licences"]> & { snapshot(): StackLicences };
+  /** The Stack's own version, in memory. `finish(state)` ends a running update the way the Stack would (the page reads it on its next poll). */
+  selfUpdate: NonNullable<StackClient["selfUpdate"]> & { snapshot(): StackSelfUpdate; finish(state: "updated" | "rolled_back" | "failed", message?: string): void; setManaged(managed: boolean): void; setChecksEnabled(on: boolean): void };
   /** The style library, for assertions. A job it starts is over on the third read of `job`. */
   loras: NonNullable<StackClient["loras"]> & { snapshot(): StackLora[]; hasKey(site: "huggingface" | "civitai"): boolean };
   /** Proxy routes and rules, in memory (`snapshot()` for assertions). */
@@ -137,6 +139,34 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     snapshot: () => clone(licenceState),
   };
 
+  let selfState: StackSelfUpdate = { managed: true, managed_reason: null, checks_enabled: true, installed: "v0.1.0", available: null, available_since: null, last_checked: null, previous: null, run: { state: "idle", action: null, from: null, to: null, started_at: null, message: null } };
+  const selfUpdateApi = {
+    async read() { await gate("selfUpdate.read", []); return clone(selfState); },
+    async check(force?: boolean) {
+      await gate("selfUpdate.check", [force ?? false]);
+      if (selfState.checks_enabled) selfState = { ...selfState, available: "v0.2.0", available_since: selfState.available_since ?? "2026-11-29T10:00:00.000Z", last_checked: "2026-11-29T10:00:00.000Z" };
+      return clone(selfState);
+    },
+    async apply(tag: string) {
+      await gate("selfUpdate.apply", [tag]);
+      selfState = { ...selfState, run: { state: "running", action: "update", from: selfState.installed, to: tag, started_at: "2026-11-29T10:01:00.000Z", message: null } };
+      return clone(selfState);
+    },
+    async rollback() {
+      await gate("selfUpdate.rollback", []);
+      selfState = { ...selfState, run: { state: "running", action: "rollback", from: selfState.installed, to: selfState.previous, started_at: "2026-11-29T10:01:00.000Z", message: null } };
+      return clone(selfState);
+    },
+    snapshot: () => clone(selfState),
+    finish(state: "updated" | "rolled_back" | "failed", message?: string) {
+      const run = selfState.run;
+      if (state === "updated" && run.to) selfState = { ...selfState, previous: selfState.installed, installed: run.to, available: run.action === "update" ? null : selfState.available };
+      selfState = { ...selfState, run: { ...run, state, message: message ?? null } };
+    },
+    setManaged(managed: boolean) { selfState = { ...selfState, managed, managed_reason: managed ? null : "This Stack was not installed by the Stack's own installer, so it cannot update itself." }; },
+    setChecksEnabled(on: boolean) { selfState = { ...selfState, checks_enabled: on }; },
+  };
+
   const MB = 1024 ** 2;
   const lora = (id: string, name: string, patch: Partial<StackLora> = {}): StackLora => ({
     id, media: "picture", name, base_model: "SDXL 1.0", classification: "all-ages", sha256: `${id}`.padEnd(64, "0"), bytes: 144 * MB, strength_default: 0.8, trigger_words: [], licence: "creativeml-openrail-m", source_url: null, added_by: "sage", added_at: "2026-11-20T10:00:00.000Z",
@@ -205,6 +235,7 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     calls,
     drives: driveApi,
     licences: licenceApi,
+    selfUpdate: selfUpdateApi,
     loras: loraApi,
     egress: createFakeEgress(gate),
     connections: createFakeConnections(gate),

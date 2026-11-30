@@ -97,6 +97,14 @@
       "kit": null
     },
     {
+      "id": "stack-version",
+      "label": "Stack version",
+      "question": "Is the Stack itself up to date?",
+      "group": "maintain",
+      "tab": "maintain",
+      "kit": "StackSelfUpdate"
+    },
+    {
       "id": "settings",
       "label": "Settings",
       "question": "Fine tuning. The defaults are fine for most people.",

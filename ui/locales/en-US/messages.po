@@ -1618,6 +1618,7 @@ msgstr "Can view"
 #: src/stack/StackMoveDialog.tsx:57
 #: src/stack/StackNetworkRoutes.tsx:69
 #: src/stack/StackNetworkRoutes.tsx:84
+#: src/stack/StackSelfUpdate.tsx:90
 msgid "ui.Cancel"
 msgstr "Cancel"
 
@@ -1780,6 +1781,11 @@ msgid "ui.Chats"
 msgstr "Chats"
 
 #. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:99
+msgid "ui.Check now"
+msgstr "Check now"
+
+#. js-lingui-explicit-id
 #: src/stack/StackNetworkRoutes.tsx:194
 msgid "ui.Check which route a call would use without sending a request."
 msgstr "Check which route a call would use without sending a request."
@@ -1787,8 +1793,14 @@ msgstr "Check which route a call would use without sending a request."
 #. js-lingui-explicit-id
 #: src/elements/adult-lock.tsx:377
 #: src/stack/StackNetworkRoutes.tsx:199
+#: src/stack/StackSelfUpdate.tsx:99
 msgid "ui.Checking"
 msgstr "Checking"
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:80
+msgid "ui.Checking for updates is off. Turn on Check for updates in Settings."
+msgstr "Checking for updates is off. Turn on Check for updates in Settings."
 
 #. js-lingui-explicit-id
 #: src/stack/StackDrives.tsx:75
@@ -2142,6 +2154,7 @@ msgstr "Conditions"
 #: src/elements/option-list.tsx:78
 #: src/elements/tool-fallback.aui.tsx:558
 #: src/schema/ConfirmDialog.tsx:86
+#: src/stack/StackSelfUpdate.tsx:84
 msgid "ui.Confirm"
 msgstr "Confirm"
 
@@ -3535,6 +3548,21 @@ msgid "ui.Go back"
 msgstr "Go back"
 
 #. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:89
+msgid "ui.Go back now"
+msgstr "Go back now"
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:100
+msgid "ui.Go back to {version}"
+msgstr "Go back to {version}"
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:68
+msgid "ui.Going back to {version}. The Stack restarts for about a minute and this page reconnects by itself."
+msgstr "Going back to {version}. The Stack restarts for about a minute and this page reconnects by itself."
+
+#. js-lingui-explicit-id
 #: src/elements/project-mark.tsx:94
 msgid "ui.Graduation cap"
 msgstr "Graduation cap"
@@ -3879,6 +3907,11 @@ msgid "ui.Installed apps"
 msgstr "Installed apps"
 
 #. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:63
+msgid "ui.Installed: {version}"
+msgstr "Installed: {version}"
+
+#. js-lingui-explicit-id
 #: src/elements/project-settings.tsx:67
 msgid "ui.Instructions"
 msgstr "Instructions"
@@ -4046,6 +4079,11 @@ msgstr "Large"
 #: src/primitives/ReadingSettings.tsx:57
 msgid "ui.Largest"
 msgstr "Largest"
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:81
+msgid "ui.Last checked {when}."
+msgstr "Last checked {when}."
 
 #. js-lingui-explicit-id
 #: src/elements/climate-tile.tsx:57
@@ -8554,6 +8592,11 @@ msgid "ui.That could not be added. Try again."
 msgstr "That could not be added. Try again."
 
 #. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:11
+msgid "ui.That could not be done. Try again."
+msgstr "That could not be done. Try again."
+
+#. js-lingui-explicit-id
 #: src/stack/stackWords.ts:80
 msgid "ui.That could not be saved. Nothing was changed. Try again."
 msgstr "That could not be saved. Nothing was changed. Try again."
@@ -8835,9 +8878,24 @@ msgid "ui.The Stack has not taken its first memory reading yet. It samples every
 msgstr "The Stack has not taken its first memory reading yet. It samples every 5 seconds, so this fills in on its own."
 
 #. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:62
+msgid "ui.The Stack itself"
+msgstr "The Stack itself"
+
+#. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:62
 msgid "ui.The Stack keeps the record only. It does not run the server yet."
 msgstr "The Stack keeps the record only. It does not run the server yet."
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:87
+msgid "ui.The Stack restarts for about a minute and runs the version it had before. Your models and settings are not touched."
+msgstr "The Stack restarts for about a minute and runs the version it had before. Your models and settings are not touched."
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:86
+msgid "ui.The Stack restarts for about a minute. Your models and settings are not touched. If the new version does not start, the old one comes back by itself."
+msgstr "The Stack restarts for about a minute. Your models and settings are not touched. If the new version does not start, the old one comes back by itself."
 
 #. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:160
@@ -8858,6 +8916,11 @@ msgstr "The styles could not be read. Reload the page."
 #: src/stack/StackAccountPage.tsx:23
 msgid "ui.The two new passwords are different. Type the same one in both boxes."
 msgstr "The two new passwords are different. Type the same one in both boxes."
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:73
+msgid "ui.The update to {version} did not start, so {installed} is running again. Nothing else changed."
+msgstr "The update to {version} did not start, so {installed} is running again. Nothing else changed."
 
 #. js-lingui-explicit-id
 #: src/elements/share-dialog.tsx:127
@@ -8998,6 +9061,11 @@ msgstr "This project keeps its own memory. It does not read or add to your other
 #: src/geolocationHelp.ts:8
 msgid "ui.this site"
 msgstr "this site"
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:65
+msgid "ui.This Stack cannot update itself."
+msgstr "This Stack cannot update itself."
 
 #. js-lingui-explicit-id
 #: src/stack/StackNetworkRoutes.tsx:122
@@ -9470,9 +9538,34 @@ msgid "ui.Update"
 msgstr "Update"
 
 #. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:77
+msgid "ui.Update available: {version}"
+msgstr "Update available: {version}"
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:89
+msgid "ui.Update now"
+msgstr "Update now"
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:98
+msgid "ui.Update to {version}"
+msgstr "Update to {version}"
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:72
+msgid "ui.Updated to {version}."
+msgstr "Updated to {version}."
+
+#. js-lingui-explicit-id
 #: src/stack/StackModelsPage.tsx:267
 msgid "ui.Updates"
 msgstr "Updates"
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:69
+msgid "ui.Updating to {version}. The Stack restarts for about a minute and this page reconnects by itself."
+msgstr "Updating to {version}. The Stack restarts for about a minute and this page reconnects by itself."
 
 #. js-lingui-explicit-id
 #: src/elements/climate-tile.tsx:58
@@ -9781,6 +9874,11 @@ msgid "ui.Web search did not answer. Try again in a moment."
 msgstr "Web search did not answer. Try again in a moment."
 
 #. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:71
+msgid "ui.Went back to {version}."
+msgstr "Went back to {version}."
+
+#. js-lingui-explicit-id
 #: src/stack/StackRecommended.tsx:77
 msgid "ui.What changed"
 msgstr "What changed"
@@ -10002,6 +10100,11 @@ msgstr "Yesterday"
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:111
 msgid "ui.you"
 msgstr "you"
+
+#. js-lingui-explicit-id
+#: src/stack/StackSelfUpdate.tsx:79
+msgid "ui.You have the newest release."
+msgstr "You have the newest release."
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio.tsx:784

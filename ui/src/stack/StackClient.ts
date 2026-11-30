@@ -68,6 +68,25 @@ export interface StackLicencesClient {
   accept(): Promise<StackLicences>;
 }
 
+/** One run of the Stack's own installer: an update or a go-back. `rolled_back` means the new build did not answer and the old one is running again. */
+export type StackSelfUpdateRunState = "idle" | "running" | "updated" | "rolled_back" | "failed";
+export interface StackSelfUpdateRun { state: StackSelfUpdateRunState; action: "update" | "rollback" | null; from: string | null; to: string | null; started_at: string | null; message: string | null }
+/** `GET /stack/v1/self-update`: the Stack's own version. `managed` is false for a Stack that was not installed by its own installer (it cannot update itself; `managed_reason` says so). */
+export interface StackSelfUpdate {
+  managed: boolean; managed_reason: string | null; checks_enabled: boolean;
+  installed: string; available: string | null; available_since: string | null; last_checked: string | null; previous: string | null; run: StackSelfUpdateRun;
+}
+export interface StackSelfUpdateClient {
+  /** `GET /stack/v1/self-update`. Starts no work and sends nothing. */
+  read(): Promise<StackSelfUpdate>;
+  /** `POST /stack/v1/self-update/check`. Without `force` a check made in the last 12 hours is not repeated. Does nothing when update checks are off. */
+  check(force?: boolean): Promise<StackSelfUpdate>;
+  /** `POST /stack/v1/self-update/apply`: update to the release the last check found. The Stack restarts. */
+  apply(tag: string): Promise<StackSelfUpdate>;
+  /** `POST /stack/v1/self-update/rollback`: go back to the build kept before the last update. */
+  rollback(): Promise<StackSelfUpdate>;
+}
+
 export type StackLoraMedia = "picture" | "video";
 export type StackLoraSite = "huggingface" | "civitai";
 export type StackLoraClass = "all-ages" | "adult-only";
@@ -228,6 +247,8 @@ export interface StackClient {
   drives?: StackDrivesClient;
   /** Optional model-licence card. Hosts without it keep the existing page unchanged. */
   licences?: StackLicencesClient;
+  /** Optional: the Stack's own update card (`StackSelfUpdate`). Hosts without it draw no such screen. */
+  selfUpdate?: StackSelfUpdateClient;
   /** Optional style (LoRA) library for `StackLorasPage`. Hosts without it keep every other page unchanged. */
   loras?: StackLorasClient;
   /** Optional hosted browser for `StackBrowserPage`. Hosts without it keep every other page unchanged. */
