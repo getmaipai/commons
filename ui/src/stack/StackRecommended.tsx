@@ -6,7 +6,8 @@ import { Button } from "@/kit/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/kit/ui/sheet";
 import { Skeleton } from "@/kit/ui/skeleton";
 import { i18n } from "@/kit/i18n";
-import type { StackChoicesView, StackRecommendedResult } from "./StackClient";
+import type { StackChoicesView, StackFitView, StackRecommendedResult } from "./StackClient";
+import { StackFitAllocation } from "./StackFitAllocation";
 import { NoticeLine, Pill } from "./StackParts";
 import type { Notice } from "./StackParts";
 import { labelIndex } from "./stackLogic";
@@ -28,7 +29,15 @@ export function StackRecommendedSheet({ open, state, view, onClose }: { open: bo
   const [applied, setApplied] = useState<StackRecommendedResult | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [loading, setLoading] = useState(false);
-  const { previewRecommended } = state;
+  const { previewRecommended, previewFit, hasFitPreview } = state;
+  const [fit, setFit] = useState<StackFitView | null>(null);
+  useEffect(() => {
+    if (!open || !hasFitPreview) return;
+    let cancelled = false;
+    setFit(null);
+    void previewFit().then((outcome) => { if (!cancelled && outcome.ok) setFit(outcome.value); });
+    return () => { cancelled = true; };
+  }, [open, previewFit, hasFitPreview]);
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
@@ -48,6 +57,14 @@ export function StackRecommendedSheet({ open, state, view, onClose }: { open: bo
   const shown = applied ?? preview;
   const nothing = shown !== null && shown.changed.length === 0 && shown.installs.length === 0;
   const busy = state.busy.has("recommended");
+  /** "on the laptop card, 6.4 of 7.2 GB" for a feature the solver placed, or "" when there is no memory picture. */
+  const placedOn = (category: string): string => {
+    const placement = fit?.full.placements.find((p) => p.feature === category);
+    const device = placement && fit?.full.devices.find((d) => d.id === placement.device_id);
+    if (!placement || !device) return "";
+    const used = device.segments.filter((s) => s.state === "resident").reduce((sum, s) => sum + s.bytes, 0) + device.reserve_bytes;
+    return i18n._({ id: "ui.on {device}, {used} of {total}", message: "on {device}, {used} of {total}", values: { device: device.name, used: gb(used), total: gb(device.usable_bytes) } });
+  };
 
   async function apply() {
     const outcome = await state.applyRecommended();
@@ -71,6 +88,7 @@ export function StackRecommendedSheet({ open, state, view, onClose }: { open: bo
           {loading && <div className="flex flex-col gap-2" aria-busy="true"><Skeleton className="h-10 w-full rounded-xl" /><Skeleton className="h-10 w-full rounded-xl" /></div>}
           {shown && (
             <>
+              {fit && <StackFitAllocation fit={fit} featureLabel={featureOf} />}
               {nothing && <p>{i18n._({ id: "ui.Nothing would change. Your setup already matches the recommendation.", message: "Nothing would change. Your setup already matches the recommendation." })}</p>}
               {shown.changed.length > 0 && (
                 <section aria-labelledby="rec-changes" className="flex flex-col gap-2">
@@ -82,7 +100,7 @@ export function StackRecommendedSheet({ open, state, view, onClose }: { open: bo
                       return (
                         <li key={`${change.category}:${change.tier}`} className="rounded-xl px-3 py-2 text-sm ring-1 ring-inset ring-border">
                           <span className="font-medium">{featureOf(change.category)}{level}</span>
-                          <span className="block text-muted-foreground">{change.from ? i18n._({ id: "ui.{from} becomes {to}", message: "{from} becomes {to}", values: { from: labelOf(change.from), to: labelOf(change.to) } }) : i18n._({ id: "ui.Will use {to}", message: "Will use {to}", values: { to: labelOf(change.to) } })}</span>
+                          <span className="block text-muted-foreground">{change.from ? i18n._({ id: "ui.{from} becomes {to}", message: "{from} becomes {to}", values: { from: labelOf(change.from), to: labelOf(change.to) } }) : i18n._({ id: "ui.Will use {to}", message: "Will use {to}", values: { to: labelOf(change.to) } })}{placedOn(change.category) ? ` ${placedOn(change.category)}` : ""}</span>
                         </li>
                       );
                     })}

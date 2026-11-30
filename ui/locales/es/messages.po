@@ -67,7 +67,7 @@ msgid "ui.{count, plural, one {# app} other {# apps}}"
 msgstr "{count, plural, one {# app} other {# apps}}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:92
+#: src/stack/StackRecommended.tsx:110
 msgid "ui.{count, plural, one {# level stays} other {# levels stay}} as it is."
 msgstr ""
 
@@ -267,7 +267,7 @@ msgid "ui.{free} free of {total}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:85
+#: src/stack/StackRecommended.tsx:103
 msgid "ui.{from} becomes {to}"
 msgstr ""
 
@@ -731,8 +731,18 @@ msgid "ui.{used} of {total}"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:27
+msgid "ui.{used} of {total} used"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackStoragePage.tsx:46
 msgid "ui.{used} used of {total}, {free} free"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:68
+msgid "ui.{used} used, {reserved} held for on-demand features, {free} free, across {count, plural, one {# device} other {# devices}}."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1457,7 +1467,7 @@ msgid "ui.Apply"
 msgstr "Aplicar"
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:121
+#: src/stack/StackRecommended.tsx:139
 msgid "ui.Applying"
 msgstr ""
 
@@ -3227,7 +3237,7 @@ msgstr ""
 #: src/stack/StackAddModel.tsx:47
 #: src/stack/StackFreeSpace.tsx:108
 #: src/stack/StackMoveDialog.tsx:57
-#: src/stack/StackRecommended.tsx:120
+#: src/stack/StackRecommended.tsx:138
 #, needs-review
 msgid "ui.Done"
 msgstr "Listo"
@@ -3322,12 +3332,12 @@ msgid "ui.Downloads"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:95
+#: src/stack/StackRecommended.tsx:113
 msgid "ui.Downloads started"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:95
+#: src/stack/StackRecommended.tsx:113
 msgid "ui.Downloads that would start"
 msgstr ""
 
@@ -3712,6 +3722,7 @@ msgid "ui.Export for editing"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:18
 #: src/stack/StackHardwarePage.tsx:158
 msgid "ui.External"
 msgstr ""
@@ -4237,6 +4248,11 @@ msgid "ui.Height"
 msgstr "Altura"
 
 #. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:38
+msgid "ui.Held for {features} while it runs, {size}"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/primitives/PlayerSkipRangesShowcase.tsx:18
 msgid "ui.Held range · light theme · phone width · RTL"
 msgstr ""
@@ -4465,6 +4481,11 @@ msgid "ui.idle"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:63
+msgid "ui.If the external cards are removed"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/attachment.aui.tsx:153
 #, needs-review
 msgid "ui.Image"
@@ -4560,6 +4581,11 @@ msgstr "Usando las horas del hogar"
 #, needs-review
 msgid "ui.Input"
 msgstr "Entrada"
+
+#. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:20
+msgid "ui.Inside the computer"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/album.tsx:94
@@ -4846,7 +4872,7 @@ msgid "ui.Leaf"
 msgstr "Hoja"
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:112
+#: src/stack/StackRecommended.tsx:130
 msgid "ui.Left out"
 msgstr ""
 
@@ -5390,6 +5416,7 @@ msgstr "memoria"
 
 #. js-lingui-explicit-id
 #: src/elements/project-settings.tsx:70
+#: src/stack/StackFitAllocation.tsx:59
 #, needs-review
 msgid "ui.Memory"
 msgstr "Memoria"
@@ -5402,6 +5429,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackMemoryNow.tsx:47
 msgid "ui.Memory in use right now"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:69
+msgid "ui.Memory is not shared across cards: a model sits on one card."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -5851,7 +5883,7 @@ msgid "ui.Needs you on {sites}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:106
+#: src/stack/StackRecommended.tsx:124
 msgid "ui.Needs your OK first"
 msgstr ""
 
@@ -6365,7 +6397,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackNeedsToken.tsx:64
-#: src/stack/StackRecommended.tsx:120
+#: src/stack/StackRecommended.tsx:138
 msgid "ui.Not now"
 msgstr ""
 
@@ -6527,6 +6559,11 @@ msgid "ui.Nothing needs you. What is below is only good to know."
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:42
+msgid "ui.Nothing placed here."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/option-list.tsx:80
 #, needs-review
 msgid "ui.Nothing selected"
@@ -6559,7 +6596,7 @@ msgid "ui.Nothing to show right now."
 msgstr "No hay nada que mostrar ahora mismo."
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:74
+#: src/stack/StackRecommended.tsx:92
 msgid "ui.Nothing would change. Your setup already matches the recommendation."
 msgstr ""
 
@@ -6673,6 +6710,11 @@ msgstr "encendido"
 #, needs-review
 msgid "ui.On"
 msgstr "Encendido"
+
+#. js-lingui-explicit-id
+#: src/stack/StackRecommended.tsx:66
+msgid "ui.on {device}, {used} of {total}"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:564
@@ -7831,7 +7873,7 @@ msgstr "Recomendado"
 
 #. js-lingui-explicit-id
 #: src/stack/StackModelsPage.tsx:198
-#: src/stack/StackRecommended.tsx:66
+#: src/stack/StackRecommended.tsx:83
 msgid "ui.Recommended setup"
 msgstr ""
 
@@ -9672,6 +9714,11 @@ msgid "ui.Stopped. Nothing was kept."
 msgstr "Detenido. No se guardó nada."
 
 #. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:71
+msgid "ui.Stops while unplugged: {features}."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/settings/groupSettings.ts:37
 #, needs-review
 msgid "ui.Storage"
@@ -9839,6 +9886,11 @@ msgstr ""
 #, needs-review
 msgid "ui.System"
 msgstr "Sistema"
+
+#. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:19
+msgid "ui.System memory"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:193
@@ -10080,7 +10132,7 @@ msgid "ui.The assistant is using this browser."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:67
+#: src/stack/StackRecommended.tsx:84
 msgid "ui.The best model for every level that fits this computer, with features switched on or off to match. Nothing is removed. This is what would change."
 msgstr ""
 
@@ -10279,12 +10331,12 @@ msgid "ui.The provider blocked this image."
 msgstr "El proveedor bloqueó esta imagen."
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:58
+#: src/stack/StackRecommended.tsx:75
 msgid "ui.The recommended setup is saved."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:57
+#: src/stack/StackRecommended.tsx:74
 msgid "ui.The recommended setup is saved. {count, plural, one {# download has} other {# downloads have}} started."
 msgstr ""
 
@@ -10448,7 +10500,7 @@ msgid "ui.These models are downloaded but nothing uses them. Pick what to remove
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:107
+#: src/stack/StackRecommended.tsx:125
 msgid "ui.These models come with a licence you have to accept before they can be downloaded: {models}."
 msgstr ""
 
@@ -11254,7 +11306,7 @@ msgid "ui.Use the other reading"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:121
+#: src/stack/StackRecommended.tsx:139
 msgid "ui.Use the recommended setup"
 msgstr ""
 
@@ -11525,7 +11577,7 @@ msgid "ui.Went back to {version}."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:77
+#: src/stack/StackRecommended.tsx:95
 msgid "ui.What changed"
 msgstr ""
 
@@ -11568,7 +11620,7 @@ msgid "ui.What went wrong?"
 msgstr "¿Qué salió mal?"
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:77
+#: src/stack/StackRecommended.tsx:95
 msgid "ui.What would change"
 msgstr ""
 
@@ -11576,6 +11628,11 @@ msgstr ""
 #: src/stack/StackNetworkRoutes.tsx:193
 #: src/stack/StackNetworkRoutes.tsx:199
 msgid "ui.What would happen"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:41
+msgid "ui.when it runs"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -11597,6 +11654,11 @@ msgstr "Dónde está la biblioteca de referencia."
 #. js-lingui-explicit-id
 #: src/stack/StackNetworkRoutes.tsx:178
 msgid "ui.Where traffic goes"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:61
+msgid "ui.Which cards are plugged in"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -11639,7 +11701,7 @@ msgid "ui.Width and height must be whole numbers above zero."
 msgstr "El ancho y la altura deben ser números enteros mayores que cero."
 
 #. js-lingui-explicit-id
-#: src/stack/StackRecommended.tsx:85
+#: src/stack/StackRecommended.tsx:103
 msgid "ui.Will use {to}"
 msgstr ""
 
@@ -11685,6 +11747,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/track-studio-model.ts:30
 msgid "ui.Wipe up"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:62
+msgid "ui.With everything plugged in"
 msgstr ""
 
 #. js-lingui-explicit-id

@@ -1,3 +1,7 @@
+## [spec-v0.1.520] - 2026-11-30
+
+- `stack-fit-solver`: the fit solver preview answer (`POST /stack/v1/fit-solver/preview`): per-device allocation with segments and totals for the full plan and the plan with external cards removed.
+
 ## [spec-v0.1.519] - 2026-11-30
 
 - `stack/screens.json`: a Storage screen (monitor tab, "What is using my disks?", kit `StackStoragePage`).

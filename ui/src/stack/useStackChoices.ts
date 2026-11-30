@@ -8,7 +8,7 @@ import { createQueryClient } from "@/kit/queryClient";
 import { StackClientError, sentenceOf } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackChoiceCategory, StackClient, StackInstallStarted, StackLevel, StackOrderResult, StackPickBody, StackPickResult,
-  StackRecommendedResult, StackRemoveResult, StackRemoved, StackUnused,
+  StackFitView, StackRecommendedResult, StackRemoveResult, StackRemoved, StackUnused,
 } from "./StackClient";
 import { anyInstalling, movePriority } from "./stackLogic";
 import { failedToRead, failedToSave } from "./stackWords";
@@ -83,6 +83,8 @@ export function useStackChoices(client: StackClient, options: UseStackChoicesOpt
     choose: (category: StackCategoryId, level: StackLevel, body: StackPickBody) => track<StackPickResult>(`pick:${category}:${level}:${body.profile ?? ""}`, () => client.chooseModel(category, level, body), failedToSave()),
     saveOrder: (category: StackCategoryId, order: string[], off?: string[]) => track<StackOrderResult>(`order:${category}`, () => client.setOrder(category, { order, ...(off ? { off } : {}) }), failedToSave()),
     previewRecommended: () => track<StackRecommendedResult>("recommended:preview", () => client.recommended(true), failedToSave(), false),
+    hasFitPreview: typeof client.fitSolverPreview === "function",
+    previewFit: () => track<StackFitView>("fit:preview", () => client.fitSolverPreview!(), failedToRead(), false),
     applyRecommended: () => track<StackRecommendedResult>("recommended", () => client.recommended(false), failedToSave()),
     install: (id: string) => track<StackInstallStarted>(`install:${id}`, () => client.installModel(id), failedToSave()),
     uninstall: (id: string) => track<StackRemoved>(`uninstall:${id}`, () => client.removeModel(id), failedToSave()),

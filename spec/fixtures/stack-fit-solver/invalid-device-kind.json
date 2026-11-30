@@ -1,0 +1,139 @@
+{
+  "features": [
+    "chat",
+    "pictures"
+  ],
+  "reasons": [
+    "chat: Qwen3 8B to Qwen3 4B, because pictures reserves 3.0 GB on RTX 2070 Super."
+  ],
+  "devices_seen": [
+    {
+      "id": "00000000:01:00.0",
+      "name": "RTX 2070 Super",
+      "kind": "internal",
+      "volatile": false
+    },
+    {
+      "id": "00000000:0b:00.0",
+      "name": "RTX 3070",
+      "kind": "external",
+      "volatile": true
+    },
+    {
+      "id": "cpu",
+      "name": "System memory",
+      "kind": "cpu",
+      "volatile": false
+    }
+  ],
+  "full": {
+    "ok": true,
+    "placements": [
+      {
+        "feature": "chat",
+        "role": "chat",
+        "model": "qwen3-8b-instruct-q4-k-m",
+        "label": "Qwen3 8B",
+        "bytes": 7516192768,
+        "state": "resident",
+        "device_id": "00000000:01:00.0"
+      },
+      {
+        "feature": "pictures",
+        "role": "image",
+        "model": "flux-klein",
+        "label": "Flux Klein",
+        "bytes": 6442450944,
+        "state": "onDemand",
+        "device_id": "00000000:0b:00.0"
+      }
+    ],
+    "unavailable": [],
+    "shortfalls": [],
+    "devices": [
+      {
+        "id": "00000000:01:00.0",
+        "name": "RTX 2070 Super",
+        "kind": "usb",
+        "usable_bytes": 7623566950,
+        "reserve_bytes": 0,
+        "free_bytes": 107374182,
+        "segments": [
+          {
+            "feature": "chat",
+            "label": "Qwen3 8B",
+            "bytes": 7516192768,
+            "state": "resident"
+          }
+        ]
+      },
+      {
+        "id": "00000000:0b:00.0",
+        "name": "RTX 3070",
+        "kind": "external",
+        "usable_bytes": 7140383129,
+        "reserve_bytes": 6442450944,
+        "free_bytes": 697932185,
+        "segments": [
+          {
+            "feature": "pictures",
+            "label": "Flux Klein",
+            "bytes": 6442450944,
+            "state": "onDemand"
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "usable_bytes": 14763950079,
+      "used_bytes": 7516192768,
+      "reserved_bytes": 6442450944,
+      "free_bytes": 805306367
+    }
+  },
+  "guaranteed": {
+    "ok": true,
+    "placements": [
+      {
+        "feature": "chat",
+        "role": "chat",
+        "model": "qwen3-8b-instruct-q4-k-m",
+        "label": "Qwen3 8B",
+        "bytes": 7516192768,
+        "state": "resident",
+        "device_id": "00000000:01:00.0"
+      }
+    ],
+    "unavailable": [
+      {
+        "feature": "pictures",
+        "reason": "pictures needs the external device"
+      }
+    ],
+    "shortfalls": [],
+    "devices": [
+      {
+        "id": "00000000:01:00.0",
+        "name": "RTX 2070 Super",
+        "kind": "internal",
+        "usable_bytes": 7623566950,
+        "reserve_bytes": 0,
+        "free_bytes": 107374182,
+        "segments": [
+          {
+            "feature": "chat",
+            "label": "Qwen3 8B",
+            "bytes": 7516192768,
+            "state": "resident"
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "usable_bytes": 7623566950,
+      "used_bytes": 7516192768,
+      "reserved_bytes": 0,
+      "free_bytes": 107374182
+    }
+  }
+}

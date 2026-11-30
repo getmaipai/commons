@@ -107,6 +107,7 @@ export * from "./show-format.js";
 export * from "./song-style.js";
 export * from "./source.js";
 export * from "./stack-fit-plan.js";
+export * from "./stack-fit-solver.js";
 export * from "./stack-part-choices.js";
 export * from "./stack-part-list.js";
 export * from "./stack-part-view.js";

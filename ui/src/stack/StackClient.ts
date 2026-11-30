@@ -6,6 +6,7 @@ import type {
   StackChoiceCategory, StackChoiceCategoryId, StackChoiceLevel, StackChoiceOptions, StackChoiceOrderRequest, StackChoiceOrderResult, StackChoicePickRequest, StackChoicePickResult,
   StackChoicesAddModelRequest, StackChoicesAddModelResult, StackChoicesRecommendedResult, StackChoicesRemoveRequest, StackChoicesRemoveResult, StackChoicesUnused, StackChoicesView,
 } from "@maipai/spec/stack/ts/stack-choices";
+import type { StackFitSolver } from "@maipai/spec/stack/ts/stack-fit-solver";
 
 export type { StackChoiceCategory, StackChoicesView };
 export type StackLevel = StackChoiceLevel;
@@ -24,6 +25,7 @@ export type StackRemoveResult = StackChoicesRemoveResult;
 export type StackAddModelBody = StackChoicesAddModelRequest;
 export type StackAddModelResult = StackChoicesAddModelResult;
 export type StackOptions = StackChoiceOptions;
+export type StackFitView = StackFitSolver;
 
 /** What a host adapter throws: the Stack's own plain sentence (`message`) and its stable code (`unknown_model`, `does_not_fit`, ...). The page shows `message` as it is. */
 export class StackClientError extends Error {
@@ -393,6 +395,8 @@ export interface StackClient {
   setOrder(category: StackCategoryId, body: StackOrderBody): Promise<StackOrderResult>;
   /** `POST /stack/v1/choices/recommended`; `dryRun: true` answers what would change and writes nothing. */
   recommended(dryRun: boolean): Promise<StackRecommendedResult>;
+  /** `POST /stack/v1/fit-solver/preview`: where each ticked feature would run and how full each device is; nothing is changed. Optional so an older host keeps working; the memory bars show only when it is there. */
+  fitSolverPreview?(body?: { features?: string[]; pins?: Record<string, string> }): Promise<StackFitView>;
   /** `POST /stack/v1/parts/{id}/install`. Progress shows as `percent` on the candidate in `readChoices`. */
   installModel(id: string): Promise<StackInstallStarted>;
   /** `DELETE /stack/v1/parts/{id}`. */

@@ -43,6 +43,7 @@ import { StackPartList } from "../../stack/ts/stack-part-list";
 import { StackPartChoices } from "../../stack/ts/stack-part-choices";
 import { StackStatus } from "../../stack/ts/stack-status";
 import { StackSizing } from "../../stack/ts/stack-sizing";
+import { StackFitSolver } from "../../stack/ts/stack-fit-solver";
 
 import { StackModelPack } from "../../stack/ts/stack-model-pack";
 import { StackMakeRequest, StackMakeResult, StackMakeRefusal, StackVideoOperation } from "../../stack/ts/stack-make";
@@ -81,6 +82,7 @@ const SHAPES: Array<{ name: string; zod: ZodType }> = [
   { name: "stack-part-choices", zod: StackPartChoices },
   { name: "stack-status", zod: StackStatus },
   { name: "stack-sizing", zod: StackSizing },
+  { name: "stack-fit-solver", zod: StackFitSolver },
   { name: "stack-model-pack", zod: StackModelPack },
   { name: "stack-make-request", zod: StackMakeRequest },
   { name: "stack-make-result", zod: StackMakeResult },
