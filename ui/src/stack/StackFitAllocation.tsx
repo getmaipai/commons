@@ -10,9 +10,9 @@ import { gb } from "./stackWords";
 type Plan = StackFitView["full"];
 type Device = Plan["devices"][number];
 
-const HUES = [210, 150, 30, 280, 340, 90];
-const colour = (index: number): string => `hsl(${HUES[index % HUES.length]} 55% 50%)`;
-const HATCH = "repeating-linear-gradient(45deg, hsl(0 0% 50% / 0.55) 0 4px, transparent 4px 8px)";
+const COLOURS = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-primary"];
+const colour = (index: number): string => COLOURS[index % COLOURS.length]!;
+const HATCH = "bg-[repeating-linear-gradient(45deg,var(--muted-foreground)_0_4px,transparent_4px_8px)]";
 
 function kindWord(kind: Device["kind"]): string {
   if (kind === "external") return i18n._({ id: "ui.External", message: "External" });
@@ -33,9 +33,9 @@ function DeviceBar({ device, featureLabel }: { device: Device; featureLabel: (id
       </div>
       <div className="flex h-4 w-full overflow-hidden rounded-full bg-muted" role="img" aria-label={`${device.name}: ${summary}`}>
         {device.segments.filter((s) => s.state === "resident").map((s, index) => (
-          <div key={`${s.feature}:${s.label}`} style={{ width: `${pct(s.bytes)}%`, background: colour(index) }} title={`${featureLabel(s.feature)}: ${s.label}, ${gb(s.bytes)}`} />
+          <div key={`${s.feature}:${s.label}`} className={colour(index)} style={{ width: `${pct(s.bytes)}%` }} title={`${featureLabel(s.feature)}: ${s.label}, ${gb(s.bytes)}`} />
         ))}
-        {device.reserve_bytes > 0 && <div style={{ width: `${pct(device.reserve_bytes)}%`, backgroundImage: HATCH }} title={i18n._({ id: "ui.Held for {features} while it runs, {size}", message: "Held for {features} while it runs, {size}", values: { features: onDemand.map((s) => featureLabel(s.feature)).join(", "), size: gb(device.reserve_bytes) } })} />}
+        {device.reserve_bytes > 0 && <div className={HATCH} style={{ width: `${pct(device.reserve_bytes)}%` }} title={i18n._({ id: "ui.Held for {features} while it runs, {size}", message: "Held for {features} while it runs, {size}", values: { features: onDemand.map((s) => featureLabel(s.feature)).join(", "), size: gb(device.reserve_bytes) } })} />}
       </div>
       <ul className="flex flex-col gap-0.5 text-xs text-muted-foreground">
         {device.segments.map((s) => <li key={`${s.feature}:${s.label}`}>{featureLabel(s.feature)}: {s.label}, {gb(s.bytes)}{s.state === "onDemand" ? ` (${i18n._({ id: "ui.when it runs", message: "when it runs" })})` : ""}</li>)}
