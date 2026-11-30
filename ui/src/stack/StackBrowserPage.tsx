@@ -28,6 +28,8 @@ const SpinIcon = getIcon("refresh-cw");
 const GlobeIcon = getIcon("globe");
 const HistoryIcon = getIcon("history");
 const SoundOnIcon = getIcon("volume-2");
+const FullIcon = getIcon("maximize");
+const ExitFullIcon = getIcon("minimize");
 const SoundOffIcon = getIcon("volume-x");
 const LockIcon = getIcon("lock");
 const SearchIcon = getIcon("search");
@@ -107,11 +109,18 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const typed = useRef<string | null>(null);
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const pane = useRef<HTMLDivElement | null>(null);
+  // Full screen: the whole browser window (tabs, toolbar, picture) goes full screen, so the address bar, sound and banners stay with the picture. The toolbar slides away after 3 s without a mouse move and returns when the pointer reaches the top edge.
+  const frame = useRef<HTMLDivElement | null>(null);
+  const sendSize = useRef<() => void>(() => undefined);
+  const [fs, setFs] = useState(false);
+  const [chrome, setChrome] = useState(true);
+  const [nudge, setNudge] = useState(0);
+  const fullscreenOk = typeof document !== "undefined" && document.fullscreenEnabled === true && typeof HTMLElement !== "undefined" && typeof HTMLElement.prototype.requestFullscreen === "function";
   const stream = useRef<StackBrowserStream | null>(null);
   // Sound is off whenever a session or its socket is new (the Stack captures nothing until it is asked). "off" is the default; "unavailable" is the Stack's or this browser's answer.
   const [sound, setSound] = useState<"off" | "on" | "unavailable">("off");
   const player = useRef<BrowserAudioPlayer | null>(null);
-  // Sound is on unless the person muted it: a browser keeps it silent until the first click, so `blocked` says so and the first click anywhere unlocks it.
+  // Sound is on unless the person muted it: a browser keeps it silent until the first click, so `blocked` is true until the first click or key press anywhere unlocks it, silently (no message: the speaker icon shows the state).
   const wantSound = useRef(true);
   const [blocked, setBlocked] = useState(false);
   const stopSound = () => { player.current?.close(); player.current = null; clock.current.delayMs = 60; setBlocked(false); };
@@ -299,13 +308,30 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   // The page's window follows this pane, so the picture is sharp and never stretched (only the person's turn: the agent's window is its own).
   useEffect(() => {
     const target = pane.current;
-    if (!target || !mine || link.phase !== "open" || typeof ResizeObserver === "undefined") return;
+    if (!target || !mine || link.phase !== "open") return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const send = () => { const box = target.getBoundingClientRect(); if (box.width > 50 && box.height > 50) { pageWidth.current = Math.min(1600, Math.max(320, Math.round(box.width))); stream.current?.send({ t: "resize", width: Math.round(box.width), height: Math.round(box.height), scale: Math.min(2, window.devicePixelRatio || 1) }); }; };
-    const watcher = new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(send, 250); });
-    watcher.observe(target); send();
-    return () => { watcher.disconnect(); clearTimeout(timer); };
+    sendSize.current = () => { clearTimeout(timer); timer = setTimeout(send, 150); };
+    const watcher = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(send, 250); });
+    watcher?.observe(target); send();
+    return () => { watcher?.disconnect(); clearTimeout(timer); sendSize.current = () => undefined; };
   }, [mine, link.phase, sessionId]);
+
+  // Full screen on or off, by the button or by Esc: follow the browser, and size the hosted page to the new pane the same way a resize does.
+  useEffect(() => {
+    const changed = () => { setFs(!!frame.current && document.fullscreenElement === frame.current); setChrome(true); setNudge((n) => n + 1); sendSize.current(); };
+    document.addEventListener("fullscreenchange", changed);
+    return () => document.removeEventListener("fullscreenchange", changed);
+  }, []);
+  useEffect(() => {
+    if (!fs || !chrome || editing) return;
+    const timer = setTimeout(() => setChrome(false), 3000);
+    return () => clearTimeout(timer);
+  }, [fs, chrome, editing, nudge]);
+  const toggleFull = () => {
+    if (fs) { void document.exitFullscreen?.(); return; }
+    void frame.current?.requestFullscreen().catch(() => setNotice({ kind: "error", text: i18n._({ id: "ui.Your browser did not allow full screen. Allow it for this site, then try again.", message: "Your browser did not allow full screen. Allow it for this site, then try again." }) }));
+  };
 
   // What a new session starts with: the chosen connection, whether to keep downloads, and the saved sign-in named (blank means none).
   const startBody = (egress: string | null = choice, carry?: { profile: string | null; downloads: boolean }) => {
@@ -395,7 +421,15 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       {notice && <NoticeLine notice={notice} />}
       {locked && <NoticeLine notice={{ kind: "error", text: locked }} />}
       {/* One window, like a browser: a tab strip, a toolbar with the address bar, and the page under it. */}
-      <div className="flex min-h-[30rem] flex-1 flex-col overflow-hidden rounded-xl border bg-card">
+      <div
+        ref={frame}
+        className={`relative flex flex-1 flex-col overflow-hidden bg-card ${fs ? "h-full" : "min-h-[30rem] rounded-xl border"}`}
+        onMouseMove={(event) => { if (fs && event.clientY - event.currentTarget.getBoundingClientRect().top < 72) { setChrome(true); setNudge((n) => n + 1); } }}
+      >
+        <div
+          className={fs ? `absolute inset-x-0 top-0 z-20 bg-card shadow-md transition-transform duration-200 ${chrome ? "" : "-translate-y-full"}` : "contents"}
+          inert={fs && !chrome}
+        >
         <div className="flex h-10 shrink-0 items-end gap-2 bg-muted px-2 pt-1.5">
           <div className="flex h-8.5 min-w-0 max-w-64 items-center gap-2 rounded-t-lg bg-card px-3 text-sm">
             {loading ? <SpinIcon aria-hidden="true" className="size-3.5 shrink-0 animate-spin text-muted-foreground" /> : <GlobeIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
@@ -404,7 +438,6 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
           </div>
           {!session && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create(startBody()); await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
           <div className="ms-auto flex items-center gap-2 pb-1.5 text-xs">
-            {session && sound === "on" && blocked && <Pill tone="warn">{i18n._({ id: "ui.Click anywhere to hear sound. Your browser waits for a click first.", message: "Click anywhere to hear sound. Your browser waits for a click first." })}</Pill>}
             {session && session.resting_hosts.length > 0 && <Pill tone="warn">{i18n._({ id: "ui.Needs you on {sites}", message: "Needs you on {sites}", values: { sites: session.resting_hosts.join(", ") } })}</Pill>}
           </div>
         </div>
@@ -426,6 +459,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
               if (!startSound()) setSound("unavailable"); // started inside the click: a browser only lets sound start after one
             }}
           >{sound === "on" ? <SoundOnIcon /> : <SoundOffIcon />}</Button>
+          {fullscreenOk && <Button variant="ghost" size="icon-sm" className={tool} aria-label={fs ? i18n._({ id: "ui.Exit full screen", message: "Exit full screen" }) : i18n._({ id: "ui.Full screen", message: "Full screen" })} title={fs ? i18n._({ id: "ui.Exit full screen", message: "Exit full screen" }) : i18n._({ id: "ui.Full screen", message: "Full screen" })} onClick={toggleFull}>{fs ? <ExitFullIcon /> : <FullIcon />}</Button>}
           <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 transition-colors focus-within:bg-accent" onSubmit={(event) => { event.preventDefault(); go(address); }}>
             {editing || !secure ? <SearchIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : <LockIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
             <Input
@@ -485,6 +519,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
           )}
           <Progress aria-label={i18n._({ id: "ui.Loading", message: "Loading" })} className={loading ? "absolute inset-x-0 -bottom-px h-0.5 rounded-none" : "absolute inset-x-0 -bottom-px h-0.5 rounded-none opacity-0"} value={loading ? 65 : 0} />
         </div>
+        </div>
         <div ref={pane} className="relative min-h-0 flex-1 bg-background">
           {session ? (
             <>
@@ -509,7 +544,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                   for (const message of keyMessages(event, isMac(typeof navigator === "undefined" ? "" : navigator.platform))) send(message);
                 }}
               />
-              <div className="pointer-events-none absolute inset-x-0 top-2 flex flex-col items-center gap-2 px-3">
+              <div className={`pointer-events-none absolute inset-x-0 flex flex-col items-center gap-2 px-3 ${fs && chrome ? "top-24" : "top-2"}`}>
                 {!mine && !locked && link.phase === "open" && (
                   <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">
                     <p className="me-auto text-sm">{i18n._({ id: "ui.The assistant is using this browser.", message: "The assistant is using this browser." })}</p>

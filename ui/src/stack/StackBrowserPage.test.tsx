@@ -354,7 +354,7 @@ describe("Browser page sound", () => {
     } finally { unstub(); }
   });
 
-  test("a browser that holds sound back until a click says so, and the first click anywhere on the page lets it play", async () => {
+  test("a browser that holds sound back until a click says nothing about it, shows the amber speaker, and the first click anywhere lets it play silently", async () => {
     stub();
     const resumed: number[] = [];
     let clicked = false;
@@ -366,10 +366,12 @@ describe("Browser page sound", () => {
       render(<StackBrowserPage client={client} pollMs={0} />);
       await waitFor(() => expect(client.calls.some((call) => call.method === "browser.openStream")).toBe(true));
       await said(client, "person");
-      expect(await screen.findByText("Click anywhere to hear sound. Your browser waits for a click first.")).toBeTruthy();
+      expect(screen.queryByText(/Click anywhere to hear sound/)).toBeNull();
+      expect(screen.queryByText(/waits for a click/)).toBeNull();
       await act(async () => { fireEvent.pointerDown(document.body); });
       expect(resumed.length).toBeGreaterThan(0);
-      await waitFor(() => expect(screen.queryByText(/Click anywhere to hear sound/)).toBeNull());
+      expect(screen.queryByText(/hear sound/)).toBeNull();
+      expect(await screen.findByRole("button", { name: "Mute sound" })).toBeTruthy();
     } finally { unstub(); }
   });
 
@@ -641,5 +643,94 @@ describe("Browser page clipboard", () => {
     const asked = client.browser.inputs.find((i) => i.t === "copy") as { id: number };
     await act(async () => { client.browser.push({ t: "clip", id: asked.id, text: "" }); });
     expect(written).toEqual([]);
+  });
+});
+
+describe("Browser page full screen", () => {
+  const g = globalThis as unknown as Record<string, unknown>;
+  const doc = document as unknown as Record<string, unknown>;
+  let size = { w: 800, h: 500 };
+  let requested: Element[] = [];
+  let exited = 0;
+  const setup = () => {
+    requested = []; exited = 0; size = { w: 800, h: 500 };
+    g.ResizeObserver = class { observe() {} disconnect() {} unobserve() {} };
+    HTMLElement.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, right: size.w, bottom: size.h, width: size.w, height: size.h, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+    doc.fullscreenEnabled = true; doc.fullscreenElement = null;
+    doc.exitFullscreen = () => { exited++; doc.fullscreenElement = null; document.dispatchEvent(new Event("fullscreenchange")); return Promise.resolve(); };
+    (HTMLElement.prototype as unknown as Record<string, unknown>).requestFullscreen = function (this: Element) { requested.push(this); doc.fullscreenElement = this; size = { w: 1920, h: 1080 }; document.dispatchEvent(new Event("fullscreenchange")); return Promise.resolve(); };
+  };
+  const teardown = () => { delete g.ResizeObserver; delete doc.fullscreenEnabled; delete doc.fullscreenElement; delete doc.exitFullscreen; delete (HTMLElement.prototype as unknown as Record<string, unknown>).requestFullscreen; delete (HTMLElement.prototype as unknown as Record<string, unknown>).getBoundingClientRect; };
+  const open = async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0010" });
+    client.browser.sessions[0]!.controller = "person";
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    await screen.findByRole("img", { name: "The hosted browser's page" });
+    await said(client, "person");
+    return client;
+  };
+
+  test("the full screen button puts the browser window full screen, the page is re-sized to the screen, and exiting returns it to the pane", async () => {
+    setup();
+    try {
+      const client = await open();
+      const resizes = () => client.browser.inputs.filter((i) => i.t === "resize");
+      expect(resizes().at(-1)).toMatchObject({ width: 800, height: 500 });
+      await click(screen.getByRole("button", { name: "Full screen" }));
+      expect(requested).toHaveLength(1);
+      expect(requested[0]!.contains(screen.getByRole("img", { name: "The hosted browser's page" }))).toBe(true);
+      expect(requested[0]).not.toBe(document.body);
+      await waitFor(() => expect(resizes().at(-1)).toMatchObject({ width: 1920, height: 1080 }));
+      await click(await screen.findByRole("button", { name: "Exit full screen" }));
+      expect(exited).toBe(1);
+      size = { w: 800, h: 500 };
+      await waitFor(() => expect(resizes().at(-1)).toMatchObject({ width: 800, height: 500 }));
+      expect(screen.getByRole("button", { name: "Full screen" })).toBeTruthy();
+    } finally { teardown(); }
+  });
+
+  test("a click in full screen still lands on the page, and the address bar and Take over banner stay in the window that is full screen", async () => {
+    setup();
+    try {
+      const client = await open();
+      await click(screen.getByRole("button", { name: "Full screen" }));
+      await waitFor(() => expect(client.browser.inputs.filter((i) => i.t === "resize").at(-1)).toMatchObject({ width: 1920, height: 1080 }));
+      const canvas = screen.getByRole("img", { name: "The hosted browser's page" }) as HTMLCanvasElement;
+      canvas.width = 1600; canvas.height = 900; // the page is capped at 1600 wide, shown letterboxed and scaled 1.2 on a 1920 by 1080 screen
+      await act(async () => { fireEvent.pointerDown(canvas, { clientX: 960, clientY: 540, button: 0 }); });
+      const down = client.browser.inputs.find((input) => input.t === "pointer" && (input as { type?: string }).type === "down") as { x: number; y: number };
+      expect(down.x).toBeCloseTo(800, 0); expect(down.y).toBeCloseTo(450, 0);
+      expect(requested[0]!.contains(screen.getByLabelText("Address"))).toBe(true);
+      expect(requested[0]!.contains(screen.getByRole("button", { name: /sound/i }))).toBe(true);
+      client.browser.sessions[0]!.controller = "agent";
+      await said(client, "agent");
+      expect(requested[0]!.contains(await screen.findByRole("button", { name: "Take over" }))).toBe(true);
+    } finally { teardown(); }
+  });
+
+  test("in full screen the toolbar slides away after a few seconds and comes back when the pointer reaches the top edge", async () => {
+    setup();
+    try {
+      await open();
+      await click(screen.getByRole("button", { name: "Full screen" }));
+      const canvas = screen.getByRole("img", { name: "The hosted browser's page" });
+      const bar = screen.getByLabelText("Address").closest("div[class*='translate'], div[class*='z-20']") as HTMLElement;
+      expect(bar.className).not.toContain("-translate-y-full");
+      await waitFor(() => expect(bar.className).toContain("-translate-y-full"), { timeout: 4500 });
+      await act(async () => { fireEvent.mouseMove(canvas, { clientX: 100, clientY: 500 }); });
+      expect(bar.className).toContain("-translate-y-full");
+      await act(async () => { fireEvent.mouseMove(canvas, { clientX: 100, clientY: 10 }); });
+      expect(bar.className).not.toContain("-translate-y-full");
+    } finally { teardown(); }
+  });
+
+  test("where the browser cannot do full screen (iPhone Safari), there is no button", async () => {
+    setup();
+    doc.fullscreenEnabled = false;
+    try {
+      await open();
+      expect(screen.queryByRole("button", { name: "Full screen" })).toBeNull();
+    } finally { teardown(); }
   });
 });
