@@ -174,6 +174,16 @@ export function StackHardwarePage({ client, pollMs = 5000 }: { client: StackClie
           </Card>
         ))}
       </div>
+      {data.unavailable.length > 0 && (
+        <Card className="gap-0 py-0" data-testid="care-unavailable">
+          <div className="flex min-w-0 flex-col gap-2 p-4">
+            <p className="text-sm font-medium">{i18n._({ id: "ui.Not available on this computer", message: "Not available on this computer" })}</p>
+            <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
+              {data.unavailable.map((u) => <li key={u.provider} className="min-w-0 break-words">{u.reason}</li>)}
+            </ul>
+          </div>
+        </Card>
+      )}
     </div>
   );
 }

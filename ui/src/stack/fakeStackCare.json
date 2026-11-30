@@ -183,5 +183,11 @@
    "held": null
   }
  ],
- "alerts": []
+ "alerts": [],
+ "unavailable": [
+  {
+   "provider": "hwmon",
+   "reason": "A Mac gives programs no temperature or fan readings without administrator rights, so the Stack reads none here and changes nothing."
+  }
+ ]
 }

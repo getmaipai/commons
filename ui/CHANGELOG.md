@@ -1,3 +1,7 @@
+## [ui-v0.5.832] - 2026-11-30
+
+- `StackHardwarePage`: `StackCare.unavailable` lists the providers that found nothing on this computer, each with its reason, so the page says plainly what can be monitored and what cannot (a Mac gives no temperature or fan readings without administrator rights).
+
 ## [ui-v0.5.831] - 2026-11-29
 
 - Picker (select variant): the map-pin icon shows only when an option asks for the device's place; other pickers (Podcasts filters) show just their text.

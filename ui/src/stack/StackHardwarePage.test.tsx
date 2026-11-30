@@ -20,6 +20,11 @@ describe("Hardware page", () => {
     expect(within(screen.getByTestId("care-device-gpu1")).getByText("External")).toBeTruthy();
   });
 
+  test("what this computer cannot read or change is listed with the reason", async () => {
+    await mount();
+    expect(screen.getByTestId("care-unavailable").textContent).toContain("without administrator rights");
+  });
+
   test("a critical reading shows an alert sentence", async () => {
     const client = createFakeStackClient();
     client.care.setSensor("msi-ec.cpu.temp", 96);

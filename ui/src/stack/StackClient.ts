@@ -275,6 +275,8 @@ export interface StackCare {
   sampled_at: string | null; now: string;
   management: { allowed: boolean; setting: string; lease_minutes: number; helper_installed: boolean };
   devices: readonly StackCareDevice[]; sensors: readonly StackCareSensor[]; controls: readonly StackCareControl[]; alerts: readonly StackCareAlert[];
+  /** Providers that found nothing on this computer, each with the reason in plain words (what can be monitored or managed here and what cannot). */
+  unavailable: readonly { provider: string; reason: string }[];
 }
 export interface StackCareClient {
   /** `GET /stack/v1/care`. Readings at most 10 seconds old; changes nothing. */

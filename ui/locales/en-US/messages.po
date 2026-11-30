@@ -5463,6 +5463,11 @@ msgid "ui.Not available here"
 msgstr "Not available here"
 
 #. js-lingui-explicit-id
+#: src/stack/StackHardwarePage.tsx:180
+msgid "ui.Not available on this computer"
+msgstr "Not available on this computer"
+
+#. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1455
 #: src/elements/image-editor.tsx:1648
 msgid "ui.Not available right now."
