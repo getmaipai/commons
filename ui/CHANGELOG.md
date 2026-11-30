@@ -1,3 +1,7 @@
+## [ui-v0.5.830] - 2026-11-30
+
+- New `StackHardwarePage` (HW-CARE-01): what this computer is (a laptop with an eGPU, say), every temperature and fan the Stack reads, alerts, and the few bounded controls it may change (hold with a lease, give back to automatic). Takes `StackClient.care` (`StackCareClient`: `read`, `history`, `set`, `revert`). Fake client and tests included.
+
 ## [ui-v0.5.829] - 2026-11-29
 
 - Hosted browser (`StackBrowserPage`): the page can report what it saw. `StackBrowserClient.report?(sample)` receives a `StackBrowserTelemetry` (picture rate, arrival gap, lateness against the due time, drops, losses, key frame asks, draw cost, decoder queue, canvas and pane size, pixel ratio, visibility, connection kind: numbers and short words, never an address or page content) every 5 s while pictures arrive. A host without `report` sends nothing. `MediaStats.interval()` and `drawn()` feed it.

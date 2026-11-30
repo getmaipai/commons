@@ -6,7 +6,7 @@ import { StackClientError } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
   StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
-  StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
+  StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackCare, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
 } from "./StackClient";
 import { seedChoicesView, seedUnused } from "./fakeStackData";
 import { createFakeConnections, createFakeEgress } from "./fakeConnections";
@@ -29,7 +29,7 @@ export interface FakeStackClient extends StackClient {
   /** Every call the page made, in order. */
   readonly calls: FakeCall[];
   /** Make the next call to `method` fail with this sentence and code. */
-  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword", message: string, code?: string): void;
+  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword", message: string, code?: string): void;
   /** The current state, for assertions. */
   snapshot(): StackChoicesView;
   /** Call every subscriber, as the Stack's event feed would. */
@@ -38,6 +38,7 @@ export interface FakeStackClient extends StackClient {
   /** The licence state, for assertions (`accepted`, `accepted_at`). */
   licences: NonNullable<StackClient["licences"]> & { snapshot(): StackLicences };
   /** The Stack's own version, in memory. `finish(state)` ends a running update the way the Stack would (the page reads it on its next poll). */
+  care: NonNullable<StackClient["care"]> & { snapshot(): StackCare; setSensor(id: string, value: number): void };
   selfUpdate: NonNullable<StackClient["selfUpdate"]> & { snapshot(): StackSelfUpdate; finish(state: "updated" | "rolled_back" | "failed", message?: string): void; setManaged(managed: boolean): void; setChecksEnabled(on: boolean): void };
   /** The style library, for assertions. A job it starts is over on the third read of `job`. */
   loras: NonNullable<StackClient["loras"]> & { snapshot(): StackLora[]; hasKey(site: "huggingface" | "civitai"): boolean };
@@ -139,6 +140,51 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     snapshot: () => clone(licenceState),
   };
 
+  let careState: StackCare = {
+    machine: { kind: "laptop", name: "Micro-Star International Co., Ltd. GS75 Stealth 10SFS", egpu: true, summary: "Laptop with an eGPU: 1 built-in graphics card, 1 external" },
+    sampled_at: "2026-11-30T10:00:00.000Z", now: "2026-11-30T10:00:05.000Z",
+    management: { allowed: true, setting: "stack.care.management", lease_minutes: 15, helper_installed: true },
+    devices: [
+      { id: "machine", kind: "computer", name: "Micro-Star International Co., Ltd. GS75 Stealth 10SFS", detail: "laptop", parent_id: null, external: false, provider: "machine" },
+      { id: "gpu0", kind: "gpu", name: "NVIDIA GeForce RTX 2070 Super with Max-Q Design", detail: "inside the computer", parent_id: "machine", external: false, provider: "nvidia" },
+      { id: "gpu1", kind: "gpu", name: "NVIDIA GeForce RTX 3070", detail: "external, over Thunderbolt", parent_id: "machine", external: true, provider: "nvidia" },
+      { id: "msi-cpu-fan", kind: "fan", name: "Laptop CPU fan", detail: null, parent_id: "machine", external: false, provider: "msi-ec" },
+      { id: "razer-pad", kind: "fan", name: "Razer cooling pad", detail: "USB fan under the laptop", parent_id: "machine", external: true, provider: "razer-pad" },
+    ],
+    sensors: [
+      { id: "msi-ec.cpu.temp", device_id: "msi-cpu-fan", kind: "temperature", label: "CPU temperature", unit: "C", value: 41, warn_at: 85, critical_at: 95 },
+      { id: "msi-ec.cpu.fan", device_id: "msi-cpu-fan", kind: "fan_speed", label: "CPU fan", unit: "%", value: 40, warn_at: null, critical_at: null },
+      { id: "nvidia.gpu0.temp", device_id: "gpu0", kind: "temperature", label: "Temperature", unit: "C", value: 33, warn_at: 83, critical_at: 92 },
+      { id: "nvidia.gpu1.temp", device_id: "gpu1", kind: "temperature", label: "Temperature", unit: "C", value: 25, warn_at: 83, critical_at: 92 },
+      { id: "nvidia.gpu1.fan", device_id: "gpu1", kind: "fan_speed", label: "Fan", unit: "%", value: 35, warn_at: null, critical_at: null },
+    ],
+    controls: [
+      { id: "msi-ec.fan_mode", device_id: "msi-cpu-fan", label: "Fan mode", help: "How the laptop picks fan speed.", kind: "choice", options: [{ value: "auto", label: "Automatic" }, { value: "basic", label: "Basic curve" }], min: null, max: null, step: null, unit: null, value: "auto", automatic: "auto", writable: true, reason: null, held: null },
+      { id: "nvidia.gpu1.power_limit", device_id: "gpu1", label: "Power limit", help: "Caps how much power the card may draw.", kind: "number", options: [], min: 100, max: 240, step: 5, unit: "W", value: 220, automatic: 220, writable: true, reason: null, held: null },
+      { id: "razer-pad.fan", device_id: "razer-pad", label: "Pad fan", help: "Automatic follows the pad's own curve.", kind: "choice", options: [{ value: "auto", label: "Automatic curve" }, { value: "50", label: "50%" }], min: null, max: null, step: null, unit: null, value: "auto", automatic: "auto", writable: false, reason: "The root helper is not installed on this computer.", held: null },
+    ],
+    alerts: [],
+  };
+  const careApi = {
+    async read() { await gate("care.read", []); return clone(careState); },
+    async history(sensor: string, minutes?: number) { await gate("care.history", [sensor, minutes ?? 60]); return [{ t: "2026-11-30T09:59:40.000Z", v: 38 }, { t: "2026-11-30T09:59:50.000Z", v: 40 }, { t: "2026-11-30T10:00:00.000Z", v: 41 }]; },
+    async set(id: string, value: string | number) {
+      await gate("care.set", [id, value]);
+      careState = { ...careState, controls: careState.controls.map((c) => c.id === id ? { ...c, value, held: { since: "2026-11-30T10:00:00.000Z", expires_at: "2026-11-30T10:15:00.000Z" } } : c) };
+      return clone(careState);
+    },
+    async revert(id: string) {
+      await gate("care.revert", [id]);
+      careState = { ...careState, controls: careState.controls.map((c) => c.id === id ? { ...c, value: c.automatic, held: null } : c) };
+      return clone(careState);
+    },
+    snapshot: () => clone(careState),
+    setSensor(id: string, value: number) {
+      careState = { ...careState, sensors: careState.sensors.map((x) => x.id === id ? { ...x, value } : x) };
+      careState = { ...careState, alerts: careState.sensors.filter((x) => x.value != null && x.critical_at != null && x.value >= x.critical_at).map((x) => ({ sensor_id: x.id, device_id: x.device_id, level: "critical" as const, message: `${x.label} is ${x.value} ${x.unit}, at or past its limit of ${x.critical_at} ${x.unit}.`, value: x.value!, limit: x.critical_at! })) };
+    },
+  };
+
   let selfState: StackSelfUpdate = { managed: true, managed_reason: null, checks_enabled: true, installed: "v0.1.0", available: null, available_since: null, last_checked: null, previous: null, run: { state: "idle", action: null, from: null, to: null, started_at: null, message: null } };
   const selfUpdateApi = {
     async read() { await gate("selfUpdate.read", []); return clone(selfState); },
@@ -236,6 +282,7 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     drives: driveApi,
     licences: licenceApi,
     selfUpdate: selfUpdateApi,
+    care: careApi,
     loras: loraApi,
     egress: createFakeEgress(gate),
     connections: createFakeConnections(gate),

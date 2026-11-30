@@ -260,6 +260,33 @@ export interface StackAccountClient {
   changePassword(current: string, next: string): Promise<{ ok: true }>;
 }
 
+
+/** HW-CARE-01: this computer's temperatures, fans and bounded controls (`/stack/v1/care`). Every provider on the Stack side fills the same three lists. */
+export interface StackCareDevice { id: string; kind: "computer" | "cpu" | "gpu" | "fan" | "disk" | "network" | "other"; name: string; detail: string | null; parent_id: string | null; external: boolean; provider: string }
+export interface StackCareSensor { id: string; device_id: string; kind: "temperature" | "fan_speed" | "power" | "load" | "state"; label: string; unit: string; value: number | null; warn_at: number | null; critical_at: number | null }
+export interface StackCareControl {
+  id: string; device_id: string; label: string; help: string; kind: "choice" | "number"; options: readonly { value: string; label: string }[];
+  min: number | null; max: number | null; step: number | null; unit: string | null; value: string | number | null; automatic: string | number | null;
+  writable: boolean; reason: string | null; held: { since: string; expires_at: string } | null;
+}
+export interface StackCareAlert { sensor_id: string; device_id: string; level: "warning" | "critical"; message: string; value: number; limit: number }
+export interface StackCare {
+  machine: { kind: "laptop" | "desktop" | "server" | "mac" | "unknown"; name: string; egpu: boolean; summary: string };
+  sampled_at: string | null; now: string;
+  management: { allowed: boolean; setting: string; lease_minutes: number; helper_installed: boolean };
+  devices: readonly StackCareDevice[]; sensors: readonly StackCareSensor[]; controls: readonly StackCareControl[]; alerts: readonly StackCareAlert[];
+}
+export interface StackCareClient {
+  /** `GET /stack/v1/care`. Readings at most 10 seconds old; changes nothing. */
+  read(): Promise<StackCare>;
+  /** `GET /stack/v1/care/history`: one sensor's readings, oldest first. */
+  history(sensor: string, minutes?: number): Promise<readonly { t: string; v: number }[]>;
+  /** `PUT /stack/v1/care/controls/{id}`: hold a control at a value until its lease ends. Refusals are `StackClientError` with the Stack's own sentence. */
+  set(id: string, value: string | number): Promise<StackCare>;
+  /** `DELETE /stack/v1/care/controls/{id}`: give the control back to automatic. */
+  revert(id: string): Promise<StackCare>;
+}
+
 export interface StackClient {
   /** Optional admin account for `StackAccountPage`. */
   account?: StackAccountClient;
@@ -271,6 +298,8 @@ export interface StackClient {
   drives?: StackDrivesClient;
   /** Optional model-licence card. Hosts without it keep the existing page unchanged. */
   licences?: StackLicencesClient;
+  /** Optional: temperatures, fans and bounded controls for `StackHardwarePage`. Hosts without it draw no such screen. */
+  care?: StackCareClient;
   /** Optional: the Stack's own update card (`StackSelfUpdate`). Hosts without it draw no such screen. */
   selfUpdate?: StackSelfUpdateClient;
   /** Optional style (LoRA) library for `StackLorasPage`. Hosts without it keep every other page unchanged. */

@@ -25,6 +25,14 @@
       "kit": null
     },
     {
+      "id": "hardware",
+      "label": "Hardware",
+      "question": "Are the fans and temperatures fine?",
+      "group": "monitor",
+      "tab": "monitor",
+      "kit": "StackHardwarePage"
+    },
+    {
       "id": "models",
       "label": "AI and models",
       "question": "Which features are on, and which model does each one use?",

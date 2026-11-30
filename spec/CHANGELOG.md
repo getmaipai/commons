@@ -1,3 +1,7 @@
+## [spec-v0.1.509] - 2026-11-30
+
+- `stack/screens.json`: new screen `hardware` (Hardware, kit page `StackHardwarePage`) after Resources, group and tab `monitor`.
+
 ## [spec-v0.1.507] - 2026-11-29
 
 - `stack/screens.json`: new `stack-version` screen (group maintain) with kit `StackSelfUpdate` (matching ui 0.5.825).
