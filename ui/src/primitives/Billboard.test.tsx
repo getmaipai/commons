@@ -1,5 +1,10 @@
-import { afterEach, describe, expect, mock, test } from "bun:test";
+import { afterAll, afterEach, describe, expect, mock, test } from "bun:test";
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+
+// bun keeps a mock.module for the rest of the run, so the real carousel is captured first and put back after this file (ClipFeed needs it).
+const realEmbla = { ...(await import("embla-carousel-react")) };
+const realAutoplay = { ...(await import("embla-carousel-autoplay")) };
+afterAll(() => { mock.module("embla-carousel-react", () => realEmbla); mock.module("embla-carousel-autoplay", () => realAutoplay); });
 
 // Embla measures layout, which happy-dom does not do; the same stand-in carousel.test.tsx uses.
 let selected = 0;
