@@ -4,7 +4,8 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { act, cleanup, fireEvent, render, within } from "@testing-library/react";
 import { StackStoragePage, storageSegments } from "./StackStoragePage";
 import { createFakeStackClient } from "./fakeStackClient";
-import { fakeStorageUsage } from "./fakeStorageUsage";
+import storageSeed from "./fakeStackStorage.json";
+import type { StackStorageUsage } from "./StackClient";
 
 afterEach(cleanup);
 const screen = within(document.body);
@@ -46,7 +47,7 @@ describe("Storage page", () => {
     expect((await screen.findByRole("alert")).textContent).toContain("could not read the disks");
   });
   test("segment shares never exceed the drive", () => {
-    const pct = storageSegments(fakeStorageUsage.drives[0]!).reduce((n, s) => n + s.percent, 0);
+    const pct = storageSegments((storageSeed as unknown as StackStorageUsage).drives[0]!).reduce((n, s) => n + s.percent, 0);
     expect(pct).toBeCloseTo(62, 5);
   });
 });

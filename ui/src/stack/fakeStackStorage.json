@@ -1,0 +1,106 @@
+{
+ "sampled_at": "2026-11-30T10:00:00.000Z",
+ "drives": [
+  {
+   "id": "main",
+   "label": "This computer",
+   "root_path": "/",
+   "connected": true,
+   "total_bytes": 1073741824000,
+   "free_bytes": 408021893120,
+   "used_bytes": 665719930880,
+   "model_bytes": 225485783040,
+   "parts": [
+    {
+     "kind": "models",
+     "label": "Models",
+     "bytes": 225485783040,
+     "items": [
+      {
+       "id": "chat",
+       "label": "Chat",
+       "bytes": 128849018880
+      },
+      {
+       "id": "image",
+       "label": "Pictures",
+       "bytes": 64424509440
+      },
+      {
+       "id": "tts",
+       "label": "Voice out",
+       "bytes": 32212254720
+      }
+     ]
+    },
+    {
+     "kind": "styles",
+     "label": "Styles",
+     "bytes": 8589934592
+    },
+    {
+     "kind": "engines",
+     "label": "Engines",
+     "bytes": 15032385536
+    },
+    {
+     "kind": "stack_data",
+     "label": "Stack data",
+     "bytes": 3221225472
+    },
+    {
+     "kind": "other",
+     "label": "Everything else",
+     "bytes": 413390602240
+    }
+   ]
+  },
+  {
+   "id": "backup",
+   "label": "Backup drive",
+   "root_path": "/Volumes/Backup",
+   "connected": true,
+   "total_bytes": 2147483648000,
+   "free_bytes": 1610612736000,
+   "used_bytes": 536870912000,
+   "model_bytes": 96636764160,
+   "parts": [
+    {
+     "kind": "models",
+     "label": "Models",
+     "bytes": 96636764160,
+     "items": [
+      {
+       "id": "music",
+       "label": "Music",
+       "bytes": 96636764160
+      }
+     ]
+    },
+    {
+     "kind": "other",
+     "label": "Everything else",
+     "bytes": 440234147840
+    }
+   ]
+  },
+  {
+   "id": "offline",
+   "label": "Travel drive",
+   "root_path": "/Volumes/Travel",
+   "connected": false,
+   "total_bytes": 0,
+   "free_bytes": 0,
+   "used_bytes": 0,
+   "model_bytes": 0,
+   "parts": []
+  }
+ ],
+ "totals": {
+  "total_bytes": 3221225472000,
+  "free_bytes": 2018634629120,
+  "used_bytes": 1202590842880,
+  "model_bytes": 322122547200,
+  "other_bytes": 880468295680
+ }
+}

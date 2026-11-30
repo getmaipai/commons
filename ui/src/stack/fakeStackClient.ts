@@ -3,6 +3,7 @@
 // and its percent climbs on every read, the recommended setup can be previewed and applied, unused models are removed with the Stack's own sentences, a
 // refusal is a `StackClientError` with a plain sentence and a code. Nothing here is the Stack: it proves the page, not the engine.
 import { StackClientError } from "./StackClient";
+import type { StackStorageUsage } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackGatedDownload, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
   StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
@@ -58,7 +59,7 @@ export interface FakeStackClient extends StackClient {
   browser: NonNullable<StackClient["browser"]> & { sessions: StackBrowserSession[]; files: StackBrowserDownload[]; inputs: StackBrowserInput[]; push(event: StackBrowserStreamEvent): void; dropStream(code?: number, reason?: string): void };
 }
 
-import { fakeStorageUsage } from "./fakeStorageUsage";
+import storageSeed from "./fakeStackStorage.json";
 import careSeed from "./fakeStackCare.json";
 import osSeed from "./fakeStackOsUpdates.json";
 import healthSeed from "./fakeStackHealth.json";
@@ -289,7 +290,7 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     selfUpdate: selfUpdateApi,
     health: healthApi,
     storage: {
-      async usage(refresh?: boolean) { await gate("storage.usage", [refresh ?? false]); return clone(fakeStorageUsage); },
+      async usage(refresh?: boolean) { await gate("storage.usage", [refresh ?? false]); return clone(storageSeed as unknown as StackStorageUsage); },
     },
     care: careApi,
     osUpdates: osApi,
