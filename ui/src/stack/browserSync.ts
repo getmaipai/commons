@@ -2,6 +2,34 @@
 // clock is from the Stack's (the smallest arrival delay seen lately, so a slow packet does not move it), and presents everything at its capture time
 // plus one fixed playout delay: a small jitter buffer that sound and picture share, so they stay together however the network jitters.
 
+/**
+ * The clock the page plays by (BROWSER-19). While sound plays it is the audio context's own clock, so picture and sound are placed against one thing; the page's
+ * wall clock only fills in when there is no sound (and drifts a little against the sound card, which is why it is not used while sound plays). The value is in
+ * milliseconds on the wall clock's scale, continuous across a switch between the two: sound starting or stopping never makes time jump.
+ */
+export interface AudioTimeSource { readonly currentTime: number; readonly state: string }
+export class MasterClock {
+  private ctx: AudioTimeSource | null = null;
+  private mode = false; // true while the audio context is the source
+  private base: number;
+  private ref: number;
+  constructor(private readonly wall: () => number = Date.now) { this.base = wall(); this.ref = this.base; }
+
+  /** Sound starts: from this moment the context's clock is the source (time does not jump). */
+  attach(ctx: AudioTimeSource): void { this.nowMs(); this.ctx = ctx; this.nowMs(); }
+  /** Sound stops: the wall clock takes over again from where the context left off. */
+  detach(): void { const now = this.nowMs(); this.ctx = null; this.mode = false; this.base = now; this.ref = this.wall(); }
+
+  private source(running: boolean): number { return running ? (this.ctx?.currentTime ?? 0) * 1000 : this.wall(); }
+
+  /** Noticed when asked: a context that stopped or restarted is taken into account at the next call, which the page makes every frame and every packet. */
+  nowMs(): number {
+    const running = this.ctx !== null && this.ctx.state === "running";
+    if (running !== this.mode) { const now = this.base + (this.source(this.mode) - this.ref); this.mode = running; this.base = now; this.ref = this.source(running); }
+    return this.base + (this.source(running) - this.ref);
+  }
+}
+
 export class MediaClock {
   private samples: Array<{ at: number; delta: number }> = [];
   constructor(public delayMs = 160, private readonly windowMs = 10_000) {}
@@ -43,6 +71,11 @@ export class VideoQueue<T> {
   }
 
   clear(): void { for (const entry of this.items) this.drop(entry.item); this.items = []; }
+
+  /** Keeps only the newest `n` (a hidden page paints nothing, so older pictures are only closed). */
+  trimTo(n: number, drop: (item: T) => void = this.drop): void { while (this.items.length > n) drop(this.items.shift()!.item); }
+
+  get size(): number { return this.items.length; }
 }
 
 /** Asks for a key frame at once, and again every `everyMs` while none has come (a request can be swallowed on the way). */

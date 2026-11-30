@@ -16,8 +16,7 @@ describe("decodeBrowserStreamMessage", () => {
     const sound = decodeBrowserStreamMessage(audioMessage(1234.5, [1, 2, 3]));
     expect(sound).toMatchObject({ t: "sound", at: 1234.5 });
     expect(sound && sound.t === "sound" ? [...sound.packet] : []).toEqual([1, 2, 3]);
-    const picture = decodeBrowserStreamMessage(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]).buffer);
-    expect(picture?.t).toBe("frame");
+    expect(decodeBrowserStreamMessage(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]).buffer)).toBeNull(); // a JPEG picture is not sent any more: unknown binary is dropped
   });
 });
 

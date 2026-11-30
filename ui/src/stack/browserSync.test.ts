@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { KeyAsker, MediaClock, MediaStats, VideoQueue } from "./browserSync";
+import { KeyAsker, MasterClock, MediaClock, MediaStats, VideoQueue } from "./browserSync";
 import { AudioSchedule } from "./browserAudio";
 
 describe("MediaClock", () => {
@@ -99,5 +99,68 @@ describe("MediaStats interval report", () => {
     expect(first).toMatchObject({ fps: 10, arrived: 50, dropped: 1, lost: 1, keyAsks: 1, gapP95Ms: 40, lateMaxMs: 9, drawMeanMs: 4 });
     const second = stats.interval(5000);
     expect(second).toMatchObject({ fps: 0, arrived: 0, dropped: 0, lost: 0, gapP95Ms: 0, drawMeanMs: 0 });
+  });
+});
+
+describe("MasterClock", () => {
+  test("is the wall clock until an audio context is attached and running", () => {
+    let wall = 1000;
+    const clock = new MasterClock(() => wall);
+    expect(clock.nowMs()).toBe(1000);
+    wall = 1500;
+    expect(clock.nowMs()).toBe(1500);
+    clock.attach({ currentTime: 3, state: "suspended" });
+    wall = 1600;
+    expect(clock.nowMs()).toBe(1600); // a context that is not running is not a clock
+  });
+  test("follows the audio context while it runs, without a jump when it takes over", () => {
+    let wall = 10_000;
+    const ctx = { currentTime: 50, state: "running" };
+    const clock = new MasterClock(() => wall);
+    expect(clock.nowMs()).toBe(10_000);
+    clock.attach(ctx);
+    expect(clock.nowMs()).toBe(10_000); // continuous at the moment of the switch
+    wall += 1000; ctx.currentTime += 1.003; // the sound card runs 3 ms fast over that second
+    expect(clock.nowMs()).toBeCloseTo(11_003, 6); // the audio clock decides, not the wall clock
+  });
+  test("stays continuous when the sound stops and the wall clock takes over again", () => {
+    let wall = 0;
+    const ctx = { currentTime: 0, state: "running" };
+    const clock = new MasterClock(() => wall);
+    clock.attach(ctx);
+    wall += 2000; ctx.currentTime += 2.01;
+    const before = clock.nowMs();
+    expect(before).toBeCloseTo(2010, 6);
+    clock.detach();
+    expect(clock.nowMs()).toBeCloseTo(before, 6);
+    wall += 500;
+    expect(clock.nowMs()).toBeCloseTo(before + 500, 6);
+  });
+  test("a context that pauses and resumes does not make time run backwards", () => {
+    let wall = 0;
+    const ctx = { currentTime: 0, state: "running" };
+    const clock = new MasterClock(() => wall);
+    clock.attach(ctx);
+    wall += 1000; ctx.currentTime += 1;
+    const a = clock.nowMs();
+    ctx.state = "suspended"; wall += 3000; // the wall clock carries on while the context is paused (counted from the next call that notices)
+    const b = clock.nowMs();
+    expect(b).toBeGreaterThanOrEqual(a);
+    ctx.state = "running"; ctx.currentTime += 0.1; wall += 100;
+    expect(clock.nowMs()).toBeGreaterThanOrEqual(b);
+  });
+});
+
+describe("VideoQueue trimTo", () => {
+  test("keeps only the newest and hands the older ones to the callback", () => {
+    const dropped: number[] = [];
+    const q = new VideoQueue<number>((n) => dropped.push(n * 100));
+    q.push(1, 1); q.push(2, 2); q.push(3, 3);
+    const quiet: number[] = [];
+    q.trimTo(1, (n) => quiet.push(n));
+    expect(quiet).toEqual([1, 2]);
+    expect(dropped).toEqual([]);
+    expect(q.size).toBe(1);
+    expect(q.take(10)).toBe(3);
   });
 });

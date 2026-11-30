@@ -113,12 +113,11 @@ export interface StackBrowserConnections { default: { route: string; state: stri
 export type StackBrowserStreamEvent =
   /** `title`, `loading`, `can_back`, `can_forward` and `error` come from a newer Stack; an older one sends only controller and address. `error` is the sentence for an address that would not open. */
   | { t: "state"; controller: "agent" | "person"; address: string; title?: string; loading?: boolean; can_back?: boolean; can_forward?: boolean; error?: string | null }
-  | { t: "frame"; jpeg: Blob }
   /** Sound (BROWSER-14, a newer Stack): `state` answers a switch; `sound` is one 20 ms Opus packet with the Stack's capture time in ms. Clients build these with `decodeBrowserStreamMessage`. */
   | { t: "audio"; state: "on" | "off" | "unavailable" }
   | { t: "sound"; at: number; packet: Uint8Array }
-  /** Video (BROWSER-16, a newer Stack): `state` answers a switch (`unavailable` keeps JPEG); `video_frame` is one H.264 access unit. */
-  | { t: "video"; state: "on" | "off" | "unavailable" }
+  /** Video (BROWSER-16, BROWSER-19): `state` is `on` when the capture runs, `restart` when it began again at another size (the decoder starts fresh), `unavailable` with a `reason` when it ended for good; `video_frame` is one H.264 access unit. */
+  | { t: "video"; state: "on" | "off" | "unavailable" | "restart"; reason?: string }
   | { t: "video_frame"; key: boolean; seq: number; at: number; data: Uint8Array };
 /** What a person's pointer and keys send back, in page pixels. */
 export type StackBrowserInput =

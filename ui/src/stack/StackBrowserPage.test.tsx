@@ -85,6 +85,18 @@ describe("Browser page", () => {
     expect(client.calls.some((call) => call.method === "browser.answerHeld" && call.args[1] === false)).toBe(true);
   });
 
+  test("when the Stack's capture ends for good the page says why and offers Reconnect", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0005" });
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    await said(client, "person");
+    await act(async () => { client.browser.push({ t: "video", state: "restart" }); }); // a new pane size: nothing to show, the page carries on
+    expect(screen.queryByRole("button", { name: "Reconnect" })).toBeNull();
+    await act(async () => { client.browser.push({ t: "video", state: "unavailable", reason: "ffmpeg: Cannot open display :99" }); });
+    expect(await screen.findByText("ffmpeg: Cannot open display :99")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Reconnect" })).toBeTruthy();
+  });
+
   test("it says connecting until the socket speaks, and shows the reason with a Reconnect when it closes", async () => {
     const client = createFakeStackClient();
     await client.browser.create({ id: "person-test0004" });
