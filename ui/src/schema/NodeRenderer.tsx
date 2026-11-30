@@ -2224,6 +2224,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
               metaEnd={typeof r.meta_end === "string" && r.meta_end !== "" ? r.meta_end : undefined}
               metaLine={typeof r.meta_line === "string" && r.meta_line !== "" ? r.meta_line : undefined}
               titleAction={host?.detailsTitleAction?.(r)}
+              statusSlot={host?.playerStatus?.(r)}
               onSubtitle={typeof r.subtitle_href === "string" && r.subtitle_href ? () => dispatch({ navigate: { to: r.subtitle_href as string } }, [r]) : undefined}
             />
             {node.details ? (

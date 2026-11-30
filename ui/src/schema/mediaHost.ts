@@ -58,6 +58,8 @@ export interface MediaHost {
   markTap?(markId: string, item: Record<string, unknown>): boolean;
   /** A control drawn at the end of the title row under a player (Home's episode 3-dot menu). Called during render with the bound item. */
   detailsTitleAction?(item: Record<string, unknown>): ReactNode;
+  /** A small status in the top-end corner of an audio player (Home's one-word ad-scan state). Called during render with the bound item. */
+  playerStatus?(item: Record<string, unknown>): ReactNode;
   playback?: { subscribe(listener: () => void): () => void; isPlaying(mediaId: string): boolean; pause(mediaId: string): void };
   /** `mediaId` is the action's `media_id` with its `{field}` placeholders filled; `item` is the bound row it fired for. */
   onPlay(mediaId: string, item: Record<string, unknown>, options?: MediaPlayOptions): void | Promise<void>;

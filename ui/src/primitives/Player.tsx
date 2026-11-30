@@ -226,6 +226,8 @@ export interface PlayerProps {
   metaEnd?: string;
   /** A control at the end of the title row (an episode's 3-dot menu). */
   titleAction?: ReactNode;
+  /** A small status pinned to the player's top-end corner (Home's ad-scan word). Audio layout only. */
+  statusSlot?: ReactNode;
   /** The video poster, or the art for audio and the mini bar. */
   poster?: string;
   /** Alternative text for audio artwork. Decorative by default. */
@@ -465,6 +467,7 @@ export function Player(props: PlayerProps) {
     metaLine,
     metaEnd,
     titleAction,
+    statusSlot,
     poster,
     posterAlt = "",
     lyrics,
@@ -1622,6 +1625,7 @@ export function Player(props: PlayerProps) {
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div ref={rootRef} data-slot="player" data-layout="audio" data-immersive={artTint ? "true" : undefined} onKeyDown={onKeyDown} className={cn("relative isolate w-full", audioLayout === "container" && "@container/player", artTint && immersivePhone && "dark min-h-dvh text-foreground max-sm:pb-32")}>
       <ArtGradient art={poster} immersive className="h-full" />
+      {statusSlot ? <div data-slot="player-status" className="absolute end-0 top-0 z-10">{statusSlot}</div> : null}
       {spectrum ? <div aria-hidden data-slot="player-spectrum-band" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-1/2"><PlayerSpectrum levels={spectrum.levels} active={playing} /></div> : null}
       <MediaController key="controller" ref={controllerRef as never} audio noHotkeys autohide="-1" defaultStreamType="on-demand" style={audioVars}>
         {mediaElement}
