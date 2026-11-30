@@ -344,7 +344,18 @@ export interface StackDownloadTokenClient {
   saveToken(token: string): Promise<{ ok: true; started: string[]; failed: Array<{ id: string; error: string }> }>;
 }
 
+/** One slice of a drive's used space. `items` (models only) lists each feature's share. */
+export interface StackStoragePart { kind: "models" | "styles" | "engines" | "stack_data" | "other"; label: string; bytes: number; items?: readonly { id: string; label: string; bytes: number }[] }
+export interface StackStorageDrive { id: string; label: string; root_path: string; connected: boolean; total_bytes: number; free_bytes: number; used_bytes: number; model_bytes: number; parts: readonly StackStoragePart[] }
+export interface StackStorageUsage { sampled_at: string; drives: readonly StackStorageDrive[]; totals: { total_bytes: number; free_bytes: number; used_bytes: number; model_bytes: number; other_bytes: number } }
+export interface StackStorageClient {
+  /** `GET /stack/v1/storage/usage[?refresh=1]`: used space per drive, split into models, styles, engines, Stack data and the rest. Cached five minutes by the Stack; `refresh` measures again. */
+  usage(refresh?: boolean): Promise<StackStorageUsage>;
+}
+
 export interface StackClient {
+  /** Optional: disk use for `StackStoragePage`. Hosts without it draw no such screen. */
+  storage?: StackStorageClient;
   /** Optional: asks for a Hugging Face access token when a download needs one. */
   downloadToken?: StackDownloadTokenClient;
   /** Optional admin account for `StackAccountPage`. */

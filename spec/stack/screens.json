@@ -33,6 +33,14 @@
       "kit": "StackHardwarePage"
     },
     {
+      "id": "storage",
+      "label": "Storage",
+      "question": "What is using my disks?",
+      "group": "monitor",
+      "tab": "monitor",
+      "kit": "StackStoragePage"
+    },
+    {
       "id": "models",
       "label": "AI and models",
       "question": "Which features are on, and which model does each one use?",

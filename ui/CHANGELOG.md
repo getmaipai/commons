@@ -1,3 +1,7 @@
+## [ui-v0.5.852] - 2026-11-30
+
+- `StackStoragePage` (STORAGE-USAGE-01): what is using the disks. One stacked bar per drive (models, styles, engines, Stack data, everything else, with sizes), a totals card of models against everything else, and models by feature. A drive that is unplugged says "Not connected". Reads `StackClient.storage.usage(refresh?)` (`GET /stack/v1/storage/usage`); hosts without it draw no such screen.
+
 ## [ui-v0.5.849] - 2026-11-30
 
 - Hosted browser page: a clipboard bridge. Cmd or Ctrl+V sends the person's clipboard text into the focused field of the hosted page as one paste (read in the browser's own paste event, only while the person holds control, at most 16,000 characters, never read while the assistant drives); Cmd or Ctrl+C and X ask the page for its selection and write the answer to the person's clipboard. New `StackBrowserInput` kinds `paste`, `copy`, `cut` and stream event `clip`.

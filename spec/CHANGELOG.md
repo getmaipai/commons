@@ -1,3 +1,7 @@
+## [spec-v0.1.519] - 2026-11-30
+
+- `stack/screens.json`: a Storage screen (monitor tab, "What is using my disks?", kit `StackStoragePage`).
+
 ## [spec-v0.1.518] - 2026-11-30
 
 - `media-collection`: `media_kind` `image`, and an item may carry `file_id` (a Library picture) instead of `media_id` (IMAGE-COLLECTIONS-01).

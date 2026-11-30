@@ -23,8 +23,8 @@ describe("stack screens", () => {
     expect(names.some((n) => n.startsWith("valid-")) && names.some((n) => n.startsWith("invalid-"))).toBe(true);
     for (const n of names) expect(validate(read("fixtures", "stack-screens", n)), n).toBe(n.startsWith("valid-"));
   });
-  test("lists the nineteen screens in menu order, ids unique", () => {
-    expect(file.screens.map((s) => s.id)).toEqual(["overview", "health", "resources", "hardware", "models", "styles", "modes", "browser", "drives", "connections", "licences", "engines", "updates", "stack-version", "os-updates", "settings", "tools", "account", "helper"]);
+  test("lists the twenty screens in menu order, ids unique", () => {
+    expect(file.screens.map((s) => s.id)).toEqual(["overview", "health", "resources", "hardware", "storage", "models", "styles", "modes", "browser", "drives", "connections", "licences", "engines", "updates", "stack-version", "os-updates", "settings", "tools", "account", "helper"]);
     expect(new Set(file.screens.map((s) => s.id)).size).toBe(file.screens.length);
   });
   test("kit pages are named where they exist", () => {

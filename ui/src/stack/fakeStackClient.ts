@@ -29,7 +29,7 @@ export interface FakeStackClient extends StackClient {
   /** Every call the page made, in order. */
   readonly calls: FakeCall[];
   /** Make the next call to `method` fail with this sentence and code. */
-  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "health.read" | "health.fix" | "health.snooze" | "osUpdates.read" | "osUpdates.check" | "osUpdates.apply" | "osUpdates.reboot" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword" | "downloadToken.gated" | "downloadToken.saveToken", message: string, code?: string): void;
+  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "health.read" | "health.fix" | "health.snooze" | "osUpdates.read" | "osUpdates.check" | "osUpdates.apply" | "osUpdates.reboot" | "storage.usage" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword" | "downloadToken.gated" | "downloadToken.saveToken", message: string, code?: string): void;
   /** The current state, for assertions. */
   snapshot(): StackChoicesView;
   /** Call every subscriber, as the Stack's event feed would. */
@@ -41,6 +41,7 @@ export interface FakeStackClient extends StackClient {
   osUpdates: NonNullable<StackClient["osUpdates"]> & { snapshot(): StackOsUpdates; finish(state: "done" | "failed", message?: string): void; set(patch: Partial<StackOsUpdates>): void };
   /** The health list, in memory: `items` is what the Stack lists now (a test may push or empty it); a fix or a snooze removes the item. */
   health: NonNullable<StackClient["health"]> & { items: StackHealthItem[] };
+  storage: NonNullable<StackClient["storage"]>;
   care: NonNullable<StackClient["care"]> & { snapshot(): StackCare; setSensor(id: string, value: number): void };
   selfUpdate: NonNullable<StackClient["selfUpdate"]> & { snapshot(): StackSelfUpdate; finish(state: "updated" | "rolled_back" | "failed", message?: string): void; setManaged(managed: boolean): void; setChecksEnabled(on: boolean): void };
   /** The style library, for assertions. A job it starts is over on the third read of `job`. */
@@ -57,6 +58,7 @@ export interface FakeStackClient extends StackClient {
   browser: NonNullable<StackClient["browser"]> & { sessions: StackBrowserSession[]; files: StackBrowserDownload[]; inputs: StackBrowserInput[]; push(event: StackBrowserStreamEvent): void; dropStream(code?: number, reason?: string): void };
 }
 
+import { fakeStorageUsage } from "./fakeStorageUsage";
 import careSeed from "./fakeStackCare.json";
 import osSeed from "./fakeStackOsUpdates.json";
 import healthSeed from "./fakeStackHealth.json";
@@ -286,6 +288,9 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     licences: licenceApi,
     selfUpdate: selfUpdateApi,
     health: healthApi,
+    storage: {
+      async usage(refresh?: boolean) { await gate("storage.usage", [refresh ?? false]); return clone(fakeStorageUsage); },
+    },
     care: careApi,
     osUpdates: osApi,
     loras: loraApi,

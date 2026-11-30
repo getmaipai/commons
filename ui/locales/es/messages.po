@@ -726,7 +726,13 @@ msgstr "{used} de {limit} usados"
 
 #. js-lingui-explicit-id
 #: src/stack/StackMemoryNow.tsx:55
+#: src/stack/StackStoragePage.tsx:91
 msgid "ui.{used} of {total}"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:46
+msgid "ui.{used} used of {total}, {free} free"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1274,6 +1280,11 @@ msgstr ""
 #, needs-review
 msgid "ui.AI model tuning"
 msgstr "Ajuste del modelo de IA"
+
+#. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:97
+msgid "ui.AI models"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:44
@@ -3144,6 +3155,16 @@ msgid "ui.Disk space"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:50
+msgid "ui.Disk split: {split}"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:85
+msgid "ui.Disk use"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/primitives/reorder.tsx:169
 #: src/stack/StackLorasPage.tsx:91
 #: src/stack/StackParts.tsx:62
@@ -3355,6 +3376,7 @@ msgstr ""
 #: src/stack/StackDrives.tsx:56
 #: src/stack/StackDrives.tsx:57
 #: src/stack/StackFeatureLocation.tsx:39
+#: src/stack/StackStoragePage.tsx:101
 msgid "ui.Drives"
 msgstr ""
 
@@ -3533,6 +3555,11 @@ msgid "ui.Ends {time} into the file"
 msgstr "Termina a {time} dentro del archivo"
 
 #. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:23
+msgid "ui.Engines"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:105
 #, needs-review
 msgid "ui.Enter a number at least {min}."
@@ -3627,6 +3654,12 @@ msgstr ""
 #, needs-review
 msgid "ui.Everyone in the home"
 msgstr "Todos en el hogar"
+
+#. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:25
+#: src/stack/StackStoragePage.tsx:98
+msgid "ui.Everything else"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackNetworkRoutes.tsx:185
@@ -5337,6 +5370,11 @@ msgid "ui.MCP servers"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:106
+msgid "ui.Measure again"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/primitives/MediaGrid.tsx:35
 #, needs-review
 msgid "ui.Media"
@@ -5448,9 +5486,20 @@ msgstr ""
 #: src/stack/StackCategorySheet.tsx:130
 #: src/stack/StackCategorySheet.tsx:194
 #: src/stack/StackModelList.tsx:111
+#: src/stack/StackStoragePage.tsx:21
 #, needs-review
 msgid "ui.Models"
 msgstr "Modelos"
+
+#. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:92
+msgid "ui.Models {models}, everything else {other}"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:103
+msgid "ui.Models by feature"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackLevelList.tsx:76
@@ -6291,6 +6340,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackDrives.tsx:62
 #: src/stack/StackFeatureLocation.tsx:42
+#: src/stack/StackStoragePage.tsx:47
 msgid "ui.Not connected"
 msgstr ""
 
@@ -7396,6 +7446,11 @@ msgstr "La reproducción no está configurada en esta pantalla. Abre el elemento
 #, needs-review
 msgid "ui.Playing the reply"
 msgstr "Reproduciendo la respuesta"
+
+#. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:60
+msgid "ui.Plug in {drive} to see what is on it."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/settings/SettingsShellShowcase.tsx:24
@@ -9428,6 +9483,11 @@ msgid "ui.Split at playhead"
 msgstr "Dividir en el cabezal de reproducción"
 
 #. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:24
+msgid "ui.Stack data"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:80
 #, needs-review
 msgid "ui.stalled"
@@ -9708,6 +9768,7 @@ msgstr "Estilo: {name}"
 #. js-lingui-explicit-id
 #: src/stack/StackLorasPage.tsx:74
 #: src/stack/StackLorasPage.tsx:81
+#: src/stack/StackStoragePage.tsx:22
 msgid "ui.Styles"
 msgstr ""
 
@@ -10054,6 +10115,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/track-studio-compare-bar.tsx:67
 msgid "ui.The current version"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:73
+msgid "ui.The disk use could not be read. Try again."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -11197,6 +11263,11 @@ msgid "ui.Used for"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:90
+msgid "ui.Used on all drives"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:148
 #: src/elements/tool-fallback.aui.tsx:146
 #, needs-review
@@ -11454,6 +11525,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackFreeSpace.tsx:70
 msgid "ui.What happened to each model"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackStoragePage.tsx:53
+msgid "ui.What is using {drive}"
 msgstr ""
 
 #. js-lingui-explicit-id
