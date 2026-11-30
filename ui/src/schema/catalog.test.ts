@@ -16,6 +16,10 @@ import { NodeRenderer } from "@/kit/schema/NodeRenderer";
 // MAIPAI_SPEC_DIR overrides the default.
 const SPEC_DIR = process.env.MAIPAI_SPEC_DIR ?? fileURLToPath(new URL("../../../spec", import.meta.url));
 
+// Declared in the spec (CODE-SPEC-01, spec 0.1.476) before the kit draws them. A node leaves this list in the same change that adds it to
+// NODE_TYPES and NodeRenderer; the reverse check below still holds for everything the kit does list.
+const SPEC_ONLY_PENDING_KIT = new Set(["agent_thread", "code_changes", "terminal_log"]);
+
 describe("catalog/schema agreement", () => {
   test("every schema.json $def with a `type` const is listed in NODE_TYPES", () => {
     const schemaPath = join(SPEC_DIR, "ui/schema.json");
@@ -27,7 +31,7 @@ describe("catalog/schema agreement", () => {
       .filter((t): t is string => typeof t === "string");
 
     expect(declaredTypes.length).toBeGreaterThan(0);
-    for (const type of declaredTypes) {
+    for (const type of declaredTypes.filter((t) => !SPEC_ONLY_PENDING_KIT.has(t))) {
       expect(NODE_TYPES).toContain(type as (typeof NODE_TYPES)[number]);
     }
     // The reverse direction too: NODE_TYPES never names a type schema.json
