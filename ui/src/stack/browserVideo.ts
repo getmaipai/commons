@@ -1,7 +1,7 @@
 // BROWSER-16: the hosted browser's picture as H.264 video. The Stack sends marker-led binary frames (marker 0x56, flags with bit 0 = key,
 // sequence uint32, capture time float64, one Annex B access unit). They are decoded with WebCodecs and the newest decoded frame is drawn on the
 // canvas at its due time on the shared media clock (browserSync.ts). A viewer that cannot decode H.264 never asks for video, and keeps JPEG.
-import { MediaClock, VideoQueue } from "./browserSync";
+import { KeyAsker, MediaClock, MediaStats, VideoQueue } from "./browserSync";
 
 export const VIDEO_MARKER = 0x56;
 export const VIDEO_HEADER_BYTES = 14;
@@ -42,25 +42,29 @@ export interface BrowserVideoPlayer { push(frame: { key: boolean; seq: number; a
  * Decodes frames and hands the newest decoded picture to `draw` once per display refresh (older ones are closed unseen, so a slow screen never
  * builds a backlog). `needKey` is called when frames were lost or the decoder failed.
  */
-export function createBrowserVideoPlayer(draw: (frame: VideoFrame) => void, needKey: () => void, clock: MediaClock = new MediaClock(60)): BrowserVideoPlayer | null {
+export function createBrowserVideoPlayer(draw: (frame: VideoFrame) => void, requestKey: () => void, clock: MediaClock = new MediaClock(60), stats: MediaStats = new MediaStats()): BrowserVideoPlayer | null {
   if (!videoSupported()) return null;
   const gate = new VideoGate();
+  const asker = new KeyAsker(500);
+  const needKey = (): void => { if (asker.shouldAsk(Date.now())) { stats.asked(); requestKey(); } };
   let decoder: VideoDecoder | null = null;
   let configured: string | null = null;
-  const queue = new VideoQueue<VideoFrame>((f) => f.close());
+  const dues = new Map<number, number>();
+  const queue = new VideoQueue<VideoFrame>((f) => { stats.dropped(); f.close(); });
   let raf = 0;
   let closed = false;
   const paint = (): void => {
     raf = 0;
     if (closed) return;
-    const frame = queue.take(Date.now());
-    if (frame !== null) { try { draw(frame); } finally { frame.close(); } }
+    const now = Date.now();
+    const frame = queue.take(now);
+    if (frame !== null) { stats.shown(now - (dues.get(frame.timestamp) ?? now)); dues.delete(frame.timestamp); try { draw(frame); } finally { frame.close(); } }
     if (!closed) raf = requestAnimationFrame(paint); // runs while the page is open: a picture may be waiting for its moment
   };
   const make = (codec: string): void => {
     try { decoder?.close(); } catch { /* already closed */ }
     decoder = new VideoDecoder({
-      output: (frame) => { queue.push(clock.due(frame.timestamp / 1000), frame); if (raf === 0) raf = requestAnimationFrame(paint); },
+      output: (frame) => { const due = clock.due(frame.timestamp / 1000); dues.set(frame.timestamp, due); if (dues.size > 100) dues.clear(); queue.push(due, frame); if (raf === 0) raf = requestAnimationFrame(paint); },
       error: () => { configured = null; decoder = null; needKey(); },
     });
     decoder.configure({ codec, optimizeForLatency: true, hardwareAcceleration: "prefer-hardware" });
@@ -70,9 +74,11 @@ export function createBrowserVideoPlayer(draw: (frame: VideoFrame) => void, need
     push(frame) {
       if (closed) return;
       clock.observe(frame.at, Date.now());
+      stats.videoArrived(Date.now());
       const verdict = gate.accept(frame.seq, frame.key);
-      if (verdict === "lost") { needKey(); return; }
-      if (verdict === "skip") return;
+      if (verdict === "lost") { stats.lost(); needKey(); return; }
+      if (verdict === "skip") { needKey(); return; } // still waiting for a key frame: ask again if the request was swallowed
+      if (frame.key) asker.arrived();
       if (frame.key) {
         const codec = avcCodecString(frame.data);
         if (codec !== null && codec !== configured) make(codec);

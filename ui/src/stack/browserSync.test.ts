@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { MediaClock, VideoQueue } from "./browserSync";
+import { KeyAsker, MediaClock, MediaStats, VideoQueue } from "./browserSync";
 import { AudioSchedule } from "./browserAudio";
 
 describe("MediaClock", () => {
@@ -51,14 +51,41 @@ describe("AudioSchedule placeAt", () => {
     expect(schedule.placeAt(10.1, 0.02, 10.322)).toBeCloseTo(10.32);
     expect(schedule.placeAt(10.12, 0.02, 10.339)).toBeCloseTo(10.34);
   });
-  test("drifting more than 80 ms from the due time starts over at the due time", () => {
+  test("drifting more than 30 ms from the due time starts over at the due time", () => {
     const schedule = new AudioSchedule(0.12);
     schedule.placeAt(10, 0.02, 10.3);
-    expect(schedule.placeAt(10.5, 0.02, 10.9)).toBeCloseTo(10.9);
+    expect(schedule.placeAt(10.1, 0.02, 10.38)).toBeCloseTo(10.38);
+    expect(schedule.placeAt(10.3, 0.02, 10.4)).toBeCloseTo(10.4);
   });
   test("a packet that is already late is played at once when only a little late, and dropped when very late", () => {
     const schedule = new AudioSchedule(0.12);
     expect(schedule.placeAt(10, 0.02, 9.95)).toBeCloseTo(10.0, 1);
     expect(schedule.placeAt(20, 0.02, 19.5)).toBeNull();
+  });
+});
+
+describe("KeyAsker", () => {
+  test("asks at once, then again every 500 ms while still waiting, and stops when a key frame arrives", () => {
+    const asker = new KeyAsker(500);
+    expect(asker.shouldAsk(1000)).toBe(true);
+    expect(asker.shouldAsk(1200)).toBe(false);
+    expect(asker.shouldAsk(1500)).toBe(true);
+    asker.arrived();
+    expect(asker.shouldAsk(1600)).toBe(true); // a fresh loss asks at once again
+  });
+});
+
+describe("MediaStats", () => {
+  test("counts what happened and reports gaps and lateness as percentiles", () => {
+    const stats = new MediaStats();
+    for (let i = 0; i <= 20; i += 1) stats.videoArrived(i * 33 + (i === 10 ? 120 : 0));
+    stats.shown(40); stats.shown(-10); stats.dropped(); stats.dropped(); stats.lost(); stats.asked();
+    const snap = stats.snapshot();
+    expect(snap.videoFrames).toBe(21);
+    expect(snap.gapMaxMs).toBe(153);
+    expect(snap.dropped).toBe(2);
+    expect(snap.lost).toBe(1);
+    expect(snap.keyAsks).toBe(1);
+    expect(snap.lateMaxMs).toBe(40);
   });
 });

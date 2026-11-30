@@ -44,3 +44,28 @@ export class VideoQueue<T> {
 
   clear(): void { for (const entry of this.items) this.drop(entry.item); this.items = []; }
 }
+
+/** Asks for a key frame at once, and again every `everyMs` while none has come (a request can be swallowed on the way). */
+export class KeyAsker {
+  private last = -Infinity;
+  constructor(private readonly everyMs = 500) {}
+  shouldAsk(now: number): boolean { if (now - this.last < this.everyMs) return false; this.last = now; return true; }
+  arrived(): void { this.last = -Infinity; }
+}
+
+/** What the page saw, for finding out why a picture is choppy: arrival gaps, how late pictures were shown against their due time, drops, losses. */
+export class MediaStats {
+  private lastArrival = -1;
+  private gaps: number[] = [];
+  private late: number[] = [];
+  videoFrames = 0; private droppedCount = 0; private lostCount = 0; private asks = 0;
+  videoArrived(now: number): void { if (this.lastArrival >= 0) this.gaps.push(now - this.lastArrival); this.lastArrival = now; this.videoFrames += 1; if (this.gaps.length > 600) this.gaps.shift(); }
+  shown(lateMs: number): void { this.late.push(lateMs); if (this.late.length > 600) this.late.shift(); }
+  dropped(): void { this.droppedCount += 1; }
+  lost(): void { this.lostCount += 1; }
+  asked(): void { this.asks += 1; }
+  snapshot(): { videoFrames: number; gapP95Ms: number; gapMaxMs: number; lateP95Ms: number; lateMaxMs: number; dropped: number; lost: number; keyAsks: number } {
+    const pct = (xs: number[], q: number): number => { if (xs.length === 0) return 0; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(s.length * q))]!; };
+    return { videoFrames: this.videoFrames, gapP95Ms: pct(this.gaps, 0.95), gapMaxMs: this.gaps.length ? Math.max(...this.gaps) : 0, lateP95Ms: pct(this.late, 0.95), lateMaxMs: this.late.length ? Math.max(...this.late) : 0, dropped: this.droppedCount, lost: this.lostCount, keyAsks: this.asks };
+  }
+}

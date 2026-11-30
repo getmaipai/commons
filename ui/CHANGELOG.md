@@ -1,3 +1,7 @@
+## [ui-v0.5.828] - 2026-11-29
+
+- Hosted browser (`StackBrowserPage`): steadier picture and sound. While a key frame is awaited the page asks again every 500 ms (`KeyAsker`) instead of once; sound is scheduled `outputLatency` early so it is heard at its due time and re-aligns after a 30 ms drift (was 80); `MediaStats` counts arrival gaps, lateness against the due time, drops, losses and key frame requests and the page publishes them each second as `window.__maipaiBrowserStats`. Needs a Stack that stamps pictures and sound with real capture times (BROWSER-18).
+
 ## [ui-v0.5.826] - 2026-11-29
 
 - Hosted browser (`StackBrowserPage`): sound and picture play on one clock. New `browserSync.ts`: `MediaClock` works out the Stack's clock from the smallest arrival delay lately and gives each frame a due time (capture time plus a shared delay: 60 ms, 160 ms while sound is on); video frames wait in a `VideoQueue` and the newest one that is due is drawn, older ones are dropped unseen; sound is placed on the audio clock at its due time (`AudioSchedule.placeAt`), back to back while near it, restarted after a drift of 80 ms, dropped when 150 ms late. `createBrowserAudioPlayer(clock?)` and `createBrowserVideoPlayer(draw, needKey, clock?)` take the shared clock.

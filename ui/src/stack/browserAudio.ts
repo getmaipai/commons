@@ -25,12 +25,12 @@ export class AudioSchedule {
   constructor(private readonly lead = LEAD_SECONDS, private readonly maxBacklog = MAX_BACKLOG_SECONDS) {}
   /**
    * Where on the audio clock a packet goes so it is heard at its due time (`due`, on the audio clock). Packets stay back to back while they
-   * are near their due time; a drift of more than 80 ms starts over at the due time. A packet more than 150 ms late is dropped (null).
+   * are near their due time; a drift of more than 30 ms starts over at the due time. A packet more than 150 ms late is dropped (null).
    */
   placeAt(now: number, duration: number, due: number): number | null {
     if (due < now - 0.15) return null;
     const target = Math.max(due, now);
-    if (this.playhead === 0 || Math.abs(this.playhead - target) > 0.08 || this.playhead < now) this.playhead = target;
+    if (this.playhead === 0 || Math.abs(this.playhead - target) > 0.03 || this.playhead < now) this.playhead = target;
     const start = this.playhead;
     this.playhead += duration;
     return start;
@@ -69,8 +69,9 @@ export function createBrowserAudioPlayer(clock?: MediaClock): BrowserAudioPlayer
       source.connect(context.destination);
       const dueLocal = dues.get(data.timestamp);
       dues.delete(data.timestamp);
+      // The sound is heard `outputLatency` after it is scheduled (speakers, Bluetooth), so it is scheduled that much early to be heard at its due time.
       const start = clock !== undefined && dueLocal !== undefined
-        ? schedule.placeAt(context.currentTime, buffer.duration, context.currentTime + (dueLocal - Date.now()) / 1000)
+        ? schedule.placeAt(context.currentTime, buffer.duration, context.currentTime + (dueLocal - Date.now()) / 1000 - (context.outputLatency || context.baseLatency || 0))
         : schedule.place(context.currentTime, buffer.duration);
       if (start !== null) source.start(start);
       data.close();

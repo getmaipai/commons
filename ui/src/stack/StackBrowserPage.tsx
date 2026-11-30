@@ -13,7 +13,7 @@ import { sentenceOf } from "./StackClient";
 import { Checkbox } from "@/kit/ui/checkbox";
 import type { StackBrowserConnections, StackBrowserDownload, StackBrowserProfile, StackBrowserSession, StackBrowserStream, StackClient } from "./StackClient";
 import { NoticeLine, Pill } from "./StackParts";
-import { MediaClock } from "./browserSync";
+import { MediaClock, MediaStats } from "./browserSync";
 import { createBrowserVideoPlayer, videoSupported, type BrowserVideoPlayer } from "./browserVideo";
 import { audioSupported, createBrowserAudioPlayer, type BrowserAudioPlayer } from "./browserAudio";
 import type { Notice } from "./StackParts";
@@ -100,6 +100,9 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const video = useRef<BrowserVideoPlayer | null>(null);
   // One clock for sound and picture (BROWSER-17): both are shown at their capture time plus a short shared delay. Sound on needs a little more of it.
   const clock = useRef(new MediaClock(60));
+  const stats = useRef(new MediaStats());
+  // A person (or a test) can read what the page saw: `window.__maipaiBrowserStats`, refreshed each second while a session is open.
+  useEffect(() => { const timer = window.setInterval(() => { (window as unknown as { __maipaiBrowserStats?: unknown }).__maipaiBrowserStats = stats.current.snapshot(); }, 1000); return () => window.clearInterval(timer); }, []);
   const session = sessions?.[0] ?? null;
   const fail = (cause: unknown) => setNotice({ kind: "error", text: sentenceOf(cause, fallback()) });
 
@@ -138,7 +141,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       setLink((now) => (now.phase === "open" ? now : { phase: "open" }));
       if (!askedVideo) { // the first message means the socket is open
         askedVideo = true;
-        if (videoSupported()) { video.current = createBrowserVideoPlayer(drawFrame, () => stream.current?.send({ t: "keyframe" }), clock.current); if (video.current) stream.current?.send({ t: "video", on: true }); }
+        if (videoSupported()) { video.current = createBrowserVideoPlayer(drawFrame, () => stream.current?.send({ t: "keyframe" }), clock.current, stats.current); if (video.current) stream.current?.send({ t: "video", on: true }); }
       }
       if (event.t === "video_frame") { video.current?.push(event); return; }
       if (event.t === "video") { if (event.state === "unavailable") { video.current?.close(); video.current = null; } return; }
