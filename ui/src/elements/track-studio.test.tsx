@@ -893,3 +893,26 @@ describe("the phone export bar is one compact row (VF-EDIT-01)", () => {
     expect(bar.querySelector(".sr-only")).not.toBeNull();
   });
 });
+
+describe("workspace layout", () => {
+  test("one screen: a bar with Back, Undo, Redo and Export; tool tiles; the timeline docked with the transport", async () => {
+    const back = mock(() => undefined);
+    const exported = mock((_p: StudioPlan) => undefined);
+    const nle = mock((_p: StudioPlan) => undefined);
+    const c = open({ layout: "workspace", onBack: back, onExport: exported, onExportNle: nle, onAdd: async () => null, makeMore: [{ key: "a", label: "Another take", onSelect: () => undefined }] });
+    const root = c.container.querySelector("[data-layout='workspace']")!;
+    expect(root).toBeTruthy();
+    const bar = root.querySelector("[data-slot='track-studio-bar']") as HTMLElement;
+    fireEvent.click(within(bar).getByRole("button", { name: "Back" }));
+    expect(back).toHaveBeenCalledTimes(1);
+    expect(within(bar).getByRole("button", { name: "Undo" })).toBeTruthy();
+    expect(within(bar).getByRole("button", { name: "Redo" })).toBeTruthy();
+    const tiles = root.querySelector("[data-slot='track-studio-tiles']") as HTMLElement;
+    for (const name of ["Add a clip", "Add a voice", "Add music", "Another take"]) expect(within(tiles).getByText(name)).toBeTruthy();
+    const timeline = root.querySelector("[data-slot='track-studio-timeline']") as HTMLElement;
+    expect(within(timeline).getByRole("button", { name: "Play" })).toBeTruthy();
+    expect(within(timeline).getByRole("button", { name: "Loop" })).toBeTruthy();
+    expect(root.querySelector("[data-slot='track-studio-export-button']")).toBeTruthy();
+    expect(within(root as HTMLElement).queryByText("Export as a new clip")).toBeNull();
+  });
+});

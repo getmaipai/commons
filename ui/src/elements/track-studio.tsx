@@ -7,11 +7,12 @@
 // the thumbnails and every media element live in this component's own state and are gone when it unmounts or the clip relocks (K4).
 
 import { useCallback, useEffect, useMemo, useRef, useState, useId, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { ContrastIcon, DownloadIcon, XIcon, PauseIcon, PlayIcon, PlusIcon, Redo2Icon, RepeatIcon, ScissorsIcon, SkipBackIcon, Trash2Icon, Undo2Icon } from "lucide-react";
+import { ArrowLeftIcon, ChevronDownIcon, ClapperboardIcon, ContrastIcon, DownloadIcon, MicIcon, MusicIcon, ShuffleIcon, SparklesIcon, XIcon, PauseIcon, PlayIcon, PlusIcon, Redo2Icon, RepeatIcon, ScissorsIcon, SkipBackIcon, Trash2Icon, Undo2Icon } from "lucide-react";
 import { cn, FOCUS_RING, hueTintBackground } from "@/kit/utils";
 import { useIsPhoneLayout } from "@/kit/hooks/useIsPhoneLayout";
 import { Button } from "@/kit/ui/button";
 import { Input } from "@/kit/ui/input";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
 import { Slider } from "@/kit/ui/slider";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/kit/ui/tooltip";
 import { Switch } from "@/kit/ui/switch";
@@ -77,6 +78,10 @@ export interface TrackStudioProps {
   exportLabel?: string;
   exportNleLabel?: string;
   exportPlacement?: "top" | "auto" | "bottom";
+  /** `workspace`: one editor screen (a compact bar, the monitor, a right panel of tool tiles and property tabs, the timeline docked below). Default: the stacked page. */
+  layout?: "stack" | "workspace";
+  /** Workspace bar: a Back icon. Absent: no Back. */
+  onBack?: () => void;
   exportDisabledReason?: string;
   /** Press of Export: the plan. The Element keeps the plan after it. */
   onExport?: (plan: StudioPlan) => void;
@@ -455,6 +460,171 @@ function StudioBody(props: TrackStudioProps) {
     },
   };
 
+  const monitorEl = (
+    <>
+          {showVideo ? (
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[var(--surface-stage)]" data-slot="track-studio-monitor">
+              <div ref={monitorRef} className={cn("size-full", showCard && props.exportCard ? "hidden" : "")} data-slot="track-studio-video-host" />
+              {showCard && props.exportCard ? (
+                <div className="absolute inset-0 flex flex-col gap-2 overflow-auto p-2" data-slot="track-studio-export-card">
+                  {props.exportCard}
+                  <Button variant="secondary" size="sm" className="self-start rounded-full" onClick={() => { setShowCard(false); props.onKeepEditing?.(); }}>{i18n._({ id: "ui.Keep editing", message: "Keep editing" })}</Button>
+                </div>
+              ) : (
+                <>
+                  <span className="bg-background/70 text-foreground absolute top-2 right-2 rounded-full px-2 py-0.5 text-xs font-semibold">{i18n._({ id: "ui.Preview", message: "Preview" })}</span>
+                  <TimeChip store={timeStore} film={film} />
+                  {titleAtPlayhead ? <div data-slot="track-studio-title" aria-live="off" className={cn("bg-background/60 text-foreground pointer-events-none absolute left-1/2 max-w-[90%] -translate-x-1/2 rounded-lg px-3 py-1 text-center text-lg font-semibold", titleAtPlayhead.position === "top" ? "top-1/4" : titleAtPlayhead.position === "middle" ? "top-1/2 -translate-y-1/2" : "bottom-1/4")}>{titleAtPlayhead.text}</div> : null}
+                </>
+              )}
+            </div>
+          ) : null}
+    </>
+  );
+  const compactBar = isPhone || props.layout === "workspace";
+  const transportEls = (
+    <>
+          <Button size={compactBar ? "default" : "lg"} className="rounded-full" onClick={togglePlay} aria-label={playing ? i18n._({ id: "ui.Pause", message: "Pause" }) : i18n._({ id: "ui.Play", message: "Play" })}>{playing ? <PauseIcon /> : <PlayIcon />}{playing ? i18n._({ id: "ui.Pause", message: "Pause" }) : i18n._({ id: "ui.Play", message: "Play" })}</Button>
+          {compactBar ? (
+            <Button variant="secondary" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Back to start", message: "Back to start" })} onClick={() => void seekTo(0)}><SkipBackIcon /></Button>
+          ) : (
+            <Button variant="secondary" size="lg" className="rounded-full" onClick={() => void seekTo(0)}><SkipBackIcon />{i18n._({ id: "ui.Back to start", message: "Back to start" })}</Button>
+          )}
+          {compactBar ? (
+            <Button variant="outline" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Loop", message: "Loop" })} aria-pressed={loop} onClick={() => setLoop((v) => !v)}><RepeatIcon /></Button>
+          ) : (
+            <Button variant="outline" size="lg" className="rounded-full" aria-pressed={loop} onClick={() => setLoop((v) => !v)}><RepeatIcon />{i18n._({ id: "ui.Loop", message: "Loop" })}</Button>
+          )}
+          {isPhone ? null : <ZoomControl pps={pps} setZoom={setZoom} />}
+          {audioKind && props.compare ? (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  {/* A span carries the tooltip when the button is disabled (a disabled button gets no pointer events). */}
+                  <span tabIndex={canCompare ? undefined : 0}>
+                    <Button type="button" variant="outline" size="sm" className="rounded-full" aria-pressed={comparing} aria-keyshortcuts="C" disabled={!canCompare} data-slot="track-studio-compare-toggle" onClick={toggleCompare}>
+                      <ContrastIcon aria-hidden />{i18n._({ id: "ui.Compare", message: "Compare" })}
+                    </Button>
+                  </span>
+                </TooltipTrigger>
+                <TooltipContent side="top">
+                  {canCompare
+                    ? i18n._({ id: "ui.Compare with the earlier version (C)", message: "Compare with the earlier version (C)" })
+                    : i18n._({ id: "ui.Nothing to compare yet: this is the first version.", message: "Nothing to compare yet: this is the first version." })}
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          ) : null}
+          <TimeText store={timeStore} film={film} />
+    </>
+  );
+  const tracksEls = (
+    <>
+          {/* A scrollable region must be reachable by keyboard (axe scrollable-region-focusable); arrows then move the playhead. */}
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+          <div ref={scrollRef} className="relative overflow-x-auto overflow-y-hidden pb-2" role="group" aria-label={i18n._({ id: "ui.Tracks. Left and right arrows move the playhead. Space plays.", message: "Tracks. Left and right arrows move the playhead. Space plays." })} tabIndex={0}>
+            <div className="relative" style={{ width: labelW + timeW }}>
+              <Ruler store={timeStore} film={film} pps={pps} labelW={labelW} timeW={timeW} seek={(t) => void seekTo(t)} engine={engineRef} range={range} />
+              {visibleLanes.map((lane) => (
+                <LaneRow
+                  key={lane.id}
+                  lane={lane}
+                  state={state}
+                  pps={pps}
+                  labelW={labelW}
+                  timeW={timeW}
+                  selected={selected}
+                  solo={solo}
+                  media={media}
+                  select={setSelected}
+                  commit={commit}
+                  setSolo={(on) => setSolo(on ? lane.id : null)}
+                  seek={(t) => void seekTo(t)}
+                  playhead={playhead}
+                  setLine={setLine}
+                  range={range}
+                />
+              ))}
+              {selection ? <SelectionBand selection={selection} pps={pps} labelW={labelW} /> : null}
+              <Playhead store={timeStore} pps={pps} labelW={labelW} />
+            </div>
+          </div>
+    </>
+  );
+  const panelsEls = (
+    <>
+            <div role="radiogroup" aria-label={i18n._({ id: "ui.Panel", message: "Panel" })} className="grid grid-cols-2 gap-2">
+              {panels.map((p) => (
+                <Button key={p} variant={panelTab === p ? "default" : "secondary"} size={isPhone ? "sm" : "default"} role="radio" aria-checked={panelTab === p} className="rounded-full px-2" onClick={() => { setPanelTab(p); onPanelChange?.(p); }}>{panelBodies[p].title}</Button>
+              ))}
+            </div>
+            <section aria-label={panelBodies[panelTab]?.title ?? panelBodies[panels[0]!]!.title}>
+              <PanelBody panel={panelBodies[panelTab] ?? panelBodies[panels[0]!]} />
+            </section>
+    </>
+  );
+  if (props.layout === "workspace") {
+    const tileFor = (key: string, icon: ReactNode, label: string, onClick: () => void, disabled?: boolean, title?: string) => (
+      <button key={key} type="button" onClick={onClick} disabled={disabled} title={title ?? label} data-slot="track-studio-tile" className={cn("bg-muted/40 hover:bg-muted text-foreground flex min-h-16 min-w-20 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-medium transition-colors disabled:opacity-50 [&_svg]:size-5", FOCUS_RING)}>
+        {icon}<span className="text-center leading-tight">{label}</span>
+      </button>
+    );
+    const tiles = [
+      tools.includes("split") ? tileFor("split", <ScissorsIcon aria-hidden />, splitLabel(), doSplit) : null,
+      tools.includes("delete") ? tileFor("delete", <Trash2Icon aria-hidden />, i18n._({ id: "ui.Delete piece", message: "Delete piece" }), doDelete, !selected) : null,
+      props.onAdd && tools.includes("add_clip") ? tileFor("add_clip", <ClapperboardIcon aria-hidden />, i18n._({ id: "ui.Add a clip", message: "Add a clip" }), () => void doAdd("clip"), !!busy || !!props.toolReasons?.add_clip, props.toolReasons?.add_clip) : null,
+      props.onAdd && tools.includes("add_voice") ? tileFor("add_voice", <MicIcon aria-hidden />, i18n._({ id: "ui.Add a voice", message: "Add a voice" }), () => void doAdd("voice"), !!busy || !!props.toolReasons?.add_voice, props.toolReasons?.add_voice) : null,
+      props.onAdd && tools.includes("add_music") ? tileFor("add_music", <MusicIcon aria-hidden />, i18n._({ id: "ui.Add music", message: "Add music" }), () => void doAdd("music"), !!busy || !!props.toolReasons?.add_music, props.toolReasons?.add_music) : null,
+      ...(props.makeMore ?? []).map((m, i) => tileFor(m.key, i === 0 ? <ShuffleIcon aria-hidden /> : <SparklesIcon aria-hidden />, m.label, () => m.onSelect({ piece: sel?.piece ?? null, at_s: playhead() }), !!m.disabledReason, m.disabledReason)),
+    ];
+    const exportBtn = props.onExport ? (
+      <>
+        <span className="sr-only" id={exportHintId}>{props.exportDisabledReason ?? (!changed ? i18n._({ id: "ui.Change something to export it.", message: "Change something to export it." }) : "")}</span>
+        {props.onExportNle ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button className="rounded-full" aria-describedby={exportHintId} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-button">
+                {props.exportLabel ?? i18n._({ id: "ui.Export", message: "Export" })}<ChevronDownIcon aria-hidden />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={doExport}>{i18n._({ id: "ui.Export as a new clip", message: "Export as a new clip" })}</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => props.onExportNle?.(plan)}>{props.exportNleLabel ?? i18n._({ id: "ui.Export for editing", message: "Export for editing" })}</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          <Button className="rounded-full" aria-describedby={exportHintId} onClick={doExport} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-button">{props.exportLabel ?? i18n._({ id: "ui.Export", message: "Export" })}</Button>
+        )}
+      </>
+    ) : null;
+    return (
+      <section ref={sectionRef} aria-label={i18n._({ id: "ui.Studio", message: "Studio" })} data-slot="track-studio" data-layout="workspace" className="text-foreground flex min-w-0 flex-col gap-3" onKeyDown={onKeyDown}>
+        <div ref={hostRef} hidden data-studio-host />
+        <div role="status" aria-live="polite" className={line ? "text-destructive text-sm" : "sr-only"} data-slot="track-studio-line">{line}</div>
+        <div className="flex min-w-0 items-center gap-2" data-slot="track-studio-bar">
+          {props.onBack ? <Button variant="ghost" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Back", message: "Back" })} onClick={props.onBack}><ArrowLeftIcon /></Button> : null}
+          <h2 className="min-w-0 flex-1 truncate text-base font-semibold">{props.title}</h2>
+          <Button variant="ghost" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Undo", message: "Undo" })} disabled={!canUndo(hist.h)} onClick={undo}><Undo2Icon /></Button>
+          <Button variant="ghost" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Redo", message: "Redo" })} disabled={!canRedo(hist.h)} onClick={redo}><Redo2Icon /></Button>
+          {exportBtn}
+        </div>
+        <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1fr)_21rem]" data-slot="track-studio-top">
+          <div className="min-w-0 [&>div]:mx-auto [&>div]:max-h-[60vh]" data-slot="track-studio-main">{monitorEl}</div>
+          <div className="bg-card flex min-w-0 flex-col gap-3 rounded-2xl p-3" data-slot="track-studio-side">
+            <div role="group" aria-label={i18n._({ id: "ui.Edit", message: "Edit" })} className="flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible" data-slot="track-studio-tiles">{tiles}</div>
+            {reasons ? <p className="text-muted-foreground text-sm">{reasons}</p> : null}
+            <div className="min-w-0" data-slot="track-studio-panels"><div className="flex flex-col gap-3">{panelsEls}</div></div>
+          </div>
+        </div>
+        <div className="bg-card min-w-0 rounded-2xl" data-slot="track-studio-timeline">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 p-2" data-slot="track-studio-transport">{transportEls}</div>
+          <div data-slot="track-studio-tracks">{tracksEls}</div>
+        </div>
+        {comparing && comparePair ? <StudioCompareBar pair={comparePair} startAt={playhead()} onClose={() => setComparing(false)} /> : null}
+      </section>
+    );
+  }
+
   return (
     <section ref={sectionRef} aria-label={i18n._({ id: "ui.Studio", message: "Studio" })} data-slot="track-studio" className="text-foreground grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]" onKeyDown={onKeyDown}>
       <div ref={hostRef} hidden data-studio-host />
@@ -477,23 +647,7 @@ function StudioBody(props: TrackStudioProps) {
 
       <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-span-2 lg:row-start-1" data-slot="track-studio-main">
       <div className="grid min-w-0 gap-4 lg:grid-cols-[21rem_minmax(0,1fr)]" data-slot="track-studio-top">
-        {showVideo ? (
-          <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[var(--surface-stage)]" data-slot="track-studio-monitor">
-            <div ref={monitorRef} className={cn("size-full", showCard && props.exportCard ? "hidden" : "")} data-slot="track-studio-video-host" />
-            {showCard && props.exportCard ? (
-              <div className="absolute inset-0 flex flex-col gap-2 overflow-auto p-2" data-slot="track-studio-export-card">
-                {props.exportCard}
-                <Button variant="secondary" size="sm" className="self-start rounded-full" onClick={() => { setShowCard(false); props.onKeepEditing?.(); }}>{i18n._({ id: "ui.Keep editing", message: "Keep editing" })}</Button>
-              </div>
-            ) : (
-              <>
-                <span className="bg-background/70 text-foreground absolute top-2 right-2 rounded-full px-2 py-0.5 text-xs font-semibold">{i18n._({ id: "ui.Preview", message: "Preview" })}</span>
-                <TimeChip store={timeStore} film={film} />
-                {titleAtPlayhead ? <div data-slot="track-studio-title" aria-live="off" className={cn("bg-background/60 text-foreground pointer-events-none absolute left-1/2 max-w-[90%] -translate-x-1/2 rounded-lg px-3 py-1 text-center text-lg font-semibold", titleAtPlayhead.position === "top" ? "top-1/4" : titleAtPlayhead.position === "middle" ? "top-1/2 -translate-y-1/2" : "bottom-1/4")}>{titleAtPlayhead.text}</div> : null}
-              </>
-            )}
-          </div>
-        ) : null}
+        {monitorEl}
         <div className="bg-card flex min-w-0 flex-col gap-3 rounded-2xl p-4" data-slot="track-studio-tools">
           <div className="flex items-center justify-between gap-2">
             <h3 className={eyebrow}>{i18n._({ id: "ui.Edit", message: "Edit" })}</h3>
@@ -522,70 +676,11 @@ function StudioBody(props: TrackStudioProps) {
       </div>
 
       <div className={cn("bg-card flex min-w-0 flex-wrap items-center gap-3 rounded-2xl p-3", !audioKind && "z-10")} data-slot="track-studio-transport">
-        <Button size={isPhone ? "default" : "lg"} className="rounded-full" onClick={togglePlay} aria-label={playing ? i18n._({ id: "ui.Pause", message: "Pause" }) : i18n._({ id: "ui.Play", message: "Play" })}>{playing ? <PauseIcon /> : <PlayIcon />}{playing ? i18n._({ id: "ui.Pause", message: "Pause" }) : i18n._({ id: "ui.Play", message: "Play" })}</Button>
-        {isPhone ? (
-          <Button variant="secondary" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Back to start", message: "Back to start" })} onClick={() => void seekTo(0)}><SkipBackIcon /></Button>
-        ) : (
-          <Button variant="secondary" size="lg" className="rounded-full" onClick={() => void seekTo(0)}><SkipBackIcon />{i18n._({ id: "ui.Back to start", message: "Back to start" })}</Button>
-        )}
-        {isPhone ? (
-          <Button variant="outline" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Loop", message: "Loop" })} aria-pressed={loop} onClick={() => setLoop((v) => !v)}><RepeatIcon /></Button>
-        ) : (
-          <Button variant="outline" size="lg" className="rounded-full" aria-pressed={loop} onClick={() => setLoop((v) => !v)}><RepeatIcon />{i18n._({ id: "ui.Loop", message: "Loop" })}</Button>
-        )}
-        {isPhone ? null : <ZoomControl pps={pps} setZoom={setZoom} />}
-        {audioKind && props.compare ? (
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                {/* A span carries the tooltip when the button is disabled (a disabled button gets no pointer events). */}
-                <span tabIndex={canCompare ? undefined : 0}>
-                  <Button type="button" variant="outline" size="sm" className="rounded-full" aria-pressed={comparing} aria-keyshortcuts="C" disabled={!canCompare} data-slot="track-studio-compare-toggle" onClick={toggleCompare}>
-                    <ContrastIcon aria-hidden />{i18n._({ id: "ui.Compare", message: "Compare" })}
-                  </Button>
-                </span>
-              </TooltipTrigger>
-              <TooltipContent side="top">
-                {canCompare
-                  ? i18n._({ id: "ui.Compare with the earlier version (C)", message: "Compare with the earlier version (C)" })
-                  : i18n._({ id: "ui.Nothing to compare yet: this is the first version.", message: "Nothing to compare yet: this is the first version." })}
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        ) : null}
-        <TimeText store={timeStore} film={film} />
+        {transportEls}
       </div>
       <div className="bg-card min-w-0 rounded-2xl" data-slot="track-studio-tracks">
         <div className="flex items-center justify-between gap-4 px-4 pt-3 pb-2"><h3 className={eyebrow}>{i18n._({ id: "ui.Tracks", message: "Tracks" })}</h3>{isPhone ? <div className="w-32"><ZoomControl pps={pps} setZoom={setZoom} compact /></div> : null}</div>
-        {/* A scrollable region must be reachable by keyboard (axe scrollable-region-focusable); arrows then move the playhead. */}
-        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
-        <div ref={scrollRef} className="relative overflow-x-auto overflow-y-hidden pb-2" role="group" aria-label={i18n._({ id: "ui.Tracks. Left and right arrows move the playhead. Space plays.", message: "Tracks. Left and right arrows move the playhead. Space plays." })} tabIndex={0}>
-          <div className="relative" style={{ width: labelW + timeW }}>
-            <Ruler store={timeStore} film={film} pps={pps} labelW={labelW} timeW={timeW} seek={(t) => void seekTo(t)} engine={engineRef} range={range} />
-            {visibleLanes.map((lane) => (
-              <LaneRow
-                key={lane.id}
-                lane={lane}
-                state={state}
-                pps={pps}
-                labelW={labelW}
-                timeW={timeW}
-                selected={selected}
-                solo={solo}
-                media={media}
-                select={setSelected}
-                commit={commit}
-                setSolo={(on) => setSolo(on ? lane.id : null)}
-                seek={(t) => void seekTo(t)}
-                playhead={playhead}
-                setLine={setLine}
-                range={range}
-              />
-            ))}
-            {selection ? <SelectionBand selection={selection} pps={pps} labelW={labelW} /> : null}
-            <Playhead store={timeStore} pps={pps} labelW={labelW} />
-          </div>
-        </div>
+        {tracksEls}
       </div>
 
       {comparing && comparePair ? <StudioCompareBar pair={comparePair} startAt={playhead()} onClose={() => setComparing(false)} /> : null}
@@ -605,14 +700,7 @@ function StudioBody(props: TrackStudioProps) {
 
       <div className="min-w-0 lg:col-start-2 lg:row-start-2" data-slot="track-studio-panels">
         <div className="bg-card flex flex-col gap-3 rounded-2xl p-4">
-          <div role="radiogroup" aria-label={i18n._({ id: "ui.Panel", message: "Panel" })} className="grid grid-cols-2 gap-2">
-            {panels.map((p) => (
-              <Button key={p} variant={panelTab === p ? "default" : "secondary"} size={isPhone ? "sm" : "default"} role="radio" aria-checked={panelTab === p} className="rounded-full px-2" onClick={() => { setPanelTab(p); onPanelChange?.(p); }}>{panelBodies[p].title}</Button>
-            ))}
-          </div>
-          <section aria-label={panelBodies[panelTab]?.title ?? panelBodies[panels[0]!]!.title}>
-            <PanelBody panel={panelBodies[panelTab] ?? panelBodies[panels[0]!]} />
-          </section>
+        {panelsEls}
         </div>
         <p className="text-muted-foreground mt-3 text-sm lg:hidden">{previewLine()}</p>
       </div>

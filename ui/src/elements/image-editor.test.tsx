@@ -986,3 +986,23 @@ describe("versions popover", () => {
     });
   });
 });
+
+describe("workspace layout", () => {
+  test("tool tiles carry a one-line description and a version strip sits under the picture", () => {
+    const { container, props } = setup({ layout: "workspace" });
+    const side = container.querySelector("[data-slot='image-editor-side']") as HTMLElement;
+    expect(side).toBeTruthy();
+    expect(within(side).getByText("Cut the subject out.")).toBeTruthy();
+    expect(within(side).getByText("Describe a change in words.")).toBeTruthy();
+    const strip = container.querySelector("[data-slot='image-editor-version-strip']") as HTMLElement;
+    expect(strip.querySelectorAll("button").length).toBe(versions.length);
+    const first = strip.querySelectorAll("button")[0] as HTMLElement;
+    fireEvent.click(first);
+    expect(props.onSelectVersion).toHaveBeenCalledWith(versions[0]!.id);
+  });
+  test("the default layout draws neither", () => {
+    const { container } = setup();
+    expect(container.querySelector("[data-slot='image-editor-side']")).toBeNull();
+    expect(container.querySelector("[data-slot='image-editor-version-strip']")).toBeNull();
+  });
+});

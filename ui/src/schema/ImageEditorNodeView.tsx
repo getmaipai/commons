@@ -428,6 +428,7 @@ function EditorOpen({ node, row, operations, toolStates }: { node: ImageEditorNo
     <div ref={frameRef} className="flex h-[min(52rem,calc(100dvh-8rem))] min-h-96 w-full flex-col gap-2" style={fitted ? { height: fitted } : undefined} data-slot="image-editor-node">
       <div className="min-h-0 flex-1">
       <ImageEditor
+        layout={node.layout}
         title={title}
         versions={versions}
         currentVersionId={versions.some((v) => v.id === currentId) ? currentId : (versions[versions.length - 1]?.id ?? "")}

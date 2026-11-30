@@ -1097,6 +1097,8 @@ export const ImageEditorNodeSchema = z.object({
     .optional(),
   empty_state: EmptyStateNodeSchema.optional(),
   hide_when_empty: z.boolean().default(false),
+  /** `workspace`: tool tiles with one-line descriptions on the right, a version strip under the picture. */
+  layout: z.enum(["toolbar", "workspace"]).optional(),
   initial_tool: z.enum(IMAGE_EDITOR_TOOLS).optional(),
   tools: z.array(z.enum(IMAGE_EDITOR_TOOLS)).max(8).refine((a) => new Set(a).size === a.length, "tools are unique").optional(),
   tool_reasons: z
@@ -1162,6 +1164,10 @@ export const StudioNodeSchema = z.object({
   export_label: z.string().min(1).max(40).optional(),
   export_nle_label: z.string().min(1).max(40).optional(),
   export_placement: z.enum(["top", "auto", "bottom"]).default("top").optional(),
+  /** `workspace`: one editor screen (bar, monitor, tool tiles and property tabs on the right, the timeline docked). */
+  layout: z.enum(["stack", "workspace"]).optional(),
+  /** Workspace bar Back icon. */
+  on_back: ActionSchema.optional(),
   export_disabled_reason: z.string().min(1).max(120).optional(),
   make_more: z
     .array(

@@ -60,6 +60,7 @@ import {
   XIcon,
 } from "lucide-react";
 import { cn } from "cn";
+import { FOCUS_RING } from "@/kit/utils";
 import { SafeImage } from "../primitives/SafeImage";
 import { Alert, AlertDescription } from "@/kit/ui/alert";
 import { Badge } from "@/kit/ui/badge";
@@ -67,6 +68,7 @@ import { Button } from "@/kit/ui/button";
 import { Card, CardContent } from "@/kit/ui/card";
 import { Label } from "@/kit/ui/label";
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/kit/ui/popover";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
 import { Progress } from "@/kit/ui/progress";
 import { Slider } from "@/kit/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/kit/ui/select";
@@ -241,6 +243,8 @@ export interface ImageEditorRunControl {
 export interface ImageEditorProps {
   /** `pane` fills its parent; `screen` is fixed inset-0 (phone) with the toolbar at the bottom. */
   variant?: "pane" | "screen";
+  /** `workspace`: tool tiles with a one-line description in a right panel, a version strip under the picture, header actions in one menu on a phone. Default: the toolbar layout. */
+  layout?: "toolbar" | "workspace";
   title: string;
   /** Oldest first, includes the current one. */
   versions: ImageEditorVersion[];
@@ -288,15 +292,15 @@ const DEFAULT_BRUSH = 40;
 
 type Mode = ImageEditorToolKey | ImageEditorStudioToolKey | "more";
 
-const toolMeta = (): ReadonlyArray<{ key: Mode; label: string; icon: ReactNode; text?: string }> => [
-  { key: "markup", label: i18n._({ id: "ui.Markup", message: "Markup" }), icon: <PenLineIcon aria-hidden /> },
-  { key: "comment", label: i18n._({ id: "ui.Comment", message: "Comment" }), icon: <MessageSquareIcon aria-hidden /> },
-  { key: "remove_background", label: i18n._({ id: "ui.Remove BG", message: "Remove BG" }), icon: <WandSparklesIcon aria-hidden />, text: i18n._({ id: "ui.Remove BG", message: "Remove BG" }) },
-  { key: "erase", label: i18n._({ id: "ui.Erase", message: "Erase" }), icon: <EraserIcon aria-hidden /> },
-  { key: "resize", label: i18n._({ id: "ui.Resize", message: "Resize" }), icon: <ScalingIcon aria-hidden /> },
-  { key: "crop", label: i18n._({ id: "ui.Crop", message: "Crop" }), icon: <CropIcon aria-hidden /> },
-  { key: "adjust", label: i18n._({ id: "ui.Adjust", message: "Adjust" }), icon: <SlidersHorizontalIcon aria-hidden /> },
-  { key: "more", label: i18n._({ id: "ui.More", message: "More" }), icon: <EllipsisIcon aria-hidden /> },
+const toolMeta = (): ReadonlyArray<{ key: Mode; label: string; icon: ReactNode; text?: string; hint: string }> => [
+  { key: "markup", label: i18n._({ id: "ui.Markup", message: "Markup" }), icon: <PenLineIcon aria-hidden />, hint: i18n._({ id: "ui.Draw, highlight or add text.", message: "Draw, highlight or add text." }) },
+  { key: "comment", label: i18n._({ id: "ui.Comment", message: "Comment" }), icon: <MessageSquareIcon aria-hidden />, hint: i18n._({ id: "ui.Describe a change in words.", message: "Describe a change in words." }) },
+  { key: "remove_background", label: i18n._({ id: "ui.Remove BG", message: "Remove BG" }), icon: <WandSparklesIcon aria-hidden />, text: i18n._({ id: "ui.Remove BG", message: "Remove BG" }), hint: i18n._({ id: "ui.Cut the subject out.", message: "Cut the subject out." }) },
+  { key: "erase", label: i18n._({ id: "ui.Erase", message: "Erase" }), icon: <EraserIcon aria-hidden />, hint: i18n._({ id: "ui.Paint over what to remove.", message: "Paint over what to remove." }) },
+  { key: "resize", label: i18n._({ id: "ui.Resize", message: "Resize" }), icon: <ScalingIcon aria-hidden />, hint: i18n._({ id: "ui.Change the size or upscale.", message: "Change the size or upscale." }) },
+  { key: "crop", label: i18n._({ id: "ui.Crop", message: "Crop" }), icon: <CropIcon aria-hidden />, hint: i18n._({ id: "ui.Trim and straighten.", message: "Trim and straighten." }) },
+  { key: "adjust", label: i18n._({ id: "ui.Adjust", message: "Adjust" }), icon: <SlidersHorizontalIcon aria-hidden />, hint: i18n._({ id: "ui.Light, color and warmth.", message: "Light, color and warmth." }) },
+  { key: "more", label: i18n._({ id: "ui.More", message: "More" }), icon: <EllipsisIcon aria-hidden />, hint: i18n._({ id: "ui.Relight, expand and more.", message: "Relight, expand and more." }) },
 ];
 
 const ASPECT_LABEL = (aspect: CropAspect) => (aspect === "free" ? i18n._({ id: "ui.Free", message: "Free" }) : aspect === "original" ? i18n._({ id: "ui.Original", message: "Original" }) : aspect);
@@ -507,6 +511,7 @@ function ResizeBar({
 
 export function ImageEditor({
   variant = "pane",
+  layout = "toolbar",
   title,
   versions,
   currentVersionId,
@@ -597,6 +602,7 @@ export function ImageEditor({
   }
 
   const compact = variant === "screen" || (rootWidth > 0 && rootWidth < COMPACT_WIDTH);
+  const workspace = layout === "workspace" && !compact;
   const displayUrl = pending ? pending.value.previewUrl : (current?.url ?? "");
   const natural: Size | null =
     naturalByUrl[displayUrl] ??
@@ -1086,6 +1092,22 @@ export function ImageEditor({
           </ul>
         </PopoverContent>
       </Popover>
+      {layout === "workspace" && compact && current ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button type="button" variant="ghost" size="icon-sm" aria-label={i18n._({ id: "ui.More actions", message: "More actions" })} data-slot="image-editor-actions-menu"><EllipsisIcon aria-hidden /></Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={() => download(current.url, downloadName ?? title)}><DownloadIcon aria-hidden />{i18n._({ id: "ui.Download", message: "Download" })}</DropdownMenuItem>
+            {onOpenInStudio ? <DropdownMenuItem onSelect={() => onOpenInStudio(current)}><SquarePenIcon aria-hidden />{i18n._({ id: "ui.Open in Studio", message: "Open in Studio" })}</DropdownMenuItem> : null}
+            {(actions ?? []).map((action) => (
+              <DropdownMenuItem key={action.key} onSelect={() => (action.disabledReason ? setNotice(action.disabledReason) : action.onSelect(current))}>{action.icon}{action.label}</DropdownMenuItem>
+            ))}
+            {onShare ? <DropdownMenuItem onSelect={() => onShare(current)}><Share2Icon aria-hidden />{i18n._({ id: "ui.Share", message: "Share" })}</DropdownMenuItem> : null}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        <>
       {current ? (
         compact ? (
           <ToolButton label={i18n._({ id: "ui.Download", message: "Download" })} side="bottom" onClick={() => download(current.url, downloadName ?? title)}>
@@ -1135,6 +1157,8 @@ export function ImageEditor({
           </Button>
         )
       ) : null}
+        </>
+      )}
     </header>
   );
 
@@ -1620,7 +1644,7 @@ export function ImageEditor({
       spacing={1}
       value={mode ?? ""}
       onValueChange={chooseMode}
-      className={cn(pill, "max-w-full overflow-x-auto")}
+      className={workspace ? "flex w-full flex-col gap-1" : cn(pill, "max-w-full overflow-x-auto")}
     >
       {toolMeta().map((tool) => {
         // Crop and Adjust are drawn only when the host lists them; More only when it lists operations.
@@ -1637,10 +1661,22 @@ export function ImageEditor({
                 aria-label={tool.label}
                 aria-disabled={state.enabled ? undefined : true}
                 data-tool={tool.key}
-                className={cn("rounded-full", state.enabled ? "" : "opacity-50")}
+                className={cn(workspace ? "h-auto w-full justify-start gap-3 rounded-xl p-2 text-left" : "rounded-full", state.enabled ? "" : "opacity-50")}
               >
-                {tool.icon}
-                {tool.text && !(compact && (tools.crop || tools.adjust)) ? <span>{tool.text}</span> : null}
+                {workspace ? (
+                  <>
+                    <span className="bg-muted text-foreground flex size-10 shrink-0 items-center justify-center rounded-lg [&_svg]:size-5">{tool.icon}</span>
+                    <span className="flex min-w-0 flex-col">
+                      <span className="truncate text-sm font-medium">{tool.label}</span>
+                      <span className="text-muted-foreground truncate text-xs font-normal">{tool.hint}</span>
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    {tool.icon}
+                    {tool.text && !(compact && (tools.crop || tools.adjust)) ? <span>{tool.text}</span> : null}
+                  </>
+                )}
               </ToggleGroupItem>
               </PopoverAnchor>
             </TooltipTrigger>
@@ -1649,8 +1685,8 @@ export function ImageEditor({
             </TooltipContent>
           </Tooltip>
           <PopoverContent
-            side={compact ? "top" : "bottom"}
-            align="center"
+            side={workspace ? "left" : compact ? "top" : "bottom"}
+            align={workspace ? "start" : "center"}
             sideOffset={8}
             collisionPadding={8}
             // The panel stays inside the editor: it never covers the app's own sidebar or leaves the editor's box.
@@ -1986,7 +2022,9 @@ export function ImageEditor({
         )}
       >
         {header}
-        {compact ? null : toolArea}
+        <div className={workspace ? "grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_19rem]" : "contents"} data-slot={workspace ? "image-editor-workspace" : undefined}>
+        <div className={workspace ? "flex min-h-0 min-w-0 flex-col" : "contents"}>
+        {compact || workspace ? null : toolArea}
         {stage}
         <div className="flex items-center justify-between gap-2 px-2 py-2" data-slot="image-editor-footer">
           {zoomControl}
@@ -2022,6 +2060,22 @@ export function ImageEditor({
             </Tooltip>
           ) : null}
           {compact ? null : undoRedo}
+        </div>
+        {workspace ? (
+          <div className="flex gap-2 overflow-x-auto px-2 pb-2" role="group" aria-label={i18n._({ id: "ui.Versions", message: "Versions" })} data-slot="image-editor-version-strip">
+            {versions.map((version) => (
+              <button key={version.id} type="button" title={version.label} aria-label={version.label} aria-current={version.id === currentVersionId ? "true" : undefined} onClick={() => { if (version.id !== currentVersionId) onSelectVersion(version.id); }} className={cn("bg-muted size-14 shrink-0 overflow-hidden rounded-lg border-2", version.id === currentVersionId ? "border-primary" : "border-transparent", FOCUS_RING)}>
+                <SafeImage src={version.url} alt="" className="size-full object-cover" draggable={false} />
+              </button>
+            ))}
+          </div>
+        ) : null}
+        </div>
+        {workspace ? (
+          <aside className="bg-card m-2 ml-0 flex min-h-0 flex-col gap-2 overflow-y-auto rounded-2xl p-2" data-slot="image-editor-side">
+            {toolArea}
+          </aside>
+        ) : null}
         </div>
         {compact ? toolArea : null}
       </section>

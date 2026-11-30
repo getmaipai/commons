@@ -160,6 +160,8 @@ function StudioOpen({ node, state, row }: { node: StudioNode; state: Row; row: R
         exportLabel={node.export_label}
         exportNleLabel={node.export_nle_label}
         exportPlacement={node.export_placement}
+        layout={node.layout}
+        onBack={node.on_back ? () => dispatch(node.on_back!, [{ clip: key }]) : undefined}
         exportDisabledReason={node.export_disabled_reason}
         onExport={exportAction ? onExport : undefined}
         onExportNle={exportNleAction ? onExportNle : undefined}

@@ -1,3 +1,8 @@
+## [ui-v0.5.846] - 2026-11-30
+
+- Studio node and `TrackStudio`: `layout: "workspace"` draws one editor screen (a compact bar with Back, Undo, Redo and an Export menu; the preview; a right panel of tool tiles and the property tabs; the timeline docked below with the transport). `on_back` sets the Back icon. Default stays the stacked page.
+- Image editor node and `ImageEditor`: `layout: "workspace"` draws tool tiles with a one-line description in a right panel, a version strip under the picture, and one actions menu in the header on a phone. Default stays the toolbar.
+
 ## [ui-v0.5.845] - 2026-11-30
 
 - Hosted browser address suggestions: the list is as wide as the address toolbar on a phone (it was 8 px wider).
