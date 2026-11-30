@@ -494,6 +494,82 @@ describe("Browser page address suggestions", () => {
   });
 });
 
+describe("Browser page copy keeps the person's key press", () => {
+  // Browsers only allow a clipboard write inside the key press; the page's answer arrives later, so the write must start in the key press with a promise.
+  class FakeItem { constructor(public data: Record<string, Promise<Blob>>) {} }
+  const setup = (write: (items: FakeItem[]) => Promise<void>, writeText?: (text: string) => Promise<void>) => {
+    (globalThis as unknown as { ClipboardItem: unknown }).ClipboardItem = FakeItem;
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { write, ...(writeText ? { writeText } : {}) } });
+  };
+  const drive = async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-clip0101" });
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    const view = await screen.findByRole("img", { name: "The hosted browser's page" });
+    await said(client, "person");
+    return { client, view };
+  };
+  afterEach(() => { delete (globalThis as unknown as { ClipboardItem?: unknown }).ClipboardItem; });
+
+  test("the write starts inside the key press, before the page has answered, and carries the answer", async () => {
+    const seen: { items: FakeItem[]; at: number }[] = [];
+    let asked = 0;
+    setup(async (items) => { seen.push({ items, at: asked }); await items[0]!.data["text/plain"]; });
+    const { client, view } = await drive();
+    await act(async () => { fireEvent.keyDown(view, { key: "c", metaKey: true }); });
+    asked = client.browser.inputs.filter((i) => i.t === "copy").length;
+    expect(seen).toHaveLength(1); // started with the key press, nothing answered yet
+    const id = (client.browser.inputs.find((i) => i.t === "copy") as { id: number }).id;
+    await act(async () => { client.browser.push({ t: "clip", id, text: "chosen words" }); });
+    const blob = await seen[0]!.items[0]!.data["text/plain"]!;
+    expect(await blob.text()).toBe("chosen words");
+  });
+
+  test("an empty selection writes nothing and says nothing", async () => {
+    let outcome: "pending" | "rejected" | "ok" = "pending";
+    setup(async (items) => { try { await items[0]!.data["text/plain"]; outcome = "ok"; } catch { outcome = "rejected"; throw new Error("no"); } });
+    const { client, view } = await drive();
+    await act(async () => { fireEvent.keyDown(view, { key: "c", metaKey: true }); });
+    const id = (client.browser.inputs.find((i) => i.t === "copy") as { id: number }).id;
+    await act(async () => { client.browser.push({ t: "clip", id, text: "" }); });
+    await waitFor(() => expect(outcome).toBe("rejected"));
+    expect(screen.queryByText(/could not be copied/i)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Copy" })).toBeNull();
+  });
+
+  test("when the browser refuses the write, a Copy button writes the text on the person's click", async () => {
+    const texts: string[] = [];
+    setup(async () => { throw new Error("denied"); }, async (text) => { texts.push(text); });
+    const { client, view } = await drive();
+    await act(async () => { fireEvent.keyDown(view, { key: "c", metaKey: true }); });
+    const id = (client.browser.inputs.find((i) => i.t === "copy") as { id: number }).id;
+    await act(async () => { client.browser.push({ t: "clip", id, text: "words" }); });
+    const button = await screen.findByRole("button", { name: "Copy" });
+    expect(texts).toEqual([]);
+    await act(async () => { fireEvent.click(button); });
+    expect(texts).toEqual(["words"]);
+    expect(screen.queryByRole("button", { name: "Copy" })).toBeNull();
+  });
+
+  test("a browser without ClipboardItem offers the Copy button instead of a write that would fail", async () => {
+    const texts: string[] = [];
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (text: string) => { texts.push(text); } } });
+    const { client, view } = await drive();
+    await act(async () => { fireEvent.keyDown(view, { key: "x", ctrlKey: true }); });
+    const id = (client.browser.inputs.find((i) => i.t === "cut") as { id: number }).id;
+    await act(async () => { client.browser.push({ t: "clip", id, text: "cut words" }); });
+    await act(async () => { fireEvent.click(await screen.findByRole("button", { name: "Copy" })); });
+    expect(texts).toEqual(["cut words"]);
+  });
+
+  test("a page that never answers says so in plain words after a few seconds", async () => {
+    setup(async (items) => { await items[0]!.data["text/plain"]; });
+    const { view } = await drive();
+    await act(async () => { fireEvent.keyDown(view, { key: "c", metaKey: true }); });
+    expect(await screen.findByText(/did not answer/i, undefined, { timeout: 8000 })).toBeTruthy();
+  }, 12000);
+});
+
 describe("Browser page clipboard", () => {
   const written: string[] = [];
   const setClipboard = (impl: (text: string) => Promise<void>) => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (text: string) => { await impl(text); written.push(text); } } });
@@ -547,15 +623,12 @@ describe("Browser page clipboard", () => {
     expect(read).toBe(0);
   });
 
-  test("Cmd or Ctrl+C and X ask the page for its selection; the answer is written to the person's clipboard", async () => {
+  test("Cmd or Ctrl+C and X ask the page for its selection and send no key presses", async () => {
     setClipboard(async () => undefined);
     const { client, view } = await drive();
     await act(async () => { fireEvent.keyDown(view, { key: "c", metaKey: true }); });
-    const asked = client.browser.inputs.find((i) => i.t === "copy");
-    expect(asked).toBeTruthy();
+    expect(client.browser.inputs.find((i) => i.t === "copy")).toBeTruthy();
     expect(client.browser.inputs.filter((i) => i.t === "key")).toHaveLength(0);
-    await act(async () => { client.browser.push({ t: "clip", id: (asked as { id: number }).id, text: "chosen words" }); });
-    await waitFor(() => expect(written).toEqual(["chosen words"]));
     await act(async () => { fireEvent.keyDown(view, { key: "X", ctrlKey: true }); });
     expect(client.browser.inputs.some((i) => i.t === "cut")).toBe(true);
   });
@@ -568,14 +641,5 @@ describe("Browser page clipboard", () => {
     const asked = client.browser.inputs.find((i) => i.t === "copy") as { id: number };
     await act(async () => { client.browser.push({ t: "clip", id: asked.id, text: "" }); });
     expect(written).toEqual([]);
-  });
-
-  test("a clipboard the browser will not let the page write says what to do", async () => {
-    setClipboard(async () => { throw new Error("denied"); });
-    const { client, view } = await drive();
-    await act(async () => { fireEvent.keyDown(view, { key: "c", metaKey: true }); });
-    const asked = client.browser.inputs.find((i) => i.t === "copy") as { id: number };
-    await act(async () => { client.browser.push({ t: "clip", id: asked.id, text: "words" }); });
-    expect(await screen.findByText(/could not be copied/i)).toBeTruthy();
   });
 });

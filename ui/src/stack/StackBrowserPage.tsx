@@ -64,6 +64,7 @@ type Live = { controller: "agent" | "person"; address: string; title: string; lo
 const blank = (address: string) => address === "" || address === "about:blank";
 
 /** The most text one paste carries, the same cap the Stack enforces (a larger paste is refused here in words rather than cut). */
+const CLIP_ANSWER_MS = 5000; // how long a copy waits for the hosted page before saying so
 const CLIP_MAX_CHARS = 16_000;
 
 export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAddress }: StackBrowserPageProps) {
@@ -77,8 +78,11 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const [suggestions, setSuggestions] = useState<StackBrowserSuggestion[]>([]);
   const [chosen, setChosen] = useState(-1);
   const typedByPerson = useRef(false);
-  const clipAsked = useRef(new Set<number>()); // ids of copy and cut asks still waiting for the page's answer
+  // Copy and cut asks still waiting for the page's answer, by id. The clipboard write starts in the key press with a promise these settle:
+  // browsers only allow the write inside the person's gesture, and the page's answer arrives after it.
+  const clipAsked = useRef(new Map<number, { settle: (text: string) => void; fail: (reason: "empty" | "silent") => void }>());
   const clipId = useRef(0);
+  const [copyOffer, setCopyOffer] = useState<string | null>(null); // the page's text when the browser refused the write: one click on Copy writes it
   // An address just sent: like any browser, the bar keeps what was typed and the tab says it is loading until the page has moved, however long the site takes.
   const [pending, setPending] = useState<{ text: string; from: string; sawLoading: boolean } | null>(null);
   const [live, setLive] = useState<Live | null>(null);
@@ -155,9 +159,32 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     }, 5000);
     return () => window.clearInterval(timer);
   }, [browser, session?.id]);
-  const writeClipboard = async (text: string) => {
-    try { await navigator.clipboard.writeText(text); }
-    catch { setNotice({ kind: "error", text: i18n._({ id: "ui.The text could not be copied to your clipboard. Allow clipboard access for this site in your browser, then try again.", message: "The text could not be copied to your clipboard. Allow clipboard access for this site in your browser, then try again." }) }); }
+  const clipboardDenied = () => setNotice({ kind: "error", text: i18n._({ id: "ui.The text could not be copied to your clipboard. Allow clipboard access for this site in your browser, then try again.", message: "The text could not be copied to your clipboard. Allow clipboard access for this site in your browser, then try again." }) });
+  const copyOfferClick = async () => {
+    const text = copyOffer; if (text === null) return;
+    try { await navigator.clipboard.writeText(text); setCopyOffer(null); } catch { clipboardDenied(); }
+  };
+  // Starts in the key press. The write is handed a promise for the page's text, which keeps the person's gesture alive while the Stack answers.
+  const askClip = (kind: "copy" | "cut") => {
+    const id = ++clipId.current;
+    if (clipAsked.current.size > 8) { for (const waiting of clipAsked.current.values()) waiting.fail("silent"); clipAsked.current.clear(); }
+    setCopyOffer(null);
+    const answer = new Promise<string>((resolve, reject) => {
+      const timer = window.setTimeout(() => { if (clipAsked.current.delete(id)) { reject("timeout"); } }, CLIP_ANSWER_MS);
+      clipAsked.current.set(id, { settle: (text) => { window.clearTimeout(timer); resolve(text); }, fail: (reason) => { window.clearTimeout(timer); reject(reason); } });
+    });
+    answer.catch((reason) => {
+      if (reason === "timeout") setNotice({ kind: "error", text: i18n._({ id: "ui.The hosted page did not answer, so nothing was copied. Select the text again and try once more.", message: "The hosted page did not answer, so nothing was copied. Select the text again and try once more." }) });
+    });
+    const Item = (globalThis as { ClipboardItem?: new (items: Record<string, Promise<Blob>>) => ClipboardItem }).ClipboardItem;
+    const board = typeof navigator === "undefined" ? undefined : navigator.clipboard;
+    if (Item && board?.write) {
+      const blob = answer.then((text) => new Blob([text], { type: "text/plain" }));
+      board.write([new Item({ "text/plain": blob })]).catch(() => { answer.then((text) => setCopyOffer(text), () => undefined); });
+    } else {
+      answer.then((text) => setCopyOffer(text), () => undefined); // no promise-based write here: the person's click on Copy is the gesture
+    }
+    stream.current?.send({ t: kind, id });
   };
   const fail = (cause: unknown) => setNotice({ kind: "error", text: sentenceOf(cause, fallback()) });
 
@@ -212,8 +239,10 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
         return;
       }
       if (event.t === "clip") { // the answer to a copy this person asked for; one nobody asked for is ignored
-        if (!clipAsked.current.delete(event.id) || event.text === "") return;
-        void writeClipboard(event.text);
+        const waiting = clipAsked.current.get(event.id);
+        if (!waiting) return;
+        clipAsked.current.delete(event.id);
+        if (event.text === "") waiting.fail("empty"); else waiting.settle(event.text);
         return;
       }
       if (event.t === "sound") { clock.current.observe(event.at, master.current.nowMs()); player.current?.push(event.packet, event.at); return; }
@@ -473,8 +502,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                   if (chord && letter === "v") return; // left alone: the browser then raises its paste event, which carries the person's clipboard (see below)
                   if (chord && (letter === "c" || letter === "x")) { // the page's selection comes back as a `clip` event and goes to the person's clipboard
                     event.preventDefault();
-                    const id = ++clipId.current; if (clipAsked.current.size > 8) clipAsked.current.clear(); clipAsked.current.add(id);
-                    send({ t: letter === "x" ? "cut" : "copy", id });
+                    askClip(letter === "x" ? "cut" : "copy");
                     return;
                   }
                   event.preventDefault();
@@ -486,6 +514,13 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                   <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">
                     <p className="me-auto text-sm">{i18n._({ id: "ui.The assistant is using this browser.", message: "The assistant is using this browser." })}</p>
                     <Button size="sm" disabled={busy !== null} onClick={() => void act("other", () => browser.handoff(session.id, "A person took over."))}>{i18n._({ id: "ui.Take over", message: "Take over" })}</Button>
+                  </div>
+                )}
+                {mine && copyOffer !== null && (
+                  <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">
+                    <p className="me-auto text-sm">{i18n._({ id: "ui.Your browser needs one more click to copy this text.", message: "Your browser needs one more click to copy this text." })}</p>
+                    <Button size="sm" onClick={() => void copyOfferClick()}>{i18n._({ id: "ui.Copy", message: "Copy" })}</Button>
+                    <Button size="sm" variant="outline" onClick={() => setCopyOffer(null)}>{i18n._({ id: "ui.Dismiss", message: "Dismiss" })}</Button>
                   </div>
                 )}
                 {live?.error && <div className="pointer-events-auto max-w-xl"><NoticeLine notice={{ kind: "error", text: live.error }} /></div>}

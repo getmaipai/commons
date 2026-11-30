@@ -1,3 +1,7 @@
+## [ui-v0.5.855] - 2026-11-30
+
+- Hosted browser copy and cut work in Safari and Chrome. The page's text arrives after the key press, by which time the browser had withdrawn permission to write the clipboard ("The text could not be copied"). The write now starts inside the key press with a promise the page's answer settles (`navigator.clipboard.write` with a `ClipboardItem`). If the browser still refuses, or has no promise-based write, a bar says "Your browser needs one more click to copy this text" with a Copy button that writes on the click. An empty selection does nothing and says nothing; a page that does not answer in 5 s says so. The text is held only in memory and never logged.
+
 ## [ui-v0.5.854] - 2026-11-30
 
 - Hosted browser keys carry their modifiers. A key press goes out with `mods` (alt 1, ctrl 2, meta 4, shift 8), so Ctrl+A, Ctrl+Z, Shift+Arrow, Ctrl+Backspace and Home/End reach the page. On a Mac, Cmd becomes Ctrl for the same edit, Cmd+Left/Right become Home/End, Option+Arrow/Backspace move and delete by word, and Cmd+Backspace deletes to the line start (`browserKeys.ts`). Paste, copy and cut are unchanged.
