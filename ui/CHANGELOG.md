@@ -1,3 +1,7 @@
+## [ui-v0.5.848] - 2026-11-30
+
+- Studio `layout: "workspace"` on a phone: the preview, then the docked timeline, then the tool tiles and property tabs (they came before the timeline).
+
 ## [ui-v0.5.847] - 2026-11-30
 
 - Hosted browser address suggestions also work on a blank new tab, before any session exists (`StackBrowserClient.suggest` takes a null session id and lists common sites). They only appeared once a page was open.

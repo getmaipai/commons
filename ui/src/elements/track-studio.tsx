@@ -601,22 +601,22 @@ function StudioBody(props: TrackStudioProps) {
       <section ref={sectionRef} aria-label={i18n._({ id: "ui.Studio", message: "Studio" })} data-slot="track-studio" data-layout="workspace" className="text-foreground flex min-w-0 flex-col gap-3" onKeyDown={onKeyDown}>
         <div ref={hostRef} hidden data-studio-host />
         <div role="status" aria-live="polite" className={line ? "text-destructive text-sm" : "sr-only"} data-slot="track-studio-line">{line}</div>
-        <div className="flex min-w-0 items-center gap-2" data-slot="track-studio-bar">
+        <div className="order-0 flex min-w-0 items-center gap-2" data-slot="track-studio-bar">
           {props.onBack ? <Button variant="ghost" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Back", message: "Back" })} onClick={props.onBack}><ArrowLeftIcon /></Button> : null}
           <h2 className="min-w-0 flex-1 truncate text-base font-semibold">{props.title}</h2>
           <Button variant="ghost" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Undo", message: "Undo" })} disabled={!canUndo(hist.h)} onClick={undo}><Undo2Icon /></Button>
           <Button variant="ghost" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Redo", message: "Redo" })} disabled={!canRedo(hist.h)} onClick={redo}><Redo2Icon /></Button>
           {exportBtn}
         </div>
-        <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1fr)_21rem]" data-slot="track-studio-top">
-          <div className="min-w-0 [&>div]:mx-auto [&>div]:max-h-[60vh]" data-slot="track-studio-main">{monitorEl}</div>
-          <div className="bg-card flex min-w-0 flex-col gap-3 rounded-2xl p-3" data-slot="track-studio-side">
+        <div className="grid min-w-0 gap-3 max-lg:contents lg:grid-cols-[minmax(0,1fr)_21rem]" data-slot="track-studio-top">
+          <div className="order-1 min-w-0 [&>div]:mx-auto [&>div]:max-h-[60vh]" data-slot="track-studio-main">{monitorEl}</div>
+          <div className="bg-card order-3 flex min-w-0 flex-col gap-3 rounded-2xl p-3" data-slot="track-studio-side">
             <div role="group" aria-label={i18n._({ id: "ui.Edit", message: "Edit" })} className="flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible" data-slot="track-studio-tiles">{tiles}</div>
             {reasons ? <p className="text-muted-foreground text-sm">{reasons}</p> : null}
             <div className="min-w-0" data-slot="track-studio-panels"><div className="flex flex-col gap-3">{panelsEls}</div></div>
           </div>
         </div>
-        <div className="bg-card min-w-0 rounded-2xl" data-slot="track-studio-timeline">
+        <div className="bg-card order-2 min-w-0 rounded-2xl" data-slot="track-studio-timeline">
           <div className="flex min-w-0 flex-wrap items-center gap-2 p-2" data-slot="track-studio-transport">{transportEls}</div>
           <div data-slot="track-studio-tracks">{tracksEls}</div>
         </div>
