@@ -1,3 +1,7 @@
+## [ui-v0.5.839] - 2026-11-30
+
+- Hosted browser picture: a real jitter buffer. The playout delay grows to cover how late pictures and sound actually arrive (up to 700 ms, back down after 30 s of calm), pictures are shown in order one per paint and dropped only when 250 ms behind, and the page reports paint gap and delay. A 500 ms stall every 5 s now paints 30 pictures a second (was 24 with 187 dropped in 30 s).
+
 ## [ui-v0.5.838] - 2026-11-30
 
 - `Player` (audio layout): new `statusSlot` prop and `MediaHost.playerStatus(item)` pin a small status to the player's top-end corner. Home uses it for the one-word ad-scan state.
