@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { StackMemoryNow } from "./StackMemoryNow";
-import { stackMemorySegments, stackRoleColor } from "./stackMemory";
+import { stackAdmittedCompare, stackMemorySegments, stackRoleColor } from "./stackMemory";
 import type { StackMemoryEngine } from "./stackMemory";
 
 afterEach(cleanup);
@@ -55,5 +55,25 @@ describe("StackMemoryNow", () => {
     fireEvent.click(getByTestId("stack-memory-segment-chat"));
     expect(opened).toEqual(["chat"]);
     expect((getByTestId("stack-memory-segment-other") as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+
+describe("admitted memory beside what an engine holds", () => {
+  test("the comparison is quiet within noise and names the excess when an engine grew well past what it was given", () => {
+    expect(stackAdmittedCompare(20 * GB, null)).toBeNull();
+    expect(stackAdmittedCompare(0, 20 * GB)).toBeNull();
+    expect(stackAdmittedCompare(20.5 * GB, 20 * GB)).toEqual({ admitted: 20 * GB, over: 0 });
+    expect(stackAdmittedCompare(30 * GB, 20 * GB)).toEqual({ admitted: 20 * GB, over: 10 * GB });
+  });
+  test("each legend row says what was set aside, and the one that grew past it says how much over", () => {
+    const grown: StackMemoryEngine[] = [
+      { role: "coding", label: "Coding", state: "idle", model_id: null, memory_bytes: 30 * GB, admitted_bytes: 20 * GB },
+      { role: "tts", label: "Voice out", state: "idle", model_id: null, memory_bytes: 2 * GB, admitted_bytes: 3 * GB },
+      { role: "chat", label: "Chat", state: "idle", model_id: null, memory_bytes: 4 * GB },
+    ];
+    const view = render(<StackMemoryNow current={reading} engines={grown} />);
+    expect(view.getByTestId("stack-memory-admitted-coding").textContent).toContain("over the");
+    expect(view.getByTestId("stack-memory-admitted-tts").textContent).toContain("set aside");
+    expect(view.queryByTestId("stack-memory-admitted-chat")).toBeNull();
   });
 });

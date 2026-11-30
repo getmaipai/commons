@@ -6,7 +6,7 @@ import { Progress } from "@/kit/ui/progress";
 import { formatBytes } from "@/kit/format";
 import { cn } from "@/kit/utils";
 import { i18n } from "@/kit/i18n";
-import { stackMemorySegments, stackPressureWord, stackShareText } from "./stackMemory";
+import { stackAdmittedCompare, stackMemorySegments, stackPressureWord, stackShareText } from "./stackMemory";
 import type { StackMemoryEngine, StackMemoryReading } from "./stackMemory";
 
 export interface StackMemoryNowProps {
@@ -77,6 +77,7 @@ export function StackMemoryNow({ current, engines, budgetBytes, modelName, featu
           <ul className="grid grid-cols-1 gap-x-8 gap-y-1 text-sm lg:grid-cols-2" aria-label={i18n._({ id: "ui.Where memory is going", message: "Where memory is going" })}>
             {segments.filter((s) => s.bytes > 0).map((s) => {
               const row = rows.find((r) => r.role === s.id);
+              const compare = row ? stackAdmittedCompare(row.memory_bytes, row.admitted_bytes) : null;
               const body = (
                 <>
                   <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{ background: s.color }} />
@@ -84,6 +85,14 @@ export function StackMemoryNow({ current, engines, budgetBytes, modelName, featu
                     {s.label}
                     {s.detail ? <span className="text-muted-foreground"> · {s.detail}</span> : null}
                     {row ? <span className="text-muted-foreground"> · {stateWord(row.state)}</span> : null}
+                    {compare ? (
+                      <span className={cn("text-xs", compare.over > 0 ? "text-warning" : "text-muted-foreground")} data-testid={`stack-memory-admitted-${s.id}`}>
+                        {" · "}
+                        {compare.over > 0
+                          ? i18n._({ id: "ui.{over} over the {admitted} it was given", message: "{over} over the {admitted} it was given", values: { over: formatBytes(compare.over), admitted: formatBytes(compare.admitted) } })
+                          : i18n._({ id: "ui.of {admitted} set aside", message: "of {admitted} set aside", values: { admitted: formatBytes(compare.admitted) } })}
+                      </span>
+                    ) : null}
                   </span>
                   <span className="tabular-nums">{formatBytes(s.bytes)}</span>
                   <span className="w-12 text-end text-muted-foreground tabular-nums">{stackShareText(s.bytes, total)}</span>

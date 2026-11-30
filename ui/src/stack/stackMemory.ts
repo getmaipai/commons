@@ -6,7 +6,7 @@ import { i18n } from "@/kit/i18n";
 /** The part of the Stack's `resources/summary.current` the bar needs. */
 export interface StackMemoryReading { total: number; used: number; avail: number; pressure: number }
 /** The part of one `resources/engines` row the bar needs. */
-export interface StackMemoryEngine { role: string; label: string; state: "running" | "idle" | "loading" | "queued"; model_id: string | null; memory_bytes: number }
+export interface StackMemoryEngine { role: string; label: string; state: "running" | "idle" | "loading" | "queued"; model_id: string | null; memory_bytes: number; /** What the Stack's memory governor holds for this engine; absent or null when it is not in the ledger. */ admitted_bytes?: number | null }
 export type StackMemorySegmentKind = "role" | "other" | "free";
 export interface StackMemorySegment { id: string; label: string; detail: string | null; bytes: number; color: string; percent: number; kind: StackMemorySegmentKind }
 
@@ -50,4 +50,11 @@ export function stackPressureWord(level: number | undefined): { word: string; ki
 export function stackShareText(n: number, total: number): string {
   const pct = (v: number) => (total > 0 ? Math.round((v / total) * 100) : 0);
   return total > 0 && n / total < 0.1 ? `${((n / total) * 100).toFixed(1)}%` : `${pct(n)}%`;
+}
+
+/** How an engine's live memory compares with what the governor admitted it for. `over` is only set when the engine holds clearly more (above 1 GB and 3%), so a few hundred MB of noise never raises it. */
+export function stackAdmittedCompare(memoryBytes: number, admittedBytes: number | null | undefined): { admitted: number; over: number } | null {
+  if (!admittedBytes || admittedBytes <= 0 || memoryBytes <= 0) return null;
+  const extra = memoryBytes - admittedBytes;
+  return { admitted: admittedBytes, over: extra > Math.max(1e9, admittedBytes * 0.03) ? extra : 0 };
 }

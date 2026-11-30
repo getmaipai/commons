@@ -467,6 +467,11 @@ msgid "ui.{on} of {total} on"
 msgstr "{on} of {total} on"
 
 #. js-lingui-explicit-id
+#: src/stack/StackMemoryNow.tsx:92
+msgid "ui.{over} over the {admitted} it was given"
+msgstr "{over} over the {admitted} it was given"
+
+#. js-lingui-explicit-id
 #: src/primitives/Reader.tsx:163
 msgid "ui.{percent}%"
 msgstr "{percent}%"
@@ -5403,7 +5408,7 @@ msgid "ui.No drive location is available for this feature."
 msgstr "No drive location is available for this feature."
 
 #. js-lingui-explicit-id
-#: src/stack/StackMemoryNow.tsx:110
+#: src/stack/StackMemoryNow.tsx:119
 msgid "ui.No engine is loaded right now, so the Stack itself holds almost nothing. A feature loads its engine the first time it is used."
 msgstr "No engine is loaded right now, so the Stack itself holds almost nothing. A feature loads its engine the first time it is used."
 
@@ -5879,6 +5884,11 @@ msgstr "npx some-mcp-server"
 #: src/elements/image-editor.tsx:811
 msgid "ui.Object erased"
 msgstr "Object erased"
+
+#. js-lingui-explicit-id
+#: src/stack/StackMemoryNow.tsx:93
+msgid "ui.of {admitted} set aside"
+msgstr "of {admitted} set aside"
 
 #. js-lingui-explicit-id
 #: src/elements/fan-tile.tsx:43
@@ -8084,8 +8094,8 @@ msgid "ui.Share anyway"
 msgstr "Share anyway"
 
 #. js-lingui-explicit-id
-#: src/stack/StackMemoryNow.tsx:103
-#: src/stack/StackMemoryNow.tsx:104
+#: src/stack/StackMemoryNow.tsx:112
+#: src/stack/StackMemoryNow.tsx:113
 msgid "ui.Share of the AI budget in use"
 msgstr "Share of the AI budget in use"
 
@@ -9199,7 +9209,7 @@ msgid "ui.The Stack found no temperature or fan readings on this computer."
 msgstr "The Stack found no temperature or fan readings on this computer."
 
 #. js-lingui-explicit-id
-#: src/stack/StackMemoryNow.tsx:112
+#: src/stack/StackMemoryNow.tsx:121
 msgid "ui.The Stack has not taken its first memory reading yet. It samples every 5 seconds, so this fills in on its own."
 msgstr "The Stack has not taken its first memory reading yet. It samples every 5 seconds, so this fills in on its own."
 
@@ -9239,7 +9249,7 @@ msgid "ui.The Stack tries models from the top. Switch one off and it is never us
 msgstr "The Stack tries models from the top. Switch one off and it is never used."
 
 #. js-lingui-explicit-id
-#: src/stack/StackMemoryNow.tsx:106
+#: src/stack/StackMemoryNow.tsx:115
 msgid "ui.The Stack's engines hold {held} of their {cap} budget. The budget is the most memory the Stack lets itself use, so there is always room left for everything else."
 msgstr "The Stack's engines hold {held} of their {cap} budget. The budget is the most memory the Stack lets itself use, so there is always room left for everything else."
 
