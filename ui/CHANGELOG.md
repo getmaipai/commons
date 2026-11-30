@@ -1,3 +1,7 @@
+## [ui-v0.5.838] - 2026-11-30
+
+- `Player` (audio layout): new `statusSlot` prop and `MediaHost.playerStatus(item)` pin a small status to the player's top-end corner. Home uses it for the one-word ad-scan state.
+
 ## [ui-v0.5.837] - 2026-11-30
 
 - `PromptBar` panel layout: a chip marked `icon_only` that sits inside a popover group now shows its name and value in the popover. Before, the popover held a bare icon button and looked empty.
