@@ -29,7 +29,7 @@ export interface FakeStackClient extends StackClient {
   /** Every call the page made, in order. */
   readonly calls: FakeCall[];
   /** Make the next call to `method` fail with this sentence and code. */
-  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | `loras.${string}` | `egress.${string}` | `connections.${string}`, message: string, code?: string): void;
+  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword", message: string, code?: string): void;
   /** The current state, for assertions. */
   snapshot(): StackChoicesView;
   /** Call every subscriber, as the Stack's event feed would. */
@@ -43,6 +43,8 @@ export interface FakeStackClient extends StackClient {
   egress: FakeEgress;
   /** Paired Homes and MCP servers, in memory. */
   connections: FakeConnections;
+  /** The admin account, in memory: the password is `current-pass` until changed. */
+  account: NonNullable<StackClient["account"]> & { password(): string };
   /** The hosted browser, in memory. `inputs` is what a person's pointer and keys sent; `push` plays a socket event to the open viewer. */
   browser: NonNullable<StackClient["browser"]> & { sessions: StackBrowserSession[]; files: StackBrowserDownload[]; inputs: StackBrowserInput[]; push(event: StackBrowserStreamEvent): void; dropStream(code?: number, reason?: string): void };
 }
@@ -206,6 +208,18 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     loras: loraApi,
     egress: createFakeEgress(gate),
     connections: createFakeConnections(gate),
+    account: (() => {
+      let password = "current-pass";
+      return {
+        async changePassword(current: string, next: string) {
+          await gate("account.changePassword", [current, next]);
+          if (current !== password) throw new StackClientError("The current password is wrong. Check it and try again.", "wrong_password");
+          if (next.length < 8) throw new StackClientError("The new password needs at least 8 characters. Choose a longer one.", "password_too_short");
+          password = next; return { ok: true as const };
+        },
+        password: () => password,
+      };
+    })(),
     browser: (() => {
       const sessions: StackBrowserSession[] = [];
       const inputs: StackBrowserInput[] = [];

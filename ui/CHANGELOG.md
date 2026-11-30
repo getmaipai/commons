@@ -1,3 +1,7 @@
+## [ui-v0.5.824] - 2026-11-29
+
+- New `StackAccountPage`: change the admin password (current, new, confirm; 8 characters minimum, as the Stack requires). Takes an optional `StackClient.account` (`changePassword(current, next)`); a host without it sees a plain line. The fake client gains `account`.
+
 ## [ui-v0.5.823] - 2026-11-29
 
 - Hosted browser (`StackBrowserPage`): H.264 video instead of JPEG pictures where the browser can decode it (WebCodecs) and the Stack can encode it. The page asks with `{ t: "video", on: true }`, decodes marker-led frames (`decodeBrowserStreamMessage` returns `video_frame`), draws the newest decoded frame once per display refresh, and asks for a new key frame (`{ t: "keyframe" }`) when frames are lost. JPEG stays when either side cannot do video. New `browserVideo.ts`; `StackBrowserStreamEvent` and `StackBrowserInput` gain the video kinds.

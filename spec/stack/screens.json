@@ -113,6 +113,14 @@
       "kit": null
     },
     {
+      "id": "account",
+      "label": "Account",
+      "question": "How do you change the admin password?",
+      "group": "maintain",
+      "tab": "maintain",
+      "kit": "StackAccountPage"
+    },
+    {
       "id": "helper",
       "label": "Helper",
       "question": "Ask in plain words. Nothing changes until you approve.",

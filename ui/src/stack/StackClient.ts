@@ -211,7 +211,15 @@ export interface StackConnectionsClient {
   test(id: string): Promise<{ ok: boolean; available: boolean; message: string }>;
 }
 
+/** The admin account. Only the Stack's own admin page has one; Home's adapter leaves it out and the page then says so. */
+export interface StackAccountClient {
+  /** `POST /stack/v1/admin/password`. The Stack ends every other sign-in. Refusals are `StackClientError` with the Stack's own sentence (`wrong_password`, `password_too_short`). */
+  changePassword(current: string, next: string): Promise<{ ok: true }>;
+}
+
 export interface StackClient {
+  /** Optional admin account for `StackAccountPage`. */
+  account?: StackAccountClient;
   /** Optional proxy routes, rules and dry run for `StackNetworkRoutes` and `StackConnectionsPage`. */
   egress?: StackEgressClient;
   /** Optional paired Homes and MCP servers for `StackConnectionsPage`. */
