@@ -5,6 +5,7 @@ import { i18n } from "@/kit/i18n";
 import { AsyncState } from "@/kit/primitives/AsyncState";
 import { EmptyState } from "@/kit/primitives/EmptyState";
 import { type VideoPlayerProps, type VideoPlayerAction, type VideoPlayerControl, type VideoPlayerControlName, type VideoPlayerStatus } from "@/kit/elements/video-player";
+import { Button } from "@/kit/ui/button";
 import { ResultFeed, feedDayLabel, type ResultFeedEntry, type ResultFeedFilter, type ResultFeedLockedEntry } from "@/kit/elements/result-feed";
 import { collapseLocked } from "@/kit/elements/adult-lock";
 import { useBinding } from "@/kit/schema/binding";
@@ -107,6 +108,9 @@ export function ResultFeedNodeView({ node, state }: { node: ResultFeedNode; stat
   );
   const groupToggle = (node.filters ?? []).find((filter) => filter.kind === "toggle" && filter.group);
   const grouping = groupToggle && state[groupToggle.state] === true ? "words" : f.created_at ? "day" : "none";
+  const activeCount = filters.filter((filter) => filter.kind === "toggle" ? filter.value : filter.value !== filter.options[0]?.value).length;
+  const viewMode = node.view_state ? String(state[node.view_state] ?? "feed") : undefined;
+  const displayLook = viewMode === "stage" ? "stage" : viewMode === "grid" ? "media" : node.look;
 
   function notice(starts: Starts | undefined): string | undefined {
     return starts ? host?.makingNotice?.(starts) ?? undefined : undefined;
@@ -188,6 +192,8 @@ export function ResultFeedNodeView({ node, state }: { node: ResultFeedNode; stat
         : undefined,
       day: created ? feedDayLabel(created) : undefined,
       facts: f.facts ? str(readField(row, f.facts)) : undefined,
+      chips: f.chips && Array.isArray(readField(row, f.chips)) ? (readField(row, f.chips) as unknown[]).flatMap((value) => value && typeof value === "object" && str((value as Row).label) ? [{ icon: str((value as Row).icon), label: str((value as Row).label)! }] : []) : undefined,
+      date: created ? created.toLocaleDateString() : undefined,
       player: player as ResultFeedEntry["player"],
     };
   }
@@ -196,11 +202,15 @@ export function ResultFeedNodeView({ node, state }: { node: ResultFeedNode; stat
     <AsyncState data={query.data} error={query.isError} isFetching={query.isFetching} onRetry={() => query.refetch()} errorMessage={i18n._({ id: "ui.Could not load your results.", message: "Could not load your results." })} isEmpty={() => false}>
       {() => (
         <>
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            {node.active_filters && activeCount > 0 ? <div className="flex min-h-12 items-center gap-2 rounded-full border border-border bg-muted px-3 text-sm"><span>{filters.filter((filter) => filter.kind === "toggle" ? filter.value : filter.value !== filter.options[0]?.value).map((filter) => filter.label).join(", ")}</span><Button type="button" variant="ghost" className="min-h-12" onClick={() => writer?.merge(Object.fromEntries((node.filters ?? []).map((item) => [item.state, item.kind === "toggle" ? false : item.options?.[0]?.value]))) }>{i18n._({ id: "ui.Clear filter", message: "Clear filter" })}</Button></div> : null}
+            {node.view_state ? <div role="group" aria-label={i18n._({ id: "ui.View", message: "View" })} className="flex flex-wrap gap-1">{(["stage", "feed", "grid"] as const).map((view) => <Button key={view} type="button" variant={(viewMode ?? "feed") === view ? "secondary" : "ghost"} className="min-h-12" aria-pressed={(viewMode ?? "feed") === view} onClick={() => writer?.merge({ [node.view_state!]: view })}>{view}</Button>)}</div> : null}
+          </div>
           <ResultFeed
             entries={hasLocked ? [...rows.map(entryFor), { key: "locked", locked: true, making: lockedMaking } satisfies ResultFeedLockedEntry] : rows.map(entryFor)}
             filters={filters}
             grouping={grouping}
-            look={node.look}
+            look={displayLook}
             overlayActions={node.overlay_actions}
             filtersPresentation={node.filters_presentation}
             headingStyle={node.heading_style}

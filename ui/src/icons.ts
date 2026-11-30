@@ -185,6 +185,16 @@ import {
   Layers,
   RectangleHorizontal,
   RectangleVertical,
+  Turtle,
+  Rabbit,
+  Dices,
+  AtSign,
+  ZoomIn,
+  ImagePlus,
+  Upload,
+  Share2,
+  Proportions,
+  Images,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -387,6 +397,17 @@ export const icons = {
   "circle-alert": CircleAlert,
   layers: Layers,
   "book-open": BookOpen,
+  turtle: Turtle,
+  rabbit: Rabbit,
+  dices: Dices,
+  "at-sign": AtSign,
+  "zoom-in": ZoomIn,
+  "image-plus": ImagePlus,
+  upload: Upload,
+  "share-2": Share2,
+  proportions: Proportions,
+  "trash-2": Trash2,
+  images: Images,
 } as const;
 
 export type IconName = keyof typeof icons;

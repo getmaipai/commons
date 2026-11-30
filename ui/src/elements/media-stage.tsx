@@ -35,6 +35,7 @@ export interface MediaStagePill {
   reason?: string;
   starts?: "video" | "picture";
   states?: MediaStageState[];
+  variant?: "default" | "icons";
 }
 
 /** The phone width (the stage's own CSS breakpoint). Under it the first pill and a More menu stay in one row. */
@@ -118,6 +119,9 @@ export interface MediaStageProps {
   /** A result shows below, so the hero gives up its minimum height. */
   compact?: boolean;
   className?: string;
+  zoom?: boolean;
+  statusPill?: string;
+  chips?: { icon?: string; label: string }[];
 }
 
 /** The loop video of a stage (a tile would use preload "none"), drawn over the still. It stays hidden until it is really playing, and a failed loop leaves the still alone. */
@@ -184,7 +188,11 @@ export function MediaStage({
   ready = true,
   compact = false,
   className,
+  zoom = false,
+  statusPill,
+  chips,
 }: MediaStageProps) {
+  const [zoomPercent, setZoomPercent] = useState(100);
   const reduced = useMatches("(prefers-reduced-motion: reduce)");
   const phone = useMatches(PHONE_QUERY);
   const loading = state === "loading";
@@ -219,13 +227,15 @@ export function MediaStage({
           <div data-slot="media-stage-skeleton" className="animate-pulse motion-reduce:animate-none" />
         ) : (
           <>
-            <div data-slot="media-stage-drift">
+            <div data-slot="media-stage-drift" style={zoom ? { transform: `scale(${zoomPercent / 100})`, transformOrigin: "center" } : undefined}>
               <SafeImage src={media?.still} alt="" kind="video" loading="eager" draggable={false} data-slot="media-stage-still" style={media?.position ? { objectPosition: media.position } : undefined} className="size-full object-cover" />
             </div>
             {looping && media?.loop ? <LoopVideo src={media.loop} position={media.position} /> : null}
           </>
         )}
       </div>
+      {statusPill ? <div data-slot="media-stage-status" className="absolute left-3 top-3 flex min-h-12 items-center gap-2 rounded-full border border-border bg-card/90 px-3 text-sm text-foreground"><span aria-hidden className="size-2 rounded-full bg-primary" />{statusPill}</div> : null}
+      {zoom ? <div data-slot="media-stage-zoom" className="absolute bottom-3 right-3 flex min-h-12 items-center gap-1 rounded-full border border-border bg-card/90 px-1 text-sm text-foreground"><button type="button" aria-label={i18n._({ id: "ui.Zoom out", message: "Zoom out" })} className="min-h-12 min-w-12" onClick={() => setZoomPercent((v) => Math.max(25, v - 25))}>−</button><span className="min-w-12 text-center tabular-nums">{zoomPercent}%</span><button type="button" aria-label={i18n._({ id: "ui.Zoom in", message: "Zoom in" })} className="min-h-12 min-w-12" onClick={() => setZoomPercent((v) => Math.min(300, v + 25))}>+</button></div> : null}
       <div data-slot="media-stage-scrim" aria-hidden="true" />
       {loading ? <span className="sr-only" role="status">{i18n._({ id: "ui.Loading", message: "Loading" })}</span> : null}
       {titlePill ? <div data-slot="media-stage-title-pill">{titlePill}</div> : null}
@@ -247,6 +257,7 @@ export function MediaStage({
         </button>
       ) : null}
       <div data-slot="media-stage-content">
+        {chips?.length ? <ul data-slot="media-stage-chips" className="flex flex-wrap gap-2">{chips.map((chip, i) => { const Icon = chip.icon ? getIcon(chip.icon) : null; return <li key={i} className="flex min-h-12 items-center gap-2 rounded-full border border-border bg-card/90 px-3 text-sm">{Icon ? <Icon aria-hidden className="size-4" /> : null}{chip.label}</li>; })}</ul> : null}
         {hasTitle ? (
           <div data-slot="media-stage-heading">
             {eyebrow ? <p data-slot="media-stage-eyebrow">{eyebrow}</p> : null}

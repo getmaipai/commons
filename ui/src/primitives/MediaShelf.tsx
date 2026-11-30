@@ -52,6 +52,7 @@ interface MediaShelfProps<T> {
    * caption lines in vertical rows, with renderMeta trailing the row. */
   density?: Density;
   heading?: string;
+  count?: number;
   /** VIDEO-STUDIO-03 (K5): `eyebrow` draws the heading, and the day group labels, as a small uppercase tracked line. Default `default`. */
   headingStyle?: "default" | "eyebrow" | "section";
   /** Accessible name for the rail. Falls back to `heading`. */
@@ -73,7 +74,7 @@ interface MediaShelfProps<T> {
   /** MEDIA-POLISH-01: `card` (the default) draws the shelf inside a bordered
    * section card; `plain` is a frameless row: the heading with an optional
    * See all link, then the tiles (the media apps' and News' rows). */
-  variant?: "card" | "plain";
+  variant?: "card" | "plain" | "filmstrip";
   /** MEDIA-POLISH-01: `horizontal` (the default) is the sideways rail;
    * `vertical` stacks the tiles as rows with the caption beside the picture
    * (Up next beside a player). */
@@ -173,6 +174,7 @@ export function MediaShelf<T>({
   isSelected,
   density = "default",
   heading,
+  count,
   headingStyle = "default",
   tileSize = "default",
   bleed = false,
@@ -224,14 +226,14 @@ export function MediaShelf<T>({
   const lockTile = (shape: "fill" | "row") => <LockTile shape={shape} making={making} onUnlock={onUnlock} />;
   const { far } = useSurface();
   // A plain shelf is a section of the page with its own heading row; a card shelf is the kit Section card.
-  const Frame = variant === "plain" ? PlainShelfFrame : CardShelfFrame;
+  const Frame = variant === "plain" || variant === "filmstrip" ? PlainShelfFrame : CardShelfFrame;
   const circle = artShape === "circle";
   const tight = cardRadius === "tight";
   const soft = cardRadius === "soft";
   const proTiles = tileSize === "pro" && orientation === "horizontal" && layout === "rail";
   const artClasses = cn(
     "relative w-full overflow-hidden bg-[var(--muted)]",
-    circle ? ["aspect-square rounded-full", orientation === "vertical" ? "" : "mx-auto w-[var(--media-artist-size)] max-w-full"] : [tight ? "rounded-[var(--media-card-radius)]" : soft ? "rounded-[var(--media-soft-radius)]" : cardRadius === "card" || proTiles ? "rounded-[var(--radius-card)]" : "rounded-[var(--radius)]", proTiles ? "aspect-square" : ASPECT_CLASSES[aspect]],
+    circle ? ["aspect-square rounded-full", orientation === "vertical" ? "" : "mx-auto w-[var(--media-artist-size)] max-w-full"] : [tight ? "rounded-[var(--media-card-radius)]" : soft ? "rounded-[var(--media-soft-radius)]" : cardRadius === "card" || proTiles ? "rounded-[var(--radius-card)]" : "rounded-[var(--radius)]", variant === "filmstrip" || proTiles ? "aspect-square" : ASPECT_CLASSES[aspect]],
   );
   // The Card surface has its own radius; a tight tile clips to the same 8 px so the art and its frame agree.
   const tileClasses = cn(tight && !circle && "rounded-[var(--media-card-radius)]", soft && !circle && "rounded-[var(--media-soft-radius)]", cardRadius === "card" && !circle && "rounded-[var(--radius-card)]", proTiles && "rounded-[var(--radius-card)]", pressScale && PRESS_CLASSES);
@@ -243,7 +245,7 @@ export function MediaShelf<T>({
     ? "grid-cols-[repeat(auto-fill,minmax(var(--media-artist-size),1fr))]"
     : sizeControl && layout === "grid" ? SIZED_COLUMNS
     : density === "compact" ? "grid-cols-3 sm:grid-cols-4 lg:grid-cols-6"
-    : variant === "plain" ? "grid-cols-2 sm:grid-cols-3 xl:grid-cols-4" : cn(GRID_COLUMNS[density], "grid-cols-2");
+    : variant === "plain" || variant === "filmstrip" ? "grid-cols-2 sm:grid-cols-3 xl:grid-cols-4" : cn(GRID_COLUMNS[density], "grid-cols-2");
 
   if (items.length === 0 && !hasLocked && hideWhenEmpty) return null;
 
@@ -387,7 +389,7 @@ export function MediaShelf<T>({
           key={getKey(item)}
           aria-current={isHighlighted?.(item) ? "true" : undefined}
           {...reorder.itemProps(items.indexOf(item))}
-          className={cn(reorder.itemProps(items.indexOf(item)).className, inserted.has(getKey(item)) && "motion-list", "group/tiles relative flex flex-col gap-2", circle && "items-center text-center", layout === "grid" ? "min-w-0" : ["shrink-0 snap-start", proTiles ? "w-[156px] md:w-[176px]" : circle ? "w-[var(--media-artist-size)]" : variant === "plain" ? (density === "compact" ? PLAIN_ITEM_WIDTH_COMPACT : PLAIN_ITEM_WIDTH) : SHELF_ITEM_WIDTH[density]])}
+          className={cn(reorder.itemProps(items.indexOf(item)).className, inserted.has(getKey(item)) && "motion-list", "group/tiles relative flex flex-col gap-2", circle && "items-center text-center", layout === "grid" ? "min-w-0" : ["shrink-0 snap-start", variant === "filmstrip" ? "w-16" : proTiles ? "w-[156px] md:w-[176px]" : circle ? "w-[var(--media-artist-size)]" : variant === "plain" ? (density === "compact" ? PLAIN_ITEM_WIDTH_COMPACT : PLAIN_ITEM_WIDTH) : SHELF_ITEM_WIDTH[density]])}
         >
           <TileFrame
             onPlay={onPlay ? () => onPlay(item) : undefined}
@@ -439,7 +441,7 @@ export function MediaShelf<T>({
               <DropdownMenuContent align="end">{renderMenu(item)}</DropdownMenuContent>
             </DropdownMenu>
           </div> : null}
-          {renderCaption ? (
+          {renderCaption && variant !== "filmstrip" ? (
             // Outside the Card, not inside it: a caption is flow
             // content, which is invalid inside a button, and a caption
             // that holds its own control (a channel link, an overflow
@@ -491,8 +493,8 @@ export function MediaShelf<T>({
   }
 
   return (
-    <Frame heading={heading} headingStyle={headingStyle} seeAll={seeAll}>
-      {reorder.toggle}
+      <Frame heading={variant === "filmstrip" && heading ? `${heading} (${count ?? items.length})` : heading} headingStyle={headingStyle} seeAll={seeAll}>
+      {variant !== "filmstrip" ? reorder.toggle : null}
       {sized ? (
         <div className="flex min-w-0 flex-col gap-3" style={cardSizeStyle(sizeControl.size)} data-slot="media-shelf-sized">
           <div className="hidden justify-end px-1.5 sm:flex" data-slot="media-shelf-size-control">

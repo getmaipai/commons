@@ -52,13 +52,14 @@ interface ListDetailProps {
 interface MainAsideProps {
   main: ReactNode;
   aside: ReactNode;
+  asideFooter?: ReactNode;
   /** The aside column's accessible name ("Up next"). */
   asideLabel?: string;
   /** VIDEO-UI-03: the side the aside takes when columns fit. Default `end`; `start` puts it on the left (a control panel beside a feed).
    * Stacked, the aside stays under the main column either way. */
   asideSide?: "start" | "end";
   /** VIDEO-UI-12: the aside column's width when side by side. Default `default`, 360 px; `wide` is 420 px. Stacked, no effect. */
-  asideWidth?: "default" | "wide";
+  asideWidth?: "default" | "wide" | "control";
   /** VIDEO-UI-13: `stage` draws the main column as a recessed pane on `--surface-stage`. Default `page`: no surface. */
   mainSurface?: "page" | "stage";
 }
@@ -80,12 +81,14 @@ export function SplitView(props: SplitViewProps) {
   return <ListDetail {...props} />;
 }
 
-function MainAside({ main, aside, asideLabel, asideSide = "end", asideWidth = "default", mainSurface = "page" }: MainAsideProps) {
+function MainAside({ main, aside, asideFooter, asideLabel, asideSide = "end", asideWidth = "default", mainSurface = "page" }: MainAsideProps) {
   const start = asideSide === "start";
   const wide = asideWidth === "wide";
-  const asideWidthPx = wide ? 420 : 360;
+  const asideWidthPx = asideWidth === "control" ? 260 : wide ? 420 : 360;
   const { ref, side } = useSideBySide(asideWidthPx);
-  const columns = start
+  const columns = asideWidth === "control"
+    ? start ? "grid-cols-[minmax(220px,1fr)_minmax(0,3fr)]" : "grid-cols-[minmax(0,3fr)_minmax(220px,1fr)]"
+    : start
     ? (wide ? "grid-cols-[minmax(0,420px)_minmax(0,1fr)]" : "grid-cols-[minmax(0,360px)_minmax(0,1fr)]")
     : (wide ? "grid-cols-[minmax(0,1fr)_minmax(0,420px)]" : "grid-cols-[minmax(0,1fr)_minmax(0,360px)]");
   return (
@@ -99,8 +102,9 @@ function MainAside({ main, aside, asideLabel, asideSide = "end", asideWidth = "d
         data-aside-width={asideWidth}
       >
         <div data-surface={mainSurface === "stage" ? "stage" : undefined} className={cn("flex min-w-0 flex-col gap-4", mainSurface === "stage" && "rounded-2xl border border-border bg-[var(--surface-stage)] p-4 text-foreground sm:p-5")}>{main}</div>
-        <div role={asideLabel ? "region" : undefined} aria-label={asideLabel} className={cn("flex min-w-0 flex-col gap-4", side && start && "order-first")}>
-          {aside}
+        <div role={asideLabel ? "region" : undefined} aria-label={asideLabel} className={cn("flex min-h-0 min-w-0 flex-col gap-4", side && asideWidth === "control" && "max-h-[80vh]", side && start && "order-first")}>
+          <div tabIndex={side && asideWidth === "control" ? 0 : undefined} className={cn("flex min-h-0 min-w-0 flex-col gap-4", side && asideWidth === "control" && "flex-1 overflow-y-auto")}>{aside}</div>
+          {asideFooter ? <div className="mt-auto shrink-0 border-t border-border pt-3">{asideFooter}</div> : null}
         </div>
       </div>
     </SplitViewLayoutContext.Provider>

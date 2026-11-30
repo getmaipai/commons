@@ -690,7 +690,7 @@
             "facts": {
               "type": "string",
               "default": "facts",
-              "description": "VIDEO-KIT-01 (K2): dotted path to one plain line the server writes (\"Full HD \u00b7 5 s \u00b7 1920\u00d71088\"), drawn in the kit's facts line (monospace, muted) in every variant. A missing or empty value draws nothing. The kit never builds this text."
+              "description": "VIDEO-KIT-01 (K2): dotted path to one plain line the server writes (\"Full HD · 5 s · 1920×1088\"), drawn in the kit's facts line (monospace, muted) in every variant. A missing or empty value draws nothing. The kit never builds this text."
             }
           }
         },
@@ -1400,7 +1400,7 @@
         },
         "item_subtitle_field": {
           "type": "string",
-          "description": "A `{field}` template string (the same substitution as action.call's target/args), not a bare dotted path - lets a row's subtitle combine more than one field ('{category} \u00b7 {scope}') without a richer per-row template mechanism."
+          "description": "A `{field}` template string (the same substitution as action.call's target/args), not a bare dotted path - lets a row's subtitle combine more than one field ('{category} · {scope}') without a richer per-row template mechanism."
         },
         "item_badge_field": {
           "type": "string",
@@ -1644,10 +1644,32 @@
           "type": "string",
           "enum": [
             "card",
-            "plain"
+            "plain",
+            "filmstrip"
           ],
           "default": "card",
-          "description": "MEDIA-POLISH-01: card draws the shelf inside a bordered section card; plain draws a frameless row (a heading, the optional See all link, then the tiles), as the media apps and News do."
+          "description": "MEDIA-POLISH-01: card draws the shelf inside a bordered section card; plain draws a frameless row; filmstrip draws a captionless square thumbnail rail with the count after its heading."
+        },
+        "batch": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actions"
+          ],
+          "properties": {
+            "select_label": {
+              "type": "string",
+              "default": "Select"
+            },
+            "actions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/batch_action"
+              }
+            }
+          },
+          "description": "Select mode and batch actions, matching list.batch."
         },
         "orientation": {
           "type": "string",
@@ -1810,7 +1832,7 @@
         "row_actions": {
           "type": "array",
           "maxItems": 3,
-          "description": "Vertical rows draw row_actions as labelled pills. Rail and grid tiles open them from a \"\u22ee\" menu with words beside each icon. Actions sharing `group` appear under one submenu named by the group; ungrouped actions stay at the top level. Play is a normal menu item. Labels may contain {field} placeholders; a nonempty label_field value overrides the label. Each action receives its row, just like on_select.",
+          "description": "Vertical rows draw row_actions as labelled pills. Rail and grid tiles open them from a \"⋮\" menu with words beside each icon. Actions sharing `group` appear under one submenu named by the group; ungrouped actions stay at the top level. Play is a normal menu item. Labels may contain {field} placeholders; a nonempty label_field value overrides the label. Each action receives its row, just like on_select.",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -2389,7 +2411,11 @@
             },
             "facts": {
               "type": "string",
-              "description": "VIDEO-KIT-01: dotted path to one plain line the server writes (for example \"Full HD \u00b7 5 s \u00b7 1920\u00d71088\"). Drawn in the kit's facts line (monospace, muted) under the entry's words, or under the stage in `look: stage`; an empty or missing value draws nothing. The kit never builds this text."
+              "description": "VIDEO-KIT-01: dotted path to one plain line the server writes (for example \"Full HD · 5 s · 1920×1088\"). Drawn in the kit's facts line (monospace, muted) under the entry's words, or under the stage in `look: stage`; an empty or missing value draws nothing. The kit never builds this text."
+            },
+            "chips": {
+              "type": "string",
+              "description": "Dotted row path to metadata chips, an array of {icon,label}."
             },
             "locked": {
               "type": "string",
@@ -2590,10 +2616,19 @@
           "enum": [
             "default",
             "media",
-            "stage"
+            "stage",
+            "card"
           ],
           "default": "default",
-          "description": "VIDEO-UI-14 (item 2): `media` draws the feed picture first: the newest entry wide and the rest in a grid (two columns only while the feed's own pane gives each at least 320 px, one otherwise), the entry's tags drawn on the picture's top edge, the words shown once under it, and the player's icon row over the picture, shown on hover or keyboard focus and always on touch. A running, failed or stopped entry keeps its progress, Stop, reason and Try again visible. `stage` (VIDEO-KIT-01) draws each finished entry (status `ready` with a picture or a clip) as one big stage on the kit's MediaStage look, one per row in a single column: the picture, or the clip as a muted loop (never under reduced motion), under a scrim, with the words as a small pill at the top left and the row's actions as floating pills at the top right; the `facts` line sits under it. Every other entry (queued, generating, draft, failed, stopped) keeps the `default` layout, so its progress, Stop, reason and Try again stay as they are. `default` is the single column with the words above the player."
+          "description": "VIDEO-UI-14: media and stage are existing views; card draws one media-left information-right card per take."
+        },
+        "active_filters": {
+          "type": "boolean",
+          "description": "Draw the active filter chip and Clear filter control."
+        },
+        "view_state": {
+          "type": "string",
+          "description": "Page-state key for the stage, feed and grid view control."
         },
         "overlay_actions": {
           "type": "boolean",
@@ -3635,7 +3670,10 @@
         },
         "details_placement": {
           "type": "string",
-          "enum": ["below", "side"],
+          "enum": [
+            "below",
+            "side"
+          ],
           "description": "`side` puts the details (description, chapters, transcript) in a column beside an audio player on wide screens. Default `below`."
         },
         "skip_actions": {
@@ -4909,6 +4947,28 @@
             "stage"
           ]
         },
+        "zoom": {
+          "type": "boolean",
+          "description": "Draw zoom controls and the current percent."
+        },
+        "chips": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Dotted row path to metadata chips, an array of {icon,label}."
+        },
+        "pills_variant": {
+          "type": "string",
+          "enum": [
+            "default",
+            "icons"
+          ],
+          "default": "default"
+        },
+        "status_pill": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Dotted row path to the status label shown above the stage."
+        },
         "media": {
           "type": "object",
           "additionalProperties": false,
@@ -5209,6 +5269,15 @@
           },
           "minItems": 1
         },
+        "aside_footer": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#"
+          },
+          "description": "Optional pinned footer nodes for a control aside."
+        },
         "aside_label": {
           "type": "string",
           "minLength": 1,
@@ -5235,10 +5304,11 @@
           "type": "string",
           "enum": [
             "default",
-            "wide"
+            "wide",
+            "control"
           ],
           "default": "default",
-          "description": "VIDEO-UI-12: the aside column's width at `lg` (960 px) and up. `default` is 360 px, unchanged; `wide` is 420 px (a roomy control panel). Below `lg` the aside stacks as before."
+          "description": "VIDEO-UI-12: the aside column's width at `lg` (960 px) and up. `default` is 360 px; `wide` is 420 px; `control` is about one quarter width and scrolls independently. Below `lg` the aside stacks as before."
         },
         "main_surface": {
           "type": "string",
@@ -6178,7 +6248,7 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 120,
-              "description": "VIDEO-KIT-01 (K2): one plain line under the quality choice, in the kit's facts line (monospace, muted), for example \"Full HD \u00b7 5 s \u00b7 24 fps\". Written by the page; the kit never builds it. Absent: no line."
+              "description": "VIDEO-KIT-01 (K2): one plain line under the quality choice, in the kit's facts line (monospace, muted), for example \"Full HD · 5 s · 24 fps\". Written by the page; the kit never builds it. Absent: no line."
             },
             "default": {
               "type": "string",
@@ -6609,9 +6679,24 @@
           "additionalProperties": false,
           "description": "MEDIA-SCALE-01: a long list asks for `page_size` rows at a time and loads the next page as the person nears the end. Each row carries its position in `cursor_field`; the request sends the last row's position back as `param`, with `limit`. A page shorter than `page_size` is the end.",
           "properties": {
-            "param": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 40, "default": "after" },
-            "cursor_field": { "type": "string", "minLength": 1, "maxLength": 40, "default": "cursor" },
-            "page_size": { "type": "integer", "minimum": 10, "maximum": 200, "default": 50 }
+            "param": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "maxLength": 40,
+              "default": "after"
+            },
+            "cursor_field": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "default": "cursor"
+            },
+            "page_size": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 200,
+              "default": 50
+            }
           }
         },
         "group_field": {

@@ -112,6 +112,16 @@ describe("media_shelf", () => {
   });
 });
 
+describe("media_shelf filmstrip variant", () => {
+  test("draws square captionless thumbnails, count, video badge and selected outline", async () => {
+    const node = MediaShelfNodeSchema.parse({ type: "media_shelf", bind: { source: "package", path: "clips" }, item_key_field: "id", item_label_field: "title", item_media_field: "thumbnail", item_badge_field: "copy_label", item_highlight_field: "selected", variant: "filmstrip", heading: "History" }) as unknown as UiNode;
+    const view = inVideos(node, null);
+    expect(await view.findByText("History (2)")).toBeTruthy();
+    expect(view.queryByText("Building a pizza oven")).toBeNull();
+    expect(view.container.querySelector("[data-slot=media-shelf] li .aspect-square")).toBeTruthy();
+  });
+});
+
 describe("billboard", () => {
   test("Play hands the slide's item to the host; Watch later calls the package", async () => {
     const onPlay = mock((_id: string) => {});

@@ -14,7 +14,7 @@
 
 - Hosted browser (`StackBrowserPage`): H.264 video instead of JPEG pictures where the browser can decode it (WebCodecs) and the Stack can encode it. The page asks with `{ t: "video", on: true }`, decodes marker-led frames (`decodeBrowserStreamMessage` returns `video_frame`), draws the newest decoded frame once per display refresh, and asks for a new key frame (`{ t: "keyframe" }`) when frames are lost. JPEG stays when either side cannot do video. New `browserVideo.ts`; `StackBrowserStreamEvent` and `StackBrowserInput` gain the video kinds.
 
-## [ui-v0.5.822] - 2026-11-29
+## [ui-v0.5.827] - 2026-11-29
 
 - Audio player: no "Resuming from" line under the controls (it appeared late and shifted the page); the scrubber already shows the resumed place. The video player keeps its line.
 
@@ -4662,3 +4662,7 @@ the kit" (home/docs/design/home-pages-2026-09-20.md, HOME-UI-01).
 ## [ui-v0.5.549] - 2026-11-08
 
 - WEATHER-PRECIP-01: the Precipitation tile shows 0 for a dry day (not .00) and leaves quiet 15-minute slots blank.
+## [ui-v0.5.821] - 2026-11-29
+
+- Image and Video Create: add the requested Lucide icons, `media_shelf.variant: "filmstrip"` with square captionless tiles and count, `media_shelf.batch`, and `split_view.aside_width: "control"` with an optional pinned `aside_footer`.
+- `media_stage` accepts optional zoom, status pill and metadata chip row props; `result_feed.look: "card"` accepts optional chip metadata.

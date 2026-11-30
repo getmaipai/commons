@@ -1500,6 +1500,8 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
     return () => { alive = false; window.clearInterval(timer); document.removeEventListener("visibilitychange", onVisibility); };
   }, [isMaking, query.refetch]);
   const { dispatch, lastError, pendingConfirm } = useDispatchAction();
+  const [selectMode, setSelectMode] = useState(false);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
   const reorderWiring = useReorderWiring(node.reorder);
   // The slider's size is per shelf and per device (the card-size hook's own storage), whether or not a slider is drawn.
   const [tileSize, setTileSize] = useCardSize(`shelf:${node.bind.path}`);
@@ -1508,6 +1510,7 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
   function keyOf(row: Row): string {
     return String(readField(row, node.item_key_field));
   }
+  const exitSelectMode = () => { setSelectMode(false); setSelected(new Set()); };
   return (
     <AsyncState
       errorLayout="row"
@@ -1525,12 +1528,15 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
       onEmptyAction={node.empty_state?.action ? () => dispatch(node.empty_state!.action!) : undefined}
     >
       {(rows) => {
+        if (node.hide_when_empty && rows.length === 0) return null;
         const groupKeys = node.group_by_field ? dayGroupKeys(rows, node.group_by_field) : undefined;
         const noun = node.group_noun ?? { one: i18n._({ id: "ui.item", message: "item" }), other: i18n._({ id: "ui.items", message: "items" }) };
         const favoriteOn = (row: Row) => pressed[keyOf(row)] ?? readField(row, node.favorite!.field) === true;
         const pinned = node.pinned_field ? rows.filter((row) => readField(row, node.pinned_field!) === true).slice(0, node.pinned_max ?? 6) : [];
         const rest = pinned.length > 0 ? rows.filter((row) => !pinned.includes(row)) : rows;
         const shelf = (items: Row[], pinnedRow: boolean) => (
+          <div className="flex min-w-0 flex-col gap-2">
+          {node.batch && !pinnedRow ? (selectMode ? <BatchBar count={selected.size} onExit={exitSelectMode}>{node.batch.actions.map((batchAction, i) => <Button key={i} variant={batchAction.variant === "destructive" ? "destructive" : "secondary"} disabled={batchAction.scope === "selected" && selected.size === 0} onClick={() => { const chosen = batchAction.scope === "all" ? items : items.filter((row) => selected.has(keyOf(row))); dispatch(batchAction.action, chosen, batchAction.scope === "all" ? undefined : exitSelectMode); }}>{batchAction.label}</Button>)}</BatchBar> : <SelectModeToggle label={node.batch.select_label ?? i18n._({ id: "ui.Select", message: "Select" })} onClick={() => setSelectMode(true)} />) : null}
           <MediaShelf
             items={items}
             getKey={keyOf}
@@ -1562,6 +1568,7 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
             look={node.look}
             heading={pinnedRow ? (node.pinned_heading ?? i18n._({ id: "ui.Pinned", message: "Pinned" })) : node.heading}
             headingStyle={node.heading_style}
+            count={items.length}
             variant={pinnedRow ? "plain" : node.variant}
             orientation={pinnedRow ? "horizontal" : node.orientation}
             layout={pinnedRow ? "rail" : node.layout}
@@ -1589,8 +1596,9 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
               : undefined}
             hideWhenEmpty={node.hide_when_empty}
             seeAll={node.see_all ? { label: node.see_all.label, onSelect: () => dispatch(node.see_all!.action) } : undefined}
-            onSelect={node.on_select ? (row) => dispatch(node.on_select!, [row]) : undefined}
             getLabel={(row) => String(readField(row, node.item_label_field))}
+            isSelected={(row) => selectMode && selected.has(keyOf(row))}
+            onSelect={selectMode ? (row) => setSelected((old) => { const next = new Set(old); if (next.has(keyOf(row))) next.delete(keyOf(row)); else next.add(keyOf(row)); return next; }) : node.on_select ? (row) => dispatch(node.on_select!, [row]) : undefined}
             renderCaption={(row) => {
               const avatar = node.item_avatar_field ? localPicture(readField(row, node.item_avatar_field)) : null;
               const words = (
@@ -1618,6 +1626,7 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
               node.item_badge_field
                 ? (row) => {
                     const text = readField(row, node.item_badge_field!);
+                    if (node.variant === "filmstrip") { const VideoIcon = getIcon("film"); return text ? <span aria-label={i18n._({ id: "ui.Video", message: "Video" })} className="flex size-7 items-center justify-center rounded-full bg-card/90 text-foreground"><VideoIcon aria-hidden className="size-4" /></span> : null; }
                     if (node.item_badge_presentation === "dot") return badgeDot(text);
                     return typeof text === "string" && text !== "" ? <Badge variant="secondary">{text}</Badge> : null;
                   }
@@ -1633,6 +1642,7 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
                 : undefined
             }
           />
+          </div>
         );
         return (
         <>
@@ -2684,6 +2694,7 @@ function SplitViewNodeView({ node, state }: { node: SplitViewNode; state: Row })
       <SplitView
         main={node.main.map((child, i) => <NodeRenderer key={i} node={child} state={state} />)}
         aside={aside}
+        asideFooter={node.aside_footer?.map((child, i) => <NodeRenderer key={i} node={child} state={state} />)}
         asideLabel={node.aside_label}
         asideSide={node.aside_side}
         asideWidth={node.aside_width}

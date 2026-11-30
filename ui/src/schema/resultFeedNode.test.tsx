@@ -306,6 +306,28 @@ describe("result_feed entries", () => {
 });
 
 describe("result_feed look and filters_presentation (VIDEO-UI-14)", () => {
+  test("card look mounts a media and info card with row chips", async () => {
+    server = [queued("card", { status: "ready", src: "/card.mp4", chips: [{ icon: "film", label: "HD" }] })];
+    const node = ResultFeedNodeSchema.parse({ ...(feed as object), fields: { ...(feed as { fields: object }).fields, chips: "chips" }, look: "card" }) as unknown as UiNode;
+    const view = renderWithQueryClient(<Harness node={node} />);
+    await advance(0);
+    expect(view.container.querySelector("[data-look=card]")).toBeTruthy();
+    expect(view.getByText("HD")).toBeTruthy();
+  });
+  test("view_state switches views and Clear filter resets active toggles", async () => {
+    server = [queued("view", { status: "ready", src: "/view.mp4" })];
+    const node = ResultFeedNodeSchema.parse({ ...(feed as object), look: "card", active_filters: true, view_state: "view" }) as unknown as UiNode;
+    const view = renderWithQueryClient(<Harness node={node} />);
+    await advance(0);
+    const favorites = view.getByRole("switch", { name: "Favorites only" });
+    fireEvent.click(favorites);
+    await advance(0);
+    fireEvent.click(view.getByRole("button", { name: "Clear filter" }));
+    await advance(0);
+    expect((view.getByRole("switch", { name: "Favorites only" }) as HTMLButtonElement).getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(view.getByRole("button", { name: "stage" }));
+    expect(view.container.querySelector('[data-look="stage"]')).toBeTruthy();
+  });
   test("the schema defaults leave the node as it was, and the new values parse", () => {
     const parsed = ResultFeedNodeSchema.parse(feed);
     expect(parsed.look).toBe("default");

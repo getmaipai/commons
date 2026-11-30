@@ -444,6 +444,13 @@ describe("NodeRenderer > episode_list", () => {
 });
 
 describe("split_view phone aside sheet", () => {
+  test("control aside draws a separately pinned footer", async () => {
+    const node = { type: "split_view", main: [{ type: "empty_state", icon: "film", text: "Results" }], aside: [{ type: "empty_state", icon: "image", text: "Controls" }], aside_footer: [{ type: "empty_state", icon: "check", text: "Make" }], aside_width: "control" } as const as Parameters<typeof NodeRenderer>[0]["node"];
+    const view = renderNode(node);
+    await view.findByText("Controls");
+    expect(view.container.querySelector('[data-aside-width="control"]')).toBeTruthy();
+    expect(view.getByText("Make").closest("[class*=border-t]")).toBeTruthy();
+  });
   const phoneLayout = () => {
     const original = window.matchMedia;
     Object.defineProperty(window, "matchMedia", { configurable: true, value: (query: string) => ({ matches: query.includes("max-width"), media: query, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent() { return false; } }) });

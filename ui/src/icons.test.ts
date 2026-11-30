@@ -33,3 +33,10 @@ test("PRO-LOOK icon names resolve through the registry", () => {
     expect((iconNames as readonly string[])).toContain(name);
   }
 });
+
+test("Image and Video Create icons resolve from the kit registry", () => {
+  for (const name of ["turtle", "rabbit", "dices", "at-sign", "zoom-in", "image-plus", "upload", "share-2", "proportions", "trash-2", "images"] as const) {
+    expect(iconNames).toContain(name);
+    expect(getIcon(name)).toBe(icons[name as IconName]);
+  }
+});

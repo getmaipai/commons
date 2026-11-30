@@ -245,7 +245,8 @@ export const MediaShelfNodeSchema = z.object({
   aspect: z.enum(["wide", "square", "poster"]).default("wide"),
   look: z.enum(["default", "backdrop"]).optional(),
   // MEDIA-POLISH-01: the frameless row, the vertical (Up next) list, hiding an empty shelf and the See all link.
-  variant: z.enum(["card", "plain"]).default("card"),
+  variant: z.enum(["card", "plain", "filmstrip"]).default("card"),
+  batch: z.object({ select_label: z.string().optional(), actions: z.array(BatchActionSchema).min(1) }).strict().optional(),
   orientation: z.enum(["horizontal", "vertical"]).default("horizontal"),
   layout: z.enum(["rail", "grid"]).optional(),
   art_shape: z.enum(["default", "circle"]).optional(),
@@ -443,17 +444,18 @@ export const SplitViewNodeSchema: z.ZodType<SplitViewNode> = z.lazy(() =>
       type: z.literal("split_view"),
       main: z.array(UiNodeSchema).min(1),
       aside: z.array(UiNodeSchema).min(1),
+      aside_footer: z.array(UiNodeSchema).min(1).max(8).optional(),
       aside_label: z.string().min(1).max(60).optional(),
       aside_sheet: z.literal("phone").optional(),
       aside_side: z.enum(["start", "end"]).optional(),
-      aside_width: z.enum(["default", "wide"]).optional(),
+      aside_width: z.enum(["default", "wide", "control"]).optional(),
       main_surface: z.enum(["page", "stage"]).optional(),
     }),
   ]),
 );
 export type SplitViewNode =
   | { type: "split_view"; list: ListNode | CardGridNode; detail: DetailPaneNode }
-  | { type: "split_view"; main: UiNode[]; aside: UiNode[]; aside_label?: string; aside_sheet?: "phone"; aside_side?: "start" | "end"; aside_width?: "default" | "wide"; main_surface?: "page" | "stage" };
+  | { type: "split_view"; main: UiNode[]; aside: UiNode[]; aside_footer?: UiNode[]; aside_label?: string; aside_sheet?: "phone"; aside_side?: "start" | "end"; aside_width?: "default" | "wide" | "control"; main_surface?: "page" | "stage" };
 
 export const WidgetCardNodeSchema = z.object({
   type: z.literal("widget_card"),
@@ -838,6 +840,7 @@ export const ResultFeedNodeSchema = z.object({
       height: z.string().optional(),
       // VIDEO-KIT-01: one plain line the server writes, drawn in the kit's facts line under the words.
       facts: z.string().optional(),
+      chips: z.string().optional(),
       // ADULT-LOCK-01: a row whose `locked` path (default "locked") is true is one lock tile; `making` (default "making") adds its spinner.
       locked: z.string().optional(),
       making: z.string().optional(),
@@ -886,7 +889,9 @@ export const ResultFeedNodeSchema = z.object({
   actions_inline: z.number().int().min(1).max(8).optional(),
   // VIDEO-UI-14: the media-first feed and the one View button for the filters.
   // VIDEO-KIT-01: `stage` draws each finished entry on the kit's MediaStage look; `overlay_actions` floats the row actions on the picture.
-  look: z.enum(["default", "media", "stage"]).default("default"),
+  look: z.enum(["default", "media", "stage", "card"]).default("default"),
+  active_filters: z.boolean().optional(),
+  view_state: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40).optional(),
   overlay_actions: z.boolean().optional(),
   filters_presentation: z.enum(["inline", "popover"]).default("inline"),
   // VIDEO-STUDIO-03 (K5): the day headings and filter labels as a small uppercase tracked eyebrow.
@@ -1033,6 +1038,10 @@ const MediaStageBaseSchema = z.object({
   bind: PackageBindingSchema,
   poll_while: PollWhileFieldSchema.optional(),
   size: z.enum(["hero", "stage"]),
+  zoom: z.boolean().optional(),
+      chips: FieldPathSchema.optional(),
+  pills_variant: z.enum(["default", "icons"]).optional(),
+  status_pill: FieldPathSchema.optional(),
   media: z.object({ still: FieldPathSchema, loop: FieldPathSchema.optional(), position: FieldPathSchema.optional() }).strict(),
   description: FieldPathSchema,
   scrim: z.enum(["soft", "strong"]),

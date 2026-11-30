@@ -22,6 +22,15 @@ const root = (view: ReturnType<typeof mount>) => view.container.querySelector('[
 const drawWithHost = (change: Record<string, unknown>, host: Partial<MediaHost>) => mountBlock(node(change), { state: { film: "f1" }, host: host as MediaHost });
 
 describe("media_stage node", () => {
+  test("zoom, row status and metadata chips render as optional stage controls", async () => {
+    hub({ stage: [{ ...stage, status_text: "Ready", metadata: [{ icon: "film", label: "1024 × 1024" }] }] });
+    const view = mount({ zoom: true, status_pill: "status_text", chips: "metadata" });
+    expect(await view.findByText("Ready")).toBeTruthy();
+    expect(view.getByText("1024 × 1024")).toBeTruthy();
+    expect(view.getByText("100%")).toBeTruthy();
+    fireEvent.click(view.getByRole("button", { name: "Zoom in" }));
+    expect(view.getByText("125%")).toBeTruthy();
+  });
   test("an answered empty list keeps the composer but hides actions that need row data", async () => {
     hub({ stage: [] });
     const view = mount();

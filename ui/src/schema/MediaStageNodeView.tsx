@@ -38,6 +38,8 @@ export function MediaStageNodeView({ node, state, renderChild }: { node: MediaSt
   const description = text(node.description) ?? (loading ? i18n._({ id: "ui.Loading", message: "Loading" }) : "");
   const title = text(node.title);
   const progress = row && node.progress ? readField(row, node.progress) : undefined;
+  const chipRows = row && node.chips ? readField(row, node.chips) : undefined;
+  const chips = Array.isArray(chipRows) ? chipRows.flatMap((value) => value && typeof value === "object" && str((value as Row).label) ? [{ icon: str((value as Row).icon), label: str((value as Row).label)! }] : []) : undefined;
 
   const notice = (starts: Starts | undefined) => starts ? host?.makingNotice?.(starts) ?? undefined : undefined;
   const pills: MediaStagePill[] | undefined = row ? node.pills?.map((pill, i) => { const reason = notice(pill.starts); return { id: String(i), label: pill.label, icon: pill.icon, starts: pill.starts, states: pill.states, disabledReason: reason, disabled: Boolean(reason), onSelect: () => dispatch(pill.action, [row]) }; }) : undefined;
@@ -96,6 +98,9 @@ export function MediaStageNodeView({ node, state, renderChild }: { node: MediaSt
         subtitle={text(node.subtitle)}
         titlePill={text(node.title_pill)}
         pills={pills}
+        zoom={node.zoom}
+        statusPill={text(node.status_pill)}
+        chips={chips}
         overlay={typeof progress === "number" && Number.isFinite(progress) ? <MediaStageProgress value={progress} label={title ?? description} /> : undefined}
         errorMessage={text(node.error_message)}
         errorActions={errorActions}

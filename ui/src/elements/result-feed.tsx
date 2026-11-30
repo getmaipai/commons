@@ -41,6 +41,8 @@ export interface ResultFeedEntry {
   day?: string;
   /** VIDEO-KIT-01: one plain line the server wrote ("Full HD · 5 s · 1920×1088"), drawn in the facts line under the words (under the stage in the `stage` look). */
   facts?: string;
+  chips?: { icon?: string; label: string }[];
+  date?: string;
   player: ResultFeedPlayerProps;
 }
 
@@ -215,7 +217,7 @@ export function ResultFeed({
    * big `MediaStage`, one per row in a single column: the picture or a muted looping take under a scrim, the words as a pill at the top left,
    * the row's actions as floating pills at the top right, the `facts` line under it; every other entry keeps the default layout.
    * Default `default`: one column, the words above the player. */
-  look?: "default" | "media" | "stage";
+  look?: "default" | "media" | "stage" | "card";
   /** VIDEO-UI-14: `popover` puts the filters behind one View button (a sheet on a phone). Default `inline`. */
   filtersPresentation?: "inline" | "popover";
   /** ADULT-LOCK-01: called when the lock tile is pressed. Absent: the tile opens the page's passcode dialog (`AdultLockProvider`). */
@@ -238,9 +240,10 @@ export function ResultFeed({
   const inserted = useInsertedKeys(entries.map((entry) => entry.key));
   const media = look === "media";
   const stage = look === "stage";
+  const card = look === "card";
   const pillsOn = overlayActions ? { overlayActions: true } : {};
   return (
-    <section data-slot="result-feed" aria-label={label} className={cn("flex w-full flex-col gap-4", media && "@container")} data-look={media ? "media" : stage ? "stage" : undefined}>
+    <section data-slot="result-feed" aria-label={label} className={cn("flex w-full flex-col gap-4", (media || card) && "@container")} data-look={media ? "media" : stage ? "stage" : card ? "card" : undefined}>
       {filters.length > 0 && filtersPresentation === "popover" ? <FilterView filters={filters} headingStyle={headingStyle} /> : null}
       {filters.length > 0 && filtersPresentation !== "popover" ? (
         <div data-slot="result-feed-filters" role="group" aria-label={i18n._({ id: "ui.Filter results", message: "Filter results" })} className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -278,6 +281,16 @@ export function ResultFeed({
                       />
                       <FactsLine>{entry.facts}</FactsLine>
                     </>
+                  ) : card ? (
+                    <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-card p-3">
+                      <div className="min-w-0"><VideoPlayer {...player} {...pillsOn} size="full" caption={false} chrome="overlay" actionsReveal="hover" /></div>
+                      <div className="flex min-w-0 flex-1 flex-col gap-2">
+                        {entry.chips?.length ? <ul data-slot="result-feed-chips" className="flex flex-wrap gap-1.5">{entry.chips.map((chip, i) => <li key={i}><Badge variant="secondary">{chip.label}</Badge></li>)}</ul> : null}
+                        <p data-slot="result-feed-words" className="text-muted-foreground line-clamp-3 text-sm">{entry.words}</p>
+                        <FactsLine>{entry.facts}</FactsLine>
+                        {entry.date ? <time className="text-xs text-muted-foreground">{entry.date}</time> : null}
+                      </div>
+                    </div>
                   ) : media ? (
                     <>
                       <VideoPlayer {...player} {...pillsOn} size={first ? "xl" : "full"} caption={false} badges={picked} chrome="overlay" actionsReveal="hover" />
