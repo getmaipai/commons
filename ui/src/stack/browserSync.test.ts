@@ -89,3 +89,15 @@ describe("MediaStats", () => {
     expect(snap.lateMaxMs).toBe(40);
   });
 });
+
+describe("MediaStats interval report", () => {
+  test("a report covers the time since the last one: pictures shown a second, gaps, lateness, draw cost, and starts over after", () => {
+    const stats = new MediaStats();
+    for (let i = 0; i < 50; i += 1) { stats.videoArrived(1000 + i * 40); stats.shown(i % 10); stats.drawn(4); }
+    stats.dropped(); stats.lost(); stats.asked();
+    const first = stats.interval(5000);
+    expect(first).toMatchObject({ fps: 10, arrived: 50, dropped: 1, lost: 1, keyAsks: 1, gapP95Ms: 40, lateMaxMs: 9, drawMeanMs: 4 });
+    const second = stats.interval(5000);
+    expect(second).toMatchObject({ fps: 0, arrived: 0, dropped: 0, lost: 0, gapP95Ms: 0, drawMeanMs: 0 });
+  });
+});

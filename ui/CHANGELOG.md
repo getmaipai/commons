@@ -1,3 +1,7 @@
+## [ui-v0.5.829] - 2026-11-29
+
+- Hosted browser (`StackBrowserPage`): the page can report what it saw. `StackBrowserClient.report?(sample)` receives a `StackBrowserTelemetry` (picture rate, arrival gap, lateness against the due time, drops, losses, key frame asks, draw cost, decoder queue, canvas and pane size, pixel ratio, visibility, connection kind: numbers and short words, never an address or page content) every 5 s while pictures arrive. A host without `report` sends nothing. `MediaStats.interval()` and `drawn()` feed it.
+
 ## [ui-v0.5.828] - 2026-11-29
 
 - Hosted browser (`StackBrowserPage`): steadier picture and sound. While a key frame is awaited the page asks again every 500 ms (`KeyAsker`) instead of once; sound is scheduled `outputLatency` early so it is heard at its due time and re-aligns after a 30 ms drift (was 80); `MediaStats` counts arrival gaps, lateness against the due time, drops, losses and key frame requests and the page publishes them each second as `window.__maipaiBrowserStats`. Needs a Stack that stamps pictures and sound with real capture times (BROWSER-18).

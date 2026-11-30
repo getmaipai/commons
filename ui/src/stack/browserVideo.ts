@@ -36,7 +36,7 @@ export class VideoGate {
 /** Whether this browser can decode H.264 with WebCodecs. */
 export const videoSupported = (): boolean => typeof VideoDecoder !== "undefined" && typeof EncodedVideoChunk !== "undefined";
 
-export interface BrowserVideoPlayer { push(frame: { key: boolean; seq: number; at: number; data: Uint8Array }): void; close(): void }
+export interface BrowserVideoPlayer { push(frame: { key: boolean; seq: number; at: number; data: Uint8Array }): void; close(): void; /** Pictures waiting to be decoded. */ queued(): number; /** The codec string the decoder is configured with, or "" before the first key frame. */ codec(): string }
 
 /**
  * Decodes frames and hands the newest decoded picture to `draw` once per display refresh (older ones are closed unseen, so a slow screen never
@@ -86,6 +86,8 @@ export function createBrowserVideoPlayer(draw: (frame: VideoFrame) => void, requ
       if (decoder === null || decoder.state !== "configured") return;
       try { decoder.decode(new EncodedVideoChunk({ type: frame.key ? "key" : "delta", timestamp: Math.round(frame.at * 1000) /* µs: the Stack's capture time travels with the picture */, data: frame.data })); } catch { needKey(); }
     },
+    queued: () => decoder?.decodeQueueSize ?? 0,
+    codec: () => configured ?? "",
     close() { closed = true; if (raf !== 0) cancelAnimationFrame(raf); queue.clear(); try { decoder?.close(); } catch { /* already closed */ } },
   };
 }

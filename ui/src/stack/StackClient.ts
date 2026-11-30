@@ -139,7 +139,31 @@ export interface StackBrowserStream { send(input: StackBrowserInput): void; clos
 export interface StackBrowserProfile { name: string; bytes: number; updated_at: string; in_use: boolean }
 /** One file in a session's download quarantine. The Stack never opens it; `untrusted_content.name` is the name the site suggested. */
 export interface StackBrowserDownload { id: string; state: "downloading" | "ready" | "refused" | "failed"; bytes: number; sha256: string | null; reason: string | null; untrusted_content: { name: string } }
+/**
+ * What the hosted browser page saw in the last few seconds, numbers and short words only (never an address, a title or page content), so a choppy
+ * picture can be traced to the stage that loses time. Sent every 5 s while a session is open; a host that keeps no such record leaves `report` out.
+ */
+export interface StackBrowserTelemetry {
+  mode: "video" | "jpeg";
+  /** Pictures shown a second, and how many arrived in the interval. */
+  fps: number; arrived: number;
+  gapP95Ms: number; gapMaxMs: number;
+  /** How late pictures were drawn against their due time (negative is early). */
+  lateP95Ms: number; lateMaxMs: number;
+  dropped: number; lost: number; keyAsks: number;
+  /** Mean cost of drawing one picture to the canvas, ms. */
+  drawMeanMs: number;
+  /** Decoder state: frames waiting to be decoded, the codec, and whether it was configured for hardware decoding. */
+  decoderQueue: number; codec: string; hardwareHint: boolean;
+  visible: boolean; devicePixelRatio: number;
+  canvasWidth: number; canvasHeight: number; paneWidth: number; paneHeight: number;
+  sound: "on" | "off";
+  connection: string; downlinkMbps: number; rttMs: number;
+}
+
 export interface StackBrowserClient {
+  /** Where the page's numbers go (see `StackBrowserTelemetry`). Fire and forget; a failure is ignored. */
+  report?(sample: StackBrowserTelemetry): void;
   /** `GET /stack/v1/browser/sessions`. */
   list(): Promise<{ sessions: StackBrowserSession[] }>;
   /** `POST /stack/v1/browser/sessions` with `driver: "person"`. Refused with the Stack's own sentence when the browser is off or the limit is reached. */

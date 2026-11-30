@@ -58,14 +58,35 @@ export class MediaStats {
   private lastArrival = -1;
   private gaps: number[] = [];
   private late: number[] = [];
+  private drawMs: number[] = [];
+  private shownCount = 0;
+  private intervalGaps: number[] = [];
+  private intervalLate: number[] = [];
+  private intervalArrived = 0;
+  private intervalDropped = 0; private intervalLost = 0; private intervalAsks = 0;
   videoFrames = 0; private droppedCount = 0; private lostCount = 0; private asks = 0;
-  videoArrived(now: number): void { if (this.lastArrival >= 0) this.gaps.push(now - this.lastArrival); this.lastArrival = now; this.videoFrames += 1; if (this.gaps.length > 600) this.gaps.shift(); }
-  shown(lateMs: number): void { this.late.push(lateMs); if (this.late.length > 600) this.late.shift(); }
-  dropped(): void { this.droppedCount += 1; }
-  lost(): void { this.lostCount += 1; }
-  asked(): void { this.asks += 1; }
+  videoArrived(now: number): void { if (this.lastArrival >= 0) { this.gaps.push(now - this.lastArrival); this.intervalGaps.push(now - this.lastArrival); } this.intervalArrived += 1; this.lastArrival = now; this.videoFrames += 1; if (this.gaps.length > 600) this.gaps.shift(); }
+  shown(lateMs: number): void { this.shownCount += 1; this.intervalLate.push(lateMs); this.late.push(lateMs); if (this.late.length > 600) this.late.shift(); }
+  dropped(): void { this.droppedCount += 1; this.intervalDropped += 1; }
+  drawn(ms: number): void { this.drawMs.push(ms); }
+  lost(): void { this.lostCount += 1; this.intervalLost += 1; }
+  asked(): void { this.asks += 1; this.intervalAsks += 1; }
   snapshot(): { videoFrames: number; gapP95Ms: number; gapMaxMs: number; lateP95Ms: number; lateMaxMs: number; dropped: number; lost: number; keyAsks: number } {
     const pct = (xs: number[], q: number): number => { if (xs.length === 0) return 0; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(s.length * q))]!; };
     return { videoFrames: this.videoFrames, gapP95Ms: pct(this.gaps, 0.95), gapMaxMs: this.gaps.length ? Math.max(...this.gaps) : 0, lateP95Ms: pct(this.late, 0.95), lateMaxMs: this.late.length ? Math.max(...this.late) : 0, dropped: this.droppedCount, lost: this.lostCount, keyAsks: this.asks };
+  }
+
+  /** What happened since the last call, which covered `elapsedMs`. Starts the next interval. */
+  interval(elapsedMs: number): { fps: number; arrived: number; gapP95Ms: number; gapMaxMs: number; lateP95Ms: number; lateMaxMs: number; dropped: number; lost: number; keyAsks: number; drawMeanMs: number } {
+    const pct = (xs: number[], q: number): number => { if (xs.length === 0) return 0; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(s.length * q))]!; };
+    const out = {
+      fps: Math.round((this.shownCount / (elapsedMs / 1000)) * 10) / 10, arrived: this.intervalArrived,
+      gapP95Ms: pct(this.intervalGaps, 0.95), gapMaxMs: this.intervalGaps.length ? Math.max(...this.intervalGaps) : 0,
+      lateP95Ms: pct(this.intervalLate, 0.95), lateMaxMs: this.intervalLate.length ? Math.max(...this.intervalLate) : 0,
+      dropped: this.intervalDropped, lost: this.intervalLost, keyAsks: this.intervalAsks,
+      drawMeanMs: this.drawMs.length ? Math.round((this.drawMs.reduce((a, b) => a + b, 0) / this.drawMs.length) * 10) / 10 : 0,
+    };
+    this.shownCount = 0; this.intervalGaps = []; this.intervalLate = []; this.intervalArrived = 0; this.intervalDropped = 0; this.intervalLost = 0; this.intervalAsks = 0; this.drawMs = [];
+    return out;
   }
 }

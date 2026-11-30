@@ -101,9 +101,29 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   // One clock for sound and picture (BROWSER-17): both are shown at their capture time plus a short shared delay. Sound on needs a little more of it.
   const clock = useRef(new MediaClock(60));
   const stats = useRef(new MediaStats());
+  const lastReport = useRef(0);
   // A person (or a test) can read what the page saw: `window.__maipaiBrowserStats`, refreshed each second while a session is open.
   useEffect(() => { const timer = window.setInterval(() => { (window as unknown as { __maipaiBrowserStats?: unknown }).__maipaiBrowserStats = stats.current.snapshot(); }, 1000); return () => window.clearInterval(timer); }, []);
   const session = sessions?.[0] ?? null;
+  useEffect(() => {
+    if (!browser?.report || (session?.id ?? null) === null) return;
+    lastReport.current = Date.now();
+    const timer = window.setInterval(() => {
+      const now = Date.now(); const elapsed = now - lastReport.current; lastReport.current = now;
+      const seen = stats.current.interval(elapsed);
+      if (seen.arrived === 0 && seen.fps === 0) return; // nothing is playing: nothing to report
+      const target = canvas.current;
+      const net = (navigator as unknown as { connection?: { effectiveType?: string; downlink?: number; rtt?: number } }).connection;
+      browser.report!({
+        mode: video.current !== null ? "video" : "jpeg", ...seen,
+        decoderQueue: video.current?.queued() ?? 0, codec: video.current?.codec() ?? "", hardwareHint: video.current !== null,
+        visible: document.visibilityState === "visible", devicePixelRatio: window.devicePixelRatio,
+        canvasWidth: target?.width ?? 0, canvasHeight: target?.height ?? 0, paneWidth: Math.round(target?.clientWidth ?? 0), paneHeight: Math.round(target?.clientHeight ?? 0),
+        sound: player.current !== null ? "on" : "off", connection: net?.effectiveType ?? "", downlinkMbps: net?.downlink ?? 0, rttMs: net?.rtt ?? 0,
+      });
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [browser, session?.id]);
   const fail = (cause: unknown) => setNotice({ kind: "error", text: sentenceOf(cause, fallback()) });
 
   const refresh = useCallback(async () => { if (browser) setSessions((await browser.list()).sessions); }, [browser]);
@@ -134,8 +154,10 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     let askedVideo = false;
     const drawFrame = (frame: VideoFrame) => {
       const target = canvas.current; if (!target) return;
+      const began = performance.now();
       if (target.width !== frame.displayWidth || target.height !== frame.displayHeight) { target.width = frame.displayWidth; target.height = frame.displayHeight; }
       target.getContext("2d")?.drawImage(frame, 0, 0);
+      stats.current.drawn(performance.now() - began);
     };
     const opened = browser.openStream(sessionId, (event) => {
       setLink((now) => (now.phase === "open" ? now : { phase: "open" }));
@@ -148,6 +170,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       if (event.t === "sound") { clock.current.observe(event.at, Date.now()); player.current?.push(event.packet, event.at); return; }
       if (event.t === "audio") { if (event.state !== "on") { stopSound(); setSound(event.state === "unavailable" ? "unavailable" : "off"); } return; }
       if (event.t === "frame") {
+        stats.current.videoArrived(Date.now()); stats.current.shown(0);
         void createImageBitmap(event.jpeg).then((bitmap) => {
           const target = canvas.current; if (!target) return;
           if (target.width !== bitmap.width || target.height !== bitmap.height) { target.width = bitmap.width; target.height = bitmap.height; }
