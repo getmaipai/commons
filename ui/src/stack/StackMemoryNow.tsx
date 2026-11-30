@@ -86,7 +86,7 @@ export function StackMemoryNow({ current, engines, budgetBytes, modelName, featu
                     {s.detail ? <span className="text-muted-foreground"> · {s.detail}</span> : null}
                     {row ? <span className="text-muted-foreground"> · {stateWord(row.state)}</span> : null}
                     {compare ? (
-                      <span className={cn("text-xs", compare.over > 0 ? "text-warning" : "text-muted-foreground")} data-testid={`stack-memory-admitted-${s.id}`}>
+                      <span className={cn("text-xs", compare.over > 0 ? "font-medium text-foreground" : "text-muted-foreground")} data-testid={`stack-memory-admitted-${s.id}`}>
                         {" · "}
                         {compare.over > 0
                           ? i18n._({ id: "ui.{over} over the {admitted} it was given", message: "{over} over the {admitted} it was given", values: { over: formatBytes(compare.over), admitted: formatBytes(compare.admitted) } })
