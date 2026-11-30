@@ -1,3 +1,7 @@
+## [ui-v0.5.836] - 2026-11-30
+
+- Hosted browser viewer (BROWSER-19): one master clock (the audio context clock while sound plays), a hidden tab keeps decoding and repaints the newest picture on return, `video` restart and unavailable states handled, the JPEG path removed. Pairs with Stack's real-screen capture (one MPEG-TS stream, one clock).
+
 ## [ui-v0.5.835] - 2026-11-29
 
 - Schema `media_shelf.search` adds an optional phone-friendly search field with case-insensitive client-side filtering and a plain “Nothing matches” result. Item actions add `share_with`, `choose`, and `download` declarations and dispatch.
