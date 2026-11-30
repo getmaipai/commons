@@ -6,7 +6,7 @@ import { StackClientError } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackGatedDownload, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
   StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
-  StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackCare, StackOsUpdates, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
+  StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackHealthItem, StackCare, StackOsUpdates, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
 } from "./StackClient";
 import { seedChoicesView, seedUnused } from "./fakeStackData";
 import { createFakeConnections, createFakeEgress } from "./fakeConnections";
@@ -29,7 +29,7 @@ export interface FakeStackClient extends StackClient {
   /** Every call the page made, in order. */
   readonly calls: FakeCall[];
   /** Make the next call to `method` fail with this sentence and code. */
-  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "osUpdates.read" | "osUpdates.check" | "osUpdates.apply" | "osUpdates.reboot" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword" | "downloadToken.gated" | "downloadToken.saveToken", message: string, code?: string): void;
+  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "health.read" | "health.fix" | "health.snooze" | "osUpdates.read" | "osUpdates.check" | "osUpdates.apply" | "osUpdates.reboot" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword" | "downloadToken.gated" | "downloadToken.saveToken", message: string, code?: string): void;
   /** The current state, for assertions. */
   snapshot(): StackChoicesView;
   /** Call every subscriber, as the Stack's event feed would. */
@@ -39,6 +39,8 @@ export interface FakeStackClient extends StackClient {
   licences: NonNullable<StackClient["licences"]> & { snapshot(): StackLicences };
   /** The Stack's own version, in memory. `finish(state)` ends a running update the way the Stack would (the page reads it on its next poll). */
   osUpdates: NonNullable<StackClient["osUpdates"]> & { snapshot(): StackOsUpdates; finish(state: "done" | "failed", message?: string): void; set(patch: Partial<StackOsUpdates>): void };
+  /** The health list, in memory: `items` is what the Stack lists now (a test may push or empty it); a fix or a snooze removes the item. */
+  health: NonNullable<StackClient["health"]> & { items: StackHealthItem[] };
   care: NonNullable<StackClient["care"]> & { snapshot(): StackCare; setSensor(id: string, value: number): void };
   selfUpdate: NonNullable<StackClient["selfUpdate"]> & { snapshot(): StackSelfUpdate; finish(state: "updated" | "rolled_back" | "failed", message?: string): void; setManaged(managed: boolean): void; setChecksEnabled(on: boolean): void };
   /** The style library, for assertions. A job it starts is over on the third read of `job`. */
@@ -57,6 +59,7 @@ export interface FakeStackClient extends StackClient {
 
 import careSeed from "./fakeStackCare.json";
 import osSeed from "./fakeStackOsUpdates.json";
+import healthSeed from "./fakeStackHealth.json";
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 /** A sentence the fake Stack says. It is a sample of the Stack's own words, not kit text, so it is not translated. */
 const said = (sentence: string): string => sentence;
@@ -205,6 +208,14 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     setChecksEnabled(on: boolean) { selfState = { ...selfState, checks_enabled: on }; },
   };
 
+  const healthItems = clone(healthSeed) as StackHealthItem[];
+  const healthApi = {
+    items: healthItems,
+    async read() { await gate("health.read", []); return clone(healthItems); },
+    async fix(code: string) { await gate("health.fix", [code]); const at = healthItems.findIndex((item) => item.code === code); if (at >= 0) healthItems.splice(at, 1); return { ok: true, result: "Done." }; },
+    async snooze(code: string) { await gate("health.snooze", [code]); const at = healthItems.findIndex((item) => item.code === code); if (at >= 0) healthItems.splice(at, 1); },
+  };
+
   const MB = 1024 ** 2;
   const lora = (id: string, name: string, patch: Partial<StackLora> = {}): StackLora => ({
     id, media: "picture", name, base_model: "SDXL 1.0", classification: "all-ages", sha256: `${id}`.padEnd(64, "0"), bytes: 144 * MB, strength_default: 0.8, trigger_words: [], licence: "creativeml-openrail-m", source_url: null, added_by: "sage", added_at: "2026-11-20T10:00:00.000Z",
@@ -274,6 +285,7 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     drives: driveApi,
     licences: licenceApi,
     selfUpdate: selfUpdateApi,
+    health: healthApi,
     care: careApi,
     osUpdates: osApi,
     loras: loraApi,

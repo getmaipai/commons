@@ -14,7 +14,7 @@
       "question": "Does anything need fixing?",
       "group": "monitor",
       "tab": "monitor",
-      "kit": null
+      "kit": "StackHealthPage"
     },
     {
       "id": "resources",

@@ -29,7 +29,7 @@ describe("stack screens", () => {
   });
   test("kit pages are named where they exist", () => {
     const kit = Object.fromEntries(file.screens.map((s) => [s.id, s.kit]));
-    expect(kit).toMatchObject({ models: "StackModelsPage", styles: "StackLorasPage", drives: "StackDrives", browser: "StackBrowserPage", licences: "StackLicences", overview: null, helper: null });
+    expect(kit).toMatchObject({ models: "StackModelsPage", styles: "StackLorasPage", drives: "StackDrives", browser: "StackBrowserPage", licences: "StackLicences", health: "StackHealthPage", overview: null, helper: null });
   });
   test("every screen's tab is a tab of the Stack settings section", () => {
     const tabs = stack.tabs.map((t) => t.id);

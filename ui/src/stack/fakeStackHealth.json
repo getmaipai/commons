@@ -1,0 +1,41 @@
+[
+  {
+    "code": "care.alert.gpu-temp",
+    "severity": "critical",
+    "title": "The external graphics card is overheating",
+    "text": "It reads 93 C and the limit is 90 C.",
+    "cause": "The fan may be blocked or stopped.",
+    "since": "2026-11-30T09:00:00.000Z",
+    "fix": {
+      "label": "Open Hardware",
+      "action": "open_screen",
+      "screen": "hardware"
+    }
+  },
+  {
+    "code": "settings-restart.needed",
+    "severity": "warning",
+    "title": "A saved setting waits for a restart",
+    "text": "Restart the Stack so the new setting takes effect.",
+    "cause": "The setting was saved while the Stack was running.",
+    "since": "2026-11-30T09:30:00.000Z",
+    "fix": {
+      "label": "Restart the Stack",
+      "action": "apply_settings"
+    }
+  },
+  {
+    "code": "os-updates.available",
+    "severity": "info",
+    "title": "7 operating system updates are waiting",
+    "text": "None are security fixes.",
+    "cause": "The computer's update check found them.",
+    "since": "2026-11-29T09:00:00.000Z",
+    "snoozable": true,
+    "fix": {
+      "label": "Open Computer updates",
+      "action": "open_screen",
+      "screen": "os-updates"
+    }
+  }
+]

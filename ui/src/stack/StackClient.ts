@@ -87,6 +87,22 @@ export interface StackSelfUpdateClient {
   rollback(): Promise<StackSelfUpdate>;
 }
 
+/** NEEDS-ATTENTION-01: one open problem or note from the Stack's health list (`GET /stack/v1/health`). `info` is good to know and never counted as a problem. */
+export type StackHealthSeverity = "critical" | "error" | "warning" | "info";
+export interface StackHealthItem {
+  code: string; severity: StackHealthSeverity; title: string; text: string; cause: string; since: string; snoozable?: boolean;
+  /** The one fix: a Stack action, or `open_screen` with the id of a Stack screen (`spec/stack/screens.json`). */
+  fix?: { label: string; action: string; screen?: string };
+}
+export interface StackHealthClient {
+  /** `GET /stack/v1/health`: every open item. Changes nothing. */
+  read(): Promise<readonly StackHealthItem[]>;
+  /** `POST /stack/v1/health/{code}/fix`: run the item's one fix. The result is the Stack's own sentence. */
+  fix(code: string): Promise<{ ok: boolean; result: string }>;
+  /** `POST /stack/v1/health/{code}/snooze`: hide a snoozable item for a day. */
+  snooze(code: string): Promise<void>;
+}
+
 export type StackLoraMedia = "picture" | "video";
 export type StackLoraSite = "huggingface" | "civitai";
 export type StackLoraClass = "all-ages" | "adult-only";
@@ -338,6 +354,8 @@ export interface StackClient {
   osUpdates?: StackOsUpdatesClient;
   /** Optional: the Stack's own update card (`StackSelfUpdate`). Hosts without it draw no such screen. */
   selfUpdate?: StackSelfUpdateClient;
+  /** Optional: the needs-attention list for `StackHealthPage`. Hosts without it draw no such screen. */
+  health?: StackHealthClient;
   /** Optional style (LoRA) library for `StackLorasPage`. Hosts without it keep every other page unchanged. */
   loras?: StackLorasClient;
   /** Optional hosted browser for `StackBrowserPage`. Hosts without it keep every other page unchanged. */

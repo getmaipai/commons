@@ -1,3 +1,6 @@
+## [spec-v0.1.514] - 2026-11-30
+
+- `stack/screens.json`: the `health` screen names its kit page, `StackHealthPage`.
 ## [spec-v0.1.513] - 2026-11-30
 
 - `stack-event` `health.changed`: severity `info`, and optional `needs` and `info` counts of open items after the change.

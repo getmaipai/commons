@@ -1,3 +1,6 @@
+## [ui-v0.5.840] - 2026-11-30
+
+- New `StackHealthPage` (NEEDS-ATTENTION-01): the Stack's needs-attention list, worst first (critical, error, warning) with a severity word, the plain message, the cause and the one fix; good-to-know items sit in a quiet list; Remind me tomorrow where the Stack allows it. Takes `StackClient.health` (`read`, `fix`, `snooze`) and an `onOpenScreen` for `open_screen` fixes. `healthCounts` and `healthLine` give the one status line ("1 critical, 1 to look at"). Fake client and tests included.
 ## [ui-v0.5.839] - 2026-11-30
 
 - Hosted browser picture: a real jitter buffer. The playout delay grows to cover how late pictures and sound actually arrive (up to 700 ms, back down after 30 s of calm), pictures are shown in order one per paint and dropped only when 250 ms behind, and the page reports paint gap and delay. A 500 ms stall every 5 s now paints 30 pictures a second (was 24 with 187 dropped in 30 s).
