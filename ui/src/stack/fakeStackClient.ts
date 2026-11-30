@@ -52,6 +52,7 @@ export interface FakeStackClient extends StackClient {
   browser: NonNullable<StackClient["browser"]> & { sessions: StackBrowserSession[]; files: StackBrowserDownload[]; inputs: StackBrowserInput[]; push(event: StackBrowserStreamEvent): void; dropStream(code?: number, reason?: string): void };
 }
 
+import careSeed from "./fakeStackCare.json";
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 /** A sentence the fake Stack says. It is a sample of the Stack's own words, not kit text, so it is not translated. */
 const said = (sentence: string): string => sentence;
@@ -140,31 +141,7 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     snapshot: () => clone(licenceState),
   };
 
-  let careState: StackCare = {
-    machine: { kind: "laptop", name: "Micro-Star International Co., Ltd. GS75 Stealth 10SFS", egpu: true, summary: "Laptop with an eGPU: 1 built-in graphics card, 1 external" },
-    sampled_at: "2026-11-30T10:00:00.000Z", now: "2026-11-30T10:00:05.000Z",
-    management: { allowed: true, setting: "stack.care.management", lease_minutes: 15, helper_installed: true },
-    devices: [
-      { id: "machine", kind: "computer", name: "Micro-Star International Co., Ltd. GS75 Stealth 10SFS", detail: "laptop", parent_id: null, external: false, provider: "machine" },
-      { id: "gpu0", kind: "gpu", name: "NVIDIA GeForce RTX 2070 Super with Max-Q Design", detail: "inside the computer", parent_id: "machine", external: false, provider: "nvidia" },
-      { id: "gpu1", kind: "gpu", name: "NVIDIA GeForce RTX 3070", detail: "external, over Thunderbolt", parent_id: "machine", external: true, provider: "nvidia" },
-      { id: "msi-cpu-fan", kind: "fan", name: "Laptop CPU fan", detail: null, parent_id: "machine", external: false, provider: "msi-ec" },
-      { id: "razer-pad", kind: "fan", name: "Razer cooling pad", detail: "USB fan under the laptop", parent_id: "machine", external: true, provider: "razer-pad" },
-    ],
-    sensors: [
-      { id: "msi-ec.cpu.temp", device_id: "msi-cpu-fan", kind: "temperature", label: "CPU temperature", unit: "C", value: 41, warn_at: 85, critical_at: 95 },
-      { id: "msi-ec.cpu.fan", device_id: "msi-cpu-fan", kind: "fan_speed", label: "CPU fan", unit: "%", value: 40, warn_at: null, critical_at: null },
-      { id: "nvidia.gpu0.temp", device_id: "gpu0", kind: "temperature", label: "Temperature", unit: "C", value: 33, warn_at: 83, critical_at: 92 },
-      { id: "nvidia.gpu1.temp", device_id: "gpu1", kind: "temperature", label: "Temperature", unit: "C", value: 25, warn_at: 83, critical_at: 92 },
-      { id: "nvidia.gpu1.fan", device_id: "gpu1", kind: "fan_speed", label: "Fan", unit: "%", value: 35, warn_at: null, critical_at: null },
-    ],
-    controls: [
-      { id: "msi-ec.fan_mode", device_id: "msi-cpu-fan", label: "Fan mode", help: "How the laptop picks fan speed.", kind: "choice", options: [{ value: "auto", label: "Automatic" }, { value: "basic", label: "Basic curve" }], min: null, max: null, step: null, unit: null, value: "auto", automatic: "auto", writable: true, reason: null, held: null },
-      { id: "nvidia.gpu1.power_limit", device_id: "gpu1", label: "Power limit", help: "Caps how much power the card may draw.", kind: "number", options: [], min: 100, max: 240, step: 5, unit: "W", value: 220, automatic: 220, writable: true, reason: null, held: null },
-      { id: "razer-pad.fan", device_id: "razer-pad", label: "Pad fan", help: "Automatic follows the pad's own curve.", kind: "choice", options: [{ value: "auto", label: "Automatic curve" }, { value: "50", label: "50%" }], min: null, max: null, step: null, unit: null, value: "auto", automatic: "auto", writable: false, reason: "The root helper is not installed on this computer.", held: null },
-    ],
-    alerts: [],
-  };
+  let careState: StackCare = clone(careSeed as StackCare);
   const careApi = {
     async read() { await gate("care.read", []); return clone(careState); },
     async history(sensor: string, minutes?: number) { await gate("care.history", [sensor, minutes ?? 60]); return [{ t: "2026-11-30T09:59:40.000Z", v: 38 }, { t: "2026-11-30T09:59:50.000Z", v: 40 }, { t: "2026-11-30T10:00:00.000Z", v: 41 }]; },
@@ -181,7 +158,7 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     snapshot: () => clone(careState),
     setSensor(id: string, value: number) {
       careState = { ...careState, sensors: careState.sensors.map((x) => x.id === id ? { ...x, value } : x) };
-      careState = { ...careState, alerts: careState.sensors.filter((x) => x.value != null && x.critical_at != null && x.value >= x.critical_at).map((x) => ({ sensor_id: x.id, device_id: x.device_id, level: "critical" as const, message: `${x.label} is ${x.value} ${x.unit}, at or past its limit of ${x.critical_at} ${x.unit}.`, value: x.value!, limit: x.critical_at! })) };
+      careState = { ...careState, alerts: careState.sensors.filter((x) => x.value != null && x.critical_at != null && x.value >= x.critical_at).map((x) => ({ sensor_id: x.id, device_id: x.device_id, level: "critical" as const, message: said(`${x.label} is ${x.value} ${x.unit}, at or past its limit of ${x.critical_at} ${x.unit}.`), value: x.value!, limit: x.critical_at! })) };
     },
   };
 
