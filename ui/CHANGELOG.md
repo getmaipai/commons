@@ -1,3 +1,7 @@
+## [ui-v0.5.845] - 2026-11-30
+
+- Hosted browser address suggestions: the list is as wide as the address toolbar on a phone (it was 8 px wider).
+
 ## [ui-v0.5.844] - 2026-11-30
 
 - Hosted browser address suggestions: the highlighted row is tinted with the primary token so the arrow-key choice is visible in dark and light.

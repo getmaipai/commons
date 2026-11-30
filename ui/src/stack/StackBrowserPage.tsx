@@ -378,7 +378,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             <button type="submit" className="sr-only" disabled={session ? !ready : busy !== null || !!locked}>{i18n._({ id: "ui.Go", message: "Go" })}</button>
           </form>
           {suggestions.length > 0 && (
-            <Command shouldFilter={false} value={suggestions[chosen]?.address ?? ""} className="absolute inset-x-2 top-full z-30 h-auto rounded-b-lg border bg-popover shadow-md" onMouseDown={(event) => event.preventDefault()}>
+            <Command shouldFilter={false} value={suggestions[chosen]?.address ?? ""} className="absolute inset-x-2 top-full z-30 h-auto w-auto rounded-b-lg border bg-popover shadow-md" onMouseDown={(event) => event.preventDefault()}>
               <CommandList aria-label={i18n._({ id: "ui.Address suggestions", message: "Address suggestions" })}>
                 {suggestions.map((row) => (
                   <CommandItem key={row.address} value={row.address} onSelect={() => go(row.address)} className="gap-2 data-[selected=true]:bg-primary/20 data-[selected=true]:text-foreground">
