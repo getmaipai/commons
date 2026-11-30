@@ -117,7 +117,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       const target = canvas.current;
       const net = (navigator as unknown as { connection?: { effectiveType?: string; downlink?: number; rtt?: number } }).connection;
       browser.report!({
-        mode: "video", ...seen,
+        mode: "video", ...seen, delayMs: Math.round(clock.current.totalDelayMs),
         decoderQueue: video.current?.queued() ?? 0, codec: video.current?.codec() ?? "", hardwareHint: video.current !== null,
         visible: document.visibilityState === "visible", devicePixelRatio: window.devicePixelRatio,
         canvasWidth: target?.width ?? 0, canvasHeight: target?.height ?? 0, paneWidth: Math.round(target?.clientWidth ?? 0), paneHeight: Math.round(target?.clientHeight ?? 0),

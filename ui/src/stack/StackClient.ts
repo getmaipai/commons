@@ -152,6 +152,8 @@ export interface StackBrowserTelemetry {
   dropped: number; lost: number; keyAsks: number;
   /** Mean cost of drawing one picture to the canvas, ms. */
   drawMeanMs: number;
+  /** Gap between pictures put on the canvas (p95 and largest, ms) and the playout delay the jitter buffer holds (ms). */
+  paintGapP95Ms?: number; paintGapMaxMs?: number; delayMs?: number;
   /** Decoder state: frames waiting to be decoded, the codec, and whether it was configured for hardware decoding. */
   decoderQueue: number; codec: string; hardwareHint: boolean;
   visible: boolean; devicePixelRatio: number;

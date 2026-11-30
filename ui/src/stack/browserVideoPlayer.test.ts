@@ -64,6 +64,19 @@ describe("video player", () => {
     player.close();
   });
 
+  test("a burst of pictures all due at once is drawn one per animation frame, none dropped", () => {
+    let now = 100_000;
+    const drawn: number[] = [];
+    const stats = new MediaStats();
+    const player = createBrowserVideoPlayer((f) => drawn.push(f.timestamp), () => undefined, new MediaClock(0), stats, { now: () => now, hidden: () => false })!;
+    player.push({ key: true, seq: 0, at: 1000, data: SPS_KEY });
+    for (let i = 0; i < 6; i += 1) decoders[0]!.out(frame((1000 + i * 33) * 1000));
+    for (let i = 0; i < 6; i += 1) { expect(rafs.length).toBeGreaterThan(0); now = 100_170 + i * 16; rafs.shift()!(); }
+    expect(drawn).toEqual([0, 1, 2, 3, 4, 5].map((i) => (1000 + i * 33) * 1000));
+    expect(stats.snapshot().dropped).toBe(0);
+    player.close();
+  });
+
   test("reset closes the decoder and waits for the next key frame before decoding again", () => {
     const player = createBrowserVideoPlayer(() => undefined, () => undefined, new MediaClock(0), new MediaStats(), { now: () => 0, hidden: () => false })!;
     player.push({ key: true, seq: 0, at: 1, data: SPS_KEY });

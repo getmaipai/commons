@@ -72,7 +72,7 @@ export function createBrowserVideoPlayer(draw: (frame: VideoFrame) => void, requ
     if (hidden()) return; // nothing to paint for: the newest picture waits for the tab to come back
     const at = now();
     const frame = queue.take(at);
-    if (frame !== null) { stats.shown(at - (dues.get(frame.timestamp) ?? at)); dues.delete(frame.timestamp); try { draw(frame); } finally { frame.close(); } }
+    if (frame !== null) { stats.shown(at - (dues.get(frame.timestamp) ?? at)); stats.painted(performance.now()); dues.delete(frame.timestamp); try { draw(frame); } finally { frame.close(); } }
     if (!closed) raf = requestAnimationFrame(paint); // runs while the page is open: a picture may be waiting for its moment
   };
   const make = (codec: string): void => {

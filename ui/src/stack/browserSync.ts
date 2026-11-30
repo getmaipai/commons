@@ -32,28 +32,57 @@ export class MasterClock {
 
 export class MediaClock {
   private samples: Array<{ at: number; delta: number }> = [];
-  constructor(public delayMs = 160, private readonly windowMs = 10_000) {}
+  private extra = 0; // the jitter buffer's growth beyond the floor (`delayMs`), from how late things really arrive
+  private refreshedAt = -Infinity;
+  private calmSince = -Infinity;
+  /**
+   * `delayMs` is the floor of the playout delay. On top of it the buffer grows to cover the lateness seen in the last `lateWindowMs` (the 99th percentile
+   * plus a margin), at once when a spike comes, and shrinks again only after that much calm, so sound and picture (which share this clock) are not moved
+   * around while the link jitters. `maxMs` caps the whole delay.
+   */
+  constructor(public delayMs = 160, private readonly windowMs = 10_000, private readonly lateWindowMs = 30_000, private readonly maxMs = 700) {}
 
   /** `at` is the Stack's capture time, `localNow` this computer's time when the message arrived. */
   observe(at: number, localNow: number): void {
     this.samples.push({ at: localNow, delta: localNow - at });
-    const keepFrom = localNow - this.windowMs;
+    const keepFrom = localNow - Math.max(this.windowMs, this.lateWindowMs);
     while (this.samples.length > 0 && this.samples[0]!.at < keepFrom) this.samples.shift();
+    if (localNow - this.refreshedAt >= 250) this.refresh(localNow);
   }
 
-  private offset(): number { return this.samples.reduce((least, s) => Math.min(least, s.delta), Infinity); }
+  private offset(): number { return this.samples.reduce((least, s) => (s.at >= this.latest() - this.windowMs ? Math.min(least, s.delta) : least), Infinity); }
+  private latest(): number { return this.samples.at(-1)?.at ?? 0; }
+
+  private refresh(now: number): void {
+    this.refreshedAt = now;
+    const offset = this.offset();
+    if (!Number.isFinite(offset) || this.samples.length < 20) return;
+    const late = this.samples.map((s) => Math.max(0, s.delta - offset)).sort((a, b) => a - b);
+    const p99 = late[Math.min(late.length - 1, Math.floor(late.length * 0.99))]!;
+    const want = Math.max(0, Math.min(this.maxMs - this.delayMs, Math.ceil((p99 + 40 - this.delayMs) / 10) * 10));
+    if (want >= this.extra) { this.extra = want; this.calmSince = now; return; }
+    if (this.extra - want < 100) { this.calmSince = now; return; } // a small saving is not worth moving the sound for
+    if (now - this.calmSince >= this.lateWindowMs) { this.extra = want; this.calmSince = now; }
+  }
+
+  /** The whole playout delay now (ms). */
+  get totalDelayMs(): number { return this.delayMs + this.extra; }
 
   /** When, on this computer's clock (ms), the thing captured at `at` should be seen or heard. */
   due(at: number): number {
     const offset = this.offset();
-    return at + (Number.isFinite(offset) ? offset : 0) + this.delayMs;
+    return at + (Number.isFinite(offset) ? offset : 0) + this.delayMs + this.extra;
   }
 }
 
-/** Decoded pictures waiting for their moment: the newest one that is due is shown, older ones are dropped unseen. */
+/**
+ * Decoded pictures waiting for their moment. Every picture is shown, in order, one per paint: a burst that arrived together is played out over the next
+ * paints (a 60 Hz screen drains it twice as fast as it was captured). A picture is dropped unseen only when the playout is more than `maxLateMs` behind
+ * (the oldest ones go until it is within that), or when the queue is full.
+ */
 export class VideoQueue<T> {
   private items: Array<{ due: number; item: T }> = [];
-  constructor(private readonly drop: (item: T) => void, private readonly max = 12) {}
+  constructor(private readonly drop: (item: T) => void, private readonly max = 60, private readonly maxLateMs = 250) {}
 
   push(due: number, item: T): void {
     this.items.push({ due, item });
@@ -61,13 +90,9 @@ export class VideoQueue<T> {
   }
 
   take(now: number): T | null {
-    let last = -1;
-    for (let i = 0; i < this.items.length; i += 1) if (this.items[i]!.due <= now) last = i;
-    if (last < 0) return null;
-    for (let i = 0; i < last; i += 1) this.drop(this.items[i]!.item);
-    const shown = this.items[last]!.item;
-    this.items = this.items.slice(last + 1);
-    return shown;
+    if (this.items.length === 0 || this.items[0]!.due > now) return null;
+    while (this.items.length > 1 && now - this.items[0]!.due > this.maxLateMs && this.items[1]!.due <= now) this.drop(this.items.shift()!.item);
+    return this.items.shift()!.item;
   }
 
   clear(): void { for (const entry of this.items) this.drop(entry.item); this.items = []; }
@@ -92,6 +117,8 @@ export class MediaStats {
   private gaps: number[] = [];
   private late: number[] = [];
   private drawMs: number[] = [];
+  private lastPaint = -1;
+  private paintGaps: number[] = [];
   private shownCount = 0;
   private intervalGaps: number[] = [];
   private intervalLate: number[] = [];
@@ -100,6 +127,8 @@ export class MediaStats {
   videoFrames = 0; private droppedCount = 0; private lostCount = 0; private asks = 0;
   videoArrived(now: number): void { if (this.lastArrival >= 0) { this.gaps.push(now - this.lastArrival); this.intervalGaps.push(now - this.lastArrival); } this.intervalArrived += 1; this.lastArrival = now; this.videoFrames += 1; if (this.gaps.length > 600) this.gaps.shift(); }
   shown(lateMs: number): void { this.shownCount += 1; this.intervalLate.push(lateMs); this.late.push(lateMs); if (this.late.length > 600) this.late.shift(); }
+  /** A picture was put on the canvas at `now` (ms, the page's wall clock). */
+  painted(now: number): void { if (this.lastPaint >= 0) this.paintGaps.push(now - this.lastPaint); this.lastPaint = now; }
   dropped(): void { this.droppedCount += 1; this.intervalDropped += 1; }
   drawn(ms: number): void { this.drawMs.push(ms); }
   lost(): void { this.lostCount += 1; this.intervalLost += 1; }
@@ -110,16 +139,17 @@ export class MediaStats {
   }
 
   /** What happened since the last call, which covered `elapsedMs`. Starts the next interval. */
-  interval(elapsedMs: number): { fps: number; arrived: number; gapP95Ms: number; gapMaxMs: number; lateP95Ms: number; lateMaxMs: number; dropped: number; lost: number; keyAsks: number; drawMeanMs: number } {
+  interval(elapsedMs: number): { fps: number; arrived: number; gapP95Ms: number; gapMaxMs: number; lateP95Ms: number; lateMaxMs: number; dropped: number; lost: number; keyAsks: number; drawMeanMs: number; paintGapP95Ms: number; paintGapMaxMs: number } {
     const pct = (xs: number[], q: number): number => { if (xs.length === 0) return 0; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(s.length * q))]!; };
     const out = {
       fps: Math.round((this.shownCount / (elapsedMs / 1000)) * 10) / 10, arrived: this.intervalArrived,
       gapP95Ms: pct(this.intervalGaps, 0.95), gapMaxMs: this.intervalGaps.length ? Math.max(...this.intervalGaps) : 0,
       lateP95Ms: pct(this.intervalLate, 0.95), lateMaxMs: this.intervalLate.length ? Math.max(...this.intervalLate) : 0,
       dropped: this.intervalDropped, lost: this.intervalLost, keyAsks: this.intervalAsks,
+      paintGapP95Ms: pct(this.paintGaps, 0.95), paintGapMaxMs: this.paintGaps.length ? Math.max(...this.paintGaps) : 0,
       drawMeanMs: this.drawMs.length ? Math.round((this.drawMs.reduce((a, b) => a + b, 0) / this.drawMs.length) * 10) / 10 : 0,
     };
-    this.shownCount = 0; this.intervalGaps = []; this.intervalLate = []; this.intervalArrived = 0; this.intervalDropped = 0; this.intervalLost = 0; this.intervalAsks = 0; this.drawMs = [];
+    this.shownCount = 0; this.intervalGaps = []; this.intervalLate = []; this.intervalArrived = 0; this.intervalDropped = 0; this.intervalLost = 0; this.intervalAsks = 0; this.drawMs = []; this.paintGaps = [];
     return out;
   }
 }

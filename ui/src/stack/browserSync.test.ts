@@ -26,15 +26,17 @@ describe("MediaClock", () => {
 });
 
 describe("VideoQueue", () => {
-  test("shows the newest picture that is due and drops the older ones unseen", () => {
+  test("shows the oldest picture that is due, one per call, and none before its time", () => {
     const dropped: string[] = [];
     const queue = new VideoQueue<string>((item) => dropped.push(item));
     queue.push(100, "a"); queue.push(133, "b"); queue.push(166, "c"); queue.push(199, "d");
-    expect(queue.take(140)).toBe("b");
-    expect(dropped).toEqual(["a"]);
+    expect(queue.take(90)).toBeNull();
+    expect(queue.take(140)).toBe("a");
+    expect(queue.take(141)).toBe("b");
     expect(queue.take(150)).toBeNull(); // c is not due yet
     expect(queue.take(170)).toBe("c");
     expect(queue.take(400)).toBe("d");
+    expect(dropped).toEqual([]);
   });
   test("a backlog is capped: the oldest are dropped first", () => {
     const dropped: number[] = [];
@@ -162,5 +164,54 @@ describe("VideoQueue trimTo", () => {
     expect(dropped).toEqual([]);
     expect(q.size).toBe(1);
     expect(q.take(10)).toBe(3);
+  });
+});
+
+describe("jitter buffer (BROWSER-21)", () => {
+  test("a burst that is all due at once is shown one picture per paint, in order, and none is dropped", () => {
+    const dropped: string[] = [];
+    const queue = new VideoQueue<string>((item) => dropped.push(item));
+    for (const [i, name] of ["a", "b", "c", "d", "e"].entries()) queue.push(1000 + i * 33, name);
+    const shown = [1, 2, 3, 4, 5].map((i) => queue.take(1200 + i * 16));
+    expect(shown).toEqual(["a", "b", "c", "d", "e"]);
+    expect(dropped).toEqual([]);
+  });
+  test("far behind (more than the catch-up limit), the oldest pictures are dropped until it is within the limit", () => {
+    const dropped: string[] = [];
+    const queue = new VideoQueue<string>((item) => dropped.push(item), 60, 250);
+    for (let i = 0; i < 20; i += 1) queue.push(1000 + i * 33, String(i)); // due 1000 .. 1627
+    expect(queue.take(1700)).toBe("14"); // picture 14 was due at 1462: 238 ms late, the first one within the limit
+    expect(dropped.length).toBe(14);
+  });
+  test("a backlog of a second is kept, not cut to twelve", () => {
+    const dropped: number[] = [];
+    const queue = new VideoQueue<number>((n) => dropped.push(n));
+    for (let i = 0; i < 40; i += 1) queue.push(1000 + i * 33, i);
+    expect(dropped).toEqual([]);
+  });
+  test("the delay grows to cover a spike of lateness and stays up after it", () => {
+    const clock = new MediaClock(100);
+    for (let i = 0; i < 300; i += 1) clock.observe(i * 33, 5000 + i * 33 + (i % 3) * 10); // calm: up to 20 ms late
+    const calm = clock.due(10_000) - 10_000 - 5000;
+    expect(calm).toBeLessThan(160);
+    for (let i = 300; i < 330; i += 1) clock.observe(i * 33, 5000 + i * 33 + 500); // half a second late for a second
+    for (let i = 330; i < 600; i += 1) clock.observe(i * 33, 5000 + i * 33);
+    const after = clock.due(20_000) - 20_000 - 5000;
+    expect(after).toBeGreaterThanOrEqual(500); // a picture that is half a second late is still not late
+    expect(after).toBeLessThanOrEqual(700);
+  });
+  test("the delay never falls below the floor and is capped", () => {
+    const clock = new MediaClock(160);
+    for (let i = 0; i < 300; i += 1) clock.observe(i * 33, 5000 + i * 33 + (i % 50 === 0 ? 5000 : 0));
+    const total = clock.due(10_000) - 10_000 - 5000;
+    expect(total).toBeGreaterThanOrEqual(160);
+    expect(total).toBeLessThanOrEqual(700);
+  });
+  test("the paint rate and gap are counted", () => {
+    const stats = new MediaStats();
+    for (let i = 0; i < 60; i += 1) stats.painted(i * 33.3 + (i % 10 === 9 ? 40 : 0));
+    const out = stats.interval(2000);
+    expect(out.paintGapP95Ms).toBeGreaterThan(60);
+    expect(out.paintGapP95Ms).toBeLessThan(90);
   });
 });
