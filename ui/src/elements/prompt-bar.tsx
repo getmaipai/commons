@@ -945,7 +945,7 @@ function StyleGroup({ name, chips, locked, sheet, side, block, compact = false, 
   );
   const body = (
     <div data-slot="prompt-bar-group-body" data-size={wideCards ? "wide" : undefined} className="flex min-w-0 flex-col gap-4">
-      {chips.map((chip) => ["cards", "tiles", "models"].includes(chip.variant ?? "dropdown") ? section(chip) : <div key={chip.id} className="flex min-w-0 flex-wrap gap-2">{dropdown(chip)}</div>)}
+      {chips.map((chip) => ["cards", "tiles", "models"].includes(chip.variant ?? "dropdown") ? section(chip) : <div key={chip.id} className="flex min-w-0 flex-wrap gap-2">{dropdown({ ...chip, iconOnly: false })}</div>)}
       <Button type="button" variant="outline" width="full" onClick={() => setOpen(false)}>{i18n._({ id: "ui.Done", message: "Done" })}</Button>
     </div>
   );

@@ -62,6 +62,15 @@ describe("PromptBar placement panel", () => {
     expect(view.queryByRole("button", { name: "Fox" })).toBeNull();
   });
 
+  test("an icon-only chip inside a popover group still shows its name and value in the popover", async () => {
+    const shape = { id: "shape", label: "Shape", iconOnly: true, presentation: "popover" as const, group: "Settings", value: "square", onValueChange: () => {}, options: [{ value: "square", label: "Square" }, { value: "wide", label: "Wide" }] };
+    const view = bar("side", { chips: [shape] });
+    fireEvent.click(view.getByRole("button", { name: /Settings/ }));
+    const body = await view.findByRole("dialog");
+    expect(within(body).getByRole("combobox", { name: "Shape" }).textContent).toContain("Square");
+    expect(body.querySelector(".sr-only")).toBeNull(); // the words are drawn, not hidden
+  });
+
   test("a popover group is one trigger showing the chosen words; it opens both pickers and Escape returns focus to it", async () => {
     const picked: (string | number)[] = [];
     const view = bar("side", { chips: [{ ...look, onValueChange: (v) => picked.push(v) }, camera, length] });

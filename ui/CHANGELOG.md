@@ -1,3 +1,7 @@
+## [ui-v0.5.837] - 2026-11-30
+
+- `PromptBar` panel layout: a chip marked `icon_only` that sits inside a popover group now shows its name and value in the popover. Before, the popover held a bare icon button and looked empty.
+
 ## [ui-v0.5.836] - 2026-11-30
 
 - Hosted browser viewer (BROWSER-19): one master clock (the audio context clock while sound plays), a hidden tab keeps decoding and repaints the newest picture on return, `video` restart and unavailable states handled, the JPEG path removed. Pairs with Stack's real-screen capture (one MPEG-TS stream, one clock).
