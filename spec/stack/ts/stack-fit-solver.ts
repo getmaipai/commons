@@ -5,7 +5,7 @@ const State = z.enum(["resident", "onDemand"]);
 const Device = z.object({
   id: z.string(), name: z.string(), kind: z.enum(["internal", "external", "cpu"]),
   usable_bytes: z.number().min(0), reserve_bytes: z.number().min(0), free_bytes: z.number(),
-  segments: z.array(z.object({ feature: z.string(), label: z.string(), bytes: z.number().min(0), state: State }).strict()),
+  segments: z.array(z.object({ feature: z.string(), label: z.string(), bytes: z.number().min(0), weights_bytes: z.number().min(0).nullable(), measured: z.boolean(), state: State }).strict()),
 }).strict();
 const Plan = z.object({
   ok: z.boolean(),

@@ -84,7 +84,7 @@ export function useStackChoices(client: StackClient, options: UseStackChoicesOpt
     saveOrder: (category: StackCategoryId, order: string[], off?: string[]) => track<StackOrderResult>(`order:${category}`, () => client.setOrder(category, { order, ...(off ? { off } : {}) }), failedToSave()),
     previewRecommended: () => track<StackRecommendedResult>("recommended:preview", () => client.recommended(true), failedToSave(), false),
     hasFitPreview: typeof client.fitSolverPreview === "function",
-    previewFit: () => track<StackFitView>("fit:preview", () => client.fitSolverPreview!(), failedToRead(), false),
+    previewFit: (features?: string[]) => track<StackFitView>("fit:preview", () => client.fitSolverPreview!(features ? { features } : undefined), failedToRead(), false),
     applyRecommended: () => track<StackRecommendedResult>("recommended", () => client.recommended(false), failedToSave()),
     install: (id: string) => track<StackInstallStarted>(`install:${id}`, () => client.installModel(id), failedToSave()),
     uninstall: (id: string) => track<StackRemoved>(`uninstall:${id}`, () => client.removeModel(id), failedToSave()),

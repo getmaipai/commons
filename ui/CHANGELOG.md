@@ -1,5 +1,8 @@
 ## [ui-v0.5.857] - 2026-11-30
 
+- AI and models: a "Memory for AI" card above the features, shaped like the memory-in-use bar. One rounded bar per memory device (each graphics card, system memory), a coloured slice and a legend entry for every switched-on feature with its model and size, a hatched slice for room kept free for features that only run when asked, and "N GB free" at the end. Switching a feature on or off asks the Stack's fit solver again (preview only) and the bars move at once. A hover on a slice gives the model file, the context and working space, and whether the size was measured. A small link shows what stays if the external cards are unplugged.
+- Recommended setup sheet: the body is now the same bars, one line for each model that would change, one line for downloads and one for licences, and the two buttons. The tier cards and long lists are gone.
+- `StackClient.fitSolverPreview` takes `{ features }`; the fake client answers for any set of features.
 - The hosted browser has a full screen button next to the speaker. It puts the whole browser window full screen, sizes the hosted page to the screen and back to the pane on exit, and slides the toolbar away after three seconds without a mouse move (it returns when the pointer reaches the top edge). The button is hidden where the browser cannot do full screen. The "Click anywhere to hear sound" message is gone: sound unlocks silently on the first click or key press, and the speaker icon shows the state.
 
 ## [ui-v0.5.856] - 2026-11-30

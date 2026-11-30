@@ -321,7 +321,7 @@ describe("the recommended setup", () => {
     expect(calls(client, "recommended")).toEqual([{ method: "recommended", args: [true] }]);
     expect(sheet.textContent).toContain("Chat Standard");
     expect(sheet.textContent).toContain("Qwen3 8B becomes Qwen3 30B (3B active)");
-    expect(sheet.textContent).toContain("Downloads that would start");
+    expect(sheet.textContent).toContain("2 downloads will start");
     expect(sheet.textContent).toContain("Needs your OK first");
     expect(sheet.textContent).toContain("FLUX.1 dev");
     expect(client.snapshot().categories[0]!.tiers[1]!.chosen).toBe("qwen3-8b-q4");

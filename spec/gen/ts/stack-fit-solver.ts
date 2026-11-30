@@ -62,6 +62,30 @@ export const StackFitSolver = z
                     label: z.string(),
                     bytes: z.number().gte(0),
                     state: z.enum(["resident", "onDemand"]),
+                    /**The model file's own size when known; the rest of bytes is context and buffers.*/
+                    weights_bytes: z
+                      .union([
+                        z
+                          .number()
+                          .gte(0)
+                          .describe(
+                            "The model file's own size when known; the rest of bytes is context and buffers.",
+                          ),
+                        z
+                          .null()
+                          .describe(
+                            "The model file's own size when known; the rest of bytes is context and buffers.",
+                          ),
+                      ])
+                      .describe(
+                        "The model file's own size when known; the rest of bytes is context and buffers.",
+                      ),
+                    /**True when bytes is a measured running peak, false when estimated.*/
+                    measured: z
+                      .boolean()
+                      .describe(
+                        "True when bytes is a measured running peak, false when estimated.",
+                      ),
                   })
                   .strict(),
               ),
@@ -130,6 +154,30 @@ export const StackFitSolver = z
                     label: z.string(),
                     bytes: z.number().gte(0),
                     state: z.enum(["resident", "onDemand"]),
+                    /**The model file's own size when known; the rest of bytes is context and buffers.*/
+                    weights_bytes: z
+                      .union([
+                        z
+                          .number()
+                          .gte(0)
+                          .describe(
+                            "The model file's own size when known; the rest of bytes is context and buffers.",
+                          ),
+                        z
+                          .null()
+                          .describe(
+                            "The model file's own size when known; the rest of bytes is context and buffers.",
+                          ),
+                      ])
+                      .describe(
+                        "The model file's own size when known; the rest of bytes is context and buffers.",
+                      ),
+                    /**True when bytes is a measured running peak, false when estimated.*/
+                    measured: z
+                      .boolean()
+                      .describe(
+                        "True when bytes is a measured running peak, false when estimated.",
+                      ),
                   })
                   .strict(),
               ),

@@ -63,7 +63,9 @@
             "feature": "chat",
             "label": "Qwen3 8B",
             "bytes": 7516192768,
-            "state": "resident"
+            "state": "resident",
+            "weights_bytes": 6012954214,
+            "measured": true
           }
         ]
       },
@@ -79,7 +81,9 @@
             "feature": "pictures",
             "label": "Flux Klein",
             "bytes": 6442450944,
-            "state": "onDemand"
+            "state": "onDemand",
+            "weights_bytes": 5153960755,
+            "measured": true
           }
         ]
       }
@@ -124,7 +128,9 @@
             "feature": "chat",
             "label": "Qwen3 8B",
             "bytes": 7516192768,
-            "state": "resident"
+            "state": "resident",
+            "weights_bytes": 6012954214,
+            "measured": true
           }
         ]
       }

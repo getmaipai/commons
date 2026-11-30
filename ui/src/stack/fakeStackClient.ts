@@ -10,7 +10,7 @@ import type {
   StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackBrowserSuggestion, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackHealthItem, StackCare, StackOsUpdates, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
 } from "./StackClient";
 import { seedChoicesView, seedUnused } from "./fakeStackData";
-import { FAKE_FIT } from "./fakeStackFit";
+import { fakeFit } from "./fakeStackFit";
 import { createFakeConnections, createFakeEgress } from "./fakeConnections";
 import type { FakeConnections, FakeEgress } from "./fakeConnections";
 
@@ -426,9 +426,9 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
       return { ok: true, category: categoryId, order: [...category.order], disabled: [...category.disabled] };
     },
 
-    async fitSolverPreview(): Promise<StackFitView> {
-      await gate("fit", []);
-      return structuredClone(FAKE_FIT);
+    async fitSolverPreview(body?: { features?: string[] }): Promise<StackFitView> {
+      await gate("fit", [body?.features ?? null]);
+      return fakeFit(body?.features);
     },
 
     async recommended(dryRun: boolean): Promise<StackRecommendedResult> {

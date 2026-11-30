@@ -176,7 +176,9 @@
                     "feature",
                     "label",
                     "bytes",
-                    "state"
+                    "state",
+                    "weights_bytes",
+                    "measured"
                   ],
                   "properties": {
                     "feature": {
@@ -195,6 +197,18 @@
                         "resident",
                         "onDemand"
                       ]
+                    },
+                    "weights_bytes": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "description": "The model file's own size when known; the rest of bytes is context and buffers."
+                    },
+                    "measured": {
+                      "type": "boolean",
+                      "description": "True when bytes is a measured running peak, false when estimated."
                     }
                   }
                 }
@@ -389,7 +403,9 @@
                     "feature",
                     "label",
                     "bytes",
-                    "state"
+                    "state",
+                    "weights_bytes",
+                    "measured"
                   ],
                   "properties": {
                     "feature": {
@@ -408,6 +424,18 @@
                         "resident",
                         "onDemand"
                       ]
+                    },
+                    "weights_bytes": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "description": "The model file's own size when known; the rest of bytes is context and buffers."
+                    },
+                    "measured": {
+                      "type": "boolean",
+                      "description": "True when bytes is a measured running peak, false when estimated."
                     }
                   }
                 }

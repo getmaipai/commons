@@ -6,9 +6,10 @@ import { Button } from "@/kit/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/kit/ui/sheet";
 import { Skeleton } from "@/kit/ui/skeleton";
 import { i18n } from "@/kit/i18n";
-import type { StackChoicesView, StackFitView, StackRecommendedResult } from "./StackClient";
+import type { StackChoicesView, StackRecommendedResult } from "./StackClient";
 import { StackFitAllocation } from "./StackFitAllocation";
-import { NoticeLine, Pill } from "./StackParts";
+import { enabledFitFeatures, useFitPreview } from "./StackFitMemory";
+import { NoticeLine } from "./StackParts";
 import type { Notice } from "./StackParts";
 import { labelIndex } from "./stackLogic";
 import { gb, levelName } from "./stackWords";
@@ -29,15 +30,8 @@ export function StackRecommendedSheet({ open, state, view, onClose }: { open: bo
   const [applied, setApplied] = useState<StackRecommendedResult | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [loading, setLoading] = useState(false);
-  const { previewRecommended, previewFit, hasFitPreview } = state;
-  const [fit, setFit] = useState<StackFitView | null>(null);
-  useEffect(() => {
-    if (!open || !hasFitPreview) return;
-    let cancelled = false;
-    setFit(null);
-    void previewFit().then((outcome) => { if (!cancelled && outcome.ok) setFit(outcome.value); });
-    return () => { cancelled = true; };
-  }, [open, previewFit, hasFitPreview]);
+  const { previewRecommended } = state;
+  const fit = useFitPreview(state, enabledFitFeatures(view), open);
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
@@ -57,15 +51,6 @@ export function StackRecommendedSheet({ open, state, view, onClose }: { open: bo
   const shown = applied ?? preview;
   const nothing = shown !== null && shown.changed.length === 0 && shown.installs.length === 0;
   const busy = state.busy.has("recommended");
-  /** "on the laptop card, 6.4 of 7.2 GB" for a feature the solver placed, or "" when there is no memory picture. */
-  const placedOn = (category: string): string => {
-    const placement = fit?.full.placements.find((p) => p.feature === category);
-    const device = placement && fit?.full.devices.find((d) => d.id === placement.device_id);
-    if (!placement || !device) return "";
-    const used = device.segments.filter((s) => s.state === "resident").reduce((sum, s) => sum + s.bytes, 0) + device.reserve_bytes;
-    return i18n._({ id: "ui.on {device}, {used} of {total}", message: "on {device}, {used} of {total}", values: { device: device.name, used: gb(used), total: gb(device.usable_bytes) } });
-  };
-
   async function apply() {
     const outcome = await state.applyRecommended();
     if (outcome.ok) {
@@ -81,7 +66,7 @@ export function StackRecommendedSheet({ open, state, view, onClose }: { open: bo
       <SheetContent side={phone ? "bottom" : "right"} className="gap-0 overflow-y-auto sm:max-w-xl" aria-describedby={undefined}>
         <SheetHeader className="gap-2">
           <SheetTitle>{i18n._({ id: "ui.Recommended setup", message: "Recommended setup" })}</SheetTitle>
-          <SheetDescription>{i18n._({ id: "ui.The best model for every level that fits this computer, with features switched on or off to match. Nothing is removed. This is what would change.", message: "The best model for every level that fits this computer, with features switched on or off to match. Nothing is removed. This is what would change." })}</SheetDescription>
+          <SheetDescription>{i18n._({ id: "ui.The best model for each feature that fits this computer. Nothing is removed.", message: "The best model for each feature that fits this computer. Nothing is removed." })}</SheetDescription>
           <NoticeLine notice={notice} />
         </SheetHeader>
         <div className="flex flex-col gap-5 px-4 pb-4">
@@ -91,46 +76,19 @@ export function StackRecommendedSheet({ open, state, view, onClose }: { open: bo
               {fit && <StackFitAllocation fit={fit} featureLabel={featureOf} />}
               {nothing && <p>{i18n._({ id: "ui.Nothing would change. Your setup already matches the recommendation.", message: "Nothing would change. Your setup already matches the recommendation." })}</p>}
               {shown.changed.length > 0 && (
-                <section aria-labelledby="rec-changes" className="flex flex-col gap-2">
+                <section aria-labelledby="rec-changes" className="flex flex-col gap-1.5">
                   <h3 id="rec-changes" className="text-base font-semibold">{applied ? i18n._({ id: "ui.What changed", message: "What changed" }) : i18n._({ id: "ui.What would change", message: "What would change" })}</h3>
-                  <ul className="flex flex-col gap-1.5">
+                  <ul className="flex flex-col gap-1 text-sm">
                     {shown.changed.map((change) => {
                       const category = view.categories.find((c) => c.id === change.category);
                       const level = category && !category.tiered ? "" : ` ${levelName(change.tier)}`;
-                      return (
-                        <li key={`${change.category}:${change.tier}`} className="rounded-xl px-3 py-2 text-sm ring-1 ring-inset ring-border">
-                          <span className="font-medium">{featureOf(change.category)}{level}</span>
-                          <span className="block text-muted-foreground">{change.from ? i18n._({ id: "ui.{from} becomes {to}", message: "{from} becomes {to}", values: { from: labelOf(change.from), to: labelOf(change.to) } }) : i18n._({ id: "ui.Will use {to}", message: "Will use {to}", values: { to: labelOf(change.to) } })}{placedOn(change.category) ? ` ${placedOn(change.category)}` : ""}</span>
-                        </li>
-                      );
+                      return <li key={`${change.category}:${change.tier}`}><span className="font-medium">{featureOf(change.category)}{level}:</span> {change.from ? i18n._({ id: "ui.{from} becomes {to}", message: "{from} becomes {to}", values: { from: labelOf(change.from), to: labelOf(change.to) } }) : i18n._({ id: "ui.Will use {to}", message: "Will use {to}", values: { to: labelOf(change.to) } })}</li>;
                     })}
                   </ul>
                 </section>
               )}
-              {shown.unchanged > 0 && <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.{count, plural, one {# level stays} other {# levels stay}} as it is.", message: "{count, plural, one {# level stays} other {# levels stay}} as it is.", values: { count: shown.unchanged } })}</p>}
-              {shown.installs.length > 0 && (
-                <section aria-labelledby="rec-downloads" className="flex flex-col gap-2">
-                  <h3 id="rec-downloads" className="text-base font-semibold">{applied ? i18n._({ id: "ui.Downloads started", message: "Downloads started" }) : i18n._({ id: "ui.Downloads that would start", message: "Downloads that would start" })}</h3>
-                  <ul className="flex flex-col gap-1.5">
-                    {shown.installs.map((install) => {
-                      const size = sizeOf(view, install.model);
-                      return <li key={install.model} className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm ring-1 ring-inset ring-border"><span className="min-w-0 break-words">{labelOf(install.model)}</span>{size !== null && <Pill>{gb(size)}</Pill>}</li>;
-                    })}
-                  </ul>
-                </section>
-              )}
-              {shown.needs_licence.length > 0 && (
-                <section aria-labelledby="rec-licence" className="flex flex-col gap-1">
-                  <h3 id="rec-licence" className="text-base font-semibold">{i18n._({ id: "ui.Needs your OK first", message: "Needs your OK first" })}</h3>
-                  <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.These models come with a licence you have to accept before they can be downloaded: {models}.", message: "These models come with a licence you have to accept before they can be downloaded: {models}.", values: { models: shown.needs_licence.map((m) => m.label || labelOf(m.id)).join(", ") } })}</p>
-                </section>
-              )}
-              {shown.skipped.length > 0 && (
-                <section aria-labelledby="rec-skipped" className="flex flex-col gap-1">
-                  <h3 id="rec-skipped" className="text-base font-semibold">{i18n._({ id: "ui.Left out", message: "Left out" })}</h3>
-                  <ul className="flex flex-col gap-1 text-sm text-muted-foreground">{shown.skipped.map((s) => <li key={s.model}>{labelOf(s.model)}: {s.reason}</li>)}</ul>
-                </section>
-              )}
+              {shown.installs.length > 0 && <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.{count, plural, one {# download} other {# downloads}} {started, select, yes {started} other {will start}}, {size} in all.", message: "{count, plural, one {# download} other {# downloads}} {started, select, yes {started} other {will start}}, {size} in all.", values: { count: shown.installs.length, started: applied ? "yes" : "no", size: gb(shown.installs.reduce((n, install) => n + (sizeOf(view, install.model) ?? 0), 0)) } })}</p>}
+              {shown.needs_licence.length > 0 && <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Needs your OK first: {models}.", message: "Needs your OK first: {models}.", values: { models: shown.needs_licence.map((m) => m.label || labelOf(m.id)).join(", ") } })}</p>}
             </>
           )}
         </div>
