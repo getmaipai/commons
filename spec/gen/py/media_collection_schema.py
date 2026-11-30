@@ -20,11 +20,33 @@ class Vote(RootModel[constr(pattern=r'^person-[a-z0-9]{6,}$')]):
     root: constr(pattern=r'^person-[a-z0-9]{6,}$')
 
 
-class Item(BaseModel):
+class Items(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
     media_id: constr(pattern=r'^media-[a-z0-9]{6,}$')
+    file_id: constr(pattern=r'^file-[a-z0-9]{6,}$') | None = Field(
+        None,
+        description='IMAGE-COLLECTIONS-01. A household file (a Library picture) the entry points to instead of a media item. Image collections use it; every entry has a media_id or a file_id.',
+    )
+    added_at: AwareDatetime
+    position: conint(ge=0)
+    votes: list[constr(pattern=r'^person-[a-z0-9]{6,}$')] = []
+    added_by: constr(pattern=r'^person-[a-z0-9]{6,}$') | None = None
+    status: Literal['want', 'watching', 'completed'] | None = Field(
+        None, description='Watchlist only.'
+    )
+
+
+class Items1(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    media_id: constr(pattern=r'^media-[a-z0-9]{6,}$') | None = None
+    file_id: constr(pattern=r'^file-[a-z0-9]{6,}$') = Field(
+        ...,
+        description='IMAGE-COLLECTIONS-01. A household file (a Library picture) the entry points to instead of a media item. Image collections use it; every entry has a media_id or a file_id.',
+    )
     added_at: AwareDatetime
     position: conint(ge=0)
     votes: list[constr(pattern=r'^person-[a-z0-9]{6,}$')] = []
@@ -96,10 +118,10 @@ class MediaCollection(BaseModel):
         'family_picks',
     ]
     title: constr(min_length=1)
-    items: list[Item]
-    media_kind: Literal['music', 'video'] = Field(
+    items: list[Items | Items1]
+    media_kind: Literal['music', 'video', 'image'] = Field(
         'music',
-        description='MEDIA-PARITY-02. What a playlist holds. A record without it is a music playlist.',
+        description='MEDIA-PARITY-02. What a playlist holds. A record without it is a music playlist. IMAGE-COLLECTIONS-01: image is a named collection of Library pictures, its entries carrying file_id.',
     )
     members: list[constr(pattern=r'^person-[a-z0-9]{6,}$')] = Field(
         [],
