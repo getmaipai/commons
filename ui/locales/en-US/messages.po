@@ -117,6 +117,16 @@ msgid "ui.{count} selected"
 msgstr "{count} selected"
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:27
+msgid "ui.{count} updates waiting"
+msgstr "{count} updates waiting"
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:26
+msgid "ui.{count} updates waiting ({security} security)"
+msgstr "{count} updates waiting ({security} security)"
+
+#. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:108
 msgid "ui.{count} waiting for you"
 msgstr "{count} waiting for you"
@@ -1633,6 +1643,7 @@ msgstr "Can view"
 #: src/stack/StackMoveDialog.tsx:57
 #: src/stack/StackNetworkRoutes.tsx:69
 #: src/stack/StackNetworkRoutes.tsx:84
+#: src/stack/StackOsUpdatesPage.tsx:107
 #: src/stack/StackSelfUpdate.tsx:90
 msgid "ui.Cancel"
 msgstr "Cancel"
@@ -1801,6 +1812,7 @@ msgid "ui.Chats"
 msgstr "Chats"
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:116
 #: src/stack/StackSelfUpdate.tsx:99
 msgid "ui.Check now"
 msgstr "Check now"
@@ -1813,6 +1825,7 @@ msgstr "Check which route a call would use without sending a request."
 #. js-lingui-explicit-id
 #: src/elements/adult-lock.tsx:377
 #: src/stack/StackNetworkRoutes.tsx:199
+#: src/stack/StackOsUpdatesPage.tsx:116
 #: src/stack/StackSelfUpdate.tsx:99
 msgid "ui.Checking"
 msgstr "Checking"
@@ -2163,6 +2176,11 @@ msgid "ui.Compressor threshold, decibels"
 msgstr "Compressor threshold, decibels"
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:72
+msgid "ui.Computer updates"
+msgstr "Computer updates"
+
+#. js-lingui-explicit-id
 #: src/elements/robot-face.tsx:36
 msgid "ui.concerned"
 msgstr "concerned"
@@ -2179,6 +2197,7 @@ msgstr "Conditions"
 #: src/elements/option-list.tsx:78
 #: src/elements/tool-fallback.aui.tsx:558
 #: src/schema/ConfirmDialog.tsx:86
+#: src/stack/StackOsUpdatesPage.tsx:101
 #: src/stack/StackSelfUpdate.tsx:84
 msgid "ui.Confirm"
 msgstr "Confirm"
@@ -3952,6 +3971,16 @@ msgid "ui.Inspired by {inspiredBy}"
 msgstr "Inspired by {inspiredBy}"
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:115
+msgid "ui.Install {count} updates"
+msgstr "Install {count} updates"
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:106
+msgid "ui.Install now"
+msgstr "Install now"
+
+#. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:336
 msgid "ui.Installed apps"
 msgstr "Installed apps"
@@ -3960,6 +3989,11 @@ msgstr "Installed apps"
 #: src/stack/StackSelfUpdate.tsx:63
 msgid "ui.Installed: {version}"
 msgstr "Installed: {version}"
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:85
+msgid "ui.Installing updates. This can take several minutes and the page keeps reading."
+msgstr "Installing updates. This can take several minutes and the page keeps reading."
 
 #. js-lingui-explicit-id
 #: src/elements/project-settings.tsx:67
@@ -5497,6 +5531,11 @@ msgstr "Not available yet"
 #: src/stack/StackNetworkRoutes.tsx:30
 msgid "ui.Not checked yet"
 msgstr "Not checked yet"
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:74
+msgid "ui.Not checked yet. Press Check now to ask for the list."
+msgstr "Not checked yet. Press Check now to ask for the list."
 
 #. js-lingui-explicit-id
 #: src/stack/StackDrives.tsx:62
@@ -7215,6 +7254,26 @@ msgid "ui.Resized to {width} x {height}"
 msgstr "Resized to {width} x {height}"
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:29
+msgid "ui.restart needed"
+msgstr "restart needed"
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:79
+msgid "ui.Restart needed"
+msgstr "Restart needed"
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:106
+msgid "ui.Restart now"
+msgstr "Restart now"
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:117
+msgid "ui.Restart the computer"
+msgstr "Restart the computer"
+
+#. js-lingui-explicit-id
 #: src/elements/draft-restore.tsx:51
 #: src/stack/StackLorasPage.tsx:117
 msgid "ui.Restore"
@@ -7658,6 +7717,11 @@ msgstr "Searching the web..."
 #: src/elements/song-style.tsx:56
 msgid "ui.Seconds"
 msgstr "Seconds"
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:94
+msgid "ui.Security"
+msgstr "Security"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:64
@@ -8670,6 +8734,7 @@ msgid "ui.That could not be added. Try again."
 msgstr "That could not be added. Try again."
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:14
 #: src/stack/StackSelfUpdate.tsx:11
 msgid "ui.That could not be done. Try again."
 msgstr "That could not be done. Try again."
@@ -8787,6 +8852,16 @@ msgid "ui.The choices kept for each amount of memory. They apply if this setup m
 msgstr "The choices kept for each amount of memory. They apply if this setup moves to a bigger or smaller computer."
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:80
+msgid "ui.The computer has to restart to finish an earlier update. The Stack never restarts it by itself."
+msgstr "The computer has to restart to finish an earlier update. The Stack never restarts it by itself."
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:104
+msgid "ui.The computer restarts now and everything on it stops for a minute or two, including the Stack."
+msgstr "The computer restarts now and everything on it stops for a minute or two, including the Stack."
+
+#. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:103
 msgid "ui.The connections could not be read. Reload the page."
 msgstr "The connections could not be read. Reload the page."
@@ -8845,6 +8920,11 @@ msgstr "The list can hold {max} characters in all and this would make {total}. R
 #: src/settings/PhraseListField.tsx:43
 msgid "ui.The list holds {max} at most. Remove one to add another."
 msgstr "The list holds {max} at most. Remove one to add another."
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:75
+msgid "ui.The list was last refreshed {when}."
+msgstr "The list was last refreshed {when}."
 
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:413
@@ -8957,6 +9037,11 @@ msgid "ui.The Stack could not read this computer's hardware just now. Reload the
 msgstr "The Stack could not read this computer's hardware just now. Reload the page in a moment."
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:63
+msgid "ui.The Stack could not read this computer's updates just now. Reload the page in a moment."
+msgstr "The Stack could not read this computer's updates just now. Reload the page in a moment."
+
+#. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:53
 msgid "ui.The Stack downloads it, checks it and keeps it on the drive you choose."
 msgstr "The Stack downloads it, checks it and keeps it on the drive you choose."
@@ -9035,6 +9120,11 @@ msgstr "The two new passwords are different. Type the same one in both boxes."
 #: src/stack/StackSelfUpdate.tsx:73
 msgid "ui.The update to {version} did not start, so {installed} is running again. Nothing else changed."
 msgstr "The update to {version} did not start, so {installed} is running again. Nothing else changed."
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:86
+msgid "ui.The updates were installed."
+msgstr "The updates were installed."
 
 #. js-lingui-explicit-id
 #: src/elements/share-dialog.tsx:127
@@ -9145,6 +9235,16 @@ msgstr "This file cannot be previewed here."
 #: src/stack/StackHardwarePage.tsx:112
 msgid "ui.This host cannot read hardware."
 msgstr "This host cannot read hardware."
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:61
+msgid "ui.This host cannot read operating system updates."
+msgstr "This host cannot read operating system updates."
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:103
+msgid "ui.This installs {count} updates now. It does not restart the computer. Programs that are updated may need a restart of their own."
+msgstr "This installs {count} updates now. It does not restart the computer. Programs that are updated may need a restart of their own."
 
 #. js-lingui-explicit-id
 #: src/schema/NodeRenderer.tsx:2088
@@ -9655,6 +9755,11 @@ msgstr "Up next"
 #: src/primitives/Player.tsx:190
 msgid "ui.Up next in {seconds}"
 msgstr "Up next in {seconds}"
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:28
+msgid "ui.Up to date"
+msgstr "Up to date"
 
 #. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:1690

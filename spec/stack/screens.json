@@ -113,6 +113,14 @@
       "kit": "StackSelfUpdate"
     },
     {
+      "id": "os-updates",
+      "label": "Computer updates",
+      "question": "Does the operating system need updates?",
+      "group": "maintain",
+      "tab": "maintain",
+      "kit": "StackOsUpdatesPage"
+    },
+    {
       "id": "settings",
       "label": "Settings",
       "question": "Fine tuning. The defaults are fine for most people.",

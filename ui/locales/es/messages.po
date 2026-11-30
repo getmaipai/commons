@@ -134,6 +134,16 @@ msgid "ui.{count} selected"
 msgstr "{count} seleccionados"
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:27
+msgid "ui.{count} updates waiting"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:26
+msgid "ui.{count} updates waiting ({security} security)"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:108
 #, needs-review
 msgid "ui.{count} waiting for you"
@@ -1830,6 +1840,7 @@ msgstr "Puede ver"
 #: src/stack/StackMoveDialog.tsx:57
 #: src/stack/StackNetworkRoutes.tsx:69
 #: src/stack/StackNetworkRoutes.tsx:84
+#: src/stack/StackOsUpdatesPage.tsx:107
 #: src/stack/StackSelfUpdate.tsx:90
 #, needs-review
 msgid "ui.Cancel"
@@ -2016,6 +2027,7 @@ msgid "ui.Chats"
 msgstr "Chats"
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:116
 #: src/stack/StackSelfUpdate.tsx:99
 msgid "ui.Check now"
 msgstr ""
@@ -2028,6 +2040,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/adult-lock.tsx:377
 #: src/stack/StackNetworkRoutes.tsx:199
+#: src/stack/StackOsUpdatesPage.tsx:116
 #: src/stack/StackSelfUpdate.tsx:99
 #, needs-review
 msgid "ui.Checking"
@@ -2407,6 +2420,11 @@ msgid "ui.Compressor threshold, decibels"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:72
+msgid "ui.Computer updates"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/robot-face.tsx:36
 msgid "ui.concerned"
 msgstr ""
@@ -2424,6 +2442,7 @@ msgstr "Condiciones"
 #: src/elements/option-list.tsx:78
 #: src/elements/tool-fallback.aui.tsx:558
 #: src/schema/ConfirmDialog.tsx:86
+#: src/stack/StackOsUpdatesPage.tsx:101
 #: src/stack/StackSelfUpdate.tsx:84
 #, needs-review
 msgid "ui.Confirm"
@@ -4426,6 +4445,16 @@ msgid "ui.Inspired by {inspiredBy}"
 msgstr "Inspirado por {inspiredBy}"
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:115
+msgid "ui.Install {count} updates"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:106
+msgid "ui.Install now"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:336
 #, needs-review
 msgid "ui.Installed apps"
@@ -4434,6 +4463,11 @@ msgstr "Apps instaladas"
 #. js-lingui-explicit-id
 #: src/stack/StackSelfUpdate.tsx:63
 msgid "ui.Installed: {version}"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:85
+msgid "ui.Installing updates. This can take several minutes and the page keeps reading."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -6145,6 +6179,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackNetworkRoutes.tsx:30
 msgid "ui.Not checked yet"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:74
+msgid "ui.Not checked yet. Press Check now to ask for the list."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -8068,6 +8107,26 @@ msgid "ui.Resized to {width} x {height}"
 msgstr "Redimensionado a {width} x {height}"
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:29
+msgid "ui.restart needed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:79
+msgid "ui.Restart needed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:106
+msgid "ui.Restart now"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:117
+msgid "ui.Restart the computer"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/draft-restore.tsx:51
 #: src/stack/StackLorasPage.tsx:117
 #, needs-review
@@ -8556,6 +8615,11 @@ msgstr "Buscando en la web..."
 #, needs-review
 msgid "ui.Seconds"
 msgstr "Segundos"
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:94
+msgid "ui.Security"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:64
@@ -9696,6 +9760,7 @@ msgid "ui.That could not be added. Try again."
 msgstr "No se pudo añadir eso. Inténtalo de nuevo."
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:14
 #: src/stack/StackSelfUpdate.tsx:11
 msgid "ui.That could not be done. Try again."
 msgstr ""
@@ -9820,6 +9885,16 @@ msgid "ui.The choices kept for each amount of memory. They apply if this setup m
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:80
+msgid "ui.The computer has to restart to finish an earlier update. The Stack never restarts it by itself."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:104
+msgid "ui.The computer restarts now and everything on it stops for a minute or two, including the Stack."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:103
 msgid "ui.The connections could not be read. Reload the page."
 msgstr ""
@@ -9881,6 +9956,11 @@ msgstr "La lista admite {max} caracteres en total y esto haría {total}. Quita u
 #, needs-review
 msgid "ui.The list holds {max} at most. Remove one to add another."
 msgstr "La lista admite {max} como máximo. Quita una para añadir otra."
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:75
+msgid "ui.The list was last refreshed {when}."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:413
@@ -9999,6 +10079,11 @@ msgid "ui.The Stack could not read this computer's hardware just now. Reload the
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:63
+msgid "ui.The Stack could not read this computer's updates just now. Reload the page in a moment."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:53
 msgid "ui.The Stack downloads it, checks it and keeps it on the drive you choose."
 msgstr ""
@@ -10076,6 +10161,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackSelfUpdate.tsx:73
 msgid "ui.The update to {version} did not start, so {installed} is running again. Nothing else changed."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:86
+msgid "ui.The updates were installed."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -10198,6 +10288,16 @@ msgstr "No puedes ver una vista previa de este archivo aquí."
 #. js-lingui-explicit-id
 #: src/stack/StackHardwarePage.tsx:112
 msgid "ui.This host cannot read hardware."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:61
+msgid "ui.This host cannot read operating system updates."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:103
+msgid "ui.This installs {count} updates now. It does not restart the computer. Programs that are updated may need a restart of their own."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -10767,6 +10867,11 @@ msgstr "A continuación"
 #, needs-review
 msgid "ui.Up next in {seconds}"
 msgstr "A continuación en {seconds}"
+
+#. js-lingui-explicit-id
+#: src/stack/StackOsUpdatesPage.tsx:28
+msgid "ui.Up to date"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:1690

@@ -1,0 +1,38 @@
+{
+ "supported": true,
+ "reason": null,
+ "provider": "Ubuntu and Debian packages",
+ "checked": true,
+ "checked_at": "2026-11-30T10:00:00.000Z",
+ "list_refreshed_at": "2026-11-30T08:38:00.000Z",
+ "pending": [
+  {
+   "name": "libnss-systemd",
+   "from": "255.4-1ubuntu8.18",
+   "to": "255.4-1ubuntu8.19",
+   "security": false
+  },
+  {
+   "name": "openssl",
+   "from": "3.0.13-0ubuntu3.4",
+   "to": "3.0.13-0ubuntu3.5",
+   "security": true
+  }
+ ],
+ "security_count": 1,
+ "reboot_required": true,
+ "reboot_reasons": [
+  "linux-image-7.0.0"
+ ],
+ "can_apply": true,
+ "apply_blocked": null,
+ "apply_setting": "stack.osupdates.apply",
+ "reboot_allowed": true,
+ "run": {
+  "state": "idle",
+  "action": null,
+  "started_at": null,
+  "finished_at": null,
+  "message": null
+ }
+}

@@ -6,7 +6,7 @@ import { StackClientError } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackGatedDownload, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
   StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
-  StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackCare, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
+  StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackCare, StackOsUpdates, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
 } from "./StackClient";
 import { seedChoicesView, seedUnused } from "./fakeStackData";
 import { createFakeConnections, createFakeEgress } from "./fakeConnections";
@@ -29,7 +29,7 @@ export interface FakeStackClient extends StackClient {
   /** Every call the page made, in order. */
   readonly calls: FakeCall[];
   /** Make the next call to `method` fail with this sentence and code. */
-  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword" | "downloadToken.gated" | "downloadToken.saveToken", message: string, code?: string): void;
+  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "osUpdates.read" | "osUpdates.check" | "osUpdates.apply" | "osUpdates.reboot" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword" | "downloadToken.gated" | "downloadToken.saveToken", message: string, code?: string): void;
   /** The current state, for assertions. */
   snapshot(): StackChoicesView;
   /** Call every subscriber, as the Stack's event feed would. */
@@ -38,6 +38,7 @@ export interface FakeStackClient extends StackClient {
   /** The licence state, for assertions (`accepted`, `accepted_at`). */
   licences: NonNullable<StackClient["licences"]> & { snapshot(): StackLicences };
   /** The Stack's own version, in memory. `finish(state)` ends a running update the way the Stack would (the page reads it on its next poll). */
+  osUpdates: NonNullable<StackClient["osUpdates"]> & { snapshot(): StackOsUpdates; finish(state: "done" | "failed", message?: string): void; set(patch: Partial<StackOsUpdates>): void };
   care: NonNullable<StackClient["care"]> & { snapshot(): StackCare; setSensor(id: string, value: number): void };
   selfUpdate: NonNullable<StackClient["selfUpdate"]> & { snapshot(): StackSelfUpdate; finish(state: "updated" | "rolled_back" | "failed", message?: string): void; setManaged(managed: boolean): void; setChecksEnabled(on: boolean): void };
   /** The style library, for assertions. A job it starts is over on the third read of `job`. */
@@ -55,6 +56,7 @@ export interface FakeStackClient extends StackClient {
 }
 
 import careSeed from "./fakeStackCare.json";
+import osSeed from "./fakeStackOsUpdates.json";
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 /** A sentence the fake Stack says. It is a sample of the Stack's own words, not kit text, so it is not translated. */
 const said = (sentence: string): string => sentence;
@@ -145,6 +147,16 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
   };
 
   let careState: StackCare = clone(careSeed as StackCare);
+  let osState: StackOsUpdates = clone(osSeed as StackOsUpdates);
+  const osApi = {
+    async read() { await gate("osUpdates.read", []); return clone(osState); },
+    async check() { await gate("osUpdates.check", []); osState = { ...osState, checked: true }; return clone(osState); },
+    async apply() { await gate("osUpdates.apply", []); osState = { ...osState, can_apply: false, run: { state: "running", action: "apply", started_at: "2026-11-30T10:01:00.000Z", finished_at: null, message: null } }; return clone(osState); },
+    async reboot() { await gate("osUpdates.reboot", []); },
+    snapshot: () => clone(osState),
+    finish(state: "done" | "failed", message?: string) { osState = { ...osState, pending: state === "done" ? [] : osState.pending, security_count: state === "done" ? 0 : osState.security_count, run: { state, action: "apply", started_at: "2026-11-30T10:01:00.000Z", finished_at: "2026-11-30T10:03:00.000Z", message: message ?? null } }; },
+    set(patch: Partial<StackOsUpdates>) { osState = { ...osState, ...patch }; },
+  };
   const careApi = {
     async read() { await gate("care.read", []); return clone(careState); },
     async history(sensor: string, minutes?: number) { await gate("care.history", [sensor, minutes ?? 60]); return [{ t: "2026-11-30T09:59:40.000Z", v: 38 }, { t: "2026-11-30T09:59:50.000Z", v: 40 }, { t: "2026-11-30T10:00:00.000Z", v: 41 }]; },
@@ -263,6 +275,7 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     licences: licenceApi,
     selfUpdate: selfUpdateApi,
     care: careApi,
+    osUpdates: osApi,
     loras: loraApi,
     egress: createFakeEgress(gate),
     connections: createFakeConnections(gate),

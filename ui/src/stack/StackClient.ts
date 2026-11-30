@@ -261,6 +261,25 @@ export interface StackAccountClient {
 }
 
 
+/** OS-UPDATES-01: the computer's pending operating system updates (`/stack/v1/os-updates`). */
+export interface StackOsUpdateItem { name: string; from: string | null; to: string; security: boolean }
+export interface StackOsUpdates {
+  supported: boolean; reason: string | null; provider: string | null; checked: boolean; checked_at: string | null; list_refreshed_at: string | null;
+  pending: readonly StackOsUpdateItem[]; security_count: number; reboot_required: boolean; reboot_reasons: readonly string[];
+  can_apply: boolean; apply_blocked: string | null; apply_setting: string; reboot_allowed: boolean;
+  run: { state: "idle" | "running" | "done" | "failed"; action: "check" | "apply" | null; started_at: string | null; finished_at: string | null; message: string | null };
+}
+export interface StackOsUpdatesClient {
+  /** `GET /stack/v1/os-updates`: a local read; sends nothing. */
+  read(): Promise<StackOsUpdates>;
+  /** `POST /stack/v1/os-updates/check`: refresh the list from the network (the package manager's mirrors, or Apple). Installs nothing. */
+  check(): Promise<StackOsUpdates>;
+  /** `POST /stack/v1/os-updates/apply`: install the pending updates in the background. Never restarts the computer. */
+  apply(): Promise<StackOsUpdates>;
+  /** Optional: restart the computer (`POST /stack/v1/admin/host/reboot`). Offered only when the Stack allows it. */
+  reboot?(): Promise<void>;
+}
+
 /** HW-CARE-01: this computer's temperatures, fans and bounded controls (`/stack/v1/care`). Every provider on the Stack side fills the same three lists. */
 export interface StackCareDevice { id: string; kind: "computer" | "cpu" | "gpu" | "fan" | "disk" | "network" | "other"; name: string; detail: string | null; parent_id: string | null; external: boolean; provider: string }
 export interface StackCareSensor { id: string; device_id: string; kind: "temperature" | "fan_speed" | "power" | "load" | "state"; label: string; unit: string; value: number | null; warn_at: number | null; critical_at: number | null }
@@ -314,6 +333,8 @@ export interface StackClient {
   licences?: StackLicencesClient;
   /** Optional: temperatures, fans and bounded controls for `StackHardwarePage`. Hosts without it draw no such screen. */
   care?: StackCareClient;
+  /** Optional: operating system updates for `StackOsUpdatesPage`. Hosts without it draw no such screen. */
+  osUpdates?: StackOsUpdatesClient;
   /** Optional: the Stack's own update card (`StackSelfUpdate`). Hosts without it draw no such screen. */
   selfUpdate?: StackSelfUpdateClient;
   /** Optional style (LoRA) library for `StackLorasPage`. Hosts without it keep every other page unchanged. */

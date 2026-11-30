@@ -1,3 +1,7 @@
+## [spec-v0.1.510] - 2026-11-30
+
+- `stack/screens.json`: new screen `os-updates` (Computer updates, kit page `StackOsUpdatesPage`) after Stack version, group and tab `maintain`.
+
 ## [spec-v0.1.509] - 2026-11-30
 
 - `stack/screens.json`: new screen `hardware` (Hardware, kit page `StackHardwarePage`) after Resources, group and tab `monitor`.

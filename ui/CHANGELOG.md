@@ -1,3 +1,7 @@
+## [ui-v0.5.834] - 2026-11-30
+
+- New `StackOsUpdatesPage` (OS-UPDATES-01): pending operating system updates (with security count), restart-needed notice, Check now, Install with a confirm, and an optional confirmed Restart. Takes `StackClient.osUpdates` (`read`, `check`, `apply`, optional `reboot`). `osUpdatesLine` gives the one-line Overview summary. Fake client and tests included.
+
 ## [ui-v0.5.833] - 2026-11-30
 
 - `StackNeedsToken` (mounted by `StackModelsPage`, so the Stack admin page and Home both get it): when a download is refused because the model is gated, a dialog asks for the Hugging Face access token, with a link to where one is made, "Save and download", and a note that it stays on this computer. New optional `StackClient.downloadToken` (`gated()`, `saveToken()`); a host without it shows nothing.
