@@ -1,0 +1,14 @@
+{
+  "code": "os-updates.available",
+  "severity": "info",
+  "title": "Computer updates are available",
+  "text": "3 operating system updates are ready to install.",
+  "since": "2026-09-20T07:36:25.751Z",
+  "cause": "The computer's update service lists 3 pending updates.",
+  "snoozable": true,
+  "fix": {
+    "label": "Open Computer updates",
+    "action": "open_screen",
+    "screen": "os-updates"
+  }
+}

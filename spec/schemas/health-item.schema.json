@@ -8,18 +8,20 @@
   "required": ["code", "severity", "title", "text", "since", "cause"],
   "properties": {
     "code": { "type": "string", "pattern": "^[a-z][a-z0-9.-]*$", "description": "Stable and unique per condition, `engine.crashed.chat`, `memory-pressure-warn`." },
-    "severity": { "type": "string", "enum": ["critical", "error", "warning"] },
+    "severity": { "type": "string", "enum": ["critical", "error", "warning", "info"], "description": "`info` is good to know and never counts as a problem: no red pill, no 'needs attention'. The other three mean a person should do something." },
     "title": { "type": "string", "minLength": 1 },
     "text": { "type": "string", "minLength": 1 },
     "since": { "type": "string", "format": "date-time" },
     "cause": { "type": "string", "minLength": 1 },
+    "snoozable": { "type": "boolean", "description": "True when POST /stack/v1/health/{code}/snooze hides the item for a while; it comes back by itself if the condition is still there." },
     "fix": {
       "type": "object",
       "additionalProperties": false,
       "required": ["label", "action"],
       "properties": {
         "label": { "type": "string", "minLength": 1 },
-        "action": { "type": "string", "enum": ["restart_engine", "free_memory", "retry_download", "rollback_update", "reinstall_engine", "reinstall_model"] }
+        "action": { "type": "string", "enum": ["restart_engine", "free_memory", "retry_download", "rollback_update", "reinstall_engine", "reinstall_model", "open_screen"] },
+        "screen": { "type": "string", "minLength": 1, "description": "For `open_screen`: the id of the Stack screen (stack/screens.json) that holds the real fix; the page opens it instead of calling the fix route." }
       }
     }
   }

@@ -1,16 +1,17 @@
 // Hand-written Zod mirror of ../schemas/health-item.schema.json.
 import { z } from "zod";
 
-export const HealthFixAction = z.enum(["restart_engine", "free_memory", "retry_download", "rollback_update", "reinstall_engine", "reinstall_model"]);
+export const HealthFixAction = z.enum(["restart_engine", "free_memory", "retry_download", "rollback_update", "reinstall_engine", "reinstall_model", "open_screen"]);
 export type HealthFixAction = z.infer<typeof HealthFixAction>;
 
 export const HealthItem = z.object({
   code: z.string().regex(/^[a-z][a-z0-9.-]*$/),
-  severity: z.enum(["critical", "error", "warning"]),
+  severity: z.enum(["critical", "error", "warning", "info"]),
   title: z.string().min(1),
   text: z.string().min(1),
   since: z.string().datetime({ offset: true }),
   cause: z.string().min(1),
-  fix: z.object({ label: z.string().min(1), action: HealthFixAction }).strict().optional(),
+  snoozable: z.boolean().optional(),
+  fix: z.object({ label: z.string().min(1), action: HealthFixAction, screen: z.string().min(1).optional() }).strict().optional(),
 }).strict();
 export type HealthItem = z.infer<typeof HealthItem>;

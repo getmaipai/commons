@@ -1,3 +1,7 @@
+## [spec-v0.1.512] - 2026-11-30
+
+- `health-item`: severity `info` (good to know, never counted as a problem), fix action `open_screen` with a `screen` id, and optional `snoozable`.
+
 ## [spec-v0.1.511] - 2026-11-29
 
 - `ui/schema.json` accepts optional `media_shelf.search` and the `share_with`, `choose`, and `download` item actions.
