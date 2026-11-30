@@ -213,7 +213,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   useEffect(() => {
     const ask = browser?.suggest;
     const text = address.trim();
-    if (!ask || sessionId === null || !editing || !typedByPerson.current || text === "") { setSuggestions([]); setChosen(-1); return; }
+    if (!ask || !editing || !typedByPerson.current || text === "") { setSuggestions([]); setChosen(-1); return; }
     let alive = true;
     const timer = window.setTimeout(() => { void ask.call(browser, sessionId, text).then((r) => { if (alive) { setSuggestions(r.suggestions.slice(0, 8)); setChosen(-1); } }).catch(() => { if (alive) setSuggestions([]); }); }, 120);
     return () => { alive = false; window.clearTimeout(timer); };

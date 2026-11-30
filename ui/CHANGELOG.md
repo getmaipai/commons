@@ -1,3 +1,7 @@
+## [ui-v0.5.847] - 2026-11-30
+
+- Hosted browser address suggestions also work on a blank new tab, before any session exists (`StackBrowserClient.suggest` takes a null session id and lists common sites). They only appeared once a page was open.
+
 ## [ui-v0.5.846] - 2026-11-30
 
 - Studio node and `TrackStudio`: `layout: "workspace"` draws one editor screen (a compact bar with Back, Undo, Redo and an Export menu; the preview; a right panel of tool tiles and the property tabs; the timeline docked below with the transport). `on_back` sets the Back icon. Default stays the stacked page.

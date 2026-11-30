@@ -189,8 +189,8 @@ export interface StackBrowserClient {
   /** `GET` the connections (routes and the default). A host that cannot list them leaves this out and the page shows no connection button. */
   connections?(): Promise<StackBrowserConnections>;
   create(body: { id: string; egress?: string; allow_hosts?: string[]; deny_hosts?: string[]; downloads?: boolean; profile?: string }): Promise<StackBrowserSession>;
-  /** `GET /stack/v1/browser/sessions/{id}/suggest?q=`: addresses that complete what is typed (visited pages first, then common sites). A host without it shows a plain address bar. */
-  suggest?(id: string, text: string): Promise<{ suggestions: StackBrowserSuggestion[] }>;
+  /** `GET /stack/v1/browser/sessions/{id}/suggest?q=`: addresses that complete what is typed (visited pages first, then common sites). `id` is null on a blank new tab with no session yet: `GET .../sessions/suggest?q=`, common sites only. A host without it shows a plain address bar. */
+  suggest?(id: string | null, text: string): Promise<{ suggestions: StackBrowserSuggestion[] }>;
   /** Saved sign-ins and forgetting one. A host that has no profiles leaves these out and the page shows no sign-in field. */
   profiles?(): Promise<{ profiles: StackBrowserProfile[] }>;
   deleteProfile?(name: string): Promise<void>;

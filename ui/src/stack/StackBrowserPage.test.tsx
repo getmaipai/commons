@@ -400,6 +400,19 @@ describe("Browser page address suggestions", () => {
     expect(screen.queryAllByRole("option")).toHaveLength(0);
   });
 
+  test("on a blank new tab, with no session yet, typing still lists sites and picking one opens it", async () => {
+    const client = createFakeStackClient();
+    const asked: Array<string | null> = [];
+    (client.browser as { suggest?: unknown }).suggest = async (id: string | null, text: string) => { asked.push(id); return { suggestions: [{ address: "https://www.youtube.com/", title: "YouTube", kind: "site" as const }].filter((r) => r.address.includes(text)) }; };
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    const input = (await screen.findByLabelText("Address")) as HTMLInputElement;
+    await act(async () => { fireEvent.focus(input); fireEvent.change(input, { target: { value: "you" } }); });
+    expect(await screen.findByRole("option", { name: /youtube\.com/ })).toBeTruthy();
+    expect(asked).toEqual([null]);
+    await click(screen.getByRole("option", { name: /youtube\.com/ }));
+    await waitFor(() => expect(client.calls.some((call) => call.method === "browser.create")).toBe(true));
+  });
+
   test("a host without suggestions, or a Stack that fails to answer, leaves the plain address bar", async () => {
     const client = createFakeStackClient();
     client.browser.sessions.push({ id: "s1", state: "ready", controller: "person", confirm: "none", resting_hosts: [], address: "about:blank", held: null });
