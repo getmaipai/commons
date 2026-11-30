@@ -3,16 +3,18 @@
 // Sync with the picture: pictures are drawn on arrival, so sound is held back by a small fixed lead (`LEAD_SECONDS`) that also absorbs jitter,
 // and a backlog or an underrun restarts from the lead instead of drifting.
 import type { StackBrowserStreamEvent } from "./StackClient";
+import { VIDEO_HEADER_BYTES, VIDEO_MARKER } from "./browserVideo";
 
 export const AUDIO_MARKER = 0x41;
 export const LEAD_SECONDS = 0.12;
 const MAX_BACKLOG_SECONDS = 0.5;
 
-/** One viewer-socket message as an event: text is JSON, a marker-led binary message is sound, any other binary message is a picture. */
+/** One viewer-socket message as an event: text is JSON, a marker-led binary message is sound or video, any other binary message is a picture. */
 export function decodeBrowserStreamMessage(data: string | ArrayBuffer): StackBrowserStreamEvent | null {
   if (typeof data === "string") { try { return JSON.parse(data) as StackBrowserStreamEvent; } catch { return null; } }
   const bytes = new Uint8Array(data);
   if (bytes.length > 9 && bytes[0] === AUDIO_MARKER) return { t: "sound", at: new DataView(data).getFloat64(1), packet: bytes.slice(9) };
+  if (bytes.length > VIDEO_HEADER_BYTES && bytes[0] === VIDEO_MARKER) { const view = new DataView(data); return { t: "video_frame", key: (bytes[1]! & 1) === 1, seq: view.getUint32(2), at: view.getFloat64(6), data: bytes.slice(VIDEO_HEADER_BYTES) }; }
   return { t: "frame", jpeg: new Blob([data], { type: "image/jpeg" }) };
 }
 

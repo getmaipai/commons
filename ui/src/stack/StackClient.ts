@@ -97,7 +97,10 @@ export type StackBrowserStreamEvent =
   | { t: "frame"; jpeg: Blob }
   /** Sound (BROWSER-14, a newer Stack): `state` answers a switch; `sound` is one 20 ms Opus packet with the Stack's capture time in ms. Clients build these with `decodeBrowserStreamMessage`. */
   | { t: "audio"; state: "on" | "off" | "unavailable" }
-  | { t: "sound"; at: number; packet: Uint8Array };
+  | { t: "sound"; at: number; packet: Uint8Array }
+  /** Video (BROWSER-16, a newer Stack): `state` answers a switch (`unavailable` keeps JPEG); `video_frame` is one H.264 access unit. */
+  | { t: "video"; state: "on" | "off" | "unavailable" }
+  | { t: "video_frame"; key: boolean; seq: number; at: number; data: Uint8Array };
 /** What a person's pointer and keys send back, in page pixels. */
 export type StackBrowserInput =
   | { t: "pointer"; type: "move" | "down" | "up" | "wheel"; x: number; y: number; button?: "left" | "right" | "middle"; dy?: number }
@@ -108,7 +111,10 @@ export type StackBrowserInput =
   | { t: "back" | "forward" | "reload" | "stop" }
   | { t: "resize"; width: number; height: number; scale?: number }
   /** Sound on or off for this viewer. The Stack captures audio only while it is on. */
-  | { t: "audio"; on: boolean };
+  | { t: "audio"; on: boolean }
+  /** H.264 video instead of JPEG pictures, for a viewer that can decode it; and a request for a new key frame after lost frames. */
+  | { t: "video"; on: boolean }
+  | { t: "keyframe" };
 export interface StackBrowserStream { send(input: StackBrowserInput): void; close(): void }
 /** A saved sign-in (`GET /stack/v1/browser/sessions/profiles`): a name and a size, never the state itself. */
 export interface StackBrowserProfile { name: string; bytes: number; updated_at: string; in_use: boolean }

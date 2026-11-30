@@ -13,6 +13,7 @@ import { sentenceOf } from "./StackClient";
 import { Checkbox } from "@/kit/ui/checkbox";
 import type { StackBrowserConnections, StackBrowserDownload, StackBrowserProfile, StackBrowserSession, StackBrowserStream, StackClient } from "./StackClient";
 import { NoticeLine, Pill } from "./StackParts";
+import { createBrowserVideoPlayer, videoSupported, type BrowserVideoPlayer } from "./browserVideo";
 import { audioSupported, createBrowserAudioPlayer, type BrowserAudioPlayer } from "./browserAudio";
 import type { Notice } from "./StackParts";
 
@@ -94,6 +95,8 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const [sound, setSound] = useState<"off" | "on" | "unavailable">("off");
   const player = useRef<BrowserAudioPlayer | null>(null);
   const stopSound = () => { player.current?.close(); player.current = null; };
+  // BROWSER-16: H.264 video when this browser can decode it and the Stack can encode it; otherwise JPEG pictures as before.
+  const video = useRef<BrowserVideoPlayer | null>(null);
   const session = sessions?.[0] ?? null;
   const fail = (cause: unknown) => setNotice({ kind: "error", text: sentenceOf(cause, fallback()) });
 
@@ -122,8 +125,20 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     if (!browser || sessionId === null) return;
     setLink({ phase: "connecting" });
     stopSound(); setSound("off");
+    let askedVideo = false;
+    const drawFrame = (frame: VideoFrame) => {
+      const target = canvas.current; if (!target) return;
+      if (target.width !== frame.displayWidth || target.height !== frame.displayHeight) { target.width = frame.displayWidth; target.height = frame.displayHeight; }
+      target.getContext("2d")?.drawImage(frame, 0, 0);
+    };
     const opened = browser.openStream(sessionId, (event) => {
       setLink((now) => (now.phase === "open" ? now : { phase: "open" }));
+      if (!askedVideo) { // the first message means the socket is open
+        askedVideo = true;
+        if (videoSupported()) { video.current = createBrowserVideoPlayer(drawFrame, () => stream.current?.send({ t: "keyframe" })); if (video.current) stream.current?.send({ t: "video", on: true }); }
+      }
+      if (event.t === "video_frame") { video.current?.push(event); return; }
+      if (event.t === "video") { if (event.state === "unavailable") { video.current?.close(); video.current = null; } return; }
       if (event.t === "sound") { player.current?.push(event.packet); return; }
       if (event.t === "audio") { if (event.state !== "on") { stopSound(); setSound(event.state === "unavailable" ? "unavailable" : "off"); } return; }
       if (event.t === "frame") {
@@ -143,7 +158,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       }
     }, (why) => { setLive(null); setLink({ phase: "closed", reason: why?.reason?.trim() || "" }); });
     stream.current = opened;
-    return () => { opened.close(); stream.current = null; stopSound(); };
+    return () => { opened.close(); stream.current = null; stopSound(); video.current?.close(); video.current = null; };
   }, [browser, sessionId, startAddress, attempt]);
 
   // The address bar follows the page until the person starts typing in it.

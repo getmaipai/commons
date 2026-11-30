@@ -1,3 +1,7 @@
+## [ui-v0.5.823] - 2026-11-29
+
+- Hosted browser (`StackBrowserPage`): H.264 video instead of JPEG pictures where the browser can decode it (WebCodecs) and the Stack can encode it. The page asks with `{ t: "video", on: true }`, decodes marker-led frames (`decodeBrowserStreamMessage` returns `video_frame`), draws the newest decoded frame once per display refresh, and asks for a new key frame (`{ t: "keyframe" }`) when frames are lost. JPEG stays when either side cannot do video. New `browserVideo.ts`; `StackBrowserStreamEvent` and `StackBrowserInput` gain the video kinds.
+
 ## [ui-v0.5.822] - 2026-11-29
 
 - Audio player: no "Resuming from" line under the controls (it appeared late and shifted the page); the scrubber already shows the resumed place. The video player keeps its line.
