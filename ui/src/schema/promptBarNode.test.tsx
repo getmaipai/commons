@@ -233,6 +233,57 @@ function drawWith(n: UiNode, state: Record<string, unknown>, host: MediaHost | n
 }
 
 describe("prompt_bar node, VIDEO-UI-03", () => {
+  test("panel layout and the new panel control props parse and mount", () => {
+    const panel = {
+      ...panelNode,
+      layout: "panel",
+      reset: true,
+      shortcut: "mod+enter",
+      status: { state: "ready", text: "Ready" },
+      menu: [{ label: "Save template", icon: "settings-2", action: { navigate: { to: "templates" } } }],
+      chips: [
+        { state: "shape", label: "Shape", variant: "tiles", options: [{ value: "square", label: "Square", icon: "square" }] },
+        { state: "duration", label: "Duration", trigger: "row", row_span: "half", options: [{ value: 5, label: "5 s" }] },
+        { state: "steps", label: "Steps", kind: "slider", min: 1, max: 30, step: 1, options: [{ value: 10, label: "10" }] },
+      ],
+      fields: [{ state: "seed", label: "Seed", kind: "number", randomize: true }],
+      references: [{ state: "images", label: "Images", kind: "picture", placement: "grid", max: 8, mention: "@Image {n}", switch_group: ["References", "Frames"], save_action: { navigate: { to: "cast" } } }],
+    };
+    expect(() => PageNodeSchema.parse({ type: "page", id: "panel", title: "Panel", body: [panel] })).not.toThrow();
+    stubMatchMedia({ "(min-width: 960px)": true });
+    stubContainerWidth(1100);
+    const split = { type: "split_view", aside_side: "start", main: [{ type: "empty_state", icon: "film", text: "Feed" }], aside: [panel] } as unknown as UiNode;
+    const { view } = drawWith(split, { prompt: "A fox" });
+    expect(view.container.querySelector('[data-layout="panel"]')).toBeTruthy();
+    expect(view.getByRole("button", { name: "Reset" })).toBeTruthy();
+    expect(view.getByRole("button", { name: "Square" })).toBeTruthy();
+    expect(view.getByRole("slider", { name: "Steps" })).toBeTruthy();
+  });
+
+  test("panel layout docks on phones and the sheet keeps status and footer actions available", () => {
+    stubMatchMedia({ "(min-width: 960px)": false });
+    stubContainerWidth(390);
+    const phoneNode = { ...(panelNode as object), layout: "panel", reset: true, status: { state: "ready", text: "Ready" }, menu: [{ label: "Save template", action: { navigate: { to: "templates" } } }] } as unknown as UiNode;
+    const split = { type: "split_view", aside_side: "start", main: [{ type: "empty_state", icon: "film", text: "Feed" }], aside: [phoneNode] } as unknown as UiNode;
+    const { view } = drawWith(split, { prompt: "A fox" });
+    expect(view.container.querySelector('[data-mode="dock"]')).toBeTruthy();
+    fireEvent.click(view.getByRole("button", { name: "Options" }));
+    expect(view.getByText("Ready")).toBeTruthy();
+    expect(view.getByRole("button", { name: "Reset" })).toBeTruthy();
+    expect(view.getByRole("button", { name: "More options" })).toBeTruthy();
+  });
+
+  test("bound model choices show loading then a labeled empty state", async () => {
+    const modelNode = {
+      type: "prompt_bar", label: "Describe", layout: "panel",
+      chips: [{ state: "model", label: "Model", variant: "models", options_bind: { source: "package", path: "makers", params: {} }, options: [{ value: "fallback", label: "Fallback" }] }],
+      submit: { call: { target: "/api/plugins/videos/make" } },
+    } as unknown as UiNode;
+    const { view } = drawWith(modelNode, { prompt: "A fox" });
+    expect(view.getByText("Loading choices")).toBeTruthy();
+    await view.findByText("No makers yet. Ask an admin to add one.");
+  });
+
   test("the new props parse and a panel bar outside a split_view draws as the inline bar", () => {
     expect(() => PageNodeSchema.parse({ type: "page", id: "x", title: "X", body: [panelNode] })).not.toThrow();
     const { view } = drawWith(panelNode, {});

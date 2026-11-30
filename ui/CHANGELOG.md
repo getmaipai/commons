@@ -1,3 +1,7 @@
+## [ui-v0.5.821] - 2026-11-29
+
+- `prompt_bar` adds the panel layout contract, model and tile choices, settings sliders and rows, reference grids, numeric shuffle fields, status, Reset, menu and shortcut footer props. Existing layouts keep their defaults.
+
 ## [ui-v0.5.820] - 2026-11-29
 
 - Player details, Transcript tab: when there is no transcript the host can say how to get one. An item's `transcript_empty` text shows in its place, with a button (`transcript_empty_action`) that calls the host's mark tap (`transcript_empty_mark`, default `ads`). A search with no match still says nothing matches.

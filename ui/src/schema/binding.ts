@@ -23,38 +23,41 @@ import {
 // the body, and a route binding must stay under `/api/plugins/<id>/`. Anything else is
 // refused here, once, before any request is made. A `package` binding outside a
 // package page has no package to ask and is refused the same way.
-export function useBinding<T>(binding: Binding, state: Record<string, unknown> = {}): UseQueryResult<T> {
-  if (binding.source === "host") {
-    throw new Error(`kit/schema: binding.source "host" has no interpreter support yet (bound path: ${binding.path})`);
+export function useBinding<T>(binding: Binding | undefined, state: Record<string, unknown> = {}): UseQueryResult<T> {
+  const active = Boolean(binding);
+  const target = binding ?? { source: "route" as const, path: "/__binding_disabled" };
+  if (target.source === "host") {
+    throw new Error(`kit/schema: binding.source "host" has no interpreter support yet (bound path: ${target.path})`);
   }
   const scope = useContext(PackageScopeContext);
-  const allowed = binding.source === "package" ? scope !== null : scope === null || underPluginApi(binding.path, scope.packageId);
-  const resolved = binding.source === "package" ? resolveParams(binding.params, state) : null;
+  const allowed = target.source === "package" ? scope !== null : scope === null || underPluginApi(target.path, scope.packageId);
+  const resolved = target.source === "package" ? resolveParams(target.params, state) : null;
   // A refused binding gets its own key, so its error can never overwrite the entry
   // another page (Memory) holds under the real path.
-  const key = !allowed
+  const key = !active ? ["schema-binding", "disabled"] : !allowed
     ? ["schema-binding", "refused"]
-    : binding.source === "package" && scope
-      ? ["schema-binding", "package", scope.packageId, binding.path, resolved!.keyParams, resolved!.nonces]
-      : ["schema-binding", binding.path];
+    : target.source === "package" && scope
+      ? ["schema-binding", "package", scope.packageId, target.path, resolved!.keyParams, resolved!.nonces]
+      : ["schema-binding", target.path];
   return useQuery<T>({
     queryKey: key,
+    enabled: active,
     // A page whose state changes the request (a channel's key, a search's text) keeps showing what it had until the new answer
     // arrives, so the content never blanks to a skeleton and back.
     placeholderData: keepPreviousData,
     queryFn: () => {
-      if (!allowed || (binding.source === "package" && !scope)) {
+      if (!active || !allowed || (target.source === "package" && !scope)) {
         reportPageRejected();
         throw new Error(packageBindingRefused());
       }
-      if (binding.source === "package") {
-        return request<T>(`/api/plugins/${scope!.packageId}/data/${binding.path}`, {
+      if (target.source === "package") {
+        return request<T>(`/api/plugins/${scope!.packageId}/data/${target.path}`, {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify(resolved!.body),
         });
       }
-      return request<T>(binding.path);
+      return request<T>(target.path);
     },
   });
 }

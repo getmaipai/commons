@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, Film, Image as ImageIcon, Mic, Plus, SlidersHorizontal, Trash2, ArrowUp, X, CircleAlert } from "lucide-react";
+import { ChevronDown, Film, Image as ImageIcon, Mic, Plus, SlidersHorizontal, Trash2, ArrowUp, X, CircleAlert, RotateCcw, MoreHorizontal, LoaderCircle, Shuffle } from "lucide-react";
 import { cn } from "cn";
 import { FOCUS_RING_INSET, hitArea } from "../utils";
 import { Button } from "../ui/button";
@@ -9,6 +9,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/colla
 import { Drawer, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from "../ui/drawer";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../ui/dropdown-menu";
 import { Textarea } from "../ui/textarea";
 import { Input } from "../ui/input";
 import { useIsPhoneLayout } from "../hooks/useIsPhoneLayout";
@@ -46,6 +47,11 @@ export interface PromptBarOption {
   note?: string;
   /** VIDEO-COMPOSER-03: an optional compact icon in dropdown choices, resolved from the kit's Lucide icon set. */
   icon?: string;
+  badge?: string;
+  meta?: string;
+  status?: string;
+  disabledReason?: string;
+  category?: string;
 }
 
 /** VIDEO-CREATE-02: one file slot under the prompt box. VIDEO-UI-03 adds the `audio` and `video` kinds and the in-field placement. */
@@ -56,7 +62,11 @@ export interface PromptBarReference {
   kind: "picture" | "character" | "place" | "prop" | "audio" | "video";
   /** `row` (default) draws a dashed square under the box. `in_field` draws the chosen file inside the prompt box as a named thumbnail
    * with a remove control, and the empty slot as a small add button in the box's foot. Only a picture, character or place. */
-  placement?: "row" | "in_field" | "tile";
+  placement?: "row" | "in_field" | "tile" | "grid";
+  mention?: string;
+  switchGroup?: readonly [string, string];
+  saveLabel?: string;
+  onSave?: () => void;
   /** VIDEO-UI-12: `tile` draws the empty slot as a full-width dashed tile in the box (an icon, the label and `hint`), and the chosen file
    * as the named thumbnail with a remove control, as `in_field` does. Only a picture, character or place; shares the one in-field place
    * with `in_field`. */
@@ -85,7 +95,7 @@ export interface PromptBarChip {
   /** ADULT-LOCK-01: a `{ locked: true, making? }` entry (cards variant) is one lock tile for every locked choice; it has no value or label and is never a choice or shown in a dropdown. */
   options: readonly (PromptBarOption | LockedOptionCard)[];
   /** `cards` draws the options as a grid of picture cards (one choice) instead of a dropdown. Default `dropdown`. */
-  variant?: "dropdown" | "cards";
+  variant?: "dropdown" | "cards" | "tiles" | "models";
   value: string | number;
   onValueChange: (value: string | number) => void;
   /** VIDEO-UI-03: `popover` shows the chip as one trigger that opens its options in a popover (a sheet on a phone). Default `inline`. */
@@ -95,7 +105,7 @@ export interface PromptBarChip {
   /** VIDEO-UI-03: listed under the collapsed "More settings" control. */
   fold?: boolean;
   /** VIDEO-UI-13: on a popover group, `banner` draws the shared trigger as a poster banner. Read from the first chip of the group that sets it. Default `default`. */
-  trigger?: "default" | "banner";
+  trigger?: "default" | "banner" | "row";
   /** VIDEO-UI-13: on a popover group, `wide` opens a wider popover with six cards a row. Read from the first chip of the group that sets it. Default `default`. */
   popoverSize?: "default" | "wide";
   /** VIDEO-LORA-09: while set, the chip is drawn disabled and this plain line is shown under its cards instead of a choice's note (the host sets it when the chip cannot be used at the chosen level). */
@@ -106,6 +116,18 @@ export interface PromptBarChip {
   align?: "start" | "end";
   /** VIDEO-COMPOSER-03: keep the selected icon visible and the selected words in the accessible name/menu only. */
   iconOnly?: boolean;
+  kind?: "select" | "slider";
+  min?: number; max?: number; step?: number; iconStart?: string; iconEnd?: string;
+  rowSpan?: "full" | "half";
+  groupSummary?: string;
+  categories?: readonly string[];
+  selectedCategory?: string;
+  onCategoryChange?: (category: string) => void;
+  footerLabel?: string;
+  onFooterAction?: () => void;
+  loading?: boolean;
+  emptyLabel?: string;
+  emptyError?: boolean;
 }
 
 export interface PromptBarTier {
@@ -149,7 +171,7 @@ export interface PromptBarProps {
   value: string;
   onValueChange: (text: string) => void;
   maxLength?: number;
-  fields?: readonly { id: string; label: string; placeholder?: string; maxLength?: number; value: string; onValueChange: (value: string) => void }[];
+  fields?: readonly { id: string; label: string; placeholder?: string; maxLength?: number; value: string; kind?: "text" | "number"; randomize?: boolean; onValueChange: (value: string) => void }[];
   chips?: readonly PromptBarChip[];
   /** VIDEO-COMPOSER-03: the media kind selector built into the same Chat-style composer toolbar. */
   modeSelector?: PromptBarModeSelector;
@@ -187,7 +209,7 @@ export interface PromptBarProps {
    * context; the bar runs no media query of its own. Outside a SplitView `panel` draws as `inline`. */
   placement?: "inline" | "panel";
   /** VIDEO-COMPOSER-02: `chat` adapts the compact Chat composer interaction for a make prompt and its inline choices. `composer` is the earlier grouped layout. */
-  layout?: "block" | "composer" | "chat";
+  layout?: "block" | "composer" | "chat" | "panel";
   /** VIDEO-COMPOSER-03: distribute compact toolbar controls on either side like Grok Imagine. */
   chatDistribution?: "start_end";
   /** VIDEO-UI-03: up to 4 idea chips shown while the box is empty. */
@@ -204,6 +226,11 @@ export interface PromptBarProps {
   onDismissSuggestion?: (id: string) => void;
   shape?: "default" | "pill";
   accent?: "create";
+  status?: { state: "ready" | "loading" | "blocked"; text: string; remedyLabel?: string; onRemedy?: () => void };
+  reset?: boolean;
+  onReset?: () => void;
+  menu?: readonly { label: string; icon?: string; onSelect: () => void }[];
+  shortcut?: "mod+enter";
 }
 
 type Mode = "inline" | "panel" | "dock";
@@ -228,18 +255,25 @@ function ChipCards({ chip, locked, columns }: { chip: PromptBarChip; locked: boo
   );
 }
 
+function CategoryChipCards({ chip, locked, columns }: { chip: PromptBarChip; locked: boolean; columns: "auto" | "three" | "six" }) {
+  const categories = [...new Set(openOptions(chip).map((option) => option.category).filter((value): value is string => Boolean(value)))];
+  const [category, setCategory] = useState("All");
+  const filtered: PromptBarChip = { ...chip, options: category === "All" ? chip.options : chip.options.filter((option) => isLockedOption(option) || option.category === category) };
+  return <div className="flex min-w-0 flex-col gap-3"><div className="flex min-w-0 gap-2 overflow-x-auto">{["All", ...categories].map((item) => <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)} className={cn("min-h-12 shrink-0 rounded-full border px-4 text-sm", category === item ? "border-primary bg-primary/10" : "border-border text-muted-foreground")}>{item}</button>)}</div><ChipCards chip={filtered} locked={locked} columns={columns} /></div>;
+}
+
 /** The prompt box of a make flow: a text box, chips that each choose one value, the Standard, Boost, Max segment and one Make button.
  * It holds no state of its own. Videos Create draws it through the `prompt_bar` schema node and the chat video card draws it directly. */
-export function PromptBar({ label, placeholder, value, onValueChange, maxLength, fields = [], chips = [], modeSelector, modes, mode: selectedMode, onModeChange, quality, references = [], tier, submitLabel = i18n._({ id: "ui.Make", message: "Make" }), fieldSize = "default", submitDetailPlacement = "below", onSubmit, busy = false, disabledReason, leading, error, className, placement = "inline", layout: barLayout = "block", chatDistribution, suggestions = [], submitDetail, optionsLabel = i18n._({ id: "ui.Options", message: "Options" }), foldLabel = i18n._({ id: "ui.More settings", message: "More settings" }), suggestedStyles = [], onDismissSuggestion, shape = "default", accent }: PromptBarProps) {
+export function PromptBar({ label, placeholder, value, onValueChange, maxLength, fields = [], chips = [], modeSelector, modes, mode: selectedMode, onModeChange, quality, references = [], tier, submitLabel = i18n._({ id: "ui.Make", message: "Make" }), fieldSize = "default", submitDetailPlacement = "below", onSubmit, busy = false, disabledReason, leading, error, className, placement = "inline", layout: barLayout = "block", chatDistribution, suggestions = [], submitDetail, optionsLabel = i18n._({ id: "ui.Options", message: "Options" }), foldLabel = i18n._({ id: "ui.More settings", message: "More settings" }), suggestedStyles = [], onDismissSuggestion, shape = "default", accent, status, reset, onReset, menu = [], shortcut }: PromptBarProps) {
   const layout = useSplitViewLayout();
   const phone = useIsPhoneLayout();
-  const mode: Mode = placement === "panel" && layout ? (layout === "side" ? "panel" : "dock") : "inline";
+  const mode: Mode = (placement === "panel" || barLayout === "panel") && layout ? (layout === "side" ? "panel" : "dock") : "inline";
   const [sheetOpen, setSheetOpen] = useState(false);
   const [activeChoiceMenu, setActiveChoiceMenu] = useState<string | null>(null);
   const [modeChoices, setModeChoices] = useState<Record<string, string>>({});
   const field = useRef<HTMLTextAreaElement | null>(null);
   const detailId = useId();
-  const blocked = busy || Boolean(disabledReason);
+  const blocked = busy || Boolean(disabledReason) || status?.state === "loading" || status?.state === "blocked";
   const empty = value.trim() === "";
   const emptyOk = Boolean((modes?.find((item) => item.id === selectedMode) ?? modes?.[0])?.allowEmpty);
   // A recipe (fields shown above the box) can be made from its examples alone, so the box may stay empty while a field is shown.
@@ -352,14 +386,14 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
 
   const refsRow = (list: readonly PromptBarReference[]) => list.length > 0 ? (
     <div data-slot="prompt-bar-references" className="flex min-w-0 flex-wrap items-start gap-3">
-      {list.map((ref) => ref.placement === "tile" && !ref.value ? <ReferenceTile key={ref.id} reference={ref} locked={locked} /> : <ReferenceSlot key={ref.id} reference={ref} locked={locked} />)}
+      {list.map((ref) => ref.placement === "grid" ? <ReferenceGrid key={ref.id} reference={ref} locked={locked} /> : ref.placement === "tile" && !ref.value ? <ReferenceTile key={ref.id} reference={ref} locked={locked} /> : <ReferenceSlot key={ref.id} reference={ref} locked={locked} />)}
     </div>
   ) : null;
 
   const dropdown = (chip: PromptBarChip, compact = false) => {
     const selected = openOptions(chip).find((o) => String(o.value) === String(chip.value));
     const SelectedIcon = selected?.icon ? getIcon(selected.icon) : null;
-    return <Select key={chip.id} value={String(chip.value)} disabled={locked || Boolean(chip.disabledReason)} onValueChange={(next) => {
+    const control = <Select key={chip.id} value={String(chip.value)} disabled={locked || Boolean(chip.disabledReason)} onValueChange={(next) => {
       const picked = openOptions(chip).find((o) => String(o.value) === next);
       if (picked) chip.onValueChange(picked.value);
     }}>
@@ -369,10 +403,13 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
       <SelectContent>
         {openOptions(chip).map((option) => {
           const Icon = option.icon ? getIcon(option.icon) : null;
-          return <SelectItem key={String(option.value)} value={String(option.value)}><span className="flex items-center gap-2">{Icon ? <Icon className="size-4 shrink-0" aria-hidden="true" /> : null}{option.label}</span></SelectItem>;
+          return <SelectItem key={String(option.value)} value={String(option.value)}><span className="flex min-w-0 items-center gap-2">{Icon ? <Icon className="size-4 shrink-0" aria-hidden="true" /> : null}<span>{option.label}</span>{option.meta ? <span className="ml-auto text-xs text-muted-foreground">{option.meta}</span> : null}{option.badge ? <span className="rounded-full bg-muted px-2 py-0.5 text-xs">{option.badge}</span> : null}</span></SelectItem>;
         })}
       </SelectContent>
     </Select>;
+    if (chip.kind === "slider") return <label key={chip.id} className="flex min-h-12 min-w-0 items-center gap-3"><span className="w-16 text-sm text-muted-foreground">{chip.label}</span>{chip.iconStart ? (() => { const Icon = getIcon(chip.iconStart!); return <Icon className="size-4 shrink-0" aria-hidden="true" />; })() : null}<input aria-label={chip.label} type="range" min={chip.min ?? 0} max={chip.max ?? 100} step={chip.step ?? 1} value={Number(chip.value)} disabled={locked || Boolean(chip.disabledReason)} onChange={(event) => chip.onValueChange(Number(event.currentTarget.value))} className="min-w-0 flex-1 accent-primary" />{chip.iconEnd ? (() => { const Icon = getIcon(chip.iconEnd!); return <Icon className="size-4 shrink-0" aria-hidden="true" />; })() : null}<output className="min-w-8 text-right text-sm tabular-nums">{chip.value}</output></label>;
+    if (chip.trigger === "row") return <div key={chip.id} data-row-span={chip.rowSpan ?? "full"} className={cn("flex min-w-0 flex-col gap-1 rounded-xl border border-border px-3 py-2", chip.rowSpan === "half" ? "basis-[calc(50%-0.25rem)]" : "col-span-2")}><span className="text-xs text-muted-foreground">{chip.label}</span>{control}</div>;
+    return control;
   };
 
   const modeControl = modeSelector ? (() => {
@@ -390,16 +427,18 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
   const cardsSection = (chip: PromptBarChip, columns: "auto" | "three" = "auto") => (
     <div key={chip.id} data-slot="prompt-bar-cards" className="flex min-w-0 flex-col gap-1.5">
       <span className="text-sm font-medium text-muted-foreground">{chip.label}</span>
-      <ChipCards chip={chip} locked={locked} columns={columns} />
+      {chip.loading ? <div role="status" className="flex min-h-12 items-center gap-2 text-sm text-muted-foreground"><LoaderCircle className="size-4 animate-spin" aria-hidden="true" />{i18n._({ id: "ui.Loading choices", message: "Loading choices" })}</div> : null}
+      {!chip.loading && chip.variant === "models" && openOptions(chip).length === 0 ? <p role="status" className="text-sm text-muted-foreground">{chip.emptyError ? i18n._({ id: "ui.Cannot reach the maker. Try again.", message: "Cannot reach the maker. Try again." }) : i18n._({ id: "ui.No makers yet. Ask an admin to add one.", message: "No makers yet. Ask an admin to add one." })}</p> : null}
+      {!chip.loading && chip.variant === "tiles" ? <div className="grid min-w-0 grid-cols-4 gap-2">{openOptions(chip).map((option) => { const Icon = option.icon ? getIcon(option.icon) : null; const chosen = String(option.value) === String(chip.value); return <button key={String(option.value)} type="button" aria-label={option.label} aria-pressed={chosen} disabled={locked || Boolean(option.disabledReason) || Boolean(chip.disabledReason)} title={option.disabledReason} onClick={() => chip.onValueChange(option.value)} className={cn("flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50", chosen ? "border-primary bg-primary/10 text-foreground" : "border-border text-muted-foreground hover:bg-muted")}>{Icon ? <Icon className="size-5" aria-hidden="true" /> : null}<span className="truncate">{option.label}</span></button>; })}</div> : !chip.loading && chip.variant === "models" ? <div className="flex min-w-0 flex-col gap-2">{openOptions(chip).map((option) => { const Icon = option.icon ? getIcon(option.icon) : null; const selected = String(option.value) === String(chip.value); return <button key={String(option.value)} type="button" aria-pressed={selected} disabled={locked || Boolean(option.disabledReason)} title={option.disabledReason} onClick={() => chip.onValueChange(option.value)} className={cn("flex min-h-12 min-w-0 items-start gap-3 rounded-xl border p-3 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50", selected ? "border-primary bg-primary/10" : "border-border hover:bg-muted")}>{Icon ? <Icon className="mt-0.5 size-5 shrink-0" aria-hidden="true" /> : null}<span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-2 font-medium">{option.label}{option.badge ? <span className="rounded-full bg-muted px-2 py-0.5 text-xs">{option.badge}</span> : null}</span>{option.note ? <span className="block text-sm text-muted-foreground">{option.note}</span> : null}{option.meta ? <span className="block text-xs text-muted-foreground">{option.meta}</span> : null}{option.status ? <span className="block text-xs text-muted-foreground">{option.status}</span> : null}{option.disabledReason ? <span className="block text-xs text-muted-foreground">{option.disabledReason}</span> : null}</span></button>; })}{chip.footerLabel ? <Button type="button" variant="outline" className="min-h-12" onClick={chip.onFooterAction}>{chip.footerLabel}</Button> : null}</div> : !chip.loading && openOptions(chip).some((option) => option.category) ? <CategoryChipCards chip={chip} locked={locked} columns={columns} /> : !chip.loading && chip.variant !== "tiles" && chip.variant !== "models" ? <ChipCards chip={chip} locked={locked} columns={columns} /> : null}
     </div>
   );
 
   /** Chips drawn flat: cards as sections, dropdowns in a row. Used where there is room for everything (the sheet) and for folded chips. */
   const flatChips = (list: readonly PromptBarChip[], columns: "auto" | "three") => {
-    const dropdowns = list.filter((c) => c.variant !== "cards");
+    const dropdowns = list.filter((c) => !["cards", "tiles", "models"].includes(c.variant ?? "dropdown"));
     return (
       <>
-        {list.filter((c) => c.variant === "cards").map((c) => cardsSection(c, columns))}
+        {list.filter((c) => ["cards", "tiles", "models"].includes(c.variant ?? "dropdown")).map((c) => cardsSection(c, columns))}
         {dropdowns.length > 0 ? <div data-slot="prompt-bar-chips" className="flex min-w-0 flex-wrap items-center gap-2">{dropdowns.map((chip) => dropdown(chip))}</div> : null}
       </>
     );
@@ -440,18 +479,19 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
     const groupsForList = groupsOf(list);
     return <>
       {groupsForList.map((g) => <StyleGroup key={g.name} name={g.name} chips={g.chips} locked={locked} sheet={phone} side="bottom" compact dropdown={(chip) => dropdown(chip, true)} cards={(c, wide) => <ChipCards chip={c} locked={locked} columns={wide ? "six" : "auto"} />} />)}
-      {list.filter((c) => c.presentation !== "popover" && c.variant !== "cards").map((chip) => dropdown(chip, true))}
-      {list.filter((c) => c.presentation !== "popover" && c.variant === "cards").map((c) => cardsSection(c))}
+      {list.filter((c) => c.presentation !== "popover" && !["cards", "tiles", "models"].includes(c.variant ?? "dropdown")).map((chip) => dropdown(chip, true))}
+      {list.filter((c) => c.presentation !== "popover" && ["cards", "tiles", "models"].includes(c.variant ?? "dropdown")).map((c) => cardsSection(c))}
     </>;
   };
   const inButton = submitDetailPlacement === "in_button" && Boolean(submitDetail);
-  const fieldsRow = fields.length > 0 ? <div data-slot="prompt-bar-fields" className="flex min-w-0 flex-col gap-2">{fields.map((item) => <label key={item.id} className="flex min-w-0 flex-col gap-1 text-sm">{item.label}<Input aria-label={item.label} placeholder={item.placeholder} maxLength={item.maxLength} value={item.value} onChange={(event) => item.onValueChange(event.currentTarget.value)} /></label>)}</div> : null;
+  const fieldsRow = fields.length > 0 ? <div data-slot="prompt-bar-fields" className="flex min-w-0 flex-col gap-2">{fields.map((item) => <label key={item.id} className="flex min-w-0 flex-col gap-1 text-sm">{item.label}<span className="flex gap-2"><Input aria-label={item.label} type={item.kind === "number" ? "number" : "text"} placeholder={item.placeholder} maxLength={item.maxLength} value={item.value} onChange={(event) => item.onValueChange(event.currentTarget.value)} />{item.randomize ? <Button type="button" variant="outline" aria-label={i18n._({ id: "ui.Randomize {label}", message: "Randomize {label}", values: { label: item.label } })} className="size-12 shrink-0" onClick={() => item.onValueChange(String(Math.floor(Math.random() * 2147483647)))}><Shuffle className="size-5" aria-hidden="true" /></Button> : null}</span></label>)}</div> : null;
 
   // VIDEO-UI-12: the label and the time as two lines inside the button. The button keeps its own name (the label); the time is its description.
   const buttonFace = (
     <span className="flex min-w-0 flex-col items-center leading-tight">
       <span>{submitLabel}</span>
-      <span id={detailId} data-slot="prompt-bar-detail" className="text-sm font-normal opacity-90">{submitDetail}</span>
+      {submitDetail ? <span id={detailId} data-slot="prompt-bar-detail" className="text-sm font-normal opacity-90">{submitDetail}</span> : null}
+      {shortcut ? <span data-slot="prompt-bar-shortcut" className="text-xs font-normal opacity-70">{i18n._({ id: "ui.⌘/Ctrl + Return", message: "⌘/Ctrl + Return" })}</span> : null}
     </span>
   );
   const submitButton = (sheet: boolean) => (
@@ -464,7 +504,7 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
       aria-label={inButton ? submitLabel : undefined}
       className={cn(inButton && "h-16")}
       onClick={sheet ? () => { if (ready) { setSheetOpen(false); onSubmit(); } } : undefined}
-    >{inButton ? buttonFace : submitLabel}</Button>
+    >{inButton || shortcut ? buttonFace : submitLabel}</Button>
   );
   const detailLine = submitDetail && !inButton ? <p id={detailId} data-slot="prompt-bar-detail" className="text-center text-sm text-muted-foreground">{submitDetail}</p> : null;
 
@@ -556,8 +596,8 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
                   </>
                 ) : <>
                     {groups.map((g) => <StyleGroup key={g.name} name={g.name} chips={g.chips} locked={locked} sheet={phone} side="bottom" compact={inChat} dropdown={(chip) => dropdown(chip, inChat)} cards={(c, wide) => <ChipCards chip={c} locked={locked} columns={wide ? "six" : "auto"} />} />)}
-                    {plainChips.filter((c) => c.variant !== "cards").map((chip) => dropdown(chip, inChat))}
-                    {plainChips.filter((c) => c.variant === "cards").map((c) => cardsSection(c))}
+                    {plainChips.filter((c) => !["cards", "tiles", "models"].includes(c.variant ?? "dropdown")).map((chip) => dropdown(chip, inChat))}
+                    {plainChips.filter((c) => ["cards", "tiles", "models"].includes(c.variant ?? "dropdown")).map((c) => cardsSection(c))}
                   </>}
                 {!(inChat && chatDistribution === "start_end") ? tierSegment : null}
                 {inChat && submitDetail ? <span id={detailId} className="sr-only min-w-0 truncate px-1 text-xs text-muted-foreground lg:not-sr-only">{submitDetail}</span> : null}
@@ -598,12 +638,12 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
         {suggestionRow}
         {suggestedRow}
         {refsRow(rowRefs)}
-        {plainChips.filter((c) => c.variant === "cards").map((c) => cardsSection(c))}
-        {leading || groups.length > 0 || plainChips.some((c) => c.variant !== "cards") ? (
+        {plainChips.filter((c) => ["cards", "tiles", "models"].includes(c.variant ?? "dropdown")).map((c) => cardsSection(c))}
+        {leading || groups.length > 0 || plainChips.some((c) => !["cards", "tiles", "models"].includes(c.variant ?? "dropdown")) ? (
           <div data-slot="prompt-bar-chips" className="flex min-w-0 flex-nowrap touch-pan-x items-center gap-2 overflow-x-auto overflow-y-hidden sm:flex-wrap sm:overflow-visible">
             {leading}
             {groups.map((g) => <StyleGroup key={g.name} name={g.name} chips={g.chips} locked={locked} sheet={phone} side="bottom" dropdown={dropdown} cards={(c, wide) => <ChipCards chip={c} locked={locked} columns={wide ? "six" : "auto"} />} />)}
-            {plainChips.filter((c) => c.variant !== "cards").map((chip) => dropdown(chip))}
+            {plainChips.filter((c) => !["cards", "tiles", "models"].includes(c.variant ?? "dropdown")).map((chip) => dropdown(chip))}
           </div>
         ) : null}
         {tierSegment}
@@ -630,14 +670,17 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
         seen.add(name);
         const g = groups.find((x) => x.name === name)!;
         ordered.push(<StyleGroup key={`g-${name}`} name={name} chips={g.chips} locked={locked} sheet={false} side="right" block dropdown={dropdown} cards={(c, wide) => <ChipCards chip={c} locked={locked} columns={wide ? "six" : "auto"} />} />);
-      } else if (chip.variant === "cards") ordered.push(cardsSection(chip));
+      } else if (["cards", "tiles", "models"].includes(chip.variant ?? "dropdown")) ordered.push(cardsSection(chip));
     }
-    const dropdowns = unfolded.filter((c) => c.presentation !== "popover" && c.variant !== "cards");
+    const dropdowns = unfolded.filter((c) => c.presentation !== "popover" && !["cards", "tiles", "models"].includes(c.variant ?? "dropdown"));
+    const settingRows = dropdowns.filter((chip) => chip.trigger === "row");
+    const otherDropdowns = dropdowns.filter((chip) => chip.trigger !== "row");
     return (
       <form
         data-slot="prompt-bar"
         data-placement="panel"
         data-mode="panel"
+        data-layout={barLayout}
         className={cn("flex min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground lg:sticky lg:top-4 lg:max-h-[calc(100dvh-var(--prompt-panel-offset))]", className)}
         onSubmit={(e) => { e.preventDefault(); trySubmit(); }}
       >
@@ -650,15 +693,13 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
           {refsRow(rowRefs)}
           {ordered}
           {tierSegment}
-          {leading || dropdowns.length > 0 ? (
-            <div data-slot="prompt-bar-chips" className="flex min-w-0 flex-wrap items-center gap-2">
-              {leading}
-              {dropdowns.map((chip) => dropdown(chip))}
-            </div>
-          ) : null}
+          {leading || otherDropdowns.length > 0 ? <div data-slot="prompt-bar-chips" className="flex min-w-0 flex-col gap-2">{leading}{otherDropdowns.map((chip) => dropdown(chip))}</div> : null}
+          {settingRows.length > 0 ? <div data-slot="prompt-bar-setting-rows" className="grid min-w-0 grid-cols-2 gap-2">{settingRows.map((chip) => dropdown(chip))}</div> : null}
           {fold}
         </div>
         <div data-slot="prompt-bar-foot" className="flex shrink-0 flex-col gap-2 border-t border-border p-4">
+          {status ? <div role="status" data-status={status.state} className="flex min-h-12 items-center gap-2 text-sm text-muted-foreground">{status.state === "loading" ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <span className={cn("size-2 rounded-full", status.state === "ready" ? "bg-primary" : "bg-destructive")} aria-hidden="true" />}<span className="min-w-0 flex-1">{status.text}</span>{status.remedyLabel ? <Button type="button" variant="outline" className="min-h-12" onClick={status.onRemedy}>{status.remedyLabel}</Button> : null}</div> : null}
+          {reset || menu.length ? <div className="flex min-h-12 items-center gap-2">{reset ? <Button type="button" variant="ghost" className="min-h-12" onClick={onReset}><RotateCcw className="size-4" aria-hidden="true" />{i18n._({ id: "ui.Reset", message: "Reset" })}</Button> : null}{menu.length ? <DropdownFooterMenu items={menu} /> : null}</div> : null}
           {submitButton(false)}
           {detailLine}
           {disabledNote}
@@ -703,6 +744,8 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
             {fold}
           </div>
           <DrawerFooter className="border-t border-border">
+            {status ? <div role="status" data-status={status.state} className="flex min-h-12 items-center gap-2 text-sm text-muted-foreground">{status.state === "loading" ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <span className={cn("size-2 rounded-full", status.state === "ready" ? "bg-primary" : "bg-destructive")} aria-hidden="true" />}<span className="min-w-0 flex-1">{status.text}</span>{status.remedyLabel ? <Button type="button" variant="outline" className="min-h-12" onClick={status.onRemedy}>{status.remedyLabel}</Button> : null}</div> : null}
+            {reset || menu.length ? <div className="flex min-h-12 items-center gap-2">{reset ? <Button type="button" variant="ghost" className="min-h-12" onClick={onReset}><RotateCcw className="size-4" aria-hidden="true" />{i18n._({ id: "ui.Reset", message: "Reset" })}</Button> : null}{menu.length ? <DropdownFooterMenu items={menu} /> : null}</div> : null}
             {submitButton(true)}
             {detailLine}
           </DrawerFooter>
@@ -712,10 +755,37 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
   );
 }
 
+function DropdownFooterMenu({ items }: { items: readonly { label: string; icon?: string; onSelect: () => void }[] }) {
+  return <DropdownMenu><DropdownMenuTrigger asChild><Button type="button" variant="ghost" size="icon" aria-label={i18n._({ id: "ui.More options", message: "More options" })} className="size-12"><MoreHorizontal className="size-5" aria-hidden="true" /></Button></DropdownMenuTrigger><DropdownMenuContent align="end">{items.slice(0, 4).map((item) => { const Icon = item.icon ? getIcon(item.icon) : null; return <DropdownMenuItem key={item.label} onSelect={item.onSelect}>{Icon ? <Icon className="mr-2 size-4" aria-hidden="true" /> : null}{item.label}</DropdownMenuItem>; })}</DropdownMenuContent></DropdownMenu>;
+}
+
 function KindIcon({ kind, className }: { kind: PromptBarReference["kind"]; className?: string }) {
   if (kind === "audio") return <Mic className={className} aria-hidden="true" />;
   if (kind === "video") return <Film className={className} aria-hidden="true" />;
   return <ImageIcon className={className} aria-hidden="true" />;
+}
+
+function ReferenceGrid({ reference: ref, locked }: { reference: PromptBarReference; locked: boolean }) {
+  const [group, setGroup] = useState(ref.switchGroup?.[0] ?? "");
+  const ids = ref.value ? ref.value.split(",").filter(Boolean) : [];
+  const limit = Math.min(8, ref.max ?? 8);
+  return <section data-slot="prompt-bar-reference-grid" data-reference={ref.id} className="flex min-w-0 flex-col gap-2">
+    {ref.switchGroup?.length === 2 ? <div role="group" aria-label={ref.label} className="flex min-h-12 w-full rounded-xl border border-border p-1">{ref.switchGroup.map((label) => <button key={label} type="button" aria-pressed={group === label} onClick={() => setGroup(label)} className={cn("min-h-10 flex-1 rounded-lg px-3 text-sm", group === label ? "bg-muted text-foreground" : "text-muted-foreground")}>{label}</button>)}</div> : null}
+    <div className="flex min-w-0 flex-wrap items-start gap-2">
+      {ids.length < limit ? <button type="button" aria-label={i18n._({ id: "ui.Add {label}", message: "Add {label}", values: { label: ref.label } })} disabled={locked || ref.disabled || Boolean(ref.disabledReason)} title={ref.disabledReason} onClick={ref.onPick} className="flex size-20 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-border text-muted-foreground outline-none hover:border-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"><Plus className="size-5" aria-hidden="true" /><span className="max-w-full truncate px-1 text-xs">{i18n._({ id: "ui.Add", message: "Add" })}</span></button> : null}
+      {ids.map((id, index) => <span key={id} className="group relative size-20 shrink-0 overflow-visible rounded-xl">
+        <span className="flex size-20 overflow-hidden rounded-xl border bg-muted">{(ref.thumbs?.[index] ?? (index === 0 ? ref.thumb : undefined)) ? <SafeImage src={(ref.thumbs?.[index] ?? ref.thumb)!} alt={ref.label} className="size-full object-cover" /> : <KindIcon kind={ref.kind} className="m-auto size-5 text-muted-foreground" />}</span>
+        <span className="pointer-events-none absolute bottom-full left-0 z-30 mb-2 hidden w-56 rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-xl group-hover:block group-focus-within:block">
+          <span className="block aspect-square overflow-hidden rounded-lg bg-muted">{(ref.thumbs?.[index] ?? (index === 0 ? ref.thumb : undefined)) ? <SafeImage src={(ref.thumbs?.[index] ?? ref.thumb)!} alt="" className="size-full object-cover" /> : null}</span>
+          <span className="mt-2 block text-sm font-medium">{(ref.mention ?? "@Image {n}").replace("{n}", String(index + 1))}</span>
+          {ref.saveLabel ? <span className="pointer-events-auto mt-2 block"><Button type="button" variant="outline" className="min-h-12 w-full" onClick={ref.onSave}>{ref.saveLabel}</Button></span> : null}
+        </span>
+        <button type="button" aria-label={i18n._({ id: "ui.Remove {label} {n}", message: "Remove {label} {n}", values: { label: ref.label, n: index + 1 } })} disabled={locked} onClick={() => ref.onRemove(id)} className="absolute -right-2 -top-2 z-10 flex size-12 items-center justify-center rounded-full border bg-background text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"><X className="size-4" aria-hidden="true" /></button>
+      </span>)}
+      {ids.length ? <button type="button" aria-label={i18n._({ id: "ui.Clear {label}", message: "Clear {label}", values: { label: ref.label } })} disabled={locked} onClick={() => ref.onRemove()} className="flex size-20 shrink-0 items-center justify-center rounded-xl border border-border text-muted-foreground outline-none hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"><Trash2 className="size-5" aria-hidden="true" /></button> : null}
+    </div>
+    {ref.disabledReason ? <p className="text-sm text-muted-foreground">{ref.disabledReason}</p> : null}
+  </section>;
 }
 
 /** One dashed slot of the reference row, or its filled thumbnail with a remove control. */
@@ -800,10 +870,12 @@ function StyleGroup({ name, chips, locked, sheet, side, block, compact = false, 
   const [open, setOpen] = useState(false);
   const banner = chips.find((c) => c.trigger !== undefined)?.trigger === "banner";
   const wide = chips.find((c) => c.popoverSize !== undefined)?.popoverSize === "wide";
-  const cardChips = chips.filter((c) => c.variant === "cards");
+  const cardChips = chips.filter((c) => ["cards", "tiles", "models"].includes(c.variant ?? "dropdown"));
   const shownChips = chips.filter((c) => c.quietValue === undefined || String(c.quietValue) !== String(c.value));
   const thumbs = shownChips.filter((c) => c.variant === "cards").map((c) => openOptions(c).find((o) => String(o.value) === String(c.value))?.media).filter((m): m is string => Boolean(m)).slice(0, 2);
-  const summary = (shownChips.length > 0 ? shownChips : chips.slice(0, 1)).map(chosenLabel).filter(Boolean).join(", ");
+  const defaults = (shownChips.length > 0 ? shownChips : chips.slice(0, 1)).map(chosenLabel).filter(Boolean).join(", ");
+  const summaryTemplate = chips.find((chip) => chip.groupSummary)?.groupSummary;
+  const summary = summaryTemplate ? summaryTemplate.replace(/\{([^}]+)\}/g, (_match, key: string) => chosenLabel(chips.find((chip) => chip.id === key || chip.label === key) ?? chips[0]!)) : defaults;
   const bannerSrc = cardChips.filter((c) => shownChips.includes(c)).map((c) => openOptions(c).find((o) => String(o.value) === String(c.value))?.media).find((m): m is string => Boolean(m));
   const bannerNames = cardChips.map((c) => c.label.toLowerCase());
   const bannerEyebrow = bannerNames.length > 1 ? i18n._({ id: "ui.{names} and {last}", message: "{names} and {last}", values: { names: bannerNames.slice(0, -1).join(", "), last: bannerNames[bannerNames.length - 1] } }) : (bannerNames[0] ?? name.toLowerCase());
@@ -873,7 +945,7 @@ function StyleGroup({ name, chips, locked, sheet, side, block, compact = false, 
   );
   const body = (
     <div data-slot="prompt-bar-group-body" data-size={wideCards ? "wide" : undefined} className="flex min-w-0 flex-col gap-4">
-      {chips.map((chip) => chip.variant === "cards" ? section(chip) : <div key={chip.id} className="flex min-w-0 flex-wrap gap-2">{dropdown(chip)}</div>)}
+      {chips.map((chip) => ["cards", "tiles", "models"].includes(chip.variant ?? "dropdown") ? section(chip) : <div key={chip.id} className="flex min-w-0 flex-wrap gap-2">{dropdown(chip)}</div>)}
       <Button type="button" variant="outline" width="full" onClick={() => setOpen(false)}>{i18n._({ id: "ui.Done", message: "Done" })}</Button>
     </div>
   );

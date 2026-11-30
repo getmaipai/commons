@@ -843,6 +843,9 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
   const { dispatch, lastError } = useDispatchAction();
   const promptKey = node.prompt_state ?? "prompt";
   const chips = node.chips ?? [];
+  const boundChip = chips.find((chip) => chip.options_bind);
+  const optionsQuery = useBinding<Row[] | { rows?: Row[] }>(boundChip?.options_bind, state);
+  const boundRows = Array.isArray(optionsQuery.data) ? optionsQuery.data : (optionsQuery.data as { rows?: Row[] } | undefined)?.rows ?? [];
   const visibleFields = (node.fields ?? []).filter((item) => !item.when || state[item.when.state] === item.when.equals);
   const initial: Record<string, string | number> = {};
   for (const chip of chips) {
@@ -1051,6 +1054,8 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
         label: item.label,
         placeholder: item.placeholder,
         maxLength: item.max_length,
+        kind: item.kind,
+        randomize: item.randomize,
         value: typeof state[item.state] === "string" ? state[item.state] as string : "",
         onValueChange: (next) => writer?.merge({ [item.state]: next }),
       }))}
@@ -1060,6 +1065,17 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
       {...(withModes && modeData && composerHost ? { modes: modeData, mode: composerHost.current, onModeChange: (id: string) => composerHost.onModeChange(id, { text }), quality } : {})}
       placement={node.placement}
       layout={node.layout}
+      status={node.status ? { state: node.status.state, text: node.status.text, remedyLabel: node.status.remedy_label, onRemedy: node.status.remedy_action ? () => dispatch(node.status!.remedy_action!, [{}]) : undefined } : undefined}
+      reset={node.reset}
+      onReset={() => {
+        const resetState: Record<string, unknown> = { [promptKey]: "" };
+        for (const chip of chips) resetState[chip.state] = chip.default ?? chip.options[0]!.value;
+        for (const ref of refs) resetState[ref.state] = undefined;
+        writer?.merge(resetState);
+        setText(""); setPicked(initial); setFilled({});
+      }}
+      menu={node.menu?.map((item) => ({ label: item.label, icon: item.icon, onSelect: () => dispatch(item.action, [{}]) }))}
+      shortcut={node.shortcut}
       chatDistribution={node.chat_distribution}
       modeSelector={modeConfig && !withModes ? {
         label: modeConfig.label,
@@ -1080,21 +1096,43 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
       chips={withModes ? [] : chips.map((chip) => {
         // VIDEO-LORA-09: a chip that works only at some levels is disabled at the others, with its one plain line.
         const unusable = chipUnusable(chip, tier);
+        const dynamicOptions = chip.options_bind ? boundRows.map((row) => ({
+          value: (row.id ?? row.value ?? row.name) as string | number,
+          label: String(row.name ?? row.label ?? row.id ?? "Model"),
+          note: typeof row.note === "string" ? row.note : undefined,
+          badge: typeof row.badge === "string" ? row.badge : undefined,
+          meta: typeof row.meta === "string" ? row.meta : undefined,
+          status: typeof row.status === "string" ? row.status : undefined,
+          disabledReason: typeof row.disabled_reason === "string" ? row.disabled_reason : undefined,
+          category: typeof row.category === "string" ? row.category : undefined,
+          icon: typeof row.icon === "string" ? row.icon : undefined,
+        })) : chip.options.map((o) => ({ value: o.value, label: o.label, media: assetSrc(o.media), icon: o.icon, note: o.note, badge: o.badge, meta: o.meta, status: o.status, disabledReason: o.disabled_reason, category: o.category }));
         return {
           id: chip.state,
           label: chip.label,
           variant: chip.variant,
+          kind: chip.kind,
+          min: chip.min,
+          max: chip.max,
+          step: chip.step,
+          iconStart: chip.icon_start,
+          iconEnd: chip.icon_end,
+          trigger: chip.trigger,
+          rowSpan: chip.row_span,
+          groupSummary: chip.group_summary,
           presentation: chip.presentation,
           group: chip.group,
           align: chip.align,
           iconOnly: chip.icon_only,
           fold: chip.fold,
-          trigger: chip.trigger,
           popoverSize: chip.popover_size,
           ...(unusable && chip.disabled_reason ? { disabledReason: chip.disabled_reason } : {}),
           ...(chip.quiet_value !== undefined ? { quietValue: chip.quiet_value } : {}),
+          footerLabel: chip.footer_action ? "Manage models" : undefined,
+          onFooterAction: chip.footer_action ? () => dispatch(chip.footer_action!, [{}]) : undefined,
+          ...(chip.options_bind ? { loading: optionsQuery.isPending, emptyError: optionsQuery.isError } : {}),
           options: [
-            ...chip.options.map((o) => ({ value: o.value, label: o.label, media: assetSrc(o.media), icon: o.icon, ...(o.note ? { note: o.note } : {}) })),
+            ...dynamicOptions,
             ...(chip.locked === true && !unusable ? [{ locked: true as const }] : []),
           ],
           value: unusable && chip.quiet_value !== undefined ? chip.quiet_value : picked[chip.state]!,
@@ -1111,6 +1149,10 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
         placement: ref.placement,
         max: refMax(ref),
         hint: ref.hint,
+        mention: ref.mention,
+        switchGroup: ref.switch_group as readonly [string, string] | undefined,
+        saveLabel: ref.save_action ? "Save to cast" : undefined,
+        onSave: ref.save_action ? () => dispatch(ref.save_action!, [{ [ref.state]: filled[ref.state]?.[0]?.id }]) : undefined,
         disabledReason: ref.disabled_reason,
         value: filled[ref.state]?.map((x) => x.id).join(",") ?? null,
         thumb: filled[ref.state]?.[0]?.thumb,

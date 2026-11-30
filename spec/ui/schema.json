@@ -5797,6 +5797,7 @@
           "minimum": 1,
           "maximum": 4000
         },
+        "fields": {"type": "array", "maxItems": 80, "items": {"type": "object", "additionalProperties": false, "required": ["state", "label"], "properties": {"state": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 40}, "label": {"type": "string", "minLength": 1, "maxLength": 40}, "placeholder": {"type": "string", "minLength": 1, "maxLength": 120}, "max_length": {"type": "integer", "minimum": 1, "maximum": 300}, "kind": {"type": "string", "enum": ["text", "number"]}, "randomize": {"type": "boolean"}, "when": {"type": "object", "additionalProperties": false, "required": ["state", "equals"], "properties": {"state": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 40}, "equals": {"anyOf": [{"type": "string"}, {"type": "number"}]}}}}}},
         "chips": {
           "type": "array",
           "maxItems": 16,
@@ -5865,7 +5866,12 @@
                       "minLength": 1,
                       "maxLength": 40,
                       "description": "VIDEO-COMPOSER-03: optional compact Lucide icon name shown with this dropdown choice."
-                    }
+                    },
+                    "badge": {"type": "string", "minLength": 1, "maxLength": 40},
+                    "meta": {"type": "string", "minLength": 1, "maxLength": 120},
+                    "status": {"type": "string", "minLength": 1, "maxLength": 40},
+                    "disabled_reason": {"type": "string", "minLength": 1, "maxLength": 120},
+                    "category": {"type": "string", "minLength": 1, "maxLength": 40}
                   }
                 }
               },
@@ -5873,7 +5879,9 @@
                 "type": "string",
                 "enum": [
                   "dropdown",
-                  "cards"
+                  "cards",
+                  "tiles",
+                  "models"
                 ],
                 "default": "dropdown",
                 "description": "VIDEO-CREATE-02: `cards` draws the options as a grid of picture cards (one choice, a radio group) instead of a dropdown. The value is written to page state under `state` exactly as a dropdown chip's is."
@@ -5913,11 +5921,22 @@
                 "type": "string",
                 "enum": [
                   "default",
-                  "banner"
+                  "banner",
+                  "row"
                 ],
                 "default": "default",
                 "description": "VIDEO-UI-13: on a popover `group`, `banner` draws the shared trigger as a poster banner (the chosen card's picture, the group's chip names, the chosen words and a Change pill) instead of the small row. Read from the first chip of the group that sets it. Default unchanged."
               },
+              "row_span": {"type": "string", "enum": ["full", "half"]},
+              "kind": {"type": "string", "enum": ["select", "slider"]},
+              "min": {"type": "number"},
+              "max": {"type": "number"},
+              "step": {"type": "number", "exclusiveMinimum": 0},
+              "icon_start": {"type": "string", "minLength": 1, "maxLength": 40},
+              "icon_end": {"type": "string", "minLength": 1, "maxLength": 40},
+              "group_summary": {"type": "string", "minLength": 1, "maxLength": 120},
+              "options_bind": {"$ref": "#/$defs/package_binding"},
+              "footer_action": {"$ref": "#/$defs/action"},
               "popover_size": {
                 "type": "string",
                 "enum": [
@@ -6093,20 +6112,24 @@
               "max": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 3,
+                "maximum": 8,
                 "default": 1,
-                "description": "Maximum number of selected references held by this slot (1 to 3)."
+                "description": "Maximum number of selected references held by this slot (1 to 8)."
               },
               "placement": {
                 "type": "string",
                 "enum": [
                   "row",
                   "in_field",
-                  "tile"
+                  "tile",
+                  "grid"
                 ],
                 "default": "row",
                 "description": "VIDEO-UI-03 (K3c): `in_field` shows the chosen file inside the prompt box as a named thumbnail with a remove control. At most one slot, a `picture`, `character` or `place`. VIDEO-UI-12: `tile` draws a full-width dashed tile (an icon, the label and a one-line hint) in the box; once a file is chosen it shows as the named thumbnail with a remove control, as `in_field` does. At most one `in_field` or `tile` slot between them, a `picture`, `character` or `place`."
               },
+              "mention": {"type": "string", "minLength": 1, "maxLength": 40},
+              "switch_group": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string", "minLength": 1, "maxLength": 40}},
+              "save_action": {"$ref": "#/$defs/action"},
               "hint": {
                 "type": "string",
                 "minLength": 1,
@@ -6233,7 +6256,8 @@
           "enum": [
             "block",
             "composer",
-            "chat"
+            "chat",
+            "panel"
           ],
           "default": "block",
           "description": "VIDEO-COMPOSER-02/03: `chat` adapts Home's compact Chat composer to a prompt field with reference attachment, compact option controls and a round submit action in one toolbar; `chat_distribution` places compact choices at opposite ends of its toolbar; `composer` is the earlier grouped layout; `block` preserves the original stacked layout."
@@ -6350,6 +6374,10 @@
           ],
           "description": "VIDEO-UI-03 (K8): the submit starts a picture or a clip. The host's `makingNotice(kind)`, when it has one and returns a line, disables only the submit and shows the reason; the prompt and options stay editable. No marker: unchanged."
         },
+        "status": {"type": "object", "additionalProperties": false, "required": ["state", "text"], "properties": {"state": {"type": "string", "enum": ["ready", "loading", "blocked"]}, "text": {"type": "string", "minLength": 1, "maxLength": 120}, "remedy_label": {"type": "string", "minLength": 1, "maxLength": 40}, "remedy_action": {"$ref": "#/$defs/action"}}},
+        "shortcut": {"type": "string", "const": "mod+enter"},
+        "reset": {"type": "boolean"},
+        "menu": {"type": "array", "maxItems": 4, "items": {"type": "object", "additionalProperties": false, "required": ["label", "action"], "properties": {"label": {"type": "string", "minLength": 1, "maxLength": 40}, "icon": {"type": "string", "minLength": 1, "maxLength": 40}, "action": {"$ref": "#/$defs/action"}}}},
         "submit": {
           "$ref": "#/$defs/action"
         }

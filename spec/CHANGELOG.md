@@ -1,3 +1,7 @@
+## [spec-v0.1.505] - 2026-11-29
+
+- `ui/schema.json` accepts the additive `prompt_bar` panel, chip, field, reference and footer props for Image and Video Create.
+
 ## [spec-v0.1.504] - 2026-11-29
 
 - `stack/screens.json`: the `connections` screen now has kit `StackConnectionsPage` (matching ui 0.5.810) and a question that mentions proxy routes.
