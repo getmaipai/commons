@@ -13,6 +13,7 @@ import { sentenceOf } from "./StackClient";
 import { Checkbox } from "@/kit/ui/checkbox";
 import type { StackBrowserConnections, StackBrowserDownload, StackBrowserProfile, StackBrowserSession, StackBrowserStream, StackClient } from "./StackClient";
 import { NoticeLine, Pill } from "./StackParts";
+import { MediaClock } from "./browserSync";
 import { createBrowserVideoPlayer, videoSupported, type BrowserVideoPlayer } from "./browserVideo";
 import { audioSupported, createBrowserAudioPlayer, type BrowserAudioPlayer } from "./browserAudio";
 import type { Notice } from "./StackParts";
@@ -94,9 +95,11 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   // Sound is off whenever a session or its socket is new (the Stack captures nothing until it is asked). "off" is the default; "unavailable" is the Stack's or this browser's answer.
   const [sound, setSound] = useState<"off" | "on" | "unavailable">("off");
   const player = useRef<BrowserAudioPlayer | null>(null);
-  const stopSound = () => { player.current?.close(); player.current = null; };
+  const stopSound = () => { player.current?.close(); player.current = null; clock.current.delayMs = 60; };
   // BROWSER-16: H.264 video when this browser can decode it and the Stack can encode it; otherwise JPEG pictures as before.
   const video = useRef<BrowserVideoPlayer | null>(null);
+  // One clock for sound and picture (BROWSER-17): both are shown at their capture time plus a short shared delay. Sound on needs a little more of it.
+  const clock = useRef(new MediaClock(60));
   const session = sessions?.[0] ?? null;
   const fail = (cause: unknown) => setNotice({ kind: "error", text: sentenceOf(cause, fallback()) });
 
@@ -135,11 +138,11 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       setLink((now) => (now.phase === "open" ? now : { phase: "open" }));
       if (!askedVideo) { // the first message means the socket is open
         askedVideo = true;
-        if (videoSupported()) { video.current = createBrowserVideoPlayer(drawFrame, () => stream.current?.send({ t: "keyframe" })); if (video.current) stream.current?.send({ t: "video", on: true }); }
+        if (videoSupported()) { video.current = createBrowserVideoPlayer(drawFrame, () => stream.current?.send({ t: "keyframe" }), clock.current); if (video.current) stream.current?.send({ t: "video", on: true }); }
       }
       if (event.t === "video_frame") { video.current?.push(event); return; }
       if (event.t === "video") { if (event.state === "unavailable") { video.current?.close(); video.current = null; } return; }
-      if (event.t === "sound") { player.current?.push(event.packet); return; }
+      if (event.t === "sound") { clock.current.observe(event.at, Date.now()); player.current?.push(event.packet, event.at); return; }
       if (event.t === "audio") { if (event.state !== "on") { stopSound(); setSound(event.state === "unavailable" ? "unavailable" : "off"); } return; }
       if (event.t === "frame") {
         void createImageBitmap(event.jpeg).then((bitmap) => {
@@ -289,7 +292,8 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             disabled={!session || link.phase !== "open" || sound === "unavailable" || !audioSupported()}
             onClick={() => {
               if (sound === "on") { stopSound(); setSound("off"); stream.current?.send({ t: "audio", on: false }); return; }
-              const made = createBrowserAudioPlayer(); // made inside the click: a browser only lets sound start after one
+              clock.current.delayMs = 160;
+              const made = createBrowserAudioPlayer(clock.current); // made inside the click: a browser only lets sound start after one
               if (made === null) { setSound("unavailable"); return; }
               player.current = made; setSound("on"); stream.current?.send({ t: "audio", on: true });
             }}

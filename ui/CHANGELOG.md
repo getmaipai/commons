@@ -1,3 +1,7 @@
+## [ui-v0.5.826] - 2026-11-29
+
+- Hosted browser (`StackBrowserPage`): sound and picture play on one clock. New `browserSync.ts`: `MediaClock` works out the Stack's clock from the smallest arrival delay lately and gives each frame a due time (capture time plus a shared delay: 60 ms, 160 ms while sound is on); video frames wait in a `VideoQueue` and the newest one that is due is drawn, older ones are dropped unseen; sound is placed on the audio clock at its due time (`AudioSchedule.placeAt`), back to back while near it, restarted after a drift of 80 ms, dropped when 150 ms late. `createBrowserAudioPlayer(clock?)` and `createBrowserVideoPlayer(draw, needKey, clock?)` take the shared clock.
+
 ## [ui-v0.5.825] - 2026-11-29
 
 - New `StackSelfUpdate`: the Stack's own update card (installed, available, last checked, Update with a confirm, Go back, a rolled-back or failed run in plain words; it keeps reading through the restart). Takes an optional `StackClient.selfUpdate` (`read`, `check`, `apply`, `rollback`); the fake client gains `selfUpdate`.

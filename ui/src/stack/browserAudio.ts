@@ -4,6 +4,7 @@
 // and a backlog or an underrun restarts from the lead instead of drifting.
 import type { StackBrowserStreamEvent } from "./StackClient";
 import { VIDEO_HEADER_BYTES, VIDEO_MARKER } from "./browserVideo";
+import type { MediaClock } from "./browserSync";
 
 export const AUDIO_MARKER = 0x41;
 export const LEAD_SECONDS = 0.12;
@@ -22,6 +23,18 @@ export function decodeBrowserStreamMessage(data: string | ArrayBuffer): StackBro
 export class AudioSchedule {
   private playhead = 0;
   constructor(private readonly lead = LEAD_SECONDS, private readonly maxBacklog = MAX_BACKLOG_SECONDS) {}
+  /**
+   * Where on the audio clock a packet goes so it is heard at its due time (`due`, on the audio clock). Packets stay back to back while they
+   * are near their due time; a drift of more than 80 ms starts over at the due time. A packet more than 150 ms late is dropped (null).
+   */
+  placeAt(now: number, duration: number, due: number): number | null {
+    if (due < now - 0.15) return null;
+    const target = Math.max(due, now);
+    if (this.playhead === 0 || Math.abs(this.playhead - target) > 0.08 || this.playhead < now) this.playhead = target;
+    const start = this.playhead;
+    this.playhead += duration;
+    return start;
+  }
   place(now: number, duration: number): number {
     if (this.playhead < now || this.playhead - now > this.maxBacklog) this.playhead = now + this.lead;
     const start = this.playhead;
@@ -30,18 +43,19 @@ export class AudioSchedule {
   }
 }
 
-export interface BrowserAudioPlayer { push(packet: Uint8Array): void; close(): void }
+export interface BrowserAudioPlayer { push(packet: Uint8Array, at?: number): void; close(): void }
 
 /** Whether this browser can decode Opus with WebCodecs and play it with Web Audio. */
 export const audioSupported = (): boolean => typeof AudioDecoder !== "undefined" && typeof AudioContext !== "undefined";
 
 /** Starts playback. Call it from a click (a browser only lets sound start after one). Returns null where it is not supported. */
-export function createBrowserAudioPlayer(): BrowserAudioPlayer | null {
+export function createBrowserAudioPlayer(clock?: MediaClock): BrowserAudioPlayer | null {
   if (!audioSupported()) return null;
   const context = new AudioContext({ sampleRate: 48_000, latencyHint: "interactive" });
   void context.resume().catch(() => undefined);
   const schedule = new AudioSchedule();
   let timestamp = 0;
+  const dues = new Map<number, number>(); // decoder timestamp (µs) to the local time (ms) the packet is due
   const decoder = new AudioDecoder({
     output: (data) => {
       const buffer = context.createBuffer(data.numberOfChannels, data.numberOfFrames, data.sampleRate);
@@ -53,15 +67,22 @@ export function createBrowserAudioPlayer(): BrowserAudioPlayer | null {
       const source = context.createBufferSource();
       source.buffer = buffer;
       source.connect(context.destination);
-      source.start(schedule.place(context.currentTime, buffer.duration));
+      const dueLocal = dues.get(data.timestamp);
+      dues.delete(data.timestamp);
+      const start = clock !== undefined && dueLocal !== undefined
+        ? schedule.placeAt(context.currentTime, buffer.duration, context.currentTime + (dueLocal - Date.now()) / 1000)
+        : schedule.place(context.currentTime, buffer.duration);
+      if (start !== null) source.start(start);
       data.close();
     },
     error: () => undefined,
   });
   decoder.configure({ codec: "opus", sampleRate: 48_000, numberOfChannels: 2 });
   return {
-    push(packet) {
+    push(packet, at) {
       if (decoder.state !== "configured") return;
+      if (clock !== undefined && at !== undefined) dues.set(timestamp, clock.due(at));
+      if (dues.size > 200) dues.clear();
       decoder.decode(new EncodedAudioChunk({ type: "key", timestamp, data: packet }));
       timestamp += 20_000;
     },
