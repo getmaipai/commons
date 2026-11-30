@@ -1707,14 +1707,7 @@ export function Player(props: PlayerProps) {
                 <MediaVolumeRange className="p-2.5 max-sm:flex-1" />
               </span> : null}
             </div>
-            {resumeLine !== null ? (
-              <div role="status" data-slot="player-resume" className="flex items-center justify-center gap-3 text-base">
-                <span>{copy.resumedFrom(formatTime(resumeLine))}</span>
-                <Button variant="secondary" size="sm" onClick={startOver}>
-                  {copy.startOver}
-                </Button>
-              </div>
-            ) : null}
+            {/* The audio player draws no "Resuming from" line: it appeared after the page had settled and pushed the controls down. The scrubber already shows where it resumed. */}
           </div>
         </div>
       </MediaController>

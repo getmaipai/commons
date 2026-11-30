@@ -1,3 +1,7 @@
+## [ui-v0.5.822] - 2026-11-29
+
+- Audio player: no "Resuming from" line under the controls (it appeared late and shifted the page); the scrubber already shows the resumed place. The video player keeps its line.
+
 ## [ui-v0.5.821] - 2026-11-29
 
 - `prompt_bar` adds the panel layout contract, model and tile choices, settings sliders and rows, reference grids, numeric shuffle fields, status, Reset, menu and shortcut footer props. Existing layouts keep their defaults.
