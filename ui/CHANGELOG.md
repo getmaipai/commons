@@ -1,3 +1,7 @@
+## [ui-v0.5.825] - 2026-11-29
+
+- New `StackSelfUpdate`: the Stack's own update card (installed, available, last checked, Update with a confirm, Go back, a rolled-back or failed run in plain words; it keeps reading through the restart). Takes an optional `StackClient.selfUpdate` (`read`, `check`, `apply`, `rollback`); the fake client gains `selfUpdate`.
+
 ## [ui-v0.5.824] - 2026-11-29
 
 - New `StackAccountPage`: change the admin password (current, new, confirm; 8 characters minimum, as the Stack requires). Takes an optional `StackClient.account` (`changePassword(current, next)`); a host without it sees a plain line. The fake client gains `account`.

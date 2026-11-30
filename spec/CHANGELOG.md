@@ -1,3 +1,7 @@
+## [spec-v0.1.507] - 2026-11-29
+
+- `stack/screens.json`: new `stack-version` screen (group maintain) with kit `StackSelfUpdate` (matching ui 0.5.825).
+
 ## [spec-v0.1.506] - 2026-11-29
 
 - `stack/screens.json`: new `account` screen (group maintain) with kit `StackAccountPage` (matching ui 0.5.824).
