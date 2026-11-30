@@ -289,7 +289,19 @@ export interface StackCareClient {
   revert(id: string): Promise<StackCare>;
 }
 
+/** A download the model host refused because the file is gated: it waits for an access token. */
+export interface StackGatedDownload { id: string; label: string; host: string; message: string }
+/** Hugging Face access token for gated downloads. Optional: a host without it never shows the dialog. */
+export interface StackDownloadTokenClient {
+  /** `GET /stack/v1/downloads/gated`: the installs waiting for a token, and whether one is already saved (never the token). */
+  gated(): Promise<{ gated: StackGatedDownload[]; has_token: boolean }>;
+  /** `POST /stack/v1/downloads/token`: saves the token (encrypted, used only for the model host) and starts the waiting installs again. */
+  saveToken(token: string): Promise<{ ok: true; started: string[]; failed: Array<{ id: string; error: string }> }>;
+}
+
 export interface StackClient {
+  /** Optional: asks for a Hugging Face access token when a download needs one. */
+  downloadToken?: StackDownloadTokenClient;
   /** Optional admin account for `StackAccountPage`. */
   account?: StackAccountClient;
   /** Optional proxy routes, rules and dry run for `StackNetworkRoutes` and `StackConnectionsPage`. */

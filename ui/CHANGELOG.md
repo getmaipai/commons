@@ -1,3 +1,7 @@
+## [ui-v0.5.833] - 2026-11-30
+
+- `StackNeedsToken` (mounted by `StackModelsPage`, so the Stack admin page and Home both get it): when a download is refused because the model is gated, a dialog asks for the Hugging Face access token, with a link to where one is made, "Save and download", and a note that it stays on this computer. New optional `StackClient.downloadToken` (`gated()`, `saveToken()`); a host without it shows nothing.
+
 ## [ui-v0.5.832] - 2026-11-30
 
 - `StackHardwarePage`: `StackCare.unavailable` lists the providers that found nothing on this computer, each with its reason, so the page says plainly what can be monitored and what cannot (a Mac gives no temperature or fan readings without administrator rights).

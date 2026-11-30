@@ -4,7 +4,7 @@
 // refusal is a `StackClientError` with a plain sentence and a code. Nothing here is the Stack: it proves the page, not the engine.
 import { StackClientError } from "./StackClient";
 import type {
-  StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
+  StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackGatedDownload, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
   StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
   StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackCare, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
 } from "./StackClient";
@@ -29,7 +29,7 @@ export interface FakeStackClient extends StackClient {
   /** Every call the page made, in order. */
   readonly calls: FakeCall[];
   /** Make the next call to `method` fail with this sentence and code. */
-  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword", message: string, code?: string): void;
+  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword" | "downloadToken.gated" | "downloadToken.saveToken", message: string, code?: string): void;
   /** The current state, for assertions. */
   snapshot(): StackChoicesView;
   /** Call every subscriber, as the Stack's event feed would. */
@@ -46,6 +46,8 @@ export interface FakeStackClient extends StackClient {
   egress: FakeEgress;
   /** Paired Homes and MCP servers, in memory. */
   connections: FakeConnections;
+  /** Downloads waiting for a token, for a test to fill: `gatedRows.push({ id, label, host, message })`. */
+  gatedRows: StackGatedDownload[];
   /** The admin account, in memory: the password is `current-pass` until changed. */
   account: NonNullable<StackClient["account"]> & { password(): string };
   /** The hosted browser, in memory. `inputs` is what a person's pointer and keys sent; `push` plays a socket event to the open viewer. */
@@ -97,6 +99,7 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
   };
 
   const emit = () => { for (const listener of listeners) listener(); };
+  const gatedRows: StackGatedDownload[] = [];
   const gate = async (method: string, args: unknown[]) => {
     calls.push({ method, args });
     if (options.latencyMs) await new Promise((resolve) => setTimeout(resolve, options.latencyMs));
@@ -263,6 +266,18 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     loras: loraApi,
     egress: createFakeEgress(gate),
     connections: createFakeConnections(gate),
+    downloadToken: (() => {
+      let saved = false;
+      return {
+        async gated() { await gate("downloadToken.gated", []); return { gated: clone(gatedRows), has_token: saved }; },
+        async saveToken(token: string) {
+          await gate("downloadToken.saveToken", [token]);
+          if (!token.trim() || /\s/.test(token)) throw new StackClientError("That does not look like an access token. Copy the whole token from your Hugging Face settings and paste it again.", "token_not_usable");
+          saved = true; const started = gatedRows.map((row) => row.id); gatedRows.length = 0; return { ok: true as const, started, failed: [] };
+        },
+      };
+    })(),
+    gatedRows,
     account: (() => {
       let password = "current-pass";
       return {

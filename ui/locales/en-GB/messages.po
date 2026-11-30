@@ -65,7 +65,7 @@ msgid "ui.{count, plural, one {# minute} other {# minutes}}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:107
+#: src/stack/StackModelsPage.tsx:108
 msgid "ui.{count, plural, one {# model matches} other {# models match}}"
 msgstr ""
 
@@ -183,29 +183,29 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:119
-#: src/stack/StackModelsPage.tsx:91
+#: src/stack/StackModelsPage.tsx:92
 msgid "ui.{feature} is off. Anything it was running has stopped."
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:119
-#: src/stack/StackModelsPage.tsx:91
+#: src/stack/StackModelsPage.tsx:92
 msgid "ui.{feature} is on."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:139
+#: src/stack/StackModelsPage.tsx:140
 msgid "ui.{feature} moved down."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:139
+#: src/stack/StackModelsPage.tsx:140
 msgid "ui.{feature} moved up."
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:119
-#: src/stack/StackModelsPage.tsx:93
+#: src/stack/StackModelsPage.tsx:94
 msgid "ui.{feature} on or off"
 msgstr ""
 
@@ -742,7 +742,7 @@ msgid "ui.A minor"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:173
+#: src/stack/StackModelsPage.tsx:174
 msgid "ui.a model"
 msgstr ""
 
@@ -817,6 +817,11 @@ msgid "ui.Accepting"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackNeedsToken.tsx:57
+msgid "ui.Access token"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/settings/SettingsShellShowcase.tsx:25
 msgid "ui.Account"
 msgstr ""
@@ -885,8 +890,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackAddModel.tsx:40
-#: src/stack/StackModelsPage.tsx:256
-#: src/stack/StackModelsPage.tsx:259
+#: src/stack/StackModelsPage.tsx:257
+#: src/stack/StackModelsPage.tsx:260
 msgid "ui.Add a chat model"
 msgstr ""
 
@@ -1091,7 +1096,7 @@ msgid "ui.Ahead {seconds} seconds"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:188
+#: src/stack/StackModelsPage.tsx:189
 msgid "ui.AI and models"
 msgstr ""
 
@@ -1536,7 +1541,7 @@ msgid "ui.Brightness"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:257
+#: src/stack/StackModelsPage.tsx:258
 msgid "ui.Bring your own from Hugging Face. The Stack checks its size and licence first."
 msgstr ""
 
@@ -2737,7 +2742,7 @@ msgid "ui.Discuss"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:266
+#: src/stack/StackModelsPage.tsx:267
 msgid "ui.Disk space"
 msgstr ""
 
@@ -3289,7 +3294,7 @@ msgid "ui.Featured"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:243
+#: src/stack/StackModelsPage.tsx:244
 msgid "ui.Features"
 msgstr ""
 
@@ -3494,7 +3499,7 @@ msgid "ui.Free"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:199
+#: src/stack/StackModelsPage.tsx:200
 msgid "ui.Free up {size}"
 msgstr ""
 
@@ -3635,7 +3640,7 @@ msgid "ui.Hazy"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:268
+#: src/stack/StackModelsPage.tsx:269
 msgid "ui.Health"
 msgstr ""
 
@@ -3798,6 +3803,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:66
 msgid "ui.How the Stack reaches it"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNeedsToken.tsx:50
+msgid "ui.Hugging Face access token"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -4330,7 +4340,7 @@ msgstr ""
 #: src/primitives/RouteSkeleton.tsx:15
 #: src/schema/MediaStageNodeView.tsx:38
 #: src/stack/StackBrowserPage.tsx:364
-#: src/stack/StackModelsPage.tsx:224
+#: src/stack/StackModelsPage.tsx:225
 msgid "ui.Loading"
 msgstr ""
 
@@ -4526,6 +4536,11 @@ msgid "ui.Make"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackNeedsToken.tsx:59
+msgid "ui.Make a token on Hugging Face"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/band.tsx:31
 msgid "ui.make album"
 msgstr ""
@@ -4650,7 +4665,7 @@ msgid "ui.Memory"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:265
+#: src/stack/StackModelsPage.tsx:266
 msgid "ui.Memory and speed"
 msgstr ""
 
@@ -4782,7 +4797,7 @@ msgstr ""
 #: src/schema/NodeRenderer.tsx:2363
 #: src/schema/NodeRenderer.tsx:2689
 #: src/stack/StackCategorySheet.tsx:155
-#: src/stack/StackModelsPage.tsx:251
+#: src/stack/StackModelsPage.tsx:252
 #: src/ui/breadcrumb.tsx:102
 msgid "ui.More"
 msgstr ""
@@ -4846,12 +4861,12 @@ msgid "ui.Move {feature}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:152
+#: src/stack/StackModelsPage.tsx:153
 msgid "ui.Move {feature} down"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:151
+#: src/stack/StackModelsPage.tsx:152
 msgid "ui.Move {feature} up"
 msgstr ""
 
@@ -5012,7 +5027,7 @@ msgid "ui.Name"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:213
+#: src/stack/StackModelsPage.tsx:214
 msgid "ui.Name, version or licence"
 msgstr ""
 
@@ -5302,7 +5317,7 @@ msgid "ui.No MCP servers yet."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:103
+#: src/stack/StackModelsPage.tsx:104
 msgid "ui.No model matches \"{query}\". Try a name, a version such as 3.8, a licence or a feature."
 msgstr ""
 
@@ -5506,6 +5521,7 @@ msgid "ui.Not in use"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackNeedsToken.tsx:64
 #: src/stack/StackRecommended.tsx:120
 msgid "ui.Not now"
 msgstr ""
@@ -5727,7 +5743,7 @@ msgstr ""
 #: src/elements/switch-tile.tsx:6
 #: src/primitives/SleepTimer.tsx:76
 #: src/stack/StackLevelList.tsx:38
-#: src/stack/StackModelsPage.tsx:150
+#: src/stack/StackModelsPage.tsx:151
 #: src/stack/stackWords.ts:45
 #: src/stack/stackWords.ts:69
 msgid "ui.Off"
@@ -6108,6 +6124,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackAddModel.tsx:41
 msgid "ui.Paste a link to a model on Hugging Face. The Stack checks its size and licence, downloads it and checks the file before it is used."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNeedsToken.tsx:41
+msgid "ui.Paste the access token first."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -6573,7 +6594,7 @@ msgid "ui.Primary navigation"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:145
+#: src/stack/StackModelsPage.tsx:146
 msgid "ui.Priority order"
 msgstr ""
 
@@ -6783,7 +6804,7 @@ msgid "ui.Recommended"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:197
+#: src/stack/StackModelsPage.tsx:198
 #: src/stack/StackRecommended.tsx:66
 msgid "ui.Recommended setup"
 msgstr ""
@@ -6862,7 +6883,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/primitives/ArticleView.tsx:299
 #: src/primitives/ArticleView.tsx:300
-#: src/stack/StackModelsPage.tsx:263
+#: src/stack/StackModelsPage.tsx:264
 msgid "ui.Related"
 msgstr ""
 
@@ -7400,6 +7421,11 @@ msgid "ui.Save"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackNeedsToken.tsx:65
+msgid "ui.Save and download"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackNetworkRoutes.tsx:70
 msgid "ui.Save route"
 msgstr ""
@@ -7575,7 +7601,7 @@ msgid "ui.Search locations"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:214
+#: src/stack/StackModelsPage.tsx:215
 msgid "ui.Search models"
 msgstr ""
 
@@ -7591,7 +7617,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:101
-#: src/stack/StackModelsPage.tsx:108
+#: src/stack/StackModelsPage.tsx:109
 msgid "ui.Search results"
 msgstr ""
 
@@ -8836,7 +8862,7 @@ msgid "ui.The model list could not be read. Try again in a moment."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:231
+#: src/stack/StackModelsPage.tsx:232
 msgid "ui.The models could not be shown"
 msgstr ""
 
@@ -8991,6 +9017,16 @@ msgid "ui.The styles could not be read. Reload the page."
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackNeedsToken.tsx:44
+msgid "ui.The token could not be saved. Try again."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNeedsToken.tsx:60
+msgid "ui.The token is stored on this computer, encrypted, and used only to download from Hugging Face."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackAccountPage.tsx:23
 msgid "ui.The two new passwords are different. Type the same one in both boxes."
 msgstr ""
@@ -9081,8 +9117,13 @@ msgid "ui.This computer"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:191
+#: src/stack/StackModelsPage.tsx:192
 msgid "ui.This computer has about {memory} GB of memory for AI and {disk} free on disk."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNeedsToken.tsx:52
+msgid "ui.This download needs a Hugging Face token"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -9400,7 +9441,7 @@ msgstr ""
 #: src/elements/video-player.tsx:118
 #: src/primitives/AsyncState.tsx:85
 #: src/stack/StackBrowserPage.tsx:243
-#: src/stack/StackModelsPage.tsx:233
+#: src/stack/StackModelsPage.tsx:234
 msgid "ui.Try again"
 msgstr ""
 
@@ -9641,7 +9682,7 @@ msgid "ui.Updated to {version}."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:267
+#: src/stack/StackModelsPage.tsx:268
 msgid "ui.Updates"
 msgstr ""
 
@@ -9778,7 +9819,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackModelList.tsx:52
-#: src/stack/StackModelsPage.tsx:121
+#: src/stack/StackModelsPage.tsx:122
 msgid "ui.Version {version}"
 msgstr ""
 
@@ -9890,6 +9931,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/music-track.tsx:35
 msgid "ui.Waiting its turn. Your song starts soon."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNeedsToken.tsx:55
+msgid "ui.Waiting: {names}"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -10005,7 +10051,7 @@ msgid "ui.What would happen"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:143
+#: src/stack/StackModelsPage.tsx:144
 msgid "ui.When memory is tight, features higher in this list are served first."
 msgstr ""
 
@@ -10025,7 +10071,7 @@ msgid "ui.Where traffic goes"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:142
+#: src/stack/StackModelsPage.tsx:143
 msgid "ui.Which feature goes first"
 msgstr ""
 

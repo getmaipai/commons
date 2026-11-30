@@ -22,6 +22,7 @@ import { StackCategorySheet } from "./StackCategorySheet";
 import { StackFreeSpaceDialog } from "./StackFreeSpace";
 import { StackDrives } from "./StackDrives";
 import { StackLicences } from "./StackLicences";
+import { StackNeedsToken } from "./StackNeedsToken";
 import { IconChip, NoticeLine, Pill } from "./StackParts";
 import type { Notice } from "./StackParts";
 import { StackRecommendedSheet } from "./StackRecommended";
@@ -287,6 +288,7 @@ export function StackModelsPage({ client, extraSections, lockedItems, onNavigate
           <StackRecommendedSheet open={recommendedOpen} state={state} view={view} onClose={() => setRecommendedOpen(false)} />
           <StackFreeSpaceDialog open={freeOpen} state={state} view={view} onClose={() => setFreeOpen(false)} />
           <StackAddModelDialog open={addOpen} state={state} onClose={() => setAddOpen(false)} />
+          <StackNeedsToken client={client} {...(pollMs === undefined ? {} : { pollMs })} />
         </>
       )}
     </div>
