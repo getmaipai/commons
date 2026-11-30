@@ -62,6 +62,9 @@ export interface StackBrowserPageProps {
 type Live = { controller: "agent" | "person"; address: string; title: string; loading: boolean; canBack: boolean; canForward: boolean; error: string | null };
 const blank = (address: string) => address === "" || address === "about:blank";
 
+/** The most text one paste carries, the same cap the Stack enforces (a larger paste is refused here in words rather than cut). */
+const CLIP_MAX_CHARS = 16_000;
+
 export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAddress }: StackBrowserPageProps) {
   const browser = client.browser;
   const [sessions, setSessions] = useState<StackBrowserSession[] | null>(null);
@@ -73,6 +76,8 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const [suggestions, setSuggestions] = useState<StackBrowserSuggestion[]>([]);
   const [chosen, setChosen] = useState(-1);
   const typedByPerson = useRef(false);
+  const clipAsked = useRef(new Set<number>()); // ids of copy and cut asks still waiting for the page's answer
+  const clipId = useRef(0);
   // An address just sent: like any browser, the bar keeps what was typed and the tab says it is loading until the page has moved, however long the site takes.
   const [pending, setPending] = useState<{ text: string; from: string; sawLoading: boolean } | null>(null);
   const [live, setLive] = useState<Live | null>(null);
@@ -149,6 +154,10 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     }, 5000);
     return () => window.clearInterval(timer);
   }, [browser, session?.id]);
+  const writeClipboard = async (text: string) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { setNotice({ kind: "error", text: i18n._({ id: "ui.The text could not be copied to your clipboard. Allow clipboard access for this site in your browser, then try again.", message: "The text could not be copied to your clipboard. Allow clipboard access for this site in your browser, then try again." }) }); }
+  };
   const fail = (cause: unknown) => setNotice({ kind: "error", text: sentenceOf(cause, fallback()) });
 
   const refresh = useCallback(async () => { if (browser) setSessions((await browser.list()).sessions); }, [browser]);
@@ -197,6 +206,11 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
         else if (event.state === "unavailable") { video.current?.close(); video.current = null; setLink({ phase: "closed", reason: event.reason?.trim() || "The picture stopped. Try again." }); }
         return;
       }
+      if (event.t === "clip") { // the answer to a copy this person asked for; one nobody asked for is ignored
+        if (!clipAsked.current.delete(event.id) || event.text === "") return;
+        void writeClipboard(event.text);
+        return;
+      }
       if (event.t === "sound") { clock.current.observe(event.at, master.current.nowMs()); player.current?.push(event.packet, event.at); return; }
       if (event.t === "audio") { if (event.state !== "on") { stopSound(); setSound(event.state === "unavailable" ? "unavailable" : "off"); } return; }
       if (event.t === "state") {
@@ -215,9 +229,9 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     const text = address.trim();
     if (!ask || !editing || !typedByPerson.current || text === "") { setSuggestions([]); setChosen(-1); return; }
     let alive = true;
-    const timer = window.setTimeout(() => { void ask.call(browser, sessionId, text).then((r) => { if (alive) { setSuggestions(r.suggestions.slice(0, 8)); setChosen(-1); } }).catch(() => { if (alive) setSuggestions([]); }); }, 120);
+    const timer = window.setTimeout(() => { void ask.call(browser, sessionId, text, sessionId === null && profileName.trim() !== "" ? profileName.trim() : undefined).then((r) => { if (alive) { setSuggestions(r.suggestions.slice(0, 8)); setChosen(-1); } }).catch(() => { if (alive) setSuggestions([]); }); }, 120);
     return () => { alive = false; window.clearTimeout(timer); };
-  }, [address, editing, browser, sessionId]);
+  }, [address, editing, browser, sessionId, profileName]);
 
   // The address bar follows the page until the person starts typing in it.
   useEffect(() => { if (!editing && live && pending === null) setAddress(blank(live.address) ? "" : live.address); }, [live?.address, editing, pending]);
@@ -231,6 +245,22 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const controller = live?.controller ?? session?.controller ?? "agent";
   const mine = controller === "person";
   const ready = mine && !locked && link.phase === "open";
+
+  // Paste: the person's clipboard is read only in the browser's own paste event (so no permission prompt and no background read), only while the
+  // hosted page is focused and the person holds control. The assistant's turn never gets here: nothing is read and nothing is sent.
+  useEffect(() => {
+    if (!mine || locked) return;
+    const onPaste = (event: ClipboardEvent) => {
+      if (!canvas.current || (document.activeElement !== canvas.current && event.target !== canvas.current)) return;
+      event.preventDefault();
+      const text = event.clipboardData?.getData("text/plain") ?? "";
+      if (text === "") return;
+      if (text.length > CLIP_MAX_CHARS) { setNotice({ kind: "error", text: i18n._({ id: "ui.That is too much text to paste (the limit is {limit} characters). Copy a shorter piece and try again.", message: "That is too much text to paste (the limit is {limit} characters). Copy a shorter piece and try again.", values: { limit: CLIP_MAX_CHARS.toLocaleString("en-US") } }) }); return; }
+      stream.current?.send({ t: "paste", text });
+    };
+    document.addEventListener("paste", onPaste);
+    return () => document.removeEventListener("paste", onPaste);
+  }, [mine, locked]);
 
   // The page's window follows this pane, so the picture is sharp and never stretched (only the person's turn: the agent's window is its own).
   useEffect(() => {
@@ -430,6 +460,14 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                 onContextMenu={(event) => event.preventDefault()}
                 onKeyDown={(event) => {
                   if (!mine) return;
+                  const chord = (event.metaKey || event.ctrlKey) && !event.altKey; const letter = event.key.toLowerCase();
+                  if (chord && letter === "v") return; // left alone: the browser then raises its paste event, which carries the person's clipboard (see below)
+                  if (chord && (letter === "c" || letter === "x")) { // the page's selection comes back as a `clip` event and goes to the person's clipboard
+                    event.preventDefault();
+                    const id = ++clipId.current; if (clipAsked.current.size > 8) clipAsked.current.clear(); clipAsked.current.add(id);
+                    send({ t: letter === "x" ? "cut" : "copy", id });
+                    return;
+                  }
                   event.preventDefault();
                   if (event.key.length === 1 && !event.ctrlKey && !event.metaKey) send({ t: "key", type: "char", key: event.key, text: event.key });
                   else { send({ t: "key", type: "down", key: event.key }); send({ t: "key", type: "up", key: event.key }); }

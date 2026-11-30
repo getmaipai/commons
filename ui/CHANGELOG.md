@@ -1,3 +1,8 @@
+## [ui-v0.5.849] - 2026-11-30
+
+- Hosted browser page: a clipboard bridge. Cmd or Ctrl+V sends the person's clipboard text into the focused field of the hosted page as one paste (read in the browser's own paste event, only while the person holds control, at most 16,000 characters, never read while the assistant drives); Cmd or Ctrl+C and X ask the page for its selection and write the answer to the person's clipboard. New `StackBrowserInput` kinds `paste`, `copy`, `cut` and stream event `clip`.
+- Hosted browser address suggestions with no session yet pass the saved sign-in name being set up (`StackBrowserClient.suggest(id, text, profile?)`), so that sign-in's visited pages are listed before the common sites.
+
 ## [ui-v0.5.848] - 2026-11-30
 
 - Studio `layout: "workspace"` on a phone: the preview, then the docked timeline, then the tool tiles and property tabs (they came before the timeline).

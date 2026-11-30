@@ -413,6 +413,19 @@ describe("Browser page address suggestions", () => {
     await waitFor(() => expect(client.calls.some((call) => call.method === "browser.create")).toBe(true));
   });
 
+  test("with no session yet, the saved sign-in being set up is named so its visited pages are listed first", async () => {
+    const client = createFakeStackClient();
+    const asked: Array<[string | null, string | undefined]> = [];
+    (client.browser as { suggest?: unknown }).suggest = async (id: string | null, text: string, profile?: string) => { asked.push([id, profile]); return { suggestions: [{ address: "https://recipes.example.com/soup", title: "Soup recipes", kind: "visited" as const }].filter((r) => r.address.includes(text)) }; };
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    const name = (await screen.findByLabelText("Saved sign-in (optional)")) as HTMLInputElement;
+    await act(async () => { fireEvent.change(name, { target: { value: "home-accounts" } }); });
+    const input = (await screen.findByLabelText("Address")) as HTMLInputElement;
+    await act(async () => { fireEvent.focus(input); fireEvent.change(input, { target: { value: "recipes" } }); });
+    expect(await screen.findByRole("option", { name: /recipes\.example\.com/ })).toBeTruthy();
+    expect(asked.at(-1)).toEqual([null, "home-accounts"]);
+  });
+
   test("a host without suggestions, or a Stack that fails to answer, leaves the plain address bar", async () => {
     const client = createFakeStackClient();
     client.browser.sessions.push({ id: "s1", state: "ready", controller: "person", confirm: "none", resting_hosts: [], address: "about:blank", held: null });
@@ -421,5 +434,91 @@ describe("Browser page address suggestions", () => {
     await act(async () => { fireEvent.focus(input); fireEvent.change(input, { target: { value: "exa" } }); });
     expect(screen.queryAllByRole("option")).toHaveLength(0);
     expect(input.value).toBe("exa");
+  });
+});
+
+describe("Browser page clipboard", () => {
+  const written: string[] = [];
+  const setClipboard = (impl: (text: string) => Promise<void>) => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (text: string) => { await impl(text); written.push(text); } } });
+  const drive = async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-clip0001" });
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    const view = await screen.findByRole("img", { name: "The hosted browser's page" });
+    await said(client, "person");
+    return { client, view };
+  };
+  const pasteOf = (text: string) => ({ clipboardData: { getData: (type: string) => (type === "text/plain" || type === "text" ? text : "") } });
+  afterEach(() => { written.length = 0; });
+
+  test("Cmd or Ctrl+V sends the person's clipboard text as one paste, and no key presses", async () => {
+    const { client, view } = await drive();
+    await act(async () => { fireEvent.keyDown(view, { key: "v", metaKey: true }); });
+    await act(async () => { fireEvent.keyDown(view, { key: "v", ctrlKey: true }); });
+    expect(client.browser.inputs.filter((i) => i.t === "key")).toHaveLength(0);
+    await act(async () => { fireEvent.paste(view, pasteOf("two\nlines with ünïcode")); });
+    expect(client.browser.inputs).toContainEqual({ t: "paste", text: "two\nlines with ünïcode" });
+  });
+
+  test("the keydown for the paste shortcut is left alone, so the browser still raises its paste event", async () => {
+    const { view } = await drive();
+    const event = new KeyboardEvent("keydown", { key: "v", metaKey: true, bubbles: true, cancelable: true });
+    await act(async () => { view.dispatchEvent(event); });
+    expect(event.defaultPrevented).toBe(false);
+  });
+
+  test("an empty clipboard sends nothing, and text over the limit is refused in plain words", async () => {
+    const { client, view } = await drive();
+    await act(async () => { fireEvent.paste(view, pasteOf("")); });
+    expect(client.browser.inputs.filter((i) => i.t === "paste")).toHaveLength(0);
+    await act(async () => { fireEvent.paste(view, pasteOf("x".repeat(16_001))); });
+    expect(client.browser.inputs.filter((i) => i.t === "paste")).toHaveLength(0);
+    expect(await screen.findByText(/too much text to paste/)).toBeTruthy();
+  });
+
+  test("while the assistant drives, paste, copy and cut send nothing and the clipboard is never read", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-clip0002" });
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    const view = await screen.findByRole("img", { name: "The hosted browser's page" });
+    await said(client, "agent");
+    let read = 0;
+    await act(async () => { fireEvent.paste(view, { clipboardData: { getData: () => { read += 1; return "secret"; } } }); });
+    await act(async () => { fireEvent.keyDown(view, { key: "c", metaKey: true }); });
+    await act(async () => { fireEvent.keyDown(view, { key: "x", ctrlKey: true }); });
+    expect(client.browser.inputs).toHaveLength(0);
+    expect(read).toBe(0);
+  });
+
+  test("Cmd or Ctrl+C and X ask the page for its selection; the answer is written to the person's clipboard", async () => {
+    setClipboard(async () => undefined);
+    const { client, view } = await drive();
+    await act(async () => { fireEvent.keyDown(view, { key: "c", metaKey: true }); });
+    const asked = client.browser.inputs.find((i) => i.t === "copy");
+    expect(asked).toBeTruthy();
+    expect(client.browser.inputs.filter((i) => i.t === "key")).toHaveLength(0);
+    await act(async () => { client.browser.push({ t: "clip", id: (asked as { id: number }).id, text: "chosen words" }); });
+    await waitFor(() => expect(written).toEqual(["chosen words"]));
+    await act(async () => { fireEvent.keyDown(view, { key: "X", ctrlKey: true }); });
+    expect(client.browser.inputs.some((i) => i.t === "cut")).toBe(true);
+  });
+
+  test("an answer nobody asked for, or an empty one, never touches the clipboard", async () => {
+    setClipboard(async () => undefined);
+    const { client, view } = await drive();
+    await act(async () => { client.browser.push({ t: "clip", id: 999, text: "unasked" }); });
+    await act(async () => { fireEvent.keyDown(view, { key: "c", metaKey: true }); });
+    const asked = client.browser.inputs.find((i) => i.t === "copy") as { id: number };
+    await act(async () => { client.browser.push({ t: "clip", id: asked.id, text: "" }); });
+    expect(written).toEqual([]);
+  });
+
+  test("a clipboard the browser will not let the page write says what to do", async () => {
+    setClipboard(async () => { throw new Error("denied"); });
+    const { client, view } = await drive();
+    await act(async () => { fireEvent.keyDown(view, { key: "c", metaKey: true }); });
+    const asked = client.browser.inputs.find((i) => i.t === "copy") as { id: number };
+    await act(async () => { client.browser.push({ t: "clip", id: asked.id, text: "words" }); });
+    expect(await screen.findByText(/could not be copied/i)).toBeTruthy();
   });
 });

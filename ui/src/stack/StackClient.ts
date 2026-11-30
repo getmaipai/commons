@@ -134,7 +134,9 @@ export type StackBrowserStreamEvent =
   | { t: "sound"; at: number; packet: Uint8Array }
   /** Video (BROWSER-16, BROWSER-19): `state` is `on` when the capture runs, `restart` when it began again at another size (the decoder starts fresh), `unavailable` with a `reason` when it ended for good; `video_frame` is one H.264 access unit. */
   | { t: "video"; state: "on" | "off" | "unavailable" | "restart"; reason?: string }
-  | { t: "video_frame"; key: boolean; seq: number; at: number; data: Uint8Array };
+  | { t: "video_frame"; key: boolean; seq: number; at: number; data: Uint8Array }
+  /** The answer to a `copy` or `cut` the person sent: the page's selection (empty when nothing was selected), with the id the page sent. Goes to the sender only and is never stored or logged. */
+  | { t: "clip"; id: number; text: string };
 /** What a person's pointer and keys send back, in page pixels. */
 export type StackBrowserInput =
   | { t: "pointer"; type: "move" | "down" | "up" | "wheel"; x: number; y: number; button?: "left" | "right" | "middle"; dy?: number }
@@ -148,7 +150,10 @@ export type StackBrowserInput =
   | { t: "audio"; on: boolean }
   /** H.264 video instead of JPEG pictures, for a viewer that can decode it; and a request for a new key frame after lost frames. */
   | { t: "video"; on: boolean }
-  | { t: "keyframe" };
+  | { t: "keyframe" }
+  /** The clipboard bridge (only while the person holds control): paste puts the person's text into the focused field in one insertion (at most 16,000 characters); copy and cut ask for the page's selection and are answered by a `clip` event with the same id. */
+  | { t: "paste"; text: string }
+  | { t: "copy" | "cut"; id: number };
 export interface StackBrowserStream { send(input: StackBrowserInput): void; close(): void }
 /** A saved sign-in (`GET /stack/v1/browser/sessions/profiles`): a name and a size, never the state itself. */
 /** One address offered while typing: a page this browser (its saved sign-in, or this session) visited, or a common site. */
@@ -189,8 +194,8 @@ export interface StackBrowserClient {
   /** `GET` the connections (routes and the default). A host that cannot list them leaves this out and the page shows no connection button. */
   connections?(): Promise<StackBrowserConnections>;
   create(body: { id: string; egress?: string; allow_hosts?: string[]; deny_hosts?: string[]; downloads?: boolean; profile?: string }): Promise<StackBrowserSession>;
-  /** `GET /stack/v1/browser/sessions/{id}/suggest?q=`: addresses that complete what is typed (visited pages first, then common sites). `id` is null on a blank new tab with no session yet: `GET .../sessions/suggest?q=`, common sites only. A host without it shows a plain address bar. */
-  suggest?(id: string | null, text: string): Promise<{ suggestions: StackBrowserSuggestion[] }>;
+  /** `GET /stack/v1/browser/sessions/{id}/suggest?q=`: addresses that complete what is typed (visited pages first, then common sites). `id` is null on a blank new tab with no session yet: `GET .../sessions/suggest?q=&profile=`: the named saved sign-in's visited pages, then common sites. A host without it shows a plain address bar. */
+  suggest?(id: string | null, text: string, profile?: string): Promise<{ suggestions: StackBrowserSuggestion[] }>;
   /** Saved sign-ins and forgetting one. A host that has no profiles leaves these out and the page shows no sign-in field. */
   profiles?(): Promise<{ profiles: StackBrowserProfile[] }>;
   deleteProfile?(name: string): Promise<void>;
