@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, Film, Image as ImageIcon, Mic, Plus, SlidersHorizontal, Trash2, ArrowUp, X, CircleAlert, RotateCcw, MoreHorizontal, LoaderCircle, Shuffle } from "lucide-react";
+import { ChevronDown, Film, Image as ImageIcon, Mic, Plus, SlidersHorizontal, Trash2, ArrowUp, X, CircleAlert, RotateCcw, MoreHorizontal, LoaderCircle, Shuffle, Sparkles } from "lucide-react";
 import { cn } from "cn";
 import { FOCUS_RING_INSET, hitArea } from "../utils";
 import { Button } from "../ui/button";
@@ -231,6 +231,18 @@ export interface PromptBarProps {
   onReset?: () => void;
   menu?: readonly { label: string; icon?: string; onSelect: () => void }[];
   shortcut?: "mod+enter";
+  /** WRITE-IT-01: "Write it for me". Draws a Write it for me button under the box; once the words were written it shows "Written for you" with Undo and Write another.
+   * With a writer, pressing Make on an empty box calls `onWrite` instead of making anything, so the person reads the words first. */
+  writer?: PromptBarWriter;
+}
+
+export interface PromptBarWriter {
+  busy: boolean;
+  /** True while the box holds words the writer wrote (until Undo). */
+  written: boolean;
+  error?: string | null;
+  onWrite: (another: boolean) => void;
+  onUndo: () => void;
 }
 
 type Mode = "inline" | "panel" | "dock";
@@ -262,9 +274,31 @@ function CategoryChipCards({ chip, locked, columns }: { chip: PromptBarChip; loc
   return <div className="flex min-w-0 flex-col gap-3"><div className="flex min-w-0 gap-2 overflow-x-auto">{["All", ...categories].map((item) => <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)} className={cn("min-h-12 shrink-0 rounded-full border px-4 text-sm", category === item ? "border-primary bg-primary/10" : "border-border text-muted-foreground")}>{item}</button>)}</div><ChipCards chip={filtered} locked={locked} columns={columns} /></div>;
 }
 
+/** WRITE-IT-01: the line under the box. Plain buttons, no new colours; the status line is read out when it changes. */
+function WriterRow({ writer, hasText }: { writer: PromptBarWriter; hasText: boolean }) {
+  return (
+    <div data-slot="prompt-bar-writer" data-written={writer.written ? "true" : undefined} className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 px-1 text-sm text-muted-foreground">
+      {writer.busy ? (
+        <span role="status" className="inline-flex items-center gap-1.5"><LoaderCircle className="size-4 animate-spin" aria-hidden="true" />{i18n._({ id: "ui.Writing it for you…", message: "Writing it for you…" })}</span>
+      ) : writer.written ? (
+        <>
+          <span role="status" data-slot="prompt-bar-written" className="inline-flex items-center gap-1.5 text-foreground"><Sparkles className="size-4" aria-hidden="true" />{i18n._({ id: "ui.Written for you", message: "Written for you" })}</span>
+          <button type="button" onClick={writer.onUndo} className={cn("rounded-md px-1.5 py-0.5 underline-offset-2 hover:underline", FOCUS_RING_INSET, hitArea(1))}>{i18n._({ id: "ui.Undo", message: "Undo" })}</button>
+          <button type="button" onClick={() => writer.onWrite(true)} className={cn("rounded-md px-1.5 py-0.5 underline-offset-2 hover:underline", FOCUS_RING_INSET, hitArea(1))}>{i18n._({ id: "ui.Write another", message: "Write another" })}</button>
+        </>
+      ) : (
+        <button type="button" onClick={() => writer.onWrite(false)} className={cn("inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 hover:text-foreground", FOCUS_RING_INSET, hitArea(1))}>
+          <Sparkles className="size-4" aria-hidden="true" />{hasText ? i18n._({ id: "ui.Write it better for me", message: "Write it better for me" }) : i18n._({ id: "ui.Write it for me", message: "Write it for me" })}
+        </button>
+      )}
+      {writer.error ? <span role="alert" className="text-[var(--destructive)]">{writer.error}</span> : null}
+    </div>
+  );
+}
+
 /** The prompt box of a make flow: a text box, chips that each choose one value, the Standard, Boost, Max segment and one Make button.
  * It holds no state of its own. Videos Create draws it through the `prompt_bar` schema node and the chat video card draws it directly. */
-export function PromptBar({ label, placeholder, value, onValueChange, maxLength, fields = [], chips = [], modeSelector, modes, mode: selectedMode, onModeChange, quality, references = [], tier, submitLabel = i18n._({ id: "ui.Make", message: "Make" }), fieldSize = "default", submitDetailPlacement = "below", onSubmit, busy = false, disabledReason, leading, error, className, placement = "inline", layout: barLayout = "block", chatDistribution, suggestions = [], submitDetail, optionsLabel = i18n._({ id: "ui.Options", message: "Options" }), foldLabel = i18n._({ id: "ui.More settings", message: "More settings" }), suggestedStyles = [], onDismissSuggestion, shape = "default", accent, status, reset, onReset, menu = [], shortcut }: PromptBarProps) {
+export function PromptBar({ label, placeholder, value, onValueChange, maxLength, fields = [], chips = [], modeSelector, modes, mode: selectedMode, onModeChange, quality, references = [], tier, submitLabel = i18n._({ id: "ui.Make", message: "Make" }), fieldSize = "default", submitDetailPlacement = "below", onSubmit, busy = false, disabledReason, leading, error, className, placement = "inline", layout: barLayout = "block", chatDistribution, suggestions = [], submitDetail, optionsLabel = i18n._({ id: "ui.Options", message: "Options" }), foldLabel = i18n._({ id: "ui.More settings", message: "More settings" }), suggestedStyles = [], onDismissSuggestion, shape = "default", accent, status, reset, onReset, menu = [], shortcut, writer }: PromptBarProps) {
   const layout = useSplitViewLayout();
   const phone = useIsPhoneLayout();
   const mode: Mode = (placement === "panel" || barLayout === "panel") && layout ? (layout === "side" ? "panel" : "dock") : "inline";
@@ -278,7 +312,8 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
   const emptyOk = Boolean((modes?.find((item) => item.id === selectedMode) ?? modes?.[0])?.allowEmpty);
   // A recipe (fields shown above the box) can be made from its examples alone, so the box may stay empty while a field is shown.
   const emptyAllowed = emptyOk || fields.length > 0;
-  const ready = !blocked && (!empty || emptyAllowed);
+  const writeFirst = Boolean(writer) && empty && !emptyAllowed;
+  const ready = !blocked && (!empty || emptyAllowed || Boolean(writer && !writer.busy));
   const canChatSubmit = !busy && (!empty || emptyAllowed);
   // Engine availability disables the submit action, not composition. People can draft words and
   // choose settings while an engine is stopped or being installed.
@@ -295,7 +330,7 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
   const modeEnabled = Boolean(modes?.length && currentMode);
   const placeholderFade = usePlaceholderFade(currentMode?.placeholder ?? placeholder);
 
-  function trySubmit() { if (chatDistribution === "start_end" && inChat ? canChatSubmit : ready) onSubmit(); }
+  function trySubmit() { if (writeFirst) { if (ready) writer!.onWrite(false); return; } if (chatDistribution === "start_end" && inChat ? canChatSubmit : ready) onSubmit(); }
 
   const errorRow = (
     <>
@@ -316,6 +351,7 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
   const textbox = (rows: number, extra?: string) => {
     const bare = mode !== "inline" || Boolean(inField) || inComposer;
     return (
+      <>
       <Textarea
         ref={field}
         shape={inChat ? "default" : "rounded"}
@@ -334,6 +370,8 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); trySubmit(); }
         }}
       />
+      {writer ? <WriterRow writer={writer} hasText={!empty} /> : null}
+      </>
     );
   };
 

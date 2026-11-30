@@ -6648,6 +6648,47 @@
             }
           }
         },
+        "writer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "target",
+            "surface"
+          ],
+          "description": "WRITE-IT-01: \"Write it for me\". The bar posts its words, chip values, chosen cast and length to `target` and puts the written paragraph in the box, marked \"Written for you\" with Undo and Write another. Pressing Make on an empty box writes first and makes nothing.",
+          "properties": {
+            "target": {
+              "type": "string",
+              "pattern": "^/api/[A-Za-z0-9_/-]{1,80}$"
+            },
+            "surface": {
+              "enum": [
+                "video",
+                "image",
+                "film"
+              ]
+            },
+            "seconds_state": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "maxLength": 40
+            },
+            "previous_state": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "maxLength": 40
+            },
+            "cast_states": {
+              "type": "array",
+              "maxItems": 6,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "maxLength": 40
+              }
+            }
+          }
+        },
         "style_suggest": {
           "type": "object",
           "additionalProperties": false,

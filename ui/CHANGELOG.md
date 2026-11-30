@@ -1,3 +1,7 @@
+## [ui-v0.5.842] - 2026-11-30
+
+- `prompt_bar` node `writer` (and `PromptBar` prop `writer`): a "Write it for me" button under the box posts the words, chips, cast, length and previous shot to the page's target and puts the written paragraph in the box, marked "Written for you" with Undo and Write another. Pressing Make on an empty box writes first and makes nothing.
+
 ## [ui-v0.5.841] - 2026-11-30
 
 - `StackHealthPage`: a cause that repeats the message is said once, and a long message (an engine's own error) is clamped to four lines with the full text on hover.

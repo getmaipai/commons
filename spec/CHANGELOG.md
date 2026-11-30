@@ -1,3 +1,7 @@
+## [spec-v0.1.516] - 2026-11-30
+
+- `ui/schema.json` `prompt_bar.writer`: `target`, `surface` (video, image, film) and optional `seconds_state`, `previous_state`, `cast_states`.
+
 ## [spec-v0.1.515] - 2026-11-30
 
 - `media-template` fragment groups `time_of_day`, `air`, `hair`, `atmosphere`, `texture`, `depth`, `pace`, `feeling`, `match` (DETAIL-LIB-01), and an optional `auto` rule (`when`, `unless_words`) the prompt writer reads.

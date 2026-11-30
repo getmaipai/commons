@@ -711,6 +711,19 @@ export const PromptBarNodeSchema = z.object({
   starts: z.enum(["picture", "video"]).optional(),
   /** A plain line that turns the bar's submit off and is shown under it (a coming-soon page). The host's `makingNotice` is not needed. */
   disabled_reason: z.string().min(1).max(160).optional(),
+  /** WRITE-IT-01: "Write it for me". The bar posts its words, chips and chosen cast to `target` and puts the written paragraph in the box, marked "Written for you" with Undo and Write another. An empty box writes first and makes nothing. */
+  writer: z
+    .object({
+      target: z.string().regex(/^\/api\/[A-Za-z0-9_\/-]{1,80}$/),
+      surface: z.enum(["video", "image", "film"]),
+      /** Page-state names the host fills: the length in seconds and the previous film shot's text. */
+      seconds_state: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40).optional(),
+      previous_state: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40).optional(),
+      /** Reference slots (by state name) whose chosen ids are the cast. */
+      cast_states: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/).max(40)).max(6).optional(),
+    })
+    .strict()
+    .optional(),
   /** STYLES-04: up to `max` removable "suggested style" chips under the prompt, from a bound list of {id, name, kind}. */
   style_suggest: z
     .object({

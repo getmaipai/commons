@@ -931,6 +931,41 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
   const detailValue = node.submit_detail ? (node.submit_detail.state === node.tier?.state ? tier : picked[node.submit_detail.state]) : undefined;
   const submitDetail = node.submit_detail && detailValue !== undefined ? node.submit_detail.labels[String(detailValue)] : undefined;
 
+  // WRITE-IT-01: "Write it for me". The box keeps the words it had so Undo can put them back; nothing is made until the person presses Make.
+  const writerCfg = node.writer;
+  const [writtenFrom, setWrittenFrom] = useState<string | null>(null);
+  const [writing, setWriting] = useState(false);
+  const [writeError, setWriteError] = useState<string | null>(null);
+  function writeForMe(another: boolean) {
+    if (!writerCfg || writing) return;
+    const cast = (writerCfg.cast_states ?? refs.filter((ref) => ref.kind === "character" || ref.kind === "place" || ref.kind === "prop").map((ref) => ref.state))
+      .flatMap((name) => (filled[name] ?? []).map((choice) => choice.id));
+    const secondsRaw = writerCfg.seconds_state ? Number(picked[writerCfg.seconds_state] ?? state[writerCfg.seconds_state]) : NaN;
+    const previous = writerCfg.previous_state && typeof state[writerCfg.previous_state] === "string" ? (state[writerCfg.previous_state] as string) : undefined;
+    const chipValues: Record<string, string | number> = {};
+    for (const chip of chips) if (!chipUnusable(chip, tier) && picked[chip.state] !== undefined) chipValues[chip.state] = picked[chip.state]!;
+    const before = writtenFrom ?? text;
+    setWriting(true);
+    setWriteError(null);
+    request<{ text: string }>(writerCfg.target, {
+      method: "POST", headers: { "content-type": "application/json" }, timeoutMs: 45_000,
+      body: JSON.stringify({ surface: writerCfg.surface, words: before, cast, chips: chipValues, ...(Number.isFinite(secondsRaw) ? { seconds: secondsRaw } : {}), ...(previous ? { previous } : {}), ...(another ? { another: true } : {}) }),
+    }).then((got) => {
+      setWrittenFrom(before);
+      setText(got.text);
+      writer?.merge({ [promptKey]: got.text });
+    }, (err: unknown) => {
+      setWriteError(err instanceof Error && err.message ? err.message : i18n._({ id: "ui.The writer could not answer. Type your own words, or try again.", message: "The writer could not answer. Type your own words, or try again." }));
+    }).finally(() => setWriting(false));
+  }
+  function undoWritten() {
+    if (writtenFrom === null) return;
+    setText(writtenFrom);
+    writer?.merge({ [promptKey]: writtenFrom });
+    setWrittenFrom(null);
+    setWriteError(null);
+  }
+
   function submit() {
     const item: Record<string, unknown> = { ...picked, [promptKey]: text.trim() };
     // A recipe field shown above the box rides with the submit under its own state name, so a `{blank_x}` argument fills with what was typed.
@@ -956,6 +991,7 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
       }
     }
     writer?.merge({ [promptKey]: text.trim() });
+    setWrittenFrom(null);
     setDismissed([]);
     setBusy(true);
     dispatch(modeAction ?? node.submit, [item], () => setBusy(false), { typedArgs: true });
@@ -1076,6 +1112,7 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
       }}
       menu={node.menu?.map((item) => ({ label: item.label, icon: item.icon, onSelect: () => dispatch(item.action, [{}]) }))}
       shortcut={node.shortcut}
+      writer={writerCfg ? { busy: writing, written: writtenFrom !== null, error: writeError, onWrite: writeForMe, onUndo: undoWritten } : undefined}
       chatDistribution={node.chat_distribution}
       modeSelector={modeConfig && !withModes ? {
         label: modeConfig.label,
