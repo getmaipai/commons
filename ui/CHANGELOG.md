@@ -1,3 +1,7 @@
+## [ui-v0.5.856] - 2026-11-30
+
+- The Recommended setup sheet shows where memory goes: one bar per graphics card and for system memory, the models placed on each, a hatched block held for on-demand features, and what is free, with a totals line and a "If the external cards are removed" toggle. Each change row names its device ("on RTX 2070 Super, 6.4 of 7.2 GB"). It appears only when the host's client has the optional `fitSolverPreview` method (Stack route `POST /stack/v1/fit-solver/preview`).
+
 ## [ui-v0.5.855] - 2026-11-30
 
 - Hosted browser copy and cut work in Safari and Chrome. The page's text arrives after the key press, by which time the browser had withdrawn permission to write the clipboard ("The text could not be copied"). The write now starts inside the key press with a promise the page's answer settles (`navigator.clipboard.write` with a `ClipboardItem`). If the browser still refuses, or has no promise-based write, a bar says "Your browser needs one more click to copy this text" with a Copy button that writes on the click. An empty selection does nothing and says nothing; a page that does not answer in 5 s says so. The text is held only in memory and never logged.
