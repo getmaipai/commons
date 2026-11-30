@@ -47,6 +47,14 @@ class Segment(BaseModel):
     label: str
     bytes: confloat(ge=0.0)
     state: Literal['resident', 'onDemand']
+    weights_bytes: confloat(ge=0.0) | None = Field(
+        ...,
+        description="The model file's own size when known; the rest of bytes is context and buffers.",
+    )
+    measured: bool = Field(
+        ...,
+        description='True when bytes is a measured running peak, false when estimated.',
+    )
 
 
 class Device(BaseModel):
