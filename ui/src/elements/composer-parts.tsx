@@ -248,7 +248,7 @@ export function ComposerAddButton({ onAdd, disabledReason }: { onAdd: () => void
 export function ComposerSlots({ slots }: { slots: readonly ComposerSlotData[] }) {
   if (slots.length === 0) return null;
   return (
-    <div data-slot="composer-slots" role="group" aria-label={i18n._({ id: "ui.References", message: "References" })} className="flex min-w-0 flex-wrap items-center gap-2">
+    <div data-slot="composer-slots" role="group" aria-label={i18n._({ id: "ui.References", message: "References" })} className="contents">
       {slots.map((slot) => {
         const Icon = SLOT_ICON[slot.kind];
         const ids = slot.value ? slot.value.split(",").filter(Boolean) : [];

@@ -339,3 +339,11 @@ describe("motion", () => {
     expect(css).toMatch(/\[data-placeholder-fade="a"\]::placeholder \{\s*animation: motion-fade-in var\(--motion-fade-in\)/);
   });
 });
+
+describe("composer reference slots share the top row", () => {
+  test("the slots group lays its chips out in the parent's wrapping row, not as one nested block", () => {
+    const view = render(<Harness />);
+    const group = view.container.querySelector('[data-slot="composer-slots"]');
+    expect(group?.className).toContain("contents");
+  });
+});
