@@ -140,7 +140,8 @@ export type StackBrowserStreamEvent =
 /** What a person's pointer and keys send back, in page pixels. */
 export type StackBrowserInput =
   | { t: "pointer"; type: "move" | "down" | "up" | "wheel"; x: number; y: number; button?: "left" | "right" | "middle"; dy?: number }
-  | { t: "key"; type: "down" | "up" | "char"; key: string; text?: string }
+  /** `mods` is the held modifiers as bits: alt 1, ctrl 2, meta 4, shift 8. */
+  | { t: "key"; type: "down" | "up" | "char"; key: string; text?: string; mods?: number }
   /** A person types an address or a search: a site gets https, other text is searched, and only while the person holds control. */
   | { t: "nav"; url: string }
   /** The toolbar, and the pane's size in CSS pixels so the page window matches it (a sharp, unstretched picture). */

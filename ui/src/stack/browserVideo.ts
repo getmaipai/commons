@@ -79,7 +79,7 @@ export function createBrowserVideoPlayer(draw: (frame: VideoFrame) => void, requ
     try { decoder?.close(); } catch { /* already closed */ }
     decoder = new VideoDecoder({
       output: (frame) => {
-        const due = clock.due(frame.timestamp / 1000); dues.set(frame.timestamp, due); if (dues.size > 100) dues.clear(); queue.push(due, frame);
+        const due = clock.videoDue(frame.timestamp / 1000, now()); dues.set(frame.timestamp, due); if (dues.size > 100) dues.clear(); queue.push(due, frame);
         if (hidden()) { queue.trimTo(1, (f) => f.close()); return; } // not counted as dropped: nobody was looking
         if (raf === 0) raf = requestAnimationFrame(paint);
       },

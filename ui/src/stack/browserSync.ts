@@ -30,11 +30,18 @@ export class MasterClock {
   }
 }
 
+/** How long a picture waits while a person controls the page, and how long after their last key or click that lasts. */
+export const INTERACTIVE_DELAY_MS = 40;
+export const INTERACTIVE_HOLD_MS = 2500;
+/** Arrival lateness in the first seconds of a stream is the capture starting, not jitter. */
+export const WARMUP_MS = 5000;
+
 export class MediaClock {
-  private samples: Array<{ at: number; delta: number }> = [];
+  private samples: Array<{ at: number; delta: number; warm: boolean }> = [];
   private extra = 0; // the jitter buffer's growth beyond the floor (`delayMs`), from how late things really arrive
   private refreshedAt = -Infinity;
   private calmSince = -Infinity;
+  private firstAt = Number.NaN;
   /**
    * `delayMs` is the floor of the playout delay. On top of it the buffer grows to cover the lateness seen in the last `lateWindowMs` (the 99th percentile
    * plus a margin), at once when a spike comes, and shrinks again only after that much calm, so sound and picture (which share this clock) are not moved
@@ -44,7 +51,8 @@ export class MediaClock {
 
   /** `at` is the Stack's capture time, `localNow` this computer's time when the message arrived. */
   observe(at: number, localNow: number): void {
-    this.samples.push({ at: localNow, delta: localNow - at });
+    if (Number.isNaN(this.firstAt)) this.firstAt = localNow;
+    this.samples.push({ at: localNow, delta: localNow - at, warm: localNow - this.firstAt < WARMUP_MS });
     const keepFrom = localNow - Math.max(this.windowMs, this.lateWindowMs);
     while (this.samples.length > 0 && this.samples[0]!.at < keepFrom) this.samples.shift();
     if (localNow - this.refreshedAt >= 250) this.refresh(localNow);
@@ -56,13 +64,37 @@ export class MediaClock {
   private refresh(now: number): void {
     this.refreshedAt = now;
     const offset = this.offset();
-    if (!Number.isFinite(offset) || this.samples.length < 20) return;
-    const late = this.samples.map((s) => Math.max(0, s.delta - offset)).sort((a, b) => a - b);
+    // The first seconds of a stream arrive in a burst (the Stack's capture is starting): that is not the link's jitter and must not widen the buffer for the next half minute.
+    const settled = this.samples.filter((s) => !s.warm);
+    if (!Number.isFinite(offset) || settled.length < 20) return;
+    const late = settled.map((s) => Math.max(0, s.delta - offset)).sort((a, b) => a - b);
     const p99 = late[Math.min(late.length - 1, Math.floor(late.length * 0.99))]!;
     const want = Math.max(0, Math.min(this.maxMs - this.delayMs, Math.ceil((p99 + 40 - this.delayMs) / 10) * 10));
     if (want >= this.extra) { this.extra = want; this.calmSince = now; return; }
     if (this.extra - want < 100) { this.calmSince = now; return; } // a small saving is not worth moving the sound for
     if (now - this.calmSince >= this.lateWindowMs) { this.extra = want; this.calmSince = now; }
+  }
+
+  private interactiveUntil = -Infinity;
+  private videoDelay = Number.NaN;
+  private videoAt = 0;
+
+  /** A person pressed a key or clicked on the page: for the next INTERACTIVE_HOLD_MS its pictures are shown after a short delay, so what they typed appears at once. */
+  touch(now: number): void { this.interactiveUntil = now + INTERACTIVE_HOLD_MS; }
+
+  /**
+   * When the picture captured at `at` is shown. While a person is controlling the page it waits only INTERACTIVE_DELAY_MS (plus a little of the buffer's own
+   * growth for a bumpy link); otherwise the whole playout delay, which the sound shares. A shorter delay applies at once; a longer one is reached by slowing the
+   * picture to 90% (never by a pause). The sound keeps `due`, so it is not moved by a key press: for a moment the picture runs ahead of it.
+   */
+  videoDue(at: number, now: number): number {
+    const total = this.totalDelayMs;
+    const target = now < this.interactiveUntil ? Math.min(total, INTERACTIVE_DELAY_MS + Math.min(this.extra, 30)) : total;
+    if (!Number.isFinite(this.videoDelay) || target <= this.videoDelay) this.videoDelay = target;
+    else this.videoDelay = Math.min(target, this.videoDelay + Math.max(0, now - this.videoAt) * 0.1);
+    this.videoAt = now;
+    const offset = this.offset();
+    return at + (Number.isFinite(offset) ? offset : 0) + this.videoDelay;
   }
 
   /** The whole playout delay now (ms). */

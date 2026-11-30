@@ -1,6 +1,51 @@
 import { describe, expect, test } from "bun:test";
-import { KeyAsker, MasterClock, MediaClock, MediaStats, VideoQueue } from "./browserSync";
+import { INTERACTIVE_DELAY_MS, INTERACTIVE_HOLD_MS, KeyAsker, MasterClock, MediaClock, MediaStats, VideoQueue } from "./browserSync";
 import { AudioSchedule } from "./browserAudio";
+
+describe("MediaClock while a person is controlling the page", () => {
+  const settle = (clock: MediaClock) => { for (let i = 0; i < 40; i += 1) clock.observe(i * 33, 10_000 + i * 33 + 5); };
+  test("pictures wait the whole playout delay while the person only watches", () => {
+    const clock = new MediaClock(160); settle(clock);
+    expect(clock.videoDue(1000, 11_000)).toBe(1000 + 10_005 + 160);
+  });
+  test("after a key press or click the pictures wait only the short interactive delay, sound keeps its own", () => {
+    const clock = new MediaClock(160); settle(clock);
+    clock.touch(11_000);
+    expect(clock.videoDue(1000, 11_000)).toBe(1000 + 10_005 + INTERACTIVE_DELAY_MS);
+    expect(clock.due(1000)).toBe(1000 + 10_005 + 160);
+  });
+  test("when the person stops, the delay grows back slowly (a slower picture, never a freeze)", () => {
+    const clock = new MediaClock(160); settle(clock);
+    clock.touch(11_000);
+    clock.videoDue(1000, 11_000);
+    const after = 11_000 + INTERACTIVE_HOLD_MS + 1;
+    clock.videoDue(2000, after - 2);
+    const first = clock.videoDue(2000, after); const later = clock.videoDue(2000, after + 500);
+    expect(first - (2000 + 10_005)).toBeLessThan(160);
+    expect(later).toBeGreaterThan(first);
+    expect(later - (2000 + 10_005)).toBeLessThanOrEqual(160);
+    expect(clock.videoDue(2000, after + 5000) - (2000 + 10_005)).toBe(160);
+  });
+  test("the interactive delay is never longer than the delay the page would use anyway", () => {
+    const clock = new MediaClock(0); settle(clock);
+    clock.touch(11_000);
+    expect(clock.videoDue(1000, 11_000)).toBeLessThanOrEqual(clock.due(1000));
+  });
+});
+
+describe("MediaClock start-up", () => {
+  test("the burst of the first seconds does not widen the buffer", () => {
+    const clock = new MediaClock(60);
+    for (let i = 0; i < 40; i += 1) clock.observe(i * 33, 10_000 + i * 33 + (i < 10 ? 2500 : 5)); // the first frames come 2.5 s late
+    for (let i = 40; i < 400; i += 1) clock.observe(i * 33, 10_000 + i * 33 + 5);
+    expect(clock.totalDelayMs).toBe(60);
+  });
+  test("later lateness still widens it", () => {
+    const clock = new MediaClock(60);
+    for (let i = 0; i < 400; i += 1) clock.observe(i * 33, 10_000 + i * 33 + (i > 300 && i % 20 === 0 ? 300 : 5));
+    expect(clock.totalDelayMs).toBeGreaterThan(200);
+  });
+});
 
 describe("MediaClock", () => {
   test("the offset is the smallest arrival delay seen, so a late packet does not move the clock", () => {

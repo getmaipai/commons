@@ -17,6 +17,7 @@ import { NoticeLine, Pill } from "./StackParts";
 import { MasterClock, MediaClock, MediaStats } from "./browserSync";
 import { createBrowserVideoPlayer, videoSupported, type BrowserVideoPlayer } from "./browserVideo";
 import { audioSupported, createBrowserAudioPlayer, type BrowserAudioPlayer } from "./browserAudio";
+import { isMac, keyMessages } from "./browserKeys";
 import type { Notice } from "./StackParts";
 
 const BackIcon = getIcon("arrow-left");
@@ -318,7 +319,11 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     const density = pageWidth.current > 0 ? Math.max(1, target.width / pageWidth.current) : 1;
     return { x: (event.clientX - left) / scale / density, y: (event.clientY - top) / scale / density };
   };
-  const send = (input: Parameters<StackBrowserStream["send"]>[0]) => { if (mine && !locked) stream.current?.send(input); };
+  const send = (input: Parameters<StackBrowserStream["send"]>[0]) => {
+    if (!mine || locked) return;
+    if (input.t === "key" || input.t === "paste" || input.t === "copy" || input.t === "cut" || input.t === "nav" || (input.t === "pointer" && input.type !== "move")) clock.current.touch(master.current.nowMs());
+    stream.current?.send(input);
+  };
   // Scrolling: wheel turns are added up and sent once per screen frame (a trackpad fires far more than the page can draw), and the page behind never scrolls along.
   onWheel.current = (event) => {
     event.preventDefault();
@@ -473,8 +478,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                     return;
                   }
                   event.preventDefault();
-                  if (event.key.length === 1 && !event.ctrlKey && !event.metaKey) send({ t: "key", type: "char", key: event.key, text: event.key });
-                  else { send({ t: "key", type: "down", key: event.key }); send({ t: "key", type: "up", key: event.key }); }
+                  for (const message of keyMessages(event, isMac(typeof navigator === "undefined" ? "" : navigator.platform))) send(message);
                 }}
               />
               <div className="pointer-events-none absolute inset-x-0 top-2 flex flex-col items-center gap-2 px-3">

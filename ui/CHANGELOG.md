@@ -1,3 +1,9 @@
+## [ui-v0.5.854] - 2026-11-30
+
+- Hosted browser keys carry their modifiers. A key press goes out with `mods` (alt 1, ctrl 2, meta 4, shift 8), so Ctrl+A, Ctrl+Z, Shift+Arrow, Ctrl+Backspace and Home/End reach the page. On a Mac, Cmd becomes Ctrl for the same edit, Cmd+Left/Right become Home/End, Option+Arrow/Backspace move and delete by word, and Cmd+Backspace deletes to the line start (`browserKeys.ts`). Paste, copy and cut are unchanged.
+- Typing is quicker. While a person controls the page (a key, click or paste in the last 2.5 s) the picture waits 40 ms (plus up to 30 ms of the buffer's own growth) instead of the whole playout delay; sound keeps its delay. The delay grows back by slowing the picture to 90%, never a pause. The first 5 s of a stream no longer widen the buffer (the capture starting is not jitter), which had held the delay near 550 ms for half a minute.
+- `StackBrowserInput` key messages gain `mods`.
+
 ## [ui-v0.5.853] - 2026-11-30
 
 - Hosted browser page recovers by itself. After the Stack reported the picture gone, a later `video restart` (or a picture) reopens the video, clears the "stopped" message and the Reconnect panel; a heartbeat alone no longer hides a message that is still true, so the page keeps the terminal message only while the browser stays gone. The covering message panel was also what stopped clicks reaching the page.
