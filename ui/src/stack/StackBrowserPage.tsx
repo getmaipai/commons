@@ -186,6 +186,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
     setLink({ phase: "connecting" });
     stopSound(); setSound("off");
     let askedVideo = false;
+    let gone = false; // the Stack said the capture is gone: only a new capture (restart or a picture) brings the page back
     const drawFrame = (frame: VideoFrame) => {
       const target = canvas.current; if (!target) return;
       const began = performance.now();
@@ -194,16 +195,19 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       stats.current.drawn(performance.now() - began);
     };
     const opened = browser.openStream(sessionId, (event) => {
-      setLink((now) => (now.phase === "open" ? now : { phase: "open" }));
+      const startVideo = () => { if (videoSupported()) { video.current = createBrowserVideoPlayer(drawFrame, () => stream.current?.send({ t: "keyframe" }), clock.current, stats.current, { now: () => master.current.nowMs() }); if (video.current) stream.current?.send({ t: "video", on: true }); } };
+      const revived = event.t === "video_frame" || (event.t === "video" && event.state === "restart");
+      if (gone && revived) { gone = false; if (video.current === null) startVideo(); } // the Stack's capture is back: reopen the picture, clear the message
+      if (!gone) setLink((now) => (now.phase === "open" ? now : { phase: "open" }));
       if (!askedVideo) { // the first message means the socket is open
         askedVideo = true;
         if (wantSound.current && audioSupported()) startSound();
-        if (videoSupported()) { video.current = createBrowserVideoPlayer(drawFrame, () => stream.current?.send({ t: "keyframe" }), clock.current, stats.current, { now: () => master.current.nowMs() }); if (video.current) stream.current?.send({ t: "video", on: true }); }
+        startVideo();
       }
       if (event.t === "video_frame") { video.current?.push(event); return; }
       if (event.t === "video") {
         if (event.state === "restart") video.current?.reset();
-        else if (event.state === "unavailable") { video.current?.close(); video.current = null; setLink({ phase: "closed", reason: event.reason?.trim() || "The picture stopped. Try again." }); }
+        else if (event.state === "unavailable") { gone = true; video.current?.close(); video.current = null; setLink({ phase: "closed", reason: event.reason?.trim() || "The picture stopped. Try again." }); }
         return;
       }
       if (event.t === "clip") { // the answer to a copy this person asked for; one nobody asked for is ignored
@@ -286,7 +290,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       link.href = url; link.download = name; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch (cause) { fail(cause); }
   };
-  const open = (where: string | null) => { if (!browser) return; typed.current = where; void act("start", async () => { const made = await browser.create(startBody()); if (where || startAddress) await browser.handoff(made.id, "A person started this session."); }); };
+  const open = (where: string | null) => { if (!browser) return; typed.current = where; void act("start", async () => { const made = await browser.create(startBody()); await browser.handoff(made.id, "A person started this session."); }); };
   useEffect(() => {
     const target = canvas.current; if (!target) return;
     const listener = (event: WheelEvent) => onWheel.current(event);
@@ -349,7 +353,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const confirmSwitch = () => {
     const value = switching; setSwitching(null); if (value === null || !session) return;
     const next = value === "default" ? null : value;
-    void act("start", async () => { await browser.close(session.id); setChoice(next); const made = await browser.create(startBody(next, { profile: session.profile ?? null, downloads: session.downloads === true })); if (startAddress) await browser.handoff(made.id, "A person started this session."); });
+    void act("start", async () => { await browser.close(session.id); setChoice(next); const made = await browser.create(startBody(next, { profile: session.profile ?? null, downloads: session.downloads === true })); if (startAddress || mine) await browser.handoff(made.id, "A person started this session."); });
   };
 
   return (
@@ -364,7 +368,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             <span className="min-w-0 truncate">{tabTitle}</span>
             {session && <button type="button" aria-label={i18n._({ id: "ui.Close session", message: "Close session" })} disabled={busy !== null || !!locked} onClick={() => void act("close", () => browser.close(session.id))} className="-me-1 grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"><StopIcon aria-hidden="true" className="size-3" /></button>}
           </div>
-          {!session && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create(startBody()); if (startAddress) await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
+          {!session && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create(startBody()); await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
           <div className="ms-auto flex items-center gap-2 pb-1.5 text-xs">
             {session && sound === "on" && blocked && <Pill tone="warn">{i18n._({ id: "ui.Click anywhere to hear sound. Your browser waits for a click first.", message: "Click anywhere to hear sound. Your browser waits for a click first." })}</Pill>}
             {session && session.resting_hosts.length > 0 && <Pill tone="warn">{i18n._({ id: "ui.Needs you on {sites}", message: "Needs you on {sites}", values: { sites: session.resting_hosts.join(", ") } })}</Pill>}

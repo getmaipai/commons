@@ -1,3 +1,8 @@
+## [ui-v0.5.853] - 2026-11-30
+
+- Hosted browser page recovers by itself. After the Stack reported the picture gone, a later `video restart` (or a picture) reopens the video, clears the "stopped" message and the Reconnect panel; a heartbeat alone no longer hides a message that is still true, so the page keeps the terminal message only while the browser stays gone. The covering message panel was also what stopped clicks reaching the page.
+- A blank tab the person opens (Open a blank tab, the plus button, and a connection switch made while the person drives) is theirs at once; before, it started with the assistant in control and clicks were dropped until Take over.
+
 ## [ui-v0.5.852] - 2026-11-30
 
 - `StackStoragePage` (STORAGE-USAGE-01): what is using the disks. One stacked bar per drive (models, styles, engines, Stack data, everything else, with sizes), a totals card of models against everything else, and models by feature. A drive that is unplugged says "Not connected". Reads `StackClient.storage.usage(refresh?)` (`GET /stack/v1/storage/usage`); hosts without it draw no such screen.

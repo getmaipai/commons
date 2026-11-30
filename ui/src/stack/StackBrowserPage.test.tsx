@@ -97,6 +97,61 @@ describe("Browser page", () => {
     expect(screen.getByRole("button", { name: "Reconnect" })).toBeTruthy();
   });
 
+  test("after the capture is reported gone, a later video restart reopens the picture by itself and clears the message", async () => {
+    const g = globalThis as unknown as Record<string, unknown>;
+    const saved = { d: g.VideoDecoder, c: g.EncodedVideoChunk };
+    g.VideoDecoder = class { constructor() {} configure() {} decode() {} close() {} get state() { return "configured"; } };
+    g.EncodedVideoChunk = class {};
+    try {
+      const client = createFakeStackClient();
+      await client.browser.create({ id: "person-test0006" });
+      render(<StackBrowserPage client={client} pollMs={0} />);
+      await screen.findByRole("img", { name: "The hosted browser's page" });
+      await said(client, "person");
+      const asks = () => client.browser.inputs.filter((input) => input.t === "video" && (input as { on?: boolean }).on === true).length;
+      expect(asks()).toBe(1);
+      await act(async () => { client.browser.push({ t: "video", state: "unavailable", reason: "The browser program in this session stopped." }); });
+      expect(await screen.findByText("The browser program in this session stopped.")).toBeTruthy();
+      await said(client, "person"); // a heartbeat alone does not hide a message that is still true
+      expect(screen.queryByText("The browser program in this session stopped.")).toBeTruthy();
+      await act(async () => { client.browser.push({ t: "video", state: "restart" }); });
+      expect(screen.queryByText("The browser program in this session stopped.")).toBeNull();
+      expect(screen.queryByRole("button", { name: "Reconnect" })).toBeNull();
+      expect(asks()).toBe(2);
+    } finally { g.VideoDecoder = saved.d; g.EncodedVideoChunk = saved.c; }
+  });
+
+  test("a blank tab the person opens is theirs at once: a click on the page reaches the browser with no Take over first", async () => {
+    const client = createFakeStackClient();
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    await click(await screen.findByRole("button", { name: "Open a blank tab" }));
+    const canvas = await screen.findByRole("img", { name: "The hosted browser's page" });
+    await said(client, "person", "about:blank");
+    expect(client.calls.some((call) => call.method === "browser.handoff")).toBe(true);
+    await act(async () => { fireEvent.pointerDown(canvas, { clientX: 10, clientY: 10, button: 0 }); });
+    expect(client.browser.inputs.some((input) => input.t === "pointer" && (input as { type?: string }).type === "down")).toBe(true);
+  });
+
+  test("a click lands on the page's own pixel: a 1375 by 798 pane shown from a 1719 by 998 picture sends page coordinates, not picture coordinates", async () => {
+    const g = globalThis as unknown as Record<string, unknown>;
+    const savedRO = g.ResizeObserver; const savedRect = HTMLElement.prototype.getBoundingClientRect;
+    g.ResizeObserver = class { observe() {} disconnect() {} unobserve() {} };
+    HTMLElement.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, right: 1375, bottom: 798, width: 1375, height: 798, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+    try {
+      const client = createFakeStackClient();
+      await client.browser.create({ id: "person-test0007" });
+      client.browser.sessions[0]!.controller = "person";
+      render(<StackBrowserPage client={client} pollMs={0} />);
+      const canvas = await screen.findByRole("img", { name: "The hosted browser's page" }) as HTMLCanvasElement;
+      await said(client, "person");
+      canvas.width = 1719; canvas.height = 998; // what the Stack captures for that pane at density 1.25
+      expect(client.browser.inputs.find((input) => input.t === "resize")).toMatchObject({ width: 1375, height: 798 });
+      await act(async () => { fireEvent.pointerDown(canvas, { clientX: 1000, clientY: 400, button: 0 }); });
+      const down = client.browser.inputs.find((input) => input.t === "pointer" && (input as { type?: string }).type === "down") as { x: number; y: number };
+      expect(down.x).toBeCloseTo(1000, 0); expect(down.y).toBeCloseTo(400, 0);
+    } finally { g.ResizeObserver = savedRO; HTMLElement.prototype.getBoundingClientRect = savedRect; }
+  });
+
   test("it says connecting until the socket speaks, and shows the reason with a Reconnect when it closes", async () => {
     const client = createFakeStackClient();
     await client.browser.create({ id: "person-test0004" });
@@ -210,6 +265,8 @@ describe("Browser page", () => {
     await click(await screen.findByRole("checkbox"));
     await click(screen.getByRole("button", { name: "Open a blank tab" }));
     await waitFor(() => expect(client.browser.sessions).toHaveLength(1));
+    client.browser.sessions[0]!.controller = "agent"; // the assistant took the session back
+    await said(client, "agent");
     client.browser.files.push({ id: "d-1", state: "ready", bytes: 2097152, sha256: "a".repeat(64), reason: null, untrusted_content: { name: "invoice.pdf" } });
     const save = await screen.findByRole("button", { name: "Save" }, { timeout: 4000 });
     expect((save as HTMLButtonElement).disabled).toBe(true);
