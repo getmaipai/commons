@@ -390,6 +390,86 @@
               "type": "string"
             }
           }
+        },
+        "share_with": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id"
+          ],
+          "description": "Opens the existing household ShareDialog for this item. Both values may contain row-field templates.",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "minLength": 1
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "download": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "media_id",
+            "filename_field"
+          ],
+          "description": "Downloads the item media URL using the filename from the named row field.",
+          "properties": {
+            "media_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Media id, optionally templated from the row."
+            },
+            "filename_field": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Row field whose value names the downloaded file."
+            }
+          }
+        },
+        "choose": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bind",
+            "item_key_field",
+            "item_label_field",
+            "title",
+            "empty_state",
+            "then"
+          ],
+          "description": "Opens a bound item chooser sheet, then runs `then` with the selected row under `choice`.",
+          "properties": {
+            "bind": {
+              "$ref": "#/$defs/binding"
+            },
+            "item_key_field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "item_label_field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "item_subtitle_field": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "empty_state": {
+              "type": "string",
+              "minLength": 1
+            },
+            "then": {
+              "$ref": "#/$defs/action"
+            }
+          }
         }
       },
       "minProperties": 1,
@@ -690,7 +770,7 @@
             "facts": {
               "type": "string",
               "default": "facts",
-              "description": "VIDEO-KIT-01 (K2): dotted path to one plain line the server writes (\"Full HD · 5 s · 1920×1088\"), drawn in the kit's facts line (monospace, muted) in every variant. A missing or empty value draws nothing. The kit never builds this text."
+              "description": "VIDEO-KIT-01 (K2): dotted path to one plain line the server writes (\"Full HD \u00b7 5 s \u00b7 1920\u00d71088\"), drawn in the kit's facts line (monospace, muted) in every variant. A missing or empty value draws nothing. The kit never builds this text."
             }
           }
         },
@@ -1400,7 +1480,7 @@
         },
         "item_subtitle_field": {
           "type": "string",
-          "description": "A `{field}` template string (the same substitution as action.call's target/args), not a bare dotted path - lets a row's subtitle combine more than one field ('{category} · {scope}') without a richer per-row template mechanism."
+          "description": "A `{field}` template string (the same substitution as action.call's target/args), not a bare dotted path - lets a row's subtitle combine more than one field ('{category} \u00b7 {scope}') without a richer per-row template mechanism."
         },
         "item_badge_field": {
           "type": "string",
@@ -1832,7 +1912,7 @@
         "row_actions": {
           "type": "array",
           "maxItems": 3,
-          "description": "Vertical rows draw row_actions as labelled pills. Rail and grid tiles open them from a \"⋮\" menu with words beside each icon. Actions sharing `group` appear under one submenu named by the group; ungrouped actions stay at the top level. Play is a normal menu item. Labels may contain {field} placeholders; a nonempty label_field value overrides the label. Each action receives its row, just like on_select.",
+          "description": "Vertical rows draw row_actions as labelled pills. Rail and grid tiles open them from a \"\u22ee\" menu with words beside each icon. Actions sharing `group` appear under one submenu named by the group; ungrouped actions stay at the top level. Play is a normal menu item. Labels may contain {field} placeholders; a nonempty label_field value overrides the label. Each action receives its row, just like on_select.",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -2015,6 +2095,29 @@
         },
         "empty_state": {
           "$ref": "#/$defs/empty_state"
+        },
+        "search": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "placeholder",
+            "fields"
+          ],
+          "description": "Optional client-side search. Matches case-insensitive substrings in any named row field; the shelf empty state remains active when the source has no rows.",
+          "properties": {
+            "placeholder": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fields": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         }
       }
     },
@@ -2411,7 +2514,7 @@
             },
             "facts": {
               "type": "string",
-              "description": "VIDEO-KIT-01: dotted path to one plain line the server writes (for example \"Full HD · 5 s · 1920×1088\"). Drawn in the kit's facts line (monospace, muted) under the entry's words, or under the stage in `look: stage`; an empty or missing value draws nothing. The kit never builds this text."
+              "description": "VIDEO-KIT-01: dotted path to one plain line the server writes (for example \"Full HD \u00b7 5 s \u00b7 1920\u00d71088\"). Drawn in the kit's facts line (monospace, muted) under the entry's words, or under the stage in `look: stage`; an empty or missing value draws nothing. The kit never builds this text."
             },
             "chips": {
               "type": "string",
@@ -5867,7 +5970,75 @@
           "minimum": 1,
           "maximum": 4000
         },
-        "fields": {"type": "array", "maxItems": 80, "items": {"type": "object", "additionalProperties": false, "required": ["state", "label"], "properties": {"state": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 40}, "label": {"type": "string", "minLength": 1, "maxLength": 40}, "placeholder": {"type": "string", "minLength": 1, "maxLength": 120}, "max_length": {"type": "integer", "minimum": 1, "maximum": 300}, "kind": {"type": "string", "enum": ["text", "number"]}, "randomize": {"type": "boolean"}, "when": {"type": "object", "additionalProperties": false, "required": ["state", "equals"], "properties": {"state": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 40}, "equals": {"anyOf": [{"type": "string"}, {"type": "number"}]}}}}}},
+        "fields": {
+          "type": "array",
+          "maxItems": 80,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "label"
+            ],
+            "properties": {
+              "state": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "maxLength": 40
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "placeholder": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "max_length": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 300
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "number"
+                ]
+              },
+              "randomize": {
+                "type": "boolean"
+              },
+              "when": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "state",
+                  "equals"
+                ],
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$",
+                    "maxLength": 40
+                  },
+                  "equals": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
         "chips": {
           "type": "array",
           "maxItems": 16,
@@ -5937,11 +6108,31 @@
                       "maxLength": 40,
                       "description": "VIDEO-COMPOSER-03: optional compact Lucide icon name shown with this dropdown choice."
                     },
-                    "badge": {"type": "string", "minLength": 1, "maxLength": 40},
-                    "meta": {"type": "string", "minLength": 1, "maxLength": 120},
-                    "status": {"type": "string", "minLength": 1, "maxLength": 40},
-                    "disabled_reason": {"type": "string", "minLength": 1, "maxLength": 120},
-                    "category": {"type": "string", "minLength": 1, "maxLength": 40}
+                    "badge": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    "meta": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "status": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    "disabled_reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "category": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    }
                   }
                 }
               },
@@ -5997,16 +6188,51 @@
                 "default": "default",
                 "description": "VIDEO-UI-13: on a popover `group`, `banner` draws the shared trigger as a poster banner (the chosen card's picture, the group's chip names, the chosen words and a Change pill) instead of the small row. Read from the first chip of the group that sets it. Default unchanged."
               },
-              "row_span": {"type": "string", "enum": ["full", "half"]},
-              "kind": {"type": "string", "enum": ["select", "slider"]},
-              "min": {"type": "number"},
-              "max": {"type": "number"},
-              "step": {"type": "number", "exclusiveMinimum": 0},
-              "icon_start": {"type": "string", "minLength": 1, "maxLength": 40},
-              "icon_end": {"type": "string", "minLength": 1, "maxLength": 40},
-              "group_summary": {"type": "string", "minLength": 1, "maxLength": 120},
-              "options_bind": {"$ref": "#/$defs/package_binding"},
-              "footer_action": {"$ref": "#/$defs/action"},
+              "row_span": {
+                "type": "string",
+                "enum": [
+                  "full",
+                  "half"
+                ]
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "select",
+                  "slider"
+                ]
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "step": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "icon_start": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "icon_end": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "group_summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "options_bind": {
+                "$ref": "#/$defs/package_binding"
+              },
+              "footer_action": {
+                "$ref": "#/$defs/action"
+              },
               "popover_size": {
                 "type": "string",
                 "enum": [
@@ -6197,9 +6423,24 @@
                 "default": "row",
                 "description": "VIDEO-UI-03 (K3c): `in_field` shows the chosen file inside the prompt box as a named thumbnail with a remove control. At most one slot, a `picture`, `character` or `place`. VIDEO-UI-12: `tile` draws a full-width dashed tile (an icon, the label and a one-line hint) in the box; once a file is chosen it shows as the named thumbnail with a remove control, as `in_field` does. At most one `in_field` or `tile` slot between them, a `picture`, `character` or `place`."
               },
-              "mention": {"type": "string", "minLength": 1, "maxLength": 40},
-              "switch_group": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string", "minLength": 1, "maxLength": 40}},
-              "save_action": {"$ref": "#/$defs/action"},
+              "mention": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "switch_group": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                }
+              },
+              "save_action": {
+                "$ref": "#/$defs/action"
+              },
               "hint": {
                 "type": "string",
                 "minLength": 1,
@@ -6248,7 +6489,7 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 120,
-              "description": "VIDEO-KIT-01 (K2): one plain line under the quality choice, in the kit's facts line (monospace, muted), for example \"Full HD · 5 s · 24 fps\". Written by the page; the kit never builds it. Absent: no line."
+              "description": "VIDEO-KIT-01 (K2): one plain line under the quality choice, in the kit's facts line (monospace, muted), for example \"Full HD \u00b7 5 s \u00b7 24 fps\". Written by the page; the kit never builds it. Absent: no line."
             },
             "default": {
               "type": "string",
@@ -6444,10 +6685,71 @@
           ],
           "description": "VIDEO-UI-03 (K8): the submit starts a picture or a clip. The host's `makingNotice(kind)`, when it has one and returns a line, disables only the submit and shows the reason; the prompt and options stay editable. No marker: unchanged."
         },
-        "status": {"type": "object", "additionalProperties": false, "required": ["state", "text"], "properties": {"state": {"type": "string", "enum": ["ready", "loading", "blocked"]}, "text": {"type": "string", "minLength": 1, "maxLength": 120}, "remedy_label": {"type": "string", "minLength": 1, "maxLength": 40}, "remedy_action": {"$ref": "#/$defs/action"}}},
-        "shortcut": {"type": "string", "const": "mod+enter"},
-        "reset": {"type": "boolean"},
-        "menu": {"type": "array", "maxItems": 4, "items": {"type": "object", "additionalProperties": false, "required": ["label", "action"], "properties": {"label": {"type": "string", "minLength": 1, "maxLength": 40}, "icon": {"type": "string", "minLength": 1, "maxLength": 40}, "action": {"$ref": "#/$defs/action"}}}},
+        "status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "text"
+          ],
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "ready",
+                "loading",
+                "blocked"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "remedy_label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "remedy_action": {
+              "$ref": "#/$defs/action"
+            }
+          }
+        },
+        "shortcut": {
+          "type": "string",
+          "const": "mod+enter"
+        },
+        "reset": {
+          "type": "boolean"
+        },
+        "menu": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "action"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "icon": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "action": {
+                "$ref": "#/$defs/action"
+              }
+            }
+          }
+        },
         "submit": {
           "$ref": "#/$defs/action"
         }

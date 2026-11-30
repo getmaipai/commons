@@ -1,3 +1,7 @@
+## [spec-v0.1.511] - 2026-11-29
+
+- `ui/schema.json` accepts optional `media_shelf.search` and the `share_with`, `choose`, and `download` item actions.
+
 ## [spec-v0.1.510] - 2026-11-30
 
 - `stack/screens.json`: new screen `os-updates` (Computer updates, kit page `StackOsUpdatesPage`) after Stack version, group and tab `maintain`.

@@ -44,6 +44,9 @@ export const ActionSchema: z.ZodType<Action> = z.lazy(() =>
       z.object({ play: z.object({ media_id: z.string().min(1), position_s: z.union([z.number().min(0), z.string()]).optional() }) }),
       // PARITY-01: share a link to a hub route (the device share sheet, or copy).
       z.object({ share: z.object({ to: z.string().regex(/^\//), title: z.string().max(120).optional() }) }),
+      z.object({ share_with: z.object({ kind: z.string().min(1), id: z.string().min(1) }) }),
+      z.object({ download: z.object({ media_id: z.string().min(1), filename_field: z.string().min(1) }) }),
+      z.object({ choose: z.object({ bind: BindingSchema, item_key_field: z.string().min(1), item_label_field: z.string().min(1), item_subtitle_field: z.string().optional(), title: z.string().min(1), empty_state: z.string().min(1), then: z.lazy(() => ActionSchema) }) }),
       z.object({ confirm: z.object({ prompt: z.string(), on_confirm: ActionSchema, status: z.lazy(() => PackageBindingSchema).optional() }) }),
       z.object({ ask: z.object({ prompt: z.string(), expects: z.string() }) }),
     ])
@@ -54,6 +57,9 @@ export type Action =
   | { call: { target: string; method?: "POST" | "PATCH" | "DELETE"; args?: Record<string, unknown>; success_label?: string; fresh_confirm?: { title?: string; description?: string; action_label?: string }; then?: { navigate: { to: string; state?: Record<string, string | number | boolean> } } } }
   | { play: { media_id: string; position_s?: number | string } }
   | { share: { to: string; title?: string } }
+  | { share_with: { kind: string; id: string } }
+  | { download: { media_id: string; filename_field: string } }
+  | { choose: { bind: Binding; item_key_field: string; item_label_field: string; item_subtitle_field?: string; title: string; empty_state: string; then: Action } }
   | { confirm: { prompt: string; on_confirm: Action; status?: Binding } }
   | { ask: { prompt: string; expects: string } };
 
@@ -227,6 +233,7 @@ export type ReorderSpec = z.infer<typeof ReorderSchema>;
 export const MediaShelfNodeSchema = z.object({
   type: z.literal("media_shelf"),
   heading: z.string().min(1).max(60).optional(),
+  search: z.object({ placeholder: z.string().min(1), fields: z.array(z.string().min(1)).min(1) }).strict().optional(),
   // VIDEO-STUDIO-03 (K5): the heading as a small uppercase tracked eyebrow.
   heading_style: z.enum(["default", "eyebrow"]).optional(),
   bind: BindingSchema,

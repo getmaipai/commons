@@ -47,6 +47,10 @@ export interface CastTarget {
 }
 
 export interface MediaHost {
+  /** Opens the host's existing ShareDialog for the typed item reference. */
+  shareWith?(item: { kind: string; id: string }): void;
+  /** Opens the standard item picker sheet and resolves the chosen row, or null when dismissed. */
+  choose?(config: { bind: import("@/kit/schema/types").Binding; item_key_field: string; item_label_field: string; item_subtitle_field?: string; title: string; empty_state: string }): Promise<Record<string, unknown> | null>;
   /** Asks the host for a fresh secret tied to one row. The host owns the dialog and credential check; null means cancelled. */
   confirmFresh?(item: { id: string }, opts: { title?: string; description?: string; actionLabel?: string }): Promise<{ ticket: string } | null>;
   /** Lets a Play button show Pause for the item that is playing now. */

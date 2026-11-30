@@ -1501,6 +1501,7 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
   }, [isMaking, query.refetch]);
   const { dispatch, lastError, pendingConfirm } = useDispatchAction();
   const [selectMode, setSelectMode] = useState(false);
+  const [searchText, setSearchText] = useState("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const reorderWiring = useReorderWiring(node.reorder);
   // The slider's size is per shelf and per device (the card-size hook's own storage), whether or not a slider is drawn.
@@ -1512,6 +1513,8 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
   }
   const exitSelectMode = () => { setSelectMode(false); setSelected(new Set()); };
   return (
+    <>
+    {node.search ? <Input aria-label={node.search.placeholder} placeholder={node.search.placeholder} value={searchText} onChange={(event) => setSearchText(event.currentTarget.value)} className="min-h-12 w-full" /> : null}
     <AsyncState
       errorLayout="row"
       data={query.data}
@@ -1527,8 +1530,11 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
       emptyActionVariant={node.empty_state?.action ? node.empty_state.action_variant : undefined}
       onEmptyAction={node.empty_state?.action ? () => dispatch(node.empty_state!.action!) : undefined}
     >
-      {(rows) => {
-        if (node.hide_when_empty && rows.length === 0) return null;
+      {(allRows) => {
+        const filteredRows = node.search && searchText.trim() ? allRows.filter((row) => node.search!.fields.some((field) => String(readField(row, field) ?? "").toLocaleLowerCase().includes(searchText.trim().toLocaleLowerCase()))) : allRows;
+        if (node.hide_when_empty && allRows.length === 0) return null;
+        if (node.search && searchText.trim() && filteredRows.length === 0) return <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Nothing matches", message: "Nothing matches" })}</p>;
+        const rows = filteredRows;
         const groupKeys = node.group_by_field ? dayGroupKeys(rows, node.group_by_field) : undefined;
         const noun = node.group_noun ?? { one: i18n._({ id: "ui.item", message: "item" }), other: i18n._({ id: "ui.items", message: "items" }) };
         const favoriteOn = (row: Row) => pressed[keyOf(row)] ?? readField(row, node.favorite!.field) === true;
@@ -1655,6 +1661,7 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
         );
       }}
     </AsyncState>
+    </>
   );
 }
 

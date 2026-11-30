@@ -1,3 +1,7 @@
+## [ui-v0.5.835] - 2026-11-29
+
+- Schema `media_shelf.search` adds an optional phone-friendly search field with case-insensitive client-side filtering and a plain “Nothing matches” result. Item actions add `share_with`, `choose`, and `download` declarations and dispatch.
+
 ## [ui-v0.5.834] - 2026-11-30
 
 - New `StackOsUpdatesPage` (OS-UPDATES-01): pending operating system updates (with security count), restart-needed notice, Check now, Install with a confirm, and an optional confirmed Restart. Takes `StackClient.osUpdates` (`read`, `check`, `apply`, optional `reboot`). `osUpdatesLine` gives the one-line Overview summary. Fake client and tests included.

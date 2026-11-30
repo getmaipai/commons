@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { request } from "@/kit/http";
-import { fillTemplate, fillTemplateDeep } from "@/kit/schema/fieldPath";
+import { fillTemplate, fillTemplateDeep, readField } from "@/kit/schema/fieldPath";
 import type { Action, Binding } from "@/kit/schema/types";
 import {
   PackageScopeContext,
@@ -103,6 +103,34 @@ async function runAction(
       throw new Error(packageActionRefused());
     }
     await shareHubLink(to, action.share.title ? fillTemplate(action.share.title, item) : undefined);
+    return;
+  }
+  if ("share_with" in action) {
+    if (!host?.shareWith) throw new Error("Sharing is not available on this screen.");
+    host.shareWith({ kind: fillTemplate(action.share_with.kind, item), id: fillTemplate(action.share_with.id, item) });
+    return;
+  }
+  if ("download" in action) {
+    const mediaId = fillTemplate(action.download.media_id, item);
+    const filename = String(readField(item, action.download.filename_field) ?? "download").replace(/[\\/:*?\"<>|]/g, "_");
+    const link = document.createElement("a");
+    link.href = `/api/media/${encodeURIComponent(mediaId)}/file`;
+    link.download = filename || "download";
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    return;
+  }
+  if ("choose" in action) {
+    if (!host?.choose) throw new Error("Choosing an item is not available on this screen.");
+    const choice = await host.choose(action.choose);
+    if (choice) {
+      const next = "call" in action.choose.then
+        ? { call: { ...action.choose.then.call, args: { ...(action.choose.then.call.args ?? {}), choice } } } as Action
+        : action.choose.then;
+      await runAction(next, { ...item, choice }, navigate, scope, host, options);
+    }
     return;
   }
   if ("confirm" in action) {
