@@ -1,3 +1,7 @@
+## [ui-v0.5.831] - 2026-11-29
+
+- Picker (select variant): the map-pin icon shows only when an option asks for the device's place; other pickers (Podcasts filters) show just their text.
+
 ## [ui-v0.5.830] - 2026-11-30
 
 - New `StackHardwarePage` (HW-CARE-01): what this computer is (a laptop with an eGPU, say), every temperature and fan the Stack reads, alerts, and the few bounded controls it may change (hold with a lease, give back to automatic). Takes `StackClient.care` (`StackCareClient`: `read`, `history`, `set`, `revert`). Fake client and tests included.

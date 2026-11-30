@@ -527,7 +527,7 @@ function PickerControl({ node, state, rows }: { node: PickerNode; state: Row; ro
       <Select value={typeof current === "string" ? current : ""} onValueChange={choose} disabled={busy}>
         <SelectTrigger aria-label={node.label} width="full">
           <span className="flex min-w-0 items-center gap-2">
-            <PinIcon aria-hidden="true" className="text-muted-foreground" />
+            {leading.some((option) => option.needs === "geolocation") ? <PinIcon aria-hidden="true" className="text-muted-foreground" /> : null}
             <SelectValue placeholder={node.placeholder ?? node.label} />
           </span>
         </SelectTrigger>
