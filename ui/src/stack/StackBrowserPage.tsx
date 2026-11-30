@@ -381,7 +381,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             <Command shouldFilter={false} value={suggestions[chosen]?.address ?? ""} className="absolute inset-x-2 top-full z-30 h-auto rounded-b-lg border bg-popover shadow-md" onMouseDown={(event) => event.preventDefault()}>
               <CommandList aria-label={i18n._({ id: "ui.Address suggestions", message: "Address suggestions" })}>
                 {suggestions.map((row) => (
-                  <CommandItem key={row.address} value={row.address} onSelect={() => go(row.address)} className="gap-2">
+                  <CommandItem key={row.address} value={row.address} onSelect={() => go(row.address)} className="gap-2 data-[selected=true]:bg-primary/20 data-[selected=true]:text-foreground">
                     {row.kind === "visited" ? <HistoryIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : <GlobeIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
                     <span className="min-w-0 flex-1 truncate">{row.title ? `${row.title} ` : ""}<span className="text-muted-foreground">{row.address}</span></span>
                   </CommandItem>

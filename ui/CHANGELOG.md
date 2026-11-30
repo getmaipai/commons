@@ -1,3 +1,7 @@
+## [ui-v0.5.844] - 2026-11-30
+
+- Hosted browser address suggestions: the highlighted row is tinted with the primary token so the arrow-key choice is visible in dark and light.
+
 ## [ui-v0.5.843] - 2026-11-30
 
 - Hosted browser page: sound is on by default (a browser that holds sound back until a click says so in a pill, and the first click or key press anywhere unlocks it; a person who muted stays muted). The speaker takes the ok colour when on and the warning colour when muted, from kit tokens.
