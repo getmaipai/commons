@@ -44,7 +44,7 @@ msgid "ui.{bpm} bpm"
 msgstr "{bpm} bpm"
 
 #. js-lingui-explicit-id
-#: src/stack/StackHealthPage.tsx:105
+#: src/stack/StackHealthPage.tsx:107
 msgid "ui.{cause} Open since {when}."
 msgstr "{cause} Open since {when}."
 
@@ -1164,7 +1164,7 @@ msgid "ui.All apps"
 msgstr "All apps"
 
 #. js-lingui-explicit-id
-#: src/stack/StackHealthPage.tsx:122
+#: src/stack/StackHealthPage.tsx:124
 msgid "ui.All clear. Nothing needs you right now."
 msgstr "All clear. Nothing needs you right now."
 
@@ -3473,7 +3473,7 @@ msgid "ui.Fix light and colour for me"
 msgstr "Fix light and colour for me"
 
 #. js-lingui-explicit-id
-#: src/stack/StackHealthPage.tsx:78
+#: src/stack/StackHealthPage.tsx:80
 msgid "ui.Fixed."
 msgstr "Fixed."
 
@@ -3645,8 +3645,8 @@ msgstr "Going back to {version}. The Stack restarts for about a minute and this 
 
 #. js-lingui-explicit-id
 #: src/stack/StackHealthPage.tsx:23
-#: src/stack/StackHealthPage.tsx:126
-#: src/stack/StackHealthPage.tsx:127
+#: src/stack/StackHealthPage.tsx:128
+#: src/stack/StackHealthPage.tsx:129
 msgid "ui.Good to know"
 msgstr "Good to know"
 
@@ -3740,7 +3740,7 @@ msgid "ui.Helpful"
 msgstr "Helpful"
 
 #. js-lingui-explicit-id
-#: src/stack/StackHealthPage.tsx:77
+#: src/stack/StackHealthPage.tsx:79
 msgid "ui.Hidden for a day. It comes back if it is still true."
 msgstr "Hidden for a day. It comes back if it is still true."
 
@@ -5116,7 +5116,7 @@ msgstr "Needs a look"
 
 #. js-lingui-explicit-id
 #: src/stack/StackHealthPage.tsx:22
-#: src/stack/StackHealthPage.tsx:123
+#: src/stack/StackHealthPage.tsx:125
 #: src/stack/StackNetworkRoutes.tsx:172
 msgid "ui.Needs attention"
 msgstr "Needs attention"
@@ -5749,7 +5749,7 @@ msgid "ui.Nothing needs you"
 msgstr "Nothing needs you"
 
 #. js-lingui-explicit-id
-#: src/stack/StackHealthPage.tsx:122
+#: src/stack/StackHealthPage.tsx:124
 msgid "ui.Nothing needs you. What is below is only good to know."
 msgstr "Nothing needs you. What is below is only good to know."
 
@@ -7024,7 +7024,7 @@ msgid "ui.remembered {fresh}"
 msgstr "remembered {fresh}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackHealthPage.tsx:109
+#: src/stack/StackHealthPage.tsx:111
 msgid "ui.Remind me tomorrow"
 msgstr "Remind me tomorrow"
 
@@ -8821,7 +8821,7 @@ msgid "ui.That could not be saved. Try again."
 msgstr "That could not be saved. Try again."
 
 #. js-lingui-explicit-id
-#: src/stack/StackHealthPage.tsx:78
+#: src/stack/StackHealthPage.tsx:80
 msgid "ui.That fix did not work."
 msgstr "That fix did not work."
 
@@ -8984,7 +8984,7 @@ msgid "ui.The list can hold {max} characters in all and this would make {total}.
 msgstr "The list can hold {max} characters in all and this would make {total}. Remove a phrase or shorten this one."
 
 #. js-lingui-explicit-id
-#: src/stack/StackHealthPage.tsx:86
+#: src/stack/StackHealthPage.tsx:88
 msgid "ui.The list could not be read. This page keeps trying by itself."
 msgstr "The list could not be read. This page keeps trying by itself."
 
@@ -10197,7 +10197,7 @@ msgid "ui.What happened to each model"
 msgstr "What happened to each model"
 
 #. js-lingui-explicit-id
-#: src/stack/StackHealthPage.tsx:120
+#: src/stack/StackHealthPage.tsx:122
 msgid "ui.What needs your attention"
 msgstr "What needs your attention"
 
@@ -10348,7 +10348,7 @@ msgstr "working"
 #: src/elements/companion-stage.tsx:96
 #: src/elements/job-progress.tsx:97
 #: src/stack/StackBrowserPage.tsx:351
-#: src/stack/StackHealthPage.tsx:108
+#: src/stack/StackHealthPage.tsx:110
 msgid "ui.Working"
 msgstr "Working"
 

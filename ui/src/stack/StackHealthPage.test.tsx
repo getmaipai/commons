@@ -57,6 +57,18 @@ describe("Needs attention", () => {
   });
 });
 
+describe("Long and repeated text", () => {
+  test("a cause that repeats the message is said once, and a long message is clamped", async () => {
+    const client = createFakeStackClient();
+    const long = "Engine exited before becoming healthy: ".concat("x".repeat(600));
+    client.health.items.splice(0, client.health.items.length, { code: "engine.crashed.embed", severity: "error", title: "Embeddings engine failed to start", text: long, cause: long, since: "2026-11-30T09:00:00.000Z" });
+    await mount(client);
+    const row = await screen.findByTestId("health-item-engine.crashed.embed");
+    expect(row.textContent!.split("Engine exited before becoming healthy").length).toBe(2);
+    expect(row.querySelector("p")!.className).toContain("line-clamp");
+  });
+});
+
 describe("The status line", () => {
   test("says the worst first and leaves good-to-know out", () => {
     expect(healthLine(healthCounts([{ severity: "critical" }, { severity: "warning" }, { severity: "info" }]))).toBe("1 critical, 1 to look at");

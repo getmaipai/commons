@@ -39,6 +39,8 @@ export function healthLine(counts: { critical: number; needs: number }): string 
 }
 export const sortHealth = (items: readonly StackHealthItem[]): StackHealthItem[] => [...items].sort((a, b) => ORDER[a.severity] - ORDER[b.severity] || a.since.localeCompare(b.since));
 
+/** The Stack sometimes puts the same sentence in the message and the cause (an engine's own error); say it once. */
+const sameWords = (cause: string, text: string): boolean => cause.trim() === text.trim() || text.startsWith(cause.trim()) || cause.startsWith(text.trim());
 function sinceOf(iso: string): string {
   try { return new Intl.DateTimeFormat(kitLocaleTag(), { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)); } catch { return iso; }
 }
@@ -101,8 +103,8 @@ export function StackHealthPage({ client, onOpenScreen, pollMs = 15000, onChange
             <h4 className="min-w-0 break-words text-sm font-semibold">{item.title}</h4>
             <Pill tone={TONE[item.severity]}>{severityWord(item.severity)}</Pill>
           </div>
-          <p className="min-w-0 break-words text-sm">{item.text}</p>
-          <p className="min-w-0 break-words text-xs text-muted-foreground">{i18n._({ id: "ui.{cause} Open since {when}.", message: "{cause} Open since {when}.", values: { cause: item.cause, when: sinceOf(item.since) } })}</p>
+          <p className="line-clamp-4 min-w-0 break-words text-sm" title={item.text}>{item.text}</p>
+          <p className="line-clamp-2 min-w-0 break-words text-xs text-muted-foreground" title={item.cause}>{i18n._({ id: "ui.{cause} Open since {when}.", message: "{cause} Open since {when}.", values: { cause: sameWords(item.cause, item.text) ? "" : item.cause, when: sinceOf(item.since) } }).trim()}</p>
           {(canFix || item.snoozable) && (
             <div className="mt-1 flex flex-wrap gap-2">
               {canFix && item.fix && <Button size="sm" variant={quiet ? "secondary" : "default"} disabled={busy === item.code} onClick={() => { void run(item, "fix"); }}>{busy === item.code ? i18n._({ id: "ui.Working", message: "Working" }) : item.fix.label}</Button>}

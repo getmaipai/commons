@@ -1,3 +1,7 @@
+## [ui-v0.5.841] - 2026-11-30
+
+- `StackHealthPage`: a cause that repeats the message is said once, and a long message (an engine's own error) is clamped to four lines with the full text on hover.
+
 ## [ui-v0.5.840] - 2026-11-30
 
 - New `StackHealthPage` (NEEDS-ATTENTION-01): the Stack's needs-attention list, worst first (critical, error, warning) with a severity word, the plain message, the cause and the one fix; good-to-know items sit in a quiet list; Remind me tomorrow where the Stack allows it. Takes `StackClient.health` (`read`, `fix`, `snooze`) and an `onOpenScreen` for `open_screen` fixes. `healthCounts` and `healthLine` give the one status line ("1 critical, 1 to look at"). Fake client and tests included.
