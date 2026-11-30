@@ -24,6 +24,36 @@ class Style(RootModel[constr(pattern=r'^lora-[a-z0-9]{6,}$')]):
     root: constr(pattern=r'^lora-[a-z0-9]{6,}$')
 
 
+class UnlessWord(RootModel[constr(max_length=24)]):
+    root: constr(max_length=24)
+
+
+class Auto(BaseModel):
+    """
+    DETAIL-LIB-01. When the shared prompt writer may add this fragment on its own: a rule name it evaluates, and words in the person's text that switch it off.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    when: Literal[
+        'outdoors',
+        'window_indoors',
+        'night',
+        'old_place',
+        'close_up',
+        'establishing',
+        'walk_or_carry',
+        'last_shot',
+        'hair_visible',
+        'place_light',
+        'place_weather',
+        'two_materials',
+        'time_passes',
+    ]
+    unless_words: list[constr(max_length=24)] | None = Field(None, max_length=12)
+
+
 class Label(BaseModel):
     """
     The outside label this stamp was mapped from.
@@ -102,11 +132,20 @@ class MediaTemplate(BaseModel):
             'relight',
             'angle',
             'format',
+            'time_of_day',
+            'air',
+            'hair',
+            'atmosphere',
+            'texture',
+            'depth',
+            'pace',
+            'feeling',
+            'match',
         ]
         | None
     ) = Field(
         None,
-        description='CREATOR-01. Which vocabulary a fragment belongs to: the shot-card groups, or the picture presets picture_look, relight, angle and format (CREATOR-13). Required when kind is fragment; absent otherwise.',
+        description='CREATOR-01. Which vocabulary a fragment belongs to: the shot-card groups, or the picture presets picture_look, relight, angle and format (CREATOR-13). Required when kind is fragment; absent otherwise. DETAIL-LIB-01: time_of_day, air, hair, atmosphere, texture, depth, pace, feeling and match are the video detail groups.',
     )
     title: constr(min_length=1, max_length=120)
     summary: constr(max_length=500) = ''
@@ -138,3 +177,7 @@ class MediaTemplate(BaseModel):
     created_at: AwareDatetime
     updated_at: AwareDatetime
     hlc: constr(pattern=r'^[0-9]+:[0-9]+:[a-z0-9]{6,}$')
+    auto: Auto | None = Field(
+        None,
+        description="DETAIL-LIB-01. When the shared prompt writer may add this fragment on its own: a rule name it evaluates, and words in the person's text that switch it off.",
+    )

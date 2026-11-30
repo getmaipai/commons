@@ -9,7 +9,7 @@ export const MediaTemplate = z
   .object({
     id: z.string().regex(new RegExp("^mtpl-[a-z0-9]{6,}$")),
     kind: z.enum(["picture", "video", "fragment"]),
-    /**CREATOR-01. Which vocabulary a fragment belongs to: the shot-card groups, or the picture presets picture_look, relight, angle and format (CREATOR-13). Required when kind is fragment; absent otherwise.*/
+    /**CREATOR-01. Which vocabulary a fragment belongs to: the shot-card groups, or the picture presets picture_look, relight, angle and format (CREATOR-13). Required when kind is fragment; absent otherwise. DETAIL-LIB-01: time_of_day, air, hair, atmosphere, texture, depth, pace, feeling and match are the video detail groups.*/
     group: z
       .enum([
         "camera",
@@ -25,9 +25,18 @@ export const MediaTemplate = z
         "relight",
         "angle",
         "format",
+        "time_of_day",
+        "air",
+        "hair",
+        "atmosphere",
+        "texture",
+        "depth",
+        "pace",
+        "feeling",
+        "match",
       ])
       .describe(
-        "CREATOR-01. Which vocabulary a fragment belongs to: the shot-card groups, or the picture presets picture_look, relight, angle and format (CREATOR-13). Required when kind is fragment; absent otherwise.",
+        "CREATOR-01. Which vocabulary a fragment belongs to: the shot-card groups, or the picture presets picture_look, relight, angle and format (CREATOR-13). Required when kind is fragment; absent otherwise. DETAIL-LIB-01: time_of_day, air, hair, atmosphere, texture, depth, pace, feeling and match are the video detail groups.",
       )
       .optional(),
     title: z.string().min(1).max(120),
@@ -147,6 +156,31 @@ export const MediaTemplate = z
     created_at: z.string().datetime({ offset: true }),
     updated_at: z.string().datetime({ offset: true }),
     hlc: z.string().regex(new RegExp("^[0-9]+:[0-9]+:[a-z0-9]{6,}$")),
+    /**DETAIL-LIB-01. When the shared prompt writer may add this fragment on its own: a rule name it evaluates, and words in the person's text that switch it off.*/
+    auto: z
+      .object({
+        when: z.enum([
+          "outdoors",
+          "window_indoors",
+          "night",
+          "old_place",
+          "close_up",
+          "establishing",
+          "walk_or_carry",
+          "last_shot",
+          "hair_visible",
+          "place_light",
+          "place_weather",
+          "two_materials",
+          "time_passes",
+        ]),
+        unless_words: z.array(z.string().max(24)).max(12).optional(),
+      })
+      .strict()
+      .describe(
+        "DETAIL-LIB-01. When the shared prompt writer may add this fragment on its own: a rule name it evaluates, and words in the person's text that switch it off.",
+      )
+      .optional(),
   })
   .strict()
   .describe(

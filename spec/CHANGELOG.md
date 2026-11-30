@@ -1,3 +1,7 @@
+## [spec-v0.1.515] - 2026-11-30
+
+- `media-template` fragment groups `time_of_day`, `air`, `hair`, `atmosphere`, `texture`, `depth`, `pace`, `feeling`, `match` (DETAIL-LIB-01), and an optional `auto` rule (`when`, `unless_words`) the prompt writer reads.
+
 ## [spec-v0.1.514] - 2026-11-30
 
 - `stack/screens.json`: the `health` screen names its kit page, `StackHealthPage`.

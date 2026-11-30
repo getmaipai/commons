@@ -45,9 +45,18 @@
         "picture_look",
         "relight",
         "angle",
-        "format"
+        "format",
+        "time_of_day",
+        "air",
+        "hair",
+        "atmosphere",
+        "texture",
+        "depth",
+        "pace",
+        "feeling",
+        "match"
       ],
-      "description": "CREATOR-01. Which vocabulary a fragment belongs to: the shot-card groups, or the picture presets picture_look, relight, angle and format (CREATOR-13). Required when kind is fragment; absent otherwise."
+      "description": "CREATOR-01. Which vocabulary a fragment belongs to: the shot-card groups, or the picture presets picture_look, relight, angle and format (CREATOR-13). Required when kind is fragment; absent otherwise. DETAIL-LIB-01: time_of_day, air, hair, atmosphere, texture, depth, pace, feeling and match are the video detail groups."
     },
     "title": {
       "type": "string",
@@ -149,6 +158,42 @@
     "hlc": {
       "type": "string",
       "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$"
+    },
+    "auto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "when"
+      ],
+      "description": "DETAIL-LIB-01. When the shared prompt writer may add this fragment on its own: a rule name it evaluates, and words in the person's text that switch it off.",
+      "properties": {
+        "when": {
+          "type": "string",
+          "enum": [
+            "outdoors",
+            "window_indoors",
+            "night",
+            "old_place",
+            "close_up",
+            "establishing",
+            "walk_or_carry",
+            "last_shot",
+            "hair_visible",
+            "place_light",
+            "place_weather",
+            "two_materials",
+            "time_passes"
+          ]
+        },
+        "unless_words": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "maxLength": 24
+          }
+        }
+      }
     }
   },
   "allOf": [
