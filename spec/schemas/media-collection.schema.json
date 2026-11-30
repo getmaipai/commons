@@ -47,14 +47,22 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "media_id",
           "added_at",
           "position"
+        ],
+        "anyOf": [
+          { "required": ["media_id"] },
+          { "required": ["file_id"] }
         ],
         "properties": {
           "media_id": {
             "type": "string",
             "pattern": "^media-[a-z0-9]{6,}$"
+          },
+          "file_id": {
+            "type": "string",
+            "pattern": "^file-[a-z0-9]{6,}$",
+            "description": "IMAGE-COLLECTIONS-01. A household file (a Library picture) the entry points to instead of a media item. Image collections use it; every entry has a media_id or a file_id."
           },
           "added_at": {
             "type": "string",
@@ -96,9 +104,9 @@
     },
     "media_kind": {
       "type": "string",
-      "enum": ["music", "video"],
+      "enum": ["music", "video", "image"],
       "default": "music",
-      "description": "MEDIA-PARITY-02. What a playlist holds. A record without it is a music playlist."
+      "description": "MEDIA-PARITY-02. What a playlist holds. A record without it is a music playlist. IMAGE-COLLECTIONS-01: image is a named collection of Library pictures, its entries carrying file_id."
     },
     "members": {
       "type": "array",

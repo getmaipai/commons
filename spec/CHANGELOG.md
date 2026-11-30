@@ -1,3 +1,7 @@
+## [spec-v0.1.518] - 2026-11-30
+
+- `media-collection`: `media_kind` `image`, and an item may carry `file_id` (a Library picture) instead of `media_id` (IMAGE-COLLECTIONS-01).
+
 ## [spec-v0.1.517] - 2026-11-30
 
 - `ui/schema.json` `studio`: `layout` (`stack`, `workspace`) and `on_back`; `image_editor`: `layout` (`toolbar`, `workspace`).

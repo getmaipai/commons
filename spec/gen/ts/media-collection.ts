@@ -23,7 +23,18 @@ export const MediaCollection = z
     items: z.array(
       z
         .object({
-          media_id: z.string().regex(new RegExp("^media-[a-z0-9]{6,}$")),
+          media_id: z
+            .string()
+            .regex(new RegExp("^media-[a-z0-9]{6,}$"))
+            .optional(),
+          /**IMAGE-COLLECTIONS-01. A household file (a Library picture) the entry points to instead of a media item. Image collections use it; every entry has a media_id or a file_id.*/
+          file_id: z
+            .string()
+            .regex(new RegExp("^file-[a-z0-9]{6,}$"))
+            .describe(
+              "IMAGE-COLLECTIONS-01. A household file (a Library picture) the entry points to instead of a media item. Image collections use it; every entry has a media_id or a file_id.",
+            )
+            .optional(),
           added_at: z.string().datetime({ offset: true }),
           position: z.number().int().gte(0),
           votes: z
@@ -48,13 +59,14 @@ export const MediaCollection = z
             .describe("Watchlist only.")
             .default(null),
         })
-        .strict(),
+        .strict()
+        .and(z.union([z.any(), z.any()])),
     ),
-    /**MEDIA-PARITY-02. What a playlist holds. A record without it is a music playlist.*/
+    /**MEDIA-PARITY-02. What a playlist holds. A record without it is a music playlist. IMAGE-COLLECTIONS-01: image is a named collection of Library pictures, its entries carrying file_id.*/
     media_kind: z
-      .enum(["music", "video"])
+      .enum(["music", "video", "image"])
       .describe(
-        "MEDIA-PARITY-02. What a playlist holds. A record without it is a music playlist.",
+        "MEDIA-PARITY-02. What a playlist holds. A record without it is a music playlist. IMAGE-COLLECTIONS-01: image is a named collection of Library pictures, its entries carrying file_id.",
       )
       .default("music"),
     /**MEDIA-PARITY-02. People other than the owner who may add items to a shared playlist. The owner always may. Empty by default; it grants adding only, and who can see the playlist stays with shared_to.*/
