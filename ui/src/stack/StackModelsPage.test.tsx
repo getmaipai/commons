@@ -517,13 +517,14 @@ describe("host slots", () => {
     expect(within(sheet).queryByRole("switch")).toBeNull();
   });
 
-  test("extraSections render after the page's own, and onNavigate adds quiet links", async () => {
+  test("extraSections sit under More, and onNavigate adds quiet links", async () => {
     const seen: string[] = [];
     await setup({ extraSections: [{ id: "tools", title: "Tools", description: "Restart and repair.", content: <p>Host content</p> }], onNavigate: (t) => seen.push(t) });
+    expect(screen.queryByTestId("extra-tools")).toBeNull();
+    await click(screen.getByRole("button", { name: "More" }));
     const extra = screen.getByTestId("extra-tools");
     expect(within(extra).getByRole("heading", { name: "Tools" })).toBeTruthy();
     expect(extra.textContent).toContain("Host content");
-    await click(screen.getByRole("button", { name: "More" }));
     await click(screen.getByRole("button", { name: "Disk space" }));
     expect(seen).toEqual(["disk"]);
   });

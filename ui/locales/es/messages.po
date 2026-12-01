@@ -288,17 +288,18 @@ msgid "ui.{file} model, {rest} context and working space"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:66
+#: src/stack/StackFitAllocation.tsx:50
 msgid "ui.{free} free"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackDrives.tsx:62
+#: src/stack/StackFitAllocation.tsx:65
 msgid "ui.{free} free of {total}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:106
+#: src/stack/StackFitAllocation.tsx:127
 msgid "ui.{free} free of {total} across {count, plural, one {# place} other {# places}}."
 msgstr ""
 
@@ -1097,8 +1098,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackAddModel.tsx:40
-#: src/stack/StackModelsPage.tsx:265
-#: src/stack/StackModelsPage.tsx:268
+#: src/stack/StackModelsPage.tsx:272
+#: src/stack/StackModelsPage.tsx:275
 msgid "ui.Add a chat model"
 msgstr ""
 
@@ -1847,7 +1848,7 @@ msgid "ui.Brightness"
 msgstr "Brillo"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:266
+#: src/stack/StackModelsPage.tsx:273
 msgid "ui.Bring your own from Hugging Face. The Stack checks its size and licence first."
 msgstr ""
 
@@ -2016,7 +2017,7 @@ msgstr "Tamaño de la tarjeta"
 #: src/settings/SettingRow.tsx:385
 #: src/settings/SettingsShowcase.tsx:62
 #: src/stack/StackCategorySheet.tsx:68
-#: src/stack/StackFitAllocation.tsx:87
+#: src/stack/StackFitAllocation.tsx:108
 #, needs-review
 msgid "ui.Change"
 msgstr "Cambiar"
@@ -2085,7 +2086,7 @@ msgid "ui.Change the song"
 msgstr "Cambia la canción"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:87
+#: src/stack/StackFitAllocation.tsx:108
 msgid "ui.Change where {feature} runs"
 msgstr ""
 
@@ -3120,6 +3121,7 @@ msgstr "Descripción"
 #: src/elements/media-viewer.tsx:117
 #: src/elements/result-feed.tsx:305
 #: src/elements/video-player.tsx:518
+#: src/stack/StackFitAllocation.tsx:135
 #: src/stack/StackModelList.tsx:84
 #, needs-review
 msgid "ui.Details"
@@ -3215,7 +3217,7 @@ msgid "ui.Discuss"
 msgstr "Discutir"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:275
+#: src/stack/StackModelsPage.tsx:282
 msgid "ui.Disk space"
 msgstr ""
 
@@ -4296,7 +4298,7 @@ msgid "ui.Hazy"
 msgstr "Bruma"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:277
+#: src/stack/StackModelsPage.tsx:284
 msgid "ui.Health"
 msgstr ""
 
@@ -4720,7 +4722,7 @@ msgid "ui.Interrupt the assistant"
 msgstr "Interrumpir al asistente"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:85
+#: src/stack/StackFitAllocation.tsx:106
 msgid "ui.is not running"
 msgstr ""
 
@@ -5497,7 +5499,7 @@ msgid "ui.Memory"
 msgstr "Memoria"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:274
+#: src/stack/StackModelsPage.tsx:281
 msgid "ui.Memory and speed"
 msgstr ""
 
@@ -5512,7 +5514,7 @@ msgid "ui.Memory in use right now"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:107
+#: src/stack/StackFitAllocation.tsx:141
 msgid "ui.Memory is not shared between cards: each model sits on one card."
 msgstr ""
 
@@ -6649,7 +6651,7 @@ msgid "ui.Nothing needs you. What is below is only good to know."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:48
+#: src/stack/StackFitAllocation.tsx:67
 msgid "ui.Nothing placed here."
 msgstr ""
 
@@ -8054,7 +8056,7 @@ msgstr "Regenerar imagen"
 #. js-lingui-explicit-id
 #: src/primitives/ArticleView.tsx:299
 #: src/primitives/ArticleView.tsx:300
-#: src/stack/StackModelsPage.tsx:272
+#: src/stack/StackModelsPage.tsx:279
 #, needs-review
 msgid "ui.Related"
 msgstr "Relacionado"
@@ -8551,7 +8553,7 @@ msgid "ui.rising"
 msgstr "subiendo"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:54
+#: src/stack/StackFitAllocation.tsx:73
 msgid "ui.Room kept free for {features}, which only run when asked ({size})"
 msgstr ""
 
@@ -8648,7 +8650,7 @@ msgid "ui.Runs on"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:85
+#: src/stack/StackFitAllocation.tsx:106
 msgid "ui.runs on {device}"
 msgstr ""
 
@@ -8987,7 +8989,7 @@ msgid "ui.See All Notifications"
 msgstr "Ver todas las notificaciones"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:116
+#: src/stack/StackFitAllocation.tsx:146
 msgid "ui.See what stays if the external cards are unplugged"
 msgstr ""
 
@@ -9151,7 +9153,7 @@ msgid "ui.Set a {word} in Account to open these."
 msgstr "Configura un {word} en Cuenta para abrirlos."
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:86
+#: src/stack/StackFitAllocation.tsx:107
 msgid "ui.Set by you"
 msgstr ""
 
@@ -9331,7 +9333,7 @@ msgid "ui.Show fewer"
 msgstr "Mostrar menos"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:116
+#: src/stack/StackFitAllocation.tsx:146
 msgid "ui.Show it with everything plugged in"
 msgstr ""
 
@@ -9852,7 +9854,7 @@ msgid "ui.Stopped. Nothing was kept."
 msgstr "Detenido. No se guardó nada."
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:111
+#: src/stack/StackFitAllocation.tsx:130
 msgid "ui.Stops while unplugged: {features}."
 msgstr ""
 
@@ -11343,7 +11345,7 @@ msgid "ui.Updated to {version}."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:276
+#: src/stack/StackModelsPage.tsx:283
 msgid "ui.Updates"
 msgstr ""
 
@@ -11785,12 +11787,12 @@ msgid "ui.When memory is tight, features higher in this list are served first."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:78
+#: src/stack/StackFitAllocation.tsx:99
 msgid "ui.Where each feature runs"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:57
+#: src/stack/StackFitAllocation.tsx:42
 #: src/stack/StackMemoryNow.tsx:77
 msgid "ui.Where memory is going"
 msgstr ""

@@ -260,6 +260,13 @@ export function StackModelsPage({ client, extraSections, lockedItems, onNavigate
               <Button variant="ghost" size="sm" className="-ms-2 w-fit"><span>{i18n._({ id: "ui.More", message: "More" })}</span><ChevronIcon aria-hidden="true" className={cn("transition-transform", more && "rotate-180")} /></Button>
             </CollapsibleTrigger>
             <CollapsibleContent className="flex flex-col gap-6 pt-3">
+              {extraSections?.map((section) => (
+                <section key={section.id} aria-labelledby={`extra-${section.id}`} className="flex flex-col gap-2" data-testid={`extra-${section.id}`}>
+                  <h3 id={`extra-${section.id}`} className="text-base font-semibold">{section.title}</h3>
+                  {section.description && <p className="text-sm text-muted-foreground">{section.description}</p>}
+                  {section.content}
+                </section>
+              ))}
               <PriorityList view={view} state={state} lock={lockPriority} onNotice={setNotice} />
               <section aria-labelledby="add-heading" className="flex flex-col gap-2">
                 <h3 id="add-heading" className="text-base font-semibold">{i18n._({ id: "ui.Add a chat model", message: "Add a chat model" })}</h3>
@@ -280,13 +287,6 @@ export function StackModelsPage({ client, extraSections, lockedItems, onNavigate
               )}
             </CollapsibleContent>
           </Collapsible>
-          {extraSections?.map((section) => (
-            <section key={section.id} aria-labelledby={`extra-${section.id}`} className="flex flex-col gap-2" data-testid={`extra-${section.id}`}>
-              <h3 id={`extra-${section.id}`} className="text-base font-semibold">{section.title}</h3>
-              {section.description && <p className="text-sm text-muted-foreground">{section.description}</p>}
-              {section.content}
-            </section>
-          ))}
         </>
       )}
 

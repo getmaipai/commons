@@ -1,3 +1,7 @@
+## [ui-v0.5.865] - 2026-12-01
+
+- The AI and models page is calmer. The Memory for AI card shows one sentence and one thin bar; the per-card bars, "runs on" rows with their Change links and the colour legend sit behind "Details". Host extra sections (the admin's "Setup for this computer") move under "More" instead of filling the page.
+
 ## [ui-v0.5.864] - 2026-12-01
 
 - App rail: the expanded rail shows "MaiPai" next to the logo (truncates, hidden while a drill-in context shows Back and its title; collapsed stays icon only). One centre line, measured in a real browser at standard and Large targets, collapsed and expanded: the header logo box is offset to the rows' icon line, Search drops its 1px transparent border, the expanded profile control keeps a 40px button (Large no longer pushes the avatar 18px right), and the count badge and status dot attach to a 32px avatar box instead of the larger button, so they only overlay.

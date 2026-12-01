@@ -13,7 +13,7 @@ test("each device gets its own bar with its name, its segments and what is free"
   expect(screen.getByTestId("fit-device-gpu-egpu").textContent).toContain("Plugged in");
   expect(screen.getByTestId("fit-free-gpu-internal").textContent).toMatch(/GB free/);
   expect(screen.getByTestId("fit-reserve")).toBeTruthy();
-  expect(screen.getByTestId("fit-totals").textContent).toContain("not shared between cards");
+  expect(screen.getByTestId("fit-details").textContent).toContain("not shared between cards");
 });
 
 test("a slice's hover gives the model file and the context and working space", () => {
