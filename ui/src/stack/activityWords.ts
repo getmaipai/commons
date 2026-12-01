@@ -70,3 +70,13 @@ export const engineStateWord = (state: string): string => {
     default: return i18n._({ id: "ui.Off", message: "Off" });
   }
 };
+
+/** "Video generation (Boost)": the label, with the finer word when the Stack gave one. */
+export function itemTitle(item: Pick<StackActivityItem, "label" | "detail">): string {
+  return item.detail ? i18n._({ id: "ui.{label} ({detail})", message: "{label} ({detail})", values: { label: item.label, detail: item.detail } }) : item.label;
+}
+
+/** "Asked by MaiPai Home": the app that asked, never a person. Empty when the Stack did not say. */
+export function sourceText(item: Pick<StackActivityItem, "source">): string {
+  return item.source ? i18n._({ id: "ui.Asked by {source}", message: "Asked by {source}", values: { source: item.source } }) : "";
+}

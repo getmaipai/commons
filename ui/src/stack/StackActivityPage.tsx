@@ -14,7 +14,7 @@ import { i18n } from "@/kit/i18n";
 import { cn } from "@/kit/utils";
 import type { StackClient } from "./StackClient";
 import { Pill } from "./StackParts";
-import { activityHeadline, durationText, engineStateWord, outcomeText, roleLabel } from "./activityWords";
+import { activityHeadline, durationText, engineStateWord, itemTitle, outcomeText, roleLabel, sourceText } from "./activityWords";
 import { useStackActivity } from "./useStackActivity";
 import type { StackActivityState } from "./useStackActivity";
 
@@ -31,9 +31,9 @@ function Controls({ item, state, readOnly }: { item: StackActivityItem; state: S
   return (
     <span className="flex shrink-0 gap-2">
       {item.can_pause && (paused
-        ? <Button type="button" size="sm" variant="secondary" disabled={busy} onClick={() => { void state.act("resume", item.id); }} aria-label={i18n._({ id: "ui.Resume {name}", message: "Resume {name}", values: { name: item.label } })}>{i18n._({ id: "ui.Resume", message: "Resume" })}</Button>
-        : <Button type="button" size="sm" variant="secondary" disabled={busy} onClick={() => { void state.act("pause", item.id); }} aria-label={i18n._({ id: "ui.Pause {name}", message: "Pause {name}", values: { name: item.label } })}>{i18n._({ id: "ui.Pause", message: "Pause" })}</Button>)}
-      {item.can_cancel && <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => { void state.act("cancel", item.id); }} aria-label={i18n._({ id: "ui.Stop {name}", message: "Stop {name}", values: { name: item.label } })}>{i18n._({ id: "ui.Stop", message: "Stop" })}</Button>}
+        ? <Button type="button" size="sm" variant="secondary" disabled={busy} onClick={() => { void state.act("resume", item.id); }} aria-label={i18n._({ id: "ui.Resume {name}", message: "Resume {name}", values: { name: itemTitle(item) } })}>{i18n._({ id: "ui.Resume", message: "Resume" })}</Button>
+        : <Button type="button" size="sm" variant="secondary" disabled={busy} onClick={() => { void state.act("pause", item.id); }} aria-label={i18n._({ id: "ui.Pause {name}", message: "Pause {name}", values: { name: itemTitle(item) } })}>{i18n._({ id: "ui.Pause", message: "Pause" })}</Button>)}
+      {item.can_cancel && <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => { void state.act("cancel", item.id); }} aria-label={i18n._({ id: "ui.Stop {name}", message: "Stop {name}", values: { name: itemTitle(item) } })}>{i18n._({ id: "ui.Stop", message: "Stop" })}</Button>}
     </span>
   );
 }
@@ -70,7 +70,8 @@ function RunningCard({ a, item, state, readOnly }: { a: StackActivity; item: Sta
       <Card className="gap-3 p-4" data-testid={`activity-${item.id}`}>
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <p className="text-lg font-semibold leading-tight break-words">{item.label}</p>
+            <p className="text-lg font-semibold leading-tight break-words">{itemTitle(item)}</p>
+            {item.source && <p className="text-xs text-muted-foreground" data-testid={`activity-source-${item.id}`}>{sourceText(item)}</p>}
             {item.model && <p className="truncate text-xs text-muted-foreground" title={item.model}>{item.model}</p>}
           </div>
           <div className="flex items-center gap-2"><StatePills item={item} /><Controls item={item} state={state} readOnly={readOnly} /></div>
@@ -81,7 +82,7 @@ function RunningCard({ a, item, state, readOnly }: { a: StackActivity; item: Sta
             {item.eta_s !== null && <span className="text-sm font-medium">{i18n._({ id: "ui.{time} left", message: "{time} left", values: { time: durationText(item.eta_s) } })}</span>}
           </div>
         )}
-        {item.percent !== null && <Progress className="h-2.5" value={item.percent} aria-label={i18n._({ id: "ui.{name} is {percent}% done", message: "{name} is {percent}% done", values: { name: item.label, percent: item.percent } })} />}
+        {item.percent !== null && <Progress className="h-2.5" value={item.percent} aria-label={i18n._({ id: "ui.{name} is {percent}% done", message: "{name} is {percent}% done", values: { name: itemTitle(item), percent: item.percent } })} />}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
           {item.elapsed_s !== null && <span>{i18n._({ id: "ui.{time} so far", message: "{time} so far", values: { time: durationText(item.elapsed_s) } })}</span>}
           <Cost a={a} item={item} />
@@ -98,7 +99,8 @@ function WaitingList({ items, state, readOnly }: { items: readonly StackActivity
         <li key={item.id} className="flex items-start gap-3 p-3" data-testid={`activity-${item.id}`}>
           <span className="grid size-6 shrink-0 place-items-center rounded-full bg-muted text-xs font-semibold tabular-nums">{item.position ?? i + 1}<span className="sr-only">{`#${item.position ?? i + 1}`}</span></span>
           <div className="min-w-0 flex-1">
-            <p className="flex flex-wrap items-center gap-2 font-medium break-words">{item.label}<StatePills item={item} /></p>
+            <p className="flex flex-wrap items-center gap-2 font-medium break-words">{itemTitle(item)}<StatePills item={item} /></p>
+            {item.source && <p className="text-xs text-muted-foreground" data-testid={`activity-source-${item.id}`}>{sourceText(item)}</p>}
             {item.waiting_reason && <p className="text-sm text-muted-foreground break-words">{item.waiting_reason}</p>}
           </div>
           <Controls item={item} state={state} readOnly={readOnly} />
@@ -204,7 +206,7 @@ function Recent({ items }: { items: readonly StackActivityItem[] }) {
           const bad = item.state === "failed";
           return (
             <li key={item.id} data-testid={`activity-${item.id}`} className={cn("flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-3 py-2 text-sm", bad && "bg-[color-mix(in_oklab,var(--status-error)_10%,transparent)]")}>
-              <span className="flex items-center gap-2 font-medium">{item.label}{bad && <Pill tone="bad">{i18n._({ id: "ui.Failed", message: "Failed" })}</Pill>}</span>
+              <span className="flex flex-wrap items-center gap-2 font-medium">{itemTitle(item)}{bad && <Pill tone="bad">{i18n._({ id: "ui.Failed", message: "Failed" })}</Pill>}{item.source && <span className="text-xs font-normal text-muted-foreground" data-testid={`activity-source-${item.id}`}>{sourceText(item)}</span>}</span>
               {item.outcome && <span className={cn("min-w-0 break-words", bad ? "text-[color:var(--status-error)]" : "text-muted-foreground")}>{outcomeText(item.outcome)}</span>}
             </li>
           );

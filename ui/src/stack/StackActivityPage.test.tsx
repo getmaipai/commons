@@ -24,6 +24,19 @@ const seed = (): StackActivity => ({
 const click = (el: HTMLElement) => act(async () => { fireEvent.click(el); });
 
 describe("activity page", () => {
+  test("says what the job is and which app asked, in running, waiting and recent rows", async () => {
+    const a = seed();
+    a.running[0] = { ...a.running[0]!, label: "Video generation", detail: "Boost", source: "MaiPai Home" };
+    a.queued[0] = { ...a.queued[0]!, label: "Picture", detail: null, source: "Notes app" };
+    a.recent[0] = { ...a.recent[0]!, source: "Podcast ads" };
+    render(<StackActivityPage client={createFakeStackClient({ activity: a })} pollMs={0} />);
+    const run = await screen.findByTestId("activity-v1");
+    expect(within(run).getByText("Video generation (Boost)")).toBeTruthy();
+    expect(screen.getByTestId("activity-source-v1").textContent).toBe("Asked by MaiPai Home");
+    expect(screen.getByTestId("activity-source-p1").textContent).toBe("Asked by Notes app");
+    expect(screen.getByTestId(`activity-source-${a.recent[0]!.id}`).textContent).toBe("Asked by Podcast ads");
+    expect(within(screen.getByTestId("activity-p1")).queryByText(/\(/)).toBeNull();
+  });
   test("shows running work with percent and time left, the line with its reason, the computer and recent work", async () => {
     render(<StackActivityPage client={createFakeStackClient({ activity: seed() })} pollMs={0} />);
     const run = await screen.findByTestId("activity-v1");

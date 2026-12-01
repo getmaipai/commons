@@ -188,6 +188,16 @@
           "minLength": 1,
           "description": "Plain words a person reads: \"Video\", \"Picture\", \"Download\"."
         },
+        "detail": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "The finer word after the label, such as the tier (\"Boost\") or the mode. Null when there is nothing finer, and always null for an adult job. A page shows it as \"label (detail)\"."
+        },
+        "source": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "The app that asked, as a plain name: \"MaiPai Home\", an app key's own name, \"Podcast ads\". Never a person. Null when the Stack cannot tell, and always null for an adult job."
+        },
         "role": {
           "type": [
             "string",

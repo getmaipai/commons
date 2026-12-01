@@ -7,6 +7,8 @@ export const StackActivityItem = z.object({
   id: z.string().min(1),
   kind: z.string().min(1),
   label: z.string().min(1),
+  detail: z.string().min(1).nullable().optional(),
+  source: z.string().min(1).nullable().optional(),
   role: z.string().min(1).nullable(),
   model: z.string().min(1).nullable(),
   state: StackActivityState,
