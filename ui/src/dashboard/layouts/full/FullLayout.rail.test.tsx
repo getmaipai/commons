@@ -220,7 +220,7 @@ describe("RAIL-01 app rail", () => {
     const degraded = at("degraded");
     expect(degraded.dot?.getAttribute("data-level")).toBe("degraded");
     expect(degraded.dot?.className).toContain("--status-warning");
-    expect(degraded.dot?.className).toContain("bottom-1");
+    expect(degraded.dot?.className).toContain("bottom-0");
     const down = at("offline", 3);
     expect(down.dot?.className).toContain("--status-error");
     expect(down.badge?.textContent).toBe("3");
