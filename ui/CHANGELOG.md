@@ -1,3 +1,7 @@
+## [ui-v0.5.873] - 2026-12-01
+
+- `split_view` `scroll: "panes"`: the main column never scrolls sideways (a few pixels of overflow drew a horizontal scrollbar over the feed).
+
 ## [ui-v0.5.872] - 2026-12-01
 
 - `split_view` (main and aside form) takes `scroll: "panes"`: side by side at `lg` and up the form is as tall as the screen and the main column and the aside each scroll inside themselves, so the page behind stays put and a prompt panel never scrolls away with the feed. Stacked it is unchanged. Default `page` is unchanged.

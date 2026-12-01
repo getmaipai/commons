@@ -107,7 +107,7 @@ function MainAside({ main, aside, asideFooter, asideLabel, asideSide = "end", as
         data-aside-width={asideWidth}
         data-scroll={scroll}
       >
-        <div data-surface={mainSurface === "stage" ? "stage" : undefined} className={cn("flex min-w-0 flex-col gap-4", panes && "min-h-0 overflow-y-auto overscroll-contain", mainSurface === "stage" && "rounded-2xl border border-border bg-[var(--surface-stage)] p-4 text-foreground sm:p-5")}>{main}</div>
+        <div data-surface={mainSurface === "stage" ? "stage" : undefined} className={cn("flex min-w-0 flex-col gap-4", panes && "min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain", mainSurface === "stage" && "rounded-2xl border border-border bg-[var(--surface-stage)] p-4 text-foreground sm:p-5")}>{main}</div>
         <div role={asideLabel ? "region" : undefined} aria-label={asideLabel} className={cn("flex min-h-0 min-w-0 flex-col gap-4", side && asideWidth === "control" && !panes && "max-h-[80vh]", panes && "overflow-hidden", side && start && "order-first")}>
           {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a keyboard-scrollable region, not a widget (DetailPane's own precedent). */}
           <div tabIndex={side && (asideWidth === "control" || panes) ? 0 : undefined} className={cn("flex min-h-0 min-w-0 flex-col gap-4", side && (asideWidth === "control" || panes) && "flex-1 overflow-y-auto", panes && "overscroll-contain")}>{aside}</div>

@@ -143,6 +143,7 @@ describe("SplitView", () => {
       panes.rerender(<SplitView main={<p>Feed</p>} aside={<p>Panel</p>} scroll="panes" />);
       expect(grid.className).toContain("h-[calc(100dvh-var(--prompt-panel-offset))]");
       expect((grid.firstElementChild as HTMLElement).className).toContain("overflow-y-auto");
+      expect((grid.firstElementChild as HTMLElement).className).toContain("overflow-x-hidden");
       expect(panes.getByText("Panel").parentElement!.className).toContain("overflow-y-auto");
       const page = render(<SplitView main={<p>Feed</p>} aside={<p>Panel</p>} />).container.querySelector('[data-slot="split-view"]')!;
       expect(page.getAttribute("data-scroll")).toBe("page");
