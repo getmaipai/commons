@@ -1,0 +1,31 @@
+{
+ "lang": "pt",
+ "strings": {
+  "settings.ui.face.pack_installing": "Primeiro, os rostos {tab} são enviados ao robô. Isso pode levar até dois minutos.",
+  "settings.ui.ln.no_proof": "Este robô se conectou sem provar a chave de pareamento. Atualize o firmware dele.",
+  "settings.ui.ln.plain_warning": "Este robô está se conectando sem criptografia. Qualquer pessoa no seu Wi-Fi poderia ler o que ele diz e ouve. Escolha Obrigatório depois que o robô se conectar criptografado, ou pareie-o de novo para obter o link criptografado.",
+  "settings.ui.char.title": "Pacote de personagem",
+  "settings.ui.char.help": "Instale um personagem ilustrado compartilhado como rosto deste robô. O pacote é verificado primeiro. Ele substitui as imagens que estão agora no rosto. Depois, toque em Enviar para a unidade para mostrá-lo.",
+  "settings.ui.char.choose": "Escolher um pacote de personagem (.zip)",
+  "settings.ui.char.import": "Instalar o pacote",
+  "settings.ui.char.checking": "Verificando o pacote...",
+  "settings.ui.char.done": "Pacote de personagem instalado. Toque em Enviar para a unidade para mostrá-lo no rosto do robô.",
+  "settings.ui.char.too_big": "Esse arquivo tem mais de 8 MB. Escolha um pacote menor.",
+  "settings.ui.char.problems": "Este pacote tem problemas:",
+  "settings.ui.char.unreadable": "Não foi possível ler esse arquivo. Escolha um pacote de personagem .zip.",
+  "settings.ui.ww.title": "Crie sua própria palavra de ativação",
+  "settings.ui.ww.help": "Grave a sua palavra e depois outras falas. O treinamento acontece neste computador. Nada é enviado.",
+  "settings.ui.ww.name": "A palavra (letras minúsculas)",
+  "settings.ui.ww.rec_word": "Gravar a palavra",
+  "settings.ui.ww.rec_other": "Gravar outras falas",
+  "settings.ui.ww.counts": "Gravado: {w} da palavra, {o} de outras falas. Você precisa de pelo menos {n} de cada.",
+  "settings.ui.ww.train": "Treinar e verificar",
+  "settings.ui.ww.install": "Instalar",
+  "settings.ui.ww.clear": "Recomeçar",
+  "settings.ui.ww.recording": "Gravando... fale agora.",
+  "settings.ui.ww.no_mic": "Esta página não pode usar um microfone aqui. Abra a página de configurações no computador host.",
+  "settings.ui.ww.result": "Verificação: ",
+  "settings.ui.ww.installed": "Instalado: {w}. O robô ainda não o usa.",
+  "settings.ui.ww.error": "Isso não funcionou. Tente de novo."
+ }
+}

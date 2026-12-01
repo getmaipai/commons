@@ -1,0 +1,31 @@
+{
+ "lang": "de",
+ "strings": {
+  "settings.ui.face.pack_installing": "Die {tab}-Gesichter werden zuerst auf den Roboter gespielt. Das kann bis zu zwei Minuten dauern.",
+  "settings.ui.ln.no_proof": "Dieser Roboter hat sich verbunden, ohne den Nachweis seines Kopplungsschlüssels zu liefern. Aktualisiere seine Firmware.",
+  "settings.ui.ln.plain_warning": "Dieser Roboter verbindet sich ohne Verschlüsselung. Jeder in deinem WLAN könnte mitlesen, was er sagt und hört. Wähle Erforderlich, sobald der Roboter verschlüsselt verbunden war, oder koppele ihn neu, um die verschlüsselte Verbindung zu erhalten.",
+  "settings.ui.char.title": "Charakterpaket",
+  "settings.ui.char.help": "Installiere eine geteilte illustrierte Figur als Gesicht dieses Roboters. Das Paket wird zuerst geprüft. Es ersetzt die Bilder, die jetzt auf dem Gesicht sind. Drücke danach An das Gerät senden, um es anzuzeigen.",
+  "settings.ui.char.choose": "Charakterpaket wählen (.zip)",
+  "settings.ui.char.import": "Paket installieren",
+  "settings.ui.char.checking": "Paket wird geprüft...",
+  "settings.ui.char.done": "Charakterpaket installiert. Drücke An das Gerät senden, um es auf dem Gesicht des Roboters anzuzeigen.",
+  "settings.ui.char.too_big": "Diese Datei ist größer als 8 MB. Wähle ein kleineres Paket.",
+  "settings.ui.char.problems": "Dieses Paket hat Probleme:",
+  "settings.ui.char.unreadable": "Diese Datei konnte nicht gelesen werden. Wähle ein Charakterpaket als .zip.",
+  "settings.ui.ww.title": "Erstelle dein eigenes Weckwort",
+  "settings.ui.ww.help": "Nimm dein Wort auf, dann andere Sprache. Das Training läuft auf diesem Computer. Nichts wird hochgeladen.",
+  "settings.ui.ww.name": "Das Wort (Kleinbuchstaben)",
+  "settings.ui.ww.rec_word": "Wort aufnehmen",
+  "settings.ui.ww.rec_other": "Andere Sprache aufnehmen",
+  "settings.ui.ww.counts": "Aufgenommen: {w} vom Wort, {o} andere Sprache. Du brauchst von beidem mindestens {n}.",
+  "settings.ui.ww.train": "Trainieren und prüfen",
+  "settings.ui.ww.install": "Installieren",
+  "settings.ui.ww.clear": "Von vorn beginnen",
+  "settings.ui.ww.recording": "Aufnahme läuft... sprich jetzt.",
+  "settings.ui.ww.no_mic": "Diese Seite kann hier kein Mikrofon verwenden. Öffne die Einstellungsseite auf dem Host-Computer.",
+  "settings.ui.ww.result": "Prüfung: ",
+  "settings.ui.ww.installed": "Installiert: {w}. Der Roboter verwendet es noch nicht.",
+  "settings.ui.ww.error": "Das hat nicht geklappt. Versuche es noch einmal."
+ }
+}
