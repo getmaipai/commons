@@ -1,3 +1,7 @@
+## [spec-v0.1.528] - 2026-12-02
+
+- `stack-make` clip request: optional `sound`, one positive sentence naming the place's sound bed and at most two events; the Stack's prompt writer uses it in place of the pack's fixed sound line.
+
 ## [spec-v0.1.527] - 2026-12-01
 
 - `stack-activity`: what the Stack is doing now (`GET /stack/v1/activity`): running, queued and recent jobs, engines holding memory, the computer's memory and heat (ACTIVITY-01). Screens: new `activity` entry in `stack/screens.json`.
