@@ -268,8 +268,11 @@ _IT = [
 EXTRA = [
     "In use now",
     "Selected",
-    "Choosing this removes the small AI on this computer and frees its disk space.",
-    "Small AI on this computer",
+    "Choosing this removes MaiPai Mini AI from this computer and frees its disk space.",
+    "MaiPai Home AI",
+    "Cloud AI",
+    "The maker's cloud. Your voice leaves your home.",
+    "MaiPai Mini AI",
 ]
 EN = {k: k for k in (*KEYS, *EXTRA)}
 CATALOGS: dict[str, dict[str, str]] = {"en": EN}
