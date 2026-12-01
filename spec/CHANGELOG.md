@@ -1,3 +1,7 @@
+## [spec-v0.1.531] - 2026-12-02
+
+- No shape change. The `notifications` screen entry in `stack/screens.json` (added after the 0.1.530 tag was cut) is in this tag; use 0.1.531 to see it.
+
 ## [spec-v0.1.530] - 2026-12-02
 
 - `stack/screens.json`: new screen `notifications` (group `maintain`, kit `StackNotificationsPage`).
