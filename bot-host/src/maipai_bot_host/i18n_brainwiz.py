@@ -271,7 +271,7 @@ EXTRA = [
     "Choosing this removes MaiPai Mini AI from this computer and frees its disk space.",
     "MaiPai Home AI",
     "Cloud AI",
-    "The maker's cloud. Your voice leaves your home.",
+    "StackChan's original cloud. Your voice leaves your home.",
     "MaiPai Mini AI",
 ]
 EN = {k: k for k in (*KEYS, *EXTRA)}
