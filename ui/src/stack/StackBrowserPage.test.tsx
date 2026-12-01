@@ -57,6 +57,22 @@ describe("Browser page", () => {
     expect(client.browser.inputs.some((input) => input.t === "key" && input.type === "char" && input.text === "a")).toBe(true);
   });
 
+  test("shows the Stack's waiting reason and hides it when null", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-reason01" });
+    client.browser.sessions[0]!.state = "waiting_for_you";
+    client.browser.sessions[0]!.reason = "This site wants you to prove you are a person";
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    expect(await screen.findByText("This site wants you to prove you are a person")).toBeTruthy();
+    cleanup();
+    const noReason = createFakeStackClient();
+    await noReason.browser.create({ id: "person-reason02" });
+    noReason.browser.sessions[0]!.state = "waiting_for_you";
+    render(<StackBrowserPage client={noReason} pollMs={0} />);
+    expect(await screen.findByRole("img", { name: "The hosted browser's page" })).toBeTruthy();
+    expect(screen.queryByText("This site wants you to prove you are a person")).toBeNull();
+  });
+
   test("Give back shows only after taking over from the assistant, and hands control back to it", async () => {
     const client = createFakeStackClient();
     await client.browser.create({ id: "person-test0009" });

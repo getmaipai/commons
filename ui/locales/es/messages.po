@@ -5989,6 +5989,12 @@ msgid "ui.Needs you on {sites}"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackBrowserPage.tsx
+#, needs-review
+msgid "ui.This site wants you to prove you are a person"
+msgstr "Este sitio quiere que demuestres que eres una persona"
+
+#. js-lingui-explicit-id
 #: src/stack/StackRecommended.tsx:91
 msgid "ui.Needs your OK first: {models}."
 msgstr ""

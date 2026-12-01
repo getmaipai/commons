@@ -545,6 +545,13 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                     <Button size="sm" disabled={busy !== null} onClick={() => void act("other", async () => { await browser.handoff(session.id, "A person took over."); setTookOver(session.id); })}>{i18n._({ id: "ui.Take over", message: "Take over" })}</Button>
                   </div>
                 )}
+                {session.state === "waiting_for_you" && typeof session.reason === "string" && session.reason.trim() !== "" && (
+                  <p className="pointer-events-auto max-w-xl rounded-lg border bg-card px-3 py-2 text-sm shadow-sm">
+                    {session.reason === "This site wants you to prove you are a person"
+                      ? i18n._({ id: "ui.This site wants you to prove you are a person", message: "This site wants you to prove you are a person" })
+                      : session.reason}
+                  </p>
+                )}
                 {mine && copyOffer !== null && (
                   <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">
                     <p className="me-auto text-sm">{i18n._({ id: "ui.Your browser needs one more click to copy this text.", message: "Your browser needs one more click to copy this text." })}</p>

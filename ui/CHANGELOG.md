@@ -1,3 +1,8 @@
+## [ui-v0.5.876] - 2026-12-01
+
+- Stack browser page: when the Stack is waiting for a person it shows why, in one sentence ("This site wants you to prove you are a person" after a CAPTCHA). The session view carries an optional `reason`.
+- Tests: a ResizeObserver is put back after any file that removed it (wide batches failed the chat-model tests).
+
 ## [ui-v0.5.875] - 2026-12-01
 
 - `prompt_bar` panel: the prompt box (and the error above it) stays at the top of the panel and Reset and Generate stay at the foot; only the rows between them scroll when they do not fit.

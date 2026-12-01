@@ -37,3 +37,12 @@ configure({ asyncUtilTimeout: 4000 });
 afterEach(() => {
   jest.useRealTimers();
 });
+
+// Same reason: a file that swaps in its own ResizeObserver and restores `undefined` (the DOM environment has none) leaves every
+// later file in the batch without one, and Radix's size hook throws on mount (the chat-model tests failed only in a wide batch).
+// Put a do-nothing one back after every test when none is present.
+afterEach(() => {
+  if (typeof globalThis.ResizeObserver === "undefined") {
+    globalThis.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver;
+  }
+});
