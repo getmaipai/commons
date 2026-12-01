@@ -1,6 +1,14 @@
+## [spec-v0.1.525] - 2026-12-01
+
+- `result_feed.group_noun` optionally sets the singular and plural word in day-group headings (1 to 24 characters each); absent keeps “clip” and “clips”.
+
 ## [spec-v0.1.523] - 2026-12-01
 
 - `stack-fit-solver`: optional `run_on` (each feature's Run on choice, what is offered, `unmet` and `acknowledged`) and `run_on` on each placement (`PUT /stack/v1/roles/{role}/run-on`).
+
+## [spec-v0.1.524] - 2026-12-01
+
+- `media_shelf.select_when_field` optionally gates tile selection using a dotted row field; rows without a truthy value render as plain tiles.
 
 ## [spec-v0.1.522] - 2026-11-30
 

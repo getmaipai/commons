@@ -143,6 +143,24 @@ describe("prompt_bar node", () => {
     expect(sent.body).toEqual({ prompt: "a fox in snow", shape: "landscape", length: 5, tier: "boost", recipe: "orbit" });
   });
 
+  test("allow_empty enables sending an empty prompt while the default remains disabled", async () => {
+    const base = { type: "prompt_bar", label: "Describe", submit: { call: { target: "/api/plugins/videos/empty-test", args: { prompt: "{prompt}" } } } } as UiNode;
+    const defaultView = draw(base);
+    expect((defaultView.getByRole("button", { name: "Make" }) as HTMLButtonElement).disabled).toBe(true);
+    cleanup();
+    const enabledView = draw({ ...base, allow_empty: true } as UiNode);
+    const send = enabledView.getByRole("button", { name: "Make" }) as HTMLButtonElement;
+    expect(send.disabled).toBe(false);
+    fireEvent.click(send);
+    await waitFor(() => expect(calls.some((call) => call.url === "/api/plugins/videos/empty-test" && (call.body as { prompt?: string }).prompt === "")).toBe(true));
+  });
+
+  test("allow_empty is accepted only as a boolean", () => {
+    const base = { type: "prompt_bar", label: "Describe", submit: { call: { target: "/make" } } };
+    expect(PageNodeSchema.safeParse({ type: "page", id: "x", title: "X", body: [{ ...base, allow_empty: true }] }).success).toBe(true);
+    expect(PageNodeSchema.safeParse({ type: "page", id: "x", title: "X", body: [{ ...base, allow_empty: "yes" }] }).success).toBe(false);
+  });
+
   test("a failed call shows its message and Make works again", async () => {
     globalThis.fetch = mock(() => Promise.resolve(new Response(JSON.stringify({ error: "Video is busy. Try again soon." }), { status: 503 }))) as unknown as typeof fetch;
     const view = draw();

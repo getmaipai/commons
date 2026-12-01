@@ -210,6 +210,7 @@ export function ResultFeedNodeView({ node, state }: { node: ResultFeedNode; stat
             entries={hasLocked ? [...rows.map(entryFor), { key: "locked", locked: true, making: lockedMaking } satisfies ResultFeedLockedEntry] : rows.map(entryFor)}
             filters={filters}
             grouping={grouping}
+            groupNoun={node.group_noun}
             look={displayLook}
             overlayActions={node.overlay_actions}
             filtersPresentation={node.filters_presentation}

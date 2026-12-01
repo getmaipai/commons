@@ -1098,6 +1098,7 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
       value={text}
       onValueChange={setText}
       submitLabel={node.submit_label}
+      allowEmpty={node.allow_empty}
       {...(withModes && modeData && composerHost ? { modes: modeData, mode: composerHost.current, onModeChange: (id: string) => composerHost.onModeChange(id, { text }), quality } : {})}
       placement={node.placement}
       layout={node.layout}
@@ -1640,6 +1641,10 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
             hideWhenEmpty={node.hide_when_empty}
             seeAll={node.see_all ? { label: node.see_all.label, onSelect: () => dispatch(node.see_all!.action) } : undefined}
             getLabel={(row) => String(readField(row, node.item_label_field))}
+            isSelectable={node.select_when_field ? (row) => {
+              const value = readField(row, node.select_when_field!);
+              return value === true || (typeof value === "string" && value !== "" && value !== "false" && value !== "no" && value !== "0");
+            } : undefined}
             isSelected={(row) => selectMode && selected.has(keyOf(row))}
             onSelect={selectMode ? (row) => setSelected((old) => { const next = new Set(old); if (next.has(keyOf(row))) next.delete(keyOf(row)); else next.add(keyOf(row)); return next; }) : node.on_select ? (row) => dispatch(node.on_select!, [row]) : undefined}
             renderCaption={(row) => {

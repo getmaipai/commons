@@ -192,6 +192,8 @@ export interface PromptBarProps {
   submitDetailPlacement?: "below" | "in_button";
   /** Words on the button. Default "Make". */
   submitLabel?: string;
+  /** Allow submission when the prompt contains no text. */
+  allowEmpty?: boolean;
   /** Called with Make or Cmd/Ctrl+Enter, only while the prompt is not empty and the bar is not disabled. */
   onSubmit: () => void;
   /** True while a request is out: Make stays off so one tap makes one job. */
@@ -298,7 +300,7 @@ function WriterRow({ writer, hasText }: { writer: PromptBarWriter; hasText: bool
 
 /** The prompt box of a make flow: a text box, chips that each choose one value, the Standard, Boost, Max segment and one Make button.
  * It holds no state of its own. Videos Create draws it through the `prompt_bar` schema node and the chat video card draws it directly. */
-export function PromptBar({ label, placeholder, value, onValueChange, maxLength, fields = [], chips = [], modeSelector, modes, mode: selectedMode, onModeChange, quality, references = [], tier, submitLabel = i18n._({ id: "ui.Make", message: "Make" }), fieldSize = "default", submitDetailPlacement = "below", onSubmit, busy = false, disabledReason, leading, error, className, placement = "inline", layout: barLayout = "block", chatDistribution, suggestions = [], submitDetail, optionsLabel = i18n._({ id: "ui.Options", message: "Options" }), foldLabel = i18n._({ id: "ui.More settings", message: "More settings" }), suggestedStyles = [], onDismissSuggestion, shape = "default", accent, status, reset, onReset, menu = [], shortcut, writer }: PromptBarProps) {
+export function PromptBar({ label, placeholder, value, onValueChange, maxLength, fields = [], chips = [], modeSelector, modes, mode: selectedMode, onModeChange, quality, references = [], tier, submitLabel = i18n._({ id: "ui.Make", message: "Make" }), allowEmpty = false, fieldSize = "default", submitDetailPlacement = "below", onSubmit, busy = false, disabledReason, leading, error, className, placement = "inline", layout: barLayout = "block", chatDistribution, suggestions = [], submitDetail, optionsLabel = i18n._({ id: "ui.Options", message: "Options" }), foldLabel = i18n._({ id: "ui.More settings", message: "More settings" }), suggestedStyles = [], onDismissSuggestion, shape = "default", accent, status, reset, onReset, menu = [], shortcut, writer }: PromptBarProps) {
   const layout = useSplitViewLayout();
   const phone = useIsPhoneLayout();
   const mode: Mode = (placement === "panel" || barLayout === "panel") && layout ? (layout === "side" ? "panel" : "dock") : "inline";
@@ -311,7 +313,7 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
   const empty = value.trim() === "";
   const emptyOk = Boolean((modes?.find((item) => item.id === selectedMode) ?? modes?.[0])?.allowEmpty);
   // A recipe (fields shown above the box) can be made from its examples alone, so the box may stay empty while a field is shown.
-  const emptyAllowed = emptyOk || fields.length > 0;
+  const emptyAllowed = allowEmpty || emptyOk || fields.length > 0;
   const writeFirst = Boolean(writer) && empty && !emptyAllowed;
   const ready = !blocked && (!empty || emptyAllowed || Boolean(writer && !writer.busy));
   const canChatSubmit = !busy && (!empty || emptyAllowed);

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cleanup, fireEvent, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import { renderWithQueryClient } from "../../tests/renderWithQueryClient";
 import { Page } from "@/kit/primitives/Page";
 import { NodeRenderer } from "@/kit/schema/NodeRenderer";
@@ -67,6 +67,11 @@ function inVideos(node: UiNode, host: MediaHost | null, state: Record<string, un
   );
 }
 
+function CurrentPath() {
+  const location = useLocation();
+  return <output data-testid="current-path">{location.pathname}</output>;
+}
+
 const shelf = homePage.body[1]!;
 const billboard = homePage.body[0]!;
 
@@ -92,6 +97,27 @@ describe("media_shelf", () => {
     expect(onPlay.mock.calls[0]![0]).toBe("m1");
     expect(onPlay.mock.calls[0]![1]).toMatchObject({ channel: "Ember Workshop" });
     expect(getByRole("list", { name: "Continue watching" })).toBeTruthy();
+  });
+
+  test("select_when_field makes rows without a truthy value plain, non-interactive tiles", async () => {
+    const node = MediaShelfNodeSchema.parse({ ...shelf, on_select: { navigate: { to: "/apps/videos/watch" } }, select_when_field: "can_open" });
+    const gatedRows = [
+      { id: "allowed", title: "Allowed", thumbnail: "/allowed.jpg", can_open: true },
+      { id: "denied", title: "Denied", thumbnail: "/denied.jpg", can_open: "" },
+      { id: "string", title: "String allowed", thumbnail: "/string.jpg", can_open: "yes" },
+    ];
+    globalThis.fetch = mock((_input: RequestInfo | URL) => {
+      return Promise.resolve(new Response(JSON.stringify(gatedRows), { status: 200 }));
+    }) as unknown as typeof fetch;
+    const { findByRole, findByText, container } = renderWithQueryClient(<MemoryRouter initialEntries={["/apps/videos"]}><PackageScopeContext.Provider value={{ packageId: "videos" }}><MediaHostContext.Provider value={null}><NodeRenderer node={node} state={{}} /><CurrentPath /></MediaHostContext.Provider></PackageScopeContext.Provider></MemoryRouter>);
+    const allowed = await findByRole("button", { name: "Allowed" });
+    fireEvent.click(allowed);
+    await waitFor(() => expect(container.querySelector("[data-testid='current-path']")?.textContent).toBe("/apps/videos/watch"));
+    expect(allowed).toBeTruthy();
+    expect(await findByRole("button", { name: "String allowed" })).toBeTruthy();
+    await findByText("Denied");
+    expect(container.querySelectorAll("button[aria-label='Denied']")).toHaveLength(0);
+    expect(container.querySelector("[role='group'][aria-label='Denied']")).toBeTruthy();
   });
 
   test("draws the heading, subtitle, played bar, badge and running time; never loads an outside picture", async () => {
@@ -455,6 +481,13 @@ describe("media_shelf library additions (VIDEO-UI-05, K12)", () => {
     const { findAllByRole } = inVideos(library, null);
     const labels = (await findAllByRole("separator")).map((el) => el.getAttribute("aria-label"));
     expect(labels).toEqual(["Today, 2 clips", "Yesterday, 2 clips"]);
+  });
+
+  test("day headings use the configured noun for picture history", async () => {
+    const pictures = { ...library, bind: { source: "package", path: "pictures", stream: false }, group_noun: { one: "picture", other: "pictures" } } as UiNode;
+    globalThis.fetch = mock(() => Promise.resolve(new Response(JSON.stringify(CLIPS.slice(0, 2))))) as unknown as typeof fetch;
+    const { findAllByRole } = inVideos(pictures, null);
+    expect((await findAllByRole("separator"))[0]?.getAttribute("aria-label")).toContain("2 pictures");
   });
 
   test("the heart turns at once, sends the row with its new value, and the size slider is drawn", async () => {

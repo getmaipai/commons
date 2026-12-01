@@ -59,6 +59,14 @@ const feed = ResultFeedNodeSchema.parse({
   poll_while: { statuses: ["queued", "generating"], record: { path: "recipes", params: { scope: "job", id: "{id}" } } },
 }) as unknown as UiNode;
 
+const imageHistory = ResultFeedNodeSchema.parse({
+  type: "result_feed",
+  bind: { source: "package", path: "recipes" },
+  fields: { words: "prompt", status: "status", created_at: "created_at" },
+  group_noun: { one: "picture", other: "pictures" },
+  poll_while: { statuses: ["queued"], record: { path: "recipes", params: { id: "{id}" } } },
+});
+
 const now = new Date().toISOString();
 const queued = (id = "a", extra: Row = {}): Row => ({ id, prompt: `a fox ${id}`, status: "queued", percent: null, tags: ["Anime"], references: [{ label: "Start frame", thumb: "/t.png" }], created_at: now, ...extra });
 
@@ -162,6 +170,13 @@ describe("result_feed poll_while", () => {
 });
 
 describe("result_feed entries", () => {
+  test("Image History uses its picture noun in singular and plural day headings", async () => {
+    server = [queued("a"), queued("b"), queued("c", { created_at: new Date(Date.now() - 86_400_000).toISOString() })];
+    const view = renderWithQueryClient(<Harness node={imageHistory} />);
+    await advance(0);
+    expect(view.getAllByRole("separator").map((heading) => heading.getAttribute("aria-label"))).toEqual(["Today, 2 pictures", "Yesterday, 1 picture"]);
+  });
+
   test("up to 24 actions pass the schema (the rest go in the More menu)", () => {
     const many = Array.from({ length: 24 }, (_, i) => ({ label: `Action ${i}`, action: { call: { target: "/api/plugins/videos/actions/x" } } }));
     expect(ResultFeedNodeSchema.safeParse({ ...(feed as object), actions: many }).success).toBe(true);

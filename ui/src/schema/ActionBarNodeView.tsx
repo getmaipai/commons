@@ -3,6 +3,7 @@ import { AsyncState } from "@/kit/primitives/AsyncState";
 import { ActionBar, type ActionBarAction } from "@/kit/elements/action-bar";
 import { ConfirmDialog } from "@/kit/schema/ConfirmDialog";
 import { useBinding } from "@/kit/schema/binding";
+import { usePollWhile } from "@/kit/schema/usePollWhile";
 import { useDispatchAction } from "@/kit/schema/actions";
 import { disabledWhen } from "@/kit/schema/condition";
 import { readField } from "@/kit/schema/fieldPath";
@@ -20,6 +21,8 @@ export function ActionBarNodeView({ node, state }: { node: ActionBarNode; state:
 
 function BoundActionBar({ node, state, bind }: { node: ActionBarNode; state: Row; bind: NonNullable<ActionBarNode["bind"]> }) {
   const query = useBinding<Row[]>(bind, state);
+  const polling = Boolean(node.poll_while && query.data?.[0] && node.poll_while.values.includes(String(readField(query.data[0], node.poll_while.field) ?? "")));
+  usePollWhile(polling, query.refetch);
   if (query.data === undefined && query.isError) {
     return <AsyncState data={null} error isFetching={query.isFetching} onRetry={() => query.refetch()} errorLayout="row">{() => null}</AsyncState>;
   }

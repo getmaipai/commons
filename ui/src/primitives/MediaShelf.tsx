@@ -46,6 +46,8 @@ interface MediaShelfProps<T> {
   /** VIDEO-LD-01: a blurred, dimmed image fills the art box behind contained art. */
   look?: "default" | "backdrop";
   onSelect?: (item: T) => void;
+  /** Optional row gate for tile selection; false rows stay plain surfaces. */
+  isSelectable?: (item: T) => boolean;
   getLabel?: (item: T) => string;
   isSelected?: (item: T) => boolean;
   /** Compact uses the smaller rail-card budget, or 72 px artwork and two
@@ -170,6 +172,7 @@ export function MediaShelf<T>({
   aspect = "wide",
   look = "default",
   onSelect,
+  isSelectable,
   getLabel,
   isSelected,
   density = "default",
@@ -291,7 +294,7 @@ export function MediaShelf<T>({
                 </span>
               ) : null}
               <Card
-                onSelect={onSelect ? () => onSelect(item) : undefined}
+                onSelect={onSelect && (isSelectable?.(item) ?? true) ? () => onSelect(item) : undefined}
                 label={getLabel?.(item)}
                 selected={isSelected?.(item)}
                 far={far}
@@ -359,7 +362,7 @@ export function MediaShelf<T>({
       // AA, 2.1.1). When the tiles are buttons, tabbing through them
       // scrolls the rail already; when they are not, the rail itself
       // is the only thing left to focus, so it takes the tab stop.
-      tabIndex={onSelect || layout === "grid" ? undefined : 0}
+      tabIndex={items.some((item) => onSelect && (isSelectable?.(item) ?? true)) || layout === "grid" ? undefined : 0}
       // The padding is not decoration: `overflow-x-auto` computes
       // `overflow-y` to `auto` too, so the rail clips on both axes, and
       // a tile's focus ring (2px ring, 2px offset) would be shaved off
@@ -397,7 +400,7 @@ export function MediaShelf<T>({
             favorite={favorite ? { on: favorite.isOn(item), label: favorite.label(item), onToggle: () => favorite.onToggle(item) } : undefined}
           >
           <Card
-            onSelect={onSelect ? () => onSelect(item) : undefined}
+            onSelect={onSelect && (isSelectable?.(item) ?? true) ? () => onSelect(item) : undefined}
             label={getLabel?.(item)}
             selected={isSelected?.(item)}
             far={far}

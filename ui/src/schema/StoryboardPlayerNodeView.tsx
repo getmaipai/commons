@@ -3,6 +3,7 @@ import { AsyncState } from "@/kit/primitives/AsyncState";
 import { EmptyState } from "@/kit/primitives/EmptyState";
 import { StoryboardPlayer, type StoryboardShot, type StoryboardShotStatus } from "@/kit/elements/storyboard-player";
 import { useBinding } from "@/kit/schema/binding";
+import { usePollWhile } from "@/kit/schema/usePollWhile";
 import { useDispatchAction } from "@/kit/schema/actions";
 import { readField } from "@/kit/schema/fieldPath";
 import { localPicture } from "@/kit/schema/mediaPath";
@@ -61,6 +62,8 @@ function shotOf(row: Row, f: StoryboardPlayerNode["item_fields"]): StoryboardSho
 export function StoryboardPlayerNodeView({ node, state }: { node: StoryboardPlayerNode; state: Row }) {
   const writer = useContext(PageStateContext);
   const query = useBinding<Row[]>(node.bind, state);
+  const polling = Boolean(node.poll_while && query.data?.[0] && node.poll_while.values.includes(String(readField(query.data[0], node.poll_while.field) ?? "")));
+  usePollWhile(polling, query.refetch);
   const { dispatch, pendingConfirm, lastError } = useDispatchAction();
   const f = node.item_fields;
   const rows = Array.isArray(query.data) ? query.data : EMPTY;

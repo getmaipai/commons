@@ -1,10 +1,11 @@
 // UI-BLOCKS-01: the `storyboard_player` node maps the bound shot rows to the kit StoryboardPlayer, writes `selected` and fires `on_select` on a pick.
-import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, jest, mock, test } from "bun:test";
+import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { stubMatchMedia } from "../../tests/stubMatchMedia";
 import { installFakeMedia } from "../../tests/fakeMedia";
 import { calls, fixtureNode, hub, mountBlock, wait } from "../../tests/blockHarness";
 import { StoryboardPlayerNodeSchema } from "@/kit/schema/types";
+import { FEED_POLL_INTERVAL_MS } from "@/kit/schema/feedPolling";
 
 const realMatchMedia = window.matchMedia;
 const originalFetch = globalThis.fetch;
@@ -27,6 +28,23 @@ const rows = [
 const node = (change: Record<string, unknown> = {}) => fixtureNode("storyboard-player.json", change);
 
 describe("storyboard_player node", () => {
+  test("poll_while accepts a dotted status and refreshes the bound storyboard until it settles", async () => {
+    jest.useFakeTimers();
+    let fetches = 0;
+    globalThis.fetch = mock(() => {
+      fetches += 1;
+      return Promise.resolve(new Response(JSON.stringify([shot("s1", "Juniper opens the gate", 6, { state: fetches < 2 ? "planning" : "ready" })])));
+    }) as unknown as typeof fetch;
+    const view = mountBlock(node({ poll_while: { field: "state", values: ["planning"] } }));
+    await view.findByRole("button", { name: /^Shot 1/ });
+    const before = fetches;
+    await act(async () => { jest.advanceTimersByTime(FEED_POLL_INTERVAL_MS); await Promise.resolve(); await Promise.resolve(); });
+    await waitFor(() => expect(fetches).toBeGreaterThan(before));
+    const settled = fetches;
+    await act(async () => { jest.advanceTimersByTime(FEED_POLL_INTERVAL_MS * 2); await Promise.resolve(); });
+    expect(fetches).toBe(settled);
+  });
+
   test("the example page parses through the kit's schema, and a half-given line is refused", () => {
     const parsed = StoryboardPlayerNodeSchema.parse(node());
     expect(parsed.item_fields.line_audio).toBe("line.voice.url");

@@ -196,6 +196,7 @@ export function ResultFeed({
   entries: allEntries,
   filters = [],
   grouping = "day",
+  groupNoun,
   label = i18n._({ id: "ui.Results", message: "Results" }),
   empty,
   look = "default",
@@ -207,6 +208,7 @@ export function ResultFeed({
   entries: (ResultFeedEntry | ResultFeedLockedEntry)[];
   filters?: ResultFeedFilter[];
   grouping?: "day" | "words" | "none";
+  groupNoun?: { one: string; other: string };
   /** The feed's accessible name. */
   label?: string;
   /** Shown instead of the list when there are no entries (the filter bar stays). */
@@ -254,7 +256,8 @@ export function ResultFeed({
       {groups.map((group) => (
         <div key={group.key} data-slot="result-feed-group" className="flex flex-col gap-4">
           {group.label ? (() => {
-            const text = grouping === "words" ? shorten(group.label) : i18n._({ id: "ui.{label}, {count, plural, one {# clip} other {# clips}}", message: "{label}, {count, plural, one {# clip} other {# clips}}", values: { label: group.label, count: group.entries.length } });
+            const noun = groupNoun ?? { one: i18n._({ id: "ui.clip", message: "clip" }), other: i18n._({ id: "ui.clips", message: "clips" }) };
+            const text = grouping === "words" ? shorten(group.label) : i18n._({ id: "ui.{label}, {count} {noun}", message: "{label}, {count} {noun}", values: { label: group.label, count: group.entries.length, noun: group.entries.length === 1 ? noun.one : noun.other } });
             return headingStyle === "eyebrow" ? <h3 data-slot="result-feed-group-heading" className={eyebrow}>{text}</h3> : <DayDivider label={text} />;
           })() : null}
           {(() => {

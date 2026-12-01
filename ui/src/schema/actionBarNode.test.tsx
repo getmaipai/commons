@@ -1,9 +1,10 @@
 // UI-BLOCKS-01: the `action_bar` node maps `primary` and `secondary` to the kit ActionBar, words its line from the first bound row, and runs the actions.
-import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, jest, mock, test } from "bun:test";
+import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { stubMatchMedia } from "../../tests/stubMatchMedia";
 import { calls, fixtureNode, hub, mountBlock, parseNode } from "../../tests/blockHarness";
 import { ActionBarNodeSchema } from "@/kit/schema/types";
+import { FEED_POLL_INTERVAL_MS } from "@/kit/schema/feedPolling";
 
 const realMatchMedia = window.matchMedia;
 const originalFetch = globalThis.fetch;
@@ -15,6 +16,29 @@ const node = (change: Record<string, unknown> = {}) => fixtureNode("action-bar.j
 const button = (view: ReturnType<typeof mountBlock>, name: string) => view.getByRole("button", { name }) as HTMLButtonElement;
 
 describe("action_bar node", () => {
+  test("the poll_while schema accepts a dotted field and nonempty values", () => {
+    const parsed = ActionBarNodeSchema.parse(node({ poll_while: { field: "plan.state", values: ["planning"] } }));
+    expect(parsed.poll_while).toEqual({ field: "plan.state", values: ["planning"] });
+    expect(ActionBarNodeSchema.safeParse({ ...parsed, poll_while: { field: "state", values: [] } }).success).toBe(false);
+  });
+  test("poll_while refreshes the bound plan while its first row is planning, then stops", async () => {
+    jest.useFakeTimers();
+    let fetches = 0;
+    globalThis.fetch = mock(() => {
+      fetches += 1;
+      return Promise.resolve(new Response(JSON.stringify([{ estimate: "Planning", reason: null, state: fetches < 2 ? "planning" : "ready" }])));
+    }) as unknown as typeof fetch;
+    const view = mountBlock(node({ poll_while: { field: "state", values: ["planning"] } }));
+    await view.findByText("Planning");
+    const before = fetches;
+    await act(async () => { jest.advanceTimersByTime(FEED_POLL_INTERVAL_MS); await Promise.resolve(); await Promise.resolve(); });
+    await waitFor(() => expect(fetches).toBeGreaterThan(before));
+    const settled = fetches;
+    await act(async () => { jest.advanceTimersByTime(FEED_POLL_INTERVAL_MS * 2); await Promise.resolve(); });
+    expect(fetches).toBe(settled);
+    jest.useRealTimers();
+  });
+
   test("the example page parses, and an estimate with no bind is refused", () => {
     const parsed = ActionBarNodeSchema.parse(node());
     expect(parsed.primary.busy_state).toBe("rendering");

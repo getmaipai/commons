@@ -2030,6 +2030,11 @@
           "minLength": 1,
           "description": "ADULT-LOCK-01: dotted path to a boolean (default `making`) on a locked row: a locked item is still being made, so the one tile shows a small spinner and nothing else."
         },
+        "select_when_field": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional dotted row-field path that gates tile selection. When set, a row is interactive only when its value is truthy (true or a non-empty string other than `false`, `no` or `0`); otherwise it is a plain tile and on_select does not fire. Absent, selection works as before."
+        },
         "favorite": {
           "type": "object",
           "additionalProperties": false,
@@ -2528,6 +2533,16 @@
               "type": "string",
               "description": "ADULT-LOCK-01: dotted path to a boolean (default `making`) on a locked row: a locked clip is still being made, so the one tile shows a small spinner and nothing else."
             }
+          }
+        },
+        "group_noun": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["one", "other"],
+          "description": "The word counted in each day heading (one: \"clip\", other: \"clips\"). Absent: \"clip\" and \"clips\".",
+          "properties": {
+            "one": { "type": "string", "minLength": 1, "maxLength": 24 },
+            "other": { "type": "string", "minLength": 1, "maxLength": 24 }
           }
         },
         "filters": {
@@ -4424,6 +4439,10 @@
           "$ref": "#/$defs/action",
           "description": "Fired when the person picks a shot, with the shot's row as placeholders (`{shot_id}`)."
         },
+        "poll_while": {
+          "$ref": "#/$defs/poll_while_field",
+          "description": "Refetch `bind` on the feed interval while the first row's dotted `field` has a value in `values`; stops when it does not and pauses while the page is hidden."
+        },
         "loading_text": {
           "type": "string",
           "minLength": 1,
@@ -4547,6 +4566,10 @@
         "sticky": {
           "type": "boolean",
           "default": true
+        },
+        "poll_while": {
+          "$ref": "#/$defs/poll_while_field",
+          "description": "Refetch `bind` on the feed interval while the first row's dotted `field` has a value in `values`; stops when it does not and pauses while the page is hidden."
         }
       }
     },
@@ -5983,6 +6006,11 @@
           "pattern": "^[a-z][a-z0-9_]*$",
           "maxLength": 40,
           "default": "prompt"
+        },
+        "allow_empty": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, the submit action can run with an empty prompt."
         },
         "max_length": {
           "type": "integer",

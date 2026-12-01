@@ -294,6 +294,7 @@ export const MediaShelfNodeSchema = z.object({
   // ADULT-LOCK-01: rows whose `locked_field` (default "locked") is true collapse into one lock tile; `making_field` (default "making") adds its spinner.
   locked_field: z.string().min(1).optional(),
   making_field: z.string().min(1).optional(),
+  select_when_field: z.string().min(1).optional(),
   on_select: ActionSchema.optional(),
   empty_state: EmptyStateNodeSchema.optional(),
 });
@@ -583,6 +584,7 @@ export type SearchNode = z.infer<typeof SearchNodeSchema>;
 export const PromptBarNodeSchema = z.object({
   type: z.literal("prompt_bar"),
   label: z.string().min(1).max(40),
+  allow_empty: z.boolean().optional(),
   placeholder: z.string().min(1).max(120).optional(),
   prompt_state: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40).optional(),
   max_length: z.number().int().min(1).max(4000).optional(),
@@ -840,6 +842,7 @@ export const ResultFeedPollWhileSchema = z.object({
 export const ResultFeedNodeSchema = z.object({
   type: z.literal("result_feed"),
   bind: BindingSchema,
+  group_noun: z.object({ one: z.string().min(1).max(24), other: z.string().min(1).max(24) }).strict().optional(),
   fields: z
     .object({
       key: z.string().optional(),
@@ -954,6 +957,7 @@ const ButtonLabelSchema = z.string().min(1).max(40);
 export const StoryboardPlayerNodeSchema = z.object({
   type: z.literal("storyboard_player"),
   bind: PackageBindingSchema,
+  poll_while: PollWhileFieldSchema.optional(),
   item_fields: z
     .object({
       shot_id: FieldPathSchema,
@@ -1003,6 +1007,7 @@ export const ActionBarNodeSchema = z
   .object({
     type: z.literal("action_bar"),
     bind: PackageBindingSchema.optional(),
+    poll_while: PollWhileFieldSchema.optional(),
     primary: ActionBarButtonSchema,
     secondary: ActionBarButtonSchema.optional(),
     estimate: FieldPathSchema.optional(),
