@@ -31,3 +31,42 @@ export function activityHeadline(a: Pick<StackActivity, "running" | "queued">): 
   if (waiting === 0) return r;
   return `${r}, ${i18n._({ id: "ui.{count} waiting", message: "{count} waiting", values: { count: waiting } })}`;
 }
+
+/** A feature's plain name by its role id: "Chat", "Voice", "Listening". Unknown roles are shown as written, capitalised. */
+export function roleLabel(role: string | null): string {
+  switch (role) {
+    case "chat": return i18n._({ id: "ui.Chat", message: "Chat" });
+    case "judge": return i18n._({ id: "ui.Safety check", message: "Safety check" });
+    case "tts": return i18n._({ id: "ui.Voice", message: "Voice" });
+    case "stt": return i18n._({ id: "ui.Listening", message: "Listening" });
+    case "embed": return i18n._({ id: "ui.Memory search", message: "Memory search" });
+    case "wakeword": return i18n._({ id: "ui.Wake word", message: "Wake word" });
+    case "image": return i18n._({ id: "ui.Pictures", message: "Pictures" });
+    case "video": return i18n._({ id: "ui.Video", message: "Video" });
+    case "music": return i18n._({ id: "ui.Music", message: "Music" });
+    case null: return "";
+    default: return role.charAt(0).toUpperCase() + role.slice(1);
+  }
+}
+
+/** The Stack writes "Finished in 1 seconds."; this says it through plural rules ("1 second") without changing what it means. */
+export function outcomeText(outcome: string): string {
+  const m = /^Finished in (\d+) (second|minute|hour)s?\.?$/.exec(outcome);
+  if (!m) return outcome;
+  const count = Number(m[1]);
+  switch (m[2]) {
+    case "second": return i18n._({ id: "ui.{count, plural, one {Finished in # second.} other {Finished in # seconds.}}", message: "{count, plural, one {Finished in # second.} other {Finished in # seconds.}}", values: { count } });
+    case "minute": return i18n._({ id: "ui.{count, plural, one {Finished in # minute.} other {Finished in # minutes.}}", message: "{count, plural, one {Finished in # minute.} other {Finished in # minutes.}}", values: { count } });
+    default: return i18n._({ id: "ui.{count, plural, one {Finished in # hour.} other {Finished in # hours.}}", message: "{count, plural, one {Finished in # hour.} other {Finished in # hours.}}", values: { count } });
+  }
+}
+
+export const engineStateWord = (state: string): string => {
+  switch (state) {
+    case "loaded": return i18n._({ id: "ui.In memory", message: "In memory" });
+    case "loading": return i18n._({ id: "ui.Loading", message: "Loading" });
+    case "idle": return i18n._({ id: "ui.Idle", message: "Idle" });
+    case "crashed": return i18n._({ id: "ui.Stopped unexpectedly", message: "Stopped unexpectedly" });
+    default: return i18n._({ id: "ui.Off", message: "Off" });
+  }
+};

@@ -6,7 +6,7 @@ import axe from "axe-core";
 import type { StackActivity, StackActivityItem } from "@maipai/spec/stack/ts/stack-activity";
 import { StackActivityPage } from "./StackActivityPage";
 import { createFakeStackClient } from "./fakeStackClient";
-import { activityHeadline, durationText } from "./activityWords";
+import { activityHeadline, durationText, outcomeText, roleLabel } from "./activityWords";
 
 afterEach(cleanup);
 const screen = within(document.body);
@@ -27,14 +27,19 @@ describe("activity page", () => {
   test("shows running work with percent and time left, the line with its reason, the computer and recent work", async () => {
     render(<StackActivityPage client={createFakeStackClient({ activity: seed() })} pollMs={0} />);
     const run = await screen.findByTestId("activity-v1");
-    expect(within(run).getByText(/42%, 7 min left/)).toBeTruthy();
+    expect(within(run).getByText("42%")).toBeTruthy();
+    expect(within(run).getByText("7 min left")).toBeTruthy();
+    expect(within(run).getByTestId("activity-cost-v1").textContent).toBe("Uses 20 GB of memory (38% of the AI budget)");
     expect(within(run).getByText("5 min so far")).toBeTruthy();
     const queued = screen.getByTestId("activity-p1");
     expect(within(queued).getByText("#1")).toBeTruthy();
     expect(within(queued).getByText(/cannot run together/)).toBeTruthy();
     expect(screen.getByText("Memory is getting tight")).toBeTruthy();
     expect(screen.getByText(/Hottest part 62°C/)).toBeTruthy();
-    expect(screen.getByTestId("activity-engine-ltx-video").textContent).toContain("loaded");
+    expect(screen.getByTestId("activity-engine-ltx-video").textContent).toContain("In memory");
+    expect(screen.getByTestId("activity-engine-ltx-video").textContent).toContain("Video");
+    expect(screen.getByTestId("activity-tile-memory").textContent).toContain("86%");
+    expect(screen.getByTestId("activity-budget").textContent).toContain("20 GB of 52 GB");
     expect(within(screen.getByTestId("activity-d1")).getByText("Finished in 6 minutes.")).toBeTruthy();
     expect(screen.getByTestId("activity-headline").textContent).toBe("1 job running, 1 waiting");
     expect(document.body.textContent).not.toMatch(/\d{9,}/);
@@ -101,12 +106,33 @@ describe("activity page", () => {
   });
 });
 
+describe("recent work", () => {
+  test("shows the latest five, counts by kind, says 1 second, highlights a failure, and expands on request", async () => {
+    const data = seed();
+    data.recent = [
+      item({ id: "r0", label: "Picture", state: "failed", outcome: "Ran out of memory.", can_cancel: false }),
+      item({ id: "r1", label: "Media work", state: "done", outcome: "Finished in 1 seconds.", can_cancel: false }),
+      ...[2, 3, 4, 5, 6].map((n) => item({ id: `r${n}`, label: "Media work", state: "done", outcome: "Finished in 4 seconds.", can_cancel: false })),
+    ];
+    render(<StackActivityPage client={createFakeStackClient({ activity: data })} pollMs={0} />);
+    await screen.findByTestId("activity-r0");
+    expect(screen.getByText("Finished in 1 second.")).toBeTruthy();
+    expect(screen.queryByTestId("activity-r5")).toBeNull();
+    expect(screen.getByTestId("activity-recent-counts").textContent).toContain("Media work ×6");
+    expect(within(screen.getByTestId("activity-r0")).getByText("Failed")).toBeTruthy();
+    await click(screen.getByRole("button", { name: "Show 2 more" }));
+    expect(screen.getByTestId("activity-r6")).toBeTruthy();
+  });
+});
+
 describe("activity words", () => {
   test("durations and headline", () => {
     expect(durationText(40)).toBe("40 s");
     expect(durationText(300)).toBe("5 min");
     expect(durationText(4800)).toBe("1 h 20 min");
     expect(durationText(null)).toBe("");
+    expect(roleLabel("stt")).toBe("Listening");
+    expect(outcomeText("Finished in 1 minutes.")).toBe("Finished in 1 minute.");
     expect(activityHeadline({ running: [], queued: [] })).toBe("Idle. Nothing is running or waiting.");
   });
 });
