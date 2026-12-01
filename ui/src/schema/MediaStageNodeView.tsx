@@ -2,6 +2,7 @@ import { useContext, type ReactNode } from "react";
 import { AsyncState } from "@/kit/primitives/AsyncState";
 import { MediaStage, MediaStageProgress, type MediaStagePill, type MediaStageState } from "@/kit/elements/media-stage";
 import { Button } from "@/kit/ui/button";
+import { StatusCard } from "@/kit/elements/status-card";
 import { getIcon } from "@/kit/icons";
 import { i18n } from "@/kit/i18n";
 import { ConfirmDialog } from "@/kit/schema/ConfirmDialog";
@@ -72,6 +73,23 @@ export function MediaStageNodeView({ node, state, renderChild }: { node: MediaSt
     </>
   ) : undefined;
 
+  // STATUS-CARD-ONE-01: a waiting stage draws the one status card (preview, small-caps status, title, line, strip, Stop).
+  const firstWaiting = row ? node.waiting_actions?.[0] : undefined;
+  const stillUrl = localPicture(row ? readField(row, node.media.still) : undefined) ?? undefined;
+  const statusCard = row && stage === "waiting" ? (
+    <StatusCard
+      kind={typeof progress === "number" && Number.isFinite(progress) ? "progress" : "waiting"}
+      stateWord={text(node.eyebrow)}
+      title={title ?? description}
+      line={text(node.subtitle)}
+      thumb={stillUrl}
+      progress={typeof progress === "number" && Number.isFinite(progress) ? Math.round(progress) : undefined}
+      bar={typeof progress === "number" && Number.isFinite(progress) ? Math.round(progress) : undefined}
+      progressLabel={title ?? description}
+      action={firstWaiting ? { label: firstWaiting.label, tone: "quiet", onSelect: () => dispatch(firstWaiting.action, [row!]) } : undefined}
+    />
+  ) : undefined;
+
   if (node.hide_when_empty === true && !loading && !row) return null;
 
   // The stage draws its own loading state; only a failed first answer gives way to the kit's retry line.
@@ -105,6 +123,7 @@ export function MediaStageNodeView({ node, state, renderChild }: { node: MediaSt
         errorMessage={text(node.error_message)}
         errorActions={errorActions}
         waitingActions={waitingActions}
+        statusCard={statusCard}
       >
         {composer}
       </MediaStage>

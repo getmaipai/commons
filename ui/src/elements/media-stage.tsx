@@ -114,6 +114,8 @@ export interface MediaStageProps {
   errorActions?: ReactNode;
   /** Buttons under the progress strip while the stage state is `waiting` (for example Stop). */
   waitingActions?: ReactNode;
+  /** STATUS-CARD-ONE-01: while the stage is `waiting`, this card (the kit StatusCard, the same one the toast, bell and Activity page draw) replaces the heading, the thin strip and the waiting buttons. */
+  statusCard?: ReactNode;
   /** The hero has its full height (420, 560 on a wide screen). Default true; set false while the page is not ready. */
   ready?: boolean;
   /** A result shows below, so the hero gives up its minimum height. */
@@ -185,6 +187,7 @@ export function MediaStage({
   errorMessage,
   errorActions,
   waitingActions,
+  statusCard,
   ready = true,
   compact = false,
   className,
@@ -205,7 +208,8 @@ export function MediaStage({
   const style = ({ "--media-stage-aspect": aspectValue === "wide" ? "16 / 8.2" : aspectValue === "standard" ? "16 / 9" : aspectValue === "short" ? "21 / 6" : aspectValue } as CSSProperties);
   const visiblePills = (pills ?? []).filter((pill) => pill.states ? pill.states.includes(state) : !["loading", "waiting", "error"].includes(state));
   const PlayIcon = getIcon("play");
-  const hasTitle = Boolean(eyebrow || title || subtitle);
+  const cardShown = state === "waiting" && Boolean(statusCard);
+  const hasTitle = Boolean(eyebrow || title || subtitle) && !cardShown;
   return (
     <section
       data-slot="media-stage"
@@ -271,6 +275,8 @@ export function MediaStage({
             {errorMessage ? <p data-slot="media-stage-error" role="alert">{errorMessage}</p> : null}
             {errorActions ? <div data-slot="media-stage-error-actions">{errorActions}</div> : null}
           </div>
+        ) : cardShown ? (
+          <div data-slot="media-stage-overlay" data-card="">{statusCard}</div>
         ) : overlay || (state === "waiting" && waitingActions) ? (
           <div data-slot="media-stage-overlay">
             {overlay}

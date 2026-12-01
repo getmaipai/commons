@@ -1,3 +1,7 @@
+## [ui-v0.5.877] - 2026-12-01
+
+- `StatusCard` shows a `thumb` (with the share done on it, and the strip) while a job is making or waiting, not only when done. `media_stage` draws one `StatusCard` while its state is `waiting` (preview, status word from `eyebrow`, `title`, `subtitle`, strip, first `waiting_actions` button), so the hero matches the toast, bell and Activity page.
+
 ## [ui-v0.5.876] - 2026-12-01
 
 - Stack browser page: when the Stack is waiting for a person it shows why, in one sentence ("This site wants you to prove you are a person" after a CAPTCHA). The session view carries an optional `reason`.

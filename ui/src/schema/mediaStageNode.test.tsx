@@ -165,6 +165,20 @@ describe("media_stage node", () => {
     expect(idle.queryByRole("button", { name: "Stop" })).toBeNull();
   });
 
+  test("STATUS-CARD-ONE-01: a waiting stage is the one status card with the preview, the share done and Stop", async () => {
+    hub({ stage: [{ ...stage, state: "waiting", progress: 42, eyebrow: "Making now", subtitle: "30 s so far" }] });
+    const view = mount({ waiting_actions: [{ label: "Stop", action: { call: { target: "/api/plugins/videos/cancel/{id}" } } }] });
+    await view.findByRole("button", { name: "Stop" });
+    const card = view.container.querySelector("[data-status-kind]") as HTMLElement;
+    expect(card.getAttribute("data-status-kind")).toBe("progress");
+    expect(card.textContent).toContain("Making now");
+    expect(card.textContent).toContain("30 s so far");
+    expect(card.textContent).toContain("42%");
+    expect(card.querySelector("[data-slot=status-card-preview]")).not.toBeNull();
+    fireEvent.click(await view.findByRole("button", { name: "Stop" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/plugins/videos/cancel/f1")).toBe(true));
+  });
+
   test("hide_when_empty: an answered empty list draws nothing, a row still draws, and the default keeps the stage", async () => {
     hub({ stage: [] });
     const hidden = mount({ hide_when_empty: true });
