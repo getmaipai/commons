@@ -1,3 +1,7 @@
+## [ui-v0.5.878] - 2026-12-01
+
+- `media_stage` waiting card: it spans the stage's full width (it was squeezed into a narrow column), the small-caps word is "Making now" or "Waiting", and the stage's phase and facts form the line.
+
 ## [ui-v0.5.877] - 2026-12-01
 
 - `StatusCard` shows a `thumb` (with the share done on it, and the strip) while a job is making or waiting, not only when done. `media_stage` draws one `StatusCard` while its state is `waiting` (preview, status word from `eyebrow`, `title`, `subtitle`, strip, first `waiting_actions` button), so the hero matches the toast, bell and Activity page.

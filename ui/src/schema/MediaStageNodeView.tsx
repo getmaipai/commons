@@ -79,9 +79,9 @@ export function MediaStageNodeView({ node, state, renderChild }: { node: MediaSt
   const statusCard = row && stage === "waiting" ? (
     <StatusCard
       kind={typeof progress === "number" && Number.isFinite(progress) ? "progress" : "waiting"}
-      stateWord={text(node.eyebrow)}
+      stateWord={typeof progress === "number" && progress > 0 ? i18n._({ id: "ui.Making now", message: "Making now" }) : i18n._({ id: "ui.Waiting", message: "Waiting" })}
       title={title ?? description}
-      line={text(node.subtitle)}
+      line={[text(node.eyebrow), text(node.subtitle)].filter(Boolean).join(" · ") || undefined}
       thumb={stillUrl}
       progress={typeof progress === "number" && Number.isFinite(progress) ? Math.round(progress) : undefined}
       bar={typeof progress === "number" && Number.isFinite(progress) ? Math.round(progress) : undefined}
