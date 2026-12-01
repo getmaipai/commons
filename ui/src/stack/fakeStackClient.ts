@@ -140,7 +140,9 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
   };
   const startDownload = (candidate: StackCandidate): string => {
     candidate.state = "installing"; candidate.percent = 0; candidate.can_install = false; candidate.reason = "Downloading.";
-    return `job-${++jobs}`;
+    const id = `job-${++jobs}`;
+    downloadRows.push({ id, label: candidate.label, state: "running", percent: 0, completedBytes: 0, totalBytes: candidate.size_bytes, bytesPerSecond: null, status: "downloading", canPause: true });
+    return id;
   };
   const tick = () => {
     for (const category of view.categories) for (const c of category.candidates) {

@@ -20,6 +20,7 @@ import type { StackChoiceCategory, StackChoicesView, StackClient } from "./Stack
 import { StackAddModelDialog } from "./StackAddModel";
 import { StackCategorySheet } from "./StackCategorySheet";
 import { StackFreeSpaceDialog } from "./StackFreeSpace";
+import { StackDownloadButton } from "./StackDownloadButton";
 import { StackDownloads } from "./StackDownloads";
 import { StackDrives } from "./StackDrives";
 import { StackFitMemory } from "./StackFitMemory";
@@ -95,6 +96,7 @@ function FeatureCard({ category, state, lock, onOpen, onNotice }: { category: St
                 : { kind: "error", text: outcome.message }));
             }} aria-label={i18n._({ id: "ui.{feature} on or off", message: "{feature} on or off", values: { feature: category.label } })} />)}
         </div>
+        <div className="px-4 pb-3 empty:hidden"><StackDownloadButton category={category} state={state} locked={!!lock} onNotice={onNotice} /></div>
         {lock && <p className="flex items-start gap-1.5 px-4 pb-3 text-sm text-muted-foreground"><LockIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />{lock}</p>}
       </Card>
     </li>

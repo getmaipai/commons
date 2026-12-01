@@ -106,3 +106,11 @@ export function lockFor(locked: Readonly<Record<string, string>> | undefined, ca
 export function categoryLabelIndex(categories: readonly StackChoiceCategory[]): Map<string, string> {
   return new Map(categories.map((c) => [c.id, c.label]));
 }
+
+/** The model a Download button on a feature starts: the headline model when it is not on disk, else (no model chosen yet) the first-ranked one that can be downloaded. Null when nothing needs downloading. */
+export function downloadTarget(category: StackChoiceCategory): StackCandidate | null {
+  const wants = (c: StackCandidate) => c.can_install && (c.state === "notInstalled" || c.state === "failed");
+  const head = headlineModel(category);
+  if (head) return wants(head.candidate) ? head.candidate : null;
+  return [...category.candidates].sort((a, b) => a.rank - b.rank).find(wants) ?? null;
+}

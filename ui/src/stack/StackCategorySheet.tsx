@@ -1,5 +1,6 @@
 // STACK-MODELS-PAGE-01. The details of one feature, in a sheet (a bottom sheet on a phone): the on and off switch, the model each level uses,
 // every model with download and remove, and behind "More" the order models are tried in and the choices saved for other computer sizes.
+import { StackDownloadButton } from "./StackDownloadButton";
 import { useEffect, useState } from "react";
 import { Button } from "@/kit/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/kit/ui/collapsible";
@@ -120,6 +121,7 @@ export function StackCategorySheet({ category, state, labelOf, locked, highlight
                   )}
                 </div>
                 <p className="flex flex-wrap items-center gap-2"><Pill tone={toneOf(head.state)}>{cardStateWord(head.state, head.percent)}</Pill>{category.role_plan?.reason && <span className="text-sm text-muted-foreground">{category.role_plan.reason}</span>}</p>
+                <div className="empty:hidden"><StackDownloadButton category={category} state={state} locked={!!lockAll} onNotice={setNotice} size="default" /></div>
                 {!category.available && category.unavailable_reason && <p className="text-sm">{category.unavailable_reason}</p>}
                 {lockAll && <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><LockIcon aria-hidden="true" className="size-4" />{lockAll}</p>}
                 <NoticeLine notice={notice} onDismiss={() => setNotice(null)} />

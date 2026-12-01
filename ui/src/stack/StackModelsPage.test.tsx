@@ -27,6 +27,31 @@ const click = (element: HTMLElement) => act(async () => { fireEvent.click(elemen
 const calls = (client: FakeStackClient, method: string) => client.calls.filter((c) => c.method === method);
 const allIds = () => seedChoicesView().categories.flatMap((c) => c.candidates.map((m) => m.id));
 
+describe("download button", () => {
+  test("a feature that is not downloaded has a Download button on its card; clicking it installs and shows the download at once", async () => {
+    const { client } = await setup({}, { downloads: [] });
+    const stems = card("stems");
+    await click(within(stems).getByTestId("download-stems"));
+    expect(calls(client, "installModel")).toHaveLength(1);
+    await waitFor(() => expect(screen.getByTestId("stack-downloads")).toBeTruthy());
+    expect(within(screen.getByTestId("stack-downloads")).getAllByRole("button", { name: /^Pause/ }).length).toBeGreaterThan(0);
+  });
+  test("no button on a feature whose model is ready, and none while locked", async () => {
+    await setup();
+    expect(within(card("chat")).queryByTestId("download-chat")).toBeNull();
+    cleanup();
+    await setup({ lockedItems: { stems: "An admin turned this off." } });
+    expect(within(card("stems")).queryByTestId("download-stems")).toBeNull();
+  });
+  test("the feature panel has the same button", async () => {
+    const { client } = await setup();
+    await click(within(card("stems")).getAllByRole("button")[0]!);
+    const sheetButton = await screen.findAllByTestId("download-stems");
+    await click(sheetButton[sheetButton.length - 1]!);
+    expect(calls(client, "installModel").length).toBeGreaterThan(0);
+  });
+});
+
 describe("the calm summary", () => {
   test("one card per feature, each with its chosen model's plain name and a one-line status", async () => {
     await setup();

@@ -1,3 +1,7 @@
+## [ui-v0.5.862] - 2026-12-01
+
+- A Download button on each feature card and at the top of the feature panel when the feature's model is not on disk (`StackDownloadButton`; `downloadTarget` picks the headline model, or the first-ranked one when none is chosen). It uses the same install call as the Models tab and tells the Downloads panel at once (`pokeDownloads`). Hidden when the feature is locked.
+
 ## [ui-v0.5.861] - 2026-11-30
 
 - `StackDownloadsPage`, the Downloads screen (spec screen `downloads`): the panel under a title, with a sentence when nothing is downloading. `StackDownloads` and the page take `readOnly` (a host sentence; rows show, Pause and Stop are not drawn) for a person who may look but not stop.

@@ -3,6 +3,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { sentenceOf } from "./StackClient";
 import type { StackClient, StackDownload } from "./StackClient";
 
+const pokes = new Set<() => void>();
+/** Tell every open Downloads panel and chip to read the list now (a download was just started from a card or sheet). */
+export function pokeDownloads(): void { for (const poke of pokes) poke(); }
+
 export interface StackDownloadsState {
   rows: StackDownload[];
   /** The sentence for the last failed read or write; empty when all is well. */
@@ -24,9 +28,11 @@ export function useStackDownloads(client: StackClient, pollMs = 2000): StackDown
   }, [api]);
   useEffect(() => {
     void refresh();
+    const poke = () => { void refresh(); window.setTimeout(() => { void refresh(); }, 600); };
+    pokes.add(poke);
     const unsubscribe = client.subscribe?.(() => { void refresh(); });
     const timer = pollMs > 0 ? window.setInterval(() => { if (open.current) void refresh(); }, pollMs) : null;
-    return () => { unsubscribe?.(); if (timer !== null) window.clearInterval(timer); };
+    return () => { pokes.delete(poke); unsubscribe?.(); if (timer !== null) window.clearInterval(timer); };
   }, [client, pollMs, refresh]);
   const act = useCallback(async (kind: "pause" | "resume" | "stop", id: string) => {
     if (!api) return;
