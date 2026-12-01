@@ -5463,6 +5463,15 @@
           ],
           "default": "page",
           "description": "VIDEO-UI-13: the surface the main column draws on. `page` (default) is unchanged: the column sits on the page. `stage` draws it as a recessed pane on the kit token `--surface-stage` (darker than the page in dark theme, a soft grey in light theme), the frame a feed of pictures and clips sits in. Tokens only: a colour never comes from the page. Only the main and aside form has it."
+        },
+        "scroll": {
+          "type": "string",
+          "enum": [
+            "page",
+            "panes"
+          ],
+          "default": "page",
+          "description": "SCROLL-PANES-01: `page` (default) leaves both columns in the page flow so they scroll together. `panes` fits the form to the screen at `lg` and up: the main column and the aside each scroll inside themselves while the page behind stays put. Below `lg` the columns stack and the page scrolls as before. Only the main and aside form has it."
         }
       }
     },

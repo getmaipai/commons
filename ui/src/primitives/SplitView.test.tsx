@@ -125,6 +125,29 @@ describe("SplitView", () => {
       expect(grid.className).toContain("grid-cols-[minmax(0,1fr)_minmax(0,360px)]");
       globalThis.ResizeObserver = previous;
     });
+    test("SCROLL-PANES-01: scroll panes fits the side-by-side form to the screen and each column scrolls; page is the default", () => {
+      let callback: ResizeObserverCallback | undefined;
+      class FakeResizeObserver {
+        constructor(cb: ResizeObserverCallback) { callback = cb; }
+        observe() {}
+        disconnect() {}
+        unobserve() {}
+      }
+      const previous = globalThis.ResizeObserver;
+      globalThis.ResizeObserver = FakeResizeObserver as unknown as typeof ResizeObserver;
+      const panes = render(<SplitView main={<p>Feed</p>} aside={<p>Panel</p>} scroll="panes" />);
+      const grid = panes.container.querySelector('[data-slot="split-view"]')!;
+      expect(grid.getAttribute("data-scroll")).toBe("panes");
+      expect(grid.className).not.toContain("h-[calc");
+      callback!([{ contentRect: { width: 1200 } as DOMRectReadOnly } as ResizeObserverEntry], {} as ResizeObserver);
+      panes.rerender(<SplitView main={<p>Feed</p>} aside={<p>Panel</p>} scroll="panes" />);
+      expect(grid.className).toContain("h-[calc(100dvh-var(--prompt-panel-offset))]");
+      expect((grid.firstElementChild as HTMLElement).className).toContain("overflow-y-auto");
+      expect(panes.getByText("Panel").parentElement!.className).toContain("overflow-y-auto");
+      const page = render(<SplitView main={<p>Feed</p>} aside={<p>Panel</p>} />).container.querySelector('[data-slot="split-view"]')!;
+      expect(page.getAttribute("data-scroll")).toBe("page");
+      globalThis.ResizeObserver = previous;
+    });
     test("the list and detail form is unchanged", () => {
       const { container } = renderSplit(true);
       expect(container.querySelector('[data-layout="main-aside"]')).toBeNull();

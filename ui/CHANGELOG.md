@@ -1,3 +1,7 @@
+## [ui-v0.5.872] - 2026-12-01
+
+- `split_view` (main and aside form) takes `scroll: "panes"`: side by side at `lg` and up the form is as tall as the screen and the main column and the aside each scroll inside themselves, so the page behind stays put and a prompt panel never scrolls away with the feed. Stacked it is unchanged. Default `page` is unchanged.
+
 ## [ui-v0.5.869] - 2026-12-01
 
 - The Memory for AI card is about the graphics cards: one sentence ("Everything you switched on fits." or the first problem in plain words) and one row per card with its free memory and a thin bar. System memory, the "runs on" rows, the legend, the other problems and the unplug toggle sit behind "Details". The "24 GB of 38 GB across 3 places" total is gone (it added system memory to the cards, which a model cannot use together). The room kept for on-demand features is a soft tint, not stripes.

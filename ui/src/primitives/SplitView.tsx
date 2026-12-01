@@ -62,6 +62,10 @@ interface MainAsideProps {
   asideWidth?: "default" | "wide" | "control";
   /** VIDEO-UI-13: `stage` draws the main column as a recessed pane on `--surface-stage`. Default `page`: no surface. */
   mainSurface?: "page" | "stage";
+  /** SCROLL-PANES-01: `page` (default) leaves both columns in the page flow, so they scroll together. `panes` fits the form to the
+   * screen when the columns sit side by side: the main column and the aside each scroll inside themselves, and the page behind
+   * them stays put. Stacked (a phone, a narrow window) it is the same as `page`. */
+  scroll?: "page" | "panes";
 }
 
 type SplitViewProps = ListDetailProps | MainAsideProps;
@@ -81,7 +85,7 @@ export function SplitView(props: SplitViewProps) {
   return <ListDetail {...props} />;
 }
 
-function MainAside({ main, aside, asideFooter, asideLabel, asideSide = "end", asideWidth = "default", mainSurface = "page" }: MainAsideProps) {
+function MainAside({ main, aside, asideFooter, asideLabel, asideSide = "end", asideWidth = "default", mainSurface = "page", scroll = "page" }: MainAsideProps) {
   const start = asideSide === "start";
   const wide = asideWidth === "wide";
   const asideWidthPx = asideWidth === "control" ? 260 : wide ? 420 : 360;
@@ -91,19 +95,22 @@ function MainAside({ main, aside, asideFooter, asideLabel, asideSide = "end", as
     : start
     ? (wide ? "grid-cols-[minmax(0,420px)_minmax(0,1fr)]" : "grid-cols-[minmax(0,360px)_minmax(0,1fr)]")
     : (wide ? "grid-cols-[minmax(0,1fr)_minmax(0,420px)]" : "grid-cols-[minmax(0,1fr)_minmax(0,360px)]");
+  const panes = side && scroll === "panes";
   return (
     <SplitViewLayoutContext.Provider value={side ? "side" : "stacked"}>
       <div
         ref={ref}
-        className={cn("grid w-full min-w-0 gap-x-7 gap-y-6", side ? columns : "grid-cols-1")}
+        className={cn("grid w-full min-w-0 gap-x-7 gap-y-6", side ? columns : "grid-cols-1", panes && "h-[calc(100dvh-var(--prompt-panel-offset))] min-h-[24rem] grid-rows-[minmax(0,1fr)]")}
         data-slot="split-view"
         data-layout="main-aside"
         data-aside-side={asideSide}
         data-aside-width={asideWidth}
+        data-scroll={scroll}
       >
-        <div data-surface={mainSurface === "stage" ? "stage" : undefined} className={cn("flex min-w-0 flex-col gap-4", mainSurface === "stage" && "rounded-2xl border border-border bg-[var(--surface-stage)] p-4 text-foreground sm:p-5")}>{main}</div>
-        <div role={asideLabel ? "region" : undefined} aria-label={asideLabel} className={cn("flex min-h-0 min-w-0 flex-col gap-4", side && asideWidth === "control" && "max-h-[80vh]", side && start && "order-first")}>
-          <div tabIndex={side && asideWidth === "control" ? 0 : undefined} className={cn("flex min-h-0 min-w-0 flex-col gap-4", side && asideWidth === "control" && "flex-1 overflow-y-auto")}>{aside}</div>
+        <div data-surface={mainSurface === "stage" ? "stage" : undefined} className={cn("flex min-w-0 flex-col gap-4", panes && "min-h-0 overflow-y-auto overscroll-contain", mainSurface === "stage" && "rounded-2xl border border-border bg-[var(--surface-stage)] p-4 text-foreground sm:p-5")}>{main}</div>
+        <div role={asideLabel ? "region" : undefined} aria-label={asideLabel} className={cn("flex min-h-0 min-w-0 flex-col gap-4", side && asideWidth === "control" && !panes && "max-h-[80vh]", panes && "overflow-hidden", side && start && "order-first")}>
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a keyboard-scrollable region, not a widget (DetailPane's own precedent). */}
+          <div tabIndex={side && (asideWidth === "control" || panes) ? 0 : undefined} className={cn("flex min-h-0 min-w-0 flex-col gap-4", side && (asideWidth === "control" || panes) && "flex-1 overflow-y-auto", panes && "overscroll-contain")}>{aside}</div>
           {asideFooter ? <div className="mt-auto shrink-0 border-t border-border pt-3">{asideFooter}</div> : null}
         </div>
       </div>

@@ -1,5 +1,9 @@
 ## [spec-v0.1.525] - 2026-12-01
 
+- `split_view.scroll` optionally `page` (default) or `panes` (main column and aside each scroll inside themselves at `lg` and up).
+
+## [spec-v0.1.525] - 2026-12-01
+
 - `result_feed.group_noun` optionally sets the singular and plural word in day-group headings (1 to 24 characters each); absent keeps “clip” and “clips”.
 
 ## [spec-v0.1.523] - 2026-12-01

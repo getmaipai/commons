@@ -458,12 +458,13 @@ export const SplitViewNodeSchema: z.ZodType<SplitViewNode> = z.lazy(() =>
       aside_side: z.enum(["start", "end"]).optional(),
       aside_width: z.enum(["default", "wide", "control"]).optional(),
       main_surface: z.enum(["page", "stage"]).optional(),
+      scroll: z.enum(["page", "panes"]).optional(),
     }),
   ]),
 );
 export type SplitViewNode =
   | { type: "split_view"; list: ListNode | CardGridNode; detail: DetailPaneNode }
-  | { type: "split_view"; main: UiNode[]; aside: UiNode[]; aside_footer?: UiNode[]; aside_label?: string; aside_sheet?: "phone"; aside_side?: "start" | "end"; aside_width?: "default" | "wide" | "control"; main_surface?: "page" | "stage" };
+  | { type: "split_view"; main: UiNode[]; aside: UiNode[]; aside_footer?: UiNode[]; aside_label?: string; aside_sheet?: "phone"; aside_side?: "start" | "end"; aside_width?: "default" | "wide" | "control"; main_surface?: "page" | "stage"; scroll?: "page" | "panes" };
 
 export const WidgetCardNodeSchema = z.object({
   type: z.literal("widget_card"),

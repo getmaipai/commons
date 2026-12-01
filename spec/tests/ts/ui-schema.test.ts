@@ -493,6 +493,12 @@ describe("UI schema, package apps", () => {
     expect(validate({ ...view, aside_side: "left" })).toBe(false);
   });
 
+  test("SCROLL-PANES-01: split_view scroll is page or panes", () => {
+    const view = { type: "split_view", main: [{ type: "empty_state", icon: "x", text: "t" }], aside: [{ type: "empty_state", icon: "x", text: "t" }] };
+    expect(validate({ ...view, scroll: "panes" })).toBe(true);
+    expect(validate({ ...view, scroll: "page" })).toBe(true);
+    expect(validate({ ...view, scroll: "both" })).toBe(false);
+  });
   test("VIDEO-UI-12: aside_width, field_size, reference tile and hint, tier presentation, submit_detail placement; each default stays valid", () => {
     const view = { type: "split_view", main: [{ type: "empty_state", icon: "x", text: "t" }], aside: [{ type: "empty_state", icon: "x", text: "t" }] };
     expect(validate({ ...view, aside_width: "wide" })).toBe(true);

@@ -2749,6 +2749,7 @@ function SplitViewNodeView({ node, state }: { node: SplitViewNode; state: Row })
         asideSide={node.aside_side}
         asideWidth={node.aside_width}
         mainSurface={node.main_surface}
+        scroll={node.scroll}
       />
     );
   }
