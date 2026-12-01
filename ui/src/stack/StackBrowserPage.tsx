@@ -283,6 +283,8 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   }, [live?.loading, live?.address, live?.error, pending]);
   useEffect(() => { if (pending === null) return; const timer = window.setTimeout(() => setPending(null), 30_000); return () => window.clearTimeout(timer); }, [pending === null]);
 
+  // Set when the person takes a session over from the assistant, so a session the person started never offers to give itself back.
+  const [tookOver, setTookOver] = useState<string | null>(null);
   const controller = live?.controller ?? session?.controller ?? "agent";
   const mine = controller === "person";
   const ready = mine && !locked && link.phase === "open";
@@ -450,6 +452,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
               if (!startSound()) setSound("unavailable"); // started inside the click: a browser only lets sound start after one
             }}
           >{sound === "on" ? <SoundOnIcon /> : <SoundOffIcon />}</Button>
+          {mine && session && tookOver === session.id && <Button variant="outline" size="sm" disabled={busy !== null || !!locked} onClick={() => void act("other", async () => { await browser.resume(session.id); setTookOver(null); })}>{i18n._({ id: "ui.Give back", message: "Give back" })}</Button>}
           {fullscreenOk && <Button variant="ghost" size="icon-sm" className={tool} aria-label={fs ? i18n._({ id: "ui.Exit full screen", message: "Exit full screen" }) : i18n._({ id: "ui.Full screen", message: "Full screen" })} title={fs ? i18n._({ id: "ui.Exit full screen", message: "Exit full screen" }) : i18n._({ id: "ui.Full screen", message: "Full screen" })} onClick={toggleFull}>{fs ? <ExitFullIcon /> : <FullIcon />}</Button>}
           <form className="flex min-w-20 flex-1 items-center gap-2 rounded-full bg-muted px-3 transition-colors focus-within:bg-accent" onSubmit={(event) => { event.preventDefault(); go(address); }}>
             {editing || !secure ? <SearchIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : <LockIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />}
@@ -539,7 +542,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                 {!mine && !locked && link.phase === "open" && (
                   <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">
                     <p className="me-auto text-sm">{i18n._({ id: "ui.The assistant is using this browser.", message: "The assistant is using this browser." })}</p>
-                    <Button size="sm" disabled={busy !== null} onClick={() => void act("other", () => browser.handoff(session.id, "A person took over."))}>{i18n._({ id: "ui.Take over", message: "Take over" })}</Button>
+                    <Button size="sm" disabled={busy !== null} onClick={() => void act("other", async () => { await browser.handoff(session.id, "A person took over."); setTookOver(session.id); })}>{i18n._({ id: "ui.Take over", message: "Take over" })}</Button>
                   </div>
                 )}
                 {mine && copyOffer !== null && (

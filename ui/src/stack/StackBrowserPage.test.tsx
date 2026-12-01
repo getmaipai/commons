@@ -52,9 +52,32 @@ describe("Browser page", () => {
     await said(client, "person");
     expect(screen.queryByText("The assistant is using this browser.")).toBeNull();
     expect(screen.queryByText("You are in control")).toBeNull();
-    expect(screen.queryByRole("button", { name: /Give back/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "Give back" })).toBeTruthy();
     await act(async () => { fireEvent.keyDown(view, { key: "a" }); });
     expect(client.browser.inputs.some((input) => input.t === "key" && input.type === "char" && input.text === "a")).toBe(true);
+  });
+
+  test("Give back shows only after taking over from the assistant, and hands control back to it", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "person-test0009" });
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    await screen.findByRole("img", { name: "The hosted browser's page" });
+    await said(client, "agent");
+    expect(screen.queryByRole("button", { name: "Give back" })).toBeNull();
+    await click(await screen.findByRole("button", { name: "Take over" }));
+    await said(client, "person");
+    await click(await screen.findByRole("button", { name: "Give back" }));
+    await said(client, "agent");
+    expect(screen.queryByRole("button", { name: "Give back" })).toBeNull();
+    expect(await screen.findByRole("button", { name: "Take over" })).toBeTruthy();
+  });
+
+  test("a session the person started has no Give back", async () => {
+    const client = createFakeStackClient();
+    render(<StackBrowserPage client={client} pollMs={0} />);
+    await click(await screen.findByRole("button", { name: /new tab/i }));
+    await said(client, "person");
+    expect(screen.queryByRole("button", { name: "Give back" })).toBeNull();
   });
 
   test("the address bar sends a nav only while the person holds control, and Close removes the session", async () => {
