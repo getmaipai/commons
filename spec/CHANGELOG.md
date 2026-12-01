@@ -1,3 +1,7 @@
+## [spec-v0.1.527] - 2026-12-01
+
+- `stack-activity`: what the Stack is doing now (`GET /stack/v1/activity`): running, queued and recent jobs, engines holding memory, the computer's memory and heat (ACTIVITY-01). Screens: new `activity` entry in `stack/screens.json`.
+
 ## [spec-v0.1.526] - 2026-12-01
 
 - `stack-notifier`, `stack-notification-catalog-entry`, `stack-notification-inbox-item` and `stack-notification-log-entry`: the Stack's operator notification shapes (NOTIFY-01). A notifier never carries a secret value.

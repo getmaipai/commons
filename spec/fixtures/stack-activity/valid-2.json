@@ -1,0 +1,18 @@
+{
+  "sampled_at": "2026-12-01T19:05:00Z",
+  "health": "ok",
+  "running": [],
+  "queued": [],
+  "recent": [],
+  "engines": [],
+  "computer": {
+    "memory": {
+      "total_bytes": 68719476736,
+      "free_bytes": 9663676416,
+      "budget_bytes": 55834574848,
+      "pressure": "normal"
+    },
+    "hottest_c": null
+  },
+  "needs_attention": 0
+}

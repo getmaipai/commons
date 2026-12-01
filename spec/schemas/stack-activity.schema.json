@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/stack-activity.schema.json",
+  "title": "StackActivity",
+  "description": "What the Stack is doing right now (`GET /stack/v1/activity`): jobs running and waiting, the last few finished, which engines hold memory, and how the computer is doing. One read, composed by the Stack so every client shows the same thing. Starts no work.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sampled_at",
+    "health",
+    "running",
+    "queued",
+    "recent",
+    "engines",
+    "computer",
+    "needs_attention"
+  ],
+  "properties": {
+    "sampled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "health": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "degraded",
+        "down",
+        "updating"
+      ]
+    },
+    "running": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "queued": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      },
+      "description": "In line order, first to start first."
+    },
+    "recent": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/item"
+      },
+      "description": "The last finished, failed or cancelled jobs, newest first."
+    },
+    "engines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "state",
+          "bytes",
+          "job_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "loaded",
+              "loading",
+              "idle",
+              "stopped",
+              "crashed"
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "job_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "computer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "memory",
+        "hottest_c"
+      ],
+      "properties": {
+        "memory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "total_bytes",
+            "free_bytes",
+            "budget_bytes",
+            "pressure"
+          ],
+          "properties": {
+            "total_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "free_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "budget_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pressure": {
+              "type": "string",
+              "enum": [
+                "normal",
+                "warn",
+                "critical"
+              ]
+            }
+          }
+        },
+        "hottest_c": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "The hottest sensor reading in degrees C, or null when none can be read."
+        }
+      }
+    },
+    "needs_attention": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many Health items need a person; the screen links to Health."
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "role",
+        "model",
+        "state",
+        "percent",
+        "started_at",
+        "elapsed_s",
+        "eta_s",
+        "position",
+        "waiting_reason",
+        "can_pause",
+        "can_cancel",
+        "outcome"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The job kind, for example `video.generate`, `image.generate`, `model.download`."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain words a person reads: \"Video\", \"Picture\", \"Download\"."
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "The part id of the model doing the work, or null."
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "running",
+            "waiting_for_you",
+            "paused",
+            "stalled",
+            "done",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "percent": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Null when the Stack cannot tell."
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "elapsed_s": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "eta_s": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Seconds left. Null when unknown; never guessed."
+        },
+        "position": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Place in the line; queued items only."
+        },
+        "waiting_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "A plain sentence saying why it is not running yet."
+        },
+        "can_pause": {
+          "type": "boolean"
+        },
+        "can_cancel": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "How it ended, in a sentence; `recent` items only."
+        }
+      }
+    }
+  }
+}

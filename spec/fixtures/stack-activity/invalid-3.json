@@ -1,0 +1,87 @@
+{
+  "sampled_at": "2026-12-01T19:05:00Z",
+  "health": "ok",
+  "running": [
+    {
+      "id": "job_1",
+      "kind": "video.generate",
+      "label": "Video",
+      "role": "video",
+      "model": "ltx-video",
+      "state": "running",
+      "percent": 140,
+      "started_at": "2026-12-01T19:00:00Z",
+      "elapsed_s": 300,
+      "eta_s": 410,
+      "position": null,
+      "waiting_reason": null,
+      "can_pause": false,
+      "can_cancel": true,
+      "outcome": null
+    }
+  ],
+  "queued": [
+    {
+      "id": "job_2",
+      "kind": "image.generate",
+      "label": "Picture",
+      "role": "image",
+      "model": "flux-schnell",
+      "state": "queued",
+      "percent": null,
+      "started_at": null,
+      "elapsed_s": null,
+      "eta_s": null,
+      "position": 1,
+      "waiting_reason": "Waiting for the video to finish. They cannot run together on this computer.",
+      "can_pause": false,
+      "can_cancel": true,
+      "outcome": null
+    }
+  ],
+  "recent": [
+    {
+      "id": "job_0",
+      "kind": "video.generate",
+      "label": "Video",
+      "role": "video",
+      "model": "ltx-video",
+      "state": "done",
+      "percent": 100,
+      "started_at": "2026-12-01T19:00:00Z",
+      "elapsed_s": 300,
+      "eta_s": null,
+      "position": null,
+      "waiting_reason": null,
+      "can_pause": false,
+      "can_cancel": false,
+      "outcome": "Finished in 6 minutes."
+    }
+  ],
+  "engines": [
+    {
+      "id": "ltx-video",
+      "role": "video",
+      "state": "loaded",
+      "bytes": 21474836480,
+      "job_id": "job_1"
+    },
+    {
+      "id": "llama-chat",
+      "role": "chat",
+      "state": "idle",
+      "bytes": 8589934592,
+      "job_id": null
+    }
+  ],
+  "computer": {
+    "memory": {
+      "total_bytes": 68719476736,
+      "free_bytes": 9663676416,
+      "budget_bytes": 55834574848,
+      "pressure": "normal"
+    },
+    "hottest_c": 61.5
+  },
+  "needs_attention": 0
+}

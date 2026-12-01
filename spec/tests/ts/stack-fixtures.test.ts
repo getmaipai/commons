@@ -29,6 +29,7 @@ import { RoleReplyHeaders } from "../../stack/ts/role-reply-headers";
 import { StackEvent } from "../../stack/ts/stack-event";
 import { HealthItem } from "../../stack/ts/health-item";
 import { StackConnection } from "../../stack/ts/stack-connection";
+import { StackActivity } from "../../stack/ts/stack-activity";
 import { StackNotifier } from "../../stack/ts/stack-notifier";
 import { StackNotificationCatalogEntry } from "../../stack/ts/stack-notification-catalog-entry";
 import { StackNotificationInboxItem } from "../../stack/ts/stack-notification-inbox-item";
@@ -71,6 +72,7 @@ const SHAPES: Array<{ name: string; zod: ZodType }> = [
   { name: "stack-event", zod: StackEvent },
   { name: "health-item", zod: HealthItem },
   { name: "stack-connection", zod: StackConnection },
+  { name: "stack-activity", zod: StackActivity },
   { name: "stack-notifier", zod: StackNotifier },
   { name: "stack-notification-catalog-entry", zod: StackNotificationCatalogEntry },
   { name: "stack-notification-inbox-item", zod: StackNotificationInboxItem },

@@ -41,3 +41,6 @@ pipeline into `../gen/ts/`. These 9 schemas were deliberately left out of
 that pipeline for now: folding them in is a separate decision (it would
 also need Python codegen the Stack, a TS-only backend, has no use for)
 and isn't part of this move.
+
+The activity read (`StackActivity`, ACTIVITY-01): one composed answer to "what is the Stack doing right now", so
+Stack admin and Home show the same running, waiting and recent work without each joining four routes.

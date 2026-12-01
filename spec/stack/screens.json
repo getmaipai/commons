@@ -9,6 +9,14 @@
       "kit": null
     },
     {
+      "id": "activity",
+      "label": "Activity",
+      "question": "What is it doing right now?",
+      "group": "monitor",
+      "tab": "monitor",
+      "kit": "StackActivityPage"
+    },
+    {
       "id": "health",
       "label": "Health",
       "question": "Does anything need fixing?",
