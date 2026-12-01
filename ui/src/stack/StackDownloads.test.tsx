@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { act, cleanup, fireEvent, render, waitFor, within } from "@testing-library/react";
 import axe from "axe-core";
-import { StackDownloads, StackDownloadsChip } from "./StackDownloads";
+import { StackDownloads, StackDownloadsChip, StackDownloadsPage } from "./StackDownloads";
 import { createFakeStackClient } from "./fakeStackClient";
 import type { StackDownload } from "./StackClient";
 import { chipText, timeLeftText } from "./downloadWords";
@@ -91,4 +91,22 @@ describe("downloads chip", () => {
     await act(async () => {});
     expect(none.container.innerHTML).toBe("");
   });
+});
+
+describe("downloads page", () => {
+  test("says plainly when nothing is downloading and lists rows when something is", async () => {
+    render(<StackDownloadsPage client={createFakeStackClient()} pollMs={0} />);
+    expect(await screen.findByText("Nothing is downloading right now.")).toBeTruthy();
+    cleanup();
+    render(<StackDownloadsPage client={createFakeStackClient({ downloads: seed() })} pollMs={0} />);
+    expect(await screen.findByTestId("download-a")).toBeTruthy();
+    expect(screen.queryByText("Nothing is downloading right now.")).toBeNull();
+  });
+});
+
+test("read-only: rows show, no Pause or Stop, and the host's sentence is said", async () => {
+  render(<StackDownloadsPage client={createFakeStackClient({ downloads: seed() })} pollMs={0} readOnly="Only an admin can pause or stop downloads." />);
+  expect(await screen.findByTestId("download-a")).toBeTruthy();
+  expect(screen.getByText("Only an admin can pause or stop downloads.")).toBeTruthy();
+  expect(screen.queryByRole("button")).toBeNull();
 });

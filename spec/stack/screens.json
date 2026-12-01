@@ -49,6 +49,14 @@
       "kit": "StackModelsPage"
     },
     {
+      "id": "downloads",
+      "label": "Downloads",
+      "question": "What is downloading, and can I pause or stop it?",
+      "group": "setup",
+      "tab": "models",
+      "kit": "StackDownloadsPage"
+    },
+    {
       "id": "styles",
       "label": "Styles",
       "question": "Looks you add to pictures and video, and where their files live.",

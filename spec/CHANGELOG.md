@@ -1,3 +1,7 @@
+## [spec-v0.1.522] - 2026-11-30
+
+- `stack/screens.json`: new screen `downloads` (Downloads, tab Models, kit `StackDownloadsPage`), after AI and models.
+
 ## [spec-v0.1.521] - 2026-11-30
 
 - `stack-fit-solver`: each segment carries `weights_bytes` (the model file, or null) and `measured`.
