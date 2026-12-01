@@ -89,6 +89,43 @@ describe("grouped expanding AppRail", () => {
     expect(open.container.querySelector('[data-slot="app-rail-item"]')!.className).not.toContain("gap-0");
   });
 
+  test("expanded header shows the MaiPai wordmark next to the logo; collapsed shows the icon only", () => {
+    const open = groupedRail({ expanded: true });
+    const word = open.container.querySelector('[data-slot="app-rail-wordmark"]')!;
+    expect(word.textContent).toBe("MaiPai");
+    expect(word.className).toContain("truncate");
+    expect(open.getByRole("button", { name: "Hide sidebar" })).toBeTruthy();
+    cleanup();
+    expect(groupedRail({ expanded: false }).container.querySelector('[data-slot="app-rail-wordmark"]')).toBeNull();
+  });
+
+  test("with a drill-in context the header keeps Back and the title, with no wordmark squeezing them", () => {
+    const view = groupedRail({ expanded: true, context: { title: "Settings", items, onBack: () => {} } });
+    expect(view.container.querySelector('[data-slot="app-rail-wordmark"]')).toBeNull();
+    expect(view.getByRole("button", { name: "Back" })).toBeTruthy();
+  });
+
+  // Geometry (measured in a real browser, 2026-12-01): at standard and Large targets, collapsed and expanded, the logo, Search, rows,
+  // All apps and avatar share one centre line. happy-dom has no layout, so these pin the classes that produce it.
+  test("centre line: the header logo box is offset so its icon lands on the rows' icon line", () => {
+    const link = groupedRail({ expanded: true }).container.querySelector('[data-slot="app-rail-header-home"]')!;
+    expect(link.className).toContain("-ml-1");
+    expect(link.firstElementChild!.className).toContain("size-12");
+  });
+
+  test("centre line: Search has no border, so its icon is not pushed 1px off the rows' icon line", () => {
+    const trigger = groupedRail({ expanded: true }).container.querySelector('[data-slot="app-rail-search-trigger"]')!;
+    expect(trigger.className).toContain("border-0");
+  });
+
+  test("centre line: expanded, the profile control is held to a 40px button so Large targets do not push the avatar off the line", () => {
+    const profile = <button type="button">Profile</button>;
+    const open = groupedRail({ expanded: true, profile }).container.querySelector('[data-slot="app-rail-profile"]')!;
+    expect(open.className).toContain("[--rail-button:40px]");
+    cleanup();
+    expect(groupedRail({ expanded: false, profile }).container.querySelector('[data-slot="app-rail-profile"]')!.className).not.toContain("--rail-button");
+  });
+
   test("the grouped list scrolls without a visible scrollbar so it never narrows the rows", () => {
     const view = groupedRail();
     const list = view.container.querySelector('[data-rail-group]')!.parentElement!;

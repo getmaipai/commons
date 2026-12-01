@@ -251,11 +251,12 @@ export function RailEntries({ searchRemote, itemStatus, profile, activeAppHref, 
   if (grouped) {
     return <>
       {brandSlot ?? (home ? <Tooltip><TooltipTrigger render={<Link to={railHref(home.url ?? "/")} aria-label={itemLabel(home, homeStatus)} aria-current={homeActive ? "page" : undefined} data-slot="app-rail-home" className={cn(groupedRowClass, "group", !expanded && "justify-center", homeActive && railSelected)} />}>{brandVisual}{expanded ? <span className="min-w-0 truncate whitespace-nowrap text-[length:var(--rail-label-size,14px)]">{home.name}</span> : null}<StatusMark status={homeStatus} /></TooltipTrigger><ItemTooltip name={home.name} status={homeStatus} /></Tooltip> : null)}
-      <Tooltip><TooltipTrigger render={<div data-slot="app-rail-search" className="w-full" />}><HeaderSearch remote={searchRemote} triggerDataSlot="app-rail-search-trigger" triggerIconClassName={groupedRowIcon} triggerLabel={expanded ? i18n._({ id: "ui.Search", message: "Search" }) : undefined} triggerClassName={cn(groupedRowClass, expanded && "justify-start", !expanded && "justify-center", hitArea(2))} /></TooltipTrigger>{!expanded ? <TooltipContent side="right">{i18n._({ id: "ui.Search", message: "Search" })}</TooltipContent> : null}</Tooltip>
+      <Tooltip><TooltipTrigger render={<div data-slot="app-rail-search" className="w-full" />}><HeaderSearch remote={searchRemote} triggerDataSlot="app-rail-search-trigger" triggerIconClassName={groupedRowIcon} triggerLabel={expanded ? i18n._({ id: "ui.Search", message: "Search" }) : undefined} triggerClassName={cn(groupedRowClass, "border-0", expanded && "justify-start", !expanded && "justify-center", hitArea(2))} /></TooltipTrigger>{!expanded ? <TooltipContent side="right">{i18n._({ id: "ui.Search", message: "Search" })}</TooltipContent> : null}</Tooltip>
       <div className="min-h-0 w-full flex-1 overflow-y-auto">{children}</div>
       <div className={cn("mt-auto flex w-full shrink-0 flex-col gap-1", expanded ? "items-stretch" : "items-center")}>
         {apps?.length ? allAppsHref ? <AllAppsLink href={allAppsHref} active={isRailItemActive(pathname, allAppsHref)} grouped expanded={expanded} /> : <AppLauncher apps={apps} onTogglePin={onTogglePin} isActive={isActive} grouped expanded={expanded} /> : null}
-        {profile}
+        {/* Expanded, the avatar button is left-aligned like the rows, so it keeps the 40px box that puts its centre on the rows' icon line; Large targets still get their hit area from hitArea. */}
+        {profile ? <div data-slot="app-rail-profile" className={expanded ? "[--rail-button:40px]" : undefined}>{profile}</div> : null}
       </div>
     </>;
   }
@@ -394,7 +395,10 @@ export default function AppRail(props: AppRailProps) {
   const groupLabel = (id: string) => groups.find((group) => group.id === id)?.label;
   const expandedHeader = expanded && grouped ? (
     <div className="flex w-full shrink-0 items-center justify-between gap-1">
-      <Link to="/" aria-label="MaiPai Home" className="flex size-12 items-center justify-center rounded-lg focus-visible:ring-2 focus-visible:ring-ring">{<img src={LogoIcon} alt="" className="size-7 dark:hidden" />}<img src={LogoIconDark} alt="" className="hidden size-7 dark:block" /></Link>
+      <Link to="/" aria-label="MaiPai Home" data-slot="app-rail-header-home" className="-ml-1 mr-1 flex min-w-0 shrink-0 items-center rounded-lg focus-visible:ring-2 focus-visible:ring-ring [&:has([data-slot=app-rail-wordmark])]:flex-1">
+        <span className="flex size-12 shrink-0 items-center justify-center"><img src={LogoIcon} alt="" className="size-7 dark:hidden" /><img src={LogoIconDark} alt="" className="hidden size-7 dark:block" /></span>
+        {props.context ? null : <span data-slot="app-rail-wordmark" className="min-w-0 truncate whitespace-nowrap text-[length:var(--rail-label-size,14px)] font-medium text-foreground">{i18n._({ id: "ui.MaiPai", message: "MaiPai" })}</span>}
+      </Link>
       {props.context ? <div className="flex min-w-0 flex-1 items-center gap-1"><button type="button" aria-label={i18n._({ id: "ui.Back", message: "Back" })} onClick={props.context.onBack} className="flex size-12 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 motion-reduce:transition-none hover:bg-foreground/10 hover:text-foreground active:bg-foreground/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><ArrowLeft aria-hidden className="size-5" /></button>{props.context.title ? <span className="truncate text-sm font-medium">{props.context.title}</span> : null}</div> : null}
       <button type="button" aria-label={i18n._({ id: "ui.Hide sidebar", message: "Hide sidebar" })} onClick={toggleExpanded} className="flex size-12 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 motion-reduce:transition-none hover:bg-foreground/10 hover:text-foreground active:bg-foreground/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><PanelLeftClose aria-hidden className="size-5" /></button>
     </div>

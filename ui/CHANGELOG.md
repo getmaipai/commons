@@ -1,3 +1,7 @@
+## [ui-v0.5.864] - 2026-12-01
+
+- App rail: the expanded rail shows "MaiPai" next to the logo (truncates, hidden while a drill-in context shows Back and its title; collapsed stays icon only). One centre line, measured in a real browser at standard and Large targets, collapsed and expanded: the header logo box is offset to the rows' icon line, Search drops its 1px transparent border, the expanded profile control keeps a 40px button (Large no longer pushes the avatar 18px right), and the count badge and status dot attach to a 32px avatar box instead of the larger button, so they only overlay.
+
 ## [ui-v0.5.863] - 2026-12-01
 
 - Run on: `StackRunOnSelect` and `StackRunOnSection` in the feature panel's Location tab choose which kind of device a feature runs on (Automatic, Internal GPU, External GPU, Processor), with a warning dialog when a critical feature is pinned to the external card. The Memory for AI card lists where each feature runs, read-only, with "Set by you" and a "Change" link that opens that feature's Location tab (`StackModelsPage` deep link). Optional `StackClient.setRunOn`; the choice hides when the host has none. `StackFitAllocation` takes `onChangeRunOn`; `fakeFit` takes the choices.

@@ -126,32 +126,35 @@ export default function RailProfileMenu({
               />
             }
           >
-            <Avatar className={cn("size-8", incognito?.on && "ring-2 ring-hue-violet")}>
-              <AvatarFallback className="text-xs font-medium">{initials(displayName)}</AvatarFallback>
-            </Avatar>
-            {count > 0 ? (
-              <span
-                data-slot="rail-profile-badge"
-                aria-hidden
-                className={cn("absolute top-0 right-0 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[11px] leading-none font-medium ring-2 ring-[color:var(--app-rail-bg,var(--sidebar))]", countTone)}
-              >
-                {count > 99 ? "99+" : count}
-              </span>
-            ) : null}
-            {/* System status as a presence dot, cut out of the avatar's
-                lower right corner the way Slack and Discord place theirs.
-                Calm by default: no dot while all is well (or under planned
-                maintenance), amber while something is degraded or paused,
-                red only when something is down. The count above is for
-                notifications only. */}
-            {statusProblem ? (
-              <span
-                data-slot="rail-profile-dot"
-                data-level={status!.level}
-                aria-hidden
-                className={cn("absolute right-1 bottom-1 size-2.5 rounded-full ring-2 ring-[color:var(--app-rail-bg,var(--sidebar))]", STATUS_DOT[status!.level])}
-              />
-            ) : null}
+            {/* One 32px box holds the avatar and its overlays, so the badge and dot sit on the avatar (never on the larger button) and only the avatar takes part in centering. */}
+            <span data-slot="rail-profile-avatar" className="relative size-8 shrink-0">
+              <Avatar className={cn("size-8", incognito?.on && "ring-2 ring-hue-violet")}>
+                <AvatarFallback className="text-xs font-medium">{initials(displayName)}</AvatarFallback>
+              </Avatar>
+              {count > 0 ? (
+                <span
+                  data-slot="rail-profile-badge"
+                  aria-hidden
+                  className={cn("absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[11px] leading-none font-medium ring-2 ring-[color:var(--app-rail-bg,var(--sidebar))]", countTone)}
+                >
+                  {count > 99 ? "99+" : count}
+                </span>
+              ) : null}
+              {/* System status as a presence dot, cut out of the avatar's
+                  lower right corner the way Slack and Discord place theirs.
+                  Calm by default: no dot while all is well (or under planned
+                  maintenance), amber while something is degraded or paused,
+                  red only when something is down. The count above is for
+                  notifications only. */}
+              {statusProblem ? (
+                <span
+                  data-slot="rail-profile-dot"
+                  data-level={status!.level}
+                  aria-hidden
+                  className={cn("absolute right-0 bottom-0 size-2.5 rounded-full ring-2 ring-[color:var(--app-rail-bg,var(--sidebar))]", STATUS_DOT[status!.level])}
+                />
+              ) : null}
+            </span>
           </TooltipTrigger>
           <TooltipContent side="right">
             <span className="flex flex-col">

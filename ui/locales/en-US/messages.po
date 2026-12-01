@@ -281,7 +281,7 @@ msgid "ui.{from} becomes {to}"
 msgstr "{from} becomes {to}"
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:233
+#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:236
 msgid "ui.{group}: {item}"
 msgstr "{group}: {item}"
 
@@ -1513,7 +1513,7 @@ msgstr "Baby"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:573
-#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:398
+#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:402
 #: src/elements/composer-trigger-popover.aui.tsx:194
 #: src/elements/question-flow.tsx:48
 #: src/elements/thread-list.aui.tsx:185
@@ -3396,7 +3396,7 @@ msgid "ui.Expand diagram"
 msgstr "Expand diagram"
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:402
+#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:406
 msgid "ui.Expand navigation"
 msgstr "Expand navigation"
 
@@ -3902,7 +3902,7 @@ msgstr "Held until {time}"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/Profile.tsx:16
-#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:226
+#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:229
 #: src/dashboard/layouts/full/vertical/sidebar/NavUser.tsx:23
 msgid "ui.Help"
 msgstr "Help"
@@ -3938,7 +3938,7 @@ msgid "ui.Hide settings sidebar"
 msgstr "Hide settings sidebar"
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:399
+#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:403
 #: src/primitives/SectionSidebar.tsx:186
 msgid "ui.Hide sidebar"
 msgstr "Hide sidebar"
@@ -4140,7 +4140,7 @@ msgstr "in use"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/Header.tsx:71
-#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:208
+#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:211
 msgid "ui.Incognito"
 msgstr "Incognito"
 
@@ -4193,7 +4193,7 @@ msgid "ui.Install now"
 msgstr "Install now"
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:336
+#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:337
 msgid "ui.Installed apps"
 msgstr "Installed apps"
 
@@ -4690,7 +4690,7 @@ msgid "ui.Locked items. Press to enter your passcode."
 msgstr "Locked items. Press to enter your passcode."
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:245
+#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:248
 msgid "ui.Log out"
 msgstr "Log out"
 
@@ -4780,6 +4780,11 @@ msgstr "maintenance"
 #: src/ui/status.tsx:33
 msgid "ui.Maintenance"
 msgstr "Maintenance"
+
+#. js-lingui-explicit-id
+#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:400
+msgid "ui.MaiPai"
+msgstr "MaiPai"
 
 #. js-lingui-explicit-id
 #: src/primitives/ErrorBoundary.tsx:47
@@ -5756,7 +5761,7 @@ msgid "ui.No web results found."
 msgstr "No web results found."
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:186
+#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:189
 msgid "ui.None"
 msgstr "None"
 
@@ -6026,7 +6031,7 @@ msgstr "Nothing would change. Your setup already matches the recommendation."
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/Notifications.tsx:37
 #: src/dashboard/layouts/full/vertical/header/Notifications.tsx:55
-#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:182
+#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:185
 #: src/settings/groupSettings.ts:36
 #: src/settings/SettingsShellShowcase.tsx:21
 msgid "ui.Notifications"
@@ -6071,7 +6076,7 @@ msgid "ui.off"
 msgstr "off"
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:209
+#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:212
 #: src/elements/climate-tile.tsx:34
 #: src/elements/fan-tile.tsx:26
 #: src/elements/light-tile.tsx:17
@@ -6116,7 +6121,7 @@ msgid "ui.on"
 msgstr "on"
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:209
+#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:212
 #: src/elements/fan-tile.tsx:26
 #: src/elements/light-tile.tsx:17
 #: src/elements/switch-tile.tsx:6
@@ -6698,7 +6703,7 @@ msgid "ui.Pinned"
 msgstr "Pinned"
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:336
+#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:337
 msgid "ui.Pinned apps"
 msgstr "Pinned apps"
 
@@ -6942,7 +6947,7 @@ msgid "ui.Primary"
 msgstr "Primary"
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:427
+#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:431
 #: src/dashboard/layouts/full/vertical/sidebar/Sidebar.tsx:28
 msgid "ui.Primary navigation"
 msgstr "Primary navigation"
@@ -6968,7 +6973,7 @@ msgid "ui.Private, view sharing"
 msgstr "Private, view sharing"
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:158
+#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:161
 #: src/settings/SettingsShellShowcase.tsx:22
 msgid "ui.Profile"
 msgstr "Profile"
@@ -7943,8 +7948,8 @@ msgstr "Scroll to bottom"
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:338
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:254
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:254
-#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:297
-#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:299
+#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:298
+#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:300
 #: src/elements/weather-forecast-page.tsx:256
 #: src/schema/NodeRenderer.tsx:705
 #: src/settings/groupSettings.ts:44
@@ -8248,7 +8253,7 @@ msgstr "Set to {target}{unit}, now {current}{unit}"
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/Profile.tsx:15
 #: src/dashboard/layouts/full/vertical/rail/MobileNavDrawer.tsx:48
-#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:215
+#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:218
 #: src/dashboard/layouts/full/vertical/sidebar/NavUser.tsx:18
 #: src/settings/SettingsShellShowcase.tsx:13
 #: src/settings/SettingsShellShowcase.tsx:47
@@ -8426,8 +8431,8 @@ msgid "ui.Show settings sidebar"
 msgstr "Show settings sidebar"
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:405
-#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:431
+#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:409
+#: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:435
 #: src/primitives/SectionSidebar.tsx:186
 #: src/primitives/SectionSidebar.tsx:555
 msgid "ui.Show sidebar"
@@ -9011,7 +9016,7 @@ msgid "ui.System"
 msgstr "System"
 
 #. js-lingui-explicit-id
-#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:193
+#: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:196
 msgid "ui.System status"
 msgstr "System status"
 

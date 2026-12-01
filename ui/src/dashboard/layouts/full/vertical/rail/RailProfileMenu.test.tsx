@@ -99,3 +99,15 @@ describe("STATUS-COLORS-01 menu count badge", () => {
     expect(badge?.className.split(" ")).toContain(text);
   });
 });
+
+describe("rail profile avatar geometry", () => {
+  test("the count badge and status dot sit on a 32px avatar box, not on the (larger) button, so they only overlay the avatar", () => {
+    const view = render(<MemoryRouter><TooltipProvider><RailProfileMenu displayName="Sage" notifications={{ count: 3, onOpen: () => {} }} status={{ label: "Slow", level: "degraded", href: "/s" }} /></TooltipProvider></MemoryRouter>);
+    const box = view.container.querySelector('[data-slot="rail-profile-avatar"]')!;
+    expect(box.className).toContain("size-8");
+    expect(box.className).toContain("relative");
+    expect(box.querySelector('[data-slot="rail-profile-badge"]')).not.toBeNull();
+    expect(box.querySelector('[data-slot="rail-profile-dot"]')).not.toBeNull();
+    expect(view.container.querySelector('[data-slot="rail-profile-badge"]')!.className).toContain("absolute");
+  });
+});
