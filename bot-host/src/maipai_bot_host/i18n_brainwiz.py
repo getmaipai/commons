@@ -271,8 +271,9 @@ EXTRA = [
     "Choosing this removes MaiPai Mini AI from this computer and frees its disk space.",
     "MaiPai Home AI",
     "Cloud AI",
-    "StackChan's original cloud. Your voice leaves your home.",
+    "StackChan's original cloud. Conversations leave your home.",
     "MaiPai Mini AI",
+    "Managed for you on this computer. The simplest, smallest and quickest way to get started.",
 ]
 EN = {k: k for k in (*KEYS, *EXTRA)}
 CATALOGS: dict[str, dict[str, str]] = {"en": EN}
