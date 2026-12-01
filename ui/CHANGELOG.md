@@ -1,3 +1,7 @@
+## [ui-v0.5.867] - 2026-12-01
+
+- App rail: the expanded profile row shows the name (and subtitle) beside the avatar, truncated, inside the same menu trigger (`AppRail` marks its profile wrapper `data-expanded`; `RailProfileMenu` reads it). Collapsed stays avatar only; the avatar, badge and dot stay on the icon line and the accessible label is unchanged.
+
 ## [ui-v0.5.866] - 2026-12-01
 
 - App rail: the expanded header wordmark reads "MaiPai Home" (new i18n id `ui.MaiPai Home`, replacing `ui.MaiPai`; still truncates, Back and Hide unmoved).

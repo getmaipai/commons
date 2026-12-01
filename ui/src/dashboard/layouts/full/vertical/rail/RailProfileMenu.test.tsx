@@ -111,3 +111,27 @@ describe("rail profile avatar geometry", () => {
     expect(view.container.querySelector('[data-slot="rail-profile-badge"]')!.className).toContain("absolute");
   });
 });
+
+describe("rail profile name row", () => {
+  const profile = (props: Partial<RailProfileMenuProps> = {}) => render(<MemoryRouter><TooltipProvider><RailProfileMenu displayName="Sage Willow" subtitle="Owner" notifications={{ count: 3, onOpen: () => {} }} {...props} /></TooltipProvider></MemoryRouter>);
+
+  test("the name and subtitle sit inside the one trigger button, truncate, and show only when the rail wrapper is expanded", () => {
+    const view = profile();
+    const trigger = view.container.querySelector('[data-slot="rail-profile-trigger"]')!;
+    const name = trigger.querySelector('[data-slot="rail-profile-name"]')!;
+    expect(name.className).toContain("hidden");
+    expect(name.className).toContain("group-data-[expanded]/rail-profile:flex");
+    expect(name.textContent).toBe("Sage WillowOwner");
+    expect(name.firstElementChild!.className).toContain("truncate");
+    expect(name.lastElementChild!.className).toContain("truncate");
+    expect(trigger.className).toContain("group-data-[expanded]/rail-profile:pl-1");
+    expect(trigger.getAttribute("aria-label")).toBe("Open profile menu for Sage Willow (3 notifications)");
+  });
+
+  test("no subtitle means a single line, and the avatar box still carries the badge", () => {
+    const view = profile({ subtitle: undefined });
+    expect(view.container.querySelector('[data-slot="rail-profile-name"]')!.children).toHaveLength(1);
+    expect(view.container.querySelector('[data-slot="rail-profile-avatar"] [data-slot="rail-profile-badge"]')).not.toBeNull();
+  });
+});
+

@@ -256,7 +256,7 @@ export function RailEntries({ searchRemote, itemStatus, profile, activeAppHref, 
       <div className={cn("mt-auto flex w-full shrink-0 flex-col gap-1", expanded ? "items-stretch" : "items-center")}>
         {apps?.length ? allAppsHref ? <AllAppsLink href={allAppsHref} active={isRailItemActive(pathname, allAppsHref)} grouped expanded={expanded} /> : <AppLauncher apps={apps} onTogglePin={onTogglePin} isActive={isActive} grouped expanded={expanded} /> : null}
         {/* Expanded, the avatar button is left-aligned like the rows, so it keeps the 40px box that puts its centre on the rows' icon line; Large targets still get their hit area from hitArea. */}
-        {profile ? <div data-slot="app-rail-profile" className={expanded ? "[--rail-button:40px]" : undefined}>{profile}</div> : null}
+        {profile ? <div data-slot="app-rail-profile" data-expanded={expanded ? "" : undefined} className={cn("group/rail-profile min-w-0", expanded && "[--rail-button:40px]")}>{profile}</div> : null}
       </div>
     </>;
   }

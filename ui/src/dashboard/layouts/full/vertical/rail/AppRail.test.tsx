@@ -122,8 +122,10 @@ describe("grouped expanding AppRail", () => {
     const profile = <button type="button">Profile</button>;
     const open = groupedRail({ expanded: true, profile }).container.querySelector('[data-slot="app-rail-profile"]')!;
     expect(open.className).toContain("[--rail-button:40px]");
+    expect(open.hasAttribute("data-expanded")).toBe(true);
     cleanup();
     expect(groupedRail({ expanded: false, profile }).container.querySelector('[data-slot="app-rail-profile"]')!.className).not.toContain("--rail-button");
+    expect(groupedRail({ expanded: false, profile }).container.querySelector('[data-slot="app-rail-profile"]')!.hasAttribute("data-expanded")).toBe(false);
   });
 
   test("the grouped list scrolls without a visible scrollbar so it never narrows the rows", () => {

@@ -122,7 +122,7 @@ export default function RailProfileMenu({
                 aria-label={label}
                 data-slot="rail-profile-trigger"
                 data-tour={tourId}
-                className={cn("relative flex size-[var(--rail-button,40px)] cursor-pointer items-center justify-center rounded-lg hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-foreground/10", hitArea(1))}
+                className={cn("relative flex size-[var(--rail-button,40px)] cursor-pointer items-center justify-center rounded-lg group-data-[expanded]/rail-profile:w-full group-data-[expanded]/rail-profile:justify-start group-data-[expanded]/rail-profile:gap-2 group-data-[expanded]/rail-profile:pl-1 group-data-[expanded]/rail-profile:pr-2 hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-foreground/10", hitArea(1))}
               />
             }
           >
@@ -154,6 +154,11 @@ export default function RailProfileMenu({
                   className={cn("absolute right-0 bottom-0 size-2.5 rounded-full ring-2 ring-[color:var(--app-rail-bg,var(--sidebar))]", STATUS_DOT[status!.level])}
                 />
               ) : null}
+            </span>
+            {/* Expanded rail only (AppRail marks its profile wrapper data-expanded): the name beside the avatar. The avatar keeps its place on the icon line because the row's left padding is the 40px button's (40 - 32) / 2. */}
+            <span data-slot="rail-profile-name" className="hidden min-w-0 flex-1 flex-col text-left group-data-[expanded]/rail-profile:flex">
+              <span className="truncate text-sm font-medium text-foreground">{displayName || i18n._({ id: "ui.Profile", message: "Profile" })}</span>
+              {subtitle ? <span className="truncate text-xs text-muted-foreground">{subtitle}</span> : null}
             </span>
           </TooltipTrigger>
           <TooltipContent side="right">
