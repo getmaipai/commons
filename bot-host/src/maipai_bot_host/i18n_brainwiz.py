@@ -264,7 +264,14 @@ _IT = [
     "il nome che usa il tuo server",
 ]
 
-EN = {k: k for k in KEYS}
+# Added after the translated tables: English until a translation lands (a missing key falls back to English).
+EXTRA = [
+    "In use now",
+    "Selected",
+    "Choosing this removes the small AI on this computer and frees its disk space.",
+    "Small AI on this computer",
+]
+EN = {k: k for k in (*KEYS, *EXTRA)}
 CATALOGS: dict[str, dict[str, str]] = {"en": EN}
 for _code, _words in (("es", _ES), ("fr", _FR), ("de", _DE), ("pt", _PT), ("it", _IT)):
     CATALOGS[_code] = dict(zip(KEYS, _words, strict=True))
