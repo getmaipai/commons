@@ -279,3 +279,13 @@ EN = {k: k for k in (*KEYS, *EXTRA)}
 CATALOGS: dict[str, dict[str, str]] = {"en": EN}
 for _code, _words in (("es", _ES), ("fr", _FR), ("de", _DE), ("pt", _PT), ("it", _IT)):
     CATALOGS[_code] = dict(zip(KEYS, _words, strict=True))
+# Words for EXTRA, in the order of EXTRA. The MaiPai names stay; AI becomes IA or KI where the language says it that way.
+_EXTRA_WORDS = {
+    "es": ("En uso ahora", "Elegido", "Si eliges esto, se quita MaiPai Mini IA de este ordenador y se libera su espacio en disco.", "MaiPai Home IA", "IA en la nube", "La nube original de StackChan. Las conversaciones salen de tu casa.", "MaiPai Mini IA", "Gestionada por nosotros en este ordenador. La forma más simple, pequeña y rápida de empezar."),
+    "fr": ("Utilisée maintenant", "Choisie", "Choisir ceci retire MaiPai Mini IA de cet ordinateur et libère son espace disque.", "MaiPai Home IA", "IA dans le cloud", "Le cloud d'origine de StackChan. Les conversations quittent votre maison.", "MaiPai Mini IA", "Gérée pour vous sur cet ordinateur. La façon la plus simple, la plus petite et la plus rapide de commencer."),
+    "de": ("Gerade in Benutzung", "Gewählt", "Wenn du dies wählst, wird MaiPai Mini KI von diesem Computer entfernt und der Speicherplatz frei.", "MaiPai Home KI", "Cloud-KI", "Die ursprüngliche Cloud von StackChan. Gespräche verlassen dein Zuhause.", "MaiPai Mini KI", "Für dich verwaltet, auf diesem Computer. Der einfachste, kleinste und schnellste Start."),
+    "pt": ("Em uso agora", "Escolhida", "Escolher isto remove a MaiPai Mini IA deste computador e libera o espaço em disco dela.", "MaiPai Home IA", "IA na nuvem", "A nuvem original do StackChan. As conversas saem da sua casa.", "MaiPai Mini IA", "Gerenciada para você neste computador. O jeito mais simples, menor e mais rápido de começar."),
+    "it": ("In uso ora", "Scelta", "Scegliere questa opzione rimuove MaiPai Mini IA da questo computer e libera il suo spazio su disco.", "MaiPai Home IA", "IA nel cloud", "Il cloud originale di StackChan. Le conversazioni escono da casa tua.", "MaiPai Mini IA", "Gestita per te su questo computer. Il modo più semplice, piccolo e veloce per iniziare."),
+}
+for _code, _words in _EXTRA_WORDS.items():
+    CATALOGS[_code].update(zip(EXTRA, _words, strict=True))
