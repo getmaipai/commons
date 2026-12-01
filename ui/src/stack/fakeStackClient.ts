@@ -3,7 +3,7 @@
 // and its percent climbs on every read, the recommended setup can be previewed and applied, unused models are removed with the Stack's own sentences, a
 // refusal is a `StackClientError` with a plain sentence and a code. Nothing here is the Stack: it proves the page, not the engine.
 import { StackClientError } from "./StackClient";
-import type { StackStorageUsage } from "./StackClient";
+import type { StackDownload, StackDownloadsClient, StackStorageUsage } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackGatedDownload, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
   StackFitView, StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
@@ -21,6 +21,8 @@ export interface FakeStackOptions {
   latencyMs?: number;
   /** How many percent a download climbs on every `readChoices` (default 25). */
   downloadStep?: number;
+  /** Downloads the fake lists (`downloads.list`). */
+  downloads?: StackDownload[];
   /** Start from this view instead of the seed. */
   view?: StackChoicesView;
 }
@@ -28,10 +30,12 @@ export interface FakeStackOptions {
 export type FakeCall = { method: string; args: unknown[] };
 
 export interface FakeStackClient extends StackClient {
+  /** The downloads the fake lists, for assertions and seeding. */
+  readonly downloadRows: StackDownload[];
   /** Every call the page made, in order. */
   readonly calls: FakeCall[];
   /** Make the next call to `method` fail with this sentence and code. */
-  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "health.read" | "health.fix" | "health.snooze" | "osUpdates.read" | "osUpdates.check" | "osUpdates.apply" | "osUpdates.reboot" | "storage.usage" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword" | "downloadToken.gated" | "downloadToken.saveToken", message: string, code?: string): void;
+  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "health.read" | "health.fix" | "health.snooze" | "osUpdates.read" | "osUpdates.check" | "osUpdates.apply" | "osUpdates.reboot" | "storage.usage" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword" | "downloads.list" | "downloads.pause" | "downloads.resume" | "downloads.stop" | "downloadToken.gated" | "downloadToken.saveToken", message: string, code?: string): void;
   /** The current state, for assertions. */
   snapshot(): StackChoicesView;
   /** Call every subscriber, as the Stack's event feed would. */
@@ -107,6 +111,13 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     failMoveWith(sentence: string) { moveFailure = sentence; },
   };
 
+  const downloadRows: StackDownload[] = [...(options.downloads ?? [])];
+  const downloadsApi: StackDownloadsClient = {
+    async list() { await gate("downloads.list", []); return clone(downloadRows); },
+    async pause(id) { await gate("downloads.pause", [id]); const row = downloadRows.find((r) => r.id === id); if (row) { row.state = "paused"; row.bytesPerSecond = null; row.status = "paused"; } },
+    async resume(id) { await gate("downloads.resume", [id]); const row = downloadRows.find((r) => r.id === id); if (row) { row.state = "running"; row.status = "downloading"; row.bytesPerSecond = 20_000_000; } },
+    async stop(id) { await gate("downloads.stop", [id]); const at = downloadRows.findIndex((r) => r.id === id); if (at >= 0) downloadRows.splice(at, 1); },
+  };
   const emit = () => { for (const listener of listeners) listener(); };
   const gatedRows: StackGatedDownload[] = [];
   const gate = async (method: string, args: unknown[]) => {
@@ -298,6 +309,8 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     loras: loraApi,
     egress: createFakeEgress(gate),
     connections: createFakeConnections(gate),
+    downloads: downloadsApi,
+    downloadRows,
     downloadToken: (() => {
       let saved = false;
       return {

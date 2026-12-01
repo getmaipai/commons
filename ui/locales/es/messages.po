@@ -67,6 +67,11 @@ msgid "ui.{count, plural, one {# app} other {# apps}}"
 msgstr "{count, plural, one {# app} other {# apps}}"
 
 #. js-lingui-explicit-id
+#: src/stack/downloadWords.ts:19
+msgid "ui.{count, plural, one {# download paused} other {# downloads paused}}"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackRecommended.tsx:90
 msgid "ui.{count, plural, one {# download} other {# downloads}} {started, select, yes {started} other {will start}}, {size} in all."
 msgstr ""
@@ -79,7 +84,7 @@ msgid "ui.{count, plural, one {# minute} other {# minutes}}"
 msgstr "{count, plural, one {# minuto} other {# minutos}}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:109
+#: src/stack/StackModelsPage.tsx:110
 msgid "ui.{count, plural, one {# model matches} other {# models match}}"
 msgstr ""
 
@@ -201,6 +206,7 @@ msgstr "{done} de {total, plural, one {# plano} other {# planos}} listos"
 #. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:370
 #: src/elements/job-progress.tsx:438
+#: src/stack/downloadWords.ts:27
 #, needs-review
 msgid "ui.{done} of {total}"
 msgstr "{done} de {total}"
@@ -235,29 +241,29 @@ msgstr "{favoriteCount} de {favoritesLimit} en la barra izquierda"
 
 #. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:119
-#: src/stack/StackModelsPage.tsx:93
+#: src/stack/StackModelsPage.tsx:94
 msgid "ui.{feature} is off. Anything it was running has stopped."
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:119
-#: src/stack/StackModelsPage.tsx:93
+#: src/stack/StackModelsPage.tsx:94
 msgid "ui.{feature} is on."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:141
+#: src/stack/StackModelsPage.tsx:142
 msgid "ui.{feature} moved down."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:141
+#: src/stack/StackModelsPage.tsx:142
 msgid "ui.{feature} moved up."
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:119
-#: src/stack/StackModelsPage.tsx:95
+#: src/stack/StackModelsPage.tsx:96
 msgid "ui.{feature} on or off"
 msgstr ""
 
@@ -485,6 +491,11 @@ msgid "ui.{name} could not be loaded. Check that Home is running, then try again
 msgstr "No se pudo cargar {name}. Revisa que Home esté en marcha e inténtalo de nuevo."
 
 #. js-lingui-explicit-id
+#: src/stack/StackDownloads.tsx:37
+msgid "ui.{name} is {percent}% downloaded"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/fan-tile.tsx:47
 #, needs-review
 msgid "ui.{name} speed"
@@ -636,6 +647,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackLoraRow.tsx:17
 msgid "ui.{size} MB"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/downloadWords.ts:35
+msgid "ui.{speed} MB/s"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -894,7 +910,7 @@ msgid "ui.A minor"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:175
+#: src/stack/StackModelsPage.tsx:176
 msgid "ui.a model"
 msgstr ""
 
@@ -932,10 +948,20 @@ msgid "ui.About {count, plural, one {# hour} other {# hours}} left"
 msgstr "Quedan unas {count, plural, one {# hora} other {# horas}}"
 
 #. js-lingui-explicit-id
+#: src/stack/downloadWords.ts:43
+msgid "ui.About {count, plural, one {# min} other {# min}} left"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:89
 #, needs-review
 msgid "ui.About {count, plural, one {# minute} other {# minutes}} left"
 msgstr "Quedan unos {count, plural, one {# minuto} other {# minutos}}"
+
+#. js-lingui-explicit-id
+#: src/stack/downloadWords.ts:46
+msgid "ui.About {hours} h {minutes} min left"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/music-track.tsx:163
@@ -1056,8 +1082,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackAddModel.tsx:40
-#: src/stack/StackModelsPage.tsx:259
 #: src/stack/StackModelsPage.tsx:262
+#: src/stack/StackModelsPage.tsx:265
 msgid "ui.Add a chat model"
 msgstr ""
 
@@ -1286,7 +1312,7 @@ msgid "ui.Ahead {seconds} seconds"
 msgstr "{seconds} segundos adelante"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:190
+#: src/stack/StackModelsPage.tsx:191
 msgid "ui.AI and models"
 msgstr ""
 
@@ -1800,7 +1826,7 @@ msgid "ui.Brightness"
 msgstr "Brillo"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:260
+#: src/stack/StackModelsPage.tsx:263
 msgid "ui.Bring your own from Hugging Face. The Stack checks its size and licence first."
 msgstr ""
 
@@ -3162,7 +3188,7 @@ msgid "ui.Discuss"
 msgstr "Discutir"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:269
+#: src/stack/StackModelsPage.tsx:272
 msgid "ui.Disk space"
 msgstr ""
 
@@ -3312,8 +3338,18 @@ msgid "ui.Downloading"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/downloadWords.ts:20
+msgid "ui.Downloading {count}, {percent}%"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:201
 msgid "ui.Downloading {model}. This can take a while; its status changes when it is ready."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/downloadWords.ts:21
+msgid "ui.Downloading {moving} of {open}, {percent}%"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -3329,7 +3365,13 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:639
+#: src/stack/StackDownloads.tsx:57
 msgid "ui.Downloads"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackDownloads.tsx:59
+msgid "ui.Downloads in progress"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -3816,7 +3858,7 @@ msgid "ui.Featured"
 msgstr "Destacados"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:246
+#: src/stack/StackModelsPage.tsx:249
 msgid "ui.Features"
 msgstr ""
 
@@ -4056,7 +4098,7 @@ msgid "ui.Free"
 msgstr "Libre"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:201
+#: src/stack/StackModelsPage.tsx:202
 msgid "ui.Free up {size}"
 msgstr ""
 
@@ -4223,7 +4265,7 @@ msgid "ui.Hazy"
 msgstr "Bruma"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:271
+#: src/stack/StackModelsPage.tsx:274
 msgid "ui.Health"
 msgstr ""
 
@@ -5028,7 +5070,7 @@ msgstr ""
 #: src/primitives/RouteSkeleton.tsx:15
 #: src/schema/MediaStageNodeView.tsx:38
 #: src/stack/StackBrowserPage.tsx:520
-#: src/stack/StackModelsPage.tsx:226
+#: src/stack/StackModelsPage.tsx:229
 #, needs-review
 msgid "ui.Loading"
 msgstr "Cargando"
@@ -5409,7 +5451,7 @@ msgid "ui.Memory"
 msgstr "Memoria"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:268
+#: src/stack/StackModelsPage.tsx:271
 msgid "ui.Memory and speed"
 msgstr ""
 
@@ -5572,7 +5614,7 @@ msgstr "Fase lunar"
 #: src/schema/NodeRenderer.tsx:2408
 #: src/schema/NodeRenderer.tsx:2734
 #: src/stack/StackCategorySheet.tsx:155
-#: src/stack/StackModelsPage.tsx:254
+#: src/stack/StackModelsPage.tsx:257
 #: src/ui/breadcrumb.tsx:102
 #, needs-review
 msgid "ui.More"
@@ -5648,12 +5690,12 @@ msgid "ui.Move {feature}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:154
+#: src/stack/StackModelsPage.tsx:155
 msgid "ui.Move {feature} down"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:153
+#: src/stack/StackModelsPage.tsx:154
 msgid "ui.Move {feature} up"
 msgstr ""
 
@@ -5830,7 +5872,7 @@ msgid "ui.Name"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:215
+#: src/stack/StackModelsPage.tsx:216
 msgid "ui.Name, version or licence"
 msgstr ""
 
@@ -6157,7 +6199,7 @@ msgid "ui.No MCP servers yet."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:105
+#: src/stack/StackModelsPage.tsx:106
 msgid "ui.No model matches \"{query}\". Try a name, a version such as 3.8, a licence or a feature."
 msgstr ""
 
@@ -6653,7 +6695,7 @@ msgstr "apagado"
 #: src/elements/switch-tile.tsx:6
 #: src/primitives/SleepTimer.tsx:76
 #: src/stack/StackLevelList.tsx:38
-#: src/stack/StackModelsPage.tsx:152
+#: src/stack/StackModelsPage.tsx:153
 #: src/stack/stackWords.ts:45
 #: src/stack/stackWords.ts:69
 #, needs-review
@@ -7110,6 +7152,7 @@ msgstr "Pega el nuevo valor"
 #: src/primitives/Player.tsx:170
 #: src/schema/NodeRenderer.tsx:2022
 #: src/stack/StackConnectionsPage.tsx:112
+#: src/stack/StackDownloads.tsx:33
 #: src/stack/StackNetworkRoutes.tsx:167
 #, needs-review
 msgid "ui.Pause"
@@ -7118,6 +7161,7 @@ msgstr "Pausa"
 #. js-lingui-explicit-id
 #: src/elements/schedule-card.tsx:64
 #: src/elements/voice-line-row.tsx:54
+#: src/stack/StackDownloads.tsx:33
 #, needs-review
 msgid "ui.Pause {name}"
 msgstr "Pausar {name}"
@@ -7139,6 +7183,7 @@ msgstr "en pausa"
 #: src/primitives/ArticleView.tsx:537
 #: src/stack/StackBrowserPage.tsx:511
 #: src/stack/StackConnectionsPage.tsx:30
+#: src/stack/StackDownloads.tsx:39
 #: src/stack/StackNetworkRoutes.tsx:26
 #, needs-review
 msgid "ui.Paused"
@@ -7627,7 +7672,7 @@ msgid "ui.Primary navigation"
 msgstr "Navegación principal"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:147
+#: src/stack/StackModelsPage.tsx:148
 msgid "ui.Priority order"
 msgstr ""
 
@@ -7864,7 +7909,7 @@ msgid "ui.Recommended"
 msgstr "Recomendado"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:199
+#: src/stack/StackModelsPage.tsx:200
 #: src/stack/StackRecommended.tsx:68
 msgid "ui.Recommended setup"
 msgstr ""
@@ -7953,7 +7998,7 @@ msgstr "Regenerar imagen"
 #. js-lingui-explicit-id
 #: src/primitives/ArticleView.tsx:299
 #: src/primitives/ArticleView.tsx:300
-#: src/stack/StackModelsPage.tsx:266
+#: src/stack/StackModelsPage.tsx:269
 #, needs-review
 msgid "ui.Related"
 msgstr "Relacionado"
@@ -8393,6 +8438,7 @@ msgstr "Resultados"
 #: src/elements/job-progress.tsx:306
 #: src/elements/job-progress.tsx:377
 #: src/stack/StackConnectionsPage.tsx:112
+#: src/stack/StackDownloads.tsx:32
 #: src/stack/StackNetworkRoutes.tsx:167
 #, needs-review
 msgid "ui.Resume"
@@ -8400,6 +8446,7 @@ msgstr "Reanudar"
 
 #. js-lingui-explicit-id
 #: src/elements/schedule-card.tsx:64
+#: src/stack/StackDownloads.tsx:32
 #, needs-review
 msgid "ui.Resume {name}"
 msgstr "Reanudar {name}"
@@ -8787,7 +8834,7 @@ msgid "ui.Search locations"
 msgstr "Buscar ubicaciones"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:216
+#: src/stack/StackModelsPage.tsx:217
 msgid "ui.Search models"
 msgstr ""
 
@@ -8803,7 +8850,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:101
-#: src/stack/StackModelsPage.tsx:110
+#: src/stack/StackModelsPage.tsx:111
 msgid "ui.Search results"
 msgstr ""
 
@@ -9667,12 +9714,14 @@ msgstr "Paso {step} de {total} · {label}"
 #: src/elements/image-generation.tsx:21
 #: src/elements/music-track.tsx:35
 #: src/elements/video-player.tsx:114
+#: src/stack/StackDownloads.tsx:34
 #, needs-review
 msgid "ui.Stop"
 msgstr "Detener"
 
 #. js-lingui-explicit-id
 #: src/elements/cover-tile.tsx:41
+#: src/stack/StackDownloads.tsx:34
 #, needs-review
 msgid "ui.Stop {name}"
 msgstr "Detener {name}"
@@ -10268,7 +10317,7 @@ msgid "ui.The model list could not be read. Try again in a moment."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:233
+#: src/stack/StackModelsPage.tsx:236
 msgid "ui.The models could not be shown"
 msgstr ""
 
@@ -10553,8 +10602,13 @@ msgid "ui.This computer"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:193
+#: src/stack/StackModelsPage.tsx:194
 msgid "ui.This computer has about {memory} GB of memory for AI and {disk} free on disk."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackDownloads.tsx:45
+msgid "ui.This download cannot be paused. Stop removes it, and you can start it again later."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -10923,7 +10977,7 @@ msgstr "Recortar inicio de {label}"
 #: src/elements/video-player.tsx:118
 #: src/primitives/AsyncState.tsx:85
 #: src/stack/StackBrowserPage.tsx:362
-#: src/stack/StackModelsPage.tsx:235
+#: src/stack/StackModelsPage.tsx:238
 #, needs-review
 msgid "ui.Try again"
 msgstr "Inténtalo de nuevo"
@@ -10944,6 +10998,11 @@ msgstr ""
 #, needs-review
 msgid "ui.try instead"
 msgstr "prueba esto"
+
+#. js-lingui-explicit-id
+#: src/stack/StackDownloads.tsx:40
+msgid "ui.Trying again"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/companion-preview.tsx:41
@@ -11050,6 +11109,11 @@ msgstr "No disponible"
 #. js-lingui-explicit-id
 #: src/stack/stackWords.ts:29
 msgid "ui.Under 0.1 GB"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/downloadWords.ts:42
+msgid "ui.Under a minute left"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -11201,7 +11265,7 @@ msgid "ui.Updated to {version}."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:270
+#: src/stack/StackModelsPage.tsx:273
 msgid "ui.Updates"
 msgstr ""
 
@@ -11360,7 +11424,7 @@ msgstr "Versión {n} de {total}"
 
 #. js-lingui-explicit-id
 #: src/stack/StackModelList.tsx:52
-#: src/stack/StackModelsPage.tsx:123
+#: src/stack/StackModelsPage.tsx:124
 msgid "ui.Version {version}"
 msgstr ""
 
@@ -11589,6 +11653,11 @@ msgid "ui.What happened to each model"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackDownloads.tsx:44
+msgid "ui.What is downloaded so far is kept. Resume continues from there."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackStoragePage.tsx:53
 msgid "ui.What is using {drive}"
 msgstr ""
@@ -11633,7 +11702,7 @@ msgid "ui.What would happen"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:145
+#: src/stack/StackModelsPage.tsx:146
 msgid "ui.When memory is tight, features higher in this list are served first."
 msgstr ""
 
@@ -11655,7 +11724,7 @@ msgid "ui.Where traffic goes"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:144
+#: src/stack/StackModelsPage.tsx:145
 msgid "ui.Which feature goes first"
 msgstr ""
 

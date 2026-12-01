@@ -1,3 +1,7 @@
+## [ui-v0.5.859] - 2026-11-30
+
+- Downloads: `StackDownloads` (a section on the AI and models page that shows each model or engine download with bytes done of total, speed, time left, Pause or Resume, and Stop) and `StackDownloadsChip` ("Downloading 2 of 3, 41%", for any page header). New optional `StackClient.downloads` (`list`, `pause`, `resume`, `stop`); the fake client takes `downloads` to seed rows. Pause keeps the part already downloaded; engine downloads show Stop only.
+
 ## [ui-v0.5.858] - 2026-11-30
 
 - AI and models: a "Memory for AI" card above the features, shaped like the memory-in-use bar. One rounded bar per memory device (each graphics card, system memory), a coloured slice and a legend entry for every switched-on feature with its model and size, a hatched slice for room kept free for features that only run when asked, and "N GB free" at the end. Switching a feature on or off asks the Stack's fit solver again (preview only) and the bars move at once. A hover on a slice gives the model file, the context and working space, and whether the size was measured. A small link shows what stays if the external cards are unplugged.

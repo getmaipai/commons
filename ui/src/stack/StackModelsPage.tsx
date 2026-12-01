@@ -20,6 +20,7 @@ import type { StackChoiceCategory, StackChoicesView, StackClient } from "./Stack
 import { StackAddModelDialog } from "./StackAddModel";
 import { StackCategorySheet } from "./StackCategorySheet";
 import { StackFreeSpaceDialog } from "./StackFreeSpace";
+import { StackDownloads } from "./StackDownloads";
 import { StackDrives } from "./StackDrives";
 import { StackFitMemory } from "./StackFitMemory";
 import { StackLicences } from "./StackLicences";
@@ -221,6 +222,8 @@ export function StackModelsPage({ client, extraSections, lockedItems, onNavigate
         )}
         <NoticeLine notice={notice} onDismiss={() => setNotice(null)} />
       </header>
+
+      <StackDownloads client={client} {...(pollMs === undefined ? {} : { pollMs })} />
 
       {state.loading && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true" aria-label={i18n._({ id: "ui.Loading", message: "Loading" })}>

@@ -356,7 +356,37 @@ export interface StackStorageClient {
   usage(refresh?: boolean): Promise<StackStorageUsage>;
 }
 
+/** One model or engine download the Stack is running or has paused (`GET /stack/v1/jobs`, narrowed to downloads). */
+export interface StackDownload {
+  id: string;
+  /** The file or part being downloaded, in the Stack's own words. */
+  label: string;
+  state: "queued" | "running" | "stalled" | "paused";
+  percent: number;
+  completedBytes: number;
+  totalBytes: number;
+  /** Null when the Stack has no speed yet or the download is paused. */
+  bytesPerSecond: number | null;
+  /** The Stack's own sentence ("downloading", "verifying checksum", a retry notice). */
+  status: string;
+  /** Pause keeps the part already on disk and Resume continues from it. Engine downloads cannot be paused, only stopped. */
+  canPause: boolean;
+}
+/** Downloads panel and chip (`StackDownloads`, `StackDownloadsChip`). Optional: a host without it draws neither. */
+export interface StackDownloadsClient {
+  /** Running, stalled and paused downloads; finished ones are not listed. */
+  list(): Promise<StackDownload[]>;
+  /** `POST /stack/v1/jobs/{id}/pause`. */
+  pause(id: string): Promise<void>;
+  /** `POST /stack/v1/jobs/{id}/resume`. */
+  resume(id: string): Promise<void>;
+  /** `DELETE /stack/v1/jobs/{id}`: stops the download and removes the unfinished file. */
+  stop(id: string): Promise<void>;
+}
+
 export interface StackClient {
+  /** Optional: see, pause and stop downloads. */
+  downloads?: StackDownloadsClient;
   /** Optional: disk use for `StackStoragePage`. Hosts without it draw no such screen. */
   storage?: StackStorageClient;
   /** Optional: asks for a Hugging Face access token when a download needs one. */
