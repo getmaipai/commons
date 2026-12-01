@@ -3147,7 +3147,7 @@ html[data-pro-look] [data-slot="media-shelf"][data-orientation="vertical"] [data
 [data-slot="media-stage"][data-state="waiting"] :is([data-slot="media-stage-picture"], [data-slot="media-stage-scrim"], [data-slot="media-stage-skeleton"]), [data-slot="media-stage"][data-state="error"] :is([data-slot="media-stage-picture"], [data-slot="media-stage-scrim"], [data-slot="media-stage-skeleton"]) { border-radius: inherit; }
 [data-slot="media-stage-picture"], [data-slot="media-stage-scrim"], [data-slot="media-stage-skeleton"], [data-slot="media-stage-drift"] { position: absolute; inset: 0; }
 [data-slot="media-stage-picture"] { z-index: 0; overflow: hidden; }
-[data-slot="media-stage"][data-dim] [data-slot="media-stage-picture"] { filter: saturate(.55) brightness(.7); }
+[data-slot="media-stage"][data-dim] [data-slot="media-stage-picture"] { filter: saturate(.55) brightness(.95); }
 [data-slot="media-stage-skeleton"] { background: var(--muted); }
 [data-slot="media-stage-drift"] { transform: scale(1.12); transform-origin: 50% 50%; }
 [data-slot="media-stage"][data-drift] [data-slot="media-stage-drift"] { animation: media-stage-drift 40s ease-in-out infinite alternate; }
