@@ -288,6 +288,34 @@ export interface StackConnectionsClient {
   test(id: string): Promise<{ ok: boolean; available: boolean; message: string }>;
 }
 
+/** NOTIFY-01. The Stack's operator notifications (`/stack/v1/notify/*`, `/stack/v1/notifications/catalog`). Secrets are only ever sent, never returned: a notifier says `secret_set`. */
+export type StackNotifierKindName = "bell" | "telegram" | "ntfy" | "webhook" | "email";
+export interface StackNotifierRecord {
+  id: string; kind: StackNotifierKindName; name: string; enabled: boolean; state: "active" | "paused" | "failing" | "not_tested";
+  short_messages: boolean; route: string | null; events: string[] | null; config: Record<string, string | number>; secret_set: boolean;
+  last_used_at: string | null; last_error: string | null; created_at: string;
+}
+export interface StackNotificationEvent { id: string; group: string; level: "immediate" | "time_sensitive" | "passive"; template: string; default_on: boolean; enabled: boolean }
+export interface StackNotificationLogRow { id: string; at: string; entry_id: string; key: string; notifier: string; result: "sent" | "failed" | "held" | "skipped"; attempts: number; error_code: string | null }
+export interface StackNotificationInboxRow { id: string; at: string; entry_id: string; key: string; level: "immediate" | "time_sensitive" | "passive"; title: string; text: string; read: boolean; resolved: boolean }
+export interface StackNotificationsClient {
+  notifiers(): Promise<{ notifiers: StackNotifierRecord[] }>;
+  add(body: { kind: Exclude<StackNotifierKindName, "bell">; name: string; config: Record<string, string | number>; secret?: string; short_messages?: boolean }): Promise<StackNotifierRecord>;
+  pause(id: string): Promise<StackNotifierRecord>;
+  resume(id: string): Promise<StackNotifierRecord>;
+  remove(id: string): Promise<{ ok: true }>;
+  /** Sends one test message. `why` says what went wrong and the fix. */
+  test(id: string): Promise<{ ok: boolean; why: string }>;
+  /** The catalog with each event's switch (`stack.notify.event.<id>`). */
+  events(): Promise<{ events: StackNotificationEvent[] }>;
+  setEvent(id: string, enabled: boolean): Promise<{ ok: true }>;
+  /** The sent log. No message body is kept. A host that is not the Stack's admin leaves this out and the tab is hidden. */
+  log?(): Promise<{ entries: StackNotificationLogRow[] }>;
+  /** The bell inbox. Left out in Home mode. */
+  inbox?(): Promise<{ items: StackNotificationInboxRow[]; unread: number }>;
+  markRead?(id: string): Promise<{ ok: true }>;
+}
+
 /** The admin account. Only the Stack's own admin page has one; Home's adapter leaves it out and the page then says so. */
 export interface StackAccountClient {
   /** `POST /stack/v1/admin/password`. The Stack ends every other sign-in. Refusals are `StackClientError` with the Stack's own sentence (`wrong_password`, `password_too_short`). */
@@ -416,6 +444,8 @@ export interface StackClient {
   egress?: StackEgressClient;
   /** Optional paired Homes and MCP servers for `StackConnectionsPage`. */
   connections?: StackConnectionsClient;
+  /** Optional operator notifications for `StackNotificationsPage`. Hosts without it draw no such screen. */
+  notifications?: StackNotificationsClient;
   /** Optional drive management routes. Hosts without them keep the existing page unchanged. */
   drives?: StackDrivesClient;
   /** Optional model-licence card. Hosts without it keep the existing page unchanged. */

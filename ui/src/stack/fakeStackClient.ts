@@ -13,6 +13,8 @@ import type {
 import { seedChoicesView, seedUnused } from "./fakeStackData";
 import { fakeFit } from "./fakeStackFit";
 import { createFakeConnections, createFakeEgress } from "./fakeConnections";
+import { createFakeNotifications } from "./fakeNotifications";
+import type { FakeNotifications } from "./fakeNotifications";
 import type { FakeConnections, FakeEgress } from "./fakeConnections";
 
 const GB = 1024 ** 3;
@@ -40,7 +42,7 @@ export interface FakeStackClient extends StackClient {
   /** Every call the page made, in order. */
   readonly calls: FakeCall[];
   /** Make the next call to `method` fail with this sentence and code. */
-  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "health.read" | "health.fix" | "health.snooze" | "osUpdates.read" | "osUpdates.check" | "osUpdates.apply" | "osUpdates.reboot" | "storage.usage" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | "account.changePassword" | "downloads.list" | "downloads.pause" | "downloads.resume" | "downloads.stop" | "downloadToken.gated" | "downloadToken.saveToken", message: string, code?: string): void;
+  failNext(method: keyof StackClient | "drives.plan" | "drives.move" | "licences.read" | "licences.accept" | "selfUpdate.read" | "selfUpdate.check" | "selfUpdate.apply" | "selfUpdate.rollback" | "health.read" | "health.fix" | "health.snooze" | "osUpdates.read" | "osUpdates.check" | "osUpdates.apply" | "osUpdates.reboot" | "storage.usage" | "care.read" | "care.history" | "care.set" | "care.revert" | `loras.${string}` | `egress.${string}` | `connections.${string}` | `notifications.${string}` | "account.changePassword" | "downloads.list" | "downloads.pause" | "downloads.resume" | "downloads.stop" | "downloadToken.gated" | "downloadToken.saveToken", message: string, code?: string): void;
   /** The current state, for assertions. */
   snapshot(): StackChoicesView;
   /** Call every subscriber, as the Stack's event feed would. */
@@ -61,6 +63,8 @@ export interface FakeStackClient extends StackClient {
   egress: FakeEgress;
   /** Paired Homes and MCP servers, in memory. */
   connections: FakeConnections;
+  /** Operator notifiers, event switches, sent log and bell inbox, in memory. */
+  notifications: FakeNotifications;
   /** Downloads waiting for a token, for a test to fill: `gatedRows.push({ id, label, host, message })`. */
   gatedRows: StackGatedDownload[];
   /** The admin account, in memory: the password is `current-pass` until changed. */
@@ -325,6 +329,7 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     loras: loraApi,
     egress: createFakeEgress(gate),
     connections: createFakeConnections(gate),
+    notifications: createFakeNotifications(gate),
     downloads: downloadsApi,
     activity: activityApi,
     activityState,

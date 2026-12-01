@@ -1176,6 +1176,12 @@ msgid "ui.Add {style}"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:66
+#: src/stack/StackNotificationsPage.tsx:146
+msgid "ui.Add a channel"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackAddModel.tsx:40
 #: src/stack/StackModelsPage.tsx:272
 #: src/stack/StackModelsPage.tsx:275
@@ -1267,6 +1273,11 @@ msgstr "Añadir adjunto"
 #, needs-review
 msgid "ui.Add Attachment"
 msgstr "Añadir adjunto"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:80
+msgid "ui.Add channel"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:241
@@ -1373,6 +1384,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:302
 msgid "ui.Adjust"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:29
+msgid "ui.Admin bell"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1875,6 +1891,12 @@ msgid "ui.Being added now."
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:133
+#: src/stack/StackNotificationsPage.tsx:134
+msgid "ui.Bell inbox"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/stackWords.ts:21
 msgid "ui.Better results, and it uses more memory."
 msgstr ""
@@ -2053,6 +2075,8 @@ msgstr "Puede ver"
 #: src/stack/StackMoveDialog.tsx:57
 #: src/stack/StackNetworkRoutes.tsx:69
 #: src/stack/StackNetworkRoutes.tsx:84
+#: src/stack/StackNotificationsPage.tsx:79
+#: src/stack/StackNotificationsPage.tsx:176
 #: src/stack/StackOsUpdatesPage.tsx:107
 #: src/stack/StackSelfUpdate.tsx:90
 #, needs-review
@@ -2221,6 +2245,18 @@ msgid "ui.Changing…"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:172
+msgid "ui.Channel added. Press Test to check it."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:125
+#: src/stack/StackNotificationsPage.tsx:145
+#: src/stack/StackNotificationsPage.tsx:148
+msgid "ui.Channels"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/primitives/Player.tsx:174
 #: src/schema/NodeRenderer.tsx:2418
 #: src/schema/NodeRenderer.tsx:2431
@@ -2327,6 +2363,11 @@ msgstr "Elige el icono y el color"
 #, needs-review
 msgid "ui.Choose what happens"
 msgstr "Elige qué pasa"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:157
+msgid "ui.Choose which events reach your channels."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/share-panel.tsx:37
@@ -3724,6 +3765,11 @@ msgid "ui.Ellipse"
 msgstr "Elipse"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:33
+msgid "ui.Email"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/primitives/PlayerSkipRangesShowcase.tsx:16
 msgid "ui.Empty plan"
 msgstr ""
@@ -3853,6 +3899,13 @@ msgid "ui.estimated"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:125
+#: src/stack/StackNotificationsPage.tsx:157
+#: src/stack/StackNotificationsPage.tsx:158
+msgid "ui.Events"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/share-dialog.tsx:128
 #, needs-review
 msgid "ui.Everyone in the home"
@@ -3973,6 +4026,11 @@ msgstr "fallida"
 #: src/stack/StackActivityPage.tsx:209
 #: src/stack/StackLoraRow.tsx:53
 msgid "ui.Failed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:40
+msgid "ui.Failing"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -5019,6 +5077,11 @@ msgid "ui.Key points"
 msgstr "Puntos clave"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:70
+msgid "ui.Kind of channel"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/settings/SettingsRenderer.tsx:244
 #, needs-review
 msgid "ui.Kind of site"
@@ -5087,6 +5150,7 @@ msgstr "Cuarto menguante"
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:86
+#: src/stack/StackNotificationsPage.tsx:88
 msgid "ui.Last used {date}"
 msgstr ""
 
@@ -5593,6 +5657,16 @@ msgstr ""
 #, needs-review
 msgid "ui.Making your video"
 msgstr "Creando tu video"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:137
+msgid "ui.Mark as read"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:137
+msgid "ui.Marked as read."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:296
@@ -6114,6 +6188,7 @@ msgstr "N"
 #: src/stack/StackLoraAdd.tsx:55
 #: src/stack/StackLoraDialogs.tsx:46
 #: src/stack/StackNetworkRoutes.tsx:55
+#: src/stack/StackNotificationsPage.tsx:73
 msgid "ui.Name"
 msgstr ""
 
@@ -6736,6 +6811,7 @@ msgstr "Aún no se admite en esta versión del hub."
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:32
+#: src/stack/StackNotificationsPage.tsx:41
 msgid "ui.Not tested"
 msgstr ""
 
@@ -6746,6 +6822,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:86
+#: src/stack/StackNotificationsPage.tsx:88
 msgid "ui.Not used yet"
 msgstr ""
 
@@ -6785,6 +6862,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:100
 msgid "ui.Nothing found. Try another word."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:165
+msgid "ui.Nothing has been sent yet."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -6841,6 +6923,11 @@ msgid "ui.Nothing is stored yet. {capacity} is available."
 msgstr "Aún no hay nada guardado. Hay {capacity} disponibles."
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:67
+msgid "ui.Nothing leaves this computer until you add a channel. The Stack sends the message text and nothing else."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/schema/NodeRenderer.tsx:1574
 msgid "ui.Nothing matches"
 msgstr ""
@@ -6895,6 +6982,11 @@ msgstr "No hay nada que mostrar ahora mismo."
 #. js-lingui-explicit-id
 #: src/stack/StackRecommended.tsx:77
 msgid "ui.Nothing would change. Your setup already matches the recommendation."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:140
+msgid "ui.Notification sections"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -7424,6 +7516,7 @@ msgstr "Pega el nuevo valor"
 #: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackDownloads.tsx:33
 #: src/stack/StackNetworkRoutes.tsx:167
+#: src/stack/StackNotificationsPage.tsx:151
 #, needs-review
 msgid "ui.Pause"
 msgstr "Pausa"
@@ -7457,12 +7550,14 @@ msgstr "en pausa"
 #: src/stack/StackConnectionsPage.tsx:30
 #: src/stack/StackDownloads.tsx:39
 #: src/stack/StackNetworkRoutes.tsx:26
+#: src/stack/StackNotificationsPage.tsx:39
 #, needs-review
 msgid "ui.Paused"
 msgstr "En pausa"
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:112
+#: src/stack/StackNotificationsPage.tsx:151
 msgid "ui.Paused {name}."
 msgstr ""
 
@@ -8354,6 +8449,8 @@ msgstr ""
 #: src/stack/StackModelList.tsx:70
 #: src/stack/StackModelList.tsx:93
 #: src/stack/StackNetworkRoutes.tsx:100
+#: src/stack/StackNotificationsPage.tsx:152
+#: src/stack/StackNotificationsPage.tsx:176
 #, needs-review
 msgid "ui.Remove"
 msgstr "Quitar"
@@ -8414,6 +8511,7 @@ msgstr "Quita {name} de favoritos"
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:143
+#: src/stack/StackNotificationsPage.tsx:175
 msgid "ui.Remove {name}?"
 msgstr ""
 
@@ -8525,6 +8623,7 @@ msgstr "Quitado \"{phrase}\". Hay {count} en la lista."
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:144
+#: src/stack/StackNotificationsPage.tsx:176
 msgid "ui.Removed {name}."
 msgstr ""
 
@@ -8720,6 +8819,7 @@ msgstr "Resultados"
 #: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackDownloads.tsx:32
 #: src/stack/StackNetworkRoutes.tsx:167
+#: src/stack/StackNotificationsPage.tsx:151
 #, needs-review
 msgid "ui.Resume"
 msgstr "Reanudar"
@@ -8734,6 +8834,7 @@ msgstr "Reanudar {name}"
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:112
+#: src/stack/StackNotificationsPage.tsx:151
 msgid "ui.Resumed {name}."
 msgstr ""
 
@@ -8998,6 +9099,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/settings/SettingsRenderer.tsx:278
+#: src/stack/StackNotificationsPage.tsx:160
 #, needs-review
 msgid "ui.Saved."
 msgstr "Guardado."
@@ -9007,6 +9109,7 @@ msgstr "Guardado."
 #: src/elements/ProposalCardShowcase.tsx:64
 #: src/stack/StackConnectionsPage.tsx:75
 #: src/stack/StackNetworkRoutes.tsx:70
+#: src/stack/StackNotificationsPage.tsx:80
 msgid "ui.Saving"
 msgstr ""
 
@@ -9207,6 +9310,11 @@ msgid "ui.Seconds"
 msgstr "Segundos"
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:89
+msgid "ui.Secret set"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackOsUpdatesPage.tsx:94
 msgid "ui.Security"
 msgstr ""
@@ -9348,6 +9456,17 @@ msgstr "Enviando tu comentario"
 #, needs-review
 msgid "ui.sends when this finishes"
 msgstr "envía cuando este termine"
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:125
+#: src/stack/StackNotificationsPage.tsx:164
+msgid "ui.Sent"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:166
+msgid "ui.Sent messages"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:168
@@ -10347,6 +10466,7 @@ msgstr "diez"
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:131
 #: src/stack/StackNetworkRoutes.tsx:166
+#: src/stack/StackNotificationsPage.tsx:150
 msgid "ui.Test"
 msgstr ""
 
@@ -10420,6 +10540,7 @@ msgstr ""
 #: src/stack/StackLorasPage.tsx:24
 #: src/stack/StackMoveDialog.tsx:11
 #: src/stack/StackNetworkRoutes.tsx:22
+#: src/stack/StackNotificationsPage.tsx:23
 msgid "ui.That could not be saved. Try again."
 msgstr ""
 
@@ -10676,6 +10797,11 @@ msgid "ui.The new version could not be saved. Try again."
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:119
+msgid "ui.The notifications could not be read. Reload the page."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackCategorySheet.tsx:164
 msgid "ui.The order was saved."
 msgstr ""
@@ -10791,6 +10917,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackSelfUpdate.tsx:86
 msgid "ui.The Stack restarts for about a minute. Your models and settings are not touched. If the new version does not start, the old one comes back by itself."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:175
+msgid "ui.The Stack stops sending to it and forgets its secret."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -11042,6 +11173,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackLorasPage.tsx:74
 msgid "ui.This Stack does not manage styles yet. Update the Stack to use this page."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:120
+msgid "ui.This Stack does not offer notifications yet."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -12003,6 +12139,11 @@ msgid "ui.Web search did not answer. Try again in a moment."
 msgstr "La búsqueda en la web no respondió. Intenta de nuevo en un momento."
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:32
+msgid "ui.Webhook"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackSelfUpdate.tsx:71
 msgid "ui.Went back to {version}."
 msgstr ""
@@ -12050,6 +12191,11 @@ msgid "ui.What the cover should look like."
 msgstr "Cómo debe verse la portada."
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:164
+msgid "ui.What the Stack sent in the last 30 days. The message text is not kept."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/feedback-dialog.tsx:107
 #, needs-review
 msgid "ui.What went wrong?"
@@ -12087,6 +12233,11 @@ msgstr ""
 #, needs-review
 msgid "ui.Where the reference library lives."
 msgstr "Dónde está la biblioteca de referencia."
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:145
+msgid "ui.Where the Stack tells you when something needs you. A channel stays off until you add it."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackNetworkRoutes.tsx:178
@@ -12197,6 +12348,7 @@ msgstr ""
 #: src/elements/job-progress.tsx:97
 #: src/stack/StackBrowserPage.tsx:505
 #: src/stack/StackHealthPage.tsx:110
+#: src/stack/StackNotificationsPage.tsx:38
 #, needs-review
 msgid "ui.Working"
 msgstr "Trabajando"

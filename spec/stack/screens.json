@@ -105,6 +105,14 @@
       "kit": "StackConnectionsPage"
     },
     {
+      "id": "notifications",
+      "label": "Notifications",
+      "question": "How does this Stack tell you when something needs you, and which events does it tell you about?",
+      "group": "maintain",
+      "tab": "maintain",
+      "kit": "StackNotificationsPage"
+    },
+    {
       "id": "licences",
       "label": "Licences",
       "question": "Which model terms have been accepted?",

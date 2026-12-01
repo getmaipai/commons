@@ -1,3 +1,7 @@
+## [spec-v0.1.530] - 2026-12-02
+
+- `stack/screens.json`: new screen `notifications` (group `maintain`, kit `StackNotificationsPage`).
+
 ## [spec-v0.1.529] - 2026-12-02
 
 - No shape change. `spec/package.json` now carries the version of its tag (the 0.1.526 to 0.1.528 tags were cut with 0.1.525 inside, which the consumers' pin check rejects).

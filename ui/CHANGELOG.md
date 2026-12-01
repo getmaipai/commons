@@ -1,3 +1,7 @@
+## [ui-v0.5.881] - 2026-12-02
+
+- `StackNotificationsPage` (spec screen `notifications`) with `StackClient.notifications` and fake data: channels (add, test, pause, remove), the event switches and the sent log; `mode: "home"` hides the Sent tab and the bell inbox (NOTIFY-01)
+
 ## [ui-v0.5.879] - 2026-12-01
 
 - `StackActivityPage` (spec screen `activity`) with `useStackActivity`, `StackClient.activity` and fake data: what the Stack is running and has waiting, with percent, time left and the reason for each wait, engines in memory, the computer's memory and heat, recent work and a link to Health. Pause and Stop use the job routes; a host may pass `readOnly`. Needs spec `stack-activity` (spec-v0.1.527).
