@@ -1,4 +1,4 @@
-## [ui-v0.5.859] - 2026-11-30
+## [ui-v0.5.860] - 2026-11-30
 
 - Downloads: `StackDownloads` (a section on the AI and models page that shows each model or engine download with bytes done of total, speed, time left, Pause or Resume, and Stop) and `StackDownloadsChip` ("Downloading 2 of 3, 41%", for any page header). New optional `StackClient.downloads` (`list`, `pause`, `resume`, `stop`); the fake client takes `downloads` to seed rows. Pause keeps the part already downloaded; engine downloads show Stop only.
 
