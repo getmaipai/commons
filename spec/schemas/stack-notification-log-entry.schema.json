@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/stack-notification-log-entry.schema.json",
+  "title": "StackNotificationLogEntry",
+  "description": "One line of the send log (NOTIFY-01): that a notifier was asked for a message, what came back, and how many tries it took. It names the catalog entry, the signal key and the notifier by name; it keeps no message body, so the log stays small and holds nothing the operator has to keep private. `held` is a send the repeat rule pushed back and `skipped` one the notifier's switch or route ruled out.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "at", "entry_id", "key", "notifier", "result", "attempts", "error_code"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^nlg_[a-z0-9]{6,}$" },
+    "at": { "type": "string", "format": "date-time", "description": "When the Stack asked the notifier." },
+    "entry_id": { "type": "string", "pattern": "^[a-z]+(\\.[a-z_-]+)+$", "description": "The catalog id the line is about." },
+    "key": { "type": "string", "minLength": 1, "description": "The signal key from the inbox item." },
+    "notifier": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The notifier's name, not its id." },
+    "result": { "type": "string", "enum": ["sent", "failed", "held", "skipped"] },
+    "attempts": { "type": "integer", "minimum": 0, "maximum": 3, "description": "How many tries the send took. Zero for a held or skipped line." },
+    "error_code": { "type": ["string", "null"], "minLength": 1, "description": "Why it failed, as a code. Null when it did not fail." }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "nin_ab12cd",
+  "at": "2026-11-25T18:40:00Z",
+  "entry_id": "updates.ready",
+  "key": "update.available:2026.11.4",
+  "level": "time_sensitive",
+  "title": "Updates",
+  "text": "An update is ready to install.",
+  "fix": null,
+  "read": true,
+  "resolved": true
+}

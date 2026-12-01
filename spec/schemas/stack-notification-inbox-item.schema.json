@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/stack-notification-inbox-item.schema.json",
+  "title": "StackNotificationInboxItem",
+  "description": "One message the operator has been given (NOTIFY-01): what the Stack sent and when, kept whether or not an outside channel took it. `entry_id` names the catalog entry it came from and `key` pins the exact signal, so a repeat of the same key is the same item rather than a new one. `fix` is the one action that answers it, or null when there is nothing to do. `read` belongs to the operator and `resolved` to the signal that closed it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "at", "entry_id", "key", "level", "title", "text", "fix", "read", "resolved"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^nin_[a-z0-9]{6,}$" },
+    "at": { "type": "string", "format": "date-time", "description": "When the Stack made the item." },
+    "entry_id": { "type": "string", "pattern": "^[a-z]+(\\.[a-z_-]+)+$", "description": "The catalog id it came from." },
+    "key": { "type": "string", "minLength": 1, "description": "What identifies the signal behind it, so a repeat lands on this item." },
+    "level": { "type": "string", "enum": ["immediate", "time_sensitive", "passive"] },
+    "title": { "type": "string", "minLength": 1 },
+    "text": { "type": "string", "minLength": 1, "description": "The rendered template. A secret value is never in it." },
+    "fix": {
+      "description": "The action that answers it, or null when there is nothing to do.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "kind"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1 },
+            "kind": { "type": "string", "enum": ["open_screen", "stack_action"] },
+            "screen": { "type": "string", "minLength": 1 },
+            "action": { "type": "string", "minLength": 1 }
+          },
+          "if": { "properties": { "kind": { "const": "open_screen" } }, "required": ["kind"] },
+          "then": { "required": ["screen"] }
+        }
+      ]
+    },
+    "read": { "type": "boolean" },
+    "resolved": { "type": "boolean" }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "network.offline",
+  "source": { "type": "health", "match": "net.link" },
+  "level": "passive",
+  "audience": "operator",
+  "template": "The home link is down.",
+  "actions": [{ "label": "See network", "kind": "open_screen" }],
+  "group": "network",
+  "default_on": false,
+  "repeat": "never",
+  "resolves": true
+}

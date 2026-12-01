@@ -1,3 +1,7 @@
+## [spec-v0.1.526] - 2026-12-01
+
+- `stack-notifier`, `stack-notification-catalog-entry`, `stack-notification-inbox-item` and `stack-notification-log-entry`: the Stack's operator notification shapes (NOTIFY-01). A notifier never carries a secret value.
+
 ## [spec-v0.1.525] - 2026-12-01
 
 - `split_view.scroll` optionally `page` (default) or `panes` (main column and aside each scroll inside themselves at `lg` and up).

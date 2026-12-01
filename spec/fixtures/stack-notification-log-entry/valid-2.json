@@ -1,0 +1,10 @@
+{
+  "id": "nlg_fan9291",
+  "at": "2026-11-25T18:40:00Z",
+  "entry_id": "updates.ready",
+  "key": "update.available:2026.11.4",
+  "notifier": "ntfy phone",
+  "result": "held",
+  "attempts": 0,
+  "error_code": null
+}

@@ -15,6 +15,10 @@ its own template render, never an estimate), the installable part record
 image input, turn budget and model cutoff), the parts list row and response (`StackPartView` and
 `StackPartList`), household part choices (`StackPartChoices`), status
 (`StackStatus`), sizing (`StackSizing`), and the connection record (`StackConnection`, STACK-CONNECTIONS-01: a paired Home or a custom MCP server).
+The notifier record and its three companions (`StackNotifier`,
+`StackNotificationCatalogEntry`, `StackNotificationInboxItem` and
+`StackNotificationLogEntry`, NOTIFY-01: who the Stack can send through,
+what it can say, what it said, and what came back).
 
 Each is a JSON Schema 2020-12 file under `../schemas/` (flat, alongside
 every other record and package shape), a hand-written Zod mirror under

@@ -29,6 +29,10 @@ import { RoleReplyHeaders } from "../../stack/ts/role-reply-headers";
 import { StackEvent } from "../../stack/ts/stack-event";
 import { HealthItem } from "../../stack/ts/health-item";
 import { StackConnection } from "../../stack/ts/stack-connection";
+import { StackNotifier } from "../../stack/ts/stack-notifier";
+import { StackNotificationCatalogEntry } from "../../stack/ts/stack-notification-catalog-entry";
+import { StackNotificationInboxItem } from "../../stack/ts/stack-notification-inbox-item";
+import { StackNotificationLogEntry } from "../../stack/ts/stack-notification-log-entry";
 import { StackSetting } from "../../stack/ts/stack-setting";
 import { PreciousState } from "../../stack/ts/precious-state";
 import { SttWireEvent } from "../../stack/ts/stt-wire-event";
@@ -67,6 +71,10 @@ const SHAPES: Array<{ name: string; zod: ZodType }> = [
   { name: "stack-event", zod: StackEvent },
   { name: "health-item", zod: HealthItem },
   { name: "stack-connection", zod: StackConnection },
+  { name: "stack-notifier", zod: StackNotifier },
+  { name: "stack-notification-catalog-entry", zod: StackNotificationCatalogEntry },
+  { name: "stack-notification-inbox-item", zod: StackNotificationInboxItem },
+  { name: "stack-notification-log-entry", zod: StackNotificationLogEntry },
   { name: "stack-setting", zod: StackSetting },
   { name: "precious-state", zod: PreciousState },
   { name: "stt-wire-event", zod: SttWireEvent },

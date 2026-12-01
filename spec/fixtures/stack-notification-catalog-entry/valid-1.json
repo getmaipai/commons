@@ -1,0 +1,12 @@
+{
+  "id": "storage.disk_low",
+  "source": { "type": "health", "match": "disk.level" },
+  "level": "immediate",
+  "audience": "operator",
+  "template": "The data disk is nearly full.",
+  "actions": [{ "label": "See storage", "kind": "open_screen", "screen": "storage" }],
+  "group": "storage",
+  "default_on": true,
+  "repeat": "daily",
+  "resolves": true
+}

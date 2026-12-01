@@ -1,0 +1,12 @@
+{
+  "id": "hardware.fan_stall",
+  "source": { "type": "health", "match": "fan.rpm" },
+  "level": "immediate",
+  "audience": "operator",
+  "template": "A case fan stopped \u2014 check the airflow.",
+  "actions": [{ "label": "See hardware", "kind": "open_screen", "screen": null }],
+  "group": "hardware",
+  "default_on": true,
+  "repeat": "6h",
+  "resolves": false
+}

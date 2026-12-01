@@ -1,0 +1,12 @@
+{
+  "id": "updates.ready",
+  "source": { "type": "event", "match": "update.available" },
+  "level": "time_sensitive",
+  "audience": "operator",
+  "template": "An update is ready to install.",
+  "actions": [{ "label": "Install now", "kind": "stack_action", "action": "updates.install" }],
+  "group": "updates",
+  "default_on": true,
+  "repeat": "6h",
+  "resolves": false
+}

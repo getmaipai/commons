@@ -7,6 +7,11 @@ export const STACK_SCHEMA_NAMES: ReadonlySet<string> = new Set([
   "health-item.schema.json",
   // STACK-CONNECTIONS-01: hand-written mirror (kind-conditional rules the generators drop).
   "stack-connection.schema.json",
+  // NOTIFY-01: hand-written mirrors (the per-kind config and per-action kind rules the generators drop).
+  "stack-notifier.schema.json",
+  "stack-notification-catalog-entry.schema.json",
+  "stack-notification-inbox-item.schema.json",
+  "stack-notification-log-entry.schema.json",
   // STACK-MENU-SYNC-01: menu data, checked by its own test.
   "stack-screens.schema.json",
   "precious-state.schema.json",

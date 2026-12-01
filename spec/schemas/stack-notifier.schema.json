@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/stack-notifier.schema.json",
+  "title": "StackNotifier",
+  "description": "One notifier the Stack can send through (NOTIFY-01): the in-product bell or an outside channel the household added. The record carries where a message goes and how it is shaped, never a secret value: `secret_set` says a token or password is kept in the Stack's secrets store, and no property named `secret`, `token` or `password` is allowed here or in any reply. `route` names the egress route it sends by, or null for the default; `events` lists the catalog ids it takes, or null for every event that is on by default. A `bell` is the household's own screen: always enabled, always active, and it needs no route.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "name", "enabled", "state", "short_messages", "route", "events", "config", "secret_set", "last_used_at", "last_error", "created_at"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ntf_[a-z0-9]{6,}$" },
+    "kind": { "type": "string", "enum": ["bell", "telegram", "ntfy", "webhook", "email"] },
+    "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "enabled": { "type": "boolean" },
+    "state": { "type": "string", "enum": ["active", "paused", "failing", "not_tested"], "description": "`failing` is a channel Test has not reached lately; `not_tested` is one the household added but has not tried." },
+    "short_messages": { "type": "boolean", "description": "Send the short form of each message: title only, no fix text." },
+    "route": { "type": ["string", "null"], "minLength": 1, "description": "The named egress route it sends by, or null for the default. A bell has none." },
+    "events": {
+      "type": ["array", "null"],
+      "description": "The catalog ids it takes, or null for every event that is on by default.",
+      "items": { "type": "string", "pattern": "^[a-z]+(\\.[a-z_-]+)+$" }
+    },
+    "config": {
+      "description": "Where a message goes, strict per kind. Never a secret value.",
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
+        { "type": "object", "additionalProperties": false, "properties": { "chat_id": { "type": "string", "minLength": 1 } }, "required": ["chat_id"] },
+        { "type": "object", "additionalProperties": false, "properties": { "server": { "type": "string", "format": "uri", "pattern": "^https?://" }, "topic": { "type": "string", "minLength": 1 } }, "required": ["server", "topic"] },
+        { "type": "object", "additionalProperties": false, "properties": { "url": { "type": "string", "format": "uri", "pattern": "^https?://" } }, "required": ["url"] },
+        { "type": "object", "additionalProperties": false, "properties": { "host": { "type": "string", "minLength": 1 }, "port": { "type": "integer", "minimum": 1, "maximum": 65535 }, "from": { "type": "string", "minLength": 1 }, "to": { "type": "string", "minLength": 1 }, "user": { "type": "string", "minLength": 1 } }, "required": ["host", "port", "from", "to", "user"] }
+      ]
+    },
+    "secret_set": { "type": "boolean", "description": "Whether a token or password for this notifier is kept in the Stack's secrets store." },
+    "last_used_at": { "type": ["string", "null"], "format": "date-time", "description": "The last send it served. Null until it has sent anything." },
+    "last_error": { "type": ["string", "null"], "description": "Why the last send failed. Null when the last send went through." },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "telegram" } }, "required": ["kind"] },
+      "then": { "properties": { "config": { "type": "object", "additionalProperties": false, "properties": { "chat_id": { "type": "string", "minLength": 1 } }, "required": ["chat_id"] } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "ntfy" } }, "required": ["kind"] },
+      "then": { "properties": { "config": { "type": "object", "additionalProperties": false, "properties": { "server": { "type": "string", "format": "uri", "pattern": "^https?://" }, "topic": { "type": "string", "minLength": 1 } }, "required": ["server", "topic"] } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "webhook" } }, "required": ["kind"] },
+      "then": { "properties": { "config": { "type": "object", "additionalProperties": false, "properties": { "url": { "type": "string", "format": "uri", "pattern": "^https?://" } }, "required": ["url"] } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "email" } }, "required": ["kind"] },
+      "then": { "properties": { "config": { "type": "object", "additionalProperties": false, "properties": { "host": { "type": "string", "minLength": 1 }, "port": { "type": "integer", "minimum": 1, "maximum": 65535 }, "from": { "type": "string", "minLength": 1 }, "to": { "type": "string", "minLength": 1 }, "user": { "type": "string", "minLength": 1 } }, "required": ["host", "port", "from", "to", "user"] } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "bell" } }, "required": ["kind"] },
+      "then": {
+        "properties": {
+          "config": { "type": "object", "additionalProperties": false, "properties": {}, "required": [] },
+          "enabled": { "const": true },
+          "state": { "const": "active" },
+          "route": { "type": "null" }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/stack-notification-catalog-entry.schema.json",
+  "title": "StackNotificationCatalogEntry",
+  "description": "One row of the notification catalog (NOTIFY-01): a thing the Stack can tell the operator about, declared once by the feature that owns it. `source` says where the signal comes from, a health item or an event id, and what has to match. `level` is how loudly it arrives, `group` files it under the settings page, `default_on` is the switch's starting position, `repeat` bounds how often the same one may arrive again, and `resolves` says whether a later signal closes it in the inbox. Home renders `template` as written: no em dash in it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "source", "level", "audience", "template", "actions", "group", "default_on", "repeat", "resolves"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z]+(\\.[a-z_-]+)+$", "description": "The catalog id, a lowercase group and at least one dotted part." },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "match"],
+      "properties": {
+        "type": { "type": "string", "enum": ["health", "event"] },
+        "match": { "type": "string", "minLength": 1, "description": "The health item id or event id this entry answers." }
+      }
+    },
+    "level": { "type": "string", "enum": ["immediate", "time_sensitive", "passive"] },
+    "audience": { "const": "operator" },
+    "template": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^\u2014]+$", "description": "The message with its placeholders left in. Never an em dash." },
+    "actions": {
+      "type": "array",
+      "description": "What the operator can do from the message. Empty when there is nothing to do.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "kind"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["open_screen", "stack_action"] },
+          "screen": { "type": "string", "minLength": 1, "description": "The screen to open. Required by an open_screen action." },
+          "action": { "type": "string", "minLength": 1, "description": "The Stack action to run, for a stack_action." }
+        },
+        "if": { "properties": { "kind": { "const": "open_screen" } }, "required": ["kind"] },
+        "then": { "required": ["screen"] }
+      }
+    },
+    "group": { "type": "string", "enum": ["engines", "storage", "updates", "browser", "hardware", "network", "system"] },
+    "default_on": { "type": "boolean" },
+    "repeat": { "type": "string", "enum": ["never", "daily", "6h"], "description": "How often the same one may arrive again. `never` means once until it resolves." },
+    "resolves": { "type": "boolean", "description": "Whether a later signal closes the inbox item it made." }
+  }
+}

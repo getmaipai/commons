@@ -1,0 +1,10 @@
+{
+  "id": "nlg_telegram_one",
+  "at": "2026-11-25T12:05:00Z",
+  "entry_id": "storage.disk_low",
+  "key": "disk.level:/data",
+  "notifier": "Telegram",
+  "result": "failed",
+  "attempts": 3,
+  "error_code": "egress_unreachable"
+}

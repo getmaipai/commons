@@ -1,0 +1,12 @@
+{
+  "id": "browser.session_expired",
+  "source": { "type": "event", "match": "browser.signed_out" },
+  "level": "time_sensitive",
+  "audience": "household",
+  "template": "The browser session expired.",
+  "actions": [],
+  "group": "browser",
+  "default_on": false,
+  "repeat": "daily",
+  "resolves": true
+}

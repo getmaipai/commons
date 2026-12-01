@@ -1,0 +1,12 @@
+{
+  "id": "nlg_000001",
+  "at": "2026-11-25T12:05:00Z",
+  "entry_id": "storage.disk_low",
+  "key": "disk.level:/data",
+  "level": "immediate",
+  "title": "Storage",
+  "text": "The data disk is nearly full.",
+  "fix": null,
+  "read": false,
+  "resolved": false
+}
