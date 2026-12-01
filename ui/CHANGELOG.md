@@ -1,3 +1,7 @@
+## [ui-v0.5.869] - 2026-12-01
+
+- The Memory for AI card is about the graphics cards: one sentence ("Everything you switched on fits." or the first problem in plain words) and one row per card with its free memory and a thin bar. System memory, the "runs on" rows, the legend, the other problems and the unplug toggle sit behind "Details". The "24 GB of 38 GB across 3 places" total is gone (it added system memory to the cards, which a model cannot use together). The room kept for on-demand features is a soft tint, not stripes.
+
 ## [ui-v0.5.868] - 2026-12-01
 
 - The hosted browser shows a Give back button after a person takes a session over from the assistant. It hands control back to the assistant and the Take over banner returns. A session the person started never shows it.

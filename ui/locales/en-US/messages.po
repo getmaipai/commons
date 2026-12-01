@@ -272,11 +272,6 @@ msgid "ui.{free} free of {total}"
 msgstr "{free} free of {total}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:127
-msgid "ui.{free} free of {total} across {count, plural, one {# place} other {# places}}."
-msgstr "{free} free of {total} across {count, plural, one {# place} other {# places}}."
-
-#. js-lingui-explicit-id
 #: src/stack/StackRecommended.tsx:85
 msgid "ui.{from} becomes {to}"
 msgstr "{from} becomes {to}"
@@ -1317,6 +1312,11 @@ msgid "ui.An address"
 msgstr "An address"
 
 #. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:116
+msgid "ui.And {count} more in Details."
+msgstr "And {count} more in Details."
+
+#. js-lingui-explicit-id
 #: src/elements/video-player.tsx:122
 msgid "ui.Another still"
 msgstr "Another still"
@@ -1812,7 +1812,7 @@ msgstr "Card size"
 #: src/settings/SettingRow.tsx:385
 #: src/settings/SettingsShowcase.tsx:62
 #: src/stack/StackCategorySheet.tsx:68
-#: src/stack/StackFitAllocation.tsx:108
+#: src/stack/StackFitAllocation.tsx:94
 msgid "ui.Change"
 msgstr "Change"
 
@@ -1876,7 +1876,7 @@ msgid "ui.Change the song"
 msgstr "Change the song"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:108
+#: src/stack/StackFitAllocation.tsx:94
 msgid "ui.Change where {feature} runs"
 msgstr "Change where {feature} runs"
 
@@ -2811,7 +2811,7 @@ msgstr "Description"
 #: src/elements/media-viewer.tsx:117
 #: src/elements/result-feed.tsx:305
 #: src/elements/video-player.tsx:518
-#: src/stack/StackFitAllocation.tsx:135
+#: src/stack/StackFitAllocation.tsx:121
 #: src/stack/StackModelList.tsx:84
 msgid "ui.Details"
 msgstr "Details"
@@ -3375,6 +3375,11 @@ msgstr "Everyone in the home"
 #: src/stack/StackStoragePage.tsx:98
 msgid "ui.Everything else"
 msgstr "Everything else"
+
+#. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:117
+msgid "ui.Everything you switched on fits."
+msgstr "Everything you switched on fits."
 
 #. js-lingui-explicit-id
 #: src/stack/StackNetworkRoutes.tsx:185
@@ -4247,7 +4252,7 @@ msgid "ui.Interrupt the assistant"
 msgstr "Interrupt the assistant"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:106
+#: src/stack/StackFitAllocation.tsx:92
 msgid "ui.is not running"
 msgstr "is not running"
 
@@ -4958,7 +4963,7 @@ msgid "ui.Memory in use right now"
 msgstr "Memory in use right now"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:141
+#: src/stack/StackFitAllocation.tsx:127
 msgid "ui.Memory is not shared between cards: each model sits on one card."
 msgstr "Memory is not shared between cards: each model sits on one card."
 
@@ -7789,7 +7794,7 @@ msgid "ui.Runs on"
 msgstr "Runs on"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:106
+#: src/stack/StackFitAllocation.tsx:92
 msgid "ui.runs on {device}"
 msgstr "runs on {device}"
 
@@ -8096,7 +8101,7 @@ msgid "ui.See All Notifications"
 msgstr "See All Notifications"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:146
+#: src/stack/StackFitAllocation.tsx:133
 msgid "ui.See what stays if the external cards are unplugged"
 msgstr "See what stays if the external cards are unplugged"
 
@@ -8239,7 +8244,7 @@ msgid "ui.Set a {word} in Account to open these."
 msgstr "Set a {word} in Account to open these."
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:107
+#: src/stack/StackFitAllocation.tsx:93
 msgid "ui.Set by you"
 msgstr "Set by you"
 
@@ -8399,7 +8404,7 @@ msgid "ui.Show fewer"
 msgstr "Show fewer"
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:146
+#: src/stack/StackFitAllocation.tsx:133
 msgid "ui.Show it with everything plugged in"
 msgstr "Show it with everything plugged in"
 
@@ -8870,7 +8875,7 @@ msgid "ui.Stopped. Nothing was kept."
 msgstr "Stopped. Nothing was kept."
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:130
+#: src/stack/StackFitAllocation.tsx:128
 msgid "ui.Stops while unplugged: {features}."
 msgstr "Stops while unplugged: {features}."
 
@@ -10633,7 +10638,7 @@ msgid "ui.When memory is tight, features higher in this list are served first."
 msgstr "When memory is tight, features higher in this list are served first."
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:99
+#: src/stack/StackFitAllocation.tsx:85
 msgid "ui.Where each feature runs"
 msgstr "Where each feature runs"
 

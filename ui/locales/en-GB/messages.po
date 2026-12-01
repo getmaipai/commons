@@ -272,11 +272,6 @@ msgid "ui.{free} free of {total}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:127
-msgid "ui.{free} free of {total} across {count, plural, one {# place} other {# places}}."
-msgstr ""
-
-#. js-lingui-explicit-id
 #: src/stack/StackRecommended.tsx:85
 msgid "ui.{from} becomes {to}"
 msgstr ""
@@ -1317,6 +1312,11 @@ msgid "ui.An address"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:116
+msgid "ui.And {count} more in Details."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/video-player.tsx:122
 msgid "ui.Another still"
 msgstr ""
@@ -1812,7 +1812,7 @@ msgstr ""
 #: src/settings/SettingRow.tsx:385
 #: src/settings/SettingsShowcase.tsx:62
 #: src/stack/StackCategorySheet.tsx:68
-#: src/stack/StackFitAllocation.tsx:108
+#: src/stack/StackFitAllocation.tsx:94
 msgid "ui.Change"
 msgstr ""
 
@@ -1876,7 +1876,7 @@ msgid "ui.Change the song"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:108
+#: src/stack/StackFitAllocation.tsx:94
 msgid "ui.Change where {feature} runs"
 msgstr ""
 
@@ -2811,7 +2811,7 @@ msgstr ""
 #: src/elements/media-viewer.tsx:117
 #: src/elements/result-feed.tsx:305
 #: src/elements/video-player.tsx:518
-#: src/stack/StackFitAllocation.tsx:135
+#: src/stack/StackFitAllocation.tsx:121
 #: src/stack/StackModelList.tsx:84
 msgid "ui.Details"
 msgstr ""
@@ -3374,6 +3374,11 @@ msgstr ""
 #: src/stack/StackStoragePage.tsx:25
 #: src/stack/StackStoragePage.tsx:98
 msgid "ui.Everything else"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackFitAllocation.tsx:117
+msgid "ui.Everything you switched on fits."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -4247,7 +4252,7 @@ msgid "ui.Interrupt the assistant"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:106
+#: src/stack/StackFitAllocation.tsx:92
 msgid "ui.is not running"
 msgstr ""
 
@@ -4958,7 +4963,7 @@ msgid "ui.Memory in use right now"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:141
+#: src/stack/StackFitAllocation.tsx:127
 msgid "ui.Memory is not shared between cards: each model sits on one card."
 msgstr ""
 
@@ -7789,7 +7794,7 @@ msgid "ui.Runs on"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:106
+#: src/stack/StackFitAllocation.tsx:92
 msgid "ui.runs on {device}"
 msgstr ""
 
@@ -8096,7 +8101,7 @@ msgid "ui.See All Notifications"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:146
+#: src/stack/StackFitAllocation.tsx:133
 msgid "ui.See what stays if the external cards are unplugged"
 msgstr ""
 
@@ -8239,7 +8244,7 @@ msgid "ui.Set a {word} in Account to open these."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:107
+#: src/stack/StackFitAllocation.tsx:93
 msgid "ui.Set by you"
 msgstr ""
 
@@ -8399,7 +8404,7 @@ msgid "ui.Show fewer"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:146
+#: src/stack/StackFitAllocation.tsx:133
 msgid "ui.Show it with everything plugged in"
 msgstr ""
 
@@ -8870,7 +8875,7 @@ msgid "ui.Stopped. Nothing was kept."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:130
+#: src/stack/StackFitAllocation.tsx:128
 msgid "ui.Stops while unplugged: {features}."
 msgstr ""
 
@@ -10633,7 +10638,7 @@ msgid "ui.When memory is tight, features higher in this list are served first."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackFitAllocation.tsx:99
+#: src/stack/StackFitAllocation.tsx:85
 msgid "ui.Where each feature runs"
 msgstr ""
 
