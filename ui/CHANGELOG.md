@@ -1,3 +1,7 @@
+## [ui-v0.5.868] - 2026-12-01
+
+- The hosted browser shows a Give back button after a person takes a session over from the assistant. It hands control back to the assistant and the Take over banner returns. A session the person started never shows it.
+
 ## [ui-v0.5.867] - 2026-12-01
 
 - App rail: the expanded profile row shows the name (and subtitle) beside the avatar, truncated, inside the same menu trigger (`AppRail` marks its profile wrapper `data-expanded`; `RailProfileMenu` reads it). Collapsed stays avatar only; the avatar, badge and dot stay on the icon line and the accessible label is unchanged.
