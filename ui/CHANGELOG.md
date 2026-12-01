@@ -1,3 +1,7 @@
+## [ui-v0.5.875] - 2026-12-01
+
+- `prompt_bar` panel: the prompt box (and the error above it) stays at the top of the panel and Reset and Generate stay at the foot; only the rows between them scroll when they do not fit.
+
 ## [ui-v0.5.873] - 2026-12-01
 
 - `split_view` `scroll: "panes"`: the main column never scrolls sideways (a few pixels of overflow drew a horizontal scrollbar over the feed).

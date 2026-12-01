@@ -724,10 +724,13 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
         className={cn("flex min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground lg:sticky lg:top-4 lg:max-h-[calc(100dvh-var(--prompt-panel-offset))]", className)}
         onSubmit={(e) => { e.preventDefault(); trySubmit(); }}
       >
-        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a keyboard-scrollable region, not a widget (DetailPane's own precedent). */}
-        <div data-slot="prompt-bar-body" tabIndex={0} aria-label={optionsLabel} role="group" className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4", FOCUS_RING_INSET)}>
+        {/* The words stay in view at the top and Reset and Generate stay at the foot; only what lies between them scrolls (SCROLL-PANES-01). */}
+        <div data-slot="prompt-bar-head" className="flex min-w-0 shrink-0 flex-col gap-4 px-4 pt-4">
           {errorRow}
           {fieldBox(10, false)}
+        </div>
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a keyboard-scrollable region, not a widget (DetailPane's own precedent). */}
+        <div data-slot="prompt-bar-body" tabIndex={0} aria-label={optionsLabel} role="group" className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4", FOCUS_RING_INSET)}>
           {suggestionRow}
           {suggestedRow}
           {refsRow(rowRefs)}

@@ -41,6 +41,16 @@ describe("PromptBar placement panel", () => {
     expect(view.getByRole("button", { name: "Generate" }).getAttribute("aria-describedby")).toBe(foot.querySelector('[data-slot="prompt-bar-detail"]')!.id);
   });
 
+  test("the prompt box sits in a pinned head above the scrolling body, never inside it", () => {
+    const view = bar("side", { value: "a fox" });
+    const form = view.container.querySelector('[data-slot="prompt-bar"]')!;
+    const head = form.querySelector('[data-slot="prompt-bar-head"]')!;
+    const body = form.querySelector('[data-slot="prompt-bar-body"]')!;
+    expect(head.className).toContain("shrink-0");
+    expect(head.querySelector("textarea")).not.toBeNull();
+    expect(body.querySelector("textarea")).toBeNull();
+  });
+
   test("Generate submits once, and is off for an empty box", () => {
     let made = 0;
     const view = bar("side", { value: "", onSubmit: () => { made += 1; } });
