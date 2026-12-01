@@ -349,8 +349,9 @@ function VideoPlayerBody({
   const ratio = width > 0 && height > 0 ? `${width} / ${height}` : "832 / 480";
   const value = barValue(progress, elapsedMs, estimateMs);
   const icons = actionsVariant === "icons";
-  // VIDEO-UI-14: the overlay chrome and the hover reveal reach only a clip with a picture (`ready` with a source, or `draft`).
-  const hasPicture = status === "draft" || (status === "ready" && Boolean(src));
+  // VIDEO-UI-14: drafts and ready clips or stills have a picture for the overlay chrome and hover reveal.
+  const readyStill = status === "ready" && !src && Boolean(poster);
+  const hasPicture = status === "draft" || (status === "ready" && Boolean(src)) || readyStill;
   const overlay = chrome === "overlay" && hasPicture;
   const pills = overlayActions && hasPicture;
   const reveal = actionsReveal === "hover" && (status === "ready" || status === "draft");
@@ -410,8 +411,10 @@ function VideoPlayerBody({
     if (onEditWords) builtIns.push({ key: "edit-words", label: text.editWords, icon: <PencilLineIcon aria-hidden />, onSelect: onEditWords, ...control("editWords") });
     if (onStop) builtIns.push({ key: "cancel", label: text.cancel, icon: <SquareIcon aria-hidden />, onSelect: onStop, ...control("stop") });
   }
+  if (status === "ready" && (src || readyStill)) {
+    builtIns.push({ key: "download", label: text.download, icon: <DownloadIcon aria-hidden />, onSelect: () => (onDownload ? onDownload() : download(src || poster!, downloadName)) });
+  }
   if (status === "ready" && src) {
-    builtIns.push({ key: "download", label: text.download, icon: <DownloadIcon aria-hidden />, onSelect: () => (onDownload ? onDownload() : download(src, downloadName)) });
     if (onShare) builtIns.push({ key: "share", label: text.share, icon: <Share2Icon aria-hidden />, onSelect: onShare });
   }
   if (onRetakeFrom && !retakeItem && status === "ready" && src) {
@@ -468,7 +471,7 @@ function VideoPlayerBody({
     );
   }
   const picture = (
-      status === "draft" ? (
+      status === "draft" || readyStill ? (
         <div data-slot="video-player-still" className="bg-muted relative block w-full overflow-hidden" style={{ aspectRatio: ratio }}>
           <SafeImage src={still ?? poster} alt={prompt} kind="video" className="size-full object-cover" />
         </div>

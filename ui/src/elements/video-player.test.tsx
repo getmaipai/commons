@@ -56,6 +56,21 @@ describe("VideoPlayer", () => {
     expect(again).toBe(1);
     expect(view.container.textContent).toContain("a paper boat in the rain");
   });
+  test("ready still draws its poster as an image without video controls", () => {
+    const view = render(<VideoPlayer status="ready" prompt="a paper boat" poster="/still.jpg" />);
+    const still = view.container.querySelector('[data-slot="video-player-still"]')!;
+    expect(still).toBeTruthy();
+    expect(still.querySelector("img")?.getAttribute("src")).toBe("/still.jpg");
+    expect(view.container.querySelector("video")).toBeNull();
+    expect(view.queryByRole("button", { name: "Share" })).toBeNull();
+    expect(view.queryByRole("button", { name: "Download" })).toBeTruthy();
+  });
+  test("ready without a source or poster draws no picture", () => {
+    const view = render(<VideoPlayer status="ready" prompt="a paper boat" />);
+    expect(view.container.querySelector('[data-slot="video-player-still"]')).toBeNull();
+    expect(view.container.querySelector("video")).toBeNull();
+    expect(view.container.querySelector("img")).toBeNull();
+  });
   test("failed shows the reason and Try again, never a player", () => {
     let retried = 0;
     const view = render(<VideoPlayer status="failed" prompt="x" error="I couldn't make that video. Try again." onRetry={() => { retried += 1; }} />);
