@@ -89,10 +89,10 @@ describe("grouped expanding AppRail", () => {
     expect(open.container.querySelector('[data-slot="app-rail-item"]')!.className).not.toContain("gap-0");
   });
 
-  test("expanded header shows the MaiPai wordmark next to the logo; collapsed shows the icon only", () => {
+  test("expanded header shows the MaiPai Home wordmark next to the logo; collapsed shows the icon only", () => {
     const open = groupedRail({ expanded: true });
     const word = open.container.querySelector('[data-slot="app-rail-wordmark"]')!;
-    expect(word.textContent).toBe("MaiPai");
+    expect(word.textContent).toBe("MaiPai Home");
     expect(word.className).toContain("truncate");
     expect(open.getByRole("button", { name: "Hide sidebar" })).toBeTruthy();
     cleanup();

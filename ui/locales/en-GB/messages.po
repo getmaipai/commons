@@ -4785,8 +4785,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:400
-msgid "ui.MaiPai"
-msgstr "MaiPai"
+msgid "ui.MaiPai Home"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/primitives/ErrorBoundary.tsx:47

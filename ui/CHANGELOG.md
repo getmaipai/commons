@@ -1,3 +1,7 @@
+## [ui-v0.5.866] - 2026-12-01
+
+- App rail: the expanded header wordmark reads "MaiPai Home" (new i18n id `ui.MaiPai Home`, replacing `ui.MaiPai`; still truncates, Back and Hide unmoved).
+
 ## [ui-v0.5.865] - 2026-12-01
 
 - The AI and models page is calmer. The Memory for AI card shows one sentence and one thin bar; the per-card bars, "runs on" rows with their Change links and the colour legend sit behind "Details". Host extra sections (the admin's "Setup for this computer") move under "More" instead of filling the page.
