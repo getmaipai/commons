@@ -109,12 +109,10 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   const typed = useRef<string | null>(null);
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const pane = useRef<HTMLDivElement | null>(null);
-  // Full screen: the whole browser window (tabs, toolbar, picture) goes full screen, so the address bar, sound and banners stay with the picture. The toolbar slides away after 3 s without a mouse move and returns when the pointer reaches the top edge.
+  // Full screen: the whole browser window (tabs, toolbar, picture) goes full screen, so the address bar, sound and banners stay with the picture. The toolbar stays fixed at the top.
   const frame = useRef<HTMLDivElement | null>(null);
   const sendSize = useRef<() => void>(() => undefined);
   const [fs, setFs] = useState(false);
-  const [chrome, setChrome] = useState(true);
-  const [nudge, setNudge] = useState(0);
   const fullscreenOk = typeof document !== "undefined" && document.fullscreenEnabled === true && typeof HTMLElement !== "undefined" && typeof HTMLElement.prototype.requestFullscreen === "function";
   const stream = useRef<StackBrowserStream | null>(null);
   // Sound is off whenever a session or its socket is new (the Stack captures nothing until it is asked). "off" is the default; "unavailable" is the Stack's or this browser's answer.
@@ -319,15 +317,10 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
 
   // Full screen on or off, by the button or by Esc: follow the browser, and size the hosted page to the new pane the same way a resize does.
   useEffect(() => {
-    const changed = () => { setFs(!!frame.current && document.fullscreenElement === frame.current); setChrome(true); setNudge((n) => n + 1); sendSize.current(); };
+    const changed = () => { setFs(!!frame.current && document.fullscreenElement === frame.current); sendSize.current(); };
     document.addEventListener("fullscreenchange", changed);
     return () => document.removeEventListener("fullscreenchange", changed);
   }, []);
-  useEffect(() => {
-    if (!fs || !chrome || editing) return;
-    const timer = setTimeout(() => setChrome(false), 3000);
-    return () => clearTimeout(timer);
-  }, [fs, chrome, editing, nudge]);
   const toggleFull = () => {
     if (fs) { void document.exitFullscreen?.(); return; }
     void frame.current?.requestFullscreen().catch(() => setNotice({ kind: "error", text: i18n._({ id: "ui.Your browser did not allow full screen. Allow it for this site, then try again.", message: "Your browser did not allow full screen. Allow it for this site, then try again." }) }));
@@ -424,11 +417,9 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
       <div
         ref={frame}
         className={`relative flex flex-1 flex-col overflow-hidden bg-card ${fs ? "h-full" : "min-h-[30rem] rounded-xl border"}`}
-        onMouseMove={(event) => { if (fs && event.clientY - event.currentTarget.getBoundingClientRect().top < 72) { setChrome(true); setNudge((n) => n + 1); } }}
       >
         <div
-          className={fs ? `absolute inset-x-0 top-0 z-20 bg-card shadow-md transition-transform duration-200 ${chrome ? "" : "-translate-y-full"}` : "contents"}
-          inert={fs && !chrome}
+          className={fs ? "shrink-0 bg-card shadow-md" : "contents"}
         >
         <div className="flex h-10 shrink-0 items-end gap-2 bg-muted px-2 pt-1.5">
           <div className="flex h-8.5 min-w-0 max-w-64 items-center gap-2 rounded-t-lg bg-card px-3 text-sm">
@@ -544,7 +535,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
                   for (const message of keyMessages(event, isMac(typeof navigator === "undefined" ? "" : navigator.platform))) send(message);
                 }}
               />
-              <div className={`pointer-events-none absolute inset-x-0 flex flex-col items-center gap-2 px-3 ${fs && chrome ? "top-24" : "top-2"}`}>
+              <div className={`pointer-events-none absolute inset-x-0 flex flex-col items-center gap-2 px-3 top-2`}>
                 {!mine && !locked && link.phase === "open" && (
                   <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 shadow-sm">
                     <p className="me-auto text-sm">{i18n._({ id: "ui.The assistant is using this browser.", message: "The assistant is using this browser." })}</p>

@@ -709,19 +709,17 @@ describe("Browser page full screen", () => {
     } finally { teardown(); }
   });
 
-  test("in full screen the toolbar slides away after a few seconds and comes back when the pointer reaches the top edge", async () => {
+  test("in full screen the toolbar stays fixed at the top and never hides", async () => {
     setup();
     try {
       await open();
       await click(screen.getByRole("button", { name: "Full screen" }));
       const canvas = screen.getByRole("img", { name: "The hosted browser's page" });
-      const bar = screen.getByLabelText("Address").closest("div[class*='translate'], div[class*='z-20']") as HTMLElement;
-      expect(bar.className).not.toContain("-translate-y-full");
-      await waitFor(() => expect(bar.className).toContain("-translate-y-full"), { timeout: 4500 });
-      await act(async () => { fireEvent.mouseMove(canvas, { clientX: 100, clientY: 500 }); });
-      expect(bar.className).toContain("-translate-y-full");
-      await act(async () => { fireEvent.mouseMove(canvas, { clientX: 100, clientY: 10 }); });
-      expect(bar.className).not.toContain("-translate-y-full");
+      const bar = screen.getByLabelText("Address").closest("div[class*='shrink-0']") as HTMLElement;
+      expect(bar.className).not.toContain("translate");
+      await act(async () => { await new Promise((r) => setTimeout(r, 3500)); fireEvent.mouseMove(canvas, { clientX: 100, clientY: 500 }); });
+      expect(bar.className).not.toContain("translate");
+      expect(bar.hasAttribute("inert")).toBe(false);
     } finally { teardown(); }
   });
 
