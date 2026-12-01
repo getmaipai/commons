@@ -69,6 +69,11 @@ msgid "ui.{count, plural, one {# download} other {# downloads}} {started, select
 msgstr "{count, plural, one {# download} other {# downloads}} {started, select, yes {started} other {will start}}, {size} in all."
 
 #. js-lingui-explicit-id
+#: src/stack/activityWords.ts:30
+msgid "ui.{count, plural, one {# job running} other {# jobs running}}"
+msgstr "{count, plural, one {# job running} other {# jobs running}}"
+
+#. js-lingui-explicit-id
 #: src/elements/adult-lock.tsx:218
 #: src/elements/track-studio-model.ts:363
 msgid "ui.{count, plural, one {# minute} other {# minutes}}"
@@ -95,6 +100,11 @@ msgstr "{count, plural, one {# second} other {# seconds}}"
 #: src/primitives/StoryFeed.tsx:121
 msgid "ui.{count, plural, one {# source} other {# sources}}"
 msgstr "{count, plural, one {# source} other {# sources}}"
+
+#. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:106
+msgid "ui.{count, plural, one {# thing needs you.} other {# things need you.}}"
+msgstr "{count, plural, one {# thing needs you.} other {# things need you.}}"
 
 #. js-lingui-explicit-id
 #: src/elements/adult-lock.tsx:295
@@ -145,6 +155,11 @@ msgstr "{count} updates waiting"
 #: src/stack/StackOsUpdatesPage.tsx:26
 msgid "ui.{count} updates waiting ({security} security)"
 msgstr "{count} updates waiting ({security} security)"
+
+#. js-lingui-explicit-id
+#: src/stack/activityWords.ts:32
+msgid "ui.{count} waiting"
+msgstr "{count} waiting"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:108
@@ -266,6 +281,7 @@ msgid "ui.{free} free"
 msgstr "{free} free"
 
 #. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:93
 #: src/stack/StackDrives.tsx:62
 #: src/stack/StackFitAllocation.tsx:65
 msgid "ui.{free} free of {total}"
@@ -280,6 +296,16 @@ msgstr "{from} becomes {to}"
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:241
 msgid "ui.{group}: {item}"
 msgstr "{group}: {item}"
+
+#. js-lingui-explicit-id
+#: src/stack/activityWords.ts:13
+msgid "ui.{h} h"
+msgstr "{h} h"
+
+#. js-lingui-explicit-id
+#: src/stack/activityWords.ts:13
+msgid "ui.{h} h {m} min"
+msgstr "{h} h {m} min"
 
 #. js-lingui-explicit-id
 #: src/relativeTime.ts:13
@@ -434,6 +460,16 @@ msgid "ui.{model} was removed."
 msgstr "{model} was removed."
 
 #. js-lingui-explicit-id
+#: src/stack/activityWords.ts:10
+msgid "ui.{n} min"
+msgstr "{n} min"
+
+#. js-lingui-explicit-id
+#: src/stack/activityWords.ts:8
+msgid "ui.{n} s"
+msgstr "{n} s"
+
+#. js-lingui-explicit-id
 #: src/elements/light-tile.tsx:19
 msgid "ui.{name} brightness"
 msgstr "{name} brightness"
@@ -447,6 +483,11 @@ msgstr "{name} companion"
 #: src/elements/media-viewer.tsx:122
 msgid "ui.{name} could not be loaded. Check that Home is running, then try again."
 msgstr "{name} could not be loaded. Check that Home is running, then try again."
+
+#. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:43
+msgid "ui.{name} is {percent}% done"
+msgstr "{name} is {percent}% done"
 
 #. js-lingui-explicit-id
 #: src/stack/StackDownloads.tsx:37
@@ -621,6 +662,7 @@ msgstr "{summary} Takes {eta}."
 
 #. js-lingui-explicit-id
 #: src/primitives/EpisodeRow.tsx:61
+#: src/stack/activityWords.ts:20
 msgid "ui.{time} left"
 msgstr "{time} left"
 
@@ -628,6 +670,12 @@ msgstr "{time} left"
 #: src/elements/clip-compare.tsx:67
 msgid "ui.{time} of {total}"
 msgstr "{time} of {total}"
+
+#. js-lingui-explicit-id
+#: src/stack/activityWords.ts:21
+#: src/stack/StackActivityPage.tsx:50
+msgid "ui.{time} so far"
+msgstr "{time} so far"
 
 #. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:387
@@ -944,6 +992,7 @@ msgstr "active"
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:68
 #: src/elements/activity-popover.tsx:74
+#: src/stack/StackActivityPage.tsx:79
 msgid "ui.Activity"
 msgstr "Activity"
 
@@ -3291,6 +3340,11 @@ msgid "ui.Engines"
 msgstr "Engines"
 
 #. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:97
+msgid "ui.Engines in memory"
+msgstr "Engines in memory"
+
+#. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:105
 msgid "ui.Enter a number at least {min}."
 msgstr "Enter a number at least {min}."
@@ -3482,6 +3536,7 @@ msgid "ui.failed"
 msgstr "failed"
 
 #. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:48
 #: src/stack/StackLoraRow.tsx:53
 msgid "ui.Failed"
 msgstr "Failed"
@@ -3619,6 +3674,11 @@ msgstr "Finish"
 #: src/elements/image-editor.tsx:927
 msgid "ui.Finish or cancel the current step first."
 msgstr "Finish or cancel the current step first."
+
+#. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:103
+msgid "ui.Finished lately"
+msgstr "Finished lately"
 
 #. js-lingui-explicit-id
 #: src/elements/approval-card.tsx:154
@@ -4028,6 +4088,11 @@ msgid "ui.Host rule removed."
 msgstr "Host rule removed."
 
 #. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:94
+msgid "ui.Hottest part {temp}°C"
+msgstr "Hottest part {temp}°C"
+
+#. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:42
 msgid "ui.Hourly Forecast"
 msgstr "Hourly Forecast"
@@ -4112,6 +4177,11 @@ msgstr "Ideas"
 #: src/elements/robot-face.tsx:28
 msgid "ui.idle"
 msgstr "idle"
+
+#. js-lingui-explicit-id
+#: src/stack/activityWords.ts:29
+msgid "ui.Idle. Nothing is running or waiting."
+msgstr "Idle. Nothing is running or waiting."
 
 #. js-lingui-explicit-id
 #: src/elements/attachment.aui.tsx:153
@@ -4978,9 +5048,24 @@ msgid "ui.Memory in use right now"
 msgstr "Memory in use right now"
 
 #. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:92
+msgid "ui.Memory is fine"
+msgstr "Memory is fine"
+
+#. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:92
+msgid "ui.Memory is getting tight"
+msgstr "Memory is getting tight"
+
+#. js-lingui-explicit-id
 #: src/stack/StackFitAllocation.tsx:127
 msgid "ui.Memory is not shared between cards: each model sits on one card."
 msgstr "Memory is not shared between cards: each model sits on one card."
+
+#. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:92
+msgid "ui.Memory is very low"
+msgstr "Memory is very low"
 
 #. js-lingui-explicit-id
 #: src/stack/StackMemoryNow.tsx:62
@@ -5389,6 +5474,7 @@ msgstr "Needs login"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:32
+#: src/stack/StackActivityPage.tsx:47
 msgid "ui.Needs you"
 msgstr "Needs you"
 
@@ -5986,6 +6072,11 @@ msgid "ui.Nothing is painted, so this changes the whole picture."
 msgstr "Nothing is painted, so this changes the whole picture."
 
 #. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:86
+msgid "ui.Nothing is running right now."
+msgstr "Nothing is running right now."
+
+#. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:125
 msgid "ui.Nothing is sent to the web until you press Enter."
 msgstr "Nothing is sent to the web until you press Enter."
@@ -6249,6 +6340,11 @@ msgstr "Open account menu for {name}"
 #: src/elements/song-style.tsx:21
 msgid "ui.open app"
 msgstr "open app"
+
+#. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:107
+msgid "ui.Open Health"
+msgstr "Open Health"
 
 #. js-lingui-explicit-id
 #: src/elements/image-gallery.tsx:230
@@ -6522,6 +6618,7 @@ msgstr "Paste the new value"
 #: src/primitives/EpisodeRow.tsx:70
 #: src/primitives/Player.tsx:170
 #: src/schema/NodeRenderer.tsx:2027
+#: src/stack/StackActivityPage.tsx:25
 #: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackDownloads.tsx:33
 #: src/stack/StackNetworkRoutes.tsx:167
@@ -6531,6 +6628,7 @@ msgstr "Pause"
 #. js-lingui-explicit-id
 #: src/elements/schedule-card.tsx:64
 #: src/elements/voice-line-row.tsx:54
+#: src/stack/StackActivityPage.tsx:25
 #: src/stack/StackDownloads.tsx:33
 msgid "ui.Pause {name}"
 msgstr "Pause {name}"
@@ -6549,6 +6647,7 @@ msgstr "paused"
 #. js-lingui-explicit-id
 #: src/primitives/ArticleView.tsx:438
 #: src/primitives/ArticleView.tsx:537
+#: src/stack/StackActivityPage.tsx:45
 #: src/stack/StackBrowserPage.tsx:505
 #: src/stack/StackConnectionsPage.tsx:30
 #: src/stack/StackDownloads.tsx:39
@@ -7140,6 +7239,11 @@ msgid "ui.Reading settings"
 msgstr "Reading settings"
 
 #. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:80
+msgid "ui.Reading what the Stack is doing"
+msgstr "Reading what the Stack is doing"
+
+#. js-lingui-explicit-id
 #: src/stack/StackMemoryNow.tsx:35
 msgid "ui.ready"
 msgstr "ready"
@@ -7664,6 +7768,7 @@ msgstr "Results"
 #. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:306
 #: src/elements/job-progress.tsx:377
+#: src/stack/StackActivityPage.tsx:24
 #: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackDownloads.tsx:32
 #: src/stack/StackNetworkRoutes.tsx:167
@@ -7672,6 +7777,7 @@ msgstr "Resume"
 
 #. js-lingui-explicit-id
 #: src/elements/schedule-card.tsx:64
+#: src/stack/StackActivityPage.tsx:24
 #: src/stack/StackDownloads.tsx:32
 msgid "ui.Resume {name}"
 msgstr "Resume {name}"
@@ -7797,6 +7903,11 @@ msgstr "Running"
 #: src/elements/background-inbox.tsx:55
 msgid "ui.Running elsewhere"
 msgstr "Running elsewhere"
+
+#. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:86
+msgid "ui.Running now"
+msgstr "Running now"
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:40
@@ -8837,12 +8948,14 @@ msgstr "Step {step} of {total} · {label}"
 #: src/elements/image-generation.tsx:21
 #: src/elements/music-track.tsx:35
 #: src/elements/video-player.tsx:114
+#: src/stack/StackActivityPage.tsx:26
 #: src/stack/StackDownloads.tsx:34
 msgid "ui.Stop"
 msgstr "Stop"
 
 #. js-lingui-explicit-id
 #: src/elements/cover-tile.tsx:41
+#: src/stack/StackActivityPage.tsx:26
 #: src/stack/StackDownloads.tsx:34
 msgid "ui.Stop {name}"
 msgstr "Stop {name}"
@@ -9651,6 +9764,7 @@ msgid "ui.this clip"
 msgstr "this clip"
 
 #. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:89
 #: src/stack/StackCategorySheet.tsx:58
 msgid "ui.This computer"
 msgstr "This computer"
@@ -10025,6 +10139,7 @@ msgid "ui.try instead"
 msgstr "try instead"
 
 #. js-lingui-explicit-id
+#: src/stack/StackActivityPage.tsx:46
 #: src/stack/StackDownloads.tsx:40
 msgid "ui.Trying again"
 msgstr "Trying again"
@@ -10510,6 +10625,7 @@ msgstr "waiting"
 
 #. js-lingui-explicit-id
 #: src/schema/MediaStageNodeView.tsx:82
+#: src/stack/StackActivityPage.tsx:87
 msgid "ui.Waiting"
 msgstr "Waiting"
 

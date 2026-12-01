@@ -7,6 +7,7 @@ import type {
   StackChoicesAddModelRequest, StackChoicesAddModelResult, StackChoicesRecommendedResult, StackChoicesRemoveRequest, StackChoicesRemoveResult, StackChoicesUnused, StackChoicesView,
 } from "@maipai/spec/stack/ts/stack-choices";
 import type { StackFitSolver } from "@maipai/spec/stack/ts/stack-fit-solver";
+import type { StackActivity } from "@maipai/spec/stack/ts/stack-activity";
 
 export type { StackChoiceCategory, StackChoicesView };
 export type StackLevel = StackChoiceLevel;
@@ -388,7 +389,21 @@ export interface StackDownloadsClient {
   stop(id: string): Promise<void>;
 }
 
+/** What the Stack is doing now, for `StackActivityPage` (`GET /stack/v1/activity`). Pause, resume and cancel use the job routes. */
+export interface StackActivityClient {
+  /** `GET /stack/v1/activity`: running, waiting and recent work, engines and the computer, in one read. Starts nothing. */
+  read(): Promise<StackActivity>;
+  /** `POST /stack/v1/jobs/{id}/pause`. Only for items with `can_pause`. */
+  pause(id: string): Promise<void>;
+  /** `POST /stack/v1/jobs/{id}/resume`. */
+  resume(id: string): Promise<void>;
+  /** `DELETE /stack/v1/jobs/{id}`: stops the job, or takes a waiting one out of the line. */
+  cancel(id: string): Promise<void>;
+}
+
 export interface StackClient {
+  /** Optional: what is running and waiting, for `StackActivityPage`. Hosts without it draw no such screen. */
+  activity?: StackActivityClient;
   /** Optional: see, pause and stop downloads. */
   downloads?: StackDownloadsClient;
   /** Optional: disk use for `StackStoragePage`. Hosts without it draw no such screen. */

@@ -1,3 +1,7 @@
+## [ui-v0.5.879] - 2026-12-01
+
+- `StackActivityPage` (spec screen `activity`) with `useStackActivity`, `StackClient.activity` and fake data: what the Stack is running and has waiting, with percent, time left and the reason for each wait, engines in memory, the computer's memory and heat, recent work and a link to Health. Pause and Stop use the job routes; a host may pass `readOnly`. Needs spec `stack-activity` (spec-v0.1.527).
+
 ## [ui-v0.5.878] - 2026-12-01
 
 - `media_stage` waiting card: it spans the stage's full width (it was squeezed into a narrow column), the small-caps word is "Making now" or "Waiting", and the stage's phase and facts form the line.

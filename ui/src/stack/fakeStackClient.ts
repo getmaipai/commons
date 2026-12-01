@@ -3,6 +3,7 @@
 // and its percent climbs on every read, the recommended setup can be previewed and applied, unused models are removed with the Stack's own sentences, a
 // refusal is a `StackClientError` with a plain sentence and a code. Nothing here is the Stack: it proves the page, not the engine.
 import { StackClientError } from "./StackClient";
+import type { StackActivity } from "@maipai/spec/stack/ts/stack-activity";
 import type { StackDownload, StackDownloadsClient, StackStorageUsage } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackGatedDownload, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
@@ -21,6 +22,8 @@ export interface FakeStackOptions {
   latencyMs?: number;
   /** How many percent a download climbs on every `readChoices` (default 25). */
   downloadStep?: number;
+  /** What the fake says the Stack is doing (`activity.read`). Absent, the fake is idle. */
+  activity?: StackActivity;
   /** Downloads the fake lists (`downloads.list`). */
   downloads?: StackDownload[];
   /** Start from this view instead of the seed. */
@@ -30,6 +33,8 @@ export interface FakeStackOptions {
 export type FakeCall = { method: string; args: unknown[] };
 
 export interface FakeStackClient extends StackClient {
+  /** The activity the fake serves, for assertions and seeding; a cancel removes the item. */
+  readonly activityState: StackActivity;
   /** The downloads the fake lists, for assertions and seeding. */
   readonly downloadRows: StackDownload[];
   /** Every call the page made, in order. */
@@ -118,6 +123,14 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     async pause(id) { await gate("downloads.pause", [id]); const row = downloadRows.find((r) => r.id === id); if (row) { row.state = "paused"; row.bytesPerSecond = null; row.status = "paused"; } },
     async resume(id) { await gate("downloads.resume", [id]); const row = downloadRows.find((r) => r.id === id); if (row) { row.state = "running"; row.status = "downloading"; row.bytesPerSecond = 20_000_000; } },
     async stop(id) { await gate("downloads.stop", [id]); const at = downloadRows.findIndex((r) => r.id === id); if (at >= 0) downloadRows.splice(at, 1); },
+  };
+  const idleActivity: StackActivity = { sampled_at: "2026-12-01T19:00:00Z", health: "ok", running: [], queued: [], recent: [], engines: [], computer: { memory: { total_bytes: 64 * GB, free_bytes: 40 * GB, budget_bytes: 52 * GB, pressure: "normal" }, hottest_c: null }, needs_attention: 0 };
+  const activityState: StackActivity = clone(options.activity ?? idleActivity);
+  const activityApi = {
+    async read() { await gate("activity.read", []); return clone(activityState); },
+    async pause(id: string) { await gate("activity.pause", [id]); const item = activityState.running.find((r) => r.id === id); if (item) item.state = "paused"; },
+    async resume(id: string) { await gate("activity.resume", [id]); const item = activityState.running.find((r) => r.id === id); if (item) item.state = "running"; },
+    async cancel(id: string) { await gate("activity.cancel", [id]); for (const list of [activityState.running, activityState.queued]) { const at = list.findIndex((r) => r.id === id); if (at >= 0) list.splice(at, 1); } },
   };
   const emit = () => { for (const listener of listeners) listener(); };
   const gatedRows: StackGatedDownload[] = [];
@@ -313,6 +326,8 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
     egress: createFakeEgress(gate),
     connections: createFakeConnections(gate),
     downloads: downloadsApi,
+    activity: activityApi,
+    activityState,
     downloadRows,
     downloadToken: (() => {
       let saved = false;
