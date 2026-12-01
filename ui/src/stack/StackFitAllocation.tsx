@@ -70,7 +70,30 @@ function DeviceBar({ device, featureLabel }: { device: Device; featureLabel: (id
   );
 }
 
-export function StackFitAllocation({ fit, featureLabel, className }: { fit: StackFitView; featureLabel: (id: string) => string; className?: string }) {
+/** Where each feature runs, as words, read-only. A choice the person made carries "Set by you"; "Change" opens that feature's Location tab. */
+function WhereItRuns({ fit, plan, featureLabel, onChange }: { fit: StackFitView; plan: Plan; featureLabel: (id: string) => string; onChange?: (feature: string) => void }) {
+  const rows = (fit.run_on ?? []).filter((row) => fit.features.includes(row.feature));
+  if (rows.length === 0) return null;
+  return (
+    <ul className="flex flex-col gap-1 text-sm" aria-label={i18n._({ id: "ui.Where each feature runs", message: "Where each feature runs" })} data-testid="fit-where">
+      {rows.map((row) => {
+        const placement = plan.placements.find((p) => p.feature === row.feature);
+        const device = placement ? plan.devices.find((d) => d.id === placement.device_id) : undefined;
+        return (
+          <li key={row.feature} className="flex flex-wrap items-center gap-x-2" data-testid={`fit-where-${row.feature}`}>
+            <span className="font-medium">{featureLabel(row.feature)}</span>
+            <span className="text-muted-foreground">{device ? i18n._({ id: "ui.runs on {device}", message: "runs on {device}", values: { device: device.name } }) : i18n._({ id: "ui.is not running", message: "is not running" })}</span>
+            {row.value !== "auto" && <Pill tone="muted">{i18n._({ id: "ui.Set by you", message: "Set by you" })}</Pill>}
+            {onChange && <button type="button" onClick={() => onChange(row.feature)} aria-label={i18n._({ id: "ui.Change where {feature} runs", message: "Change where {feature} runs", values: { feature: featureLabel(row.feature) } })} className="min-h-9 rounded-md px-1 text-xs text-muted-foreground underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">{i18n._({ id: "ui.Change", message: "Change" })}</button>}
+            {row.unmet && <span className="basis-full text-muted-foreground" data-testid={`fit-where-unmet-${row.feature}`}>{row.unmet.reason}</span>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function StackFitAllocation({ fit, featureLabel, className, onChangeRunOn }: { fit: StackFitView; featureLabel: (id: string) => string; className?: string; onChangeRunOn?: (feature: string) => void }) {
   const [unplugged, setUnplugged] = useState(false);
   const hasExternal = fit.devices_seen.some((d) => d.volatile);
   const plan: Plan = unplugged && hasExternal ? fit.guaranteed : fit.full;
@@ -83,6 +106,7 @@ export function StackFitAllocation({ fit, featureLabel, className }: { fit: Stac
         {i18n._({ id: "ui.{free} free of {total} across {count, plural, one {# place} other {# places}}.", message: "{free} free of {total} across {count, plural, one {# place} other {# places}}.", values: { free: gb(Math.max(0, totals.free_bytes)), total: gb(totals.usable_bytes), count: plan.devices.length } })}
         {cards.length > 1 ? ` ${i18n._({ id: "ui.Memory is not shared between cards: each model sits on one card.", message: "Memory is not shared between cards: each model sits on one card." })}` : ""}
       </p>
+      <WhereItRuns fit={fit} plan={plan} featureLabel={featureLabel} onChange={onChangeRunOn} />
       <ul className="flex min-w-0 flex-col gap-4">{plan.devices.map((d) => <DeviceBar key={d.id} device={d} featureLabel={featureLabel} />)}</ul>
       {stops.length > 0 && <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Stops while unplugged: {features}.", message: "Stops while unplugged: {features}.", values: { features: stops.map((u) => featureLabel(u.feature)).join(", ") } })}</p>}
       {plan.shortfalls.length > 0 && <p role="alert" className="text-sm text-destructive">{plan.shortfalls.map((s) => s.reason).join(" ")}</p>}

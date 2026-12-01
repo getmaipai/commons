@@ -1,3 +1,7 @@
+## [spec-v0.1.523] - 2026-12-01
+
+- `stack-fit-solver`: optional `run_on` (each feature's Run on choice, what is offered, `unmet` and `acknowledged`) and `run_on` on each placement (`PUT /stack/v1/roles/{role}/run-on`).
+
 ## [spec-v0.1.522] - 2026-11-30
 
 - `stack/screens.json`: new screen `downloads` (Downloads, tab Models, kit `StackDownloadsPage`), after AI and models.

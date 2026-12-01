@@ -1,3 +1,7 @@
+## [ui-v0.5.863] - 2026-12-01
+
+- Run on: `StackRunOnSelect` and `StackRunOnSection` in the feature panel's Location tab choose which kind of device a feature runs on (Automatic, Internal GPU, External GPU, Processor), with a warning dialog when a critical feature is pinned to the external card. The Memory for AI card lists where each feature runs, read-only, with "Set by you" and a "Change" link that opens that feature's Location tab (`StackModelsPage` deep link). Optional `StackClient.setRunOn`; the choice hides when the host has none. `StackFitAllocation` takes `onChangeRunOn`; `fakeFit` takes the choices.
+
 ## [ui-v0.5.862] - 2026-12-01
 
 - A Download button on each feature card and at the top of the feature panel when the feature's model is not on disk (`StackDownloadButton`; `downloadTarget` picks the headline model, or the first-ranked one when none is chosen). It uses the same install call as the Models tab and tells the Downloads panel at once (`pokeDownloads`). Hidden when the feature is locked.

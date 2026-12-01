@@ -9,7 +9,7 @@ const click = (element: HTMLElement) => act(async () => { fireEvent.mouseDown(el
 
 async function openChat(withDrives = true, featureId = "chat") {
   const client = createFakeStackClient();
-  const pageClient = withDrives ? client : { ...client, drives: undefined };
+  const pageClient = withDrives ? client : { ...client, drives: undefined, setRunOn: undefined };
   render(<StackModelsPage client={pageClient} pollMs={0} />);
   await screen.findByText("Qwen3 8B");
   await click(within(screen.getByTestId(`feature-${featureId}`)).getByRole("button", { name: new RegExp(featureId === "music" ? "Music" : featureId === "pictures" ? "Pictures" : "Chat") }));

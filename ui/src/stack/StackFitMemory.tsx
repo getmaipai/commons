@@ -20,16 +20,16 @@ export function useFitPreview(state: StackChoicesState, features: string[], enab
   const [fit, setFit] = useState<StackFitView | null>(null);
   const latest = useRef(0);
   const key = features.join(",");
-  const { previewFit, hasFitPreview } = state;
+  const { previewFit, hasFitPreview, fitStamp } = state;
   useEffect(() => {
     if (!enabled || !hasFitPreview) return;
     const mine = ++latest.current;
     void previewFit(key ? key.split(",") : []).then((outcome) => { if (mine === latest.current && outcome.ok) setFit(outcome.value); });
-  }, [enabled, hasFitPreview, previewFit, key]);
+  }, [enabled, hasFitPreview, previewFit, key, fitStamp]);
   return hasFitPreview ? fit : null;
 }
 
-export function StackFitMemory({ state, view }: { state: StackChoicesState; view: StackChoicesView }) {
+export function StackFitMemory({ state, view, onChangeRunOn }: { state: StackChoicesState; view: StackChoicesView; onChangeRunOn?: (feature: string) => void }) {
   const features = useMemo(() => enabledFitFeatures(view), [view]);
   const fit = useFitPreview(state, features);
   const labels = (id: string): string => view.categories.find((c) => c.id === id)?.label ?? id;
@@ -37,7 +37,7 @@ export function StackFitMemory({ state, view }: { state: StackChoicesState; view
   return (
     <section aria-labelledby="fit-memory-heading" data-testid="fit-memory" className="flex min-w-0 flex-col gap-3 rounded-xl border bg-card p-4 sm:p-5">
       <h3 id="fit-memory-heading" className="text-base font-semibold">{i18n._({ id: "ui.Memory for AI", message: "Memory for AI" })}</h3>
-      {fit ? <StackFitAllocation fit={fit} featureLabel={labels} /> : <div aria-busy="true" className="flex flex-col gap-2"><Skeleton className="h-5 w-full rounded-full" /><Skeleton className="h-5 w-2/3 rounded-full" /></div>}
+      {fit ? <StackFitAllocation fit={fit} featureLabel={labels} onChangeRunOn={onChangeRunOn} /> : <div aria-busy="true" className="flex flex-col gap-2"><Skeleton className="h-5 w-full rounded-full" /><Skeleton className="h-5 w-2/3 rounded-full" /></div>}
     </section>
   );
 }

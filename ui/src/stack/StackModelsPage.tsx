@@ -168,6 +168,7 @@ export function StackModelsPage({ client, extraSections, lockedItems, onNavigate
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<StackChoiceCategory["id"] | null>(null);
   const [highlightId, setHighlightId] = useState<string | null>(null);
+  const [openTab, setOpenTab] = useState<string | null>(null);
   const [recommendedOpen, setRecommendedOpen] = useState(false);
   const [freeOpen, setFreeOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
@@ -247,10 +248,10 @@ export function StackModelsPage({ client, extraSections, lockedItems, onNavigate
         <>
           {/* One acceptance covers every model, so it leads the page; after it the choices are read again and their "licence needed" markers clear. */}
           {client.licences && <StackLicences client={client.licences} onAccepted={() => { void state.reload(); }} />}
-          <StackFitMemory state={state} view={view} />
+          <StackFitMemory state={state} view={view} onChangeRunOn={state.hasRunOn ? (feature) => { setHighlightId(null); setOpenTab("location"); setOpenId(feature as StackChoiceCategory["id"]); } : undefined} />
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-label={i18n._({ id: "ui.Features", message: "Features" })}>
             {state.categories.map((category) => (
-              <FeatureCard key={category.id} category={category} state={state} lock={lockFor(lockedItems, category.id)} onOpen={() => { setHighlightId(null); setOpenId(category.id); }} onNotice={setNotice} />
+              <FeatureCard key={category.id} category={category} state={state} lock={lockFor(lockedItems, category.id)} onOpen={() => { setHighlightId(null); setOpenTab(null); setOpenId(category.id); }} onNotice={setNotice} />
             ))}
           </ul>
           {client.drives && <StackDrives client={client.drives} locked={lockMove} pollMs={pollMs} />}
@@ -291,7 +292,7 @@ export function StackModelsPage({ client, extraSections, lockedItems, onNavigate
 
       {view && (
         <>
-          <StackCategorySheet category={open} state={state} labelOf={labelOf} locked={lockedItems} highlightId={highlightId} drives={client.drives} pollMs={pollMs} onClose={() => { setOpenId(null); setHighlightId(null); }} />
+          <StackCategorySheet category={open} state={state} labelOf={labelOf} locked={lockedItems} highlightId={highlightId} drives={client.drives} initialTab={openTab ?? undefined} pollMs={pollMs} onClose={() => { setOpenId(null); setHighlightId(null); setOpenTab(null); }} />
           <StackRecommendedSheet open={recommendedOpen} state={state} view={view} onClose={() => setRecommendedOpen(false)} />
           <StackFreeSpaceDialog open={freeOpen} state={state} view={view} onClose={() => setFreeOpen(false)} />
           <StackAddModelDialog open={addOpen} state={state} onClose={() => setAddOpen(false)} />

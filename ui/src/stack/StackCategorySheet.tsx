@@ -13,6 +13,7 @@ import { cn } from "@/kit/utils";
 import type { StackCategoryId, StackChoiceCategory, StackDrivesClient, StackLevel, StackProfileAssignment } from "./StackClient";
 import { ChoiceList } from "./StackChoiceList";
 import { StackFeatureLocation } from "./StackFeatureLocation";
+import { StackRunOnSection } from "./StackRunOn";
 import { LevelList } from "./StackLevelList";
 import { ModelList, OrderList } from "./StackModelList";
 import { IconChip, NoticeLine, Pill } from "./StackParts";
@@ -84,15 +85,15 @@ function ProfileBlock({ category, profile, labelOf, busy, lock, onChoose }: { ca
   );
 }
 
-export function StackCategorySheet({ category, state, labelOf, locked, highlightId, onClose, drives, pollMs }: {
-  category: StackChoiceCategory | null; state: StackChoicesState; labelOf: (id: string) => string; locked: Readonly<Record<string, string>> | undefined; highlightId: string | null; onClose: () => void; drives?: StackDrivesClient; pollMs?: number;
+export function StackCategorySheet({ category, state, labelOf, locked, highlightId, onClose, drives, initialTab, pollMs }: {
+  category: StackChoiceCategory | null; state: StackChoicesState; labelOf: (id: string) => string; locked: Readonly<Record<string, string>> | undefined; highlightId: string | null; onClose: () => void; drives?: StackDrivesClient; initialTab?: string; pollMs?: number;
 }) {
   const phone = useIsPhone();
   const [notice, setNotice] = useState<Notice | null>(null);
   const [more, setMore] = useState(false);
   const [tab, setTab] = useState("tiers");
   const id: StackCategoryId | null = category?.id ?? null;
-  useEffect(() => { setNotice(null); setMore(false); setTab("tiers"); }, [id]);
+  useEffect(() => { setNotice(null); setMore(false); setTab(initialTab ?? "tiers"); }, [id, initialTab]);
   const say = (outcome: Outcome<unknown>, ok: string) => setNotice(outcome.ok ? { kind: "ok", text: ok } : { kind: "error", text: outcome.message });
 
   return (
@@ -130,7 +131,7 @@ export function StackCategorySheet({ category, state, labelOf, locked, highlight
                 <TabsList aria-label={i18n._({ id: "ui.Feature settings", message: "Feature settings" })}>
                   <TabsTrigger value="tiers">{i18n._({ id: "ui.Tiers", message: "Tiers" })}</TabsTrigger>
                   <TabsTrigger value="models">{i18n._({ id: "ui.Models", message: "Models" })}</TabsTrigger>
-                  {drives && <TabsTrigger value="location">{i18n._({ id: "ui.Location", message: "Location" })}</TabsTrigger>}
+                  {(drives || state.hasRunOn) && <TabsTrigger value="location">{i18n._({ id: "ui.Location", message: "Location" })}</TabsTrigger>}
                 </TabsList>
                 <TabsContent value="tiers">
               <div className="flex flex-col gap-6 px-4 pb-6">
@@ -212,7 +213,7 @@ export function StackCategorySheet({ category, state, labelOf, locked, highlight
                 </section>
                 </div>
                 </TabsContent>
-                {drives && <TabsContent value="location"><div className="px-4 pb-6"><StackFeatureLocation featureId={category.id} client={drives} pollMs={pollMs} /></div></TabsContent>}
+                {(drives || state.hasRunOn) && <TabsContent value="location"><div className="flex flex-col gap-6 px-4 pb-6">{drives && <StackFeatureLocation featureId={category.id} client={drives} pollMs={pollMs} />}{state.hasRunOn && <StackRunOnSection featureId={category.id} state={state} />}</div></TabsContent>}
               </Tabs>
             </>
           );

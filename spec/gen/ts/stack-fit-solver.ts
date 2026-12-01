@@ -30,6 +30,13 @@ export const StackFitSolver = z
               device_id: z.string(),
               bytes: z.number().gte(0),
               state: z.enum(["resident", "onDemand"]),
+              /**What the person asked for under Run on; auto when nothing.*/
+              run_on: z
+                .string()
+                .describe(
+                  "What the person asked for under Run on; auto when nothing.",
+                )
+                .optional(),
             })
             .strict(),
         ),
@@ -122,6 +129,13 @@ export const StackFitSolver = z
               device_id: z.string(),
               bytes: z.number().gte(0),
               state: z.enum(["resident", "onDemand"]),
+              /**What the person asked for under Run on; auto when nothing.*/
+              run_on: z
+                .string()
+                .describe(
+                  "What the person asked for under Run on; auto when nothing.",
+                )
+                .optional(),
             })
             .strict(),
         ),
@@ -206,6 +220,62 @@ export const StackFitSolver = z
         })
         .strict(),
     ),
+    /**Each feature's Run on choice, the choices this computer offers, and why a choice could not be kept. Docs: stack/docs/plans/run-on-pin-2026-12-01.md.*/
+    run_on: z
+      .array(
+        z
+          .object({
+            feature: z.string(),
+            role: z.string(),
+            label: z.string(),
+            /**auto, internal, external, cpu, or device:<id> for one named card.*/
+            value: z
+              .string()
+              .describe(
+                "auto, internal, external, cpu, or device:<id> for one named card.",
+              ),
+            /**Automatic first.*/
+            options: z
+              .array(
+                z
+                  .object({
+                    /**auto, internal, external, cpu, or device:<id> for one named card.*/
+                    value: z
+                      .string()
+                      .describe(
+                        "auto, internal, external, cpu, or device:<id> for one named card.",
+                      ),
+                    label: z.string(),
+                  })
+                  .strict(),
+              )
+              .describe("Automatic first."),
+            /**Set when the choice could not be kept.*/
+            unmet: z
+              .union([
+                z.null(),
+                z
+                  .object({
+                    got_device_id: z.union([z.string(), z.null()]),
+                    reason: z.string(),
+                  })
+                  .strict(),
+              ])
+              .describe("Set when the choice could not be kept."),
+            acknowledged: z.boolean(),
+            /**A critical feature pinned external stops when the card is unplugged.*/
+            critical: z
+              .boolean()
+              .describe(
+                "A critical feature pinned external stops when the card is unplugged.",
+              ),
+          })
+          .strict(),
+      )
+      .describe(
+        "Each feature's Run on choice, the choices this computer offers, and why a choice could not be kept. Docs: stack/docs/plans/run-on-pin-2026-12-01.md.",
+      )
+      .optional(),
   })
   .strict()
   .describe(

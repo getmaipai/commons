@@ -6,7 +6,7 @@ import { StackClientError } from "./StackClient";
 import type { StackDownload, StackDownloadsClient, StackStorageUsage } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackCandidate, StackChoiceCategory, StackChoicesView, StackClient, StackGatedDownload, StackInstallStarted, StackLevel, StackOrderBody, StackOrderResult,
-  StackFitView, StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
+  StackFitView, StackRunOnResult, StackPickBody, StackPickResult, StackRecommendedResult, StackRemoveBody, StackRemoveResult, StackRemoved, StackUnused,
   StackBrowserDownload, StackBrowserInput, StackBrowserProfile, StackBrowserSession, StackBrowserStreamEvent, StackBrowserSuggestion, StackDrive, StackDriveFeature, StackDriveMove, StackLicence, StackLicences, StackSelfUpdate, StackHealthItem, StackCare, StackOsUpdates, StackLora, StackLoraHit, StackLoraJob, StackLoraSource,
 } from "./StackClient";
 import { seedChoicesView, seedUnused } from "./fakeStackData";
@@ -74,6 +74,7 @@ const said = (sentence: string): string => sentence;
 
 export function createFakeStackClient(options: FakeStackOptions = {}): FakeStackClient {
   const view: StackChoicesView = clone(options.view ?? seedChoicesView());
+  const runOn: Record<string, string> = {};
   let unused = seedUnused();
   const calls: FakeCall[] = [];
   const failures = new Map<string, StackClientError>();
@@ -443,7 +444,17 @@ export function createFakeStackClient(options: FakeStackOptions = {}): FakeStack
 
     async fitSolverPreview(body?: { features?: string[] }): Promise<StackFitView> {
       await gate("fit", [body?.features ?? null]);
-      return fakeFit(body?.features);
+      return fakeFit(body?.features, runOn);
+    },
+
+    async setRunOn(role: string, body: { run_on: string; acknowledge_unplug_risk?: boolean }): Promise<StackRunOnResult> {
+      await gate("runOn", [role, body.run_on]);
+      const feature = ({ chat: "chat", stt: "stt", tts: "voice", embed: "embeddings", image: "pictures" } as Record<string, string>)[role];
+      if (!feature) throw new StackClientError(`${role} is not a feature the fit solver places.`, "unknown_role");
+      if (["chat", "stt", "voice", "embeddings"].includes(feature) && body.run_on === "external" && !body.acknowledge_unplug_risk) throw new StackClientError("This feature would stop whenever the external GPU is unplugged. Accept that, or choose Automatic or Internal GPU.", "needs_acknowledgement");
+      if (body.run_on === "auto") delete runOn[feature]; else runOn[feature] = body.run_on;
+      const plan = fakeFit(undefined, runOn);
+      return { ok: true, run_on: body.run_on, unmet: plan.run_on?.find((row) => row.feature === feature)?.unmet ?? null, plan };
     },
 
     async recommended(dryRun: boolean): Promise<StackRecommendedResult> {

@@ -19,6 +19,9 @@ class Placement(BaseModel):
     device_id: str
     bytes: confloat(ge=0.0)
     state: Literal['resident', 'onDemand']
+    run_on: str | None = Field(
+        None, description='What the person asked for under Run on; auto when nothing.'
+    )
 
 
 class UnavailableItem(BaseModel):
@@ -141,6 +144,51 @@ class DevicesSeenItem(BaseModel):
     volatile: bool
 
 
+class Option(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    value: str = Field(
+        ...,
+        description='auto, internal, external, cpu, or device:<id> for one named card.',
+    )
+    label: str
+
+
+class Unmet(BaseModel):
+    """
+    Set when the choice could not be kept.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    got_device_id: str | None
+    reason: str
+
+
+class RunOnItem(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    feature: str
+    role: str
+    label: str
+    value: str = Field(
+        ...,
+        description='auto, internal, external, cpu, or device:<id> for one named card.',
+    )
+    options: list[Option] = Field(..., description='Automatic first.')
+    unmet: Unmet | None = Field(
+        ..., description='Set when the choice could not be kept.'
+    )
+    acknowledged: bool
+    critical: bool = Field(
+        ...,
+        description='A critical feature pinned external stops when the card is unplugged.',
+    )
+
+
 class Model(BaseModel):
     """
     Response of POST /stack/v1/fit-solver/preview: what runs where for the ticked features, with every external card attached (full) and with them removed (guaranteed). Docs: stack/docs/plans/fit-solver-2026-11-30.md.
@@ -156,3 +204,7 @@ class Model(BaseModel):
     full: Full = Field(..., description='What runs with everything plugged in.')
     reasons: list[str]
     devices_seen: list[DevicesSeenItem]
+    run_on: list[RunOnItem] | None = Field(
+        None,
+        description="Each feature's Run on choice, the choices this computer offers, and why a choice could not be kept. Docs: stack/docs/plans/run-on-pin-2026-12-01.md.",
+    )

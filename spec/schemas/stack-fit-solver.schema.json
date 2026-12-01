@@ -75,6 +75,10 @@
                   "resident",
                   "onDemand"
                 ]
+              },
+              "run_on": {
+                "type": "string",
+                "description": "What the person asked for under Run on; auto when nothing."
               }
             }
           }
@@ -302,6 +306,10 @@
                   "resident",
                   "onDemand"
                 ]
+              },
+              "run_on": {
+                "type": "string",
+                "description": "What the person asked for under Run on; auto when nothing."
               }
             }
           }
@@ -502,6 +510,94 @@
           },
           "volatile": {
             "type": "boolean"
+          }
+        }
+      }
+    },
+    "run_on": {
+      "type": "array",
+      "description": "Each feature's Run on choice, the choices this computer offers, and why a choice could not be kept. Docs: stack/docs/plans/run-on-pin-2026-12-01.md.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "feature",
+          "role",
+          "label",
+          "value",
+          "options",
+          "unmet",
+          "acknowledged",
+          "critical"
+        ],
+        "properties": {
+          "feature": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string",
+            "description": "auto, internal, external, cpu, or device:<id> for one named card."
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "label"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "auto, internal, external, cpu, or device:<id> for one named card."
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Automatic first."
+          },
+          "unmet": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "got_device_id",
+                  "reason"
+                ],
+                "properties": {
+                  "got_device_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                }
+              }
+            ],
+            "description": "Set when the choice could not be kept."
+          },
+          "acknowledged": {
+            "type": "boolean"
+          },
+          "critical": {
+            "type": "boolean",
+            "description": "A critical feature pinned external stops when the card is unplugged."
           }
         }
       }

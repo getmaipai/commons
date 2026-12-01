@@ -26,6 +26,10 @@ export type StackAddModelBody = StackChoicesAddModelRequest;
 export type StackAddModelResult = StackChoicesAddModelResult;
 export type StackOptions = StackChoiceOptions;
 export type StackFitView = StackFitSolver;
+/** One feature's "Run on" state, as the fit solver preview lists it. */
+export type StackRunOn = NonNullable<StackFitSolver["run_on"]>[number];
+/** `PUT /stack/v1/roles/{role}/run-on` answer: the choice stored, why it is not met right now (null when it is), and the fresh preview. */
+export interface StackRunOnResult { ok: true; run_on: string; unmet: StackRunOn["unmet"]; plan: StackFitView }
 
 /** What a host adapter throws: the Stack's own plain sentence (`message`) and its stable code (`unknown_model`, `does_not_fit`, ...). The page shows `message` as it is. */
 export class StackClientError extends Error {
@@ -427,6 +431,8 @@ export interface StackClient {
   recommended(dryRun: boolean): Promise<StackRecommendedResult>;
   /** `POST /stack/v1/fit-solver/preview`: where each ticked feature would run and how full each device is; nothing is changed. Optional so an older host keeps working; the memory bars show only when it is there. */
   fitSolverPreview?(body?: { features?: string[]; pins?: Record<string, string> }): Promise<StackFitView>;
+  /** `PUT /stack/v1/roles/{role}/run-on`: which kind of device a feature must use (auto, internal, external, cpu). A critical feature pinned external needs `acknowledge_unplug_risk: true`; the Stack refuses it otherwise. Optional so an older host keeps working; the Run on choice shows only when it is there. */
+  setRunOn?(role: string, body: { run_on: string; acknowledge_unplug_risk?: boolean }): Promise<StackRunOnResult>;
   /** `POST /stack/v1/parts/{id}/install`. Progress shows as `percent` on the candidate in `readChoices`. */
   installModel(id: string): Promise<StackInstallStarted>;
   /** `DELETE /stack/v1/parts/{id}`. */

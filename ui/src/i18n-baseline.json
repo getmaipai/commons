@@ -106,7 +106,7 @@
   "stack/fakeConnections.ts": 8,
   "stack/fakeStackClient.ts": 10,
   "stack/fakeStackData.ts": 11,
-  "stack/fakeStackFit.ts": 5,
+  "stack/fakeStackFit.ts": 9,
   "status.ts": 10,
   "ui/BadgeVariantsShowcase.tsx": 4,
   "ui/ButtonVariantsShowcase.tsx": 3,

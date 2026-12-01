@@ -8,7 +8,7 @@ import { createQueryClient } from "@/kit/queryClient";
 import { StackClientError, sentenceOf } from "./StackClient";
 import type {
   StackAddModelBody, StackAddModelResult, StackCategoryId, StackChoiceCategory, StackClient, StackInstallStarted, StackLevel, StackOrderResult, StackPickBody, StackPickResult,
-  StackFitView, StackRecommendedResult, StackRemoveResult, StackRemoved, StackUnused,
+  StackFitView, StackRecommendedResult, StackRunOnResult, StackRemoveResult, StackRemoved, StackUnused,
 } from "./StackClient";
 import { anyInstalling, movePriority } from "./stackLogic";
 import { failedToRead, failedToSave } from "./stackWords";
@@ -48,6 +48,8 @@ export function useStackChoices(client: StackClient, options: UseStackChoicesOpt
   );
   useEffect(() => client.subscribe?.(() => { void queryClient.invalidateQueries({ queryKey: STACK_CHOICES_KEY }); }), [client, queryClient]);
 
+  // Bumped when a Run on choice is stored, so the Memory for AI card asks the solver again.
+  const [fitStamp, setFitStamp] = useState(0);
   const [busy, setBusy] = useState<ReadonlySet<string>>(() => new Set());
   const view = query.data;
   // The actions read the latest view through a ref, so their identity stays put while the view refreshes (a sheet that runs one in an effect must not re-run it on every poll).
@@ -85,6 +87,8 @@ export function useStackChoices(client: StackClient, options: UseStackChoicesOpt
     previewRecommended: () => track<StackRecommendedResult>("recommended:preview", () => client.recommended(true), failedToSave(), false),
     hasFitPreview: typeof client.fitSolverPreview === "function",
     previewFit: (features?: string[]) => track<StackFitView>("fit:preview", () => client.fitSolverPreview!(features ? { features } : undefined), failedToRead(), false),
+    hasRunOn: typeof client.setRunOn === "function",
+    setRunOn: (role: string, body: { run_on: string; acknowledge_unplug_risk?: boolean }) => track<StackRunOnResult>(`runon:${role}`, async () => { const result = await client.setRunOn!(role, body); setFitStamp((n) => n + 1); return result; }, failedToSave(), false),
     applyRecommended: () => track<StackRecommendedResult>("recommended", () => client.recommended(false), failedToSave()),
     install: (id: string) => track<StackInstallStarted>(`install:${id}`, () => client.installModel(id), failedToSave()),
     uninstall: (id: string) => track<StackRemoved>(`uninstall:${id}`, () => client.removeModel(id), failedToSave()),
@@ -103,6 +107,7 @@ export function useStackChoices(client: StackClient, options: UseStackChoicesOpt
     error: query.isError ? sentenceOf(query.error, failedToRead()) : null,
     fetching: query.isFetching,
     busy,
+    fitStamp,
     reload,
     ...actions,
   };
