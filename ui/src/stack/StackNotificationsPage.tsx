@@ -43,17 +43,20 @@ const stateOf = (n: StackNotifierRecord): { word: string; tone: Tone } => {
 };
 const when = (iso: string | null | undefined): string => { if (!iso) return ""; try { return new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" } as Intl.DateTimeFormatOptions); } catch { return iso; } };
 
-const FIELDS: Record<AddKind, { config: Array<{ key: string; label: string }>; secret?: string }> = {
-  telegram: { config: [{ key: "chat_id", label: "Chat id" }], secret: "Bot token" },
-  ntfy: { config: [{ key: "server", label: "Server address" }, { key: "topic", label: "Topic" }], secret: "Access token (optional)" },
-  webhook: { config: [{ key: "url", label: "Address" }], secret: "Signing secret (optional)" },
+const fieldsOf = (kind: AddKind): { config: Array<{ key: string; label: string }>; secret?: string } => {
+  switch (kind) {
+    case "telegram": return { config: [{ key: "chat_id", label: i18n._({ id: "ui.Chat id", message: "Chat id" }) }], secret: i18n._({ id: "ui.Bot token", message: "Bot token" }) };
+    case "ntfy": return { config: [{ key: "server", label: i18n._({ id: "ui.Server address", message: "Server address" }) }, { key: "topic", label: i18n._({ id: "ui.Topic", message: "Topic" }) }], secret: i18n._({ id: "ui.Access token (optional)", message: "Access token (optional)" }) };
+    default: return { config: [{ key: "url", label: i18n._({ id: "ui.Address", message: "Address" }) }], secret: i18n._({ id: "ui.Signing secret (optional)", message: "Signing secret (optional)" }) };
+  }
 };
+const ADD_KINDS: AddKind[] = ["telegram", "ntfy", "webhook"];
 
 function AddDialog({ open, notifications, onClose, onAdded }: { open: boolean; notifications: StackNotificationsClient; onClose: () => void; onAdded: () => void }) {
   const [kind, setKind] = useState<AddKind>("telegram"); const [name, setName] = useState(""); const [values, setValues] = useState<Record<string, string>>({}); const [secret, setSecret] = useState("");
   const [error, setError] = useState(""); const [busy, setBusy] = useState(false);
   useEffect(() => { if (open) { setKind("telegram"); setName(""); setValues({}); setSecret(""); setError(""); } }, [open]);
-  const fields = FIELDS[kind];
+  const fields = fieldsOf(kind);
   async function save() {
     setBusy(true); setError("");
     try { await notifications.add({ kind, name: name.trim(), config: Object.fromEntries(fields.config.map((f) => [f.key, (values[f.key] ?? "").trim()])), ...(secret.trim() ? { secret: secret.trim() } : {}) }); onAdded(); }
@@ -68,7 +71,7 @@ function AddDialog({ open, notifications, onClose, onAdded }: { open: boolean; n
       </DialogHeader>
       <div className="grid min-w-0 gap-3">
         <div className="flex flex-wrap gap-2" role="group" aria-label={i18n._({ id: "ui.Kind of channel", message: "Kind of channel" })}>
-          {(Object.keys(FIELDS) as AddKind[]).map((k) => <Button key={k} size="sm" variant={kind === k ? "default" : "outline"} aria-pressed={kind === k} onClick={() => { setKind(k); setValues({}); setSecret(""); }}>{kindWord(k)}</Button>)}
+          {ADD_KINDS.map((k) => <Button key={k} size="sm" variant={kind === k ? "default" : "outline"} aria-pressed={kind === k} onClick={() => { setKind(k); setValues({}); setSecret(""); }}>{kindWord(k)}</Button>)}
         </div>
         <div className="grid gap-1.5"><Label htmlFor="ntf-name">{i18n._({ id: "ui.Name", message: "Name" })}</Label><Input id="ntf-name" value={name} onChange={(e) => setName(e.target.value)} /></div>
         {fields.config.map((f) => <div key={f.key} className="grid gap-1.5"><Label htmlFor={`ntf-${f.key}`}>{f.label}</Label><Input id={`ntf-${f.key}`} value={values[f.key] ?? ""} onChange={(e) => setValues({ ...values, [f.key]: e.target.value })} /></div>)}

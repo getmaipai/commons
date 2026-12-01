@@ -1,4 +1,4 @@
-## [ui-v0.5.881] - 2026-12-02
+## [ui-v0.5.882] - 2026-12-02
 
 - `StackNotificationsPage` (spec screen `notifications`) with `StackClient.notifications` and fake data: channels (add, test, pause, remove), the event switches and the sent log; `mode: "home"` hides the Sent tab and the bell inbox (NOTIFY-01)
 

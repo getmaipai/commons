@@ -995,6 +995,11 @@ msgid "ui.Access token"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:49
+msgid "ui.Access token (optional)"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/settings/SettingsShellShowcase.tsx:25
 msgid "ui.Account"
 msgstr ""
@@ -1062,8 +1067,8 @@ msgid "ui.Add {style}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:66
-#: src/stack/StackNotificationsPage.tsx:146
+#: src/stack/StackNotificationsPage.tsx:69
+#: src/stack/StackNotificationsPage.tsx:149
 msgid "ui.Add a channel"
 msgstr ""
 
@@ -1153,7 +1158,7 @@ msgid "ui.Add Attachment"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:80
+#: src/stack/StackNotificationsPage.tsx:83
 msgid "ui.Add channel"
 msgstr ""
 
@@ -1246,6 +1251,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:460
 #: src/stack/StackConnectionsPage.tsx:70
+#: src/stack/StackNotificationsPage.tsx:50
 msgid "ui.Address"
 msgstr ""
 
@@ -1711,8 +1717,8 @@ msgid "ui.Being added now."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:133
-#: src/stack/StackNotificationsPage.tsx:134
+#: src/stack/StackNotificationsPage.tsx:136
+#: src/stack/StackNotificationsPage.tsx:137
 msgid "ui.Bell inbox"
 msgstr ""
 
@@ -1762,6 +1768,11 @@ msgstr ""
 #: src/elements/tier-segment.tsx:184
 #: src/stack/stackWords.ts:12
 msgid "ui.Boost"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:48
+msgid "ui.Bot token"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1879,8 +1890,8 @@ msgstr ""
 #: src/stack/StackMoveDialog.tsx:57
 #: src/stack/StackNetworkRoutes.tsx:69
 #: src/stack/StackNetworkRoutes.tsx:84
-#: src/stack/StackNotificationsPage.tsx:79
-#: src/stack/StackNotificationsPage.tsx:176
+#: src/stack/StackNotificationsPage.tsx:82
+#: src/stack/StackNotificationsPage.tsx:179
 #: src/stack/StackOsUpdatesPage.tsx:107
 #: src/stack/StackSelfUpdate.tsx:90
 msgid "ui.Cancel"
@@ -2035,14 +2046,14 @@ msgid "ui.Changing…"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:172
+#: src/stack/StackNotificationsPage.tsx:175
 msgid "ui.Channel added. Press Test to check it."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:125
-#: src/stack/StackNotificationsPage.tsx:145
+#: src/stack/StackNotificationsPage.tsx:128
 #: src/stack/StackNotificationsPage.tsx:148
+#: src/stack/StackNotificationsPage.tsx:151
 msgid "ui.Channels"
 msgstr ""
 
@@ -2066,6 +2077,16 @@ msgstr ""
 #: src/settings/SettingsShowcase.tsx:73
 #: src/stack/activityWords.ts:38
 msgid "ui.Chat"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/fakeNotifications.ts:29
+msgid "ui.Chat engine down"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:48
+msgid "ui.Chat id"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2147,7 +2168,7 @@ msgid "ui.Choose what happens"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:157
+#: src/stack/StackNotificationsPage.tsx:160
 msgid "ui.Choose which events reach your channels."
 msgstr ""
 
@@ -3533,9 +3554,9 @@ msgid "ui.estimated"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:125
-#: src/stack/StackNotificationsPage.tsx:157
-#: src/stack/StackNotificationsPage.tsx:158
+#: src/stack/StackNotificationsPage.tsx:128
+#: src/stack/StackNotificationsPage.tsx:160
+#: src/stack/StackNotificationsPage.tsx:161
 msgid "ui.Events"
 msgstr ""
 
@@ -4586,7 +4607,7 @@ msgid "ui.Key points"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:70
+#: src/stack/StackNotificationsPage.tsx:73
 msgid "ui.Kind of channel"
 msgstr ""
 
@@ -4650,7 +4671,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:86
-#: src/stack/StackNotificationsPage.tsx:88
+#: src/stack/StackNotificationsPage.tsx:91
 msgid "ui.Last used {date}"
 msgstr ""
 
@@ -5105,12 +5126,12 @@ msgid "ui.Making your video"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:137
+#: src/stack/StackNotificationsPage.tsx:140
 msgid "ui.Mark as read"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:137
+#: src/stack/StackNotificationsPage.tsx:140
 msgid "ui.Marked as read."
 msgstr ""
 
@@ -5594,7 +5615,7 @@ msgstr ""
 #: src/stack/StackLoraAdd.tsx:55
 #: src/stack/StackLoraDialogs.tsx:46
 #: src/stack/StackNetworkRoutes.tsx:55
-#: src/stack/StackNotificationsPage.tsx:73
+#: src/stack/StackNotificationsPage.tsx:76
 msgid "ui.Name"
 msgstr ""
 
@@ -6168,7 +6189,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:86
-#: src/stack/StackNotificationsPage.tsx:88
+#: src/stack/StackNotificationsPage.tsx:91
 msgid "ui.Not used yet"
 msgstr ""
 
@@ -6209,7 +6230,7 @@ msgid "ui.Nothing found. Try another word."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:165
+#: src/stack/StackNotificationsPage.tsx:168
 msgid "ui.Nothing has been sent yet."
 msgstr ""
 
@@ -6263,7 +6284,7 @@ msgid "ui.Nothing is stored yet. {capacity} is available."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:67
+#: src/stack/StackNotificationsPage.tsx:70
 msgid "ui.Nothing leaves this computer until you add a channel. The Stack sends the message text and nothing else."
 msgstr ""
 
@@ -6323,7 +6344,7 @@ msgid "ui.Nothing would change. Your setup already matches the recommendation."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:140
+#: src/stack/StackNotificationsPage.tsx:143
 msgid "ui.Notification sections"
 msgstr ""
 
@@ -6804,7 +6825,7 @@ msgstr ""
 #: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackDownloads.tsx:33
 #: src/stack/StackNetworkRoutes.tsx:167
-#: src/stack/StackNotificationsPage.tsx:151
+#: src/stack/StackNotificationsPage.tsx:154
 msgid "ui.Pause"
 msgstr ""
 
@@ -6841,7 +6862,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:112
-#: src/stack/StackNotificationsPage.tsx:151
+#: src/stack/StackNotificationsPage.tsx:154
 msgid "ui.Paused {name}."
 msgstr ""
 
@@ -7630,8 +7651,8 @@ msgstr ""
 #: src/stack/StackModelList.tsx:70
 #: src/stack/StackModelList.tsx:93
 #: src/stack/StackNetworkRoutes.tsx:100
-#: src/stack/StackNotificationsPage.tsx:152
-#: src/stack/StackNotificationsPage.tsx:176
+#: src/stack/StackNotificationsPage.tsx:155
+#: src/stack/StackNotificationsPage.tsx:179
 msgid "ui.Remove"
 msgstr ""
 
@@ -7687,7 +7708,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:143
-#: src/stack/StackNotificationsPage.tsx:175
+#: src/stack/StackNotificationsPage.tsx:178
 msgid "ui.Remove {name}?"
 msgstr ""
 
@@ -7787,7 +7808,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:144
-#: src/stack/StackNotificationsPage.tsx:176
+#: src/stack/StackNotificationsPage.tsx:179
 msgid "ui.Removed {name}."
 msgstr ""
 
@@ -7962,7 +7983,7 @@ msgstr ""
 #: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackDownloads.tsx:32
 #: src/stack/StackNetworkRoutes.tsx:167
-#: src/stack/StackNotificationsPage.tsx:151
+#: src/stack/StackNotificationsPage.tsx:154
 msgid "ui.Resume"
 msgstr ""
 
@@ -7975,7 +7996,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:112
-#: src/stack/StackNotificationsPage.tsx:151
+#: src/stack/StackNotificationsPage.tsx:154
 msgid "ui.Resumed {name}."
 msgstr ""
 
@@ -8224,7 +8245,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/settings/SettingsRenderer.tsx:278
-#: src/stack/StackNotificationsPage.tsx:160
+#: src/stack/StackNotificationsPage.tsx:163
 msgid "ui.Saved."
 msgstr ""
 
@@ -8233,7 +8254,7 @@ msgstr ""
 #: src/elements/ProposalCardShowcase.tsx:64
 #: src/stack/StackConnectionsPage.tsx:75
 #: src/stack/StackNetworkRoutes.tsx:70
-#: src/stack/StackNotificationsPage.tsx:80
+#: src/stack/StackNotificationsPage.tsx:83
 msgid "ui.Saving"
 msgstr ""
 
@@ -8412,7 +8433,7 @@ msgid "ui.Seconds"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:89
+#: src/stack/StackNotificationsPage.tsx:92
 msgid "ui.Secret set"
 msgstr ""
 
@@ -8544,13 +8565,13 @@ msgid "ui.sends when this finishes"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:125
-#: src/stack/StackNotificationsPage.tsx:164
+#: src/stack/StackNotificationsPage.tsx:128
+#: src/stack/StackNotificationsPage.tsx:167
 msgid "ui.Sent"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:166
+#: src/stack/StackNotificationsPage.tsx:169
 msgid "ui.Sent messages"
 msgstr ""
 
@@ -8567,6 +8588,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/primitives/ReadingSettings.tsx:58
 msgid "ui.Serif"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:49
+msgid "ui.Server address"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -8832,6 +8858,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:602
 msgid "ui.Sign in yourself, then let the assistant use the page. It never sees your password."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:50
+msgid "ui.Signing secret (optional)"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -9446,7 +9477,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:131
 #: src/stack/StackNetworkRoutes.tsx:166
-#: src/stack/StackNotificationsPage.tsx:150
+#: src/stack/StackNotificationsPage.tsx:153
 msgid "ui.Test"
 msgstr ""
 
@@ -9758,7 +9789,7 @@ msgid "ui.The new version could not be saved. Try again."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:119
+#: src/stack/StackNotificationsPage.tsx:122
 msgid "ui.The notifications could not be read. Reload the page."
 msgstr ""
 
@@ -9878,7 +9909,7 @@ msgid "ui.The Stack restarts for about a minute. Your models and settings are no
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:175
+#: src/stack/StackNotificationsPage.tsx:178
 msgid "ui.The Stack stops sending to it and forgets its secret."
 msgstr ""
 
@@ -10114,7 +10145,7 @@ msgid "ui.This Stack does not manage styles yet. Update the Stack to use this pa
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:120
+#: src/stack/StackNotificationsPage.tsx:123
 msgid "ui.This Stack does not offer notifications yet."
 msgstr ""
 
@@ -10261,6 +10292,11 @@ msgstr ""
 #: src/primitives/StoryFeed.tsx:247
 #: src/primitives/StoryFeed.tsx:248
 msgid "ui.Top Stories"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/stack/StackNotificationsPage.tsx:49
+msgid "ui.Topic"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -11030,7 +11066,7 @@ msgid "ui.What the cover should look like."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:164
+#: src/stack/StackNotificationsPage.tsx:167
 msgid "ui.What the Stack sent in the last 30 days. The message text is not kept."
 msgstr ""
 
@@ -11072,7 +11108,7 @@ msgid "ui.Where the reference library lives."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/stack/StackNotificationsPage.tsx:145
+#: src/stack/StackNotificationsPage.tsx:148
 msgid "ui.Where the Stack tells you when something needs you. A channel stays off until you add it."
 msgstr ""
 

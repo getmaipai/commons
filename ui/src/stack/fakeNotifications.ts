@@ -1,5 +1,6 @@
 // NOTIFY-01. The in-memory notifiers, event switches, sent log and bell inbox behind `createFakeStackClient`. It keeps the refusals the page depends on
 // (a duplicate name, a missing secret for Telegram, the bell cannot be paused or removed) and says its sentences like the Stack does.
+import { i18n } from "@/kit/i18n";
 import { StackClientError } from "./StackClient";
 import type { StackNotificationEvent, StackNotificationInboxRow, StackNotificationLogRow, StackNotificationsClient, StackNotifierRecord } from "./StackClient";
 
@@ -25,7 +26,7 @@ export function createFakeNotifications(gate: Gate): FakeNotifications {
     { id: "network.route-down", group: "network", level: "time_sensitive", template: "The route {name} is down.", default_on: true, enabled: true },
   ];
   const log: StackNotificationLogRow[] = [{ id: "nlg_aaaa01", at: "2026-12-01T09:30:00Z", entry_id: "engine.down", key: "chat", notifier: "Admin bell", result: "sent", attempts: 1, error_code: null }];
-  const inbox: StackNotificationInboxRow[] = [{ id: "nin_aaaa01", at: "2026-12-01T09:30:00Z", entry_id: "engine.down", key: "chat", level: "immediate", title: "Chat engine down", text: "The chat engine stopped and could not be restarted.", read: false, resolved: false }];
+  const inbox: StackNotificationInboxRow[] = [{ id: "nin_aaaa01", at: "2026-12-01T09:30:00Z", entry_id: "engine.down", key: "chat", level: "immediate", title: i18n._({ id: "ui.Chat engine down", message: "Chat engine down" }), text: "The chat engine stopped and could not be restarted.", read: false, resolved: false }];
   const find = (id: string) => { const n = notifiers.find((x) => x.id === id); if (!n) throw refuse("No channel has that id, so nothing was changed. Reload the page.", "unknown_notifier"); return n; };
   const notBell = (n: StackNotifierRecord) => { if (n.kind === "bell") throw refuse("The bell is always on. It cannot be paused or removed.", "bell_fixed"); return n; };
   return {
