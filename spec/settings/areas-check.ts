@@ -153,7 +153,7 @@ export function checkAreas(file: AreasFile, registry: RegistryKey[]): string[] {
       if (s.scope === "household" && (!s.min_role || rank(s.min_role) > rank("admin"))) errors.push(`${where}: household section must have min_role admin or narrower`);
       const validTabIds = new Set((s.tabs ?? []).map((tab) => tab.id));
       if (s.tabs?.length && (s.view || s.lead_view || s.trail_view)) errors.push(`${where}: a section with tabs cannot also have section-level views`);
-      if (s.tabs && (s.tabs.length < 1 || s.tabs.length > 5)) errors.push(`${where}: tabs must contain 1 to 5 entries`);
+      if (s.tabs && (s.tabs.length < 1 || s.tabs.length > 6)) errors.push(`${where}: tabs must contain 1 to 6 entries`);
       if (new Set(validTabIds).size !== (s.tabs?.length ?? 0)) errors.push(`${where}: tab ids must be unique`);
       if (s.view_tab && !validTabIds.has(s.view_tab)) errors.push(`${where}: view_tab "${s.view_tab}" is not a tab id of the section`);
       if (s.detail) {

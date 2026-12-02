@@ -167,6 +167,7 @@ export const SettingsArea = z
                         "home.engine_admin",
                         "stack.general",
                         "stack.monitor",
+                        "stack.engines",
                         "stack.maintain",
                         "home.devices_admin",
                         "home.routing_stats",
@@ -344,6 +345,7 @@ export const SettingsArea = z
                 "home.engine_admin",
                 "stack.general",
                 "stack.monitor",
+                "stack.engines",
                 "stack.maintain",
                 "home.devices_admin",
                 "home.routing_stats",
@@ -376,6 +378,7 @@ export const SettingsArea = z
                 "home.engine_admin",
                 "stack.general",
                 "stack.monitor",
+                "stack.engines",
                 "stack.maintain",
                 "home.devices_admin",
                 "home.routing_stats",
@@ -408,6 +411,7 @@ export const SettingsArea = z
                 "home.engine_admin",
                 "stack.general",
                 "stack.monitor",
+                "stack.engines",
                 "stack.maintain",
                 "home.devices_admin",
                 "home.routing_stats",
@@ -489,6 +493,7 @@ export const SettingsArea = z
                         "home.engine_admin",
                         "stack.general",
                         "stack.monitor",
+                        "stack.engines",
                         "stack.maintain",
                         "home.devices_admin",
                         "home.routing_stats",
@@ -543,7 +548,7 @@ export const SettingsArea = z
                   ),
               )
               .min(1)
-              .max(5)
+              .max(6)
               .describe(
                 "Subtopics in declaration order; the shell persists the open tab in ?tab=.",
               )
@@ -572,6 +577,7 @@ export const SettingsArea = z
                     "home.engine_admin",
                     "stack.general",
                     "stack.monitor",
+                    "stack.engines",
                     "stack.maintain",
                     "home.devices_admin",
                     "home.routing_stats",
@@ -611,6 +617,7 @@ export const SettingsArea = z
                             "home.engine_admin",
                             "stack.general",
                             "stack.monitor",
+                            "stack.engines",
                             "stack.maintain",
                             "home.devices_admin",
                             "home.routing_stats",

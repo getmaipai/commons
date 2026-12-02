@@ -35,7 +35,7 @@ describe("single Settings area",()=>{
   expect(page(file,"voice").tabs?.find(t=>t.id==="robot")).toMatchObject({bands:["adult"],needs:["robot.paired","robots.enabled"]});
   expect(page(file,"chat").tabs?.find(t=>t.id==="skills")?.bands).toEqual(["teen","adult"]);
   expect(page(file,"apps").detail).toMatchObject({param:"id",view:"home.devices_admin",tabs:[{id:"overview"},{id:"behaviour"},{id:"access"}]});
-  expect(page(file,"stack").tabs?.map(t=>t.id)).toEqual(["general","models","styles","monitor","maintain"]);
+  expect(page(file,"stack").tabs?.map(t=>t.id)).toEqual(["general","models","engines","styles","monitor","maintain"]);
  });
  test("every old origin/main and intermediate route maps once to an existing target",()=>{
   if(!existsSync("/tmp/areas-pre.json"))return; // one-off migration fixture, absent on a clean machine

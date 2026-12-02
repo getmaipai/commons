@@ -139,6 +139,7 @@
         "home.engine_admin",
         "stack.general",
         "stack.monitor",
+        "stack.engines",
         "stack.maintain",
         "home.devices_admin",
         "home.routing_stats",
@@ -550,7 +551,7 @@
         "tabs": {
           "type": "array",
           "minItems": 1,
-          "maxItems": 5,
+          "maxItems": 6,
           "items": {
             "$ref": "#/$defs/tab"
           },

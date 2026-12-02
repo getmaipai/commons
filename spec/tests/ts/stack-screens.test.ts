@@ -35,8 +35,8 @@ describe("stack screens", () => {
     const tabs = stack.tabs.map((t) => t.id);
     for (const s of file.screens) expect(tabs, `screen ${s.id} has tab ${s.tab}`).toContain(s.tab);
   });
-  test("the Stack section has General plus four tabs, admin only, and General has no Stack twin", () => {
-    expect(stack.tabs.map((t) => t.id)).toEqual(["general", "models", "styles", "monitor", "maintain"]);
+  test("the Stack section has General plus five tabs, admin only, and General has no Stack twin", () => {
+    expect(stack.tabs.map((t) => t.id)).toEqual(["general", "models", "engines", "styles", "monitor", "maintain"]);
     expect(stack.min_role).toBe("admin");
     expect(file.screens.some((s) => s.tab === "general")).toBe(false);
   });

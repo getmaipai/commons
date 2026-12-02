@@ -715,7 +715,7 @@
               "label": "Engines",
               "group": "household.ai_runtime",
               "scope": "household",
-              "tab": "maintain"
+              "tab": "engines"
             },
             {
               "label": "Styles",
@@ -781,6 +781,12 @@
               "id": "models",
               "label": "Models",
               "view": "home.engine_admin"
+            },
+            {
+              "id": "engines",
+              "label": "Engines",
+              "view": "stack.engines",
+              "min_role": "admin"
             },
             {
               "id": "styles",

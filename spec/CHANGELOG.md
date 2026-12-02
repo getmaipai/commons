@@ -1,3 +1,7 @@
+## [spec-v0.1.533] - 2026-12-02
+
+- `settings/areas.json`: Settings, Stack gets a sixth tab, Engines (view `stack.engines`, admin only), holding the Engines card. Section tabs may now number up to 6 (schema `maxItems` and the areas check); detail tabs stay at 5. New view id `stack.engines`.
+
 ## [spec-v0.1.532] - 2026-12-02
 
 - `settings/areas.json`: in Settings, Stack the Engines card (`household.ai_runtime`, where the engine runs) moves from the Models tab to Maintain. No shape change.
