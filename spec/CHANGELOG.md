@@ -1,3 +1,7 @@
+## [spec-v0.1.532] - 2026-12-02
+
+- `settings/areas.json`: in Settings, Stack the Engines card (`household.ai_runtime`, where the engine runs) moves from the Models tab to Maintain. No shape change.
+
 ## [spec-v0.1.531] - 2026-12-02
 
 - No shape change. The `notifications` screen entry in `stack/screens.json` (added after the 0.1.530 tag was cut) is in this tag; use 0.1.531 to see it.

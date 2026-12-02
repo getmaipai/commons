@@ -715,7 +715,7 @@
               "label": "Engines",
               "group": "household.ai_runtime",
               "scope": "household",
-              "tab": "models"
+              "tab": "maintain"
             },
             {
               "label": "Styles",
