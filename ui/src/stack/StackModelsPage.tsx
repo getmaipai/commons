@@ -16,20 +16,19 @@ import { Switch } from "@/kit/ui/switch";
 import { getIcon } from "@/kit/icons";
 import { i18n } from "@/kit/i18n";
 import { cn } from "@/kit/utils";
-import type { StackChoiceCategory, StackChoicesView, StackClient } from "./StackClient";
+import type { StackCategoryId, StackChoiceCategory, StackClient } from "./StackClient";
 import { StackAddModelDialog } from "./StackAddModel";
 import { StackCategorySheet } from "./StackCategorySheet";
 import { StackFreeSpaceDialog } from "./StackFreeSpace";
 import { StackDownloadButton } from "./StackDownloadButton";
 import { StackDownloads } from "./StackDownloads";
-import { StackDrives } from "./StackDrives";
 import { StackFitMemory } from "./StackFitMemory";
 import { StackLicences } from "./StackLicences";
 import { StackNeedsToken } from "./StackNeedsToken";
 import { IconChip, NoticeLine, Pill } from "./StackParts";
 import type { Notice } from "./StackParts";
 import { StackRecommendedSheet } from "./StackRecommended";
-import { byPriority, cardState, headlineModel, labelIndex, lockFor, toneOf } from "./stackLogic";
+import { cardState, headlineModel, labelIndex, lockFor, toneOf } from "./stackLogic";
 import { searchModels } from "./stackSearch";
 import type { SearchHit } from "./stackSearch";
 import { cardStateWord, gb, modelStateWord } from "./stackWords";
@@ -39,8 +38,6 @@ import type { StackChoicesState } from "./useStackChoices";
 const SearchIcon = getIcon("search");
 const ChevronIcon = getIcon("chevron-down");
 const LockIcon = getIcon("lock");
-const UpIcon = getIcon("arrow-up");
-const DownIcon = getIcon("arrow-down");
 const SparklesIcon = getIcon("sparkles");
 const PlusIcon = getIcon("plus");
 const DiskIcon = getIcon("hard-drive");
@@ -59,6 +56,10 @@ export interface StackModelsPageProps {
    * or a page action (`recommended`, `free-space`, `add-model`, `priority`, `move`). A locked control is disabled and its sentence shown beside it.
    */
   lockedItems?: Readonly<Record<string, string>>;
+  /** A host's own content for a feature's Tools tab (its parts and helpers). Return null and the feature has no Tools tab. */
+  featureTools?: (feature: StackCategoryId) => ReactNode;
+  /** A host's own content for a feature's Settings tab (for example Home's chat pause). Return null for none; the tab still holds the feature's priority. */
+  featureSettings?: (feature: StackCategoryId) => ReactNode;
   /** Shown as quiet links under "More" when given. */
   onNavigate?: (target: StackNavTarget) => void;
   /** How often to ask again while a model downloads (default 2000; 0 turns it off). */
@@ -137,32 +138,7 @@ function SearchResults({ hits, query, onOpen }: { hits: SearchHit[]; query: stri
   );
 }
 
-function PriorityList({ view, state, lock, onNotice }: { view: StackChoicesView; state: StackChoicesState; lock: string | null; onNotice: (notice: Notice) => void }) {
-  const rows = byPriority(view.categories.filter((c) => c.role !== null).map((c) => ({ id: c.id, role: c.role!, label: c.label, priority: c.role_priority, enabled: c.role_enabled !== false })));
-  if (rows.length < 2) return null;
-  const busy = [...state.busy].some((k) => k.startsWith("priority:"));
-  const move = (role: string, label: string, dir: -1 | 1) => { void state.movePriority(role, dir).then((o) => onNotice(o.ok ? { kind: "ok", text: dir < 0 ? i18n._({ id: "ui.{feature} moved up.", message: "{feature} moved up.", values: { feature: label } }) : i18n._({ id: "ui.{feature} moved down.", message: "{feature} moved down.", values: { feature: label } }) } : { kind: "error", text: o.message })); };
-  return (
-    <section aria-labelledby="priority-heading" className="flex flex-col gap-2">
-      <h3 id="priority-heading" className="text-base font-semibold">{i18n._({ id: "ui.Which feature goes first", message: "Which feature goes first" })}</h3>
-      <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.When memory is tight, features higher in this list are served first.", message: "When memory is tight, features higher in this list are served first." })}</p>
-      {lock && <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><LockIcon aria-hidden="true" className="size-4" />{lock}</p>}
-      <ol className="flex flex-col gap-1" aria-label={i18n._({ id: "ui.Priority order", message: "Priority order" })}>
-        {rows.map((row, index) => (
-          <li key={row.role} className="flex items-center gap-2 rounded-xl px-3 py-1.5 ring-1 ring-inset ring-border">
-            <span className="w-5 text-sm text-muted-foreground tabular-nums">{index + 1}</span>
-            <span className="min-w-0 flex-1 break-words text-sm">{row.label}</span>
-            {!row.enabled && <Pill>{i18n._({ id: "ui.Off", message: "Off" })}</Pill>}
-            <Button size="icon-sm" variant="ghost" disabled={Boolean(lock) || busy || index === 0} onClick={() => move(row.role, row.label, -1)} aria-label={i18n._({ id: "ui.Move {feature} up", message: "Move {feature} up", values: { feature: row.label } })}><UpIcon aria-hidden="true" /></Button>
-            <Button size="icon-sm" variant="ghost" disabled={Boolean(lock) || busy || index === rows.length - 1} onClick={() => move(row.role, row.label, 1)} aria-label={i18n._({ id: "ui.Move {feature} down", message: "Move {feature} down", values: { feature: row.label } })}><DownIcon aria-hidden="true" /></Button>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-export function StackModelsPage({ client, extraSections, lockedItems, onNavigate, pollMs, queryClient, className }: StackModelsPageProps) {
+export function StackModelsPage({ client, extraSections, featureTools, featureSettings, lockedItems, onNavigate, pollMs, queryClient, className }: StackModelsPageProps) {
   const state = useStackChoices(client, { pollMs, queryClient });
   const { view } = state;
   const [query, setQuery] = useState("");
@@ -183,8 +159,6 @@ export function StackModelsPage({ client, extraSections, lockedItems, onNavigate
   const lockRecommended = lockFor(lockedItems, "recommended");
   const lockFree = lockFor(lockedItems, "free-space");
   const lockAdd = lockFor(lockedItems, "add-model");
-  const lockPriority = lockFor(lockedItems, "priority");
-  const lockMove = lockFor(lockedItems, "move");
 
   return (
     <div className={cn("flex min-w-0 flex-col gap-6", className)}>
@@ -254,7 +228,6 @@ export function StackModelsPage({ client, extraSections, lockedItems, onNavigate
               <FeatureCard key={category.id} category={category} state={state} lock={lockFor(lockedItems, category.id)} onOpen={() => { setHighlightId(null); setOpenTab(null); setOpenId(category.id); }} onNotice={setNotice} />
             ))}
           </ul>
-          {client.drives && <StackDrives client={client.drives} locked={lockMove} pollMs={pollMs} />}
           <Collapsible open={more} onOpenChange={setMore}>
             <CollapsibleTrigger asChild>
               <Button variant="ghost" size="sm" className="-ms-2 w-fit"><span>{i18n._({ id: "ui.More", message: "More" })}</span><ChevronIcon aria-hidden="true" className={cn("transition-transform", more && "rotate-180")} /></Button>
@@ -267,7 +240,6 @@ export function StackModelsPage({ client, extraSections, lockedItems, onNavigate
                   {section.content}
                 </section>
               ))}
-              <PriorityList view={view} state={state} lock={lockPriority} onNotice={setNotice} />
               <section aria-labelledby="add-heading" className="flex flex-col gap-2">
                 <h3 id="add-heading" className="text-base font-semibold">{i18n._({ id: "ui.Add a chat model", message: "Add a chat model" })}</h3>
                 <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Bring your own from Hugging Face. The Stack checks its size and licence first.", message: "Bring your own from Hugging Face. The Stack checks its size and licence first." })}</p>
@@ -292,7 +264,7 @@ export function StackModelsPage({ client, extraSections, lockedItems, onNavigate
 
       {view && (
         <>
-          <StackCategorySheet category={open} state={state} labelOf={labelOf} locked={lockedItems} highlightId={highlightId} drives={client.drives} initialTab={openTab ?? undefined} pollMs={pollMs} onClose={() => { setOpenId(null); setHighlightId(null); setOpenTab(null); }} />
+          <StackCategorySheet category={open} state={state} labelOf={labelOf} locked={lockedItems} highlightId={highlightId} drives={client.drives} featureTools={featureTools} featureSettings={featureSettings} initialTab={openTab ?? undefined} pollMs={pollMs} onClose={() => { setOpenId(null); setHighlightId(null); setOpenTab(null); }} />
           <StackRecommendedSheet open={recommendedOpen} state={state} view={view} onClose={() => setRecommendedOpen(false)} />
           <StackFreeSpaceDialog open={freeOpen} state={state} view={view} onClose={() => setFreeOpen(false)} />
           <StackAddModelDialog open={addOpen} state={state} onClose={() => setAddOpen(false)} />

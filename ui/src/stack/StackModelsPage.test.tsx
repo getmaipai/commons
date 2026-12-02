@@ -23,7 +23,7 @@ async function setup(props: Partial<StackModelsPageProps> = {}, options: FakeSta
   return { client, view };
 }
 const card = (id: string) => screen.getByTestId(`feature-${id}`);
-const click = (element: HTMLElement) => act(async () => { fireEvent.click(element); });
+const click = (element: HTMLElement) => act(async () => { fireEvent.mouseDown(element); fireEvent.click(element); });
 const calls = (client: FakeStackClient, method: string) => client.calls.filter((c) => c.method === method);
 const allIds = () => seedChoicesView().categories.flatMap((c) => c.candidates.map((m) => m.id));
 
@@ -479,17 +479,40 @@ describe("add a chat model", () => {
 });
 
 describe("priority", () => {
-  test("lists the features in the order they are served and saves a move to the Stack", async () => {
+  test("a feature's Settings tab shows its place in the order and saves a move to the Stack", async () => {
     const { client } = await setup();
-    await click(screen.getByRole("button", { name: "More" }));
-    const list = screen.getByRole("list", { name: "Priority order" });
-    expect(within(list).getAllByRole("listitem")[0]!.textContent).toContain("Wake word");
-    await click(within(list).getByRole("button", { name: "Move Voice down" }));
+    await click(within(card("voice")).getByRole("button", { name: /Voice/ }));
+    const sheet = await screen.findByRole("dialog");
+    await click(within(sheet).getByRole("tab", { name: "Settings" }));
+    expect(within(sheet).getByText(/^3 of /)).toBeTruthy();
+    await click(within(sheet).getByRole("button", { name: "Move Voice down" }));
     await waitFor(() => expect(calls(client, "setRolePriorities")).toHaveLength(1));
     const written = calls(client, "setRolePriorities")[0]!.args[0] as Record<string, number>;
     expect(Object.values(written).every((n) => n % 10 === 0)).toBe(true);
-    await waitFor(() => expect(within(screen.getByRole("list", { name: "Priority order" })).getAllByRole("listitem")[3]!.textContent).toContain("Voice"));
-    expect((await screen.findByRole("status")).textContent).toContain("Voice moved down.");
+    await waitFor(() => expect(within(sheet).getByText(/^4 of /)).toBeTruthy());
+    expect(within(sheet).getByText("Voice moved down.")).toBeTruthy();
+  });
+  test("the page has no page-wide priority list and no page-wide Drives section", async () => {
+    await setup();
+    expect(screen.queryByRole("list", { name: "Priority order" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Drives" })).toBeNull();
+  });
+});
+
+describe("host tabs", () => {
+  test("a host's tools and settings appear as tabs on the features it answers for, and nowhere else", async () => {
+    await setup({ featureTools: (id) => (id === "music" ? <p>Chromaprint</p> : null), featureSettings: (id) => (id === "chat" ? <p>Pause chat</p> : null) });
+    await click(within(card("music")).getByRole("button", { name: /Music/ }));
+    let sheet = await screen.findByRole("dialog");
+    await click(within(sheet).getByRole("tab", { name: "Tools" }));
+    expect(within(sheet).getByText("Chromaprint")).toBeTruthy();
+    cleanup();
+    await setup({ featureTools: (id) => (id === "music" ? <p>Chromaprint</p> : null), featureSettings: (id) => (id === "chat" ? <p>Pause chat</p> : null) });
+    await click(within(card("chat")).getByRole("button", { name: /Chat/ }));
+    sheet = await screen.findByRole("dialog");
+    expect(within(sheet).queryByRole("tab", { name: "Tools" })).toBeNull();
+    await click(within(sheet).getByRole("tab", { name: "Settings" }));
+    expect(within(sheet).getByText("Pause chat")).toBeTruthy();
   });
 });
 

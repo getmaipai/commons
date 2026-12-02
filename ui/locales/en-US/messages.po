@@ -85,7 +85,7 @@ msgid "ui.{count, plural, one {# minute} other {# minutes}}"
 msgstr "{count, plural, one {# minute} other {# minutes}}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:112
+#: src/stack/StackModelsPage.tsx:113
 msgid "ui.{count, plural, one {# model matches} other {# models match}}"
 msgstr "{count, plural, one {# model matches} other {# models match}}"
 
@@ -248,30 +248,30 @@ msgid "ui.{favoriteCount} of {favoritesLimit} in the left rail"
 msgstr "{favoriteCount} of {favoritesLimit} in the left rail"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:121
-#: src/stack/StackModelsPage.tsx:95
+#: src/stack/StackCategorySheet.tsx:126
+#: src/stack/StackModelsPage.tsx:96
 msgid "ui.{feature} is off. Anything it was running has stopped."
 msgstr "{feature} is off. Anything it was running has stopped."
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:121
-#: src/stack/StackModelsPage.tsx:95
+#: src/stack/StackCategorySheet.tsx:126
+#: src/stack/StackModelsPage.tsx:96
 msgid "ui.{feature} is on."
 msgstr "{feature} is on."
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:144
+#: src/stack/StackFeaturePriority.tsx:27
 msgid "ui.{feature} moved down."
 msgstr "{feature} moved down."
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:144
+#: src/stack/StackFeaturePriority.tsx:27
 msgid "ui.{feature} moved up."
 msgstr "{feature} moved up."
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:121
-#: src/stack/StackModelsPage.tsx:97
+#: src/stack/StackCategorySheet.tsx:126
+#: src/stack/StackModelsPage.tsx:98
 msgid "ui.{feature} on or off"
 msgstr "{feature} on or off"
 
@@ -302,7 +302,6 @@ msgstr "{free} free"
 
 #. js-lingui-explicit-id
 #: src/stack/StackActivityPage.tsx:166
-#: src/stack/StackDrives.tsx:62
 #: src/stack/StackFitAllocation.tsx:65
 msgid "ui.{free} free of {total}"
 msgstr "{free} free of {total}"
@@ -420,17 +419,17 @@ msgid "ui.{lane} pieces"
 msgstr "{lane} pieces"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:45
+#: src/stack/StackCategorySheet.tsx:47
 msgid "ui.{level} is off."
 msgstr "{level} is off."
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:48
+#: src/stack/StackCategorySheet.tsx:50
 msgid "ui.{level} now uses {model}."
 msgstr "{level} now uses {model}."
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:47
+#: src/stack/StackCategorySheet.tsx:49
 msgid "ui.{level} uses the recommended model: {model}."
 msgstr "{level} uses the recommended model: {model}."
 
@@ -480,7 +479,7 @@ msgid "ui.{model} is added. It is not chosen for any level yet."
 msgstr "{model} is added. It is not chosen for any level yet."
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:209
+#: src/stack/StackCategorySheet.tsx:216
 msgid "ui.{model} was removed."
 msgstr "{model} was removed."
 
@@ -606,6 +605,7 @@ msgstr "{phaseName}, {lit}% illuminated"
 
 #. js-lingui-explicit-id
 #: src/elements/media-viewer.tsx:118
+#: src/stack/StackFeaturePriority.tsx:36
 msgid "ui.{position} of {total}"
 msgstr "{position} of {total}"
 
@@ -905,7 +905,7 @@ msgid "ui.A minor"
 msgstr "A minor"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:179
+#: src/stack/StackModelsPage.tsx:155
 msgid "ui.a model"
 msgstr "a model"
 
@@ -1039,7 +1039,6 @@ msgstr "Activity"
 
 #. js-lingui-explicit-id
 #: src/elements/prompt-bar.tsx:818
-#: src/stack/StackDrives.tsx:91
 #: src/stack/StackLoraAdd.tsx:108
 msgid "ui.Add"
 msgstr "Add"
@@ -1074,8 +1073,8 @@ msgstr "Add a channel"
 
 #. js-lingui-explicit-id
 #: src/stack/StackAddModel.tsx:40
-#: src/stack/StackModelsPage.tsx:272
-#: src/stack/StackModelsPage.tsx:275
+#: src/stack/StackModelsPage.tsx:244
+#: src/stack/StackModelsPage.tsx:247
 msgid "ui.Add a chat model"
 msgstr "Add a chat model"
 
@@ -1084,12 +1083,6 @@ msgstr "Add a chat model"
 #: src/elements/track-studio.tsx:575
 msgid "ui.Add a clip"
 msgstr "Add a clip"
-
-#. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:67
-#: src/stack/StackDrives.tsx:84
-msgid "ui.Add a drive"
-msgstr "Add a drive"
 
 #. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:96
@@ -1299,7 +1292,7 @@ msgid "ui.Ahead {seconds} seconds"
 msgstr "Ahead {seconds} seconds"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:194
+#: src/stack/StackModelsPage.tsx:168
 msgid "ui.AI and models"
 msgstr "AI and models"
 
@@ -1673,11 +1666,6 @@ msgid "ui.Background removed"
 msgstr "Background removed"
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:86
-msgid "ui.Backup drive"
-msgstr "Backup drive"
-
-#. js-lingui-explicit-id
 #: src/elements/track-studio-edit.ts:50
 msgid "ui.Balanced"
 msgstr "Balanced"
@@ -1797,7 +1785,7 @@ msgid "ui.Brightness"
 msgstr "Brightness"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:273
+#: src/stack/StackModelsPage.tsx:245
 msgid "ui.Bring your own from Hugging Face. The Stack checks its size and licence first."
 msgstr "Bring your own from Hugging Face. The Stack checks its size and licence first."
 
@@ -1880,7 +1868,6 @@ msgstr "Can view"
 #: src/stack/StackBrowserPage.tsx:567
 #: src/stack/StackConnectionsPage.tsx:74
 #: src/stack/StackConnectionsPage.tsx:144
-#: src/stack/StackDrives.tsx:91
 #: src/stack/StackFreeSpace.tsx:110
 #: src/stack/StackLoraAdd.tsx:64
 #: src/stack/StackLoraDialogs.tsx:55
@@ -1951,7 +1938,7 @@ msgstr "Card size"
 #: src/settings/SettingRow.tsx:263
 #: src/settings/SettingRow.tsx:385
 #: src/settings/SettingsShowcase.tsx:62
-#: src/stack/StackCategorySheet.tsx:68
+#: src/stack/StackCategorySheet.tsx:70
 #: src/stack/StackFitAllocation.tsx:94
 msgid "ui.Change"
 msgstr "Change"
@@ -1967,7 +1954,7 @@ msgid "ui.Change {level}"
 msgstr "Change {level}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:68
+#: src/stack/StackCategorySheet.tsx:70
 msgid "ui.Change {level} for {profile}"
 msgstr "Change {level} for {profile}"
 
@@ -2120,7 +2107,6 @@ msgid "ui.Checking for updates is off. Turn on Check for updates in Settings."
 msgstr "Checking for updates is off. Turn on Check for updates in Settings."
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:75
 #: src/stack/StackFeatureLocation.tsx:48
 #: src/stack/StackMoveDialog.tsx:55
 msgid "ui.Checking the copy"
@@ -2614,7 +2600,6 @@ msgid "ui.Copy the ID of {name}"
 msgstr "Copy the ID of {name}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:75
 #: src/stack/StackFeatureLocation.tsx:48
 #: src/stack/StackMoveDialog.tsx:55
 msgid "ui.Copying {done} of {total}"
@@ -3074,7 +3059,7 @@ msgid "ui.Discuss"
 msgstr "Discuss"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:282
+#: src/stack/StackModelsPage.tsx:254
 msgid "ui.Disk space"
 msgstr "Disk space"
 
@@ -3218,7 +3203,7 @@ msgid "ui.Downloading {count}, {percent}%"
 msgstr "Downloading {count}, {percent}%"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:204
+#: src/stack/StackCategorySheet.tsx:211
 #: src/stack/StackDownloadButton.tsx:25
 msgid "ui.Downloading {model}. This can take a while; its status changes when it is ready."
 msgstr "Downloading {model}. This can take a while; its status changes when it is ready."
@@ -3282,19 +3267,11 @@ msgid "ui.Drive not connected. Plug in {drive}, then this style works again."
 msgstr "Drive not connected. Plug in {drive}, then this style works again."
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:75
 #: src/stack/StackFeatureLocation.tsx:47
 msgid "ui.Drive not connected. Plug in {drive}."
 msgstr "Drive not connected. Plug in {drive}."
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:58
-msgid "ui.Drive space"
-msgstr "Drive space"
-
-#. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:56
-#: src/stack/StackDrives.tsx:57
 #: src/stack/StackFeatureLocation.tsx:39
 #: src/stack/StackStoragePage.tsx:101
 msgid "ui.Drives"
@@ -3705,7 +3682,7 @@ msgid "ui.Favorites"
 msgstr "Favorites"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:131
+#: src/stack/StackCategorySheet.tsx:136
 msgid "ui.Feature settings"
 msgstr "Feature settings"
 
@@ -3715,14 +3692,9 @@ msgid "ui.Featured"
 msgstr "Featured"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:252
+#: src/stack/StackModelsPage.tsx:226
 msgid "ui.Features"
 msgstr "Features"
-
-#. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:68
-msgid "ui.Features on drives"
-msgstr "Features on drives"
 
 #. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:249
@@ -3883,11 +3855,6 @@ msgid "ui.Folder"
 msgstr "Folder"
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:87
-msgid "ui.Folder on this computer"
-msgstr "Folder on this computer"
-
-#. js-lingui-explicit-id
 #: src/primitives/StoryFeed.tsx:354
 msgid "ui.Follow"
 msgstr "Follow"
@@ -3930,7 +3897,7 @@ msgid "ui.Free"
 msgstr "Free"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:205
+#: src/stack/StackModelsPage.tsx:179
 msgid "ui.Free up {size}"
 msgstr "Free up {size}"
 
@@ -4086,7 +4053,7 @@ msgstr "Hazy"
 
 #. js-lingui-explicit-id
 #: src/stack/StackActivityPage.tsx:148
-#: src/stack/StackModelsPage.tsx:284
+#: src/stack/StackModelsPage.tsx:256
 msgid "ui.Health"
 msgstr "Health"
 
@@ -4500,7 +4467,7 @@ msgid "ui.It is deleted from your places. You can add it again by searching."
 msgstr "It is deleted from your places. You can add it again by searching."
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:49
+#: src/stack/StackCategorySheet.tsx:51
 msgid "ui.It is downloading first and starts being used when it is ready."
 msgstr "It is downloading first and starts being used when it is ready."
 
@@ -4844,7 +4811,7 @@ msgstr "loading"
 #: src/schema/MediaStageNodeView.tsx:39
 #: src/stack/activityWords.ts:67
 #: src/stack/StackBrowserPage.tsx:514
-#: src/stack/StackModelsPage.tsx:232
+#: src/stack/StackModelsPage.tsx:206
 msgid "ui.Loading"
 msgstr "Loading"
 
@@ -4895,7 +4862,7 @@ msgid "ui.Loading…"
 msgstr "Loading…"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:134
+#: src/stack/StackCategorySheet.tsx:139
 #: src/stack/StackFeatureLocation.tsx:36
 msgid "ui.Location"
 msgstr "Location"
@@ -5199,7 +5166,7 @@ msgid "ui.Memory"
 msgstr "Memory"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:281
+#: src/stack/StackModelsPage.tsx:253
 msgid "ui.Memory and speed"
 msgstr "Memory and speed"
 
@@ -5301,7 +5268,7 @@ msgstr "Mode: {label}"
 
 #. js-lingui-explicit-id
 #: src/elements/data-table.tsx:65
-#: src/stack/StackCategorySheet.tsx:62
+#: src/stack/StackCategorySheet.tsx:64
 #: src/stack/StackLevelList.tsx:90
 msgid "ui.Model"
 msgstr "Model"
@@ -5318,8 +5285,8 @@ msgstr "Model licences"
 
 #. js-lingui-explicit-id
 #: src/settings/SettingsShellShowcase.tsx:48
-#: src/stack/StackCategorySheet.tsx:133
-#: src/stack/StackCategorySheet.tsx:197
+#: src/stack/StackCategorySheet.tsx:138
+#: src/stack/StackCategorySheet.tsx:204
 #: src/stack/StackModelList.tsx:111
 #: src/stack/StackStoragePage.tsx:21
 msgid "ui.Models"
@@ -5346,12 +5313,12 @@ msgid "ui.Models for {level}"
 msgstr "Models for {level}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:72
+#: src/stack/StackCategorySheet.tsx:74
 msgid "ui.Models for {level} on {profile}"
 msgstr "Models for {level} on {profile}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:59
+#: src/stack/StackCategorySheet.tsx:61
 msgid "ui.Models for {profile}"
 msgstr "Models for {profile}"
 
@@ -5382,8 +5349,8 @@ msgstr "Moon Phase"
 #: src/primitives/ArticleView.tsx:480
 #: src/schema/NodeRenderer.tsx:2413
 #: src/schema/NodeRenderer.tsx:2739
-#: src/stack/StackCategorySheet.tsx:158
-#: src/stack/StackModelsPage.tsx:260
+#: src/stack/StackCategorySheet.tsx:165
+#: src/stack/StackModelsPage.tsx:233
 #: src/ui/breadcrumb.tsx:102
 msgid "ui.More"
 msgstr "More"
@@ -5436,7 +5403,6 @@ msgid "ui.More stories"
 msgstr "More stories"
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:76
 #: src/stack/StackFeatureLocation.tsx:51
 #: src/stack/StackLoraDialogs.tsx:84
 #: src/stack/StackLoraRow.tsx:69
@@ -5445,19 +5411,18 @@ msgid "ui.Move"
 msgstr "Move"
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:76
 #: src/stack/StackFeatureLocation.tsx:51
 #: src/stack/StackMoveDialog.tsx:53
 msgid "ui.Move {feature}"
 msgstr "Move {feature}"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:157
+#: src/stack/StackFeaturePriority.tsx:39
 msgid "ui.Move {feature} down"
 msgstr "Move {feature} down"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:156
+#: src/stack/StackFeaturePriority.tsx:38
 msgid "ui.Move {feature} up"
 msgstr "Move {feature} up"
 
@@ -5543,7 +5508,6 @@ msgid "ui.Moved {style}."
 msgstr "Moved {style}."
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:77
 #: src/stack/StackFeatureLocation.tsx:50
 #: src/stack/StackMoveDialog.tsx:55
 msgid "ui.Moved to {drive}"
@@ -5611,7 +5575,6 @@ msgstr "N"
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:65
-#: src/stack/StackDrives.tsx:86
 #: src/stack/StackLoraAdd.tsx:55
 #: src/stack/StackLoraDialogs.tsx:46
 #: src/stack/StackNetworkRoutes.tsx:55
@@ -5620,7 +5583,7 @@ msgid "ui.Name"
 msgstr "Name"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:219
+#: src/stack/StackModelsPage.tsx:193
 msgid "ui.Name, version or licence"
 msgstr "Name, version or licence"
 
@@ -5914,7 +5877,7 @@ msgid "ui.No MCP servers yet."
 msgstr "No MCP servers yet."
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:108
+#: src/stack/StackModelsPage.tsx:109
 msgid "ui.No model matches \"{query}\". Try a name, a version such as 3.8, a licence or a feature."
 msgstr "No model matches \"{query}\". Try a name, a version such as 3.8, a licence or a feature."
 
@@ -6101,7 +6064,6 @@ msgid "ui.Not checked yet. Press Check now to ask for the list."
 msgstr "Not checked yet. Press Check now to ask for the list."
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:62
 #: src/stack/StackFeatureLocation.tsx:42
 #: src/stack/StackStoragePage.tsx:47
 msgid "ui.Not connected"
@@ -6403,8 +6365,8 @@ msgstr "off"
 #: src/elements/switch-tile.tsx:6
 #: src/primitives/SleepTimer.tsx:76
 #: src/stack/activityWords.ts:70
+#: src/stack/StackFeaturePriority.tsx:37
 #: src/stack/StackLevelList.tsx:38
-#: src/stack/StackModelsPage.tsx:155
 #: src/stack/stackWords.ts:45
 #: src/stack/stackWords.ts:69
 msgid "ui.Off"
@@ -6645,7 +6607,7 @@ msgid "ui.Orange"
 msgstr "Orange"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:162
+#: src/stack/StackCategorySheet.tsx:169
 msgid "ui.Order and fallbacks"
 msgstr "Order and fallbacks"
 
@@ -6677,7 +6639,7 @@ msgid "ui.Other apps and the system"
 msgstr "Other apps and the system"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:168
+#: src/stack/StackCategorySheet.tsx:175
 msgid "ui.Other computer sizes"
 msgstr "Other computer sizes"
 
@@ -6920,11 +6882,6 @@ msgstr "Pick a clip that has another clip after it."
 #: src/schema/StudioNodeView.tsx:39
 msgid "ui.Pick a clip to open it in the Studio."
 msgstr "Pick a clip to open it in the Studio."
-
-#. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:84
-msgid "ui.Pick a folder on the drive. Models you move there are kept in a maipai-models folder inside it."
-msgstr "Pick a folder on the drive. Models you move there are kept in a maipai-models folder inside it."
 
 #. js-lingui-explicit-id
 #: src/schema/ImageEditorNodeView.tsx:150
@@ -7286,9 +7243,9 @@ msgid "ui.Primary navigation"
 msgstr "Primary navigation"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:150
-msgid "ui.Priority order"
-msgstr "Priority order"
+#: src/stack/StackFeaturePriority.tsx:32
+msgid "ui.Priority"
+msgstr "Priority"
 
 #. js-lingui-explicit-id
 #: src/elements/visibility-chip.tsx:44
@@ -7494,15 +7451,15 @@ msgstr "Recent searches"
 #. js-lingui-explicit-id
 #: src/elements/weather-advice.tsx:28
 #: src/elements/weather-advice.tsx:29
-#: src/stack/StackCategorySheet.tsx:67
-#: src/stack/StackCategorySheet.tsx:73
+#: src/stack/StackCategorySheet.tsx:69
+#: src/stack/StackCategorySheet.tsx:75
 #: src/stack/StackLevelList.tsx:25
 #: src/stack/stackWords.ts:68
 msgid "ui.Recommended"
 msgstr "Recommended"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:203
+#: src/stack/StackModelsPage.tsx:177
 #: src/stack/StackRecommended.tsx:68
 msgid "ui.Recommended setup"
 msgstr "Recommended setup"
@@ -7582,7 +7539,7 @@ msgstr "Regenerate image"
 #. js-lingui-explicit-id
 #: src/primitives/ArticleView.tsx:299
 #: src/primitives/ArticleView.tsx:300
-#: src/stack/StackModelsPage.tsx:279
+#: src/stack/StackModelsPage.tsx:251
 msgid "ui.Related"
 msgstr "Related"
 
@@ -7644,7 +7601,6 @@ msgstr "Remind me tomorrow"
 #: src/settings/LocationField.tsx:307
 #: src/stack/StackConnectionsPage.tsx:133
 #: src/stack/StackConnectionsPage.tsx:144
-#: src/stack/StackDrives.tsx:63
 #: src/stack/StackFreeSpace.tsx:111
 #: src/stack/StackFreeSpace.tsx:119
 #: src/stack/StackLoraRow.tsx:70
@@ -7665,11 +7621,6 @@ msgstr "Remove \"{text}\" from the queue"
 #: src/stack/StackFreeSpace.tsx:117
 msgid "ui.Remove {count, plural, one {# model} other {# models}} and free {size}?"
 msgstr "Remove {count, plural, one {# model} other {# models}} and free {size}?"
-
-#. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:63
-msgid "ui.Remove {drive}"
-msgstr "Remove {drive}"
 
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:275
@@ -8224,7 +8175,7 @@ msgid "ui.Saved"
 msgstr "Saved"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:181
+#: src/stack/StackCategorySheet.tsx:188
 msgid "ui.Saved for {profile}."
 msgstr "Saved for {profile}."
 
@@ -8374,7 +8325,7 @@ msgid "ui.Search locations"
 msgstr "Search locations"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:220
+#: src/stack/StackModelsPage.tsx:194
 msgid "ui.Search models"
 msgstr "Search models"
 
@@ -8390,7 +8341,7 @@ msgstr "Search or type an address"
 
 #. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:101
-#: src/stack/StackModelsPage.tsx:113
+#: src/stack/StackModelsPage.tsx:114
 msgid "ui.Search results"
 msgstr "Search results"
 
@@ -8638,6 +8589,7 @@ msgstr "Set to {target}{unit}, now {current}{unit}"
 #: src/dashboard/layouts/full/vertical/sidebar/NavUser.tsx:18
 #: src/settings/SettingsShellShowcase.tsx:13
 #: src/settings/SettingsShellShowcase.tsx:47
+#: src/stack/StackCategorySheet.tsx:141
 msgid "ui.Settings"
 msgstr "Settings"
 
@@ -8676,7 +8628,6 @@ msgid "ui.seven"
 msgstr "seven"
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:75
 #: src/stack/StackFeatureLocation.tsx:46
 msgid "ui.Several drives"
 msgstr "Several drives"
@@ -9537,7 +9488,6 @@ msgstr "That could not be saved. Nothing was changed. Try again."
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:40
 #: src/stack/StackConnectionsPage.tsx:23
-#: src/stack/StackDrives.tsx:17
 #: src/stack/StackHardwarePage.tsx:17
 #: src/stack/StackLicences.tsx:11
 #: src/stack/StackLoraAdd.tsx:19
@@ -9578,7 +9528,7 @@ msgid "ui.That is too much text to paste (the limit is {limit} characters). Copy
 msgstr "That is too much text to paste (the limit is {limit} characters). Copy a shorter piece and try again."
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:204
+#: src/stack/StackCategorySheet.tsx:211
 #: src/stack/StackDownloadButton.tsx:25
 msgid "ui.That model is already installed."
 msgstr "That model is already installed."
@@ -9649,7 +9599,7 @@ msgid "ui.The browser is not available in this app yet."
 msgstr "The browser is not available in this app yet."
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:169
+#: src/stack/StackCategorySheet.tsx:176
 msgid "ui.The choices kept for each amount of memory. They apply if this setup moves to a bigger or smaller computer."
 msgstr "The choices kept for each amount of memory. They apply if this setup moves to a bigger or smaller computer."
 
@@ -9759,7 +9709,7 @@ msgid "ui.The model list could not be read. Try again in a moment."
 msgstr "The model list could not be read. Try again in a moment."
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:239
+#: src/stack/StackModelsPage.tsx:213
 msgid "ui.The models could not be shown"
 msgstr "The models could not be shown"
 
@@ -9794,7 +9744,7 @@ msgid "ui.The notifications could not be read. Reload the page."
 msgstr "The notifications could not be read. Reload the page."
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:164
+#: src/stack/StackCategorySheet.tsx:171
 msgid "ui.The order was saved."
 msgstr "The order was saved."
 
@@ -9914,7 +9864,7 @@ msgid "ui.The Stack stops sending to it and forgets its secret."
 msgstr "The Stack stops sending to it and forgets its secret."
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:163
+#: src/stack/StackCategorySheet.tsx:170
 msgid "ui.The Stack tries models from the top. Switch one off and it is never used."
 msgstr "The Stack tries models from the top. Switch one off and it is never used."
 
@@ -10035,12 +9985,12 @@ msgstr "this clip"
 
 #. js-lingui-explicit-id
 #: src/stack/StackActivityPage.tsx:264
-#: src/stack/StackCategorySheet.tsx:58
+#: src/stack/StackCategorySheet.tsx:60
 msgid "ui.This computer"
 msgstr "This computer"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:197
+#: src/stack/StackModelsPage.tsx:171
 msgid "ui.This computer has about {memory} GB of memory for AI and {disk} free on disk."
 msgstr "This computer has about {memory} GB of memory for AI and {disk} free on disk."
 
@@ -10053,11 +10003,6 @@ msgstr "This download cannot be paused. Stop removes it, and you can start it ag
 #: src/stack/StackNeedsToken.tsx:52
 msgid "ui.This download needs a Hugging Face token"
 msgstr "This download needs a Hugging Face token"
-
-#. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:88
-msgid "ui.This drive can be unplugged"
-msgstr "This drive can be unplugged"
 
 #. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:99
@@ -10175,7 +10120,7 @@ msgid "ui.Threshold"
 msgstr "Threshold"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:132
+#: src/stack/StackCategorySheet.tsx:137
 msgid "ui.Tiers"
 msgstr "Tiers"
 
@@ -10270,6 +10215,7 @@ msgstr "Too many wrong tries. Unlocking is paused: wait for the timer, then try 
 
 #. js-lingui-explicit-id
 #: src/elements/composer.tsx:509
+#: src/stack/StackCategorySheet.tsx:140
 msgid "ui.Tools"
 msgstr "Tools"
 
@@ -10399,7 +10345,7 @@ msgstr "Trim start of {label}"
 #: src/elements/video-player.tsx:118
 #: src/primitives/AsyncState.tsx:85
 #: src/stack/StackBrowserPage.tsx:357
-#: src/stack/StackModelsPage.tsx:241
+#: src/stack/StackModelsPage.tsx:215
 msgid "ui.Try again"
 msgstr "Try again"
 
@@ -10658,7 +10604,7 @@ msgid "ui.Updated to {version}."
 msgstr "Updated to {version}."
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:283
+#: src/stack/StackModelsPage.tsx:255
 msgid "ui.Updates"
 msgstr "Updates"
 
@@ -10815,7 +10761,7 @@ msgstr "Version {n} of {total}"
 
 #. js-lingui-explicit-id
 #: src/stack/StackModelList.tsx:52
-#: src/stack/StackModelsPage.tsx:126
+#: src/stack/StackModelsPage.tsx:127
 msgid "ui.Version {version}"
 msgstr "Version {version}"
 
@@ -11087,9 +11033,9 @@ msgid "ui.What would happen"
 msgstr "What would happen"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:148
-msgid "ui.When memory is tight, features higher in this list are served first."
-msgstr "When memory is tight, features higher in this list are served first."
+#: src/stack/StackFeaturePriority.tsx:33
+msgid "ui.When memory is tight, features higher in the order are served first."
+msgstr "When memory is tight, features higher in the order are served first."
 
 #. js-lingui-explicit-id
 #: src/stack/StackFitAllocation.tsx:85
@@ -11118,17 +11064,12 @@ msgid "ui.Where traffic goes"
 msgstr "Where traffic goes"
 
 #. js-lingui-explicit-id
-#: src/stack/StackModelsPage.tsx:147
-msgid "ui.Which feature goes first"
-msgstr "Which feature goes first"
-
-#. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:139
+#: src/stack/StackCategorySheet.tsx:146
 msgid "ui.Which model each level uses"
 msgstr "Which model each level uses"
 
 #. js-lingui-explicit-id
-#: src/stack/StackCategorySheet.tsx:139
+#: src/stack/StackCategorySheet.tsx:146
 msgid "ui.Which model it uses"
 msgstr "Which model it uses"
 
@@ -11339,7 +11280,6 @@ msgid "ui.Your choice"
 msgstr "Your choice"
 
 #. js-lingui-explicit-id
-#: src/stack/StackDrives.tsx:77
 #: src/stack/StackFeatureLocation.tsx:49
 #: src/stack/StackMoveDialog.tsx:55
 msgid "ui.Your files are still where they were."

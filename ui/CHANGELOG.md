@@ -1,3 +1,7 @@
+## [ui-v0.5.883] - 2026-12-02
+
+- `StackModelsPage`: the page-wide Drives section and the page-wide "Which feature goes first" list are gone (the feature sheet's Location tab and a new Settings tab hold them). Each feature sheet gains a Settings tab (its place in the priority order, plus the host's `featureSettings(feature)`) and a Tools tab drawn from the host's `featureTools(feature)` (absent when the host returns null). `StackDrives` is removed.
+
 ## [ui-v0.5.882] - 2026-12-02
 
 - `StackNotificationsPage` (spec screen `notifications`) with `StackClient.notifications` and fake data: channels (add, test, pause, remove), the event switches and the sent log; `mode: "home"` hides the Sent tab and the bell inbox (NOTIFY-01)

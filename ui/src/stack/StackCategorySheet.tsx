@@ -2,6 +2,7 @@
 // every model with download and remove, and behind "More" the order models are tried in and the choices saved for other computer sizes.
 import { StackDownloadButton } from "./StackDownloadButton";
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { Button } from "@/kit/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/kit/ui/collapsible";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/kit/ui/sheet";
@@ -13,6 +14,7 @@ import { cn } from "@/kit/utils";
 import type { StackCategoryId, StackChoiceCategory, StackDrivesClient, StackLevel, StackProfileAssignment } from "./StackClient";
 import { ChoiceList } from "./StackChoiceList";
 import { StackFeatureLocation } from "./StackFeatureLocation";
+import { StackFeaturePriority } from "./StackFeaturePriority";
 import { StackRunOnSection } from "./StackRunOn";
 import { LevelList } from "./StackLevelList";
 import { ModelList, OrderList } from "./StackModelList";
@@ -85,8 +87,8 @@ function ProfileBlock({ category, profile, labelOf, busy, lock, onChoose }: { ca
   );
 }
 
-export function StackCategorySheet({ category, state, labelOf, locked, highlightId, onClose, drives, initialTab, pollMs }: {
-  category: StackChoiceCategory | null; state: StackChoicesState; labelOf: (id: string) => string; locked: Readonly<Record<string, string>> | undefined; highlightId: string | null; onClose: () => void; drives?: StackDrivesClient; initialTab?: string; pollMs?: number;
+export function StackCategorySheet({ category, state, labelOf, locked, highlightId, onClose, drives, featureTools, featureSettings, initialTab, pollMs }: {
+  category: StackChoiceCategory | null; state: StackChoicesState; labelOf: (id: string) => string; locked: Readonly<Record<string, string>> | undefined; highlightId: string | null; onClose: () => void; drives?: StackDrivesClient; featureTools?: (feature: StackCategoryId) => ReactNode; featureSettings?: (feature: StackCategoryId) => ReactNode; initialTab?: string; pollMs?: number;
 }) {
   const phone = useIsPhone();
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -105,6 +107,9 @@ export function StackCategorySheet({ category, state, labelOf, locked, highlight
           const switchable = category.role !== null && category.role_enabled !== null;
           const enabled = category.role_enabled !== false;
           const roleBusy = state.busy.has(`role:${category.role}`);
+          const toolsContent = featureTools?.(category.id) ?? null;
+          const settingsContent = featureSettings?.(category.id) ?? null;
+          const showSettings = category.role !== null || settingsContent !== null;
           const pickBusy = [...state.busy].some((k) => k.startsWith(`pick:${category.id}:`));
           return (
             <>
@@ -132,6 +137,8 @@ export function StackCategorySheet({ category, state, labelOf, locked, highlight
                   <TabsTrigger value="tiers">{i18n._({ id: "ui.Tiers", message: "Tiers" })}</TabsTrigger>
                   <TabsTrigger value="models">{i18n._({ id: "ui.Models", message: "Models" })}</TabsTrigger>
                   {(drives || state.hasRunOn) && <TabsTrigger value="location">{i18n._({ id: "ui.Location", message: "Location" })}</TabsTrigger>}
+                  {toolsContent !== null && <TabsTrigger value="tools">{i18n._({ id: "ui.Tools", message: "Tools" })}</TabsTrigger>}
+                  {showSettings && <TabsTrigger value="settings">{i18n._({ id: "ui.Settings", message: "Settings" })}</TabsTrigger>}
                 </TabsList>
                 <TabsContent value="tiers">
               <div className="flex flex-col gap-6 px-4 pb-6">
@@ -214,6 +221,8 @@ export function StackCategorySheet({ category, state, labelOf, locked, highlight
                 </div>
                 </TabsContent>
                 {(drives || state.hasRunOn) && <TabsContent value="location"><div className="flex flex-col gap-6 px-4 pb-6">{drives && <StackFeatureLocation featureId={category.id} client={drives} pollMs={pollMs} />}{state.hasRunOn && <StackRunOnSection featureId={category.id} state={state} />}</div></TabsContent>}
+                {toolsContent !== null && <TabsContent value="tools"><div className="flex flex-col gap-6 px-4 pb-6">{toolsContent}</div></TabsContent>}
+                {showSettings && <TabsContent value="settings"><div className="flex flex-col gap-6 px-4 pb-6"><StackFeaturePriority category={category} state={state} lock={lockFor(locked, "priority")} onNotice={setNotice} />{settingsContent}</div></TabsContent>}
               </Tabs>
             </>
           );
