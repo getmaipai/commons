@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, mock, test } from "bun:test";
-import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, waitFor, within } from "@testing-library/react";
 import { Player, type PlayerProgress } from "@/kit/primitives/Player";
 
 afterEach(cleanup);
@@ -569,6 +569,131 @@ describe("Player", () => {
     const { el } = setup({ rate: 1.5 });
     fireEvent.loadedMetadata(el);
     expect(el.playbackRate).toBe(1.5);
+  });
+
+  describe("K6 rate chips", () => {
+    const openChips = async (props: Partial<Parameters<typeof Player>[0]> = {}) => {
+      const view = setup({ rateVariant: "chips", ...props });
+      fireEvent.click(view.root.querySelector("[data-slot=player-rate]")!);
+      await waitFor(() => { if (!document.body.querySelector("[data-slot=player-rate-chips]")) throw new Error("chips not open"); });
+      // The popover is looked up again on each use: the Player re-renders it into its root once that exists.
+      const popover = new Proxy({} as ReturnType<typeof within>, { get: (_, key) => (within(document.body.querySelector("[data-slot=player-rate-chips]") as HTMLElement) as never)[key] });
+      return { ...view, popover };
+    };
+    test("chips popover sets rate", async () => {
+      const onRateChange = mock((_: number) => {});
+      const { popover, el } = await openChips({ onRateChange });
+      expect(popover.queryByRole("menuitemradio")).toBeNull();
+      expect(popover.getAllByRole("button").map((b: HTMLElement) => b.textContent)).toEqual(["0.75x", "1x", "1.25x", "1.5x", "Reset"]);
+      expect(popover.getByRole("button", { name: "1x" }).getAttribute("aria-pressed")).toBe("true");
+      fireEvent.click(popover.getByRole("button", { name: "1.25x" }));
+      expect(onRateChange).toHaveBeenCalledWith(1.25);
+      expect(el.playbackRate).toBe(1.25);
+      expect(popover.getByRole("button", { name: "1.25x" }).getAttribute("aria-pressed")).toBe("true");
+      expect(popover.getByRole("button", { name: "1x" }).getAttribute("aria-pressed")).toBe("false");
+      for (const b of popover.getAllByRole("button")) expect(b.className).toContain("min-h-12");
+    });
+    test("Reset returns 1", async () => {
+      const onRateChange = mock((_: number) => {});
+      const { popover, el } = await openChips({ rate: 1.5, onRateChange });
+      expect(popover.getByRole("button", { name: "1.5x" }).getAttribute("aria-pressed")).toBe("true");
+      fireEvent.click(popover.getByRole("button", { name: "Reset" }));
+      expect(onRateChange).toHaveBeenLastCalledWith(1);
+      expect(el.playbackRate).toBe(1);
+      expect(popover.getByRole("button", { name: "1x" }).getAttribute("aria-pressed")).toBe("true");
+    });
+    test("the default stays the radio menu", () => {
+      const { root } = setup();
+      fireEvent.pointerDown(root.querySelector("[data-slot=player-rate]")!, { button: 0, pointerType: "mouse" });
+      expect(document.body.querySelector("[data-slot=player-rate-chips]")).toBeNull();
+    });
+  });
+
+  describe("K6 full size sheet", () => {
+    const full = (props: Partial<Parameters<typeof Player>[0]> = {}) => setup({ kind: "audio", layout: "audio", size: "full", ...props });
+    test("full size renders a close button on a 390 px viewport", () => {
+      const original = window.innerWidth;
+      window.innerWidth = 390;
+      try {
+        const onClose = mock(() => {});
+        const { root } = full({ onClose });
+        const close = root.querySelector("[data-slot=player-close]") as HTMLElement;
+        expect(close).toBeTruthy();
+        expect(close.getAttribute("aria-label")).toBe("Close player: Building a pizza oven");
+        expect(close.className).not.toMatch(/(^|\s)(max-sm:|sm:)?hidden(\s|$)/);
+        expect(close.className).toContain("end-");
+        expect(close.className).toContain("top-");
+        expect(close.className).toContain("min-h-12");
+        expect(root.getAttribute("role")).toBe("dialog");
+        expect(root.getAttribute("aria-modal")).toBe("true");
+        fireEvent.click(close);
+        expect(onClose).toHaveBeenCalledTimes(1);
+      } finally {
+        window.innerWidth = original;
+      }
+    });
+    test("inline size draws no close button and Escape does nothing", () => {
+      const onClose = mock(() => {});
+      const { root } = setup({ kind: "audio", layout: "audio", onClose });
+      expect(root.querySelector("[data-slot=player-close]")).toBeNull();
+      fireEvent.keyDown(root.querySelector("button")!, { key: "Escape" });
+      expect(onClose).not.toHaveBeenCalled();
+    });
+    test("Escape calls onClose", () => {
+      const onClose = mock(() => {});
+      const { root } = full({ onClose });
+      fireEvent.keyDown(root.querySelector("[data-slot=player-close]")!, { key: "Escape" });
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+    test("Escape closing the rate chips does not also close the sheet", async () => {
+      const onClose = mock(() => {});
+      const { root } = full({ onClose, rateVariant: "chips" });
+      fireEvent.click(root.querySelector("[data-slot=player-rate]")!);
+      const chips = await waitFor(() => {
+        const el = document.body.querySelector("[data-slot=player-rate-chips]");
+        if (!el) throw new Error("chips not open");
+        return el as HTMLElement;
+      });
+      fireEvent.keyDown(chips.querySelector("button")!, { key: "Escape" });
+      await waitFor(() => expect(document.body.querySelector("[data-slot=player-rate-chips]")).toBeNull());
+      expect(onClose).not.toHaveBeenCalled();
+    });
+    test("focus starts on the close button and Tab wraps inside the sheet", () => {
+      const { root } = full({ onClose: () => {} });
+      const close = root.querySelector("[data-slot=player-close]") as HTMLElement;
+      expect(document.activeElement).toBe(close);
+      const focusable = Array.from(root.querySelectorAll<HTMLElement>("button:not([disabled]), [href], input, [tabindex]:not([tabindex='-1'])"));
+      const last = focusable[focusable.length - 1]!;
+      last.focus();
+      expect(fireEvent.keyDown(last, { key: "Tab" })).toBe(false);
+      expect(document.activeElement).toBe(focusable[0] ?? null);
+      const first = focusable[0]!;
+      first.focus();
+      expect(fireEvent.keyDown(first, { key: "Tab", shiftKey: true })).toBe(false);
+      expect(document.activeElement).toBe(last);
+    });
+    test("safe-area padding is on the sheet", () => {
+      const { root } = full({ onClose: () => {} });
+      expect(root.className).toContain("env(safe-area-inset-top)");
+      expect(root.className).toContain("env(safe-area-inset-bottom)");
+    });
+    test("lyricsSlot and queueSlot render in the sheet", () => {
+      const onQueue = mock(() => {});
+      const { root, getByLabelText } = full({ onClose: () => {}, onQueue, lyricsSlot: <p>Custom lyrics</p>, queueSlot: <p>Custom queue</p> });
+      expect(root.textContent).not.toContain("Custom queue");
+      fireEvent.click(getByLabelText("Up next"));
+      expect(onQueue).toHaveBeenCalled();
+      expect(root.querySelector("[data-slot=player-queue-panel]")!.textContent).toBe("Custom queue");
+      expect(root.textContent).not.toContain("Custom lyrics");
+      fireEvent.click(getByLabelText("Lyrics"));
+      expect(root.querySelector("[data-slot=player-lyrics]")!.textContent).toBe("Custom lyrics");
+    });
+    test("slots are ignored at inline size", () => {
+      const { root, queryByLabelText } = setup({ kind: "audio", layout: "audio", lyricsSlot: <p>Custom lyrics</p>, queueSlot: <p>Custom queue</p> });
+      expect(queryByLabelText("Lyrics")).toBeNull();
+      expect(queryByLabelText("Up next")).toBeNull();
+      expect(root.textContent).not.toContain("Custom");
+    });
   });
 
   test("every control has a name", () => {

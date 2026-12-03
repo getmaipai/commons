@@ -193,3 +193,9 @@ export function shouldResume(position: number | undefined, duration: number, com
 
 /** Why onProgress fired. */
 export type ProgressReason = "interval" | "pause" | "seek" | "unload" | "ended";
+
+/** The speeds the rate chips offer (K6). Every one is also in `PLAYBACK_RATES`, so `snapRate` keeps them as they are. */
+export const RATE_CHIPS = [0.75, 1, 1.25, 1.5] as const;
+
+/** The speed the chips' Reset returns to. */
+export const DEFAULT_RATE = 1;

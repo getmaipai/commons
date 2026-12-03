@@ -43,6 +43,8 @@ import {
   DropdownMenuTrigger,
 } from "@/kit/ui/dropdown-menu";
 import { cn } from "@/kit/utils";
+import { Popover, PopoverContent, PopoverTrigger } from "@/kit/ui/popover";
+import { handleSheetKey, useSheetFocus } from "@/kit/primitives/playerSheet";
 import {
   ARROW_SEEK_S,
   chapterIndexAt,
@@ -53,6 +55,8 @@ import {
   HOLD_RATE,
   normalizeChapters,
   PLAYBACK_RATES,
+  RATE_CHIPS,
+  DEFAULT_RATE,
   snapRate,
   PROGRESS_INTERVAL_MS,
   PULL_DOCK_PX,
@@ -135,6 +139,7 @@ export interface PlayerCopy {
   back: (s: number) => string;
   ahead: (s: number) => string;
   speed: string;
+  resetSpeed: string;
   chapters: string;
   captions: string;
   pip: string;
@@ -171,6 +176,7 @@ export const defaultPlayerCopy = (): PlayerCopy => ({
   back: (s) => i18n._({ id: "ui.Back {seconds} seconds", message: "Back {seconds} seconds", values: { seconds: s } }),
   ahead: (s) => i18n._({ id: "ui.Ahead {seconds} seconds", message: "Ahead {seconds} seconds", values: { seconds: s } }),
   speed: i18n._({ id: "ui.Playback speed", message: "Playback speed" }),
+  resetSpeed: i18n._({ id: "ui.Reset speed", message: "Reset" }),
   chapters: i18n._({ id: "ui.Chapters", message: "Chapters" }),
   captions: i18n._({ id: "ui.Captions", message: "Captions" }),
   pip: i18n._({ id: "ui.Picture in picture", message: "Picture in picture" }),
@@ -267,6 +273,9 @@ export interface PlayerProps {
   /** Playback rate to apply (the person's speed setting). Hold-for-2x never reports through onRateChange. */
   rate?: number;
   onRateChange?: (rate: number) => void;
+  /** K6: `menu` (default) is the radio menu of every speed; `chips` is a popover of 0.75x, 1x, 1.25x and 1.5x chips (each a
+   * toggle, 48 px) and a Reset that returns to 1x. The trigger is the same either way. */
+  rateVariant?: "menu" | "chips";
   /** Every 10 s while playing, on pause, after a seek, at the end and on unload. */
   onProgress?: (progress: PlayerProgress) => void;
   onEnded?: () => void;
@@ -278,6 +287,16 @@ export interface PlayerProps {
   /** Leave the mini bar for the full player. */
   onExpand?: () => void;
   onClose?: () => void;
+  /** K6: `full` makes the `audio` layout a sheet that covers the viewport: a close button at the top end (always shown, wired to
+   * `onClose`; it is drawn only when `onClose` is passed), safe-area padding, focus kept inside, and Escape calls `onClose`.
+   * `inline` (default) is the layout in the page. Other layouts ignore it. */
+  size?: "inline" | "full";
+  /** K6: with `size="full"`, the host's queue, drawn in a panel under the tools when the Up next button is tapped (that button
+   * then also appears without `onQueue`; `onQueue` still runs). Ignored at `inline`. */
+  queueSlot?: ReactNode;
+  /** K6: with `size="full"`, the host's lyrics, drawn in place of the cover when the lyrics button is tapped (the button then
+   * appears without `lyrics`, and `onLyricsOpen` is not called). Ignored at `inline`. */
+  lyricsSlot?: ReactNode;
   /** Extra cast targets (the household's screens), drawn beside the browser's own cast and AirPlay buttons. */
   castSlot?: ReactNode;
   /** Extra controls in the audio and mini layouts (shuffle, sleep timer, like). */
@@ -485,6 +504,7 @@ export function Player(props: PlayerProps) {
     autoPlay = false,
     rate,
     onRateChange,
+    rateVariant = "menu",
     onProgress,
     onEnded,
     onNext,
@@ -492,6 +512,9 @@ export function Player(props: PlayerProps) {
     onDock,
     onExpand,
     onClose,
+    size = "inline",
+    queueSlot,
+    lyricsSlot,
     castSlot,
     actionsSlot,
     mediaSession = true,
@@ -542,6 +565,9 @@ export function Player(props: PlayerProps) {
   const [time, setTime] = useState(0);
   const [lyricsOpen, setLyricsOpen] = useState(false);
   const [transcriptOpen, setTranscriptOpen] = useState(false);
+  const [queueOpen, setQueueOpen] = useState(false);
+  const sheet = size === "full" && layout === "audio";
+  useSheetFocus(sheet, rootRef);
   const likePops = useLikePop(liked);
   const [sleep, setSleep] = useState<SleepState>(null);
   const sleepRef = useRef<SleepState>(null);
@@ -980,7 +1006,8 @@ export function Player(props: PlayerProps) {
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     const target = event.target as HTMLElement;
-    if (target.closest("input, textarea, select, [role=menu], [role=menuitem], [role=menuitemradio], [role=slider]")) return;
+    if (sheet && handleSheetKey(event, rootRef.current, onClose)) return;
+    if (target.closest("input, textarea, select, [role=menu], [role=menuitem], [role=menuitemradio], [role=slider], [data-slot=player-rate-chips]")) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const key = event.key;
     if (key === " " || key === "k") {
@@ -1198,7 +1225,29 @@ export function Player(props: PlayerProps) {
   ) : null;
   const skipBack = skip?.back ?? 10;
   const skipForward = skip?.forward ?? 10;
-  const rateMenu = (
+  const rateTrigger = (
+    <Button type="button" variant="ghost" size="icon" aria-label={`${copy.speed}: ${currentRate}x`} data-slot="player-rate">
+      <span className="text-sm font-semibold tabular-nums">{currentRate}x</span>
+    </Button>
+  );
+  const rateChips = (
+    <Popover>
+      <PopoverTrigger asChild>{rateTrigger}</PopoverTrigger>
+      <PopoverContent data-slot="player-rate-chips" container={container} align="end" sideOffset={4} collisionPadding={8} aria-label={copy.speed} width="auto" padding="none" className="z-[var(--z-popover)] p-2">
+        <div className="flex flex-wrap items-center gap-1">
+          {RATE_CHIPS.map((r) => (
+            <Button key={r} type="button" variant={currentRate === r ? "secondary" : "ghost"} aria-pressed={currentRate === r} className={cn("min-h-12 min-w-12 px-3 tabular-nums", currentRate === r && "text-primary")} onClick={() => chooseRate(r)}>
+              {r}x
+            </Button>
+          ))}
+          <Button type="button" variant="ghost" className="min-h-12 min-w-12 px-3" onClick={() => chooseRate(DEFAULT_RATE)}>
+            {copy.resetSpeed}
+          </Button>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+  const rateMenu = rateVariant === "chips" ? rateChips : (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" aria-label={`${copy.speed}: ${currentRate}x`} data-slot="player-rate">
@@ -1620,17 +1669,21 @@ export function Player(props: PlayerProps) {
   const repeatMode = repeat ?? "off";
   const repeatLabel = repeatMode === "one" ? copy.repeatOne : repeatMode === "all" ? copy.repeatAll : copy.repeatOff;
   const HeartGlyph = getIcon("heart");
+  const queueSlotOn = sheet && queueSlot !== undefined && queueSlot !== null;
+  const lyricsSlotOn = sheet && lyricsSlot !== undefined && lyricsSlot !== null;
+  const lyricsBox = "aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5";
   return withAmbient(
     // Shortcuts are delegated from the focused control inside, the way a media player takes them.
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
-    <div ref={rootRef} data-slot="player" data-layout="audio" data-immersive={artTint ? "true" : undefined} onKeyDown={onKeyDown} className={cn("relative isolate w-full", audioLayout === "container" && "@container/player", artTint && immersivePhone && "dark min-h-dvh text-foreground max-sm:pb-32")}>
+    <div ref={rootRef} data-slot="player" data-layout="audio" data-size={sheet ? "full" : undefined} data-immersive={artTint ? "true" : undefined} role={sheet ? "dialog" : undefined} aria-modal={sheet ? true : undefined} aria-label={sheet ? title : undefined} tabIndex={sheet ? -1 : undefined} onKeyDown={onKeyDown} className={cn("relative isolate w-full", sheet && "fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-background pt-[calc(env(safe-area-inset-top)+3.5rem)] pb-[env(safe-area-inset-bottom)] ps-[calc(env(safe-area-inset-left)+1rem)] pe-[calc(env(safe-area-inset-right)+1rem)] outline-none", audioLayout === "container" && "@container/player", artTint && immersivePhone && "dark min-h-dvh text-foreground max-sm:pb-32")}>
       <ArtGradient art={poster} immersive className="h-full" />
-      {statusSlot ? <div data-slot="player-status" className="absolute end-0 top-0 z-10">{statusSlot}</div> : null}
+      {statusSlot ? <div data-slot="player-status" className={cn("absolute top-0 z-10", sheet ? "end-14" : "end-0")}>{statusSlot}</div> : null}
+      {sheet && onClose ? <Button type="button" variant="ghost" size="icon" data-slot="player-close" className="absolute end-[calc(env(safe-area-inset-right)+0.5rem)] top-[calc(env(safe-area-inset-top)+0.5rem)] z-20 min-h-12 min-w-12" aria-label={`${copy.close}: ${title}`} title={`${copy.close}: ${title}`} onClick={onClose}><Icon name="x" /></Button> : null}
       {spectrum ? <div aria-hidden data-slot="player-spectrum-band" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-1/2"><PlayerSpectrum levels={spectrum.levels} active={playing} /></div> : null}
       <MediaController key="controller" ref={controllerRef as never} audio noHotkeys autohide="-1" defaultStreamType="on-demand" style={audioVars}>
         {mediaElement}
         <div className={cn(audioLayout === "container" ? "grid w-full gap-8 @md/player:grid-cols-2 @md/player:items-center" : "grid w-full gap-8 sm:grid-cols-2 sm:items-center", artTint && "max-sm:gap-3", stacked && "lg:grid-cols-1")}>
-          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-y-auto rounded-[var(--radius-card)] bg-card p-5" data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art(cn("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] lg:justify-self-start", artTint && "max-sm:[-webkit-mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent),linear-gradient(to_bottom,transparent,#000_14%,#000_80%,transparent)] max-sm:[-webkit-mask-composite:source-in] max-sm:[mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent),linear-gradient(to_bottom,transparent,#000_14%,#000_80%,transparent)] max-sm:[mask-composite:intersect] max-sm:mt-3 max-sm:aspect-square max-sm:h-auto max-sm:w-[min(74vw,36dvh)] max-sm:max-w-none max-sm:justify-self-center"), artSpring, cn("rounded-[var(--radius-card)]", artTint && "max-sm:rounded-none"))}
+          {transcriptOpen && transcript?.length ? <div className="aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] overflow-hidden rounded-[var(--radius-card)] bg-card p-4" data-slot="player-transcript"><TranscriptPanel lines={transcript} getMedia={() => media.current} onSeek={seekTo} label={transcriptLabel} className="h-full" /></div> : lyricsOpen && lyricsSlotOn ? <div className={lyricsBox} data-slot="player-lyrics">{lyricsSlot}</div> : lyricsOpen ? <div className={lyricsBox} data-slot="player-lyrics"><LyricsList lines={lyrics?.lines} text={lyrics?.text} currentTime={time} onSeek={t => { if (media.current) media.current.currentTime = t; }} labels={{ label: lyricsLabel, empty: lyricsLoading ? i18n._({ id: "ui.Looking for lyrics...", message: "Looking for lyrics..." }) : lyricsEmptyText }} largeCurrent blurByDistance={lyricsBlur} /></div> : art(cn("aspect-square w-full max-w-md justify-self-center max-sm:w-[60vw] lg:justify-self-start", artTint && "max-sm:[-webkit-mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent),linear-gradient(to_bottom,transparent,#000_14%,#000_80%,transparent)] max-sm:[-webkit-mask-composite:source-in] max-sm:[mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent),linear-gradient(to_bottom,transparent,#000_14%,#000_80%,transparent)] max-sm:[mask-composite:intersect] max-sm:mt-3 max-sm:aspect-square max-sm:h-auto max-sm:w-[min(74vw,36dvh)] max-sm:max-w-none max-sm:justify-self-center"), artSpring, cn("rounded-[var(--radius-card)]", artTint && "max-sm:rounded-none"))}
           <div className={cn("flex min-w-0 flex-col gap-5", artTint && "max-sm:gap-3")}>
             <div className={cn("min-w-0", stacked && "lg:hidden", artTint && "max-sm:mt-1")} data-slot="player-titles">
               <p className="line-clamp-3 min-w-0 text-2xl font-bold tracking-tight max-sm:text-3xl lg:line-clamp-3">{title}</p>
@@ -1692,8 +1745,8 @@ export function Player(props: PlayerProps) {
                 </Button>
               ) : null}
               {actionsSlot}
-              {onQueue ? <Button type="button" variant="ghost" size="icon" className={tool} aria-label={copy.upNext} data-slot="player-queue" onClick={onQueue}><Icon name="list-music" /></Button> : null}
-              {lyrics ? <Button type="button" variant={lyricsOpen ? "secondary" : "ghost"} size="icon" className={tool} aria-label={lyricsLabel} aria-pressed={lyricsOpen} onClick={() => { if (!lyricsOpen && !lyrics?.text && !lyrics?.lines?.length && requestedLyricsFor.current !== src) { requestedLyricsFor.current = src; onLyricsOpen?.(); } setTranscriptOpen(false); setLyricsOpen(value => !value); }}><Icon name="mic-vocal" /></Button> : null}
+              {onQueue || queueSlotOn ? <Button type="button" variant={queueSlotOn && queueOpen ? "secondary" : "ghost"} size="icon" className={tool} aria-label={copy.upNext} aria-pressed={queueSlotOn ? queueOpen : undefined} data-slot="player-queue" onClick={() => { if (queueSlotOn) setQueueOpen((value) => !value); onQueue?.(); }}><Icon name="list-music" /></Button> : null}
+              {lyrics || lyricsSlotOn ? <Button type="button" variant={lyricsOpen ? "secondary" : "ghost"} size="icon" className={tool} aria-label={lyricsLabel} aria-pressed={lyricsOpen} onClick={() => { if (!lyricsOpen && !lyricsSlotOn && !lyrics?.text && !lyrics?.lines?.length && requestedLyricsFor.current !== src) { requestedLyricsFor.current = src; onLyricsOpen?.(); } setTranscriptOpen(false); setLyricsOpen(value => !value); }}><Icon name="mic-vocal" /></Button> : null}
               {transcript?.length ? <Button type="button" variant={transcriptOpen ? "secondary" : "ghost"} size="icon" className={tool} aria-label={transcriptLabel} aria-pressed={transcriptOpen} data-slot="player-transcript-toggle" onClick={() => { setLyricsOpen(false); setTranscriptOpen((value) => !value); }}><Icon name="scroll-text" /></Button> : null}
               {sleepControl}
               {onShare ? <Button type="button" variant="ghost" size="icon" className={tool} aria-label={copy.share} data-slot="player-share" onClick={onShare}><Icon name="share" /></Button> : null}
@@ -1711,6 +1764,7 @@ export function Player(props: PlayerProps) {
                 <MediaVolumeRange className="p-2.5 max-sm:flex-1" />
               </span> : null}
             </div>
+            {queueSlotOn && queueOpen ? <div data-slot="player-queue-panel" className="max-h-[40dvh] overflow-y-auto rounded-[var(--radius-card)] bg-card p-3">{queueSlot}</div> : null}
             {/* The audio player draws no "Resuming from" line: it appeared after the page had settled and pushed the controls down. The scrubber already shows where it resumed. */}
           </div>
         </div>

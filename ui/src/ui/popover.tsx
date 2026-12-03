@@ -21,15 +21,19 @@ function PopoverContent({
   sideOffset = 4,
   padding = "default",
   width = "default",
+  container,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content> & {
   // Additive (RULE9-COMMONS-VARIANTS-01). "none" removes the inner padding.
   padding?: "default" | "none"
   // "auto" sizes to the content instead of the fixed w-72.
   width?: "default" | "auto"
+  // Where the popover portals to (default: the document body). The Player
+  // passes its own root so its popovers still show in fullscreen.
+  container?: HTMLElement | null
 }) {
   return (
-    <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Portal container={container ?? undefined}>
       <PopoverPrimitive.Content
         data-slot="popover-content"
         align={align}
