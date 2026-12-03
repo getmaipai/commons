@@ -1,0 +1,20 @@
+{
+ "lang": "pl",
+ "strings": {
+  "Desk": "Biurko",
+  "Flip": "Klapki",
+  "Clock color": "Kolor zegara",
+  "Clock font": "Czcionka zegara",
+  "Segments": "Segmenty",
+  "Round": "Okrągła",
+  "Slim": "Wąska",
+  "White": "Biały",
+  "Amber": "Bursztynowy",
+  "Green": "Zielony",
+  "Cyan": "Cyjan",
+  "Blue": "Niebieski",
+  "Pink": "Różowy",
+  "Red": "Czerwony",
+  "Violet": "Fioletowy"
+ }
+}

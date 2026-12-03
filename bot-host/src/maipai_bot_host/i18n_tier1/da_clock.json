@@ -1,0 +1,20 @@
+{
+ "lang": "da",
+ "strings": {
+  "Desk": "Skrivebord",
+  "Flip": "Vendekort",
+  "Clock color": "Urets farve",
+  "Clock font": "Urets skrifttype",
+  "Segments": "Segmenter",
+  "Round": "Rund",
+  "Slim": "Smal",
+  "White": "Hvid",
+  "Amber": "Rav",
+  "Green": "Grøn",
+  "Cyan": "Cyan",
+  "Blue": "Blå",
+  "Pink": "Pink",
+  "Red": "Rød",
+  "Violet": "Violet"
+ }
+}
