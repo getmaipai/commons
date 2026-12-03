@@ -1,6 +1,6 @@
-import { Children, isValidElement, useEffect, useRef, useState, type ComponentProps, type ImgHTMLAttributes, type ReactNode, type RefObject } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useRef, useState, type ComponentProps, type ImgHTMLAttributes, type ReactElement, type ReactNode, type RefObject } from "react";
 import { Card } from "@/kit/primitives/Card";
-import { SafeImage } from "@/kit/primitives/SafeImage";
+import { SafeImage, type SafeImageFallbackArt } from "@/kit/primitives/SafeImage";
 import { Button } from "@/kit/ui/button";
 import { EmptyState, type EmptyStateActionVariant } from "@/kit/primitives/EmptyState";
 import { Section } from "@/kit/primitives/Section";
@@ -143,6 +143,34 @@ interface MediaShelfProps<T> {
   getLoop?: (item: T) => string | undefined;
   /** MEDIA-PARITY-02: the item's name in the reorder buttons ("Drag Lanterns to reorder"). Falls back to `getLabel`, then "item". */
   getReorderLabel?: (item: T) => string;
+  /** K5: what a tile's `SafeImage` shows when its picture is empty or broken: `generated` is a textless generated cover seeded by
+   * `getArtSeed` (default: the item's key), `icon` is the kind icon (an unknown artist or album). A function picks per item. Reaches every
+   * `SafeImage` that `renderItem` returns, unless that image sets the prop itself. Absent: tiles are drawn as before. */
+  fallbackArt?: SafeImageFallbackArt | ((item: T) => SafeImageFallbackArt | undefined);
+  /** K5: the seed of a tile's generated cover. Default: `getKey`. */
+  getArtSeed?: (item: T) => string;
+  /** K5: every tile's `SafeImage` shows a pulsing skeleton until its picture loads. */
+  loadingSkeleton?: boolean;
+}
+
+type ArtProps = { fallbackArt?: SafeImageFallbackArt; artSeed?: string; loadingSkeleton?: boolean };
+
+/** Hands the shelf's art props to every `SafeImage` in a tile's media; a prop the image already sets is kept. */
+function withArtProps(node: ReactNode, art: ArtProps): ReactNode {
+  if (art.fallbackArt === undefined && !art.loadingSkeleton) return node;
+  const walk = (child: ReactNode): ReactNode => {
+    if (!isValidElement(child)) return child;
+    const props = child.props as Record<string, unknown> & { children?: ReactNode };
+    if (child.type === SafeImage) {
+      const extra: ArtProps = {};
+      if (props.fallbackArt === undefined && art.fallbackArt !== undefined) { extra.fallbackArt = art.fallbackArt; if (props.artSeed === undefined) extra.artSeed = art.artSeed; }
+      if (props.loadingSkeleton === undefined && art.loadingSkeleton) extra.loadingSkeleton = true;
+      return cloneElement(child as ReactElement<ArtProps>, extra);
+    }
+    if (props.children === undefined) return child;
+    return cloneElement(child as ReactElement<{ children?: ReactNode }>, undefined, Children.map(props.children, walk));
+  };
+  return Children.map(node, walk);
 }
 
 function clampProgress(value: number | undefined): number {
@@ -213,6 +241,9 @@ export function MediaShelf<T>({
   reorder: reorderConfig,
   getReorderLabel,
   getLoop,
+  fallbackArt,
+  getArtSeed,
+  loadingSkeleton,
 }: MediaShelfProps<T>) {
   const collapsed = isLocked ? collapseLocked(allItems, isLocked, isMaking) : { open: allItems, hasLocked: false, making: false };
   const { hasLocked, making } = collapsed;
@@ -228,6 +259,11 @@ export function MediaShelf<T>({
   // One identical tile for any number of locked items, in the shelf's own media box (a row in vertical lists).
   const lockTile = (shape: "fill" | "row") => <LockTile shape={shape} making={making} onUnlock={onUnlock} />;
   const { far } = useSurface();
+  // The tile's media with the shelf's art props handed to its pictures.
+  const mediaOf = (item: T) => {
+    const kind = typeof fallbackArt === "function" ? fallbackArt(item) : fallbackArt;
+    return withArtProps(renderItem(item), { fallbackArt: kind, artSeed: kind === "generated" ? (getArtSeed?.(item) ?? getKey(item)) : undefined, loadingSkeleton });
+  };
   // A plain shelf is a section of the page with its own heading row; a card shelf is the kit Section card.
   const Frame = variant === "plain" || variant === "filmstrip" ? PlainShelfFrame : CardShelfFrame;
   const circle = artShape === "circle";
@@ -266,7 +302,7 @@ export function MediaShelf<T>({
         {reorder.toggle}
         <ul ref={reorder.containerRef as RefObject<HTMLUListElement>} aria-label={name} className="flex min-w-0 list-none flex-col gap-3 p-0" data-slot="media-shelf" data-orientation="vertical" data-density={density}>
           {items.map((item, i) => {
-            const media = renderItem(item);
+            const media = mediaOf(item);
             return (
             <li
               key={getKey(item)}
@@ -386,7 +422,7 @@ export function MediaShelf<T>({
       )}
     >
       {listItems.map((item) => {
-        const media = renderItem(item);
+        const media = mediaOf(item);
         return (
         <li
           key={getKey(item)}

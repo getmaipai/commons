@@ -1,6 +1,8 @@
-import { fireEvent, render } from "@testing-library/react";
-import { describe, expect, test } from "bun:test";
+import { cleanup, fireEvent, render } from "@testing-library/react";
+import { afterEach, describe, expect, test } from "bun:test";
 import { SafeImage, initials } from "./SafeImage";
+
+afterEach(cleanup);
 
 describe("SafeImage seeded art fallback", () => {
   test("stable seeds choose stable hue pairs and distinct seeds choose different art", () => {
@@ -116,5 +118,56 @@ describe("art covers keep the kind icon (KIT-QA-01)", () => {
     expect(a.container.querySelector('[data-slot="generated-cover"]')).not.toBeNull();
     expect(a.container.querySelector('[data-slot="generated-cover"]')!.innerHTML).toBe(b.container.querySelector('[data-slot="generated-cover"]')!.innerHTML);
     expect(plain.container.querySelector('[data-slot="generated-cover"]')).toBeNull();
+  });
+});
+
+describe("SafeImage fallback art (K5)", () => {
+  test("same id gives the same generated cover, with no title text", () => {
+    const a = render(<SafeImage src={null} fallbackArt="generated" artSeed="album-7" />);
+    const b = render(<SafeImage src={null} fallbackArt="generated" artSeed="album-7" />);
+    const c = render(<SafeImage src={null} fallbackArt="generated" artSeed="album-8" />);
+    const cover = (v: ReturnType<typeof render>) => v.container.querySelector('[data-slot="generated-cover"]')!;
+    expect(cover(a)).not.toBeNull();
+    expect(a.container.innerHTML).toBe(b.container.innerHTML);
+    expect(cover(a).innerHTML).toBe(cover(b).innerHTML);
+    // The cover alone can repeat a glyph; with the seeded tints around it another id draws another tile.
+    expect(a.container.innerHTML).not.toBe(c.container.innerHTML);
+    expect(a.container.querySelector('[data-slot="generated-cover-title"]')).toBeNull();
+    expect(a.container.querySelector('[data-slot="safe-image-fallback"]')!.getAttribute("data-fallback-art")).toBe("generated");
+  });
+  test("a generated fallback with no seed at all stays the plain tile", () => {
+    const { container } = render(<SafeImage src={null} fallbackArt="generated" />);
+    expect(container.querySelector('[data-slot="generated-cover"]')).toBeNull();
+  });
+  test("a broken source also falls back to the generated cover", () => {
+    const view = render(<SafeImage src="/bad.jpg" alt="Cover" fallbackArt="generated" artSeed="album-7" />);
+    fireEvent.error(view.getByRole("img", { name: "Cover" }));
+    expect(view.container.querySelector('[data-slot="generated-cover"]')).not.toBeNull();
+  });
+  test("unknown artist shows icon", () => {
+    const { container } = render(<SafeImage src={null} kind="person" fallbackArt="icon" artSeed="artist-1" tintSeed="Unknown" />);
+    const tile = container.querySelector('[data-slot="safe-image-fallback"]')!;
+    expect(tile.getAttribute("data-fallback-art")).toBe("icon");
+    expect(tile.querySelector('[data-slot="safe-image-icon"]')).not.toBeNull();
+    expect(tile.querySelector('[data-slot="generated-cover"]')).toBeNull();
+    expect(tile.querySelector('[data-slot="safe-image-initial"]')).toBeNull();
+  });
+  test("skeleton shows then swaps", () => {
+    const view = render(<SafeImage src="/good.jpg" alt="Mountain" loadingSkeleton />);
+    const image = view.getByRole("img", { name: "Mountain" });
+    expect(view.container.querySelector('[data-slot="safe-image-skeleton"]')).not.toBeNull();
+    expect(image.getAttribute("data-loading")).toBe("");
+    fireEvent.load(image);
+    expect(view.container.querySelector('[data-slot="safe-image-skeleton"]')).toBeNull();
+    expect(image.getAttribute("data-loading")).toBeNull();
+    view.rerender(<SafeImage src="/next.jpg" alt="Mountain" loadingSkeleton />);
+    expect(view.container.querySelector('[data-slot="safe-image-skeleton"]')).not.toBeNull();
+  });
+  test("no skeleton without the prop, and none once the picture failed", () => {
+    const plain = render(<SafeImage src="/good.jpg" alt="Mountain" />);
+    expect(plain.container.querySelector('[data-slot="safe-image-skeleton"]')).toBeNull();
+    const view = render(<SafeImage src="/bad.jpg" alt="Cover" loadingSkeleton />);
+    fireEvent.error(view.getByRole("img", { name: "Cover" }));
+    expect(view.container.querySelector('[data-slot="safe-image-skeleton"]')).toBeNull();
   });
 });

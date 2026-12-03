@@ -51,10 +51,17 @@ function Glyph({ index }: { index: number }) {
   return <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-[9%] size-[82%]">{lines}</svg>;
 }
 
-export interface GeneratedCoverProps { title: string; hash?: number }
+export interface GeneratedCoverProps {
+  title: string;
+  hash?: number;
+  /** K5: draw the cover with no title element, for a tile whose caption already names the item. `title` then only seeds the art
+   * (pass the item's id) and is never drawn. */
+  textless?: boolean;
+}
 
-export function GeneratedCover({ title, hash }: GeneratedCoverProps) {
+export function GeneratedCover({ title, hash, textless = false }: GeneratedCoverProps) {
   const name = title.trim();
+  const showTitle = name !== "" && !textless;
   const seed = hash ?? hashOf(name);
   const style = (seed >>> 3) % COVER_STYLES;
   const length = [...name].length;
@@ -96,7 +103,7 @@ export function GeneratedCover({ title, hash }: GeneratedCoverProps) {
       {[0, 1, 2, 3].map(blob)}
       <div aria-hidden className={fill} style={{ background: "var(--art-dim)" }} />
       <div className="absolute inset-0 flex items-center justify-center" style={{ padding: "9%" }}>
-        {name ? <span data-slot="generated-cover-title" data-title={name} style={heading} /> : null}
+        {showTitle ? <span data-slot="generated-cover-title" data-title={name} style={heading} /> : null}
       </div>
     </>);
   } else {
@@ -104,11 +111,11 @@ export function GeneratedCover({ title, hash }: GeneratedCoverProps) {
       <div aria-hidden className={fill} style={{ background: tints[0] }} />
       <Glyph index={(seed >>> 6) % COVER_GLYPHS} />
       <div aria-hidden className={fill} style={{ background: "var(--art-scrim-strong)" }} />
-      {name ? <div className="absolute inset-x-0 bottom-0" style={{ padding: "6%" }}><span data-slot="generated-cover-title" data-title={name} style={{ ...heading, fontSize: `${Math.min(coverTitleSize(length), 9)}cqw`, textAlign: "left", display: "block" }} /></div> : null}
+      {showTitle ? <div className="absolute inset-x-0 bottom-0" style={{ padding: "6%" }}><span data-slot="generated-cover-title" data-title={name} style={{ ...heading, fontSize: `${Math.min(coverTitleSize(length), 9)}cqw`, textAlign: "left", display: "block" }} /></div> : null}
     </>);
   }
   return (
-    <div data-slot="generated-cover" data-style={style === 0 ? "mesh" : "glyph"} aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div data-slot="generated-cover" data-style={style === 0 ? "mesh" : "glyph"} data-textless={textless ? "" : undefined} aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       {body}
     </div>
   );

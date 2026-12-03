@@ -1,6 +1,7 @@
 import { describe, expect, test, mock, afterEach } from "bun:test";
 import { render, cleanup, fireEvent } from "@testing-library/react";
 import { MediaShelf, MediaTileOverlay } from "@/kit/primitives/MediaShelf";
+import { SafeImage } from "@/kit/primitives/SafeImage";
 
 afterEach(cleanup);
 
@@ -605,5 +606,36 @@ describe("MediaShelf scroll arrows", () => {
     expect(document.activeElement).toBe(getByText("Song 1"));
     fireEvent.keyDown(document.activeElement!, { key: "ArrowLeft" });
     expect(document.activeElement).toBe(first);
+  });
+});
+
+describe("MediaShelf fallback art (K5)", () => {
+  const base = { items: tracks, getKey: (t: Track) => t.id, renderItem: () => <SafeImage src={null} kind="music" alt="" className="size-full" /> };
+  test("tiles draw a textless generated cover seeded by the item key", () => {
+    const { container } = render(<MediaShelf {...base} fallbackArt="generated" />);
+    const covers = container.querySelectorAll('[data-slot="generated-cover"]');
+    expect(covers).toHaveLength(2);
+    expect(covers[0]!.innerHTML).not.toBe(covers[1]!.innerHTML);
+    expect(container.querySelector('[data-slot="generated-cover-title"]')).toBeNull();
+    const again = render(<MediaShelf {...base} fallbackArt="generated" />);
+    expect(again.container.querySelectorAll('[data-slot="generated-cover"]')[0]!.innerHTML).toBe(covers[0]!.innerHTML);
+  });
+  test("getArtSeed overrides the key and fallbackArt can pick the icon per item", () => {
+    const { container } = render(<MediaShelf {...base} fallbackArt={(t) => (t.id === "2" ? "icon" : "generated")} getArtSeed={(t) => `album-${t.id}`} />);
+    const tiles = container.querySelectorAll('[data-slot="safe-image-fallback"]');
+    expect(tiles[0]!.getAttribute("data-fallback-art")).toBe("generated");
+    expect(tiles[1]!.getAttribute("data-fallback-art")).toBe("icon");
+    expect(tiles[1]!.querySelector('[data-slot="generated-cover"]')).toBeNull();
+  });
+  test("loadingSkeleton reaches every picture tile", () => {
+    const { container } = render(<MediaShelf {...base} renderItem={(t) => <SafeImage src={`/${t.id}.jpg`} alt="" className="size-full" />} loadingSkeleton />);
+    expect(container.querySelectorAll('[data-slot="safe-image-skeleton"]')).toHaveLength(2);
+  });
+  test("a SafeImage's own props win, and a shelf without the props is unchanged", () => {
+    const own = render(<MediaShelf {...base} renderItem={() => <SafeImage src={null} kind="music" alt="" fallbackArt="icon" />} fallbackArt="generated" />);
+    expect(own.container.querySelector('[data-slot="generated-cover"]')).toBeNull();
+    const plain = render(<MediaShelf {...base} />);
+    expect(plain.container.querySelector('[data-slot="generated-cover"]')).toBeNull();
+    expect(plain.container.querySelector('[data-fallback-art]')).toBeNull();
   });
 });

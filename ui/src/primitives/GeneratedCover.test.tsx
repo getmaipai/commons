@@ -29,3 +29,21 @@ describe("GeneratedCover", () => {
     expect(coverTitleSize(20)).toBeGreaterThan(coverTitleSize(60));
   });
 });
+
+describe("GeneratedCover textless (K5)", () => {
+  test("textless cover has no title element", () => {
+    for (const n of NAMES) {
+      const { container } = render(<GeneratedCover title={n} textless />);
+      expect(container.querySelector('[data-slot="generated-cover-title"]')).toBeNull();
+      expect(container.querySelector('[data-slot="generated-cover"]')!.getAttribute("data-textless")).toBe("");
+      expect(container.textContent).toBe("");
+    }
+  });
+  test("same id gives the same cover and another id gives another", () => {
+    const a = render(<GeneratedCover title="track-0042" textless />);
+    const b = render(<GeneratedCover title="track-0042" textless />);
+    const c = render(<GeneratedCover title="track-0043" textless />);
+    expect(a.container.innerHTML).toBe(b.container.innerHTML);
+    expect(a.container.innerHTML).not.toBe(c.container.innerHTML);
+  });
+});
