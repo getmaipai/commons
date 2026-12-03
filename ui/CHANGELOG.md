@@ -1,3 +1,7 @@
+## [ui-v0.5.891] - 2026-12-03
+
+- UC6: Added the `TabsList` `ink` variant with a measured sliding selection block for compact mode switches and feed section tabs.
+
 ## [ui-v0.5.890] - 2026-12-03
 
 - `ActivityPopover`: optional status capsule trigger for running and blocked jobs, with a normalized progress ring (UC7; details in `UI-DECISIONS.md`).
@@ -4894,3 +4898,6 @@ the kit" (home/docs/design/home-pages-2026-09-20.md, HOME-UI-01).
 
 - Image and Video Create: add the requested Lucide icons, `media_shelf.variant: "filmstrip"` with square captionless tiles and count, `media_shelf.batch`, and `split_view.aside_width: "control"` with an optional pinned `aside_footer`.
 - `media_stage` accepts optional zoom, status pill and metadata chip row props; `result_feed.look: "card"` accepts optional chip metadata.
+## [ui-v0.5.891] - 2026-12-03
+
+- UC6: Added the `TabsList` `ink` variant with a measured sliding selection block for compact mode switches and feed section tabs.

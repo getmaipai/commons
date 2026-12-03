@@ -2,8 +2,11 @@
 
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
+import * as React from "react"
 
 import { cn } from "../../lib/utils"
+
+const TabsVariantContext = React.createContext<string | undefined>(undefined)
 
 function Tabs({
   className,
@@ -35,6 +38,7 @@ const tabsListVariants = cva(
         // sideways on a phone, the selected one filled with the page's text
         // colour. Additive; the default and line variants are unchanged.
         pill: "h-auto! max-w-full justify-start gap-1.5 overflow-x-auto overflow-y-hidden rounded-none bg-transparent p-0.5 [scrollbar-width:none]",
+        ink: "relative h-[var(--ctl-l)] gap-1 rounded-full border border-[var(--elevation-hairline)] bg-[var(--chip-fill)] p-1 shadow-none",
       },
     },
     defaultVariants: {
@@ -52,18 +56,60 @@ function TabsList({
   /** Chip strip: triggers keep their width and the row scrolls sideways with no scrollbar. Under `html[data-pro-look]` the pill variant does this by default; `false` opts out. */
   scroll?: boolean
 }) {
+  const listRef = React.useRef<HTMLDivElement>(null)
+  const [inkMeasured, setInkMeasured] = React.useState(false)
+  const isInk = variant === "ink"
+  const measureInk = React.useCallback(() => {
+    if (!isInk || !listRef.current) return
+    const list = listRef.current
+    const active = list.querySelector<HTMLElement>("[role='tab'][data-active], [role='tab'][aria-selected='true']")
+    if (!active) return
+    const rtl = getComputedStyle(list).direction === "rtl"
+    const scroll = list.scrollLeft
+    const x = rtl
+      ? list.scrollWidth - (active.offsetLeft + active.offsetWidth) - scroll
+      : active.offsetLeft - scroll
+    list.style.setProperty("--ink-x", `${x}px`)
+    list.style.setProperty("--ink-w", `${active.offsetWidth}px`)
+    list.style.setProperty("--ink-translate", rtl ? `-${x}px` : `${x}px`)
+    setInkMeasured(true)
+  }, [isInk])
+  React.useLayoutEffect(() => {
+    if (!isInk) return
+    measureInk()
+    const list = listRef.current
+    if (!list) return
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measureInk)
+    observer?.observe(list)
+    list.querySelectorAll("[role='tab']").forEach((tab) => observer?.observe(tab))
+    window.addEventListener("resize", measureInk)
+    list.addEventListener("scroll", measureInk, { passive: true })
+    const mutationObserver = new MutationObserver(measureInk)
+    mutationObserver.observe(list, { subtree: true, attributes: true, attributeFilter: ["data-active", "aria-selected"] })
+    return () => {
+      observer?.disconnect()
+      mutationObserver.disconnect()
+      window.removeEventListener("resize", measureInk)
+      list.removeEventListener("scroll", measureInk)
+    }
+  }, [isInk, measureInk])
   return (
     <TabsPrimitive.List
+      ref={listRef}
       data-slot="tabs-list"
       data-variant={variant}
       data-scroll={scroll === undefined ? undefined : String(scroll)}
       className={cn("cn-tabs-list", tabsListVariants({ variant }), className)}
       {...props}
-    />
+    >
+      {isInk && <span data-slot="tabs-ink" aria-hidden="true" className={cn("pointer-events-none absolute inset-y-1 start-0 z-0 w-[var(--ink-w)] rounded-full bg-[var(--chip-press)] shadow-[inset_0_1px_0_color-mix(in_srgb,var(--foreground)_14%,transparent)] transition-[transform,width] duration-[var(--motion-pill)] ease-[var(--motion-ease-out)] motion-reduce:transition-none [[html[data-ease-motion=calm]_&]]:transition-none", !inkMeasured && "hidden")} style={{ transform: "translateX(var(--ink-translate))", width: "var(--ink-w)" }}><span className="absolute bottom-0 left-1/2 h-[1.5px] w-[34px] -translate-x-1/2 rounded-full bg-[var(--primary)] opacity-90" /></span>}
+      <TabsVariantContext.Provider value={variant ?? undefined}>{props.children}</TabsVariantContext.Provider>
+    </TabsPrimitive.List>
   )
 }
 
-function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
+function TabsTrigger({ className, children, ...props }: TabsPrimitive.Tab.Props) {
+  const variant = React.useContext(TabsVariantContext)
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
@@ -72,13 +118,16 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
         "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
         "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
         "group-data-[variant=pill]/tabs-list:h-9! group-data-[variant=pill]/tabs-list:flex-none group-data-[variant=pill]/tabs-list:rounded-full! group-data-[variant=pill]/tabs-list:border-border! group-data-[variant=pill]/tabs-list:px-3.5 group-data-[variant=pill]/tabs-list:font-semibold group-data-[variant=pill]/tabs-list:data-active:border-foreground! group-data-[variant=pill]/tabs-list:data-active:bg-foreground! group-data-[variant=pill]/tabs-list:data-active:text-background! group-data-[variant=pill]/tabs-list:data-active:shadow-none",
+        "group-data-[variant=ink]/tabs-list:z-[1] group-data-[variant=ink]/tabs-list:h-[var(--ctl)] group-data-[variant=ink]/tabs-list:px-4 group-data-[variant=ink]/tabs-list:rounded-full group-data-[variant=ink]/tabs-list:border-transparent group-data-[variant=ink]/tabs-list:text-[13px] group-data-[variant=ink]/tabs-list:font-medium group-data-[variant=ink]/tabs-list:text-[var(--muted-foreground)] group-data-[variant=ink]/tabs-list:flex-none group-data-[variant=ink]/tabs-list:data-active:font-semibold group-data-[variant=ink]/tabs-list:data-active:text-[var(--foreground)] group-data-[variant=ink]/tabs-list:data-active:bg-[var(--chip-press)] group-data-[variant=ink]/tabs-list:data-active:opacity-100 group-data-[variant=ink]/tabs-list:disabled:opacity-[var(--disabled-chip)] group-data-[variant=ink]/tabs-list:aria-disabled:opacity-[var(--disabled-chip)]",
         // A11Y-DEBT-01: the pill tabs are 44 px or less tall; a `::before` hit layer reaches 48 px (the `::after` is the active underline).
         "before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']",
         "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
         className
       )}
       {...props}
-    />
+    >
+      {variant === "ink" && props.value !== undefined ? <span className="relative grid"><span className="invisible col-start-1 row-start-1 font-semibold" aria-hidden="true">{children}</span><span className="col-start-1 row-start-1">{children}</span></span> : children}
+    </TabsPrimitive.Tab>
   )
 }
 
