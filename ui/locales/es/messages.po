@@ -1156,8 +1156,9 @@ msgid "ui.active"
 msgstr "activa"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:68
-#: src/elements/activity-popover.tsx:74
+#: src/elements/activity-popover.tsx:87
+#: src/elements/activity-popover.tsx:87
+#: src/elements/activity-popover.tsx:92
 msgid "ui.Activity"
 msgstr ""
 
@@ -2459,7 +2460,7 @@ msgid "ui.Clear selection"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:86
+#: src/elements/activity-popover.tsx:104
 msgid "ui.Clear this"
 msgstr ""
 
@@ -5689,10 +5690,27 @@ msgid "ui.Makeup"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:80
+msgid "ui.making"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:77
+#: src/elements/activity-popover.tsx:88
 #: src/elements/music-track.tsx:38
 #, needs-review
 msgid "ui.Making"
 msgstr "Creando"
+
+#. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:81
+msgid "ui.making {percent} percent"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:78
+msgid "ui.Making {percent}%"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/voice-line-row.tsx:57
@@ -7238,7 +7256,7 @@ msgid "ui.Only the Stack's record is removed. The server itself is not touched."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:82
+#: src/elements/activity-popover.tsx:100
 #: src/elements/cover-tile.tsx:22
 #: src/elements/media-viewer.tsx:125
 #: src/ui/media-tiles.tsx:53
@@ -7622,6 +7640,7 @@ msgid "ui.paused"
 msgstr "en pausa"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:75
 #: src/primitives/ArticleView.tsx:438
 #: src/primitives/ArticleView.tsx:537
 #: src/stack/StackActivityPage.tsx:44
@@ -8937,7 +8956,7 @@ msgid "ui.Retake point {time}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:81
+#: src/elements/activity-popover.tsx:99
 #: src/elements/error-state.tsx:40
 #: src/elements/job-progress.tsx:306
 #: src/elements/job-progress.tsx:380
@@ -9402,7 +9421,7 @@ msgid "ui.Security"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:64
+#: src/elements/activity-popover.tsx:83
 msgid "ui.See all"
 msgstr ""
 
@@ -10245,7 +10264,7 @@ msgid "ui.Step {step} of {total} · {label}"
 msgstr "Paso {step} de {total} · {label}"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:84
+#: src/elements/activity-popover.tsx:102
 #: src/elements/image-generation.tsx:21
 #: src/elements/music-track.tsx:35
 #: src/elements/video-player.tsx:114

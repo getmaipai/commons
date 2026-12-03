@@ -1,5 +1,7 @@
 # UI decisions
 
+| `ActivityPopover` props `trigger="capsule"`, `blocked`, `blockedLabel`, `runningLabel` | UC7, 2026-12-03 | The header Activity control needs a compact running or blocked status while retaining the existing bell and popover behavior; no existing part provides that stateful trigger face. | Existing Popover, tokens only | ui-v0.5.888 |
+
 | UI token scale (`tokens.css`, SplitView control width, full layout header and composer chip fill) | UI-SCALE-01; shared FreeVideo-grade geometry, type and motion scale; no new prop or variant | The shell and Create surfaces need one shared token scale so their radii, control widths, chip fills and motion stay consistent without per-screen class names. Existing tokens and literal layout values did not provide the requested scale. | CSS tokens and existing SplitView primitive | ui 0.5.884 |
 
 | Part | Decision | Why no existing kit, shadcn or Kibo UI part does the job | Registry or library | Version |

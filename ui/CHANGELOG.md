@@ -1,3 +1,7 @@
+## [ui-v0.5.890] - 2026-12-03
+
+- `ActivityPopover`: optional status capsule trigger for running and blocked jobs, with a normalized progress ring (UC7; details in `UI-DECISIONS.md`).
+
 ## [ui-v0.5.889] - 2026-12-03
 
 - VC6: `ErrorState` takes card, action, report, copy and folded-details props; `MediaShelf` collapses a malformed shelf response to an empty list and shows an inline Retry row when a shelf or region fails, so one bad shelf no longer crashes the page.

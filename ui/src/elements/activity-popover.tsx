@@ -43,6 +43,10 @@ export interface ActivityPopoverProps {
   /** Label of the See all row. Defaults to "See all". */
   seeAllLabel?: string;
   onSeeAll?: () => void;
+  trigger?: "bell" | "capsule";
+  blocked?: boolean;
+  blockedLabel?: string;
+  runningLabel?: (percent: number | null) => string;
 }
 
 const cardKindFor = (state: ActivityPopoverItem["state"]): StatusCardKind => state === "running" ? "progress" : state === "done" ? "done" : "problem";
@@ -53,21 +57,35 @@ const kindIconFor = (kind: NonNullable<ActivityPopoverItem["kind"]>): ReactNode 
   return <ImageIcon aria-hidden="true" className="size-5" />;
 };
 
-export function ActivityPopover({ items, onOpen, onStop, onRetry, emptyLabel, limit = 5, seeAllLabel, onSeeAll }: ActivityPopoverProps) {
+const normalizedPercent = (progress: number | undefined): number | null => {
+  if (progress === undefined || !Number.isFinite(progress)) return null;
+  return Math.round(Math.max(0, Math.min(1, progress <= 1 ? progress : progress / 100)) * 100);
+};
+
+export function ActivityPopover({ items, onOpen, onStop, onRetry, emptyLabel, limit = 5, seeAllLabel, onSeeAll, trigger = "bell", blocked = false, blockedLabel, runningLabel }: ActivityPopoverProps) {
   const ordered = useMemo(() => [...items].sort((a, b) => {
     const rank = (state: ActivityPopoverItem["state"]) => state === "running" ? 0 : 1;
     return rank(a.state) - rank(b.state) || (Date.parse(b.at ?? "") || 0) - (Date.parse(a.at ?? "") || 0);
   }), [items]);
   const visible = ordered.slice(0, limit);
   const running = items.filter((item) => item.state === "running").length;
+  const firstRunning = items.find((item) => item.state === "running");
+  const percent = normalizedPercent(firstRunning?.progress);
+  const isCapsule = trigger === "capsule" && (blocked || running > 0);
+  const blockedText = blockedLabel ?? i18n._({ id: "ui.Paused", message: "Paused" });
+  const makingText = runningLabel?.(percent) ?? (percent === null
+    ? i18n._({ id: "ui.Making", message: "Making" })
+    : i18n._({ id: "ui.Making {percent}%", message: "Making {percent}%", values: { percent } }));
+  const accessibleState = blocked ? blockedText : (percent === null
+    ? i18n._({ id: "ui.making", message: "making" })
+    : i18n._({ id: "ui.making {percent} percent", message: "making {percent} percent", values: { percent } }));
   const triggerRef = useRef<HTMLButtonElement>(null);
   const seeAllText = seeAllLabel ?? i18n._({ id: "ui.See all", message: "See all" });
 
   return <Popover onOpenChange={(open) => { if (!open) requestAnimationFrame(() => triggerRef.current?.focus()); }}>
     <PopoverTrigger asChild>
-      <button ref={triggerRef} type="button" aria-label={i18n._({ id: "ui.Activity", message: "Activity" })} className="relative flex size-12 items-center justify-center rounded-full text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <span className="flex size-11 items-center justify-center"><BellIcon aria-hidden="true" className="size-5" /></span>
-        {running > 0 ? <span aria-hidden="true" className="absolute end-0 top-0 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-medium text-primary-foreground">{running}</span> : null}
+      <button ref={triggerRef} type="button" aria-label={isCapsule ? `${i18n._({ id: "ui.Activity", message: "Activity" })}, ${accessibleState}` : i18n._({ id: "ui.Activity", message: "Activity" })} className={isCapsule ? "relative flex h-[var(--ctl)] items-center gap-2 rounded-full border border-[var(--elevation-hairline)] bg-[var(--surface-glass)] px-3 text-[13px] font-medium text-foreground backdrop-blur-[var(--glass-blur)] transition-[width] duration-[var(--motion-pill)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" : "relative flex size-12 items-center justify-center rounded-full text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"} data-slot={isCapsule ? "activity-capsule" : "activity-bell"}>
+        {isCapsule ? blocked ? <><span data-slot="activity-blocked-dot" aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--status-warning)]" /><span className="hidden min-[400px]:inline">{blockedText}</span></> : <><svg role="progressbar" aria-label={percent === null ? i18n._({ id: "ui.Making", message: "Making" }) : `${percent}%`} aria-valuemin={0} aria-valuemax={100} {...(percent === null ? {} : { "aria-valuenow": percent })} viewBox="0 0 16 16" className={`size-4 shrink-0 ${percent === null ? "animate-spin" : ""}`}><circle cx="8" cy="8" r="6" fill="none" stroke="var(--chip-press)" strokeWidth="2" /><circle cx="8" cy="8" r="6" fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeDasharray={percent === null ? undefined : `${percent * 0.377} 100`} transform="rotate(-90 8 8)" /></svg><span className="hidden min-[400px]:inline">{percent === null ? makingText : <>Making <span data-slot="activity-percent" className="inline-block min-w-[3ch] text-right tabular-nums">{percent}%</span></>}</span>{running > 1 ? <span className="text-muted-foreground">+{running - 1}</span> : null}</> : <><span className="flex size-11 items-center justify-center"><BellIcon aria-hidden="true" className="size-5" /></span>{running > 0 ? <span aria-hidden="true" className="absolute end-0 top-0 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-medium text-primary-foreground">{running}</span> : null}</>}
       </button>
     </PopoverTrigger>
     <PopoverContent align="end" width="auto" className="w-[min(24rem,calc(100vw-2rem))] rounded-[var(--radius-card)] bg-[var(--surface-glass)] p-0 text-foreground shadow-[var(--shadow-glass)] ring-1 ring-inset ring-[var(--hairline)] backdrop-blur-[var(--glass-blur)]">
