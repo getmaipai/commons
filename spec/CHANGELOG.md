@@ -1,3 +1,7 @@
+## [spec-v0.1.534] - 2026-12-03
+
+- `ui/schema.json`: a `media_shelf` node takes optional `fallback_art` (`generated` or `icon`) and `art_seed_field`: what a tile with no art or a slow load shows (a calm skeleton, then an id-seeded cover with no text, or a kind icon).
+
 ## [spec-v0.1.533] - 2026-12-02
 
 - `settings/areas.json`: Settings, Stack gets a sixth tab, Engines (view `stack.engines`, admin only), holding the Engines card. Section tabs may now number up to 6 (schema `maxItems` and the areas check); detail tabs stay at 5. New view id `stack.engines`.

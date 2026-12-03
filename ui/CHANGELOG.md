@@ -1,3 +1,7 @@
+## [ui-v0.5.892] - 2026-12-03
+
+- `media_shelf` honors `fallback_art` and `art_seed_field` (spec 0.1.534): tiles with no thumbnail show a skeleton, then an id-seeded cover with no text, or a kind icon.
+
 ## [ui-v0.5.891] - 2026-12-03
 
 - UC6: Added the `TabsList` `ink` variant with a measured sliding selection block for compact mode switches and feed section tabs.
