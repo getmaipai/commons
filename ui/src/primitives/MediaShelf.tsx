@@ -266,7 +266,7 @@ export function MediaShelf<T>({
   // One identical tile for any number of locked items, in the shelf's own media box (a row in vertical lists).
   const lockTile = (shape: "fill" | "row") => <LockTile shape={shape} making={making} onUnlock={onUnlock} />;
   const { far } = useSurface();
-  if (error) return <ErrorState title="This shelf did not load. Try again." retrying={false} layout="inline" onRetry={onErrorRetry} retryLabel="Try again" />;
+  if (error) return <ErrorState title={i18n._({ id: "ui.This shelf did not load. Try again.", message: "This shelf did not load. Try again." })} retrying={false} layout="inline" onRetry={onErrorRetry} retryLabel={i18n._({ id: "ui.Try again", message: "Try again" })} />;
   // The tile's media with the shelf's art props handed to its pictures.
   const mediaOf = (item: T) => {
     const kind = typeof fallbackArt === "function" ? fallbackArt(item) : fallbackArt;

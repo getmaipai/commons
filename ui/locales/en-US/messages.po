@@ -343,6 +343,11 @@ msgid "ui.{label} ({duration}s)"
 msgstr "{label} ({duration}s)"
 
 #. js-lingui-explicit-id
+#: src/primitives/ErrorBoundary.tsx:45
+msgid "ui.{label} did not load. Try again."
+msgstr "{label} did not load. Try again."
+
+#. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:130
 #: src/elements/job-progress.tsx:437
 msgid "ui.{label} progress"
@@ -545,7 +550,7 @@ msgid "ui.{name}, {ring}"
 msgstr "{name}, {ring}"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:523
+#: src/primitives/MediaShelf.tsx:531
 msgid "ui.{name}, {text}"
 msgstr "{name}, {text}"
 
@@ -2599,6 +2604,7 @@ msgid "ui.Cooling"
 msgstr "Cooling"
 
 #. js-lingui-explicit-id
+#: src/elements/error-state.tsx:96
 #: src/elements/markdown-text.tsx:415
 #: src/elements/thread.aui.tsx:846
 #: src/elements/thread.aui.tsx:1432
@@ -2994,6 +3000,8 @@ msgid "ui.Description"
 msgstr "Description"
 
 #. js-lingui-explicit-id
+#: src/elements/error-state.tsx:95
+#: src/elements/error-state.tsx:95
 #: src/elements/media-viewer.tsx:117
 #: src/elements/result-feed.tsx:308
 #: src/elements/video-player.tsx:521
@@ -3611,6 +3619,11 @@ msgstr "Everything you switched on fits."
 #: src/stack/StackNetworkRoutes.tsx:185
 msgid "ui.example.com or *.example.com"
 msgstr "example.com or *.example.com"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:59
+msgid "ui.Existing kit parts and their current states."
+msgstr "Existing kit parts and their current states."
 
 #. js-lingui-explicit-id
 #: src/stack/StackBrowserPage.tsx:456
@@ -4551,8 +4564,8 @@ msgid "ui.It runs on your own computer, so sites see your home connection, not t
 msgstr "It runs on your own computer, so sites see your home connection, not the network you are on. Type an address above."
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:253
-#: src/primitives/MediaShelf.tsx:476
+#: src/primitives/MediaShelf.tsx:260
+#: src/primitives/MediaShelf.tsx:484
 #: src/schema/NodeRenderer.tsx:1577
 msgid "ui.item"
 msgstr "item"
@@ -5081,7 +5094,7 @@ msgid "ui.MaiPai Home"
 msgstr "MaiPai Home"
 
 #. js-lingui-explicit-id
-#: src/primitives/ErrorBoundary.tsx:47
+#: src/primitives/ErrorBoundary.tsx:52
 msgid "ui.MaiPai ran into a problem showing this page. Reloading usually fixes it."
 msgstr "MaiPai ran into a problem showing this page. Reloading usually fixes it."
 
@@ -5146,6 +5159,7 @@ msgstr "making"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:77
+#: src/elements/activity-popover.tsx:88
 #: src/elements/activity-popover.tsx:88
 #: src/elements/music-track.tsx:38
 msgid "ui.Making"
@@ -5462,7 +5476,7 @@ msgid "ui.More actions"
 msgstr "More actions"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:476
+#: src/primitives/MediaShelf.tsx:484
 msgid "ui.More actions for {name}"
 msgstr "More actions for {name}"
 
@@ -7155,7 +7169,7 @@ msgstr "Planning"
 #: src/elements/track-studio.tsx:499
 #: src/elements/track-studio.tsx:499
 #: src/elements/video-player.tsx:127
-#: src/primitives/MediaShelf.tsx:279
+#: src/primitives/MediaShelf.tsx:287
 #: src/primitives/Player.tsx:174
 #: src/schema/ClipFeedNodeView.tsx:26
 #: src/schema/NodeRenderer.tsx:154
@@ -7209,7 +7223,7 @@ msgid "ui.Playback speed"
 msgstr "Playback speed"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:844
+#: src/primitives/MediaShelf.tsx:852
 msgid "ui.Played"
 msgstr "Played"
 
@@ -7315,6 +7329,11 @@ msgstr "Pressure {value} hPa"
 #: src/elements/track-studio.tsx:487
 msgid "ui.Preview"
 msgstr "Preview"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Preview largest text"
+msgstr "Preview largest text"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio.tsx:248
@@ -7682,7 +7701,7 @@ msgid "ui.Relight, expand and more."
 msgstr "Relight, expand and more."
 
 #. js-lingui-explicit-id
-#: src/primitives/ErrorBoundary.tsx:49
+#: src/primitives/ErrorBoundary.tsx:54
 #: src/stack/StackBrowserPage.tsx:442
 msgid "ui.Reload"
 msgstr "Reload"
@@ -7946,6 +7965,11 @@ msgid "ui.Reply length"
 msgstr "Reply length"
 
 #. js-lingui-explicit-id
+#: src/elements/error-state.tsx:100
+msgid "ui.Report a problem"
+msgstr "Report a problem"
+
+#. js-lingui-explicit-id
 #: src/primitives/CharacterTile.tsx:36
 msgid "ui.Required"
 msgstr "Required"
@@ -8038,6 +8062,11 @@ msgid "ui.Restore {style}"
 msgstr "Restore {style}"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Restore default text"
+msgstr "Restore default text"
+
+#. js-lingui-explicit-id
 #: src/elements/command-palette.tsx:369
 msgid "ui.Result type"
 msgstr "Result type"
@@ -8096,7 +8125,7 @@ msgstr "Retake point {time}"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:99
-#: src/elements/error-state.tsx:40
+#: src/elements/error-state.tsx:47
 #: src/elements/job-progress.tsx:306
 #: src/elements/job-progress.tsx:380
 #: src/elements/thread.aui.tsx:1621
@@ -8104,7 +8133,7 @@ msgid "ui.Retry"
 msgstr "Retry"
 
 #. js-lingui-explicit-id
-#: src/elements/error-state.tsx:42
+#: src/elements/error-state.tsx:49
 msgid "ui.Retrying"
 msgstr "Retrying"
 
@@ -8363,12 +8392,12 @@ msgid "ui.Say it differently"
 msgstr "Say it differently"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:625
+#: src/primitives/MediaShelf.tsx:633
 msgid "ui.Scroll left"
 msgstr "Scroll left"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:628
+#: src/primitives/MediaShelf.tsx:636
 msgid "ui.Scroll right"
 msgstr "Scroll right"
 
@@ -9063,7 +9092,7 @@ msgid "ui.Someone"
 msgstr "Someone"
 
 #. js-lingui-explicit-id
-#: src/primitives/ErrorBoundary.tsx:45
+#: src/primitives/ErrorBoundary.tsx:50
 msgid "ui.Something went wrong"
 msgstr "Something went wrong"
 
@@ -10203,6 +10232,11 @@ msgid "ui.This project keeps its own memory. It does not read or add to your oth
 msgstr "This project keeps its own memory. It does not read or add to your other memories."
 
 #. js-lingui-explicit-id
+#: src/primitives/MediaShelf.tsx:269
+msgid "ui.This shelf did not load. Try again."
+msgstr "This shelf did not load. Try again."
+
+#. js-lingui-explicit-id
 #: src/geolocationHelp.ts:8
 msgid "ui.this site"
 msgstr "this site"
@@ -10492,6 +10526,7 @@ msgstr "Trim start of {label}"
 #: src/elements/music-track.tsx:35
 #: src/elements/video-player.tsx:118
 #: src/primitives/AsyncState.tsx:85
+#: src/primitives/MediaShelf.tsx:269
 #: src/stack/StackBrowserPage.tsx:357
 #: src/stack/StackModelsPage.tsx:215
 msgid "ui.Try again"

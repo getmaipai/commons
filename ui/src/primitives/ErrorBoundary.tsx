@@ -42,7 +42,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   render() {
     if (this.state.error) {
-      if (this.props.region) return <ErrorState title={`${this.props.region.label} did not load. Try again.`} retrying={false} layout="inline" onRetry={() => this.setState(({ retryKey }) => ({ error: null, retryKey: retryKey + 1 }))} />;
+      if (this.props.region) return <ErrorState title={i18n._({ id: "ui.{label} did not load. Try again.", message: "{label} did not load. Try again.", values: { label: this.props.region.label } })} retrying={false} layout="inline" onRetry={() => this.setState(({ retryKey }) => ({ error: null, retryKey: retryKey + 1 }))} />;
       if (this.props.fallback !== undefined) return this.props.fallback;
       return (
         <div className="flex h-screen items-center justify-center p-6 text-center">

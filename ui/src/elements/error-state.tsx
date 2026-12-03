@@ -92,12 +92,12 @@ export function ErrorState({
         <div className="min-w-0 flex-1 basis-48">
           <p className="text-base font-semibold text-foreground">{title}</p>
           {sentence !== undefined ? <p className="mt-0.5 text-[13px] text-muted-foreground">{sentence}</p> : detail !== undefined ? <p className="mt-0.5 text-[13px] text-muted-foreground">{detail}</p> : null}
-          {details !== undefined ? <details className="mt-1 select-text text-[13px] text-muted-foreground"><summary aria-label="Details" className="flex min-h-8 cursor-pointer items-center">Details</summary><pre className="max-h-[240px] select-text overflow-auto whitespace-pre-wrap font-sans">{details}</pre></details> : null}
-          {onCopy ? <button type="button" className={cn("mt-1 text-xs text-primary", HIT_FLOOR)} onClick={onCopy}>Copy</button> : null}
+          {details !== undefined ? <details className="mt-1 select-text text-[13px] text-muted-foreground"><summary aria-label={i18n._({ id: "ui.Details", message: "Details" })} className="flex min-h-8 cursor-pointer items-center">{i18n._({ id: "ui.Details", message: "Details" })}</summary><pre className="max-h-[240px] select-text overflow-auto whitespace-pre-wrap font-sans">{details}</pre></details> : null}
+          {onCopy ? <button type="button" className={cn("mt-1 text-xs text-primary", HIT_FLOOR)} onClick={onCopy}>{i18n._({ id: "ui.Copy", message: "Copy" })}</button> : null}
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           {action ? <Button type="button" size="sm" onClick={action.onSelect}>{action.label}</Button> : null}
-          {onReport ? <Button type="button" variant="ghost" size="sm" className="text-primary" onClick={onReport}>Report a problem</Button> : null}
+          {onReport ? <Button type="button" variant="ghost" size="sm" className="text-primary" onClick={onReport}>{i18n._({ id: "ui.Report a problem", message: "Report a problem" })}</Button> : null}
         </div>
       </div>
     );
