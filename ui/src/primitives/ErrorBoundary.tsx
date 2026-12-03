@@ -1,6 +1,7 @@
 import { i18n } from "@/kit/i18n"
-import { Component, type ReactNode } from "react";
+import { Component, Fragment, type ReactNode } from "react";
 import { Button } from "@/kit/ui/button";
+import { ErrorState } from "@/kit/elements/error-state";
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -8,10 +9,13 @@ interface ErrorBoundaryProps {
    * banner) whose failure must not take the page down: `null` draws nothing and the rest of the app keeps working.
    * Left out, the boundary shows the whole-page recovery screen as before. */
   fallback?: ReactNode;
+  /** Isolate a page region and show a compact recovery row when its children throw. */
+  region?: { label: string };
 }
 
 interface ErrorBoundaryState {
   error: Error | null;
+  retryKey: number;
 }
 
 // The one place a thrown render error is ever caught (docs/UI.md > PWA:
@@ -26,9 +30,9 @@ interface ErrorBoundaryState {
 // a bug in the shell itself (the sidebar, the router) needs the same
 // recovery screen a bug in one page does.
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
-  state: ErrorBoundaryState = { error: null };
+  state: ErrorBoundaryState = { error: null, retryKey: 0 };
 
-  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+  static getDerivedStateFromError(error: Error): Partial<ErrorBoundaryState> {
     return { error };
   }
 
@@ -38,6 +42,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   render() {
     if (this.state.error) {
+      if (this.props.region) return <ErrorState title={`${this.props.region.label} did not load. Try again.`} retrying={false} layout="inline" onRetry={() => this.setState(({ retryKey }) => ({ error: null, retryKey: retryKey + 1 }))} />;
       if (this.props.fallback !== undefined) return this.props.fallback;
       return (
         <div className="flex h-screen items-center justify-center p-6 text-center">
@@ -51,6 +56,6 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         </div>
       );
     }
-    return this.props.children;
+    return <Fragment key={this.state.retryKey}>{this.props.children}</Fragment>;
   }
 }

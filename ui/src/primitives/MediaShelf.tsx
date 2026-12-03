@@ -19,6 +19,7 @@ import { useReorder, type ReorderConfig } from "@/kit/primitives/reorder";
 import { i18n } from "@/kit/i18n"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
 import { HIT_FLOOR } from "@/kit/utils";
+import { ErrorState } from "@/kit/elements/error-state";
 
 /** The aspect ratios the kit will draw a media tile at. A closed set,
  * not a free string: docs/UI.md requires images and video to be fluid
@@ -34,6 +35,9 @@ const ASPECT_CLASSES: Record<MediaAspect, string> = {
 
 interface MediaShelfProps<T> {
   items: readonly T[];
+  /** The bound shelf request failed. */
+  error?: boolean;
+  onErrorRetry?: () => void;
   getKey: (item: T) => string;
   /** The media itself (an image, a poster, a video still). The shelf
    * gives it a fluid box at the declared aspect ratio; the caller fills
@@ -244,8 +248,11 @@ export function MediaShelf<T>({
   fallbackArt,
   getArtSeed,
   loadingSkeleton,
+  error = false,
+  onErrorRetry,
 }: MediaShelfProps<T>) {
-  const collapsed = isLocked ? collapseLocked(allItems, isLocked, isMaking) : { open: allItems, hasLocked: false, making: false };
+  const safeItems = Array.isArray(allItems) ? allItems : [];
+  const collapsed = isLocked ? collapseLocked(safeItems, isLocked, isMaking) : { open: safeItems, hasLocked: false, making: false };
   const { hasLocked, making } = collapsed;
   const reorder = useReorder(collapsed.open, getKey, reorderConfig, orientation === "vertical" ? "y" : "x");
   const items = reorder.items;
@@ -259,6 +266,7 @@ export function MediaShelf<T>({
   // One identical tile for any number of locked items, in the shelf's own media box (a row in vertical lists).
   const lockTile = (shape: "fill" | "row") => <LockTile shape={shape} making={making} onUnlock={onUnlock} />;
   const { far } = useSurface();
+  if (error) return <ErrorState title="This shelf did not load. Try again." retrying={false} layout="inline" onRetry={onErrorRetry} retryLabel="Try again" />;
   // The tile's media with the shelf's art props handed to its pictures.
   const mediaOf = (item: T) => {
     const kind = typeof fallbackArt === "function" ? fallbackArt(item) : fallbackArt;

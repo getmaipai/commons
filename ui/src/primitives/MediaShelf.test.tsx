@@ -16,6 +16,11 @@ const tracks: Track[] = [
 ];
 
 describe("MediaShelf", () => {
+  test("a missing response renders a shelf error without throwing", () => {
+    const { getByText } = render(<MediaShelf items={undefined as never} getKey={() => ""} renderItem={() => null} error />);
+    expect(getByText("This shelf did not load. Try again.")).toBeInTheDocument();
+    expect(() => render(<MediaShelf items={{ error: "not found" } as never} getKey={() => ""} renderItem={() => null} />)).not.toThrow();
+  });
   test("the empty action uses the existing button and stays hidden with hideWhenEmpty", () => {
     const onEmptyAction = mock(() => {});
     const props = {

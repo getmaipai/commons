@@ -116,6 +116,11 @@ describe("collapseLocked and isLockedRow", () => {
     expect(isLockedRow(null)).toBe(false);
     expect(isLockedRow({ hidden: true }, "hidden")).toBe(true);
   });
+  test("a missing or non-array response collapses to an empty shelf", () => {
+    expect(collapseLocked(undefined as never, () => false)).toEqual({ open: [], hasLocked: false, making: false });
+    expect(collapseLocked({} as never, () => false)).toEqual({ open: [], hasLocked: false, making: false });
+    expect(collapseLocked({ error: "not found" } as never, () => false)).toEqual({ open: [], hasLocked: false, making: false });
+  });
 });
 
 describe("AdultLockProvider and the dialog", () => {

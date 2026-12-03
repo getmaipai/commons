@@ -1,3 +1,7 @@
+## [ui-v0.5.889] - 2026-12-03
+
+- VC6: `ErrorState` takes card, action, report, copy and folded-details props; `MediaShelf` collapses a malformed shelf response to an empty list and shows an inline Retry row when a shelf or region fails, so one bad shelf no longer crashes the page.
+
 ## [ui-v0.5.888] - 2026-12-03
 
 - Every sideways-scrolling row now sets `overflow-y` (CSS turns `overflow-x: auto` into a two-axis scroller, so a row a pixel too tall scrolled up and down); `src/scrollAxisLints.test.ts` fails on a new one. `LyricsList` carries `data-slot="lyrics-list"` so a host can follow the playing line.

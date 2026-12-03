@@ -57,7 +57,7 @@ export function collapseLocked<T>(items: readonly T[], isLocked: (item: T) => bo
   const open: T[] = [];
   let hasLocked = false;
   let making = false;
-  for (const item of items) {
+  for (const item of Array.isArray(items) ? items as readonly T[] : []) {
     if (isLocked(item)) {
       hasLocked = true;
       if (isMaking?.(item)) making = true;

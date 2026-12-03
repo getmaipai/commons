@@ -78,4 +78,14 @@ describe("ErrorBoundary", () => {
     expect(getByText("Player unavailable")).toBeTruthy();
     expect(queryByText("Something went wrong")).toBeNull();
   });
+  test("a region shows inline retry and remounts its children after a failure", () => {
+    let shouldThrow = true;
+    function MaybeBomb() { if (shouldThrow) throw new Error("boom"); return <span>Recovered</span>; }
+    const { getByText, getByRole, queryByText } = render(<ErrorBoundary region={{ label: "Tools" }}><MaybeBomb /></ErrorBoundary>);
+    expect(getByText("Tools did not load. Try again.")).toBeTruthy();
+    shouldThrow = false;
+    fireEvent.click(getByRole("button", { name: "Retry" }));
+    expect(getByText("Recovered")).toBeTruthy();
+    expect(queryByText("Something went wrong")).toBeNull();
+  });
 });

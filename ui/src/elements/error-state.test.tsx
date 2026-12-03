@@ -6,6 +6,14 @@ import { ErrorState } from "./error-state";
 afterEach(cleanup);
 
 describe("ErrorState", () => {
+  test("card renders its sentence, one action, report path, and folded details", () => {
+    const { getByText, getByRole, getByLabelText } = render(<ErrorState title="Could not load" sentence="The request failed." action={{ label: "Try again", onSelect: () => {} }} onReport={() => {}} details="Request status: 404" kind="failed" layout="card" retrying={false} />);
+    expect(getByText("Could not load")).toBeTruthy();
+    expect(getByText("The request failed.")).toBeTruthy();
+    expect(getByRole("button", { name: "Try again" })).toBeTruthy();
+    expect(getByRole("button", { name: "Report a problem" })).toBeTruthy();
+    expect(getByLabelText("Details").closest("details")?.textContent).toContain("Request status: 404");
+  });
   test("renders a muted, unfilled failure with a text retry action", () => {
     const { getByRole, getByText, container } = render(
       <ErrorState title="Could not send" detail="Try again in a moment." retrying={false} onRetry={() => {}} />,
