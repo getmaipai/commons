@@ -176,7 +176,7 @@ export const defaultPlayerCopy = (): PlayerCopy => ({
   back: (s) => i18n._({ id: "ui.Back {seconds} seconds", message: "Back {seconds} seconds", values: { seconds: s } }),
   ahead: (s) => i18n._({ id: "ui.Ahead {seconds} seconds", message: "Ahead {seconds} seconds", values: { seconds: s } }),
   speed: i18n._({ id: "ui.Playback speed", message: "Playback speed" }),
-  resetSpeed: i18n._({ id: "ui.Reset speed", message: "Reset" }),
+  resetSpeed: i18n._({ id: "ui.Reset (speed)", message: "Reset" }),
   chapters: i18n._({ id: "ui.Chapters", message: "Chapters" }),
   captions: i18n._({ id: "ui.Captions", message: "Captions" }),
   pip: i18n._({ id: "ui.Picture in picture", message: "Picture in picture" }),

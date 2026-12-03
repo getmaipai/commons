@@ -1,3 +1,7 @@
+## [ui-v0.5.885] - 2026-12-03
+
+- `TrackStudio`: per-lane pan (`StudioLane.pan`, -1 to 1, plan carries it), a dB readout beside the level slider (double click resets), a Loop selection toggle with Start here / End here and From / To fields, and `onLaneDownload` for a per-lane download button. `Player`: `rateVariant="chips"` (speed popover with 0.75, 1, 1.25, 1.5 and Reset) and `size="full"` (the audio layout as a sheet with a close button, `queueSlot`, `lyricsSlot`, Escape closes).
+
 ## [ui-v0.5.884] - 2026-12-03
 
 - New `Equalizer` element (vertical or horizontal bands, On switch, response curve, preset slot, no-wrap dB readouts) and `TrackStudio` now draws its EQ with it. New `AudioCompare` (A|B takes with a shared playhead and an actions slot). New `StepList` and a `bytes` line on `StatusCard`; `formatBytes` is exported. `GeneratedCover` gets `textless`; `SafeImage` gets `fallbackArt`, `artSeed` and `loadingSkeleton`, passed through `MediaShelf`.
