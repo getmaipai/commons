@@ -295,6 +295,9 @@ export const MediaShelfNodeSchema = z.object({
   locked_field: z.string().min(1).optional(),
   making_field: z.string().min(1).optional(),
   select_when_field: z.string().min(1).optional(),
+  // K8: what a tile with no art or a slow load shows (spec/ui/schema.json `media_shelf`); `art_seed_field` (default the row id) seeds the generated cover.
+  fallback_art: z.enum(["generated", "icon"]).optional(),
+  art_seed_field: z.string().min(1).optional(),
   on_select: ActionSchema.optional(),
   empty_state: EmptyStateNodeSchema.optional(),
 });

@@ -1667,7 +1667,7 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
             renderItem={(row) => {
               const src = localPicture(readField(row, node.item_media_field));
               if (node.media_loop && node.item_loop_field) return <LoopPoster poster={src} loop={localVideo(readField(row, node.item_loop_field))} kind={pictureKind(readField(row, "kind"))} />;
-              return <SafeImage src={src} kind={pictureKind(readField(row, "kind"))} tintSeed={String(readField(row, node.item_label_field) ?? "")} alt="" className="h-full w-full object-cover" />;
+              return <SafeImage src={src} kind={pictureKind(readField(row, "kind"))} tintSeed={String(readField(row, node.item_label_field) ?? "")} alt="" className="h-full w-full object-cover" {...(node.fallback_art ? { fallbackArt: node.fallback_art, artSeed: String(readField(row, node.art_seed_field ?? "id") ?? ""), loadingSkeleton: true } : {})} />;
             }}
             getProgress={node.item_progress_field ? (row) => Number(readField(row, node.item_progress_field!)) : undefined}
             renderBadge={

@@ -1677,6 +1677,19 @@
           "type": "string",
           "description": "Dotted path to the tile's same-origin image path (starting with `/`). An address with a scheme or a host is not loaded."
         },
+        "fallback_art": {
+          "type": "string",
+          "enum": [
+            "generated",
+            "icon"
+          ],
+          "description": "K8: what a tile shows when its picture is empty, broken or still loading. `generated` is a calm skeleton, then a cover seeded by the row's `art_seed_field` (default the row id) with no text drawn on it; `icon` is the kind icon. Absent: tiles are drawn as before."
+        },
+        "art_seed_field": {
+          "type": "string",
+          "minLength": 1,
+          "description": "K8: dotted row-field name that seeds a `generated` fallback cover, so the same row always draws the same art. Default `id`. Only read when `fallback_art` is set."
+        },
         "item_progress_field": {
           "type": "string",
           "description": "MEDIA-PLAYER-01: dotted path to the played share, a number 0 to 1, drawn as a bar along the tile's bottom edge."

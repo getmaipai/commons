@@ -298,6 +298,15 @@ describe("UI schema", () => {
     expect(validate({ ...shelf, poll_while: { field: "badge", values: [] } })).toBe(false);
     expect(validate({ ...shelf, poll_while: { statuses: ["queued"], record: { path: "recent" } } })).toBe(false);
   });
+  test("K8: media_shelf fallback_art is generated or icon, and art_seed_field is a non-empty row field name", () => {
+    const shelf = { type: "media_shelf", bind: { source: "package", path: "recent" }, item_key_field: "id", item_label_field: "title", item_media_field: "image" };
+    expect(validate({ ...shelf, fallback_art: "generated" })).toBe(true);
+    expect(validate({ ...shelf, fallback_art: "icon", art_seed_field: "slug" })).toBe(true);
+    expect(validate({ ...shelf, fallback_art: "poster" })).toBe(false);
+    expect(validate({ ...shelf, fallback_art: true })).toBe(false);
+    expect(validate({ ...shelf, art_seed_field: "" })).toBe(false);
+    expect(validate({ ...shelf, art_seed_field: 3 })).toBe(false);
+  });
   test("job_progress poll_while names a dotted row field and active values", () => {
     const block = JSON.parse(readFileSync(join(import.meta.dir, "..", "..", "ui", "pages", "job-progress.json"), "utf-8")).body[0];
     expect(validate(block)).toBe(true);

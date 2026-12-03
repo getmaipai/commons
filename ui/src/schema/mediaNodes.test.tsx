@@ -120,6 +120,65 @@ describe("media_shelf", () => {
     expect(container.querySelector("[role='group'][aria-label='Denied']")).toBeTruthy();
   });
 
+  describe("fallback_art (K8)", () => {
+    const base = { type: "media_shelf", bind: { source: "package", path: "art", stream: false }, item_key_field: "id", item_label_field: "title", item_media_field: "thumbnail" };
+    const artRows = [{ id: "row-a", title: "Alpha tune", thumbnail: "" }, { id: "row-b", title: "Beta tune", thumbnail: "" }];
+    const withRows = () => {
+      globalThis.fetch = mock(() => Promise.resolve(new Response(JSON.stringify(artRows), { status: 200 }))) as unknown as typeof fetch;
+    };
+    test("parses fallback_art and art_seed_field, and rejects other values", () => {
+      expect(MediaShelfNodeSchema.parse({ ...base, fallback_art: "icon", art_seed_field: "slug" })).toMatchObject({ fallback_art: "icon", art_seed_field: "slug" });
+      expect(MediaShelfNodeSchema.safeParse({ ...base, fallback_art: "poster" }).success).toBe(false);
+      expect(MediaShelfNodeSchema.safeParse({ ...base, art_seed_field: "" }).success).toBe(false);
+    });
+    test("generated: a tile with no thumbnail draws a textless cover, and the same row id draws the same cover", async () => {
+      withRows();
+      const node = MediaShelfNodeSchema.parse({ ...base, fallback_art: "generated" });
+      const a = inVideos(node, null);
+      await a.findByText("Alpha tune");
+      const covers = a.container.querySelectorAll('[data-slot="generated-cover"]');
+      expect(covers).toHaveLength(2);
+      expect(a.container.querySelector('[data-slot="generated-cover-title"]')).toBeNull();
+      expect(a.container.querySelector('[data-slot="safe-image-fallback"]')!.getAttribute("data-fallback-art")).toBe("generated");
+      const first = covers[0]!.innerHTML;
+      a.unmount();
+      const b = inVideos(node, null);
+      await b.findByText("Alpha tune");
+      expect(b.container.querySelectorAll('[data-slot="generated-cover"]')[0]!.innerHTML).toBe(first);
+      b.unmount();
+    });
+    test("art_seed_field seeds the cover from another row field", async () => {
+      globalThis.fetch = mock(() => Promise.resolve(new Response(JSON.stringify([{ id: "one", slug: "s-1", title: "Alpha tune", thumbnail: "" }, { id: "one", slug: "s-2", title: "Beta tune", thumbnail: "" }]), { status: 200 }))) as unknown as typeof fetch;
+      const byId = inVideos(MediaShelfNodeSchema.parse({ ...base, fallback_art: "generated" }), null);
+      await byId.findByText("Alpha tune");
+      const idCovers = byId.container.querySelectorAll('[data-slot="safe-image-fallback"]');
+      expect(idCovers[0]!.innerHTML).toBe(idCovers[1]!.innerHTML);
+      byId.unmount();
+      const bySlug = inVideos(MediaShelfNodeSchema.parse({ ...base, fallback_art: "generated", art_seed_field: "slug" }), null);
+      await bySlug.findByText("Alpha tune");
+      const slugCovers = bySlug.container.querySelectorAll('[data-slot="safe-image-fallback"]');
+      expect(slugCovers[0]!.innerHTML).not.toBe(slugCovers[1]!.innerHTML);
+      bySlug.unmount();
+    });
+    test("icon: a tile with no thumbnail draws the kind icon and no cover", async () => {
+      withRows();
+      const view = inVideos(MediaShelfNodeSchema.parse({ ...base, fallback_art: "icon" }), null);
+      await view.findByText("Alpha tune");
+      expect(view.container.querySelector('[data-slot="generated-cover"]')).toBeNull();
+      expect(view.container.querySelector('[data-slot="safe-image-icon"]')).not.toBeNull();
+      expect(view.container.querySelector('[data-slot="safe-image-fallback"]')!.getAttribute("data-fallback-art")).toBe("icon");
+      view.unmount();
+    });
+    test("absent: the tile is drawn as before (title-seeded cover with its title, no fallback-art mark)", async () => {
+      withRows();
+      const view = inVideos(MediaShelfNodeSchema.parse(base), null);
+      await view.findByText("Alpha tune");
+      expect(view.container.querySelector('[data-slot="safe-image-fallback"]')!.getAttribute("data-fallback-art")).toBeNull();
+      expect(view.container.querySelector('[data-slot="generated-cover-title"]')).not.toBeNull();
+      view.unmount();
+    });
+  });
+
   test("draws the heading, subtitle, played bar, badge and running time; never loads an outside picture", async () => {
     const { findByText, getAllByRole, getByText, container } = inVideos(shelf, { onPlay: () => {} });
     await findByText("Continue watching");
