@@ -108,6 +108,27 @@ body.style-neutral .text-hero em {
   --disabled-chip: 0.45;
   --disabled-primary: 0.5;
   --on-media: rgb(0 0 0 / 0.55);
+  /* UI-STUDIO-01: shared studio geometry and polish surfaces. */
+  --hairline-hi: color-mix(in oklab, white 8%, transparent);
+  --lane-row: color-mix(in oklab, var(--foreground) 4.5%, transparent);
+  --danger-soft: color-mix(in oklab, var(--destructive) 14%, transparent);
+  --danger-line: color-mix(in oklab, var(--destructive) 55%, transparent);
+  --studio-ruler-h: 24px;
+  --studio-lane-video-h: 64px;
+  --studio-lane-audio-h: 44px;
+  --studio-lane-gap: 6px;
+  --studio-clip-radius: 8px;
+  --studio-head-w: 184px;
+  --studio-head-w-phone: 76px;
+  --studio-side-w: 304px;
+  --studio-handle-w: 6px;
+  --studio-handle-h: 22px;
+  --studio-handle-hit: 24px;
+  --studio-playhead-tab-w: 13px;
+  --studio-playhead-tab-h: 16px;
+  --studio-snap-px: 8px;
+  --studio-caption-h: 22px;
+  --studio-touch: 44px;
   /* Radii, elevation and type scale (spec section 1). */
   --radius-card: 16px;
   --radius-control: var(--radius-ctl);
@@ -180,6 +201,14 @@ body.style-neutral .text-hero em {
   --cat-extensions: var(--hue-teal);
   --cat-training: var(--hue-violet);
   --cat-system: var(--hue-teal);
+}
+
+/* UI-STUDIO-01 coarse */
+@media (pointer: coarse) {
+  :root {
+    --studio-lane-audio-h: 48px;
+    --studio-handle-hit: 44px;
+  }
 }
 
 @media (pointer: coarse), (max-width: 719.98px) {
@@ -779,6 +808,27 @@ body {
   --press-scale: 0.96;
   --press-duration: 100ms;
   --press-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* UI-STUDIO-01 light theme overrides. */
+  --hairline-hi: color-mix(in oklab, white 70%, transparent);
+  --lane-row: color-mix(in oklab, var(--foreground) 4.5%, transparent);
+  --danger-soft: color-mix(in oklab, var(--destructive) 14%, transparent);
+  --danger-line: color-mix(in oklab, var(--destructive) 55%, transparent);
+  --studio-ruler-h: 24px;
+  --studio-lane-video-h: 64px;
+  --studio-lane-audio-h: 44px;
+  --studio-lane-gap: 6px;
+  --studio-clip-radius: 8px;
+  --studio-head-w: 184px;
+  --studio-head-w-phone: 76px;
+  --studio-side-w: 304px;
+  --studio-handle-w: 6px;
+  --studio-handle-h: 22px;
+  --studio-handle-hit: 24px;
+  --studio-playhead-tab-w: 13px;
+  --studio-playhead-tab-h: 16px;
+  --studio-snap-px: 8px;
+  --studio-caption-h: 22px;
+  --studio-touch: 44px;
   --elevation-0: none;
   --elevation-1: 0 1px 2px -1px var(--elevation-color);
   --elevation-2: 0 1px 2px -1px var(--elevation-color), 0 8px 24px -16px var(--elevation-color);

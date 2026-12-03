@@ -1,3 +1,7 @@
+## [ui-v0.5.887] - 2026-12-03
+
+- Studio polish tokens (VC0): shared Studio, danger and lane tokens in `tokens.css`, reused by the Studio wave components.
+
 ## [ui-v0.5.886] - 2026-12-03
 
 - UI-SCALE-01: shared radius, control, type, motion, surface and interaction tokens; SplitView control width, rail header height and composer chip fills now read the scale.
