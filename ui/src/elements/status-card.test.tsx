@@ -1,0 +1,29 @@
+import { afterEach, describe, expect, test } from "bun:test";
+import { cleanup, render } from "@testing-library/react";
+import { StatusCard } from "./status-card";
+
+afterEach(cleanup);
+
+const MB = 1024 ** 2;
+const GB = 1024 ** 3;
+
+describe("StatusCard byte line", () => {
+  test("bytes line renders and updates", () => {
+    const v = render(<StatusCard kind="progress" title="Downloading" bytes={{ done: 120 * MB, total: 1.2 * GB }} />);
+    const line = v.container.querySelector("[data-slot=status-card-bytes]") as HTMLElement;
+    expect(line.textContent).toBe("120 MB of 1.2 GB");
+    expect(line.className).toContain("tabular-nums");
+    v.rerender(<StatusCard kind="progress" title="Downloading" bytes={{ done: 600 * MB, total: 1.2 * GB }} />);
+    expect(v.container.querySelector("[data-slot=status-card-bytes]")!.textContent).toBe("600 MB of 1.2 GB");
+  });
+
+  test("bytes line without a total shows only what is done", () => {
+    const v = render(<StatusCard kind="progress" title="Downloading" bytes={{ done: 120 * MB }} />);
+    expect(v.container.querySelector("[data-slot=status-card-bytes]")!.textContent).toBe("120 MB");
+  });
+
+  test("no bytes prop draws no byte line", () => {
+    const v = render(<StatusCard kind="progress" title="Downloading" />);
+    expect(v.container.querySelector("[data-slot=status-card-bytes]")).toBeNull();
+  });
+});
