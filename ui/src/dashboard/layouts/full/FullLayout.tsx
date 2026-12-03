@@ -98,7 +98,7 @@ function RailPageHeader({ reserveBand, reserveEnd, end, fallbackTitle, headerSur
   // button sits in it and no page content can start under the button.
   if (!Left && !reserveBand && !end && !fallbackTitle) return null;
   return (
-    <header data-slot="rail-page-header" data-scrolled={headerSurface === "glass-on-scroll" && scrolled ? "true" : undefined} className={cn("sticky top-0 z-2 flex h-13 shrink-0 items-center gap-2 px-5", headerSurface === "solid" ? "border-b border-border" : cn("transition-colors duration-[var(--motion-pill)]", scrolled && "bg-[var(--surface-glass)] backdrop-blur-[var(--glass-blur)] ring-1 ring-inset ring-[var(--hairline)]"), headerOverArt && "-mb-13", end && "pe-3", reserveEnd && !end && "pe-16")}>
+    <header data-slot="rail-page-header" data-scrolled={headerSurface === "glass-on-scroll" && scrolled ? "true" : undefined} className={cn("sticky top-0 z-2 flex h-[var(--header-h)] shrink-0 items-center gap-2 px-5", headerSurface === "solid" ? "border-b border-border" : cn("transition-colors duration-[var(--motion-pill)]", scrolled && "bg-[var(--surface-glass)] backdrop-blur-[var(--glass-blur)] ring-1 ring-inset ring-[var(--hairline)]"), headerOverArt && "-mb-[var(--header-h)]", end && "pe-3", reserveEnd && !end && "pe-16")}>
       {Left ? <Left /> : fallbackTitle ? <span data-slot="rail-fallback-title" className="min-w-0 truncate">{fallbackTitle}</span> : null}
       {Right ? <div data-slot="rail-header-right" className="ms-auto flex h-9 min-w-0 shrink items-center gap-2 empty:hidden"><Right /></div> : null}
       {end ? <div data-slot="rail-top-right" className={cn("flex h-9 shrink-0 items-center [[data-slot=rail-header-right]:empty+&]:ms-auto", !Right && "ms-auto")}>{end}</div> : null}

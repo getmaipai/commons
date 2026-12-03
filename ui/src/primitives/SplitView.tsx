@@ -88,19 +88,22 @@ export function SplitView(props: SplitViewProps) {
 function MainAside({ main, aside, asideFooter, asideLabel, asideSide = "end", asideWidth = "default", mainSurface = "page", scroll = "page" }: MainAsideProps) {
   const start = asideSide === "start";
   const wide = asideWidth === "wide";
-  const asideWidthPx = asideWidth === "control" ? 260 : wide ? 420 : 360;
+  const asideWidthPx = asideWidth === "control" ? (Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--aside-control-w")) || 300) : wide ? 420 : 360;
   const { ref, side } = useSideBySide(asideWidthPx);
   const columns = asideWidth === "control"
-    ? start ? "grid-cols-[minmax(220px,1fr)_minmax(0,3fr)]" : "grid-cols-[minmax(0,3fr)_minmax(220px,1fr)]"
+    ? start ? "grid-cols-[minmax(220px,var(--aside-control-w))_minmax(0,1fr)]" : "grid-cols-[minmax(0,1fr)_minmax(220px,var(--aside-control-w))]"
     : start
     ? (wide ? "grid-cols-[minmax(0,420px)_minmax(0,1fr)]" : "grid-cols-[minmax(0,360px)_minmax(0,1fr)]")
     : (wide ? "grid-cols-[minmax(0,1fr)_minmax(0,420px)]" : "grid-cols-[minmax(0,1fr)_minmax(0,360px)]");
   const panes = side && scroll === "panes";
+  const requestedColumns = asideWidth === "control"
+    ? start ? "grid-cols-[minmax(220px,var(--aside-control-w))_minmax(0,1fr)]" : "grid-cols-[minmax(0,1fr)_minmax(220px,var(--aside-control-w))]"
+    : columns;
   return (
     <SplitViewLayoutContext.Provider value={side ? "side" : "stacked"}>
       <div
         ref={ref}
-        className={cn("grid w-full min-w-0 gap-x-7 gap-y-6", side ? columns : "grid-cols-1", panes && "h-[calc(100dvh-var(--prompt-panel-offset))] min-h-[24rem] grid-rows-[minmax(0,1fr)]")}
+        className={cn("grid w-full min-w-0 gap-x-7 gap-y-6", side ? requestedColumns : "grid-cols-1", panes && "h-[calc(100dvh-var(--prompt-panel-offset))] min-h-[24rem] grid-rows-[minmax(0,1fr)]")}
         data-slot="split-view"
         data-layout="main-aside"
         data-aside-side={asideSide}

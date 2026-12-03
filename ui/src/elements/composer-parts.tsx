@@ -160,7 +160,7 @@ const SLOT_ICON = { picture: ImageIcon, character: User, place: MapPin, prop: Bo
 
 // One look for every control in the panel: plain text-and-icon buttons with a small chevron, no box, no select border. Only the mode pill
 // (a raised surface) and the Presets pill (a soft fill) are drawn as shapes.
-const CHIP = `flex min-h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-foreground/5 px-4 text-base text-foreground transition-colors hover:bg-foreground/10 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-expanded:bg-foreground/10 disabled:opacity-50 ${hitArea(1)}`;
+const CHIP = `flex min-h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--chip-fill)] px-4 text-base text-foreground transition-colors hover:bg-[var(--chip-hover)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-expanded:bg-[var(--chip-hover)] disabled:opacity-50 ${hitArea(1)}`;
 const RAISED = `flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-[var(--surface-1)] px-4 text-base font-medium text-foreground shadow-sm ring-1 ring-inset ring-[var(--hairline)] transition-colors hover:bg-foreground/5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 ${hitArea(1)}`;
 const QUIET = `flex min-h-6 shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-1.5 text-xs font-medium leading-6 text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50`;
 const SOFT = `flex min-h-12 shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-foreground/5 px-4 text-base text-foreground transition-colors hover:bg-foreground/10 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 ${hitArea(1)}`;

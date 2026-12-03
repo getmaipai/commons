@@ -57,8 +57,8 @@ describe("ease tokens", () => {
   test("text size scales the root and the px type tokens by the record's scale", () => {
     const body = block('html[data-ease-text="140"]')
     expect(body).toContain("font-size: 22.4px")
-    expect(body).toContain("--font-size-body: 18.9px")
-    expect(body).toContain("--font-size-title: 42px")
+    expect(body).toContain("--font-size-body: 18.2px")
+    expect(body).toContain("--font-size-title: 33.6px")
     expect(body).toContain("--font-size-row: 22.4px")
     expect(body).toContain("--font-size-badge: 16.8px")
     expect(body).toContain("--font-size-hero: 78.4px")

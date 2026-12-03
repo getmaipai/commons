@@ -43,7 +43,7 @@ describe("RAIL-01 app rail", () => {
     baseline.unmount();
     const view = render(<MemoryRouter initialEntries={["/settings"]}><TooltipProvider><Routes><Route element={<FullLayout rail headerSurface="glass-on-scroll" headerOverArt />}><Route path="/settings" element={<Titled />} /></Route></Routes></TooltipProvider></MemoryRouter>);
     const glassHeader = view.container.querySelector('[data-slot="rail-page-header"]')!;
-    expect(glassHeader.className).toContain("-mb-13");
+    expect(glassHeader.className).toContain("-mb-[var(--header-h)]");
     expect(glassHeader.className).not.toContain("border-b");
     Object.defineProperty(window, "scrollY", { configurable: true, value: 10 });
     fireEvent.scroll(window);

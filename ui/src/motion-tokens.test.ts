@@ -10,7 +10,7 @@ describe("motion tokens", () => {
   test("every duration, easing, distance and scale token exists", () => {
     for (const t of [
       "--motion-ease-out", "--motion-ease-in", "--motion-ease-slide",
-      "--motion-reveal-in: 140ms", "--motion-reveal-out: 100ms", "--motion-reveal-distance: 6px", "--motion-reveal-scale: 0.96",
+      "--motion-reveal-in: 160ms", "--motion-reveal-out: 120ms", "--motion-reveal-distance: 4px", "--motion-reveal-scale: 0.98",
       "--motion-rise-in: 220ms", "--motion-rise-out: 150ms", "--motion-rise-distance: 12px", "--motion-rise-scale: 0.97",
       "--motion-slide-in: 260ms", "--motion-slide-out: 180ms", "--motion-collapse-in: 220ms", "--motion-collapse-out: 160ms",
       "--motion-fade-in: 160ms", "--motion-fade-out: 110ms", "--motion-list-in: 200ms",

@@ -76,9 +76,41 @@ body.style-neutral .text-hero em {
   --breakpoint-lg: 960px;
   --breakpoint-xl: 1280px;
 
+  /* UI-SCALE-01: shared geometry, controls, surfaces and interaction scale. */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-ctl: 12px;
+  --radius-pop: 16px;
+  --radius-dock: 20px;
+  --radius-console: 24px;
+  --ctl-s: 28px;
+  --ctl: 32px;
+  --ctl-l: 40px;
+  --ctl-touch: 44px;
+  --header-h: 56px;
+  --aside-control-w: 300px;
+  --pop-w: 320px;
+  --dialog-w: 440px;
+  --chip-fill: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --chip-hover: color-mix(in srgb, var(--foreground) 11%, transparent);
+  --chip-press: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --surface-well: color-mix(in srgb, var(--foreground) 4.5%, transparent);
+  --foreground-3: color-mix(in srgb, var(--foreground) 80%, transparent);
+  --accent-soft: color-mix(in srgb, var(--primary) 16%, transparent);
+  --accent-line: color-mix(in srgb, var(--primary) 50%, transparent);
+  --border-strong: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --glass-saturate: 160%;
+  --elevation-picture: 0 2px 6px rgb(0 0 0 / 0.12), 0 24px 54px -18px rgb(0 0 0 / 0.24);
+  --press-scale-large: 0.985;
+  --hover-scale: 1.03;
+  --ring-width: 2px;
+  --ring-offset: 2px;
+  --disabled-chip: 0.45;
+  --disabled-primary: 0.5;
+  --on-media: rgb(0 0 0 / 0.55);
   /* Radii, elevation and type scale (spec section 1). */
   --radius-card: 16px;
-  --radius-control: 10px;
+  --radius-control: var(--radius-ctl);
   --radius-pill: 999px;
   --shadow-panel: var(--elevation-3);
   /* SURFACE-SYSTEM-01: Tailwind's default shadow scale is fixed black and
@@ -92,14 +124,14 @@ body.style-neutral .text-hero em {
   --shadow-xl: var(--elevation-4);
   --shadow-2xl: var(--elevation-4);
 
-  --font-size-title: 30px;
+  --font-size-title: 24px;
   --font-weight-title: 600;
-  --font-size-section: 18px;
+  --font-size-section: 16px;
   --font-weight-section: 600;
   --font-size-metric: 28px;
   --font-weight-metric: 600;
-  --font-size-body: 13.5px;
-  --font-weight-body: 500;
+  --font-size-body: 13px;
+  --font-weight-body: 400;
   --font-size-supporting: 12px;
   --font-weight-supporting: 400;
 
@@ -148,6 +180,13 @@ body.style-neutral .text-hero em {
   --cat-extensions: var(--hue-teal);
   --cat-training: var(--hue-violet);
   --cat-system: var(--hue-teal);
+}
+
+@media (pointer: coarse), (max-width: 719.98px) {
+  :root {
+    --ctl: 44px;
+    --ctl-l: 44px;
+  }
 }
 
 /* Look tokens. LOOK-01 (2026-09-21, owner ruling: "the default is a
@@ -738,14 +777,19 @@ body {
   --elevation-hairline: oklch(0.2 0.02 255 / 0.07);
   /* PRESS-01: one press feel for every tappable tile and button: a 150 ms scale to 0.96 on one shared easing. */
   --press-scale: 0.96;
-  --press-duration: 150ms;
+  --press-duration: 100ms;
   --press-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --elevation-0: none;
   --elevation-1: 0 1px 2px -1px var(--elevation-color);
   --elevation-2: 0 1px 2px -1px var(--elevation-color), 0 8px 24px -16px var(--elevation-color);
   --elevation-3: 0 2px 8px -2px var(--elevation-color), 0 16px 40px -12px var(--elevation-color);
   --elevation-4: 0 2px 6px -2px var(--elevation-color), 0 24px 64px -16px var(--elevation-color);
-  --elevation-accent: 0 6px 16px -10px var(--primary);
+  --elevation-accent: 0 10px 28px -12px color-mix(in srgb, var(--primary) 55%, transparent);
+  --surface-well: color-mix(in srgb, black 22%, transparent);
+  --chip-fill: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --chip-hover: color-mix(in srgb, var(--foreground) 11%, transparent);
+  --chip-press: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --elevation-picture: 0 2px 6px rgb(0 0 0 / 0.35), 0 40px 90px -20px rgb(0 0 0 / 0.7);
   /* STATUS-CARD-TINT-01: StatusCard and JobProgress kinds. progress = lime family, done = teal; both are AA text on the card and on their own 12% wash. */
   --status-progress-ink: #365000;
   --status-done-ink: #004f3d;
@@ -1410,7 +1454,7 @@ body {
     --elevation-2: 0 1px 2px -1px var(--elevation-color), 0 8px 24px -16px var(--elevation-color);
     --elevation-3: 0 2px 8px -2px var(--elevation-color), 0 16px 40px -12px var(--elevation-color);
     --elevation-4: 0 2px 6px -2px var(--elevation-color), 0 24px 64px -16px var(--elevation-color);
-    --elevation-accent: 0 6px 16px -10px var(--primary);
+    --elevation-accent: 0 10px 28px -12px color-mix(in srgb, var(--primary) 55%, transparent);
     --status-progress-ink: #c0f447;
     --status-done-ink: #00e3ae;
     --status-waiting-ink: #a9bed7;
@@ -1491,7 +1535,7 @@ body {
   --elevation-2: 0 1px 2px -1px var(--elevation-color), 0 8px 24px -16px var(--elevation-color);
   --elevation-3: 0 2px 8px -2px var(--elevation-color), 0 16px 40px -12px var(--elevation-color);
   --elevation-4: 0 2px 6px -2px var(--elevation-color), 0 24px 64px -16px var(--elevation-color);
-  --elevation-accent: 0 6px 16px -10px var(--primary);
+  --elevation-accent: 0 10px 28px -12px color-mix(in srgb, var(--primary) 55%, transparent);
   --status-progress-ink: #c0f447;
   --status-done-ink: #00e3ae;
   --status-waiting-ink: #a9bed7;
@@ -2327,10 +2371,10 @@ body {
   --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
   --motion-ease-slide: cubic-bezier(0.32, 0.72, 0, 1);
-  --motion-reveal-in: 140ms;
-  --motion-reveal-out: 100ms;
-  --motion-reveal-distance: 6px;
-  --motion-reveal-scale: 0.96;
+  --motion-reveal-in: 160ms;
+  --motion-reveal-out: 120ms;
+  --motion-reveal-distance: 4px;
+  --motion-reveal-scale: 0.98;
   --motion-rise-in: 220ms;
   --motion-rise-out: 150ms;
   --motion-rise-distance: 12px;
@@ -2835,7 +2879,7 @@ html[data-ease-motion="calm"] [data-slot="weather-sky"] [data-weather-group] { a
   --media-compact-radius: 10px;
   /* MUSIC-KIT-01: the modern music look. All used only when a prop opts in, so the old look is unchanged. */
   /* MediaShelf cardRadius="tight": the 8 px card. */
-  --media-card-radius: 8px;
+  --media-card-radius: var(--radius-ctl);
   /* MediaShelf cardRadius="soft": the PRO-LOOK-01 18 pt soft card. */
   --media-soft-radius: 18px;
   /* MediaShelf pressScale: how small a pressed tile gets. */
@@ -3422,9 +3466,9 @@ html[data-ease-text="100"] {
   font-size: 16px;
   --font-size-metric: 28px;
   --font-size-badge: 12px;
-  --font-size-title: 30px;
-  --font-size-section: 18px;
-  --font-size-body: 13.5px;
+  --font-size-title: 24px;
+  --font-size-section: 16px;
+  --font-size-body: 13px;
   --font-size-supporting: 12px;
   --font-size-row: 16px;
   --font-size-hero: 56px;
@@ -3443,9 +3487,9 @@ html[data-ease-text="120"] {
   font-size: 19.2px;
   --font-size-metric: 33.6px;
   --font-size-badge: 14.4px;
-  --font-size-title: 36px;
-  --font-size-section: 21.6px;
-  --font-size-body: 16.2px;
+  --font-size-title: 28.8px;
+  --font-size-section: 19.2px;
+  --font-size-body: 15.6px;
   --font-size-supporting: 14.4px;
   --font-size-row: 19.2px;
   --font-size-hero: 67.2px;
@@ -3478,9 +3522,9 @@ html[data-ease-text="140"] {
   font-size: 22.4px;
   --font-size-metric: 39.2px;
   --font-size-badge: 16.8px;
-  --font-size-title: 42px;
-  --font-size-section: 25.2px;
-  --font-size-body: 18.9px;
+  --font-size-title: 33.6px;
+  --font-size-section: 22.4px;
+  --font-size-body: 18.2px;
   --font-size-supporting: 16.8px;
   --font-size-row: 22.4px;
   --font-size-hero: 78.4px;
@@ -3513,9 +3557,9 @@ html[data-ease-text="160"] {
   font-size: 25.6px;
   --font-size-metric: 44.8px;
   --font-size-badge: 19.2px;
-  --font-size-title: 48px;
-  --font-size-section: 28.8px;
-  --font-size-body: 21.6px;
+  --font-size-title: 38.4px;
+  --font-size-section: 25.6px;
+  --font-size-body: 20.8px;
   --font-size-supporting: 19.2px;
   --font-size-row: 25.6px;
   --font-size-hero: 89.6px;

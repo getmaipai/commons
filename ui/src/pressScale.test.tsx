@@ -24,7 +24,7 @@ afterEach(() => {
 describe("press-scale token", () => {
   test("one scale, duration and easing, collapsing under reduced motion", () => {
     expect(css).toMatch(/--press-scale:\s*0\.96;/)
-    expect(css).toMatch(/--press-duration:\s*150ms;/)
+    expect(css).toMatch(/--press-duration:\s*100ms;/)
     expect(css).toMatch(/--press-ease:\s*cubic-bezier\(/)
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*:root:root\{ --press-scale: 1; --press-duration: 0ms; \}/)
     // The collapse rule comes after the definition, or the root value would win.

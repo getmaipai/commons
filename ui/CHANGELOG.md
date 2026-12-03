@@ -1,3 +1,7 @@
+## [ui-v0.5.886] - 2026-12-03
+
+- UI-SCALE-01: shared radius, control, type, motion, surface and interaction tokens; SplitView control width, rail header height and composer chip fills now read the scale.
+
 ## [ui-v0.5.885] - 2026-12-03
 
 - `TrackStudio`: per-lane pan (`StudioLane.pan`, -1 to 1, plan carries it), a dB readout beside the level slider (double click resets), a Loop selection toggle with Start here / End here and From / To fields, and `onLaneDownload` for a per-lane download button. `Player`: `rateVariant="chips"` (speed popover with 0.75, 1, 1.25, 1.5 and Reset) and `size="full"` (the audio layout as a sheet with a close button, `queueSlot`, `lyricsSlot`, Escape closes).

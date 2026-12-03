@@ -98,6 +98,12 @@ describe("SplitView", () => {
       expect(grid({ asideSide: "start" }).className).toContain("grid-cols-1");
       expect(grid({}).getAttribute("data-aside-width")).toBe("default");
     });
+    test("UC1: control aside uses the shared width token", () => {
+      const grid = render(<SplitView main={<p>Feed</p>} aside={<p>Controls</p>} asideWidth="control" />).container.querySelector('[data-slot="split-view"]')!;
+      expect(grid.className).toContain("grid-cols-1");
+      expect(grid.className).not.toContain("minmax(220px,1fr)");
+      expect(grid.getAttribute("data-aside-width")).toBe("control");
+    });
     test("ResizeObserver switches layout and context at the measured container width", () => {
       let callback: ResizeObserverCallback | undefined;
       class FakeResizeObserver {
