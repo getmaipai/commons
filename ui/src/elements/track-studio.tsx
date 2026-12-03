@@ -19,9 +19,10 @@ import { Switch } from "@/kit/ui/switch";
 import { SafeImage } from "@/kit/primitives/SafeImage";
 import { eyebrow } from "./surfaces";
 import { LockTile } from "./adult-lock";
+import { Equalizer } from "./equalizer";
 import { MAX_AUDIO_ELEMENTS, PreviewEngine, type EngineStats } from "./track-studio-engine";
 import {
-  COMPRESSOR_LIMITS, EQ_BANDS_HZ, EQ_GAIN_MAX_DB, EQ_GAIN_MIN_DB, bandText, compressorIsNeutral, effectsAreNeutral, eqIsFlat, makeSelection, readEffects, readSelection, resetCompressor, resetEq,
+  COMPRESSOR_LIMITS, EQ_BANDS_HZ, EQ_GAIN_MAX_DB, EQ_GAIN_MIN_DB, compressorIsNeutral, effectsAreNeutral, eqIsFlat, makeSelection, readEffects, readSelection, resetCompressor, resetEq,
   setCompressor, setEqBand, type CompressorSettings, type StudioEffects, type StudioSelection,
 } from "./track-studio-fx";
 import { THUMB_STEP_S, decodePeaks, fetchGivenPeaks, makeThumbnails, sliceBars } from "./track-studio-media";
@@ -860,15 +861,7 @@ function EqPanel({ fx, change, reason }: { fx: StudioEffects; change: (fx: Studi
   const off = !!reason;
   return (
     <>
-      <div className="grid grid-cols-6 gap-1" role="group" aria-label={i18n._({ id: "ui.Six-band equalizer", message: "Six-band equalizer" })} data-slot="track-studio-eq">
-        {EQ_BANDS_HZ.map((hz, i) => (
-          <div key={hz} className="flex min-w-0 flex-col items-center gap-2">
-            <span className="text-xs tabular-nums" data-eq-value={i}>{dbText(fx.eq[i] ?? 0)}</span>
-            <Slider orientation="vertical" min={EQ_GAIN_MIN_DB} max={EQ_GAIN_MAX_DB} step={0.5} value={[fx.eq[i] ?? 0]} disabled={off} aria-label={i18n._({ id: "ui.EQ {band}, gain in decibels", message: "EQ {band}, gain in decibels", values: { band: bandText(hz) } })} onValueChange={([v]) => change(setEqBand(fx, i, v ?? 0))} />
-            <span className={cn(eyebrow, "text-[10px]")}>{bandText(hz)}</span>
-          </div>
-        ))}
-      </div>
+      <Equalizer bandsHz={EQ_BANDS_HZ} gains={fx.eq} onChange={(g) => change(g.reduce((acc, db, i) => (db === fx.eq[i] ? acc : setEqBand(acc, i, db)), fx))} min={EQ_GAIN_MIN_DB} max={EQ_GAIN_MAX_DB} enabled={!off} showCurve={false} label={i18n._({ id: "ui.Six-band equalizer", message: "Six-band equalizer" })} />
       <p className="text-muted-foreground text-sm">{reason ?? (eqIsFlat(fx.eq) ? i18n._({ id: "ui.Flat. Move a band to shape the sound. You hear it in the preview; the saved song changes when you apply it.", message: "Flat. Move a band to shape the sound. You hear it in the preview; the saved song changes when you apply it." }) : i18n._({ id: "ui.You hear this in the preview. The saved song changes when you apply it.", message: "You hear this in the preview. The saved song changes when you apply it." }))}</p>
     </>
   );
