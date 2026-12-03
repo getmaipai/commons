@@ -34,6 +34,8 @@ export const STUDIO_TRANSITION_LABELS = {
 export type StudioTransitionKind = typeof STUDIO_TRANSITION_KINDS[number]["kind"];
 export const LEVEL_DB_MIN = -24;
 export const LEVEL_DB_MAX = 12;
+export const PAN_MIN = -1;
+export const PAN_MAX = 1;
 export const FADE_MAX_S = 5;
 export const STUDIO_TITLE_MAX = 6;
 export const STUDIO_TITLE_TEXT_MAX = 120;
@@ -80,6 +82,8 @@ export interface StudioLane {
   hue: string;
   /** The lane's own level, in dB, on top of each piece's level. */
   level_db: number;
+  /** Stereo position of the lane's sound, -1 (left) to 1 (right); 0 is centre. Heard in the preview and carried in the plan. */
+  pan: number;
   muted: boolean;
   pieces: StudioPiece[];
 }
@@ -115,7 +119,7 @@ export interface RawPiece {
   id?: unknown; ref?: unknown; src?: unknown; label?: unknown; poster?: unknown; in_s?: unknown; out_s?: unknown; source_s?: unknown; at_s?: unknown;
   level_db?: unknown; fade_in_s?: unknown; fade_out_s?: unknown; crossfade_s?: unknown; audio_lead_s?: unknown; transition_kind?: unknown; duck?: unknown; peaks?: unknown; peaks_url?: unknown;
 }
-export interface RawLane { id?: unknown; label?: unknown; hue?: unknown; level_db?: unknown; muted?: unknown; pieces?: unknown }
+export interface RawLane { id?: unknown; label?: unknown; hue?: unknown; level_db?: unknown; pan?: unknown; muted?: unknown; pieces?: unknown }
 
 /** One piece from a host row. A piece with no usable `src`, or whose cut is empty, is dropped. */
 export function readPiece(raw: RawPiece, fallbackId: string): StudioPiece | null {
@@ -178,6 +182,7 @@ export function readState(input: unknown): StudioState {
       label: typeof raw?.label === "string" && raw.label ? raw.label : laneDefaults()[id].label,
       hue: typeof raw?.hue === "string" && /^[a-z]+$/.test(raw.hue) ? raw.hue : laneDefaults()[id].hue,
       level_db: clamp(finite(raw?.level_db, 0), LEVEL_DB_MIN, LEVEL_DB_MAX),
+      pan: round(clamp(finite(raw?.pan, 0), PAN_MIN, PAN_MAX), 2),
       muted: raw?.muted === true,
       pieces,
     };
@@ -343,6 +348,9 @@ export function setDuck(state: StudioState, pieceId: string, duck: boolean): Stu
 }
 export function setLaneLevel(state: StudioState, id: LaneId, db: number): StudioState {
   return mapLane(state, id, (l) => ({ ...l, level_db: round(clamp(db, LEVEL_DB_MIN, LEVEL_DB_MAX), 1) }));
+}
+export function setLanePan(state: StudioState, id: LaneId, pan: number): StudioState {
+  return mapLane(state, id, (l) => ({ ...l, pan: round(clamp(finite(pan, 0), PAN_MIN, PAN_MAX), 2) }));
 }
 export function setLaneMuted(state: StudioState, id: LaneId, muted: boolean): StudioState {
   return mapLane(state, id, (l) => ({ ...l, muted }));

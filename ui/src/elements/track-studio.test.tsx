@@ -916,3 +916,94 @@ describe("workspace layout", () => {
     expect(within(root as HTMLElement).queryByText("Export as a new clip")).toBeNull();
   });
 });
+
+// K2: lane pan, the dB readout, loop selection, Start here / End here with From / To, and a download button per lane.
+describe("K2 lane additions", () => {
+  test("pan slider updates lane and plan", () => {
+    const onPlanChange = mock((_p: StudioPlan, _c: boolean) => undefined);
+    const { getByRole } = open({ onPlanChange });
+    const pan = getByRole("slider", { name: "Voice pan" });
+    expect(pan.getAttribute("aria-valuenow")).toBe("0");
+    key(pan, "ArrowRight");
+    key(pan, "ArrowRight");
+    expect(getByRole("slider", { name: "Voice pan" }).getAttribute("aria-valuenow")).toBe("0.1");
+    const [plan, changed] = onPlanChange.mock.calls.at(-1)!;
+    expect(changed).toBe(true);
+    expect(plan.voice.pan).toBe(0.1);
+    expect(plan.music.pan).toBeUndefined();
+  });
+  test("double click on dB readout resets level", () => {
+    const onPlanChange = mock((_p: StudioPlan, _c: boolean) => undefined);
+    const { getByRole, container } = open({ onPlanChange });
+    const level = getByRole("slider", { name: "Music level, decibels" });
+    key(level, "ArrowRight");
+    key(level, "ArrowRight");
+    expect(onPlanChange.mock.calls.at(-1)![0].music.level_db).toBe(1);
+    const readout = container.querySelector("[data-lane='music'] [data-slot='track-studio-lane-level-readout']") as HTMLElement;
+    expect(readout.textContent).toBe("+1 dB");
+    fireEvent.doubleClick(readout);
+    expect(onPlanChange.mock.calls.at(-1)![0].music.level_db).toBe(0);
+    expect(container.querySelector("[data-lane='music'] [data-slot='track-studio-lane-level-readout']")!.textContent).toBe("0 dB");
+  });
+  test("download button calls onLaneDownload with lane id", () => {
+    const onLaneDownload = mock((_id: string) => undefined);
+    const { getByRole } = open({ onLaneDownload });
+    fireEvent.click(getByRole("button", { name: "Download Voice" }));
+    expect(onLaneDownload).toHaveBeenCalledWith("voice");
+    fireEvent.click(getByRole("button", { name: "Download Video" }));
+    expect(onLaneDownload).toHaveBeenLastCalledWith("video");
+    cleanup(); restore(); restore = installFakeMedia(); stubMatchMedia({});
+    expect(open().queryByRole("button", { name: "Download Voice" })).toBeNull();
+  });
+  test("Start here sets selection start at playhead, End here sets the end", async () => {
+    const onSelectionChange = mock((_s: unknown) => undefined);
+    const { container, getByRole } = openAudio({ onSelectionChange });
+    await flush();
+    const head = playhead(container);
+    key(head, "ArrowRight", { shiftKey: true });
+    await flush();
+    const at = Number(playhead(container).getAttribute("aria-valuenow"));
+    expect(at).toBeGreaterThan(0);
+    fireEvent.click(getByRole("button", { name: "Start here" }));
+    expect(onSelectionChange.mock.calls.at(-1)![0]).toEqual({ start_s: at, end_s: 20 });
+    key(head, "ArrowRight", { shiftKey: true });
+    await flush();
+    const later = Number(playhead(container).getAttribute("aria-valuenow"));
+    fireEvent.click(getByRole("button", { name: "End here" }));
+    expect(onSelectionChange.mock.calls.at(-1)![0]).toEqual({ start_s: at, end_s: later });
+  });
+  test("From and To fields edit the selection on blur and follow it", () => {
+    const onSelectionChange = mock((_s: unknown) => undefined);
+    const { getByRole } = openAudio({ selection: { start_s: 2, end_s: 6 }, onSelectionChange });
+    const from = getByRole("spinbutton", { name: "From, seconds" }) as HTMLInputElement;
+    const to = getByRole("spinbutton", { name: "To, seconds" }) as HTMLInputElement;
+    expect([from.value, to.value]).toEqual(["2", "6"]);
+    fireEvent.change(from, { target: { value: "3.5" } });
+    fireEvent.blur(from);
+    expect(onSelectionChange.mock.calls.at(-1)![0]).toEqual({ start_s: 3.5, end_s: 6 });
+    fireEvent.change(to, { target: { value: "99" } });
+    fireEvent.keyDown(to, { key: "Enter" });
+    expect(onSelectionChange.mock.calls.at(-1)![0]).toEqual({ start_s: 2, end_s: 20 });
+    fireEvent.change(to, { target: { value: "abc" } });
+    fireEvent.blur(to);
+    expect(onSelectionChange).toHaveBeenCalledTimes(2);
+  });
+  test("Loop selection needs a selection, reports its state and is audio-only", () => {
+    const onLoopSelectionChange = mock((_on: boolean) => undefined);
+    const none = openAudio({ onLoopSelectionChange });
+    expect((none.getByRole("button", { name: "Loop selection" }) as HTMLButtonElement).disabled).toBe(true);
+    cleanup(); restore(); restore = installFakeMedia(); stubMatchMedia({});
+    const some = openAudio({ selection: { start_s: 2, end_s: 6 }, onLoopSelectionChange });
+    const toggle = some.getByRole("button", { name: "Loop selection" });
+    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(toggle);
+    expect(onLoopSelectionChange).toHaveBeenLastCalledWith(true);
+    expect(some.getByRole("button", { name: "Loop selection" }).getAttribute("aria-pressed")).toBe("true");
+    cleanup(); restore(); restore = installFakeMedia(); stubMatchMedia({});
+    expect(open().queryByRole("button", { name: "Loop selection" })).toBeNull();
+  });
+  test("the loopSelection prop controls the toggle", () => {
+    const { getByRole } = openAudio({ selection: { start_s: 2, end_s: 6 }, loopSelection: true });
+    expect(getByRole("button", { name: "Loop selection" }).getAttribute("aria-pressed")).toBe("true");
+  });
+});

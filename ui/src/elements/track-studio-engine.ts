@@ -71,6 +71,7 @@ export class PreviewEngine {
   private state: StudioState;
   private solo: LaneId | null = null;
   private loop = false;
+  private loopRegion: { start_s: number; end_s: number } | null = null;
   private t = 0;
   private playing = false;
   private disposed = false;
@@ -86,6 +87,8 @@ export class PreviewEngine {
   private ctxTried = false;
   private master: GainNode | null = null;
   private laneNodes = new Map<LaneId, GainNode>();
+  /** A lane's stereo panner, made only while the lane is panned (a mono source through a panner at centre is 3 dB quieter than without one). */
+  private panners = new Map<LaneId, StereoPannerNode>();
   private effects: StudioEffects = defaultEffects();
   private eqNodes: BiquadFilterNode[] = [];
   private comp: DynamicsCompressorNode | null = null;
@@ -134,6 +137,8 @@ export class PreviewEngine {
   }
   setSolo(solo: LaneId | null): void { this.solo = solo; this.applyLaneGains(); }
   setLoop(loop: boolean): void { this.loop = loop; }
+  /** Loop a range of the timeline: while set and playing, reaching its end jumps back to its start. It wins over `setLoop`. Null turns it off. */
+  setLoopRegion(region: { start_s: number; end_s: number } | null): void { this.loopRegion = region && region.end_s > region.start_s ? { start_s: region.start_s, end_s: region.end_s } : null; }
   /** MP-03: the six-band EQ and the compressor, heard in the preview only (the host applies them for real). Flat and neutral settings pass the sound through. */
   setEffects(fx: StudioEffects): void { this.effects = fx; this.applyEffects(); }
 
@@ -194,10 +199,10 @@ export class PreviewEngine {
     const v = this.video;
     if (v) { try { v.pause(); } catch { /* already gone */ } v.removeAttribute("src"); v.removeAttribute("poster"); try { v.load(); } catch { /* jsdom */ } v.remove(); }
     this.video = null;
-    try { this.vNode?.disconnect(); this.vPieceGain?.disconnect(); this.master?.disconnect(); for (const n of this.laneNodes.values()) n.disconnect(); for (const n of this.eqNodes) n.disconnect(); this.comp?.disconnect(); this.makeup?.disconnect(); } catch { /* graph already closed */ }
+    try { this.vNode?.disconnect(); this.vPieceGain?.disconnect(); this.master?.disconnect(); for (const n of this.laneNodes.values()) n.disconnect(); for (const n of this.panners.values()) n.disconnect(); for (const n of this.eqNodes) n.disconnect(); this.comp?.disconnect(); this.makeup?.disconnect(); } catch { /* graph already closed */ }
     void this.ctx?.close().catch(() => undefined);
     this.ctx = null;
-    this.vNode = null; this.vPieceGain = null; this.master = null; this.laneNodes.clear(); this.eqNodes = []; this.comp = null; this.makeup = null;
+    this.vNode = null; this.vPieceGain = null; this.master = null; this.laneNodes.clear(); this.panners.clear(); this.eqNodes = []; this.comp = null; this.makeup = null;
     this.vSrc = ""; this.vIndex = -1;
   }
 
@@ -281,6 +286,11 @@ export class PreviewEngine {
     this.t = t;
     const lane = this.videoLane();
     const end = this.filmEnd();
+    const region = this.loopRegion;
+    if (region && !this.seamBusy && t >= Math.min(region.end_s, end) - 0.02) {
+      void this.wrapTo(Math.min(region.start_s, end));
+      return;
+    }
     if (this.vIndex >= 0 && !this.seamBusy) {
       const stop = previewEnd(lane, this.vIndex);
       if (t >= stop - 0.02 || this.video?.ended) {
@@ -296,6 +306,16 @@ export class PreviewEngine {
     if (nowMs - this.lastSync >= SYNC_INTERVAL_MS) { this.lastSync = nowMs; this.syncAudio(t, true); } else this.syncAudio(t, false);
     this.o.onTime(t);
     if (!this.ctx) this.applyFallbackVolume(t);
+  }
+
+  /** The loop region's end was reached: go back to its start and keep playing. (`seek` keeps the clock time while playing, so this sets the time itself.) */
+  private async wrapTo(t: number): Promise<void> {
+    this.pause();
+    this.t = t;
+    this.o.onTime(t);
+    const my = ++this.token;
+    await this.showFrameAt(t, my);
+    if (my === this.token && !this.disposed) await this.play();
   }
 
   private finish(): void {
@@ -515,6 +535,35 @@ export class PreviewEngine {
       const node = this.laneNode(l.id);
       if (!node) continue;
       try { node.gain.setTargetAtTime(laneGain(l, this.solo), now, 0.01); } catch { /* closed */ }
+    }
+    this.applyLanePans();
+  }
+
+  /** Put a stereo panner after each panned lane's gain; take it out again when the lane returns to centre. A context without one leaves the lane centred. */
+  private applyLanePans(): void {
+    const ctx = this.ctx;
+    const master = this.master;
+    if (!ctx || !master || typeof ctx.createStereoPanner !== "function") return;
+    for (const l of this.state.lanes) {
+      const node = this.laneNodes.get(l.id);
+      if (!node) continue;
+      const pan = l.pan ?? 0;
+      let panner = this.panners.get(l.id);
+      try {
+        if (pan !== 0 && !panner) {
+          panner = ctx.createStereoPanner();
+          panner.pan.value = pan;
+          node.disconnect();
+          node.connect(panner);
+          panner.connect(master);
+          this.panners.set(l.id, panner);
+        } else if (pan === 0 && panner) {
+          node.disconnect();
+          panner.disconnect();
+          node.connect(master);
+          this.panners.delete(l.id);
+        } else if (panner) panner.pan.setTargetAtTime(pan, ctx.currentTime, 0.01);
+      } catch { /* closed */ }
     }
   }
 

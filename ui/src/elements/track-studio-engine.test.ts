@@ -160,6 +160,38 @@ describe("the video element is the clock", () => {
     expect(clockOf(video())).toBe(0);
     e.dispose();
   });
+  test("loop selection wraps", async () => {
+    const e = make(plan([piece("a", { out_s: 4 })]));
+    e.setLoopRegion({ start_s: 1, end_s: 2 });
+    await e.play();
+    setClock(video(), 1.5);
+    tick(e);
+    expect(e.isPlaying).toBe(true);
+    setClock(video(), 2.0);
+    tick(e);
+    await flush();
+    await flush();
+    expect(e.isPlaying).toBe(true);
+    expect(clockOf(video())).toBe(1);
+    e.setLoopRegion(null);
+    setClock(video(), 2.5);
+    tick(e);
+    expect(clockOf(video())).toBe(2.5);
+    e.dispose();
+  });
+  test("a loop region wins over the whole-piece loop and may end at the piece end", async () => {
+    const e = make(plan([piece("a", { out_s: 2 })]));
+    e.setLoop(false);
+    e.setLoopRegion({ start_s: 0.5, end_s: 2 });
+    await e.play();
+    setClock(video(), 2.0);
+    tick(e);
+    await flush();
+    await flush();
+    expect(e.isPlaying).toBe(true);
+    expect(clockOf(video())).toBe(0.5);
+    e.dispose();
+  });
   test("a play that the browser refuses reports one plain line and stays paused", async () => {
     const e = make(plan([piece("a")]));
     const orig = HTMLMediaElement.prototype.play;
@@ -352,6 +384,42 @@ describe("MP-03: effects and stems", () => {
     e.setEffects({ eq: [0, 5, 0, 0, 0, 0], compressor: { threshold_db: 0, ratio: 1, attack_ms: 10, release_ms: 100, makeup_db: 0 } });
     await e.play();
     expect(ctx.filters[1]!.gain.value).toBe(5);
+    e.dispose();
+  });
+});
+
+describe("lane pan", () => {
+  class PanContext extends FakeAudioContext {
+    panners: { pan: { value: number; setTargetAtTime(v: number): void }; connected: unknown[]; connect(n: unknown): unknown; disconnect(): void }[] = [];
+    createStereoPanner() {
+      const p = { pan: { value: 0, setTargetAtTime(v: number) { p.pan.value = v; } }, connected: [] as unknown[], connect(n: unknown) { p.connected.push(n); return n; }, disconnect() { p.connected = []; } };
+      this.panners.push(p);
+      return p as unknown as StereoPannerNode;
+    }
+  }
+  const withPan = (state: StudioState, pan: number): StudioState => ({ ...state, lanes: state.lanes.map((l) => (l.id === "voice" ? { ...l, pan } : l)) });
+  const makeWith = (state: StudioState, c: PanContext) =>
+    new PreviewEngine(state, { videoHost, host, audioContext: () => c as unknown as AudioContext, onTime: () => undefined, onPlaying: () => undefined, onError: () => undefined, now: () => clockMs });
+
+  test("a lane that is panned goes through a stereo panner; a centred lane has none", async () => {
+    const c = new PanContext();
+    const base = plan([piece("a")], [piece("v", { src: "/f/v.wav", at_s: 0, out_s: 2 })]);
+    const e = makeWith(withPan(base, -0.5), c);
+    await e.play();
+    expect(c.panners).toHaveLength(1);
+    expect(c.panners[0]!.pan.value).toBe(-0.5);
+    expect(c.panners[0]!.connected).toHaveLength(1);
+    e.setState(withPan(base, 0.75));
+    expect(c.panners[0]!.pan.value).toBe(0.75);
+    e.setState(withPan(base, 0));
+    expect(c.panners[0]!.connected).toHaveLength(0);
+    e.dispose();
+  });
+  test("a context without a stereo panner plays on", async () => {
+    const base = plan([piece("a")], [piece("v", { src: "/f/v.wav", at_s: 0, out_s: 2 })]);
+    const e = make(withPan(base, 0.5));
+    await e.play();
+    expect(e.isPlaying).toBe(true);
     e.dispose();
   });
 });

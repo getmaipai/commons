@@ -4,7 +4,7 @@
 import { i18n } from "@/kit/i18n"
 import {
   FADE_MAX_S, LEVEL_DB_MAX, LEVEL_DB_MIN, MIN_PIECE_S, STUDIO_AUDIO_LEAD_MAX_S, clamp, effectiveCrossfade, filmLength, findPiece, laneOf, layoutLane, mapLane, mapPiece, normalizeCrossfade,
-  pieceAt, pieceDuration, round, isStemLane, STUDIO_TITLE_MAX, STUDIO_TITLE_TEXT_MAX, STUDIO_TITLE_LEN_MIN_S, STUDIO_TITLE_LEN_MAX_S, type LaneId, type StemLaneId, type StudioPiece, type StudioState, type StudioTransitionKind, type StudioTitle, type StudioTitlePosition,
+  pieceAt, pieceDuration, round, isStemLane, STUDIO_TITLE_MAX, STUDIO_TITLE_TEXT_MAX, STUDIO_TITLE_LEN_MIN_S, STUDIO_TITLE_LEN_MAX_S, type LaneId, type StemLaneId, type StudioLane, type StudioPiece, type StudioState, type StudioTransitionKind, type StudioTitle, type StudioTitlePosition,
 } from "./track-studio-model";
 
 export interface StudioLimits {
@@ -276,14 +276,17 @@ export interface PlanLanePiece { ref: string; in_s: number; out_s: number; start
 export interface StudioPlan {
   version: 1;
   film_s: number;
-  video: { level_db: number; muted: boolean; pieces: PlanPiece[]; transitions: PlanTransition[] };
-  voice: { level_db: number; muted: boolean; pieces: PlanLanePiece[] };
-  music: { level_db: number; muted: boolean; pieces: PlanLanePiece[] };
+  /** `pan` (-1 left to 1 right) is present on a lane only when it is not centred, so a plan with no panning is unchanged. */
+  video: { level_db: number; pan?: number; muted: boolean; pieces: PlanPiece[]; transitions: PlanTransition[] };
+  voice: { level_db: number; pan?: number; muted: boolean; pieces: PlanLanePiece[] };
+  music: { level_db: number; pan?: number; muted: boolean; pieces: PlanLanePiece[] };
   /** MP-03: an audio studio's stem lanes, present only when the studio has any (a video plan is unchanged). */
-  stems?: { id: StemLaneId; level_db: number; muted: boolean; pieces: PlanLanePiece[] }[];
+  stems?: { id: StemLaneId; level_db: number; pan?: number; muted: boolean; pieces: PlanLanePiece[] }[];
   titles?: Array<{ text: string; from_s: number; to_s: number; position: StudioTitlePosition }>;
 }
 export type PlanTransition = { kind: "cut" | "crossfade" | Exclude<StudioTransitionKind, "fade">; seconds: number; audio_lead_s?: number };
+
+const panOf = (lane: StudioLane): { pan?: number } => (lane.pan ? { pan: lane.pan } : {});
 
 export function toPlan(state: StudioState): StudioPlan {
   const video = laneOf(state, "video");
@@ -292,6 +295,7 @@ export function toPlan(state: StudioState): StudioPlan {
     const lane = laneOf(state, id);
     return {
       level_db: lane.level_db,
+      ...panOf(lane),
       muted: lane.muted,
       pieces: layoutLane(lane).map(({ piece, start }): PlanLanePiece => ({ ref: piece.ref, in_s: piece.in_s, out_s: piece.out_s, start_s: round(start), level_db: piece.level_db, fade_in_s: piece.fade_in_s, fade_out_s: piece.fade_out_s, duck: piece.duck })),
     };
@@ -301,6 +305,7 @@ export function toPlan(state: StudioState): StudioPlan {
     film_s: round(filmLength(state)),
     video: {
       level_db: video.level_db,
+      ...panOf(video),
       muted: video.muted,
       pieces: video.pieces.map((p): PlanPiece => ({ ref: p.ref, in_s: p.in_s, out_s: p.out_s, level_db: p.level_db, fade_in_s: p.fade_in_s, fade_out_s: p.fade_out_s })),
       transitions: video.pieces.slice(1).map((p, i) => {

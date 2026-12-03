@@ -28,9 +28,11 @@ import {
 import { THUMB_STEP_S, decodePeaks, fetchGivenPeaks, makeThumbnails, sliceBars } from "./track-studio-media";
 import { resolveCompare, type StudioCompare } from "./track-studio-compare";
 import { StudioCompareBar } from "./track-studio-compare-bar";
+import { LaneMixControls } from "./track-studio-lane-controls";
+import { SelectionControls, selectionEndAt, selectionStartAt } from "./track-studio-selection-bar";
 import {
   CROSSFADE_MAX_S, FADE_MAX_S, LEVEL_DB_MAX, LEVEL_DB_MIN, MIN_PIECE_S, STUDIO_TRANSITION_KINDS, STUDIO_TRANSITION_LABELS, effectiveCrossfade, filmLength, findPiece, formatTime, laneOf, layoutLane, pieceDuration, pieceEnvelope, readState, rulerTicks,
-  isStemLane, setDuck, setLaneLevel, setLaneMuted, setPieceLevel, spokenTime, titleAtTime, type LaneId, type StudioLane, type StudioPiece, type StudioState,
+  isStemLane, setDuck, setLaneLevel, setLaneMuted, setLanePan, setPieceLevel, spokenTime, titleAtTime, type LaneId, type StudioLane, type StudioPiece, type StudioState,
 } from "./track-studio-model";
 import {
   DEFAULT_LEVEL_STEPS, DEFAULT_LIMITS, addPiece, applyBalance, canRedo, canUndo, crossfadeAfter, currentBalance, deletePiece, movePiece, planChanged, pushHistory, transitionKindAfter, setAudioLeadAfter,
@@ -88,6 +90,8 @@ export interface TrackStudioProps {
   onExport?: (plan: StudioPlan) => void;
   /** Press of Export for editing: the same current timeline plan. */
   onExportNle?: (plan: StudioPlan) => void;
+  /** Present: each lane gets a Download icon button; a press calls this with that lane's id. */
+  onLaneDownload?: (laneId: LaneId) => void;
   /** Press of an Add button: resolves with the piece to add, or null when the person cancels. Absent: the three Add buttons are not drawn. */
   onAdd?: (kind: "clip" | "voice" | "music") => Promise<StudioAdded | null>;
   makeMore?: readonly StudioMakeMore[];
@@ -106,6 +110,9 @@ export interface TrackStudioProps {
   /** MP-03 (audio): a time range in seconds, so the host can run an effect on a region. Controlled when given (null is no selection). */
   selection?: StudioSelection | null;
   onSelectionChange?: (selection: StudioSelection | null) => void;
+  /** MP-03 (audio): loop the selection instead of the whole piece while it plays. Controlled when given; otherwise the Element keeps it (off). */
+  loopSelection?: boolean;
+  onLoopSelectionChange?: (on: boolean) => void;
   /** Called with the plan after every change, and whether it differs from the clip as opened. */
   onPlanChange?: (plan: StudioPlan, changed: boolean) => void;
   /** Measurements for the build: `thumbs_ms` (a strip), `peaks_ms` (a waveform), `seam_ms` (a cut between video pieces). */
@@ -127,7 +134,7 @@ const NUDGE_S = 0.1;
 const NUDGE_BIG_S = 1;
 const LABEL_W = 160;
 const LABEL_W_PHONE = 112;
-const LANE_H = 60;
+const LANE_H = 76;
 export const fitZoomPps = (viewW: number, labelW: number, film: number): number => Math.min(80, Math.max(12, Math.floor((viewW - labelW - 16) / (Math.max(film, 2) + 2))));
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -174,6 +181,7 @@ function StudioBody(props: TrackStudioProps) {
   const [selectedTitle, setSelectedTitle] = useState<string | null>(null);
   const [solo, setSolo] = useState<LaneId | null>(null);
   const [loop, setLoop] = useState(false);
+  const [loopSelLocal, setLoopSelLocal] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [line, setLine] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
@@ -202,6 +210,9 @@ function StudioBody(props: TrackStudioProps) {
   const setSelection = useCallback((next: StudioSelection | null) => { setSelLocal(next); onSelectionChange?.(next); }, [onSelectionChange]);
   const selectionRef = useRef(selection);
   selectionRef.current = selection;
+  const { onLoopSelectionChange } = props;
+  const loopSelection = props.loopSelection !== undefined ? props.loopSelection : loopSelLocal;
+  const setLoopSelection = useCallback((on: boolean) => { setLoopSelLocal(on); onLoopSelectionChange?.(on); }, [onLoopSelectionChange]);
   const labelW = isPhone ? LABEL_W_PHONE : LABEL_W;
   const fitPps = fitZoomPps(viewW, labelW, film);
   const pps = zoom ?? (viewW > 0 ? fitPps : 36);
@@ -265,6 +276,7 @@ function StudioBody(props: TrackStudioProps) {
   }, [state]);
   useEffect(() => { engineRef.current?.setSolo(solo); }, [solo]);
   useEffect(() => { engineRef.current?.setLoop(loop); }, [loop]);
+  useEffect(() => { engineRef.current?.setLoopRegion(audioKind && loopSelection ? selection : null); }, [audioKind, loopSelection, selection]);
   // The measurement hook for the build: the live engine stats, readable by the harness through `onMetric("stats", ...)`.
   useEffect(() => {
     if (!onMetric) return;
@@ -397,8 +409,7 @@ function StudioBody(props: TrackStudioProps) {
       e.preventDefault();
       const p = playhead();
       const cur = selectionRef.current;
-      if (e.key === "[") setSelection(makeSelection(p, cur && cur.end_s > p ? cur.end_s : film, film));
-      else setSelection(makeSelection(cur && cur.start_s < p ? cur.start_s : 0, p, film));
+      setSelection(e.key === "[" ? selectionStartAt(cur, p, film) : selectionEndAt(cur, p, film));
       return;
     }
     const step = e.shiftKey ? NUDGE_BIG_S : NUDGE_S;
@@ -544,6 +555,7 @@ function StudioBody(props: TrackStudioProps) {
                   playhead={playhead}
                   setLine={setLine}
                   range={range}
+                  onDownload={props.onLaneDownload}
                 />
               ))}
               {selection ? <SelectionBand selection={selection} pps={pps} labelW={labelW} /> : null}
@@ -692,6 +704,7 @@ function StudioBody(props: TrackStudioProps) {
               ? i18n._({ id: "ui.Selection: {start} to {end}, {length}.", message: "Selection: {start} to {end}, {length}.", values: { start: formatClock(selection.start_s), end: formatClock(selection.end_s), length: spokenTime(selection.end_s - selection.start_s) } })
               : <span className="text-muted-foreground">{i18n._({ id: "ui.No selection. Drag on the ruler or a track to pick a range, or press [ and ] at the playhead.", message: "No selection. Drag on the ruler or a track to pick a range, or press [ and ] at the playhead." })}</span>}
           </p>
+          <SelectionControls selection={selection} film={film} playhead={playhead} setSelection={setSelection} loopSelection={loopSelection} setLoopSelection={setLoopSelection} />
           <Button variant="secondary" size="sm" className="ml-auto rounded-full" onClick={() => setSelection(null)} disabled={!selection} title={selection ? undefined : i18n._({ id: "ui.There is no selection to clear.", message: "There is no selection to clear." })}>
             <XIcon />{i18n._({ id: "ui.Clear selection", message: "Clear selection" })}
           </Button>
@@ -988,9 +1001,10 @@ interface LaneRowProps {
   playhead: () => number;
   setLine: (l: string) => void;
   range: RangeHandlers | null;
+  onDownload?: (laneId: LaneId) => void;
 }
 
-function LaneRow({ lane, state, pps, labelW, timeW, selected, solo, media, select, commit, setSolo, seek, playhead, setLine, range }: LaneRowProps) {
+function LaneRow({ lane, state, pps, labelW, timeW, selected, solo, media, select, commit, setSolo, seek, playhead, setLine, range, onDownload }: LaneRowProps) {
   const placed = layoutLane(lane);
   const hue = `--hue-${lane.hue}`;
   const name = laneWord()[lane.id];
@@ -1004,7 +1018,7 @@ function LaneRow({ lane, state, pps, labelW, timeW, selected, solo, media, selec
             <span className="min-w-0 flex-1 text-xs leading-tight font-semibold break-words">{lane.label}</span>
             <LaneToggle label={i18n._({ id: "ui.Solo {lane}", message: "Solo {lane}", values: { lane: name } })} text="S" on={solo === lane.id} onClick={() => setSolo(solo !== lane.id)} />
           </div>
-          <Slider min={LEVEL_DB_MIN} max={LEVEL_DB_MAX} step={0.5} value={[lane.level_db]} aria-label={i18n._({ id: "ui.{lane} level, decibels", message: "{lane} level, decibels", values: { lane: name } })} onValueChange={([v]) => commit(setLaneLevel(state, lane.id, v ?? 0), `lane:${lane.id}`)} />
+          <LaneMixControls lane={lane} name={name} levelText={dbText(lane.level_db)} onLevel={(db) => commit(setLaneLevel(state, lane.id, db), `lane:${lane.id}`)} onPan={(pan) => commit(setLanePan(state, lane.id, pan), `pan:${lane.id}`)} onDownload={onDownload} />
         </div>
       </div>
       <div

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
   dbToGain, effectiveCrossfade, envelopePoints, filmLength, findPiece, formatTime, gainAt, gainToDb, laneGain, laneOf, layoutLane, mapPiece, normalizeCrossfade, pieceAt,
-  pieceEnvelope, previewEnd, readState, rulerStep, rulerTicks, setDuck, setLaneLevel, setLaneMuted, setPieceLevel, spokenTime, titleAtTime, type StudioPiece, type StudioState, STUDIO_AUDIO_LEAD_MAX_S,
+  pieceEnvelope, previewEnd, readState, rulerStep, rulerTicks, setDuck, setLaneLevel, setLaneMuted, setLanePan, setPieceLevel, spokenTime, titleAtTime, type StudioPiece, type StudioState, STUDIO_AUDIO_LEAD_MAX_S,
 } from "./track-studio-model";
 
 const piece = (id: string, o: Partial<StudioPiece> = {}): StudioPiece => ({ id, ref: id, src: `/f/${id}.mp4`, in_s: 0, out_s: 4, source_s: 10, at_s: 0, level_db: 0, fade_in_s: 0, fade_out_s: 0, crossfade_s: 0, duck: false, ...o });
@@ -158,5 +158,22 @@ describe("time words and the ruler", () => {
     expect(rulerStep(30)).toBe(2);
     expect(rulerStep(8)).toBe(10);
     expect(rulerTicks(10, 30)).toEqual([0, 2, 4, 6, 8, 10]);
+  });
+});
+
+describe("lane pan", () => {
+  test("a lane reads pan from the host row, defaults to 0 and clamps to -1..1", () => {
+    const s = readState([{ id: "voice", pan: -0.4, pieces: [] }, { id: "music", pan: 7, pieces: [] }, { id: "video", pan: "left", pieces: [] }]);
+    expect(laneOf(s, "voice").pan).toBe(-0.4);
+    expect(laneOf(s, "music").pan).toBe(1);
+    expect(laneOf(s, "video").pan).toBe(0);
+    expect(laneOf(readState([]), "voice").pan).toBe(0);
+  });
+  test("setLanePan clamps, rounds to 0.01 and leaves other lanes alone", () => {
+    const s = setLanePan(base(), "voice", -3);
+    expect(laneOf(s, "voice").pan).toBe(-1);
+    expect(laneOf(setLanePan(s, "voice", 0.3333), "voice").pan).toBe(0.33);
+    expect(laneOf(s, "music").pan).toBe(0);
+    expect(laneOf(setLanePan(s, "voice", Number.NaN), "voice").pan).toBe(0);
   });
 });
