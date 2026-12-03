@@ -1644,7 +1644,7 @@ export function ImageEditor({
       spacing={1}
       value={mode ?? ""}
       onValueChange={chooseMode}
-      className={workspace ? "flex w-full flex-col gap-1" : cn(pill, "max-w-full overflow-x-auto")}
+      className={workspace ? "flex w-full flex-col gap-1" : cn(pill, "max-w-full overflow-x-auto overflow-y-hidden")}
     >
       {toolMeta().map((tool) => {
         // Crop and Adjust are drawn only when the host lists them; More only when it lists operations.
@@ -2062,7 +2062,7 @@ export function ImageEditor({
           {compact ? null : undoRedo}
         </div>
         {workspace ? (
-          <div className="flex gap-2 overflow-x-auto px-2 pb-2" role="group" aria-label={i18n._({ id: "ui.Versions", message: "Versions" })} data-slot="image-editor-version-strip">
+          <div className="flex gap-2 overflow-x-auto overflow-y-hidden px-2 pb-2" role="group" aria-label={i18n._({ id: "ui.Versions", message: "Versions" })} data-slot="image-editor-version-strip">
             {versions.map((version) => (
               <button key={version.id} type="button" title={version.label} aria-label={version.label} aria-current={version.id === currentVersionId ? "true" : undefined} onClick={() => { if (version.id !== currentVersionId) onSelectVersion(version.id); }} className={cn("bg-muted size-14 shrink-0 overflow-hidden rounded-lg border-2", version.id === currentVersionId ? "border-primary" : "border-transparent", FOCUS_RING)}>
                 <SafeImage src={version.url} alt="" className="size-full object-cover" draggable={false} />

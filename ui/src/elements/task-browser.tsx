@@ -38,7 +38,7 @@ export function TaskBrowser({ tabs, activeTab, onTabChange, items, selectedId, o
   return (
     <section aria-label={label} data-slot="task-browser" className="min-w-0">
       <Tabs value={activeTab} onValueChange={onTabChange}>
-        <TabsList aria-label={`${label} tabs`} className="max-w-full overflow-x-auto">
+        <TabsList aria-label={`${label} tabs`} className="max-w-full overflow-x-auto overflow-y-hidden">
           {tabs.map((tab) => (
             <TabsTrigger key={tab.id} value={tab.id}>
               {tab.label}

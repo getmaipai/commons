@@ -106,7 +106,7 @@ export function ShimmerLabel({
  * container's visible width rather than its scroll width, so a per-row width
  * leaves every row except the longest ending its background at the fold.
  */
-export const codeScroll = "overflow-x-auto";
+export const codeScroll = "overflow-x-auto overflow-y-hidden";
 
 export const codeSurface = "w-max min-w-full";
 

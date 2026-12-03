@@ -48,7 +48,7 @@ export function ActivityGraph({
       </div>
 
       <HeatGraphRoot data={[...data]} start={start} end={end}>
-        <div className="flex gap-2 overflow-x-auto">
+        <div className="flex gap-2 overflow-x-auto overflow-y-hidden">
           <HeatGraphDayLabels />
           <HeatGraphGrid />
         </div>

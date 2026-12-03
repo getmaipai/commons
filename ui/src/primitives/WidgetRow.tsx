@@ -42,7 +42,7 @@ export function WidgetRow({ title, items, isLoading }: WidgetRowProps) {
         <span className="text-sm text-muted-foreground">{i18n._({ id: "ui.Nothing here yet.", message: "Nothing here yet." })}</span>
       ) : (
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a keyboard-scrollable region, not a widget (DetailPane.tsx's own precedent).
-        <ul tabIndex={0} className={cn("flex min-w-0 flex-1 items-center gap-4 overflow-x-auto", FOCUS_RING)}>
+        <ul tabIndex={0} className={cn("flex min-w-0 flex-1 items-center gap-4 overflow-x-auto overflow-y-hidden", FOCUS_RING)}>
           {items.map((item, i) => (
             <RowItem key={i} item={item} />
           ))}

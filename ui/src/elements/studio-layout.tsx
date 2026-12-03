@@ -20,7 +20,7 @@ export function StudioLayout({ title, subtitle, actions, navLabel, nav, rail, ch
       {actions ? <div className="min-w-0 sm:shrink-0">{actions}</div> : null}
     </header>
     <div className={rail ? "grid min-w-0 gap-6 lg:grid-cols-[16rem_minmax(0,1fr)_18rem]" : "grid min-w-0 gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]"}>
-      <nav aria-label={navLabel} className="min-w-0 overflow-x-auto">{nav}</nav>
+      <nav aria-label={navLabel} className="min-w-0 overflow-x-auto overflow-y-hidden">{nav}</nav>
       <div className="min-w-0">{children}</div>
       {rail ? <aside className="min-w-0 border-border lg:border-l lg:pl-6">{rail}</aside> : null}
     </div>

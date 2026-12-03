@@ -135,7 +135,7 @@ function OptionCardsGrid({ label, options, value, onValueChange, disabled = fals
         const picked = options.find((o) => String(o.value) === next);
         if (picked) onValueChange(picked.value);
       }}
-      className={cn(columns === "six" ? "grid min-w-0 grid-cols-3 gap-3 sm:grid-cols-6" : columns === "three" ? "grid min-w-0 grid-cols-3 gap-3" : "flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto pb-1 sm:grid sm:snap-none sm:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] sm:overflow-visible", className)}
+      className={cn(columns === "six" ? "grid min-w-0 grid-cols-3 gap-3 sm:grid-cols-6" : columns === "three" ? "grid min-w-0 grid-cols-3 gap-3" : "flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden pb-1 sm:grid sm:snap-none sm:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] sm:overflow-visible sm:overflow-y-visible", className)}
     >
       {options.map((option) => {
         const key = String(option.value);

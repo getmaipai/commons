@@ -80,6 +80,6 @@ export function MediaCarousel({ title, line, children, label }: { title: string;
         <Button type="button" variant="secondary" size="icon" aria-label={i18n._({ id: "ui.Later in {label}", message: "Later in {label}", values: { label } })} onClick={() => move(1)}><RightIcon className="size-4" aria-hidden="true" /></Button>
       </div>
     </div>
-    <ul ref={track} aria-label={label} className="-mx-4 flex snap-x list-none gap-4 overflow-x-auto scroll-smooth px-4 pb-2 lg:-mx-6 lg:px-6 [&>li]:w-44 [&>li]:shrink-0 sm:[&>li]:w-52">{children}</ul>
+    <ul ref={track} aria-label={label} className="-mx-4 flex snap-x list-none gap-4 overflow-x-auto overflow-y-hidden scroll-smooth px-4 pb-2 lg:-mx-6 lg:px-6 [&>li]:w-44 [&>li]:shrink-0 sm:[&>li]:w-52">{children}</ul>
   </div>;
 }

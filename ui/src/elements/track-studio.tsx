@@ -624,7 +624,7 @@ function StudioBody(props: TrackStudioProps) {
         <div className="grid min-w-0 gap-3 max-lg:contents lg:grid-cols-[minmax(0,1fr)_21rem]" data-slot="track-studio-top">
           <div className="order-1 min-w-0 [&>div]:mx-auto [&>div]:max-h-[60vh]" data-slot="track-studio-main">{monitorEl}</div>
           <div className="bg-card order-3 flex min-w-0 flex-col gap-3 rounded-2xl p-3" data-slot="track-studio-side">
-            <div role="group" aria-label={i18n._({ id: "ui.Edit", message: "Edit" })} className="flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible" data-slot="track-studio-tiles">{tiles}</div>
+            <div role="group" aria-label={i18n._({ id: "ui.Edit", message: "Edit" })} className="flex gap-2 overflow-x-auto overflow-y-hidden pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible lg:overflow-y-visible" data-slot="track-studio-tiles">{tiles}</div>
             {reasons ? <p className="text-muted-foreground text-sm">{reasons}</p> : null}
             <div className="min-w-0" data-slot="track-studio-panels"><div className="flex flex-col gap-3">{panelsEls}</div></div>
           </div>

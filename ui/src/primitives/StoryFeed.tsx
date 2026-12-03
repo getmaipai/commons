@@ -384,7 +384,7 @@ function Shelf({ shelf, ctx }: { shelf: NonNullable<StoryFeedData["shelves"]>[nu
           </div>
         ) : null}
       </div>
-      <ul className="flex snap-x list-none gap-3 overflow-x-auto p-0 pb-2">
+      <ul className="flex snap-x list-none gap-3 overflow-x-auto overflow-y-hidden p-0 pb-2">
         {shelf.stories.map((story) => (
           <li key={story.story_id} className="shrink-0">
             <StoryCard story={story} ctx={ctx} tier="shelf" />

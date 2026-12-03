@@ -34,7 +34,7 @@ const tabsListVariants = cva(
         // Home, Library, Subscriptions): outlined pills in a row that scrolls
         // sideways on a phone, the selected one filled with the page's text
         // colour. Additive; the default and line variants are unchanged.
-        pill: "h-auto! max-w-full justify-start gap-1.5 overflow-x-auto rounded-none bg-transparent p-0.5 [scrollbar-width:none]",
+        pill: "h-auto! max-w-full justify-start gap-1.5 overflow-x-auto overflow-y-hidden rounded-none bg-transparent p-0.5 [scrollbar-width:none]",
       },
     },
     defaultVariants: {

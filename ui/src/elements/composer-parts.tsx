@@ -377,7 +377,7 @@ function ChipTabs({ chips }: { chips: readonly ComposerChipData[] }) {
   };
   return (
     <div data-slot="composer-chip-tabs" className="flex min-w-0 flex-col gap-3">
-      <div role="tablist" tabIndex={-1} aria-label={i18n._({ id: "ui.Settings sections", message: "Settings sections" })} className="flex min-w-0 touch-pan-x flex-nowrap gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      <div role="tablist" tabIndex={-1} aria-label={i18n._({ id: "ui.Settings sections", message: "Settings sections" })} className="flex min-w-0 touch-pan-x flex-nowrap gap-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
           else if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
@@ -509,7 +509,7 @@ export function ComposerChips({ chips, quality, quiet = false }: { chips: readon
   const rest = overflow >= 2 ? groups.slice(MAX_VISIBLE_GROUPS).flatMap((g) => g.chips) : [];
   if (groups.length === 0 && !quality) return null;
   return (
-    <div ref={row} data-slot="composer-chips" className="flex min-w-0 touch-pan-x flex-nowrap items-center gap-1.5 overflow-x-auto [scrollbar-width:none] data-[overflow=true]:[mask-image:linear-gradient(to_right,black_calc(100%-28px),transparent)] [&::-webkit-scrollbar]:hidden">
+    <div ref={row} data-slot="composer-chips" className="flex min-w-0 touch-pan-x flex-nowrap items-center gap-1.5 overflow-x-auto overflow-y-hidden [scrollbar-width:none] data-[overflow=true]:[mask-image:linear-gradient(to_right,black_calc(100%-28px),transparent)] [&::-webkit-scrollbar]:hidden">
       {shown.map((g) => <ComposerChipPopover key={g.name} name={g.name} chips={g.chips} {...(quiet ? { variant: "quiet" as const } : {})} />)}
       {rest.length > 0 ? <ComposerChipPopover name={i18n._({ id: "ui.More", message: "More" })} chips={rest} showSummary={false} slot="composer-more" /> : null}
       {quality ? <ComposerChipPopover name={quality.label} chips={[quality]} slot="composer-quality" icon={<Sparkles className="size-5 shrink-0" aria-hidden="true" />} iconOnlyTrigger={!quiet} {...(quiet ? { variant: "quiet" as const } : {})} triggerLabel={`${quality.label}: ${chosenOption(quality)?.label ?? quality.label}`} /> : null}

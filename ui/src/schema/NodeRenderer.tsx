@@ -576,7 +576,7 @@ function ChoiceChips({ control, state, slot }: { control: ChoiceControl; state: 
   const writer = useContext(PageStateContext);
   const chosen = typeof state[control.state] === "string" ? (state[control.state] as string) : control.options[0]!.value;
   return (
-    <div role="group" aria-label={control.label} data-slot={slot} className="flex min-w-0 items-center gap-2 overflow-x-auto [scrollbar-width:none]">
+    <div role="group" aria-label={control.label} data-slot={slot} className="flex min-w-0 items-center gap-2 overflow-x-auto overflow-y-hidden [scrollbar-width:none]">
       {control.options.map((option) => (
         <Chip key={option.value} size="strip" tone="quiet" selected={chosen === option.value} onClick={() => writer?.merge({ [control.state]: option.value === control.options[0]!.value ? undefined : option.value })}>
           {option.label}

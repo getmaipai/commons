@@ -194,7 +194,7 @@ export function HeatGraph({
   return (
     <HeatGraphRoot data-slot="heat-graph" {...props}>
       <HeatGraphMonthLabels {...(monthLabel ? { monthLabel } : {})} />
-      <div className="flex gap-2 overflow-x-auto">
+      <div className="flex gap-2 overflow-x-auto overflow-y-hidden">
         <HeatGraphDayLabels size={size} {...(dayLabel ? { dayLabel } : {})} />
         <HeatGraphGrid size={size} {...(levelClassNames ? { levelClassNames } : {})} />
       </div>

@@ -364,7 +364,7 @@ export function StoryboardPlayer({ shots, bedSrc, affectedShotIds, note, value, 
         </div>
       </div>
 
-      <ol ref={strip} data-slot="storyboard-strip" aria-label={text.shots} className="m-0 flex list-none snap-x gap-3 overflow-x-auto p-0 pb-2">
+      <ol ref={strip} data-slot="storyboard-strip" aria-label={text.shots} className="m-0 flex list-none snap-x gap-3 overflow-x-auto overflow-y-hidden p-0 pb-2">
         {shots.map((item, i) => {
           const selected = i === index;
           const itemStatus = affectedShotIds?.includes(item.id) ? "changing" : item.status ?? "ready";

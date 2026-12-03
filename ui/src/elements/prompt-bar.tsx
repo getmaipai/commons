@@ -273,7 +273,7 @@ function CategoryChipCards({ chip, locked, columns }: { chip: PromptBarChip; loc
   const categories = [...new Set(openOptions(chip).map((option) => option.category).filter((value): value is string => Boolean(value)))];
   const [category, setCategory] = useState("All");
   const filtered: PromptBarChip = { ...chip, options: category === "All" ? chip.options : chip.options.filter((option) => isLockedOption(option) || option.category === category) };
-  return <div className="flex min-w-0 flex-col gap-3"><div className="flex min-w-0 gap-2 overflow-x-auto">{["All", ...categories].map((item) => <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)} className={cn("min-h-12 shrink-0 rounded-full border px-4 text-sm", category === item ? "border-primary bg-primary/10" : "border-border text-muted-foreground")}>{item}</button>)}</div><ChipCards chip={filtered} locked={locked} columns={columns} /></div>;
+  return <div className="flex min-w-0 flex-col gap-3"><div className="flex min-w-0 gap-2 overflow-x-auto overflow-y-hidden">{["All", ...categories].map((item) => <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)} className={cn("min-h-12 shrink-0 rounded-full border px-4 text-sm", category === item ? "border-primary bg-primary/10" : "border-border text-muted-foreground")}>{item}</button>)}</div><ChipCards chip={filtered} locked={locked} columns={columns} /></div>;
 }
 
 /** WRITE-IT-01: the line under the box. Plain buttons, no new colours; the status line is read out when it changes. */
@@ -378,7 +378,7 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
   };
 
   const suggestionRow = shown.length > 0 && empty && !locked ? (
-    <div role="group" aria-label={i18n._({ id: "ui.Ideas", message: "Ideas" })} data-slot="prompt-bar-suggestions" className={cn("flex min-w-0 gap-2", mode === "dock" ? "flex-nowrap overflow-x-auto" : "flex-wrap")}>
+    <div role="group" aria-label={i18n._({ id: "ui.Ideas", message: "Ideas" })} data-slot="prompt-bar-suggestions" className={cn("flex min-w-0 gap-2", mode === "dock" ? "flex-nowrap overflow-x-auto overflow-y-hidden" : "flex-wrap")}>
       {shown.map((s) => (
         <Button key={s.label} type="button" variant="outline" shape="pill" size="sm" className="shrink-0" onClick={() => { onValueChange(s.text); field.current?.focus(); }}>{s.label}</Button>
       ))}

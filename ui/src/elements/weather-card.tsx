@@ -272,14 +272,14 @@ export function WeatherCard({
         </div>
       ) : null}
       {hours.length > 0 ? (
-        <ul data-slot="weather-hourly" aria-label={i18n._({ id: "ui.Next 24 hours", message: "Next 24 hours" })} className="border-border flex overflow-x-auto border-b px-1.5 py-3">
+        <ul data-slot="weather-hourly" aria-label={i18n._({ id: "ui.Next 24 hours", message: "Next 24 hours" })} className="border-border flex overflow-x-auto overflow-y-hidden border-b px-1.5 py-3">
           {hours.map((hour) => (
             <HourColumn key={hour.time} hour={hour} unit={unit} />
           ))}
         </ul>
       ) : null}
       {compact ? null : (
-      <ul className="flex overflow-x-auto px-1.5 py-3">
+      <ul className="flex overflow-x-auto overflow-y-hidden px-1.5 py-3">
         {daily.slice(0, 8).map((day) => (
           <DayColumn key={day.date} day={day} unit={unit} locale={locale} />
         ))}

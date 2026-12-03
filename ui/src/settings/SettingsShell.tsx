@@ -247,7 +247,7 @@ export function SettingsShell({
             <h1 className="text-[length:var(--settings-page-title-size)] leading-9 font-semibold">{title}</h1>
           </div>
           {tabs && tabs.length >= 2 ? (
-            <div data-slot="settings-tabs-scroll" className="-mx-6 mt-2 overflow-x-auto px-6 lg:overflow-visible">
+            <div data-slot="settings-tabs-scroll" className="-mx-6 mt-2 overflow-x-auto overflow-y-hidden px-6 lg:overflow-visible lg:overflow-y-visible">
               <Tabs defaultValue={tabs[0]!.id} value={tab} onValueChange={(id) => { if (id) onTabChange?.(id); }}>
                 <TabsList variant="pill" aria-label={i18n._({ id: "ui.{title} sections", message: "{title} sections", values: { title } })} className="min-w-max">
                   {tabs.map((item) => <TabsTrigger key={item.id} value={item.id} aria-controls={undefined} className="min-h-9">{item.label}</TabsTrigger>)}
