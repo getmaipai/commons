@@ -1,3 +1,7 @@
+## [ui-v0.5.884] - 2026-12-03
+
+- New `Equalizer` element (vertical or horizontal bands, On switch, response curve, preset slot, no-wrap dB readouts) and `TrackStudio` now draws its EQ with it. New `AudioCompare` (A|B takes with a shared playhead and an actions slot). New `StepList` and a `bytes` line on `StatusCard`; `formatBytes` is exported. `GeneratedCover` gets `textless`; `SafeImage` gets `fallbackArt`, `artSeed` and `loadingSkeleton`, passed through `MediaShelf`.
+
 ## [ui-v0.5.883] - 2026-12-02
 
 - `StackModelsPage`: the page-wide Drives section and the page-wide "Which feature goes first" list are gone (the feature sheet's Location tab and a new Settings tab hold them). Each feature sheet gains a Settings tab (its place in the priority order, plus the host's `featureSettings(feature)`) and a Tools tab drawn from the host's `featureTools(feature)` (absent when the host returns null). `StackDrives` is removed.

@@ -15,9 +15,9 @@ const PRESETS: Record<string, number[]> = {
 };
 
 const PRESET_LABEL: Record<string, () => string> = {
-  Flat: () => i18n._({ id: "ui.EqualizerShowcase.preset.flat", message: "Flat" }),
-  "Bass boost": () => i18n._({ id: "ui.EqualizerShowcase.preset.bass", message: "Bass boost" }),
-  "Bright voice": () => i18n._({ id: "ui.EqualizerShowcase.preset.voice", message: "Bright voice" }),
+  Flat: () => i18n._({ id: "ui.Flat", message: "Flat" }),
+  "Bass boost": () => i18n._({ id: "ui.Bass boost", message: "Bass boost" }),
+  "Bright voice": () => i18n._({ id: "ui.Bright voice", message: "Bright voice" }),
 };
 
 function Heading({ children }: { children: ReactNode }) {
@@ -31,7 +31,7 @@ export function EqualizerShowcase() {
   const [narrow, setNarrow] = useState<number[]>([12, -12, 0.5, 0, 0, -0.5]);
   return (
     <div className="flex flex-col gap-2">
-      <Heading>{i18n._({ id: "ui.EqualizerShowcase.h1", message: "Vertical, with curve, On switch and a preset slot" })}</Heading>
+      <Heading>{i18n._({ id: "ui.Vertical, with curve, On switch and a preset slot", message: "Vertical, with curve, On switch and a preset slot" })}</Heading>
       <Equalizer
         bandsHz={BANDS}
         gains={gains}
@@ -40,13 +40,13 @@ export function EqualizerShowcase() {
         onEnabledChange={setOn}
         presets={Object.entries(PRESETS).map(([name, g]) => <Button key={name} type="button" size="sm" variant="secondary" disabled={!on} onClick={() => setGains(g)}>{PRESET_LABEL[name]?.()}</Button>)}
       />
-      <Heading>{i18n._({ id: "ui.EqualizerShowcase.h2", message: "Horizontal" })}</Heading>
+      <Heading>{i18n._({ id: "ui.Horizontal", message: "Horizontal" })}</Heading>
       <Equalizer bandsHz={BANDS} gains={flatGains} onChange={setFlatGains} orientation="horizontal" />
-      <Heading>{i18n._({ id: "ui.EqualizerShowcase.h3", message: "No curve" })}</Heading>
+      <Heading>{i18n._({ id: "ui.No curve", message: "No curve" })}</Heading>
       <Equalizer bandsHz={BANDS} gains={flatGains} onChange={setFlatGains} showCurve={false} />
-      <Heading>{i18n._({ id: "ui.EqualizerShowcase.h4", message: "Disabled with a reason" })}</Heading>
-      <Equalizer bandsHz={BANDS} gains={[0, 0, 4, 0, 0, 0]} onChange={() => {}} disabledReason={i18n._({ id: "ui.EqualizerShowcase.reason", message: "Wait for the stems to finish." })} />
-      <Heading>{i18n._({ id: "ui.EqualizerShowcase.h5", message: "Narrow host (scrolls sideways, readouts stay on one line)" })}</Heading>
+      <Heading>{i18n._({ id: "ui.Disabled with a reason", message: "Disabled with a reason" })}</Heading>
+      <Equalizer bandsHz={BANDS} gains={[0, 0, 4, 0, 0, 0]} onChange={() => {}} disabledReason={i18n._({ id: "ui.Wait for the stems to finish.", message: "Wait for the stems to finish." })} />
+      <Heading>{i18n._({ id: "ui.Narrow host (scrolls sideways, readouts stay on one line)", message: "Narrow host (scrolls sideways, readouts stay on one line)" })}</Heading>
       <div className="w-60 rounded-lg border p-2"><Equalizer bandsHz={BANDS} gains={narrow} onChange={setNarrow} /></div>
     </div>
   );

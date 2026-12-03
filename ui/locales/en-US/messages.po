@@ -194,8 +194,8 @@ msgstr "{creatorName}, open profile"
 
 #. js-lingui-explicit-id
 #: src/elements/question-flow.tsx:49
-#: src/elements/track-studio.tsx:904
-#: src/elements/track-studio.tsx:958
+#: src/elements/track-studio.tsx:897
+#: src/elements/track-studio.tsx:951
 #: src/elements/video-player.tsx:570
 msgid "ui.{current} of {total}"
 msgstr "{current} of {total}"
@@ -218,6 +218,7 @@ msgstr "{done} of {total, plural, one {# shot} other {# shots}} done"
 #. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:370
 #: src/elements/job-progress.tsx:438
+#: src/elements/status-card.tsx:80
 #: src/stack/downloadWords.ts:27
 msgid "ui.{done} of {total}"
 msgstr "{done} of {total}"
@@ -389,32 +390,32 @@ msgid "ui.{label}?"
 msgstr "{label}?"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1062
+#: src/elements/track-studio.tsx:1055
 msgid "ui.{lane} {number}"
 msgstr "{lane} {number}"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1014
+#: src/elements/track-studio.tsx:1007
 msgid "ui.{lane} level, decibels"
 msgstr "{lane} level, decibels"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:764
+#: src/elements/track-studio.tsx:765
 msgid "ui.{lane} piece"
 msgstr "{lane} piece"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1133
+#: src/elements/track-studio.tsx:1126
 msgid "ui.{lane} piece {position} of {count}, {label}, {time}"
 msgstr "{lane} piece {position} of {count}, {label}, {time}"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1133
+#: src/elements/track-studio.tsx:1126
 msgid "ui.{lane} piece {position} of {count}, {label}, {time}, selected"
 msgstr "{lane} piece {position} of {count}, {label}, {time}, selected"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1020
+#: src/elements/track-studio.tsx:1013
 msgid "ui.{lane} pieces"
 msgstr "{lane} pieces"
 
@@ -539,7 +540,7 @@ msgid "ui.{name}, {ring}"
 msgstr "{name}, {ring}"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:487
+#: src/primitives/MediaShelf.tsx:523
 msgid "ui.{name}, {text}"
 msgstr "{name}, {text}"
 
@@ -633,6 +634,11 @@ msgstr "{route}, chosen by the {rule} rule. State: {state}."
 #: src/elements/background-inbox.tsx:67
 msgid "ui.{running} in flight"
 msgstr "{running} in flight"
+
+#. js-lingui-explicit-id
+#: src/elements/step-list.tsx:48
+msgid "ui.{seconds} s"
+msgstr "{seconds} s"
 
 #. js-lingui-explicit-id
 #: src/elements/countdown.tsx:25
@@ -890,7 +896,7 @@ msgid "ui.A Home pairs itself when it is installed. Pausing one makes the Stack 
 msgstr "A Home pairs itself when it is installed. Pausing one makes the Stack refuse its requests until you resume it."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:822
+#: src/elements/track-studio.tsx:823
 msgid "ui.A lead clears the crossfade; a crossfade clears the lead. The preview plays in step; the export applies the lead."
 msgstr "A lead clears the crossfade; a crossfade clears the lead. The preview plays in step; the export applies the lead."
 
@@ -1027,6 +1033,7 @@ msgid "ui.Actions for {place}"
 msgstr "Actions for {place}"
 
 #. js-lingui-explicit-id
+#: src/elements/step-list.tsx:23
 #: src/elements/todo-list.tsx:22
 msgid "ui.active"
 msgstr "active"
@@ -1079,8 +1086,8 @@ msgid "ui.Add a chat model"
 msgstr "Add a chat model"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:417
-#: src/elements/track-studio.tsx:575
+#: src/elements/track-studio.tsx:418
+#: src/elements/track-studio.tsx:576
 msgid "ui.Add a clip"
 msgstr "Add a clip"
 
@@ -1128,8 +1135,8 @@ msgid "ui.Add a style"
 msgstr "Add a style"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:418
-#: src/elements/track-studio.tsx:576
+#: src/elements/track-studio.tsx:419
+#: src/elements/track-studio.tsx:577
 msgid "ui.Add a voice"
 msgstr "Add a voice"
 
@@ -1181,8 +1188,8 @@ msgid "ui.Add model"
 msgstr "Add model"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:419
-#: src/elements/track-studio.tsx:577
+#: src/elements/track-studio.tsx:420
+#: src/elements/track-studio.tsx:578
 msgid "ui.Add music"
 msgstr "Add music"
 
@@ -1202,7 +1209,7 @@ msgid "ui.Add this style"
 msgstr "Add this style"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:841
+#: src/elements/track-studio.tsx:842
 msgid "ui.Add title at the playhead"
 msgstr "Add title at the playhead"
 
@@ -1277,7 +1284,7 @@ msgstr "Advanced"
 #. js-lingui-explicit-id
 #: src/elements/clip-compare.tsx:54
 #: src/elements/image-editor-compare.tsx:69
-#: src/elements/track-studio-compare-bar.tsx:55
+#: src/elements/track-studio-compare-bar.tsx:22
 msgid "ui.After"
 msgstr "After"
 
@@ -1571,7 +1578,7 @@ msgid "ui.At least 8 characters."
 msgstr "At least 8 characters."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:808
+#: src/elements/track-studio.tsx:809
 msgid "ui.At the seam after {name}."
 msgstr "At the seam after {name}."
 
@@ -1587,7 +1594,7 @@ msgid "ui.Attachment preview"
 msgstr "Attachment preview"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:890
+#: src/elements/track-studio.tsx:883
 msgid "ui.Attack"
 msgstr "Attack"
 
@@ -1639,7 +1646,7 @@ msgstr "Baby"
 #: src/elements/question-flow.tsx:48
 #: src/elements/thread-list.aui.tsx:185
 #: src/elements/tool-fallback.aui.tsx:567
-#: src/elements/track-studio.tsx:605
+#: src/elements/track-studio.tsx:606
 #: src/primitives/ArticleView.tsx:468
 #: src/primitives/DetailPane.tsx:31
 #: src/primitives/Tour.tsx:45
@@ -1654,8 +1661,8 @@ msgid "ui.Back {seconds} seconds"
 msgstr "Back {seconds} seconds"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:489
-#: src/elements/track-studio.tsx:491
+#: src/elements/track-studio.tsx:490
+#: src/elements/track-studio.tsx:492
 msgid "ui.Back to start"
 msgstr "Back to start"
 
@@ -1677,9 +1684,14 @@ msgstr "Band name"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-model.ts:95
-#: src/elements/track-studio.tsx:116
+#: src/elements/track-studio.tsx:117
 msgid "ui.Bass"
 msgstr "Bass"
+
+#. js-lingui-explicit-id
+#: src/elements/EqualizerShowcase.tsx:19
+msgid "ui.Bass boost"
+msgstr "Bass boost"
 
 #. js-lingui-explicit-id
 #: src/primitives/BatchBar.tsx:36
@@ -1689,7 +1701,7 @@ msgstr "Batch actions"
 #. js-lingui-explicit-id
 #: src/elements/clip-compare.tsx:53
 #: src/elements/image-editor-compare.tsx:68
-#: src/elements/track-studio-compare-bar.tsx:54
+#: src/elements/track-studio-compare-bar.tsx:21
 msgid "ui.Before"
 msgstr "Before"
 
@@ -1731,7 +1743,7 @@ msgid "ui.Blend"
 msgstr "Blend"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:824
+#: src/elements/track-studio.tsx:825
 msgid "ui.Blends or wipes the two pictures where they meet. 0.3 to 1 second; 0 is a cut. The preview cuts the picture; the export shows the effect."
 msgstr "Blends or wipes the two pictures where they meet. 0.3 to 1 second; 0 is a cut. The preview cuts the picture; the export shows the effect."
 
@@ -1764,7 +1776,7 @@ msgid "ui.Bot token"
 msgstr "Bot token"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:838
+#: src/elements/track-studio.tsx:839
 msgid "ui.Bottom"
 msgstr "Bottom"
 
@@ -1777,6 +1789,11 @@ msgstr "Breadcrumb"
 #: src/elements/project-mark.tsx:90
 msgid "ui.Briefcase"
 msgstr "Briefcase"
+
+#. js-lingui-explicit-id
+#: src/elements/EqualizerShowcase.tsx:20
+msgid "ui.Bright voice"
+msgstr "Bright voice"
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:309
@@ -1985,10 +2002,10 @@ msgid "ui.Change password"
 msgstr "Change password"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:582
-#: src/elements/track-studio.tsx:642
-#: src/elements/track-studio.tsx:707
+#: src/elements/track-studio.tsx:583
+#: src/elements/track-studio.tsx:643
 #: src/elements/track-studio.tsx:708
+#: src/elements/track-studio.tsx:709
 msgid "ui.Change something to export it."
 msgstr "Change something to export it."
 
@@ -2210,7 +2227,7 @@ msgid "ui.Clear search"
 msgstr "Clear search"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:695
+#: src/elements/track-studio.tsx:696
 msgid "ui.Clear selection"
 msgstr "Clear selection"
 
@@ -2288,7 +2305,7 @@ msgid "ui.Close {name}"
 msgstr "Close {name}"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio-compare-bar.tsx:68
+#: src/elements/track-studio-compare-bar.tsx:35
 msgid "ui.Close compare"
 msgstr "Close compare"
 
@@ -2399,8 +2416,8 @@ msgstr "Comment on"
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:2047
-#: src/elements/track-studio-compare-bar.tsx:58
-#: src/elements/track-studio.tsx:506
+#: src/elements/track-studio-compare-bar.tsx:25
+#: src/elements/track-studio.tsx:507
 msgid "ui.Compare"
 msgstr "Compare"
 
@@ -2411,7 +2428,7 @@ msgstr "Compare view"
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:2055
-#: src/elements/track-studio.tsx:512
+#: src/elements/track-studio.tsx:513
 msgid "ui.Compare with the earlier version (C)"
 msgstr "Compare with the earlier version (C)"
 
@@ -2431,32 +2448,32 @@ msgid "ui.Composer modes"
 msgstr "Composer modes"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:452
+#: src/elements/track-studio.tsx:453
 msgid "ui.Compressor"
 msgstr "Compressor"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:890
+#: src/elements/track-studio.tsx:883
 msgid "ui.Compressor attack, milliseconds"
 msgstr "Compressor attack, milliseconds"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:892
+#: src/elements/track-studio.tsx:885
 msgid "ui.Compressor makeup gain, decibels"
 msgstr "Compressor makeup gain, decibels"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:889
+#: src/elements/track-studio.tsx:882
 msgid "ui.Compressor ratio"
 msgstr "Compressor ratio"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:891
+#: src/elements/track-studio.tsx:884
 msgid "ui.Compressor release, milliseconds"
 msgstr "Compressor release, milliseconds"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:888
+#: src/elements/track-studio.tsx:881
 msgid "ui.Compressor threshold, decibels"
 msgstr "Compressor threshold, decibels"
 
@@ -2798,7 +2815,7 @@ msgid "ui.Cropped to {width} x {height}"
 msgstr "Cropped to {width} x {height}"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:810
+#: src/elements/track-studio.tsx:811
 msgid "ui.Crossfade length, seconds"
 msgstr "Crossfade length, seconds"
 
@@ -2819,7 +2836,7 @@ msgid "ui.Current temperature"
 msgstr "Current temperature"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:809
+#: src/elements/track-studio.tsx:810
 msgid "ui.Cut"
 msgstr "Cut"
 
@@ -2899,8 +2916,8 @@ msgid "ui.Delete for good"
 msgstr "Delete for good"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:416
-#: src/elements/track-studio.tsx:574
+#: src/elements/track-studio.tsx:417
+#: src/elements/track-studio.tsx:575
 msgid "ui.Delete piece"
 msgstr "Delete piece"
 
@@ -3036,6 +3053,11 @@ msgid "ui.Direct (no VPN)"
 msgstr "Direct (no VPN)"
 
 #. js-lingui-explicit-id
+#: src/elements/EqualizerShowcase.tsx:47
+msgid "ui.Disabled with a reason"
+msgstr "Disabled with a reason"
+
+#. js-lingui-explicit-id
 #: src/elements/album.tsx:36
 #: src/elements/band.tsx:36
 #: src/elements/song-style.tsx:20
@@ -3115,6 +3137,7 @@ msgstr "Document"
 #: src/elements/job-progress.tsx:83
 #: src/elements/job-progress.tsx:172
 #: src/elements/robot-face.tsx:35
+#: src/elements/step-list.tsx:22
 #: src/elements/todo-list.tsx:23
 msgid "ui.done"
 msgstr "done"
@@ -3242,7 +3265,7 @@ msgid "ui.Drag {name} to reorder"
 msgstr "Drag {name} to reorder"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:117
+#: src/elements/track-studio.tsx:118
 msgid "ui.Drag the handles at each end to trim. Press S to cut at the playhead."
 msgstr "Drag the handles at each end to trim. Press S to cut at the playhead."
 
@@ -3279,7 +3302,7 @@ msgstr "Drives"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-model.ts:94
-#: src/elements/track-studio.tsx:116
+#: src/elements/track-studio.tsx:117
 msgid "ui.Drums"
 msgstr "Drums"
 
@@ -3327,9 +3350,9 @@ msgstr "Earlier in {label}"
 #: src/elements/proposal-card.tsx:74
 #: src/elements/song-style.tsx:67
 #: src/elements/thread.aui.tsx:1645
-#: src/elements/track-studio.tsx:414
-#: src/elements/track-studio.tsx:614
-#: src/elements/track-studio.tsx:653
+#: src/elements/track-studio.tsx:415
+#: src/elements/track-studio.tsx:615
+#: src/elements/track-studio.tsx:654
 #: src/stack/StackLoraRow.tsx:68
 #: src/stack/StackNetworkRoutes.tsx:168
 msgid "ui.Edit"
@@ -3431,7 +3454,7 @@ msgid "ui.End the call"
 msgstr "End the call"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1160
+#: src/elements/track-studio.tsx:1153
 msgid "ui.Ends {time} into the file"
 msgstr "Ends {time} into the file"
 
@@ -3487,14 +3510,24 @@ msgid "ui.Enter your {word}"
 msgstr "Enter your {word}"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:447
+#: src/elements/track-studio.tsx:448
 msgid "ui.EQ"
 msgstr "EQ"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:867
+#: src/elements/equalizer.tsx:125
 msgid "ui.EQ {band}, gain in decibels"
 msgstr "EQ {band}, gain in decibels"
+
+#. js-lingui-explicit-id
+#: src/elements/equalizer.tsx:112
+msgid "ui.Equalizer"
+msgstr "Equalizer"
+
+#. js-lingui-explicit-id
+#: src/elements/equalizer.tsx:103
+msgid "ui.Equalizer response curve"
+msgstr "Equalizer response curve"
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:299
@@ -3580,15 +3613,15 @@ msgid "ui.Expand navigation"
 msgstr "Expand navigation"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:587
-#: src/elements/track-studio.tsx:596
+#: src/elements/track-studio.tsx:588
+#: src/elements/track-studio.tsx:597
 msgid "ui.Export"
 msgstr "Export"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:591
-#: src/elements/track-studio.tsx:638
-#: src/elements/track-studio.tsx:710
+#: src/elements/track-studio.tsx:592
+#: src/elements/track-studio.tsx:639
+#: src/elements/track-studio.tsx:711
 msgid "ui.Export as a new clip"
 msgstr "Export as a new clip"
 
@@ -3598,9 +3631,9 @@ msgid "ui.Export as Markdown"
 msgstr "Export as Markdown"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:592
-#: src/elements/track-studio.tsx:640
-#: src/elements/track-studio.tsx:709
+#: src/elements/track-studio.tsx:593
+#: src/elements/track-studio.tsx:641
+#: src/elements/track-studio.tsx:710
 msgid "ui.Export for editing"
 msgstr "Export for editing"
 
@@ -3610,27 +3643,27 @@ msgid "ui.External"
 msgstr "External"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:791
+#: src/elements/track-studio.tsx:792
 msgid "ui.Fade in"
 msgstr "Fade in"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:792
+#: src/elements/track-studio.tsx:793
 msgid "ui.Fade in, seconds"
 msgstr "Fade in, seconds"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:794
+#: src/elements/track-studio.tsx:795
 msgid "ui.Fade out"
 msgstr "Fade out"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:795
+#: src/elements/track-studio.tsx:796
 msgid "ui.Fade out, seconds"
 msgstr "Fade out, seconds"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:432
+#: src/elements/track-studio.tsx:433
 msgid "ui.Fades"
 msgstr "Fades"
 
@@ -3835,7 +3868,12 @@ msgid "ui.Fixed."
 msgstr "Fixed."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:872
+#: src/elements/EqualizerShowcase.tsx:18
+msgid "ui.Flat"
+msgstr "Flat"
+
+#. js-lingui-explicit-id
+#: src/elements/track-studio.tsx:865
 msgid "ui.Flat. Move a band to shape the sound. You hear it in the preview; the saved song changes when you apply it."
 msgstr "Flat. Move a band to shape the sound. You hear it in the preview; the saved song changes when you apply it."
 
@@ -4183,6 +4221,11 @@ msgid "ui.Home"
 msgstr "Home"
 
 #. js-lingui-explicit-id
+#: src/elements/EqualizerShowcase.tsx:43
+msgid "ui.Horizontal"
+msgstr "Horizontal"
+
+#. js-lingui-explicit-id
 #: src/stack/StackNetworkRoutes.tsx:198
 msgid "ui.Host (optional)"
 msgstr "Host (optional)"
@@ -4214,7 +4257,7 @@ msgid "ui.How can I help you today?"
 msgstr "How can I help you today?"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:854
+#: src/elements/track-studio.tsx:855
 msgid "ui.How loud the voice and music sit against the clip's own sound."
 msgstr "How loud the voice and music sit against the clip's own sound."
 
@@ -4336,7 +4379,7 @@ msgid "ui.In memory"
 msgstr "In memory"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:818
+#: src/elements/track-studio.tsx:819
 msgid "ui.In step"
 msgstr "In step"
 
@@ -4477,8 +4520,8 @@ msgid "ui.It runs on your own computer, so sites see your home connection, not t
 msgstr "It runs on your own computer, so sites see your home connection, not the network you are on. Type an address above."
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:222
-#: src/primitives/MediaShelf.tsx:440
+#: src/primitives/MediaShelf.tsx:253
+#: src/primitives/MediaShelf.tsx:476
 #: src/schema/NodeRenderer.tsx:1577
 msgid "ui.item"
 msgstr "item"
@@ -4495,7 +4538,7 @@ msgid "ui.Its chats stay."
 msgstr "Its chats stay."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:821
+#: src/elements/track-studio.tsx:822
 msgid "ui.J cut"
 msgstr "J cut"
 
@@ -4516,7 +4559,7 @@ msgid "ui.Keep downloads. Files wait in a locked folder, are never opened, and a
 msgstr "Keep downloads. Files wait in a locked folder, are never opened, and are removed when you close the browser. Take over to save one."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:471
+#: src/elements/track-studio.tsx:472
 msgid "ui.Keep editing"
 msgstr "Keep editing"
 
@@ -4584,7 +4627,7 @@ msgid "ui.Kind of site"
 msgstr "Kind of site"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:821
+#: src/elements/track-studio.tsx:822
 msgid "ui.L cut"
 msgstr "L cut"
 
@@ -4653,17 +4696,17 @@ msgid "ui.Leaf"
 msgstr "Leaf"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:837
+#: src/elements/track-studio.tsx:838
 msgid "ui.Length"
 msgstr "Length"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:809
+#: src/elements/track-studio.tsx:810
 msgid "ui.Length at the seam"
 msgstr "Length at the seam"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:837
+#: src/elements/track-studio.tsx:838
 msgid "ui.Length, seconds"
 msgstr "Length, seconds"
 
@@ -4678,14 +4721,14 @@ msgid "ui.Let people in this home attach pictures to a message."
 msgstr "Let people in this home attach pictures to a message."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:442
-#: src/elements/track-studio.tsx:772
-#: src/elements/track-studio.tsx:849
+#: src/elements/track-studio.tsx:443
+#: src/elements/track-studio.tsx:773
+#: src/elements/track-studio.tsx:850
 msgid "ui.Level"
 msgstr "Level"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:773
+#: src/elements/track-studio.tsx:774
 msgid "ui.Level in decibels"
 msgstr "Level in decibels"
 
@@ -4942,8 +4985,8 @@ msgid "ui.Looks you add to pictures and video. The Stack keeps every file, on th
 msgstr "Looks you add to pictures and video. The Stack keeps every file, on the drive you choose."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:494
-#: src/elements/track-studio.tsx:496
+#: src/elements/track-studio.tsx:495
+#: src/elements/track-studio.tsx:497
 msgid "ui.Loop"
 msgstr "Loop"
 
@@ -4963,8 +5006,8 @@ msgid "ui.Lower {name}"
 msgstr "Lower {name}"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:777
 #: src/elements/track-studio.tsx:778
+#: src/elements/track-studio.tsx:779
 msgid "ui.Lower under speech"
 msgstr "Lower under speech"
 
@@ -5035,8 +5078,8 @@ msgid "ui.Make it full"
 msgstr "Make it full"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:663
 #: src/elements/track-studio.tsx:664
+#: src/elements/track-studio.tsx:665
 msgid "ui.Make more"
 msgstr "Make more"
 
@@ -5056,7 +5099,7 @@ msgid "ui.Make the video from this"
 msgstr "Make the video from this"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:892
+#: src/elements/track-studio.tsx:885
 msgid "ui.Makeup"
 msgstr "Makeup"
 
@@ -5091,6 +5134,11 @@ msgstr "Making the pictures"
 #: src/elements/video-player.tsx:113
 msgid "ui.Making your video"
 msgstr "Making your video"
+
+#. js-lingui-explicit-id
+#: src/elements/audio-compare.tsx:220
+msgid "ui.Mark as preferred"
+msgstr "Mark as preferred"
 
 #. js-lingui-explicit-id
 #: src/stack/StackNotificationsPage.tsx:140
@@ -5242,7 +5290,7 @@ msgid "ui.Mic off"
 msgstr "Mic off"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:838
+#: src/elements/track-studio.tsx:839
 msgid "ui.Middle"
 msgstr "Middle"
 
@@ -5361,7 +5409,7 @@ msgid "ui.More actions"
 msgstr "More actions"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:440
+#: src/primitives/MediaShelf.tsx:476
 msgid "ui.More actions for {name}"
 msgstr "More actions for {name}"
 
@@ -5483,7 +5531,7 @@ msgstr "Move the playhead further from the edge of the piece to split it."
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-edit.ts:80
-#: src/elements/track-studio.tsx:322
+#: src/elements/track-studio.tsx:323
 msgid "ui.Move the playhead onto a piece to split it."
 msgstr "Move the playhead onto a piece to split it."
 
@@ -5531,7 +5579,7 @@ msgstr "Moving files"
 
 #. js-lingui-explicit-id
 #: src/elements/project-mark.tsx:97
-#: src/elements/track-studio.tsx:116
+#: src/elements/track-studio.tsx:117
 #: src/stack/activityWords.ts:46
 msgid "ui.Music"
 msgstr "Music"
@@ -5544,7 +5592,7 @@ msgid "ui.Mute"
 msgstr "Mute"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1010
+#: src/elements/track-studio.tsx:1003
 msgid "ui.Mute {lane}"
 msgstr "Mute {lane}"
 
@@ -5591,6 +5639,11 @@ msgstr "Name, version or licence"
 #: src/primitives/ReadingSettings.tsx:60
 msgid "ui.Narrow"
 msgstr "Narrow"
+
+#. js-lingui-explicit-id
+#: src/elements/EqualizerShowcase.tsx:49
+msgid "ui.Narrow host (scrolls sideways, readouts stay on one line)"
+msgstr "Narrow host (scrolls sideways, readouts stay on one line)"
 
 #. js-lingui-explicit-id
 #: src/stack/StackActivityPage.tsx:139
@@ -5772,7 +5825,7 @@ msgid "ui.No"
 msgstr "No"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1035
+#: src/elements/track-studio.tsx:1028
 msgid "ui.No {lane} yet."
 msgstr "No {lane} yet."
 
@@ -5807,7 +5860,7 @@ msgid "ui.No chats yet"
 msgstr "No chats yet"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1035
+#: src/elements/track-studio.tsx:1028
 msgid "ui.No clip."
 msgstr "No clip."
 
@@ -5825,6 +5878,11 @@ msgstr "No companion matches. Clear the search to see them all."
 #: src/dashboard/layouts/full/vertical/header/Search.tsx:98
 msgid "ui.No Components Found!"
 msgstr "No Components Found!"
+
+#. js-lingui-explicit-id
+#: src/elements/EqualizerShowcase.tsx:45
+msgid "ui.No curve"
+msgstr "No curve"
 
 #. js-lingui-explicit-id
 #: src/stack/StackFeatureLocation.tsx:53
@@ -5887,7 +5945,7 @@ msgid "ui.No models are listed for this feature yet."
 msgstr "No models are listed for this feature yet."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1035
+#: src/elements/track-studio.tsx:1028
 msgid "ui.No music yet."
 msgstr "No music yet."
 
@@ -5947,7 +6005,7 @@ msgid "ui.No saved places yet."
 msgstr "No saved places yet."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:692
+#: src/elements/track-studio.tsx:693
 msgid "ui.No selection. Drag on the ruler or a track to pick a range, or press [ and ] at the playhead."
 msgstr "No selection. Drag on the ruler or a track to pick a range, or press [ and ] at the playhead."
 
@@ -5992,7 +6050,7 @@ msgid "ui.No threads found"
 msgstr "No threads found"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:833
+#: src/elements/track-studio.tsx:834
 msgid "ui.No titles yet. Add one at the playhead."
 msgstr "No titles yet. Add one at the playhead."
 
@@ -6007,7 +6065,7 @@ msgid "ui.No transcript for this episode yet."
 msgstr "No transcript for this episode yet."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1035
+#: src/elements/track-studio.tsx:1028
 msgid "ui.No voice yet."
 msgstr "No voice yet."
 
@@ -6286,7 +6344,7 @@ msgid "ui.Nothing to clear. Every downloaded model is in use."
 msgstr "Nothing to clear. Every downloaded model is in use."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:513
+#: src/elements/track-studio.tsx:514
 msgid "ui.Nothing to compare yet: this is the first version."
 msgstr "Nothing to compare yet: this is the first version."
 
@@ -6373,7 +6431,7 @@ msgid "ui.Off"
 msgstr "Off"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:893
+#: src/elements/track-studio.tsx:886
 msgid "ui.Off. Raise the ratio above 1 to turn it on. You hear it in the preview; the saved song changes when you apply it."
 msgstr "Off. Raise the ratio above 1 to turn it on. You hear it in the preview; the saved song changes when you apply it."
 
@@ -6405,6 +6463,8 @@ msgstr "on"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:217
+#: src/elements/equalizer.tsx:94
+#: src/elements/equalizer.tsx:95
 #: src/elements/fan-tile.tsx:26
 #: src/elements/light-tile.tsx:17
 #: src/elements/switch-tile.tsx:6
@@ -6629,7 +6689,7 @@ msgstr "Original picture"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-model.ts:96
-#: src/elements/track-studio.tsx:116
+#: src/elements/track-studio.tsx:117
 msgid "ui.Other"
 msgstr "Other"
 
@@ -6721,7 +6781,7 @@ msgid "ui.Palette"
 msgstr "Palette"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:556
+#: src/elements/track-studio.tsx:557
 msgid "ui.Panel"
 msgstr "Panel"
 
@@ -6771,15 +6831,16 @@ msgid "ui.Paste the new value"
 msgstr "Paste the new value"
 
 #. js-lingui-explicit-id
+#: src/elements/audio-compare.tsx:144
 #: src/elements/clip-compare.tsx:60
 #: src/elements/clip-feed.tsx:42
 #: src/elements/job-progress.tsx:306
 #: src/elements/music-track.tsx:35
 #: src/elements/storyboard-player.tsx:67
-#: src/elements/track-studio-compare-bar.tsx:62
-#: src/elements/track-studio-compare-bar.tsx:62
-#: src/elements/track-studio.tsx:487
-#: src/elements/track-studio.tsx:487
+#: src/elements/track-studio-compare-bar.tsx:29
+#: src/elements/track-studio-compare-bar.tsx:29
+#: src/elements/track-studio.tsx:488
+#: src/elements/track-studio.tsx:488
 #: src/primitives/EpisodeRow.tsx:70
 #: src/primitives/Player.tsx:170
 #: src/schema/NodeRenderer.tsx:2027
@@ -6839,6 +6900,7 @@ msgid "ui.Pen"
 msgstr "Pen"
 
 #. js-lingui-explicit-id
+#: src/elements/step-list.tsx:24
 #: src/elements/todo-list.tsx:21
 msgid "ui.pending"
 msgstr "pending"
@@ -6874,7 +6936,7 @@ msgid "ui.pick"
 msgstr "pick"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:808
+#: src/elements/track-studio.tsx:809
 msgid "ui.Pick a clip that has another clip after it."
 msgstr "Pick a clip that has another clip after it."
 
@@ -6893,17 +6955,17 @@ msgstr "Pick a picture to open it in the Studio."
 #: src/elements/track-studio-edit.ts:100
 #: src/elements/track-studio-edit.ts:133
 #: src/elements/track-studio-edit.ts:148
-#: src/elements/track-studio.tsx:324
+#: src/elements/track-studio.tsx:325
 msgid "ui.Pick a piece first."
 msgstr "Pick a piece first."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:771
+#: src/elements/track-studio.tsx:772
 msgid "ui.Pick a piece to change its volume."
 msgstr "Pick a piece to change its volume."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:790
+#: src/elements/track-studio.tsx:791
 msgid "ui.Pick a piece to fade it."
 msgstr "Pick a piece to fade it."
 
@@ -7029,16 +7091,17 @@ msgid "ui.Planning"
 msgstr "Planning"
 
 #. js-lingui-explicit-id
+#: src/elements/audio-compare.tsx:144
 #: src/elements/clip-compare.tsx:59
 #: src/elements/clip-feed.tsx:41
 #: src/elements/music-track.tsx:35
 #: src/elements/storyboard-player.tsx:66
-#: src/elements/track-studio-compare-bar.tsx:62
-#: src/elements/track-studio-compare-bar.tsx:62
-#: src/elements/track-studio.tsx:487
-#: src/elements/track-studio.tsx:487
+#: src/elements/track-studio-compare-bar.tsx:29
+#: src/elements/track-studio-compare-bar.tsx:29
+#: src/elements/track-studio.tsx:488
+#: src/elements/track-studio.tsx:488
 #: src/elements/video-player.tsx:127
-#: src/primitives/MediaShelf.tsx:243
+#: src/primitives/MediaShelf.tsx:279
 #: src/primitives/Player.tsx:169
 #: src/schema/ClipFeedNodeView.tsx:26
 #: src/schema/NodeRenderer.tsx:154
@@ -7092,12 +7155,13 @@ msgid "ui.Playback speed"
 msgstr "Playback speed"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:808
+#: src/primitives/MediaShelf.tsx:844
 msgid "ui.Played"
 msgstr "Played"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:954
+#: src/elements/audio-compare.tsx:187
+#: src/elements/track-studio.tsx:947
 msgid "ui.Playhead"
 msgstr "Playhead"
 
@@ -7155,6 +7219,11 @@ msgid "ui.Precision"
 msgstr "Precision"
 
 #. js-lingui-explicit-id
+#: src/elements/audio-compare.tsx:162
+msgid "ui.Preferred"
+msgstr "Preferred"
+
+#. js-lingui-explicit-id
 #: src/elements/robot-face.tsx:29
 msgid "ui.present"
 msgstr "present"
@@ -7188,13 +7257,13 @@ msgstr "Pressure {value} hPa"
 #: src/elements/image-editor.tsx:1406
 #: src/elements/image-editor.tsx:1445
 #: src/elements/image-editor.tsx:1581
-#: src/elements/track-studio.tsx:236
-#: src/elements/track-studio.tsx:475
+#: src/elements/track-studio.tsx:237
+#: src/elements/track-studio.tsx:476
 msgid "ui.Preview"
 msgstr "Preview"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:236
+#: src/elements/track-studio.tsx:237
 msgid "ui.Preview of {title}"
 msgstr "Preview of {title}"
 
@@ -7366,7 +7435,7 @@ msgid "ui.Range types"
 msgstr "Range types"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:889
+#: src/elements/track-studio.tsx:882
 msgid "ui.Ratio"
 msgstr "Ratio"
 
@@ -7493,8 +7562,8 @@ msgstr "Red"
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1042
-#: src/elements/track-studio.tsx:608
-#: src/elements/track-studio.tsx:656
+#: src/elements/track-studio.tsx:609
+#: src/elements/track-studio.tsx:657
 msgid "ui.Redo"
 msgstr "Redo"
 
@@ -7544,7 +7613,7 @@ msgid "ui.Related"
 msgstr "Related"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:891
+#: src/elements/track-studio.tsx:884
 msgid "ui.Release"
 msgstr "Release"
 
@@ -7595,7 +7664,7 @@ msgid "ui.Remind me tomorrow"
 msgstr "Remind me tomorrow"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:839
+#: src/elements/track-studio.tsx:840
 #: src/primitives/Chip.tsx:77
 #: src/settings/LocationField.tsx:279
 #: src/settings/LocationField.tsx:307
@@ -7832,7 +7901,7 @@ msgstr "Required"
 #: src/elements/image-editor.tsx:1442
 #: src/elements/prompt-bar.tsx:745
 #: src/elements/prompt-bar.tsx:791
-#: src/elements/track-studio.tsx:743
+#: src/elements/track-studio.tsx:744
 msgid "ui.Reset"
 msgstr "Reset"
 
@@ -8235,12 +8304,12 @@ msgid "ui.Say it differently"
 msgstr "Say it differently"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:589
+#: src/primitives/MediaShelf.tsx:625
 msgid "ui.Scroll left"
 msgstr "Scroll left"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:592
+#: src/primitives/MediaShelf.tsx:628
 msgid "ui.Scroll right"
 msgstr "Scroll right"
 
@@ -8453,12 +8522,12 @@ msgid "ui.Selected:"
 msgstr "Selected:"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:764
+#: src/elements/track-studio.tsx:765
 msgid "ui.Selected: {name}"
 msgstr "Selected: {name}"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:691
+#: src/elements/track-studio.tsx:692
 msgid "ui.Selection: {start} to {end}, {length}."
 msgstr "Selection: {start} to {end}, {length}."
 
@@ -8822,7 +8891,7 @@ msgid "ui.six"
 msgstr "six"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:863
+#: src/elements/track-studio.tsx:864
 msgid "ui.Six-band equalizer"
 msgstr "Six-band equalizer"
 
@@ -8910,7 +8979,7 @@ msgid "ui.Soft"
 msgstr "Soft"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1012
+#: src/elements/track-studio.tsx:1005
 msgid "ui.Solo {lane}"
 msgstr "Solo {lane}"
 
@@ -8965,7 +9034,7 @@ msgid "ui.Sound"
 msgstr "Sound"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:818
+#: src/elements/track-studio.tsx:819
 msgid "ui.Sound carries {seconds} s over"
 msgstr "Sound carries {seconds} s over"
 
@@ -8985,17 +9054,17 @@ msgid "ui.Sound is on"
 msgstr "Sound is on"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:818
+#: src/elements/track-studio.tsx:819
 msgid "ui.Sound lead"
 msgstr "Sound lead"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:819
+#: src/elements/track-studio.tsx:820
 msgid "ui.Sound leads the picture"
 msgstr "Sound leads the picture"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:818
+#: src/elements/track-studio.tsx:819
 msgid "ui.Sound starts {seconds} s early"
 msgstr "Sound starts {seconds} s early"
 
@@ -9032,7 +9101,7 @@ msgid "ui.Speaking"
 msgstr "Speaking"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:119
+#: src/elements/track-studio.tsx:120
 msgid "ui.Split at playhead"
 msgstr "Split at playhead"
 
@@ -9112,17 +9181,17 @@ msgid "ui.Starting…"
 msgstr "Starting…"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1159
+#: src/elements/track-studio.tsx:1152
 msgid "ui.Starts {time} into the file"
 msgstr "Starts {time} into the file"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:836
+#: src/elements/track-studio.tsx:837
 msgid "ui.Starts at"
 msgstr "Starts at"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:836
+#: src/elements/track-studio.tsx:837
 msgid "ui.Starts at, seconds"
 msgstr "Starts at, seconds"
 
@@ -9263,8 +9332,8 @@ msgid "ui.Stroke size"
 msgstr "Stroke size"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:601
-#: src/elements/track-studio.tsx:629
+#: src/elements/track-studio.tsx:602
+#: src/elements/track-studio.tsx:630
 msgid "ui.Studio"
 msgstr "Studio"
 
@@ -9468,7 +9537,7 @@ msgid "ui.That change did not come back. Try again."
 msgstr "That change did not come back. Try again."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:338
+#: src/elements/track-studio.tsx:339
 #: src/schema/StudioNodeView.tsx:130
 msgid "ui.That could not be added. Try again."
 msgstr "That could not be added. Try again."
@@ -9619,7 +9688,7 @@ msgid "ui.The connections could not be read. Reload the page."
 msgstr "The connections could not be read. Reload the page."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio-compare-bar.tsx:67
+#: src/elements/track-studio-compare-bar.tsx:34
 msgid "ui.The current version"
 msgstr "The current version"
 
@@ -9639,7 +9708,7 @@ msgid "ui.The dry run could not be completed. Check the purpose and try again."
 msgstr "The dry run could not be completed. Check the purpose and try again."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio-compare-bar.tsx:67
+#: src/elements/track-studio-compare-bar.tsx:34
 msgid "ui.The earlier version"
 msgstr "The earlier version"
 
@@ -9769,7 +9838,7 @@ msgid "ui.The preview could not start. Press Play again."
 msgstr "The preview could not start. Press Play again."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:118
+#: src/elements/track-studio.tsx:119
 msgid "ui.The preview is what you hear in the Studio. It cuts where the export dissolves, and the final loudness is set at export. Export makes a new clip and keeps the old one."
 msgstr "The preview is what you hear in the Studio. It cuts where the export dissolves, and the final loudness is set at export. Export makes a new clip and keeps the old one."
 
@@ -9919,7 +9988,7 @@ msgid "ui.There is no one to share with yet."
 msgstr "There is no one to share with yet."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:694
+#: src/elements/track-studio.tsx:695
 msgid "ui.There is no selection to clear."
 msgstr "There is no selection to clear."
 
@@ -9979,7 +10048,7 @@ msgid "ui.This browser cannot share its location. Choose a saved place instead."
 msgstr "This browser cannot share its location. Choose a saved place instead."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:808
+#: src/elements/track-studio.tsx:809
 msgid "ui.this clip"
 msgstr "this clip"
 
@@ -10115,7 +10184,7 @@ msgid "ui.Three breaks and an intro"
 msgstr "Three breaks and an intro"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:888
+#: src/elements/track-studio.tsx:881
 msgid "ui.Threshold"
 msgstr "Threshold"
 
@@ -10140,23 +10209,23 @@ msgid "ui.Timed out after {seconds}s"
 msgstr "Timed out after {seconds}s"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:833
+#: src/elements/track-studio.tsx:834
 msgid "ui.Title"
 msgstr "Title"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:838
+#: src/elements/track-studio.tsx:839
 msgid "ui.Title position"
 msgstr "Title position"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:835
+#: src/elements/track-studio.tsx:836
 msgid "ui.Title text"
 msgstr "Title text"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:457
-#: src/elements/track-studio.tsx:833
+#: src/elements/track-studio.tsx:458
+#: src/elements/track-studio.tsx:834
 msgid "ui.Titles"
 msgstr "Titles"
 
@@ -10225,7 +10294,7 @@ msgid "ui.Tools other programs offer. The Stack keeps a record of each one."
 msgstr "Tools other programs offer. The Stack keeps a record of each one."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:838
+#: src/elements/track-studio.tsx:839
 msgid "ui.Top"
 msgstr "Top"
 
@@ -10270,12 +10339,12 @@ msgstr "track"
 #. js-lingui-explicit-id
 #: src/elements/album.tsx:76
 #: src/elements/album.tsx:102
-#: src/elements/track-studio.tsx:682
+#: src/elements/track-studio.tsx:683
 msgid "ui.Tracks"
 msgstr "Tracks"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:525
+#: src/elements/track-studio.tsx:526
 msgid "ui.Tracks. Left and right arrows move the playhead. Space plays."
 msgstr "Tracks. Left and right arrows move the playhead. Space plays."
 
@@ -10294,12 +10363,12 @@ msgid "ui.Transcript"
 msgstr "Transcript"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:437
+#: src/elements/track-studio.tsx:438
 msgid "ui.Transition"
 msgstr "Transition"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:812
+#: src/elements/track-studio.tsx:813
 msgid "ui.Transition kind"
 msgstr "Transition kind"
 
@@ -10329,12 +10398,12 @@ msgid "ui.Trim and straighten."
 msgstr "Trim and straighten."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1160
+#: src/elements/track-studio.tsx:1153
 msgid "ui.Trim end of {label}"
 msgstr "Trim end of {label}"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1159
+#: src/elements/track-studio.tsx:1152
 msgid "ui.Trim start of {label}"
 msgstr "Trim start of {label}"
 
@@ -10473,8 +10542,8 @@ msgstr "Under a minute left"
 #: src/elements/image-editor.tsx:1039
 #: src/elements/image-editor.tsx:1599
 #: src/elements/prompt-bar.tsx:288
-#: src/elements/track-studio.tsx:607
-#: src/elements/track-studio.tsx:655
+#: src/elements/track-studio.tsx:608
+#: src/elements/track-studio.tsx:656
 #: src/primitives/PlayerSkipRangesShowcase.tsx:14
 #: src/schema/NodeRenderer.tsx:2170
 msgid "ui.Undo"
@@ -10766,7 +10835,8 @@ msgid "ui.Version {version}"
 msgstr "Version {version}"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio-compare-bar.tsx:63
+#: src/elements/audio-compare.tsx:176
+#: src/elements/track-studio-compare-bar.tsx:30
 msgid "ui.Version to hear"
 msgstr "Version to hear"
 
@@ -10778,6 +10848,11 @@ msgstr "Version to hear"
 #: src/elements/image-editor.tsx:2065
 msgid "ui.Versions"
 msgstr "Versions"
+
+#. js-lingui-explicit-id
+#: src/elements/EqualizerShowcase.tsx:34
+msgid "ui.Vertical, with curve, On switch and a preset slot"
+msgstr "Vertical, with curve, On switch and a preset slot"
 
 #. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:241
@@ -10795,7 +10870,7 @@ msgid "ui.video"
 msgstr "video"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:116
+#: src/elements/track-studio.tsx:117
 #: src/schema/NodeRenderer.tsx:1677
 #: src/stack/activityWords.ts:45
 #: src/stack/StackLoraAdd.tsx:57
@@ -10824,12 +10899,12 @@ msgstr "Visibility"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-model.ts:93
-#: src/elements/track-studio.tsx:116
+#: src/elements/track-studio.tsx:117
 msgid "ui.Vocals"
 msgstr "Vocals"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:116
+#: src/elements/track-studio.tsx:117
 #: src/settings/groupSettings.ts:26
 #: src/stack/activityWords.ts:40
 msgid "ui.Voice"
@@ -10847,7 +10922,7 @@ msgid "ui.Voice input"
 msgstr "Voice input"
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:427
+#: src/elements/track-studio.tsx:428
 msgid "ui.Volume"
 msgstr "Volume"
 
@@ -10860,6 +10935,11 @@ msgstr "W"
 #: src/elements/music-track.tsx:55
 msgid "ui.Wait for the current change to finish."
 msgstr "Wait for the current change to finish."
+
+#. js-lingui-explicit-id
+#: src/elements/EqualizerShowcase.tsx:48
+msgid "ui.Wait for the stems to finish."
+msgstr "Wait for the stems to finish."
 
 #. js-lingui-explicit-id
 #: src/stack/StackMemoryNow.tsx:34
@@ -11254,8 +11334,8 @@ msgid "ui.You have the newest release."
 msgstr "You have the newest release."
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:872
-#: src/elements/track-studio.tsx:893
+#: src/elements/track-studio.tsx:865
+#: src/elements/track-studio.tsx:886
 msgid "ui.You hear this in the preview. The saved song changes when you apply it."
 msgstr "You hear this in the preview. The saved song changes when you apply it."
 
@@ -11302,8 +11382,8 @@ msgstr "zero"
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1853
-#: src/elements/track-studio.tsx:719
 #: src/elements/track-studio.tsx:720
+#: src/elements/track-studio.tsx:721
 msgid "ui.Zoom"
 msgstr "Zoom"
 
