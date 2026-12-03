@@ -2564,6 +2564,11 @@ msgid "ui.Context"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Context menu and shortcut keys"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/composer.tsx:580
 #: src/elements/context-display.tsx:341
 #: src/elements/context-display.tsx:385
@@ -2621,6 +2626,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/image.tsx:459
 msgid "ui.Copy image"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/ContextMenuShowcase.tsx:10
+msgid "ui.Copy link"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2922,6 +2932,11 @@ msgid "ui.Delete {style} for good?"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/ContextMenuShowcase.tsx:15
+msgid "ui.Delete collection"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackLoraDialogs.tsx:102
 #: src/stack/StackLorasPage.tsx:118
 msgid "ui.Delete for good"
@@ -3220,6 +3235,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/image.tsx:448
 msgid "ui.Download image"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/ContextMenuShowcase.tsx:14
+msgid "ui.Download originals"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -3621,7 +3641,7 @@ msgid "ui.example.com or *.example.com"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:59
+#: src/elements/KitGalleryShowcase.tsx:60
 msgid "ui.Existing kit parts and their current states."
 msgstr ""
 
@@ -3669,6 +3689,11 @@ msgstr ""
 #: src/elements/track-studio.tsx:653
 #: src/elements/track-studio.tsx:723
 msgid "ui.Export for editing"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/ContextMenuShowcase.tsx:11
+msgid "ui.Export pictures"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -5502,6 +5527,7 @@ msgid "ui.More like this"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/ContextMenuShowcase.tsx:14
 #: src/elements/prompt-bar.tsx:802
 #: src/elements/thread-list.aui.tsx:1287
 msgid "ui.More options"
@@ -6634,6 +6660,11 @@ msgid "ui.open app"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/ContextMenuShowcase.tsx:9
+msgid "ui.Open collection"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/StackActivityPage.tsx:245
 msgid "ui.Open Health"
 msgstr ""
@@ -7331,7 +7362,7 @@ msgid "ui.Preview"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:110
+#: src/elements/KitGalleryShowcase.tsx:112
 msgid "ui.Preview largest text"
 msgstr ""
 
@@ -8062,7 +8093,7 @@ msgid "ui.Restore {style}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:110
+#: src/elements/KitGalleryShowcase.tsx:112
 msgid "ui.Restore default text"
 msgstr ""
 
@@ -8135,6 +8166,16 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/error-state.tsx:49
 msgid "ui.Retrying"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/ContextMenuShowcase.tsx:21
+msgid "ui.Right-click or long-press this collection"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Right-click, Shift+F10, Menu key, or long-press"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -8814,6 +8855,11 @@ msgid "ui.Share of the AI budget in use"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/ContextMenuShowcase.tsx:13
+msgid "ui.Share with family"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/visibility-chip.tsx:44
 msgid "ui.Shared"
 msgstr ""
@@ -8831,6 +8877,16 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/visibility-chip.tsx:29
 msgid "ui.Shared, view sharing"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/ContextMenuShowcase.tsx:13
+msgid "ui.Sharing is available after this collection is saved"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/ContextMenuShowcase.tsx:23
+msgid "ui.Shortcut keycaps:"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -10645,6 +10701,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/stackWords.ts:29
 msgid "ui.Under 0.1 GB"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/ContextMenuShowcase.tsx:11
+msgid "ui.Under 1 min"
 msgstr ""
 
 #. js-lingui-explicit-id
