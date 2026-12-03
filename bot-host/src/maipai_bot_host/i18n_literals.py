@@ -449,4 +449,11 @@ EN.update({text: text for text in _ROWS})
 for _code, _words in _ROW_WORDS.items():
     {"es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}[_code].update(dict(zip(_ROWS, _words, strict=True)))
 
+# Clock look choices (settings, Time): style names, color names and digit shapes.
+_CLOCK_EN = ('Desk', 'Flip', 'Clock color', 'Clock font', 'Segments', 'Round', 'Slim', 'White', 'Amber', 'Green', 'Cyan', 'Blue', 'Pink', 'Red', 'Violet')
+_CLOCK_WORDS = {'es': ('Escritorio', 'Tarjetas', 'Color del reloj', 'Letra del reloj', 'Segmentos', 'Redonda', 'Fina', 'Blanco', 'Ámbar', 'Verde', 'Cian', 'Azul', 'Rosa', 'Rojo', 'Violeta'), 'fr': ('Bureau', 'Cartes', "Couleur de l'horloge", "Police de l'horloge", 'Barres', 'Ronde', 'Fine', 'Blanc', 'Ambre', 'Vert', 'Turquoise', 'Bleu', 'Rose', 'Rouge', 'Mauve'), 'de': ('Schreibtisch', 'Karten', 'Uhrfarbe', 'Uhrschrift', 'Segmente', 'Rund', 'Schlank', 'Weiß', 'Bernstein', 'Grün', 'Türkis', 'Blau', 'Rosa', 'Rot', 'Violett'), 'pt': ('Mesa', 'Cartões', 'Cor do relógio', 'Fonte do relógio', 'Segmentos', 'Redonda', 'Fina', 'Branco', 'Âmbar', 'Verde', 'Ciano', 'Azul', 'Rosa', 'Vermelho', 'Violeta'), 'it': ('Scrivania', 'Schede', "Colore dell'orologio", "Carattere dell'orologio", 'Segmenti', 'Tondo', 'Sottile', 'Bianco', 'Ambra', 'Verde', 'Ciano', 'Blu', 'Rosa', 'Rosso', 'Viola')}
+EN.update({text: text for text in _CLOCK_EN})
+for _code, _words in _CLOCK_WORDS.items():
+    {"es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}[_code].update(dict(zip(_CLOCK_EN, _words, strict=True)))
+
 CATALOGS: dict[str, dict[str, str]] = {"en": EN, "es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}
