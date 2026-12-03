@@ -12,6 +12,16 @@ describe("LyricsList", () => {
     fireEvent.click(view.getByRole("button", { name: "First" }));
     expect(onSeek).toEqual([0]);
   });
+  test("marks the list with data-slot and the active line with data-active and aria-current", () => {
+    const view = render(<LyricsList lines={[{ t: 0, line: "First" }, { t: 5, line: "Second" }]} currentTime={6} labels={{ label: "Lyrics" }} />);
+    const list = view.container.querySelector("[data-slot=lyrics-list]");
+    expect(list?.tagName).toBe("OL");
+    const active = list!.querySelectorAll("[data-active=true]");
+    expect(active.length).toBe(1);
+    expect(active[0]!.textContent).toBe("Second");
+    expect(active[0]!.getAttribute("aria-current")).toBe("true");
+    expect(view.getByRole("button", { name: "First" }).hasAttribute("data-active")).toBe(false);
+  });
   test("renders plain text and an empty label", () => {
     const view = render(<LyricsList text={"A line\nAnother line"} labels={{ label: "Lyrics" }} />);
     expect(view.container.querySelector("pre")?.textContent).toBe("A line\nAnother line");
