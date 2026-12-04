@@ -111,6 +111,31 @@ export function deletePiece(state: StudioState, pieceId: string): EditResult {
   return { ok: true, state: next, selected: neighbour?.id ?? null, seek: lane.id === "video" ? Math.min(removedStart, filmLength(next)) : undefined };
 }
 
+/** Duplicate a piece immediately after its current timeline end. */
+export function duplicatePiece(state: StudioState, pieceId: string): EditResult {
+  const found = findPiece(state, pieceId);
+  if (!found) return fail(i18n._({ id: "ui.Pick a piece first.", message: "Pick a piece first." }));
+  const copy: StudioPiece = { ...found.piece, id: newPieceId(state, found.piece.id), at_s: round(found.placed.end), crossfade_s: 0, audio_lead_s: 0 };
+  const lane = found.lane;
+  const limit = lane.id === "video" ? DEFAULT_LIMITS.video_pieces : DEFAULT_LIMITS.audio_pieces;
+  if (lane.pieces.length >= limit) return fail(lane.id === "video" ? VIDEO_FULL_LINE(DEFAULT_LIMITS) : AUDIO_FULL_LINE(DEFAULT_LIMITS, lane.id));
+  const next = mapLane(state, lane.id, (current) => ({ ...current, pieces: [...current.pieces, copy] }));
+  return { ok: true, state: next, selected: copy.id, seek: found.placed.end };
+}
+
+/** Delete a selected piece and close its timeline gap in any lane. */
+export function rippleDeletePiece(state: StudioState, pieceId: string): EditResult {
+  const found = findPiece(state, pieceId);
+  if (!found) return fail(i18n._({ id: "ui.Pick a piece first.", message: "Pick a piece first." }));
+  const duration = found.placed.end - found.placed.start;
+  const removed = deletePiece(state, pieceId);
+  if (!removed.ok) return removed;
+  const lane = laneOf(removed.state, found.lane.id);
+  const pieces = lane.pieces.map((piece) => ({ ...piece, at_s: piece.at_s >= found.placed.end - 1e-7 ? round(Math.max(0, piece.at_s - duration)) : piece.at_s }));
+  const next = mapLane(removed.state, lane.id, (current) => ({ ...current, pieces }));
+  return { ...removed, state: next, seek: Math.min(found.placed.start, filmLength(next)) };
+}
+
 /** Add a piece. A video piece joins the end of the video lane; a voice or music piece starts at `atS` (the playhead). */
 export function addPiece(state: StudioState, laneId: LaneId, piece: StudioPiece, atS: number, limits: StudioLimits = DEFAULT_LIMITS): EditResult {
   const lane = laneOf(state, laneId);

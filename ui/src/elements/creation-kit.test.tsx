@@ -13,6 +13,14 @@ const PEOPLE = [
 ];
 
 describe("CreationHeader", () => {
+  test("chip variant is a byline with a compact visibility action", () => {
+    let opened = false;
+    const view = render(<CreationHeader title="Hidden title" variant="chip" creator={{ name: "Aster" }} visibility={{ mode: "private", people: [], canManage: true, onOpen: () => { opened = true; } }} />);
+    expect(view.queryByRole("heading")).toBeNull();
+    expect(view.container.querySelector('[data-variant="chip"]')).toBeTruthy();
+    fireEvent.click(view.getByRole("button", { name: "Private, manage sharing" }));
+    expect(opened).toBe(true);
+  });
   test("shows creator/date, truncates the description, expands by keyboard, and replaces raw tokens", () => {
     const view = render(<CreationHeader title="{title}" creator={{ name: "{name}", label: "Made at home" }} madeAt="2026-10-19T12:00:00Z" description="A long description."
       visibility={{ mode: "private", people: [], canManage: false, onOpen: () => {} }} />);

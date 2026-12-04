@@ -915,7 +915,7 @@ describe("the phone export bar is one compact row (VF-EDIT-01)", () => {
 });
 
 describe("workspace layout", () => {
-  test("one screen: a bar with Back, Undo, Redo and Export; tool tiles; the timeline docked with the transport", async () => {
+  test("one screen has the toolbar, no tiles, and a disabled Export reason", async () => {
     const back = mock(() => undefined);
     const exported = mock((_p: StudioPlan) => undefined);
     const nle = mock((_p: StudioPlan) => undefined);
@@ -925,15 +925,22 @@ describe("workspace layout", () => {
     const bar = root.querySelector("[data-slot='track-studio-bar']") as HTMLElement;
     fireEvent.click(within(bar).getByRole("button", { name: "Back" }));
     expect(back).toHaveBeenCalledTimes(1);
-    expect(within(bar).getByRole("button", { name: "Undo" })).toBeTruthy();
-    expect(within(bar).getByRole("button", { name: "Redo" })).toBeTruthy();
-    const tiles = root.querySelector("[data-slot='track-studio-tiles']") as HTMLElement;
-    for (const name of ["Add a clip", "Add a voice", "Add music", "Another take"]) expect(within(tiles).getByText(name)).toBeTruthy();
+    expect(root.querySelector("[data-slot='track-studio-tiles']")).toBeNull();
+    expect(root.querySelector("[data-slot='track-studio-toolbar']")?.className).toContain("h-10");
+    expect(root.querySelector("[data-slot='track-studio-tile']")).toBeNull();
+    expect(root.querySelector("[data-slot='track-studio-export-button']")?.getAttribute("aria-disabled")).toBe("true");
+    expect(root.querySelector("[data-slot='track-studio-export-button']")?.getAttribute("title")).toBe("Change something to export it.");
     const timeline = root.querySelector("[data-slot='track-studio-timeline']") as HTMLElement;
     expect(within(timeline).getByRole("button", { name: "Play" })).toBeTruthy();
     expect(within(timeline).getByRole("button", { name: "Loop" })).toBeTruthy();
     expect(root.querySelector("[data-slot='track-studio-export-button']")).toBeTruthy();
     expect(within(root as HTMLElement).queryByText("Export as a new clip")).toBeNull();
+  });
+
+  test("merges Level into Volume and shows the empty inspector line", () => {
+    const c = open({ layout: "workspace", panels: ["volume", "level"] });
+    expect(c.queryByRole("tab", { name: "Level" })).toBeNull();
+    expect(c.getByText("Select a piece to adjust it")).toBeTruthy();
   });
 });
 

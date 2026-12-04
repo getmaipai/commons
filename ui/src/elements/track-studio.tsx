@@ -7,14 +7,14 @@
 // the thumbnails and every media element live in this component's own state and are gone when it unmounts or the clip relocks (K4).
 
 import { useCallback, useEffect, useMemo, useRef, useState, useId, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { ArrowLeftIcon, ChevronDownIcon, ClapperboardIcon, ContrastIcon, DownloadIcon, MicIcon, MusicIcon, ShuffleIcon, SparklesIcon, XIcon, PauseIcon, PlayIcon, PlusIcon, Redo2Icon, RepeatIcon, ScissorsIcon, SkipBackIcon, Trash2Icon, Undo2Icon, VolumeXIcon, HeadphonesIcon } from "lucide-react";
+import { ArrowLeftIcon, ChevronDownIcon, ClapperboardIcon, ContrastIcon, DownloadIcon, MicIcon, MusicIcon, XIcon, PauseIcon, PlayIcon, PlusIcon, Redo2Icon, RepeatIcon, ScissorsIcon, SkipBackIcon, SkipForwardIcon, ChevronsLeftIcon, ChevronsRightIcon, Trash2Icon, Undo2Icon, VolumeXIcon, HeadphonesIcon, CopyIcon, ZoomInIcon, ZoomOutIcon, MaximizeIcon, CaptionsIcon, MagnetIcon, KeyboardIcon, PlusCircleIcon, PanelRightIcon } from "lucide-react";
 import { cn, FOCUS_RING, hueTintBackground } from "@/kit/utils";
-import { useIsPhoneLayout } from "@/kit/hooks/useIsPhoneLayout";
+import { useIsPhoneLayout } from "@/hooks/useIsPhoneLayout";
 import { Button } from "@/kit/ui/button";
 import { Input } from "@/kit/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
 import { Slider } from "@/kit/ui/slider";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/kit/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/elements/ui/tooltip";
 import { Switch } from "@/kit/ui/switch";
 import { SafeImage } from "@/kit/primitives/SafeImage";
 import { eyebrow } from "./surfaces";
@@ -37,9 +37,11 @@ import {
 import {
   DEFAULT_LEVEL_STEPS, DEFAULT_LIMITS, addPiece, applyBalance, canRedo, canUndo, crossfadeAfter, currentBalance, deletePiece, movePiece, planChanged, pushHistory, transitionKindAfter, setAudioLeadAfter,
   redoHistory, resetPieceFades, resetPieceVolume, setCrossfadeAfter, setTransitionKindAfter, setFadeIn, setFadeOut, snapTarget, snapEdges, splitAt, startHistory, toPlan, trimEndBy, trimStartBy, undoHistory, addTitle, updateTitle, removeTitle,
-  type EditResult, type History, type LevelStep, type StudioLimits, type StudioPlan,
+  duplicatePiece, rippleDeletePiece, type EditResult, type History, type LevelStep, type StudioLimits, type StudioPlan,
 } from "./track-studio-edit";
 import { i18n, kitLocaleTag } from "@/kit/i18n";
+import { Tabs, TabsList, TabsTrigger } from "@/dashboard/components/ui/tabs";
+import { Sheet, SheetContent } from "@/dashboard/components/ui/sheet";
 
 export type { StudioPiece, StudioLane, StudioState, StudioTitle } from "./track-studio-model";
 export type { StudioPlan, LevelStep, StudioLimits } from "./track-studio-edit";
@@ -92,6 +94,8 @@ export interface TrackStudioProps {
   onExport?: (plan: StudioPlan) => void;
   /** Press of Export for editing: the same current timeline plan. */
   onExportNle?: (plan: StudioPlan) => void;
+  /** Opens the host's keyboard shortcut reference. */
+  onShortcuts?: () => void;
   /** Present: each lane gets a Download icon button; a press calls this with that lane's id. */
   onLaneDownload?: (laneId: LaneId) => void;
   /** Press of an Add button: resolves with the piece to add, or null when the person cancels. Absent: the three Add buttons are not drawn. */
@@ -171,7 +175,7 @@ function StudioBody(props: TrackStudioProps) {
   const exportPlacement = props.exportPlacement ?? "top";
   const exportHintId = useId();
   const audioKind = (props.kind ?? "video") === "audio";
-  const panels = props.panels ?? (audioKind ? AUDIO_PANELS : ALL_PANELS);
+  const panels = (props.panels ?? (audioKind ? AUDIO_PANELS : ALL_PANELS)).filter((panel) => props.layout !== "workspace" || panel !== "level");
   const limits: StudioLimits = useMemo(() => ({ ...DEFAULT_LIMITS, ...props.limits }), [props.limits]);
   const steps = props.levelSteps ?? DEFAULT_LEVEL_STEPS;
   const isPhone = useIsPhoneLayout();
@@ -191,6 +195,7 @@ function StudioBody(props: TrackStudioProps) {
   const [panelTab, setPanelTab] = useState<StudioPanel>(panels[0] ?? "volume");
   const [zoom, setZoom] = useState<number | null>(null);
   const [snapEnabled, setSnapEnabled] = useState(props.snap !== false);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
   const [snapGuide, setSnapGuide] = useState<number | null>(null);
   const [fxLocal, setFxLocal] = useState<StudioEffects>(() => readEffects(props.effects));
   const [selLocal, setSelLocal] = useState<StudioSelection | null>(null);
@@ -422,8 +427,12 @@ function StudioBody(props: TrackStudioProps) {
     else if (e.key === "ArrowRight") { e.preventDefault(); void seekTo(Math.min(film, playhead() + step)); }
     else if (e.key === "Home") { e.preventDefault(); void seekTo(0); }
     else if (e.key === "End") { e.preventDefault(); void seekTo(film); }
+    else if (e.key === "?") { e.preventDefault(); props.onShortcuts?.(); }
+    else if (e.key.toLowerCase() === "n") { e.preventDefault(); setSnapEnabled((on) => !on); }
+    else if (e.shiftKey && e.key.toLowerCase() === "z") { e.preventDefault(); setZoom(fitZoomPps(viewW, labelW, film)); }
     else if (e.key.toLowerCase() === "s" && tools.includes("split")) { e.preventDefault(); doSplit(); }
-    else if ((e.key === "Delete" || e.key === "Backspace") && tools.includes("delete")) { e.preventDefault(); doDelete(); }
+    else if (e.key.toLowerCase() === "d" && selected) { e.preventDefault(); apply(duplicatePiece(stateRef.current, selected)); }
+    else if ((e.key === "Delete" || e.key === "Backspace") && tools.includes("delete")) { e.preventDefault(); if (e.shiftKey && selected) apply(rippleDeletePiece(state, selected)); else doDelete(); }
   };
 
   // -- the parts -------------------------------------------------------------------------------------------------------
@@ -544,7 +553,7 @@ function StudioBody(props: TrackStudioProps) {
             <div className="relative" style={{ width: labelW + timeW }}>
               <Ruler store={timeStore} film={film} pps={pps} labelW={labelW} timeW={timeW} seek={(t) => void seekTo(t)} engine={engineRef} range={range} />
               {visibleLanes.map((lane) => (
-                <LaneRow
+                  <LaneRow
                   key={lane.id}
                   lane={lane}
                   state={state}
@@ -554,7 +563,7 @@ function StudioBody(props: TrackStudioProps) {
                   selected={selected}
                   solo={solo}
                   media={media}
-                  select={setSelected}
+                  select={(id) => { setSelected(id); if (isPhone && id) setInspectorOpen(true); }}
                   commit={commit}
                   setSolo={(on) => setSolo(on ? lane.id : null)}
                   seek={(t) => void seekTo(t)}
@@ -577,37 +586,43 @@ function StudioBody(props: TrackStudioProps) {
   );
   const panelsEls = (
     <>
-            <div role="radiogroup" aria-label={i18n._({ id: "ui.Panel", message: "Panel" })} className="grid grid-cols-2 gap-2">
-              {panels.map((p) => (
-                <Button key={p} variant={panelTab === p ? "default" : "secondary"} size={isPhone ? "sm" : "default"} role="radio" aria-checked={panelTab === p} className="rounded-full px-2" onClick={() => { setPanelTab(p); onPanelChange?.(p); }}>{panelBodies[p].title}</Button>
-              ))}
-            </div>
+            {props.layout === "workspace" ? <Tabs value={panelTab} onValueChange={(value) => { const panel = value as StudioPanel; setPanelTab(panel); onPanelChange?.(panel); }}><TabsList variant="ink" aria-label={i18n._({ id: "ui.Panel", message: "Panel" })}>{panels.map((p) => <TabsTrigger key={p} value={p}>{panelBodies[p].title}</TabsTrigger>)}</TabsList></Tabs> : <div role="radiogroup" aria-label={i18n._({ id: "ui.Panel", message: "Panel" })} className="grid grid-cols-2 gap-2">{panels.map((p) => <Button key={p} variant={panelTab === p ? "default" : "secondary"} size={isPhone ? "sm" : "default"} role="radio" aria-checked={panelTab === p} className="rounded-full px-2" onClick={() => { setPanelTab(p); onPanelChange?.(p); }}>{panelBodies[p].title}</Button>)}</div>}
             <section aria-label={panelBodies[panelTab]?.title ?? panelBodies[panels[0]!]!.title}>
-              <PanelBody panel={panelBodies[panelTab] ?? panelBodies[panels[0]!]} />
+              {props.layout === "workspace" && !selected ? <p className="flex items-center gap-2 text-[13px] leading-6 text-muted-foreground"><PanelRightIcon className="size-4" aria-hidden />{i18n._({ id: "ui.Select a piece to adjust it", message: "Select a piece to adjust it" })}</p> : <PanelBody panel={panelBodies[panelTab] ?? panelBodies[panels[0]!]} />}
             </section>
     </>
   );
   if (props.layout === "workspace") {
-    const tileFor = (key: string, icon: ReactNode, label: string, onClick: () => void, disabled?: boolean, title?: string) => (
-      <button key={key} type="button" onClick={onClick} disabled={disabled} title={title ?? label} data-slot="track-studio-tile" className={cn("bg-muted/40 hover:bg-muted text-foreground flex min-h-16 min-w-20 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-medium transition-colors disabled:opacity-50 [&_svg]:size-5", FOCUS_RING)}>
-        {icon}<span className="text-center leading-tight">{label}</span>
-      </button>
-    );
-    const tiles = [
-      tools.includes("split") ? tileFor("split", <ScissorsIcon aria-hidden />, splitLabel(), doSplit) : null,
-      tools.includes("delete") ? tileFor("delete", <Trash2Icon aria-hidden />, i18n._({ id: "ui.Delete piece", message: "Delete piece" }), doDelete, !selected) : null,
-      props.onAdd && tools.includes("add_clip") ? tileFor("add_clip", <ClapperboardIcon aria-hidden />, i18n._({ id: "ui.Add a clip", message: "Add a clip" }), () => void doAdd("clip"), !!busy || !!props.toolReasons?.add_clip, props.toolReasons?.add_clip) : null,
-      props.onAdd && tools.includes("add_voice") ? tileFor("add_voice", <MicIcon aria-hidden />, i18n._({ id: "ui.Add a voice", message: "Add a voice" }), () => void doAdd("voice"), !!busy || !!props.toolReasons?.add_voice, props.toolReasons?.add_voice) : null,
-      props.onAdd && tools.includes("add_music") ? tileFor("add_music", <MusicIcon aria-hidden />, i18n._({ id: "ui.Add music", message: "Add music" }), () => void doAdd("music"), !!busy || !!props.toolReasons?.add_music, props.toolReasons?.add_music) : null,
-      ...(props.makeMore ?? []).map((m, i) => tileFor(m.key, i === 0 ? <ShuffleIcon aria-hidden /> : <SparklesIcon aria-hidden />, m.label, () => m.onSelect({ piece: sel?.piece ?? null, at_s: playhead() }), !!m.disabledReason, m.disabledReason)),
-    ];
+    const toolButton = (key: string, icon: ReactNode, name: string, purpose: string, shortcut: string, action: () => void, disabled = false) => {
+      const title = `${name}. ${purpose} ${shortcut}`;
+      return <Tooltip key={key}><TooltipTrigger asChild><button type="button" aria-label={title} title={title} aria-pressed={key === "snap" ? snapEnabled : undefined} onClick={action} disabled={disabled} className={cn("relative inline-flex size-8 shrink-0 items-center justify-center rounded-xl text-foreground hover:bg-muted aria-pressed:bg-[var(--accent-soft)] disabled:opacity-40 before:absolute before:-inset-1 before:content-[''] [@media(pointer:coarse)]:size-8", FOCUS_RING)}>{icon}</button></TooltipTrigger><TooltipContent>{title}</TooltipContent></Tooltip>;
+    };
+    const addItems = [
+      props.onAdd && tools.includes("add_clip") ? ["clip", i18n._({ id: "ui.Add a clip", message: "Add a clip" }), <ClapperboardIcon aria-hidden />] as const : null,
+      props.onAdd && tools.includes("add_voice") ? ["voice", i18n._({ id: "ui.Add a voice", message: "Add a voice" }), <MicIcon aria-hidden />] as const : null,
+      props.onAdd && tools.includes("add_music") ? ["music", i18n._({ id: "ui.Add music", message: "Add music" }), <MusicIcon aria-hidden />] as const : null,
+    ].filter((item): item is NonNullable<typeof item> => item !== null);
+    const makeMoreMenu = props.makeMore?.length ? <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label={i18n._({ id: "ui.Make more", message: "Make more" })}><PlusCircleIcon /></Button></DropdownMenuTrigger><DropdownMenuContent>{props.makeMore.map((item) => <DropdownMenuItem key={item.key} disabled={!!item.disabledReason} title={item.disabledReason} onSelect={() => item.onSelect({ piece: sel?.piece ?? null, at_s: playhead() })}>{item.label}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu> : null;
+    const toolbar = <div data-slot="track-studio-toolbar" className="bg-card flex h-10 min-w-0 items-center gap-3 border-t px-4">
+      <TooltipProvider delayDuration={500}>
+        <div className="flex items-center gap-1">{toolButton("undo", <Undo2Icon className="size-[18px]" />, "Undo", "Revert the last change.", "Ctrl+Z", undo, !canUndo(hist.h))}{toolButton("redo", <Redo2Icon className="size-[18px]" />, "Redo", "Restore the last undone change.", "Ctrl+Shift+Z", redo, !canRedo(hist.h))}</div>
+        <span aria-hidden className="h-4 w-px bg-border" />
+        {toolButton("split", <ScissorsIcon className="size-[18px]" />, "Split", "Cut at the playhead.", "S", doSplit, !tools.includes("split"))}
+        {toolButton("delete", <Trash2Icon className="size-[18px]" />, "Delete", "Remove the selected piece.", "Delete", doDelete, !selected || !tools.includes("delete"))}
+        {toolButton("duplicate", <CopyIcon className="size-[18px]" />, "Duplicate", "Copy after the selected piece.", "D", () => selected && apply(duplicatePiece(state, selected)), !selected)}
+        {addItems.length ? <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label={i18n._({ id: "ui.Add", message: "Add" })} title={i18n._({ id: "ui.Add", message: "Add" })}><PlusIcon /></Button></DropdownMenuTrigger><DropdownMenuContent>{addItems.map(([kind, label, icon]) => <DropdownMenuItem key={kind} disabled={!!busy || !!props.toolReasons?.[`add_${kind}` as "add_clip" | "add_voice" | "add_music"]} onSelect={() => void doAdd(kind)}>{icon}{label}</DropdownMenuItem>)}{props.onAdd && tools.includes("add_title" as StudioTool) ? <DropdownMenuItem onSelect={addAtPlayhead}><CaptionsIcon />{i18n._({ id: "ui.Add a title", message: "Add a title" })}</DropdownMenuItem> : null}</DropdownMenuContent></DropdownMenu> : null}
+        {makeMoreMenu}
+        <div className="ms-auto flex items-center gap-1">{toolButton("snap", <MagnetIcon className="size-[18px]" />, "Snap", "Align pieces to timeline edges.", "N", () => setSnapEnabled((on) => !on))}{toolButton("zoom-out", <ZoomOutIcon className="size-[18px]" />, "Zoom out", "Show more of the timeline.", "-", () => setZoom(Math.max(12, pps - 4)))}<div className={cn("w-16", isPhone && "hidden")}><ZoomControl pps={pps} setZoom={setZoom} compact /></div>{toolButton("zoom-in", <ZoomInIcon className="size-[18px]" />, "Zoom in", "Show less of the timeline.", "+", () => setZoom(Math.min(80, pps + 4)))}{toolButton("fit", <MaximizeIcon className="size-[18px]" />, "Fit all", "Fit the full timeline.", "Shift+Z", () => setZoom(fitPps))}{props.onShortcuts ? toolButton("shortcuts", <KeyboardIcon className="size-[18px]" />, "Shortcuts", "Open keyboard help.", "?", props.onShortcuts) : null}</div>
+      </TooltipProvider>
+    </div>;
+    const phoneToolbar = isPhone ? <div className="fixed inset-x-0 bottom-[var(--phone-nav-offset,0px)] z-40 bg-card pb-[env(safe-area-inset-bottom)]" data-slot="track-studio-sheet"><div className="flex h-12 items-center justify-between gap-1 border-t px-2"><div className="flex items-center gap-1">{toolButton("phone-undo", <Undo2Icon className="size-[18px]" />, "Undo", "Revert the last change.", "Ctrl+Z", undo, !canUndo(hist.h))}{toolButton("phone-redo", <Redo2Icon className="size-[18px]" />, "Redo", "Restore the last undone change.", "Ctrl+Shift+Z", redo, !canRedo(hist.h))}{toolButton("phone-split", <ScissorsIcon className="size-[18px]" />, "Split", "Cut at the playhead.", "S", doSplit, !tools.includes("split"))}{toolButton("phone-delete", <Trash2Icon className="size-[18px]" />, "Delete", "Remove the selected piece.", "Delete", doDelete, !selected)}</div><div className="flex items-center gap-1">{addItems.length ? <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label={i18n._({ id: "ui.Add", message: "Add" })}><PlusIcon /></Button></DropdownMenuTrigger><DropdownMenuContent>{addItems.map(([kind, label, icon]) => <DropdownMenuItem key={kind} onSelect={() => void doAdd(kind)}>{icon}{label}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu> : null}{toolButton("phone-snap", <MagnetIcon className="size-[18px]" />, "Snap", "Align pieces to timeline edges.", "N", () => setSnapEnabled((on) => !on))}{props.onShortcuts ? toolButton("phone-shortcuts", <KeyboardIcon className="size-[18px]" />, "Shortcuts", "Open keyboard help.", "?", props.onShortcuts) : null}</div></div><div className="flex h-8 items-center gap-2 px-3"><ZoomOutIcon className="size-4" aria-hidden /><ZoomControl pps={pps} setZoom={setZoom} compact /><ZoomInIcon className="size-4" aria-hidden />{toolButton("phone-fit", <MaximizeIcon className="size-[18px]" />, "Fit all", "Fit the full timeline.", "Shift+Z", () => setZoom(fitPps))}</div></div> : null;
     const exportBtn = props.onExport ? (
       <>
         <span className="sr-only" id={exportHintId}>{props.exportDisabledReason ?? (!changed ? i18n._({ id: "ui.Change something to export it.", message: "Change something to export it." }) : "")}</span>
         {props.onExportNle ? (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button className="rounded-full" aria-describedby={exportHintId} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-button">
+              <Button variant="default" className="rounded-full" aria-disabled={!changed || !!props.exportDisabledReason} aria-describedby={exportHintId} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-button" title={props.exportDisabledReason ?? (!changed ? i18n._({ id: "ui.Change something to export it.", message: "Change something to export it." }) : undefined)}>
                 {props.exportLabel ?? i18n._({ id: "ui.Export", message: "Export" })}<ChevronDownIcon aria-hidden />
               </Button>
             </DropdownMenuTrigger>
@@ -617,7 +632,7 @@ function StudioBody(props: TrackStudioProps) {
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
-          <Button className="rounded-full" aria-describedby={exportHintId} onClick={doExport} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-button">{props.exportLabel ?? i18n._({ id: "ui.Export", message: "Export" })}</Button>
+          <Button variant="default" className="rounded-full" aria-disabled={!changed || !!props.exportDisabledReason} aria-describedby={exportHintId} onClick={doExport} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-button" title={props.exportDisabledReason ?? (!changed ? i18n._({ id: "ui.Change something to export it.", message: "Change something to export it." }) : undefined)}>{props.exportLabel ?? i18n._({ id: "ui.Export", message: "Export" })}</Button>
         )}
       </>
     ) : null;
@@ -628,22 +643,31 @@ function StudioBody(props: TrackStudioProps) {
         <div className="order-0 flex min-w-0 items-center gap-2" data-slot="track-studio-bar">
           {props.onBack ? <Button variant="ghost" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Back", message: "Back" })} onClick={props.onBack}><ArrowLeftIcon /></Button> : null}
           <h2 className="min-w-0 flex-1 truncate text-base font-semibold">{props.title}</h2>
-          <Button variant="ghost" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Undo", message: "Undo" })} disabled={!canUndo(hist.h)} onClick={undo}><Undo2Icon /></Button>
-          <Button variant="ghost" size="icon" className="rounded-full" aria-label={i18n._({ id: "ui.Redo", message: "Redo" })} disabled={!canRedo(hist.h)} onClick={redo}><Redo2Icon /></Button>
           {exportBtn}
         </div>
+        {isPhone ? phoneToolbar : toolbar}
         <div className="grid min-w-0 gap-3 max-lg:contents lg:grid-cols-[minmax(0,1fr)_21rem]" data-slot="track-studio-top">
           <div className="order-1 min-w-0 [&>div]:mx-auto [&>div]:max-h-[60vh]" data-slot="track-studio-main">{monitorEl}</div>
           <div className="bg-card order-3 flex min-w-0 flex-col gap-3 rounded-2xl p-3" data-slot="track-studio-side">
-            <div role="group" aria-label={i18n._({ id: "ui.Edit", message: "Edit" })} className="flex gap-2 overflow-x-auto overflow-y-hidden pb-1 lg:grid lg:grid-cols-3 lg:overflow-visible lg:overflow-y-visible" data-slot="track-studio-tiles">{tiles}</div>
             {reasons ? <p className="text-muted-foreground text-sm">{reasons}</p> : null}
-            <div className="min-w-0" data-slot="track-studio-panels"><div className="flex flex-col gap-3">{panelsEls}</div></div>
+            {selected ? <div className="min-w-0" data-slot="track-studio-panels">{panelsEls}</div> : <p className="flex items-center gap-2 text-[13px] leading-6 text-muted-foreground"><PanelRightIcon className="size-4" aria-hidden />{i18n._({ id: "ui.Select a piece to adjust it", message: "Select a piece to adjust it" })}</p>}
           </div>
         </div>
         <div className="bg-card order-2 min-w-0 rounded-2xl" data-slot="track-studio-timeline">
-          <div className="flex min-w-0 flex-wrap items-center gap-2 p-2" data-slot="track-studio-transport">{transportEls}</div>
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 p-2" data-slot="track-studio-transport">
+          <TimeText store={timeStore} film={film} />
+          <div className="flex items-center gap-1">
+            <Button variant="ghost" size="icon-sm" className="rounded-full" aria-label={i18n._({ id: "ui.Start", message: "Start" })} title={i18n._({ id: "ui.Start. Go to the beginning. Home", message: "Start. Go to the beginning. Home" })} onClick={() => void seekTo(0)}><ChevronsLeftIcon /></Button>
+            <Button variant="ghost" size="icon-sm" className="rounded-full" aria-label={i18n._({ id: "ui.Frame back", message: "Frame back" })} title={i18n._({ id: "ui.Frame back. Move one frame earlier. Left arrow", message: "Frame back. Move one frame earlier. Left arrow" })} onClick={() => void seekTo(Math.max(0, playhead() - 1 / 30))}><SkipBackIcon /></Button>
+            <Button size="icon-sm" className="h-8 w-11 rounded-full" aria-label={playing ? i18n._({ id: "ui.Pause", message: "Pause" }) : i18n._({ id: "ui.Play", message: "Play" })} onClick={togglePlay}>{playing ? <PauseIcon /> : <PlayIcon />}</Button>
+            <Button variant="ghost" size="icon-sm" className="rounded-full" aria-label={i18n._({ id: "ui.Frame forward", message: "Frame forward" })} title={i18n._({ id: "ui.Frame forward. Move one frame later. Right arrow", message: "Frame forward. Move one frame later. Right arrow" })} onClick={() => void seekTo(Math.min(film, playhead() + 1 / 30))}><SkipForwardIcon /></Button>
+            <Button variant="ghost" size="icon-sm" className="rounded-full" aria-label={i18n._({ id: "ui.End", message: "End" })} title={i18n._({ id: "ui.End. Go to the end. End", message: "End. Go to the end. End" })} onClick={() => void seekTo(film)}><ChevronsRightIcon /></Button>
+          </div>
+          <div className="flex items-center gap-1"><Button variant="ghost" size="icon-sm" className="rounded-full" aria-label={i18n._({ id: "ui.Loop", message: "Loop" })} aria-pressed={loop} onClick={() => setLoop((v) => !v)}><RepeatIcon /></Button><Button variant="ghost" size="icon-sm" className="rounded-full" aria-label={i18n._({ id: "ui.Preview volume", message: "Preview volume" })}><VolumeXIcon /></Button><Button variant="ghost" size="icon-sm" className="rounded-full" aria-label={i18n._({ id: "ui.Fullscreen", message: "Fullscreen" })}><MaximizeIcon /></Button></div>
+        </div>
           <div data-slot="track-studio-tracks">{tracksEls}</div>
         </div>
+        {isPhone && selected ? <Sheet open={inspectorOpen} onOpenChange={setInspectorOpen}><SheetContent side="bottom" className="h-1/2 max-h-[50vh] rounded-t-2xl p-4" data-slot="track-studio-inspector-sheet">{panelsEls}</SheetContent></Sheet> : null}
         {comparing && comparePair ? <StudioCompareBar pair={comparePair} startAt={playhead()} onClose={() => setComparing(false)} /> : null}
       </section>
     );
@@ -658,7 +682,7 @@ function StudioBody(props: TrackStudioProps) {
         {props.onExport ? (
           <>
             <div className="flex flex-wrap gap-2">
-              <Button size="lg" className="min-h-11 rounded-full" onClick={doExport} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-button">
+              <Button variant="default" size="lg" className="min-h-11 rounded-full" onClick={doExport} aria-disabled={!changed || !!props.exportDisabledReason} aria-describedby={exportHintId} title={props.exportDisabledReason ?? (!changed ? i18n._({ id: "ui.Change something to export it.", message: "Change something to export it." }) : undefined)} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-button">
                 {props.exportLabel ?? i18n._({ id: "ui.Export as a new clip", message: "Export as a new clip" })}
               </Button>
               {props.onExportNle ? <Button variant="secondary" size="lg" className="min-h-11 rounded-full" onClick={() => props.onExportNle?.(plan)} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-nle-button"><DownloadIcon aria-hidden="true" />{props.exportNleLabel ?? i18n._({ id: "ui.Export for editing", message: "Export for editing" })}</Button> : null}
@@ -732,7 +756,7 @@ function StudioBody(props: TrackStudioProps) {
       {props.onExport && exportPlacement !== "top" ? <div className={cn("bg-card flex min-w-0 items-center justify-end gap-2 rounded-2xl border border-border p-2 max-sm:sticky max-sm:bottom-[var(--phone-nav-offset,0px)] max-sm:z-20", exportPlacement === "auto" && "lg:hidden")} data-slot="track-studio-export-bar" title={props.exportDisabledReason ?? (!changed ? i18n._({ id: "ui.Change something to export it.", message: "Change something to export it." }) : undefined)}>
         <span className="sr-only" id={exportHintId}>{props.exportDisabledReason ?? (!changed ? i18n._({ id: "ui.Change something to export it.", message: "Change something to export it." }) : "")}</span>
         {props.onExportNle ? <Button variant="secondary" size="icon" className="shrink-0 rounded-full" aria-label={props.exportNleLabel ?? i18n._({ id: "ui.Export for editing", message: "Export for editing" })} onClick={() => props.onExportNle?.(plan)} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-nle-button"><DownloadIcon aria-hidden="true" /></Button> : null}
-        <Button className="min-w-0 flex-1 rounded-full sm:flex-none" aria-describedby={exportHintId} onClick={doExport} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-button">{props.exportLabel ?? i18n._({ id: "ui.Export as a new clip", message: "Export as a new clip" })}</Button>
+        <Button variant="default" className="min-w-0 flex-1 rounded-full sm:flex-none" aria-disabled={!changed || !!props.exportDisabledReason} aria-describedby={exportHintId} title={props.exportDisabledReason ?? (!changed ? i18n._({ id: "ui.Change something to export it.", message: "Change something to export it." }) : undefined)} onClick={doExport} disabled={!changed || !!props.exportDisabledReason} data-slot="track-studio-export-button">{props.exportLabel ?? i18n._({ id: "ui.Export as a new clip", message: "Export as a new clip" })}</Button>
       </div> : null}
     </section>
   );
@@ -794,7 +818,7 @@ function VolumePanel({ state, selected, commit }: { state: StudioState; selected
   return (
     <>
       <Selected sel={selected} none={i18n._({ id: "ui.Pick a piece to change its volume.", message: "Pick a piece to change its volume." })} />
-      <Field label={i18n._({ id: "ui.Level", message: "Level" })} value={p ? dbText(p.level_db) : "—"}>
+      <Field label={i18n._({ id: "ui.Level", message: "Level" })} value={p ? dbText(p.level_db) : "-"}>
         <Slider min={LEVEL_DB_MIN} max={LEVEL_DB_MAX} step={0.5} value={[p?.level_db ?? 0]} disabled={!p} aria-label={i18n._({ id: "ui.Level in decibels", message: "Level in decibels" })} onValueChange={([v]) => p && commit(setPieceLevel(state, p.id, v ?? 0), `level:${p.id}`)} />
       </Field>
       {selected?.lane.id === "music" ? (
@@ -813,10 +837,10 @@ function FadesPanel({ state, selected, commit }: { state: StudioState; selected:
   return (
     <>
       <Selected sel={selected} none={i18n._({ id: "ui.Pick a piece to fade it.", message: "Pick a piece to fade it." })} />
-      <Field label={i18n._({ id: "ui.Fade in", message: "Fade in" })} value={p ? secText(p.fade_in_s) : "—"}>
+      <Field label={i18n._({ id: "ui.Fade in", message: "Fade in" })} value={p ? secText(p.fade_in_s) : "-"}>
         <Slider min={0} max={max} step={0.1} value={[p?.fade_in_s ?? 0]} disabled={!p} aria-label={i18n._({ id: "ui.Fade in, seconds", message: "Fade in, seconds" })} onValueChange={([v]) => p && commit(setFadeIn(state, p.id, v ?? 0), `fi:${p.id}`)} />
       </Field>
-      <Field label={i18n._({ id: "ui.Fade out", message: "Fade out" })} value={p ? secText(p.fade_out_s) : "—"}>
+      <Field label={i18n._({ id: "ui.Fade out", message: "Fade out" })} value={p ? secText(p.fade_out_s) : "-"}>
         <Slider min={0} max={max} step={0.1} value={[p?.fade_out_s ?? 0]} disabled={!p} aria-label={i18n._({ id: "ui.Fade out, seconds", message: "Fade out, seconds" })} onValueChange={([v]) => p && commit(setFadeOut(state, p.id, v ?? 0), `fo:${p.id}`)} />
       </Field>
     </>
@@ -831,7 +855,7 @@ function CrossfadePanel({ state, selected, commit }: { state: StudioState; selec
   return (
     <>
       <p className="text-muted-foreground text-sm">{ready ? i18n._({ id: "ui.At the seam after {name}.", message: "At the seam after {name}.", values: { name: selected!.piece.label ?? i18n._({ id: "ui.this clip", message: "this clip" }) } }) : i18n._({ id: "ui.Pick a clip that has another clip after it.", message: "Pick a clip that has another clip after it." })}</p>
-      <Field label={i18n._({ id: "ui.Length at the seam", message: "Length at the seam" })} value={ready ? (x === 0 ? i18n._({ id: "ui.Cut", message: "Cut" }) : secText(x)) : "—"}>
+      <Field label={i18n._({ id: "ui.Length at the seam", message: "Length at the seam" })} value={ready ? (x === 0 ? i18n._({ id: "ui.Cut", message: "Cut" }) : secText(x)) : "-"}>
         <Slider min={0} max={CROSSFADE_MAX_S} step={0.1} value={[x ?? 0]} disabled={!ready} aria-label={i18n._({ id: "ui.Crossfade length, seconds", message: "Crossfade length, seconds" })} onValueChange={([v]) => ready && commit(setCrossfadeAfter(state, selected!.piece.id, v ?? 0), `x:${selected!.piece.id}`)} />
       </Field>
       <div role="radiogroup" aria-label={i18n._({ id: "ui.Transition kind", message: "Transition kind" })} className="flex flex-wrap gap-1.5">

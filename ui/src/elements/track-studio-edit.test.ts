@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { filmLength, findPiece, laneOf, layoutLane, pieceDuration, pieceEnvelope, readState, gainAt, MIN_PIECE_S, type StudioPiece, type StudioState } from "./track-studio-model";
 import {
   DEFAULT_LEVEL_STEPS, DEFAULT_LIMITS, addPiece, addTitle, applyBalance, canRedo, canUndo, crossfadeAfter, currentBalance, deletePiece, movePiece, planChanged, pushHistory, redoHistory, setCrossfadeAfter, setTransitionKindAfter, updateTitle, removeTitle, setAudioLeadAfter,
-  setFadeIn, setFadeOut, snap, splitAt, startHistory, toPlan, trimEndBy, trimStartBy, undoHistory,
+  setFadeIn, setFadeOut, snap, splitAt, startHistory, toPlan, trimEndBy, trimStartBy, undoHistory, rippleDeletePiece,
 } from "./track-studio-edit";
 import { setLaneLevel, setLaneMuted, setPieceLevel } from "./track-studio-model";
 import { snapTarget } from "./track-studio-edit";
@@ -32,6 +32,14 @@ const base = (): StudioState =>
     { id: "music", pieces: [piece("m", { src: "/f/m.wav", at_s: 0, out_s: 9 })] },
   ]);
 const ok = <T extends { ok: boolean }>(r: T): Extract<T, { ok: true }> => { expect(r.ok).toBe(true); return r as Extract<T, { ok: true }>; };
+
+describe("ripple delete", () => {
+  test("closes the gap after deleting a selected piece", () => {
+    const state = readState([{ id: "music", pieces: [piece("first", { at_s: 0, out_s: 4 }), piece("second", { at_s: 7, out_s: 2 })] }]);
+    const result = ok(rippleDeletePiece(state, "first"));
+    expect(laneOf(result.state, "music").pieces.map((item) => item.at_s)).toEqual([3]);
+  });
+});
 
 describe("split", () => {
   test("one piece becomes two that meet at the playhead, the second selected", () => {
@@ -67,6 +75,14 @@ describe("split", () => {
     const [m1, m2] = laneOf(r.state, "music").pieces as [StudioPiece, StudioPiece];
     expect([m1.out_s, m2.in_s, m2.at_s]).toEqual([4, 4, 4]);
     expect(findPiece(r.state, m2.id)!.placed.start).toBe(4);
+  });
+});
+
+describe("ripple delete", () => {
+  test("closes the gap after deleting a piece in a non-video lane", () => {
+    const r = ok(rippleDeletePiece(base(), "v"));
+    expect(laneOf(r.state, "voice").pieces).toHaveLength(0);
+    expect(laneOf(r.state, "music").pieces[0]?.at_s).toBe(0);
   });
 });
 

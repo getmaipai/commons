@@ -1,3 +1,7 @@
+## [ui-v0.5.902] - 2026-12-04
+
+- VC2: Replace TrackStudio tiles with an icon toolbar, transport, phone tool dock and compact inspector; add duplicate and ripple delete tools and a compact CreationHeader chip.
+
 ## [ui-v0.5.901] - 2026-12-04
 
 - VC7: Add disabled command explanations and about footers to the palette, plus a searchable, tabbed shortcut sheet.

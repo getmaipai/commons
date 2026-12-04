@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LockKeyholeIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
@@ -20,7 +21,7 @@ export interface CreationHeaderProps {
   description?: string | null;
   headingLevel?: "h1" | "h2";
   visibility: Omit<VisibilityChipProps, "onOpen"> & { onOpen: () => void };
-  variant?: "full" | "byline" | "collection" | "studio" | "hero" | "display";
+  variant?: "full" | "byline" | "collection" | "studio" | "hero" | "display" | "chip";
   art?: string | null;
   meta?: string | null;
   primary?: { label: string; icon?: string; onSelect: () => void };
@@ -62,6 +63,13 @@ export function CreationHeader({ title, creator, madeAt, description, headingLev
   const Heading = headingLevel;
   const date = formattedDate(madeAt);
   const detail = description?.trim() && !/\{[^{}]+\}/.test(description) ? description.trim() : null;
+  if (variant === "chip") {
+    const avatarSrc = creator?.avatarUrl ?? (creator?.avatarSeed ? diceBearAvatarUri(creator.avatarSeed) : null);
+    return <header data-slot="creation-header" data-variant="chip" className="flex min-w-0 items-center gap-2">
+      <span className="inline-flex min-w-0 items-center gap-2 text-sm text-muted-foreground"><Avatar aria-hidden className="size-8 shrink-0"><AvatarImage src={avatarSrc ?? undefined} alt="" /><AvatarFallback>{creatorName.trim().slice(0, 1).toUpperCase() || "?"}</AvatarFallback></Avatar><span className="truncate">{creatorName}</span><span className="hidden text-muted-foreground min-[640px]:inline">{i18n._({ id: "ui.Made at home", message: "Made at home" })}</span></span>
+      <Button type="button" variant="ghost" size="icon-sm" className="rounded-full" aria-label={visibility.mode === "private" ? i18n._({ id: "ui.Private, manage sharing", message: "Private, manage sharing" }) : i18n._({ id: "ui.Shared, manage sharing", message: "Shared, manage sharing" })} onClick={visibility.onOpen}><Avatar aria-hidden className="size-7">{visibility.people[0]?.avatarUrl ? <AvatarImage src={visibility.people[0].avatarUrl} alt="" /> : null}<AvatarFallback>{visibility.people[0]?.name.slice(0, 1).toUpperCase() ?? "?"}</AvatarFallback></Avatar><LockKeyholeIcon className="size-3" aria-hidden /></Button>
+    </header>;
+  }
   if (variant === "display") {
     const eyebrowText = eyebrow?.trim() && !/\{[^{}]+\}/.test(eyebrow) ? eyebrow.trim() : null;
     const subtitleText = subtitle?.trim() && !/\{[^{}]+\}/.test(subtitle) ? subtitle.trim() : null;
