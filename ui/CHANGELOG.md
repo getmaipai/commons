@@ -1,3 +1,7 @@
+## [ui-v0.5.904] - 2026-12-04
+
+- VC11: Add a FileGrid tile render hook and configurable Toast push duration.
+
 ## [ui-v0.5.903] - 2026-12-04
 
 - Fix TrackStudio imports for Home consumers and lint element aliases to keep dashboard-only paths out of kit elements.

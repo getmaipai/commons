@@ -31,6 +31,8 @@ export interface FileGridProps {
   maxAvatars?: number;
   /** Draws each tile's name and second line on the picture, over a gradient, instead of in a footer. */
   captionOnArt?: boolean;
+  /** Wrap each rendered tile while keeping its list item and focus semantics intact. */
+  renderTile?: (item: FileTileData, tile: ReactNode) => ReactNode;
   className?: string;
 }
 
@@ -74,6 +76,7 @@ export function FileGrid({
   formatDuration,
   maxAvatars,
   captionOnArt,
+  renderTile,
   className,
 }: FileGridProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -208,7 +211,7 @@ export function FileGrid({
           // Off-screen tiles skip layout and paint; `auto` remembers the size once drawn.
           className="min-w-0 [contain-intrinsic-size:auto_15rem] [content-visibility:auto]"
         >
-          <FileTile
+          {renderTile ? renderTile(item, <FileTile
             {...item}
             selected={selected.has(item.id)}
             selectionMode={inSelectionMode}
@@ -227,7 +230,26 @@ export function FileGrid({
               if (el) buttons.current.set(item.id, el);
               else buttons.current.delete(item.id);
             }}
-          />
+          />) : <FileTile
+            {...item}
+            selected={selected.has(item.id)}
+            selectionMode={inSelectionMode}
+            onOpen={onOpen ? () => onOpen(item.id) : undefined}
+            onToggleSelect={selectable ? (range) => toggle(item.id, range) : undefined}
+            onActionsClick={onActionsClick ? (event) => onActionsClick(item.id, event) : undefined}
+            wrapActions={wrapActions ? (button) => wrapActions(item.id, button) : undefined}
+            labels={labels}
+            formatDuration={formatDuration}
+            maxAvatars={maxAvatars}
+            captionOnArt={captionOnArt}
+            tabbable={item.id === tabId}
+            controlsTabbable={false}
+            onTileFocus={() => setActiveId(item.id)}
+            buttonRef={(el) => {
+              if (el) buttons.current.set(item.id, el);
+              else buttons.current.delete(item.id);
+            }}
+          />}
         </li>
       ))}
     </ul>
