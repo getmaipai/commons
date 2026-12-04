@@ -1,3 +1,7 @@
+## [ui-v0.5.909] - 2026-12-04
+
+- VC13: Make the prompt console textarea fill the available width when inline, and place its full-width submit on a separate phone row.
+
 ## [ui-v0.5.908] - 2026-12-04
 
 - VC3: Add planned, running and failed clip states, export filtering, and a generation console with retry and report hooks.

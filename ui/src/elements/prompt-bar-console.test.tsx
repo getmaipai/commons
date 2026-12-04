@@ -15,6 +15,13 @@ function renderConsole(layout: "side" | "stacked", props: Partial<React.Componen
 }
 
 describe("PromptBar placement console", () => {
+  test("inline console textarea wrapper fills its panel", () => {
+    const view = render(<div className="w-[360px]"><PromptBar label="Describe" placeholder="A detailed prompt" placement="console" value="" onValueChange={() => {}} onSubmit={() => {}} submitLabel="Generate" /></div>);
+    const wrapper = view.container.querySelector('[data-slot="prompt-bar-console-field"]')!;
+    expect(wrapper.className).toContain("flex-1");
+    expect(wrapper.className).toContain("min-w-0");
+  });
+
   test("side layout draws the console with labeled chips and submit last in focus order", () => {
     const view = renderConsole("side", { chips: [{ ...chip, iconOnly: false }] });
     const form = view.container.querySelector('[data-slot="prompt-bar"]')!;
