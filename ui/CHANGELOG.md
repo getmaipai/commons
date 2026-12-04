@@ -1,3 +1,7 @@
+## [ui-v0.5.903] - 2026-12-04
+
+- Fix TrackStudio imports for Home consumers and lint element aliases to keep dashboard-only paths out of kit elements.
+
 ## [ui-v0.5.902] - 2026-12-04
 
 - VC2: Replace TrackStudio tiles with an icon toolbar, transport, phone tool dock and compact inspector; add duplicate and ripple delete tools and a compact CreationHeader chip.

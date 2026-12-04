@@ -7,8 +7,8 @@ import { CheckIcon, CircleAlertIcon, CircleSlashIcon, Loader2Icon, XIcon } from 
 import { cn } from "cn";
 import { ghostButton, mono, paper } from "./surfaces";
 import { announced, clamp, pct, progressOf, take } from "./range";
-import { Progress } from "@/primitives/Progress";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/ui/sheet";
+import { Progress } from "@/kit/primitives/Progress";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/kit/ui/sheet";
 import { StatusCard } from "@/kit/elements/status-card";
 import { Button } from "../ui/button";
 import { getIcon } from "../icons";

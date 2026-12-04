@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useId, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { ArrowLeftIcon, ChevronDownIcon, ClapperboardIcon, ContrastIcon, DownloadIcon, MicIcon, MusicIcon, XIcon, PauseIcon, PlayIcon, PlusIcon, Redo2Icon, RepeatIcon, ScissorsIcon, SkipBackIcon, SkipForwardIcon, ChevronsLeftIcon, ChevronsRightIcon, Trash2Icon, Undo2Icon, VolumeXIcon, HeadphonesIcon, CopyIcon, ZoomInIcon, ZoomOutIcon, MaximizeIcon, CaptionsIcon, MagnetIcon, KeyboardIcon, PlusCircleIcon, PanelRightIcon } from "lucide-react";
 import { cn, FOCUS_RING, hueTintBackground } from "@/kit/utils";
-import { useIsPhoneLayout } from "@/hooks/useIsPhoneLayout";
+import { useBreakpoint } from "@/kit/hooks/useBreakpoint";
 import { Button } from "@/kit/ui/button";
 import { Input } from "@/kit/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
@@ -40,8 +40,8 @@ import {
   duplicatePiece, rippleDeletePiece, type EditResult, type History, type LevelStep, type StudioLimits, type StudioPlan,
 } from "./track-studio-edit";
 import { i18n, kitLocaleTag } from "@/kit/i18n";
-import { Tabs, TabsList, TabsTrigger } from "@/dashboard/components/ui/tabs";
-import { Sheet, SheetContent } from "@/dashboard/components/ui/sheet";
+import { Tabs, TabsList, TabsTrigger } from "@/kit/ui/tabs";
+import { Sheet, SheetContent } from "@/elements/ui/sheet";
 
 export type { StudioPiece, StudioLane, StudioState, StudioTitle } from "./track-studio-model";
 export type { StudioPlan, LevelStep, StudioLimits } from "./track-studio-edit";
@@ -178,7 +178,7 @@ function StudioBody(props: TrackStudioProps) {
   const panels = (props.panels ?? (audioKind ? AUDIO_PANELS : ALL_PANELS)).filter((panel) => props.layout !== "workspace" || panel !== "level");
   const limits: StudioLimits = useMemo(() => ({ ...DEFAULT_LIMITS, ...props.limits }), [props.limits]);
   const steps = props.levelSteps ?? DEFAULT_LEVEL_STEPS;
-  const isPhone = useIsPhoneLayout();
+  const isPhone = useBreakpoint().tier === "phone";
   const showVideo = (props.kind ?? "video") === "video";
   const initial = useMemo(() => readState({ lanes: props.lanes, titles: [] }), []); // eslint-disable-line react-hooks/exhaustive-deps -- one read per clip (resetKey remounts)
   const [hist, setHist] = useState<Hist>(() => ({ h: startHistory(initial), key: null, at: 0 }));

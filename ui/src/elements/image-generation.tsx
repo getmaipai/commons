@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 import { RefreshCwIcon, SquareIcon } from "lucide-react";
 import { cn } from "cn";
 import { ghostButton, mono, ShimmerLabel } from "./surfaces";
-import { Progress } from "@/primitives/Progress";
+import { Progress } from "@/kit/primitives/Progress";
 import { GenerationStage } from "./generation-stage";
 import { PendingActions, type PendingAction } from "./pending-actions";
 import { i18n } from "@/kit/i18n";
