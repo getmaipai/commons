@@ -14,9 +14,14 @@ const clone=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
 const area=()=>file.areas[0]!;const page=(f:AreasFile,id:string)=>f.areas[0]!.sections.find(s=>s.id===id)!;
 
 describe("single Settings area",()=>{
- test("has one guest-openable area with two exact groups and scoped page counts",()=>{
+ test("has one guest-openable area with four exact groups and scoped page counts",()=>{
   expect(file.areas.map(a=>a.id)).toEqual(["settings"]); expect(area().audience.min_role).toBe("guest");
-  expect(area().groups).toEqual([{label:"Yours",sections:["profile","appearance","chat","voice","notifications","data"]},{label:"The home",sections:["household","privacy","stack","media","home-voice","search","apps","backups","advanced"]}]);
+  expect(area().groups).toEqual([{label:"Yours",sections:["profile","appearance","chat","notifications","data"]},{label:"Use",sections:["voice","media","home-voice","search"]},{label:"The home",sections:["household","privacy","stack","apps"]},{label:"Maintenance",sections:["backups","advanced"]}]);
+  const placements=area().groups.flatMap(g=>g.sections);
+  expect(placements.toSorted()).toEqual(area().sections.map(s=>s.id).toSorted());
+  expect(new Set(placements).size).toBe(area().sections.length);
+  const audienceById=Object.fromEntries(area().sections.map(s=>[s.id,s.min_role]));
+  expect(Object.fromEntries(Object.entries(audienceById).filter(([,role])=>role))).toEqual({household:"admin",privacy:"admin",stack:"admin",media:"admin","home-voice":"admin",search:"admin",apps:"admin",backups:"admin",advanced:"admin"});
   expect(area().sections.filter(s=>s.scope==="person")).toHaveLength(6);expect(area().sections.filter(s=>s.scope==="household")).toHaveLength(9);
   expect(CENTRAL_AREA_IDS).toEqual(["settings"]);expect(RESERVED_AREA_IDS).toEqual(expect.arrayContaining(["home","account","chat","settings"]));
   expect(lintManifestSettings({id:"music",contributes:{settings_area:{...area(),id:"settings"}}}).join(" ")).toMatch(/reserved/);

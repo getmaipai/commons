@@ -1,3 +1,7 @@
+## [spec-v0.1.536] - 2026-12-03
+
+- `settings/areas.json`: regroup Settings sections under Yours, Use, The home and Maintenance without changing section definitions.
+
 ## [spec-v0.1.535] - 2026-12-03
 
 - `stack-make` clip and picture requests accept an optional versioned render brief so the Stack can build prompts from structured aspects while older callers keep using `description`.

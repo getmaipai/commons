@@ -13,9 +13,17 @@
             "profile",
             "appearance",
             "chat",
-            "voice",
             "notifications",
             "data"
+          ]
+        },
+        {
+          "label": "Use",
+          "sections": [
+            "voice",
+            "media",
+            "home-voice",
+            "search"
           ]
         },
         {
@@ -24,10 +32,12 @@
             "household",
             "privacy",
             "stack",
-            "media",
-            "home-voice",
-            "search",
-            "apps",
+            "apps"
+          ]
+        },
+        {
+          "label": "Maintenance",
+          "sections": [
             "backups",
             "advanced"
           ]
