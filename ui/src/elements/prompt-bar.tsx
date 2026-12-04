@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, Film, Image as ImageIcon, Mic, Plus, SlidersHorizontal, Trash2, ArrowUp, X, CircleAlert, RotateCcw, MoreHorizontal, LoaderCircle, Shuffle, Sparkles } from "lucide-react";
 import { cn } from "cn";
 import { FOCUS_RING_INSET, hitArea } from "../utils";
@@ -128,6 +128,7 @@ export interface PromptBarChip {
   loading?: boolean;
   emptyLabel?: string;
   emptyError?: boolean;
+  size?: "default" | "compact";
 }
 
 export interface PromptBarTier {
@@ -209,7 +210,8 @@ export interface PromptBarProps {
    * it is a pane that scrolls inside itself with the submit pinned at its foot, and inside one that is stacked it is a bottom dock
    * (the box, an Options button and a round submit) with the controls in a bottom sheet. The mode comes from the SplitView's layout
    * context; the bar runs no media query of its own. Outside a SplitView `panel` draws as `inline`. */
-  placement?: "inline" | "panel";
+  placement?: "inline" | "panel" | "console";
+  changedCountChip?: string;
   /** VIDEO-COMPOSER-02: `chat` adapts the compact Chat composer interaction for a make prompt and its inline choices. `composer` is the earlier grouped layout. */
   layout?: "block" | "composer" | "chat" | "panel";
   /** VIDEO-COMPOSER-03: distribute compact toolbar controls on either side like Grok Imagine. */
@@ -247,7 +249,7 @@ export interface PromptBarWriter {
   onUndo: () => void;
 }
 
-type Mode = "inline" | "panel" | "dock";
+type Mode = "inline" | "panel" | "dock" | "console";
 
 /** The choices of a chip that are not locked. */
 function openOptions(chip: PromptBarChip): PromptBarOption[] {
@@ -300,14 +302,16 @@ function WriterRow({ writer, hasText }: { writer: PromptBarWriter; hasText: bool
 
 /** The prompt box of a make flow: a text box, chips that each choose one value, the Standard, Boost, Max segment and one Make button.
  * It holds no state of its own. Videos Create draws it through the `prompt_bar` schema node and the chat video card draws it directly. */
-export function PromptBar({ label, placeholder, value, onValueChange, maxLength, fields = [], chips = [], modeSelector, modes, mode: selectedMode, onModeChange, quality, references = [], tier, submitLabel = i18n._({ id: "ui.Make", message: "Make" }), allowEmpty = false, fieldSize = "default", submitDetailPlacement = "below", onSubmit, busy = false, disabledReason, leading, error, className, placement = "inline", layout: barLayout = "block", chatDistribution, suggestions = [], submitDetail, optionsLabel = i18n._({ id: "ui.Options", message: "Options" }), foldLabel = i18n._({ id: "ui.More settings", message: "More settings" }), suggestedStyles = [], onDismissSuggestion, shape = "default", accent, status, reset, onReset, menu = [], shortcut, writer }: PromptBarProps) {
+export function PromptBar({ label, placeholder, value, onValueChange, maxLength, fields = [], chips = [], modeSelector, modes, mode: selectedMode, onModeChange, quality, references = [], tier, submitLabel = i18n._({ id: "ui.Make", message: "Make" }), allowEmpty = false, fieldSize = "default", submitDetailPlacement = "below", onSubmit, busy = false, disabledReason, leading, error, className, placement = "inline", changedCountChip, layout: barLayout = "block", chatDistribution, suggestions = [], submitDetail, optionsLabel = i18n._({ id: "ui.Options", message: "Options" }), foldLabel = i18n._({ id: "ui.More settings", message: "More settings" }), suggestedStyles = [], onDismissSuggestion, shape = "default", accent, status, reset, onReset, menu = [], shortcut, writer }: PromptBarProps) {
   const layout = useSplitViewLayout();
   const phone = useIsPhoneLayout();
-  const mode: Mode = (placement === "panel" || barLayout === "panel") && layout ? (layout === "side" ? "panel" : "dock") : "inline";
+  const mode: Mode = (placement === "panel" || placement === "console" || barLayout === "panel") && layout ? (layout === "side" ? placement === "console" ? "console" : "panel" : "dock") : placement === "console" ? "console" : "inline";
   const [sheetOpen, setSheetOpen] = useState(false);
   const [activeChoiceMenu, setActiveChoiceMenu] = useState<string | null>(null);
   const [modeChoices, setModeChoices] = useState<Record<string, string>>({});
   const field = useRef<HTMLTextAreaElement | null>(null);
+  const consoleWrap = useRef<HTMLDivElement | null>(null);
+  const composing = useRef(false);
   const detailId = useId();
   const blocked = busy || Boolean(disabledReason) || status?.state === "loading" || status?.state === "blocked";
   const empty = value.trim() === "";
@@ -329,8 +333,21 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
   const shown = suggestions.slice(0, 4);
   const currentMode = modes?.find((item) => item.id === selectedMode) ?? modes?.[0];
   const modeSubmitLabel = currentMode?.primary?.label ?? currentMode?.primaryLabel ?? submitLabel;
+  const moreChipLabel = i18n._({ id: "ui.More", message: "More" });
   const modeEnabled = Boolean(modes?.length && currentMode);
   const placeholderFade = usePlaceholderFade(currentMode?.placeholder ?? placeholder);
+
+  useEffect(() => {
+    if (mode !== "console" || !consoleWrap.current) return;
+    const element = consoleWrap.current;
+    const column = (element.closest('[data-slot="split-view"] > :first-child') ?? element.parentElement) as HTMLElement | null;
+    if (!column) return;
+    const update = () => column.style.setProperty("--prompt-bar-console-height", `${element.getBoundingClientRect().height + 16}px`);
+    update();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(element);
+    return () => { observer?.disconnect(); column.style.removeProperty("--prompt-bar-console-height"); };
+  }, [mode, status?.text, chips.length, folded.length]);
 
   function trySubmit() { if (writeFirst) { if (ready) writer!.onWrite(false); return; } if (chatDistribution === "start_end" && inChat ? canChatSubmit : ready) onSubmit(); }
 
@@ -452,6 +469,15 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
     return control;
   };
 
+  const consoleChip = (chip: PromptBarChip) => {
+    const selected = openOptions(chip).find((option) => String(option.value) === String(chip.value));
+    return <Select key={chip.id} value={String(chip.value)} disabled={locked || Boolean(chip.disabledReason)} onValueChange={(next) => { const picked = openOptions(chip).find((option) => String(option.value) === next); if (picked) chip.onValueChange(picked.value); }}>
+      <SelectTrigger data-slot="prompt-bar-console-chip" data-chip={chip.id} aria-label={chip.label} title={chip.groupSummary ? `${chip.label}: ${chip.groupSummary}` : undefined} shape="pill" className={cn("min-h-[var(--ctl)] rounded-[var(--radius-pill)] bg-[var(--chip-fill)] px-3 text-[13px] font-medium text-foreground hover:bg-[var(--chip-hover)] aria-expanded:bg-[var(--chip-press)] aria-expanded:shadow-[inset_0_1px_0_var(--elevation-hairline)] data-[size=default]:h-auto", "[&_[data-slot=select-value]]:truncate", chip.size === "compact" && "min-h-[var(--ctl)]", "max-[719.98px]:min-h-[var(--ctl-touch)] [@media(pointer:coarse)]:min-h-[var(--ctl-touch)]")}>
+        <span className="max-w-40 truncate">{chip.label}</span>{selected ? <span className="max-w-32 truncate text-[var(--foreground-3)] font-normal">{chip.groupSummary ?? selected.label}</span> : null}<ChevronDown className="size-3.5 shrink-0" aria-hidden="true" />
+      </SelectTrigger><SelectContent>{openOptions(chip).map((option) => <SelectItem key={String(option.value)} value={String(option.value)}>{option.label}</SelectItem>)}</SelectContent>
+    </Select>;
+  };
+
   const modeControl = modeSelector ? (() => {
     return <Select value={modeSelector.value} onValueChange={(next) => modeSelector.onValueChange(next)}>
       <SelectTrigger data-slot="prompt-bar-mode" aria-label={modeSelector.label} shape="pill" className="shrink-0 px-3 text-sm data-[size=default]:h-11 sm:data-[size=default]:h-9">
@@ -547,6 +573,24 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
     >{inButton || shortcut ? buttonFace : submitLabel}</Button>
   );
   const detailLine = submitDetail && !inButton ? <p id={detailId} data-slot="prompt-bar-detail" className="text-center text-sm text-muted-foreground">{submitDetail}</p> : null;
+
+  if (mode === "console") {
+    const foldedChanged = folded.filter((chip) => chip.quietValue === undefined || String(chip.quietValue) !== String(chip.value)).length;
+    const selectedCount = changedCountChip === "fold" ? foldedChanged : chips.filter((chip) => chip.id === changedCountChip && (chip.quietValue === undefined || String(chip.quietValue) !== String(chip.value))).length;
+    const submitDisabled = !ready;
+    return <div ref={consoleWrap} data-slot="prompt-bar-console-wrap" className={cn("sticky bottom-[calc(var(--phone-nav-offset,0px)+16px)] z-30 mx-auto w-[min(992px,calc(100%-32px))]", className)}>
+      <form data-slot="prompt-bar" data-placement="console" data-mode="console" data-layout={barLayout} className="" onSubmit={(e) => { e.preventDefault(); trySubmit(); }} onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && !composing.current) { e.preventDefault(); trySubmit(); } }}>
+        {status ? <div role="status" data-status={status.state} className={cn("mb-1 flex h-5 items-center gap-2 truncate text-xs", status.state === "blocked" ? "text-[var(--color-status-warning-ink)]" : "text-muted-foreground")}><span className="min-w-0 flex-1 truncate">{status.text}</span>{status.remedyLabel ? <Button type="button" variant="outline" className="h-7 min-h-7" onClick={status.onRemedy}>{status.remedyLabel}</Button> : null}</div> : null}
+        <div data-slot="prompt-bar-console-box" className="relative grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 rounded-[var(--radius-console)] border border-[var(--elevation-hairline)] bg-[var(--surface-glass)] p-3 pl-4 shadow-[var(--shadow-glass)] backdrop-blur-[var(--glass-blur)] backdrop-saturate-[var(--glass-saturate)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-[var(--hairline-hi)] focus-within:border-[var(--accent-line)]">
+          <div className="min-w-0">
+            <Textarea aria-label={label} placeholder={placeholder} value={value} maxLength={maxLength} onChange={(e) => onValueChange(e.target.value)} onCompositionStart={() => { composing.current = true; }} onCompositionEnd={() => { composing.current = false; }} onKeyDown={(e) => { if ((shortcut === "mod+enter" || !shortcut) && (e.metaKey || e.ctrlKey) && e.key === "Enter" && !composing.current) { e.preventDefault(); trySubmit(); } }} className="min-h-[68px] resize-none rounded-none border-0 bg-transparent p-0 text-[13px] leading-5 shadow-none placeholder:text-[var(--foreground-3)] focus-visible:ring-0" />
+            {chips.length ? <div data-slot="prompt-bar-console-chips" className="-ml-2 mt-2 flex min-w-0 flex-wrap items-center gap-1">{unfolded.map(consoleChip)}{folded.length ? <Collapsible data-slot="prompt-bar-console-more" className="flex"><CollapsibleTrigger asChild><button type="button" className="flex min-h-[var(--ctl)] items-center gap-1 rounded-[var(--radius-pill)] bg-[var(--chip-fill)] px-3 text-[13px] font-medium hover:bg-[var(--chip-hover)]">{moreChipLabel}{selectedCount > 0 ? <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--accent-soft)] px-1 text-[11px]">{selectedCount}</span> : null}<ChevronDown className="size-3.5" aria-hidden="true" /></button></CollapsibleTrigger><CollapsibleContent className="absolute bottom-full mb-2 flex flex-wrap gap-1 rounded-xl bg-card p-2 shadow-lg">{folded.map(consoleChip)}</CollapsibleContent></Collapsible> : null}</div> : null}
+          </div>
+          <div className="flex flex-col items-center gap-1">{submitDetail ? <span id={detailId} data-slot="prompt-bar-detail" className="text-center text-xs text-muted-foreground">{submitDetail}</span> : null}<button type="submit" aria-label={submitLabel} aria-disabled={submitDisabled} onClick={(e) => { if (submitDisabled) e.preventDefault(); }} className={cn("min-h-[var(--ctl-touch)] rounded-[var(--radius-dock)] bg-primary px-5 text-base font-semibold text-primary-foreground shadow-[var(--elevation-accent)] active:scale-[var(--press-scale-large)]", submitDisabled && "opacity-[var(--disabled-primary)]")}>{submitLabel}</button></div>
+        </div>
+      </form>
+    </div>;
+  }
 
   // ---- inline: the original block, in its original order ----
   if (mode === "inline") {

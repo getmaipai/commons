@@ -6393,6 +6393,15 @@
               "icon_only": {
                 "type": "boolean",
                 "description": "VIDEO-COMPOSER-03: show the selected icon in the closed control without its text label; the accessible name and open choices keep their words."
+              },
+              "size": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "compact"
+                ],
+                "default": "default",
+                "description": "UC2: `compact` uses the compact console chip metrics (control height, 13 px text and 12 px horizontal padding); `default` preserves the current size."
               }
             }
           }
@@ -6649,10 +6658,17 @@
           "type": "string",
           "enum": [
             "inline",
-            "panel"
+            "panel",
+            "console"
           ],
           "default": "inline",
-          "description": "VIDEO-UI-03 (K2a): `inline` (default) is a block in the page flow, unchanged. `panel` is a control panel beside a feed: it needs an enclosing `split_view` (main and aside form) and reads that split_view's layout, side by side at `lg` (960 px) and up, stacked below. Outside a `split_view` it draws as `inline`."
+          "description": "VIDEO-UI-03 (K2a), UC2: `inline` (default) is a block in the page flow. `panel` is a control panel beside a feed and reads its enclosing split_view layout. `console` is a floating glass console at `lg` (960 px) and up; it needs an enclosing `split_view` or a page body, and falls back to the dock below `lg`."
+        },
+        "changed_count_chip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "UC2: the state key of a chip, or the literal `fold`. Shows the count of changed non-quiet chip values on the folded group's More trigger."
         },
         "layout": {
           "type": "string",

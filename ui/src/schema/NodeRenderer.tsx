@@ -1059,6 +1059,7 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
           ...(unusable && chip.disabled_reason ? { disabledReason: chip.disabled_reason } : {}),
           ...(chip.quiet_value !== undefined ? { quietValue: chip.quiet_value } : {}),
           ...(chip.icon_only !== undefined ? { iconOnly: chip.icon_only } : {}),
+          ...(chip.size !== undefined ? { size: chip.size } : {}),
           ...(cards ? {
             variant: "cards" as const,
             cardOptions: [
@@ -1101,6 +1102,7 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
       allowEmpty={node.allow_empty}
       {...(withModes && modeData && composerHost ? { modes: modeData, mode: composerHost.current, onModeChange: (id: string) => composerHost.onModeChange(id, { text }), quality } : {})}
       placement={node.placement}
+      changedCountChip={node.changed_count_chip}
       layout={node.layout}
       status={node.status ? { state: node.status.state, text: node.status.text, remedyLabel: node.status.remedy_label, onRemedy: node.status.remedy_action ? () => dispatch(node.status!.remedy_action!, [{}]) : undefined } : undefined}
       reset={node.reset}

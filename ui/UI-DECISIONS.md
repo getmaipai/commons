@@ -1,5 +1,7 @@
 # UI decisions
 
+| `PromptBar` `placement="console"`, `changedCountChip`, and chip `size="compact"` | UC2, 2026-12-04 | Create flows need one floating prompt surface with labeled compact choices and a count for changed folded settings; the existing inline, panel and chat layouts do not provide that placement or summary. | Existing surface, glass, control and accent tokens; Select and Collapsible | ui-v0.5.903 |
+
 | `media_shelf` props `toolbar: "inline"`, `trailing_action`, and `SelectModeToggle.icon` | UC3, 2026-12-04 | Image Browse and Library need selection, filtering, sorting and density in one grid-aligned toolbar, plus a make-one tile for short shelves; no existing shelf prop or control row provides that combined layout. | Existing control and motion tokens, `CardSizeSlider`, `SelectModeToggle` | ui-v0.5.898 |
 
 | `ActivityPopover` props `trigger="capsule"`, `blocked`, `blockedLabel`, `runningLabel` | UC7, 2026-12-03 | The header Activity control needs a compact running or blocked status while retaining the existing bell and popover behavior; no existing part provides that stateful trigger face. | Existing Popover, tokens only | ui-v0.5.888 |

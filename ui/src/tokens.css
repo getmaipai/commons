@@ -3691,3 +3691,14 @@ html[data-ease-motion="calm"] *::after {
   }
 }
 /* EASE-GENERATED:END */
+
+/* UC2 prompt console: keep the reduced-transparency treatment in the shared token stylesheet. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-slot="prompt-bar-console-box"] { background: var(--surface-1); backdrop-filter: none; }
+}
+html[data-ease-contrast="more"] [data-slot="prompt-bar-console-box"] { background: var(--surface-1); backdrop-filter: none; }
+[data-slot="prompt-bar-console-wrap"] { --prompt-bar-console-height: 132px; }
+[data-slot="split-view"][data-layout="main-aside"]:has([data-slot="prompt-bar-console-wrap"]) > :first-child,
+body:has([data-slot="prompt-bar-console-wrap"]) main:has([data-slot="prompt-bar-console-wrap"]) {
+  padding-bottom: 148px;
+}

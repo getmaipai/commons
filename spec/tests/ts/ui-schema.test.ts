@@ -368,6 +368,15 @@ describe("UI schema, package apps", () => {
     expect(validate({ ...ok, tier: { state: "tier", tiers: [{ id: "ultra", label: "Ultra" }] } })).toBe(false);
   });
 
+  test("UC2: prompt_bar console placement, changed count chip and compact chip size validate", () => {
+    const ok = { type: "prompt_bar", label: "Describe", submit: { call: { target: "/api/plugins/videos/make" } } };
+    expect(validate({ ...ok, placement: "console", changed_count_chip: "look", chips: [{ state: "look", label: "Look", size: "compact", options: [{ value: "a", label: "A" }] }] })).toBe(true);
+    expect(validate({ ...ok, changed_count_chip: "fold" })).toBe(true);
+    expect(validate({ ...ok, placement: "other" })).toBe(false);
+    expect(validate({ ...ok, changed_count_chip: 4 })).toBe(false);
+    expect(validate({ ...ok, chips: [{ state: "look", label: "Look", size: "tiny", options: [{ value: "a", label: "A" }] }] })).toBe(false);
+  });
+
   test("VIDEO-CREATE-02: a chip takes variant cards and an option media path; prompt_bar takes references", () => {
     const ok = { type: "prompt_bar", label: "Describe", submit: { call: { target: "/api/plugins/videos/make" } } };
     const cards = { state: "look", label: "Look", variant: "cards", options: [{ value: "anime", label: "Anime", media: "loops/anime.mp4" }, { value: "none", label: "Natural" }] };

@@ -650,6 +650,7 @@ export const PromptBarNodeSchema = z.object({
         quiet_value: z.union([z.string(), z.number()]).optional(),
         align: z.enum(["start", "end"]).optional(),
         icon_only: z.boolean().optional(),
+        size: z.enum(["default", "compact"]).optional(),
         /** ONE-COMPOSER: a name from the kit's icon set for the chip's group trigger in the modes composer (the first icon any chip of a group sets). */
         icon: z.string().min(1).max(40).optional(),
         private: z.boolean().optional(),
@@ -707,7 +708,8 @@ export const PromptBarNodeSchema = z.object({
     })
     .optional(),
   submit_label: z.string().min(1).max(24).optional(),
-  placement: z.enum(["inline", "panel"]).optional(),
+  placement: z.enum(["inline", "panel", "console"]).optional(),
+  changed_count_chip: z.string().min(1).max(40).optional(),
   layout: z.enum(["block", "composer", "chat", "panel"]).optional(),
   status: z.object({ state: z.enum(["ready", "loading", "blocked"]), text: z.string().min(1).max(120), remedy_label: z.string().min(1).max(40).optional(), remedy_action: ActionSchema.optional() }).optional(),
   shortcut: z.literal("mod+enter").optional(),

@@ -1,3 +1,7 @@
+## [ui-v0.5.906] - 2026-12-04
+
+- UC2: Add the floating prompt console placement, compact labeled chips and changed-value badge, with stacked dock fallback.
+
 ## [ui-v0.5.905] - 2026-12-04
 
 - UC4: Show shot lists first for undrawn films, style pending and selected tiles, and add media stage pill bars.

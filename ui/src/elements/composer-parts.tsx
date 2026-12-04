@@ -69,6 +69,7 @@ export interface ComposerChipData {
   icon?: IconName;
   /** Draw only the selected option icon in the grouped trigger; its accessible name still identifies the choice. */
   iconOnly?: boolean;
+  size?: "default" | "compact";
 }
 
 /** The Presets button: one popover over chips the host already has (templates, styles, formats). */
