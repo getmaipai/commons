@@ -23,6 +23,8 @@
         "id": { "type": "string", "minLength": 1 },
         "target": { "type": "string", "minLength": 1 },
         "hero_slide": { "type": "string", "minLength": 1 },
+        "media": { "$ref": "#/$defs/media" },
+        "try_it": { "$ref": "#/$defs/try_it" },
         "title": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[^—]*$" },
         "body": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[^—]*$" },
         "title_by_audience": { "$ref": "#/$defs/audience_copy" },
@@ -40,6 +42,26 @@
         }
       },
       "required": []
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "poster", "alt"],
+      "properties": {
+        "src": { "type": "string", "minLength": 1, "pattern": "^(?:/api/plugins/|[^/])" },
+        "poster": { "type": "string", "minLength": 1, "pattern": "^(?:/api/plugins/|[^/])" },
+        "alt": { "type": "string", "minLength": 1 }
+      }
+    },
+    "try_it": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "navigate": { "type": "string", "pattern": "^/" },
+        "state": { "type": "object" }
+      }
     },
     "audience_copy": { "type": "object", "additionalProperties": false, "properties": { "teen": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[^—]*$" }, "child": { "type": "string", "minLength": 1, "maxLength": 140, "pattern": "^[^—]*$" } } }
   }

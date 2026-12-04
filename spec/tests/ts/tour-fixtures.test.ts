@@ -20,6 +20,18 @@ test("a child privacy step requires kid wording", () => {
   expect(validateTour(tour).some((error) => error.includes("body_by_audience.child"))).toBe(true);
 });
 
+test("media and Try it are optional and package media paths are accepted", () => {
+  const withMedia = JSON.parse(readFileSync(join(DIR, "valid-with-media-and-try-it.json"), "utf8"));
+  const withoutMedia = JSON.parse(readFileSync(join(DIR, "valid-without-media.json"), "utf8"));
+  expect(validateTour(withMedia)).toEqual([]);
+  expect(validateTour(withoutMedia)).toEqual([]);
+});
+
+test("external media URLs name the field and require a package asset", () => {
+  const tour = JSON.parse(readFileSync(join(DIR, "invalid-external-media-url.json"), "utf8"));
+  expect(validateTour(tour).some((error) => error.includes("/steps/0/media/src") && error.includes("use a package asset"))).toBe(true);
+});
+
 test("hero_slide ids are checked when Home supplies its hero slide catalog", () => {
   const tour = JSON.parse(readFileSync(join(DIR, "valid-centered-without-target.json"), "utf8"));
   delete tour.steps[0].title;

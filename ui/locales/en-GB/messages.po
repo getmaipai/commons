@@ -416,12 +416,12 @@ msgid "ui.{lane} piece"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1201
+#: src/elements/track-studio.tsx:1212
 msgid "ui.{lane} piece {position} of {count}, {label}, {time}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1201
+#: src/elements/track-studio.tsx:1212
 msgid "ui.{lane} piece {position} of {count}, {label}, {time}, selected"
 msgstr ""
 
@@ -648,7 +648,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/step-list.tsx:48
-#: src/elements/track-studio.tsx:1226
+#: src/elements/track-studio.tsx:1237
 msgid "ui.{seconds} s"
 msgstr ""
 
@@ -3241,7 +3241,7 @@ msgstr ""
 #: src/elements/task-float.tsx:29
 #: src/primitives/BatchBar.tsx:41
 #: src/primitives/reorder.tsx:155
-#: src/primitives/Tour.tsx:50
+#: src/primitives/Tour.tsx:56
 #: src/stack/StackAddModel.tsx:47
 #: src/stack/StackFreeSpace.tsx:108
 #: src/stack/StackMoveDialog.tsx:57
@@ -3591,7 +3591,7 @@ msgid "ui.End. Go to the end. End"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1234
+#: src/elements/track-studio.tsx:1245
 msgid "ui.Ends {time} into the file"
 msgstr ""
 
@@ -4704,7 +4704,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio.tsx:1034
-#: src/elements/track-studio.tsx:1227
+#: src/elements/track-studio.tsx:1238
 msgid "ui.It did not finish. Try again."
 msgstr ""
 
@@ -6062,7 +6062,7 @@ msgstr ""
 #: src/elements/question-flow.tsx:47
 #: src/elements/thread.aui.tsx:1721
 #: src/primitives/Player.tsx:190
-#: src/primitives/Tour.tsx:50
+#: src/primitives/Tour.tsx:56
 msgid "ui.Next"
 msgstr ""
 
@@ -9358,7 +9358,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/primitives/PlayerSkipRangesShowcase.tsx:14
-#: src/primitives/Tour.tsx:47
+#: src/primitives/Tour.tsx:53
 #: src/primitives/Wizard.tsx:350
 #: src/schema/NodeRenderer.tsx:2232
 msgid "ui.Skip"
@@ -9663,7 +9663,7 @@ msgid "ui.Starting…"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1233
+#: src/elements/track-studio.tsx:1244
 msgid "ui.Starts {time} into the file"
 msgstr ""
 
@@ -9688,7 +9688,7 @@ msgid "ui.steady"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/Tour.tsx:34
+#: src/primitives/Tour.tsx:40
 #: src/primitives/Wizard.tsx:114
 msgid "ui.Step {current} of {total}"
 msgstr ""
@@ -10938,12 +10938,12 @@ msgid "ui.Trim and straighten."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1234
+#: src/elements/track-studio.tsx:1245
 msgid "ui.Trim end of {label}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/track-studio.tsx:1233
+#: src/elements/track-studio.tsx:1244
 msgid "ui.Trim start of {label}"
 msgstr ""
 
@@ -10978,11 +10978,6 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/guardrail-notice.tsx:111
 msgid "ui.try instead"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/primitives/Tour.tsx:49
-msgid "ui.Try it"
 msgstr ""
 
 #. js-lingui-explicit-id

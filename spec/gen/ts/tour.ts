@@ -25,6 +25,28 @@ export const Tour = z
             id: z.string().min(1).optional(),
             target: z.string().min(1).optional(),
             hero_slide: z.string().min(1).optional(),
+            media: z
+              .object({
+                src: z
+                  .string()
+                  .regex(new RegExp("^(?:/api/plugins/|[^/])"))
+                  .min(1),
+                poster: z
+                  .string()
+                  .regex(new RegExp("^(?:/api/plugins/|[^/])"))
+                  .min(1),
+                alt: z.string().min(1),
+              })
+              .strict()
+              .optional(),
+            try_it: z
+              .object({
+                label: z.string().min(1),
+                navigate: z.string().regex(new RegExp("^/")).optional(),
+                state: z.record(z.string(), z.any()).optional(),
+              })
+              .strict()
+              .optional(),
             title: z
               .string()
               .regex(new RegExp("^[^—]*$"))

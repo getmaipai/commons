@@ -1,3 +1,7 @@
+## [ui-v0.5.910] - 2026-12-04
+
+- VC10: Tour cards render spec step media with its descriptive alt text and support declarative Try it labels, in-app navigation and page state through an optional handler. Existing action callbacks remain supported.
+
 ## [ui-v0.5.909] - 2026-12-04
 
 - VC13: Make the prompt console textarea fill the available width when inline, and place its full-width submit on a separate phone row.

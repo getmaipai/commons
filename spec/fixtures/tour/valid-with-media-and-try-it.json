@@ -1,0 +1,26 @@
+{
+  "id": "chat.try-it",
+  "version": 1,
+  "title": "Try the controls",
+  "audience": ["adult"],
+  "steps": [
+    {
+      "id": "prompt",
+      "target": "chat.composer",
+      "title": "Try a prompt",
+      "body": "See how the prompt controls work.",
+      "placement": "top",
+      "order": 1,
+      "media": {
+        "src": "/api/plugins/example/assets/prompt.webp",
+        "poster": "assets/prompt-poster.webp",
+        "alt": "A prompt being entered"
+      },
+      "try_it": {
+        "label": "Open prompt controls",
+        "navigate": "/create/image",
+        "state": {"style": "cinematic"}
+      }
+    }
+  ]
+}

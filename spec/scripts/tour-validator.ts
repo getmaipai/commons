@@ -8,7 +8,7 @@ const ajv = new Ajv2020({ strict: false, allErrors: true });
 addFormats(ajv);
 const schema = JSON.parse(readFileSync(join(SPEC, "schemas", "tour.schema.json"), "utf8"));
 const validateSchema = ajv.compile(schema);
-type Tour = { audience: string[]; steps: Array<{ title?: string; body?: string; title_by_audience?: Record<string, string>; body_by_audience?: Record<string, string>; hero_slide?: string }> };
+type Tour = { audience: string[]; steps: Array<{ title?: string; body?: string; title_by_audience?: Record<string, string>; body_by_audience?: Record<string, string>; hero_slide?: string; media?: { src: string; poster: string; alt: string } }> };
 
 export function validateTour(value: unknown, heroSlideIds?: ReadonlySet<string>): string[] {
   if (!validateSchema(value)) return (validateSchema.errors ?? []).map((error) => `${error.instancePath || "/"} ${error.message ?? "is invalid"}`);
@@ -16,6 +16,12 @@ export function validateTour(value: unknown, heroSlideIds?: ReadonlySet<string>)
   const errors: string[] = [];
   for (const [index, step] of tour.steps.entries()) {
     const raw = (value as Tour).steps[index] as Tour["steps"][number] & { id?: string; target?: string; placement?: string; hero_slide?: string };
+    for (const field of ["src", "poster"] as const) {
+      const path = raw.media?.[field];
+      if (path && (/^[a-z][a-z0-9+.-]*:/i.test(path) || path.startsWith("//"))) {
+        errors.push(`/steps/${index}/media/${field} must use a package asset path or relative path; use a package asset to avoid external requests`);
+      }
+    }
     if (raw.placement === "center" && raw.target !== undefined) errors.push(`/steps/${index} centered steps must omit target`);
     if (raw.placement !== "center" && !raw.target) errors.push(`/steps/${index} targeted steps require target`);
     if (raw.hero_slide && (raw.placement !== "center" || raw.target !== undefined || raw.title !== undefined || raw.body !== undefined)) {

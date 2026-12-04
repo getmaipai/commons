@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Joyride, type EventData, type TooltipRenderProps, type Step } from "react-joyride";
 import { Button } from "@/kit/ui/button";
 import { Card } from "@/kit/primitives/Card";
+import { SafeImage } from "@/kit/primitives/SafeImage";
 import { i18n } from "@/kit/i18n";
 
 export interface TourStep {
@@ -10,6 +11,7 @@ export interface TourStep {
   body: string;
   placement?: Step["placement"];
   media?: { src: string; poster: string; alt: string };
+  tryIt?: { label: string; navigate?: string; state?: Record<string, unknown> };
   actionLabel?: string;
   onAction?: () => void;
 }
@@ -19,9 +21,10 @@ export interface TourProps {
   onFinish?: () => void;
   onSkip?: () => void;
   onTargetMissing?: (stepIndex: number) => void;
+  onTryIt?: (destination: { navigate?: string; state?: Record<string, unknown> }) => void;
 }
 
-function TourTooltip(props: TooltipRenderProps) {
+function TourTooltip({ onTryIt, ...props }: TooltipRenderProps & Pick<TourProps, "onTryIt">) {
   const titleId = useId();
   const bubbleRef = useRef<HTMLDivElement>(null);
   useEffect(() => bubbleRef.current?.focus({ preventScroll: true }), []);
@@ -29,14 +32,17 @@ function TourTooltip(props: TooltipRenderProps) {
   const body = String(props.step.content ?? "");
   const stepExtras = props.step as typeof props.step & TourStep;
   const media = stepExtras.media;
-  const actionLabel = stepExtras.actionLabel;
-  const onAction = stepExtras.onAction;
+  const tryIt = stepExtras.tryIt;
+  const actionLabel = tryIt?.label ?? stepExtras.actionLabel;
+  const onAction = tryIt && onTryIt
+    ? () => onTryIt({ navigate: tryIt.navigate, state: tryIt.state })
+    : stepExtras.onAction;
   const count = i18n._({ id: "ui.Step {current} of {total}", message: "Step {current} of {total}", values: { current: props.index + 1, total: props.size } });
   const reducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
     <Card label={title} className={`flex w-[calc(100vw-24px)] flex-col gap-3 rounded-[var(--radius-dock)] p-3 sm:w-[328px] ${media ? "min-[640px]:w-[464px] min-[640px]:flex-row" : ""}`}>
       <div ref={bubbleRef} {...props.tooltipProps} aria-labelledby={titleId} tabIndex={-1} className="flex min-w-0 flex-1 flex-col gap-3">
-        {media ? reducedMotion ? <img src={media.poster} alt={media.alt} className="aspect-video w-full rounded-lg border border-border object-cover min-[640px]:w-[192px]" /> : <video aria-label={media.alt} src={media.src} poster={media.poster} muted loop playsInline autoPlay className="aspect-video w-full rounded-lg border border-border object-cover min-[640px]:w-[192px]" /> : null}
+        {media ? reducedMotion ? <SafeImage src={media.poster} alt={media.alt} kind="video" className="aspect-video w-full rounded-lg border border-border object-cover min-[640px]:w-[192px]" /> : <video aria-label={media.alt} src={media.src} poster={media.poster} muted loop playsInline autoPlay className="aspect-video w-full rounded-lg border border-border object-cover min-[640px]:w-[192px]" /> : null}
         <div className="flex flex-1 flex-col gap-2">
           <h2 id={titleId} className="text-base font-semibold leading-6">{title}</h2>
           <p className="text-[13px] leading-5 text-muted-foreground">{body}</p>
@@ -46,7 +52,7 @@ function TourTooltip(props: TooltipRenderProps) {
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 [&_button]:h-8 [&_button]:rounded-xl max-[639px]:[&_button]:h-11">
             <Button variant="ghost" {...props.skipProps}>{i18n._({ id: "ui.Skip", message: "Skip" })}</Button>
             <div className="flex gap-2">
-              {actionLabel && onAction ? <Button variant="secondary" onClick={onAction}>{i18n._({ id: "ui.Try it", message: "Try it" })}</Button> : null}
+              {actionLabel && onAction ? <Button variant="secondary" onClick={onAction}>{actionLabel}</Button> : null}
               <Button {...props.primaryProps}>{props.isLastStep ? i18n._({ id: "ui.Done", message: "Done" }) : i18n._({ id: "ui.Next", message: "Next" })}</Button>
             </div>
           </div>
@@ -78,7 +84,7 @@ function useViewportSettings() {
   return settings;
 }
 
-export function Tour({ steps, onFinish, onSkip, onTargetMissing }: TourProps) {
+export function Tour({ steps, onFinish, onSkip, onTargetMissing, onTryIt }: TourProps) {
   const { phone, reducedMotion } = useViewportSettings();
   const hasShownStep = useRef(false);
   const previousFocus = useCallback(() => {
@@ -94,6 +100,7 @@ export function Tour({ steps, onFinish, onSkip, onTargetMissing }: TourProps) {
       title: step.title,
       content: step.body,
       media: step.media,
+      tryIt: step.tryIt,
       actionLabel: step.actionLabel,
       onAction: step.onAction,
       placement: centered ? "center" : phone ? "bottom" : step.placement ?? "bottom",
@@ -122,7 +129,7 @@ export function Tour({ steps, onFinish, onSkip, onTargetMissing }: TourProps) {
       continuous
       steps={joyrideSteps}
       onEvent={handleEvent}
-      tooltipComponent={TourTooltip}
+      tooltipComponent={(props) => <TourTooltip {...props} onTryIt={onTryIt} />}
       loaderComponent={null}
       options={{
         targetWaitTimeout: 1000,

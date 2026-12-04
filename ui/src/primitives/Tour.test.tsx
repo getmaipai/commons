@@ -120,6 +120,23 @@ describe("Tour", () => {
     expect(onAction).toHaveBeenCalledTimes(1);
   });
 
+  test("renders spec try_it label and passes its in-app navigation and state to the action", () => {
+    const onTryIt = mock((_destination: { navigate?: string; state?: Record<string, unknown> }) => {});
+    const tryIt = { label: "Open settings", navigate: "/settings/profile", state: { tab: "privacy" } };
+    render(<Tour steps={[{ ...STEP, tryIt }]} onTryIt={onTryIt} />);
+    const Tooltip = currentTooltip();
+    const view = render(<Tooltip {...tooltipProps({ step: { ...STEP, content: STEP.body, tryIt } as never, primaryProps: { "aria-label": "Next", onClick: () => {} } as never })} />);
+    fireEvent.click(view.getByRole("button", { name: "Open settings" }));
+    expect(onTryIt).toHaveBeenCalledWith({ navigate: tryIt.navigate, state: tryIt.state });
+  });
+
+  test("uses the media alt text for both animated and still examples", () => {
+    render(<Tour steps={[{ ...STEP, media: { src: "/demo.mp4", poster: "/demo.jpg", alt: "Example clip" } }]} />);
+    const Tooltip = currentTooltip();
+    const view = render(<Tooltip {...tooltipProps({ step: { ...STEP, content: STEP.body, media: { src: "/demo.mp4", poster: "/demo.jpg", alt: "Example clip" } } as never })} />);
+    expect(view.getByLabelText("Example clip")).toHaveAttribute("src", "/demo.mp4");
+  });
+
   test("uses the poster instead of video for reduced motion", () => {
     window.matchMedia = (query) => makeMediaQueryList(query, query === "(prefers-reduced-motion: reduce)");
     render(<Tour steps={[{ ...STEP, media: { src: "/demo.mp4", poster: "/demo.jpg", alt: "Example" } }]} />);

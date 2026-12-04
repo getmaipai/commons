@@ -1,0 +1,16 @@
+{
+  "id": "chat.no-media",
+  "version": 1,
+  "title": "A tour without media",
+  "audience": ["adult"],
+  "steps": [
+    {
+      "id": "prompt",
+      "target": "chat.composer",
+      "title": "Try a prompt",
+      "body": "See how the prompt controls work.",
+      "placement": "top",
+      "order": 1
+    }
+  ]
+}

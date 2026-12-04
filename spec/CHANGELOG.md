@@ -1,3 +1,7 @@
+## [spec-v0.1.541] - 2026-12-04
+
+- `tour` steps accept optional looping example media (`src`, `poster`, `alt`) and a declarative `try_it` action (`label`, in-app `navigate`, optional page `state`). Media paths use package assets or relative paths; external URLs are rejected to prevent phone-home requests. Existing tours remain valid.
+
 ## [spec-v0.1.540] - 2026-12-04
 
 - `ui/schema.json`: `prompt_bar` may opt into a structured brief review route and declare state keys the person may apply. Absent keeps the writer unchanged.
