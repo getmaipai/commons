@@ -40,6 +40,33 @@ function tileButton(view: ReturnType<typeof render>, name: string): HTMLButtonEl
 }
 
 describe("FileGrid structure and semantics", () => {
+  test("forwards context menu, long press, and keyboard requests", async () => {
+    const onMenu = mock((_item: FileTileData, _point: { x: number; y: number }, _source: "mouse" | "touch" | "keyboard") => {});
+    const view = render(<FileGrid items={items} label="Files" onTileContextMenu={onMenu} />);
+    const tile = tileButton(view, "Alfred");
+    Object.defineProperty(tile, "getBoundingClientRect", { value: () => ({ left: 10, top: 20, width: 80, height: 40, right: 90, bottom: 60, x: 10, y: 20, toJSON() {} }) });
+    const mouse = new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 31, clientY: 42 });
+    tile.dispatchEvent(mouse);
+    expect(mouse.defaultPrevented).toBe(true);
+    expect(onMenu.mock.calls[0]).toEqual([items[0]!, { x: 31, y: 42 }, "mouse"]);
+    fireEvent.touchStart(tile, { touches: [{ clientX: 5, clientY: 6 }] });
+    await new Promise((resolve) => setTimeout(resolve, 520));
+    expect(onMenu.mock.calls[1]).toEqual([items[0]!, { x: 5, y: 6 }, "touch"]);
+    act(() => tile.focus());
+    fireEvent.keyDown(tile, { key: "F10", shiftKey: true });
+    expect(onMenu.mock.calls[2]).toEqual([items[0]!, { x: 50, y: 40 }, "keyboard"]);
+  });
+
+  test("a touch move cancels a pending long press", async () => {
+    const onMenu = mock(() => {});
+    const view = render(<FileGrid items={items} label="Files" onTileContextMenu={onMenu} />);
+    const tile = tileButton(view, "Alfred");
+    fireEvent.touchStart(tile, { touches: [{ clientX: 5, clientY: 6 }] });
+    fireEvent.touchMove(tile, { touches: [{ clientX: 14, clientY: 6 }] });
+    await new Promise((resolve) => setTimeout(resolve, 520));
+    expect(onMenu).not.toHaveBeenCalled();
+  });
+
   test("reads as a list of files with one item per file, in order", () => {
     const view = render(<FileGrid items={items} label="Library files" />);
     const list = view.getByRole("list", { name: "Library files" });
@@ -56,6 +83,18 @@ describe("FileGrid structure and semantics", () => {
   test("no empty slot and no items renders nothing", () => {
     const view = render(<FileGrid items={[]} label="Library files" />);
     expect(view.container.innerHTML).toBe("");
+  });
+
+  test("without menu props the tile markup is unchanged", () => {
+    const view = render(<FileGrid items={items} label="Files" />);
+    expect(view.container.innerHTML).toMatchSnapshot();
+  });
+
+  test("renders the optional tile menu trigger in the card corner", () => {
+    const view = render(<FileGrid items={items} label="Files" tileMenuButton={() => <button type="button">Menu</button>} />);
+    const menu = view.getAllByRole("button", { name: "Menu" })[0]!;
+    expect(menu.parentElement?.className).toContain("top-2");
+    expect(menu.parentElement?.className).toContain("right-2");
   });
 
   test("density follows the kit's column budget, and slider follows the card-size variable", () => {

@@ -97,6 +97,7 @@ export interface FileTileProps extends FileTileData {
   buttonRef?: Ref<HTMLButtonElement>;
   onTileFocus?: () => void;
   className?: string;
+  menuButton?: ReactNode;
 }
 
 const REVEAL =
@@ -130,6 +131,7 @@ export function FileTile({
   buttonRef,
   onTileFocus,
   className,
+  menuButton,
 }: FileTileProps) {
   const copy: FileTileLabels = { ...DEFAULT_FILE_TILE_LABELS, ...labels, kind: { ...DEFAULT_FILE_TILE_LABELS.kind, ...labels?.kind } };
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
@@ -271,6 +273,7 @@ export function FileTile({
           </span>
         ) : null}
         {actionsButton ? (wrapActions ? wrapActions(actionsButton) : actionsButton) : null}
+        {menuButton ? <span className="absolute right-2 top-2 z-10">{menuButton}</span> : null}
       </div>
     </Card>
   );

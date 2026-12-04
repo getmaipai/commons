@@ -1,3 +1,7 @@
+## [ui-v0.5.911] - 2026-12-04
+
+- VC14: FileGrid optionally forwards mouse, touch long-press, and keyboard context-menu requests and renders a caller-provided tile menu trigger.
+
 ## [ui-v0.5.910] - 2026-12-04
 
 - VC10: Tour cards render spec step media with its descriptive alt text and support declarative Try it labels, in-app navigation and page state through an optional handler. Existing action callbacks remain supported.
