@@ -95,6 +95,104 @@
             "new_shot",
             "derived_start"
           ]
+        },
+        "brief": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "v"
+          ],
+          "properties": {
+            "v": {
+              "const": 1
+            },
+            "subject": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "action": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "maxItems": 3
+            },
+            "setting": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "light": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "camera": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "framing": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "angle": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "move": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              }
+            },
+            "look": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "mood_cues": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "maxItems": 3
+            },
+            "avoid": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "text_in_picture": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "maxItems": 4
+            }
+          }
         }
       },
       "required": [
@@ -378,6 +476,104 @@
             "gesture"
           ],
           "description": "VF-COMPANION-RECIPE-01. Which of the pack's two companion frames: `state` (the long locked head-and-shoulders loop, the default) or `gesture` (the short one)."
+        },
+        "brief": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "v"
+          ],
+          "properties": {
+            "v": {
+              "const": 1
+            },
+            "subject": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "action": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "maxItems": 3
+            },
+            "setting": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "light": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "camera": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "framing": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "angle": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "move": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              }
+            },
+            "look": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "mood_cues": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "maxItems": 3
+            },
+            "avoid": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "text_in_picture": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "minItems": 1,
+              "maxItems": 4
+            }
+          }
         }
       },
       "required": [

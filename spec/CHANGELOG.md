@@ -1,3 +1,7 @@
+## [spec-v0.1.535] - 2026-12-03
+
+- `stack-make` clip and picture requests accept an optional versioned render brief so the Stack can build prompts from structured aspects while older callers keep using `description`.
+
 ## [spec-v0.1.534] - 2026-12-03
 
 - `ui/schema.json`: a `media_shelf` node takes optional `fallback_art` (`generated` or `icon`) and `art_seed_field`: what a tile with no art or a slow load shows (a calm skeleton, then an id-seeded cover with no text, or a kind icon).
