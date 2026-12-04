@@ -1,3 +1,7 @@
+## [spec-v0.1.539] - 2026-12-04
+
+- `ui/schema.json`: chip `size` (`default` or `compact`), prompt `placement` gains `console`, and `changed_count_chip` shows the count of changed chip values on a folded group's More trigger. All optional; absent keeps today's layout.
+
 ## [spec-v0.1.537] - 2026-12-04
 
 - `ui/schema.json`: a `media_shelf` node takes optional `toolbar` (`inline`), `trailing_action` (label, icon, action) and `trailing_action_max`. All optional; absent keeps today's layout.
