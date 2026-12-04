@@ -2,6 +2,10 @@
 
 - `ui/schema.json`: chip `size` (`default` or `compact`), prompt `placement` gains `console`, and `changed_count_chip` shows the count of changed chip values on a folded group's More trigger. All optional; absent keeps today's layout.
 
+## [spec-v0.1.538] - 2026-12-04
+
+- Add the `bar` option to `media_stage.pills_variant`.
+
 ## [spec-v0.1.537] - 2026-12-04
 
 - `ui/schema.json`: a `media_shelf` node takes optional `toolbar` (`inline`), `trailing_action` (label, icon, action) and `trailing_action_max`. All optional; absent keeps today's layout.
@@ -2392,8 +2396,3 @@ Additive throughout; every existing fixture still validates unchanged.
 ## [spec-v0.1.505] - 2026-11-29
 
 - UI schema: add `media_shelf.variant: "filmstrip"` and `batch`, `split_view.aside_width: "control"` with `aside_footer`, `media_stage` zoom/status/chip props and `result_feed.look: "card"` with chip metadata and view-state fields.
-
-## [spec-v0.1.538] - 2026-12-04
-
-- Add the `bar` option to `media_stage.pills_variant`.
-
