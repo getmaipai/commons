@@ -70,6 +70,8 @@ describe("UI schema", () => {
     const shelf = { type: "media_shelf", bind: { source: "package", path: "x" }, item_key_field: "id", item_label_field: "t", item_media_field: "m" };
     const opts = [{ value: "a", label: "A" }, { value: "b", label: "B" }];
     expect(validate({ ...shelf, sort: { state: "sort", label: "Sort", options: opts }, chips: { state: "k", label: "Filter", options: opts }, item_avatar_field: "av", pinned_field: "pinned", pinned_max: 6, pinned_heading: "Pinned" })).toBe(true);
+    expect(validate({ ...shelf, toolbar: "inline", trailing_action: { label: "Make one", icon: "plus", action: { call: { target: "/make" } } } })).toBe(true);
+    for (const bad of [{ toolbar: "stacked" }, { trailing_action: { label: "Make one", action: { navigate: { to: "/make" } } } }, { trailing_action_max: 0 }]) expect(validate({ ...shelf, ...bad })).toBe(false);
     for (const bad of [{ sort: { state: "Sort", label: "Sort", options: opts } }, { chips: { state: "k", label: "F", options: [opts[0]] } }, { pinned_max: 13 }, { row_actions: Array.from({ length: 4 }, () => ({ icon: "play", label: "x", action: { navigate: { to: "/a" } } })) }]) expect(validate({ ...shelf, ...bad })).toBe(false);
     const three = Array.from({ length: 3 }, () => ({ icon: "play", label: "x", action: { navigate: { to: "/a" } } }));
     expect(validate({ ...shelf, row_actions: three })).toBe(true);

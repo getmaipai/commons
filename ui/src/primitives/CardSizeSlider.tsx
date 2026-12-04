@@ -88,14 +88,16 @@ export function CardSizeSlider({
   size,
   onChange,
   label = i18n._({ id: "ui.Card size", message: "Card size" }),
+  width,
 }: {
   size: number;
   onChange: (next: number) => void;
   label?: string;
+  width?: "default" | "toolbar";
 }) {
   return (
-    <div className="flex items-center gap-2 text-muted-foreground">
-      <SmallIcon aria-hidden className="size-4" />
+    <div data-slot="card-size-slider" className={width === "toolbar" ? "flex w-24 items-center gap-1 text-muted-foreground" : "flex items-center gap-2 text-muted-foreground"}>
+      <SmallIcon aria-hidden className={width === "toolbar" ? "size-3" : "size-4"} />
       <Slider
         aria-label={label}
         min={CARD_SIZE_MIN}
@@ -105,9 +107,9 @@ export function CardSizeSlider({
         onValueChange={(next) => {
           if (next[0] !== undefined) onChange(next[0]);
         }}
-        className="w-28"
+        className={width === "toolbar" ? "w-14" : "w-28"}
       />
-      <LargeIcon aria-hidden className="size-5" />
+      <LargeIcon aria-hidden className={width === "toolbar" ? "size-4" : "size-5"} />
     </div>
   );
 }

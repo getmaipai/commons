@@ -1,3 +1,7 @@
+## [ui-v0.5.900] - 2026-12-04
+
+- UC3: Add an inline media shelf toolbar, fill grid rows, polish selected tiles and offer an optional trailing action tile.
+
 ## [ui-v0.5.899] - 2026-12-04
 
 - VC1: Rework TrackStudio timeline geometry, lane controls, clip captions, trim handles, playhead, snap feedback and touch targets.

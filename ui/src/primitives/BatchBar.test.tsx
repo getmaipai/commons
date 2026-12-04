@@ -42,4 +42,11 @@ describe("SelectModeToggle", () => {
     fireEvent.click(getByRole("button", { name: "Select people" }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
+
+  test("the optional icon uses the check-circle glyph", () => {
+    const { getByRole, rerender } = render(<SelectModeToggle label="Select" onClick={() => {}} />);
+    expect(getByRole("button", { name: "Select" }).querySelector("svg")).toBeNull();
+    rerender(<SelectModeToggle label="Select" onClick={() => {}} icon />);
+    expect(getByRole("button", { name: "Select" }).querySelector("svg")?.getAttribute("class")).toContain("check-circle-2");
+  });
 });

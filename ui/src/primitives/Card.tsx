@@ -76,6 +76,7 @@ function TvCardButton({
       onClick={onSelect}
       aria-label={label}
       aria-current={selected ? "true" : undefined}
+      aria-pressed={selected}
       data-slot="kit-card"
       className={cn(
         surfaceClasses,
@@ -119,6 +120,7 @@ export function Card({ children, onSelect, label, selected, className, far = fal
       onClick={onSelect}
       aria-label={label}
       aria-current={selected ? "true" : undefined}
+      aria-pressed={selected}
       // 48px is the kit's hard minimum touch target and the focus ring
       // is required to be visible (docs/UI.md, WCAG 2.2 AA 2.4.13/2.5.5).
       // The caller's className comes last in both branches, so what it

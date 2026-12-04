@@ -287,6 +287,9 @@ export const MediaShelfNodeSchema = z.object({
   group_by_field: z.string().min(1).optional(),
   group_noun: z.object({ one: z.string().min(1).max(24), other: z.string().min(1).max(24) }).strict().optional(),
   size_control: z.boolean().optional(),
+  toolbar: z.enum(["inline"]).optional(),
+  trailing_action: z.object({ label: z.string().min(1).max(60), icon: z.string().min(1), action: ActionSchema }).strict().optional(),
+  trailing_action_max: z.number().int().min(1).max(30).optional(),
   favorite: z.object({ field: z.string().min(1), action: ActionSchema }).strict().optional(),
   // VIDEO-UI-14: a muted loop over the poster (`item_loop_field` is the clip's same-origin path).
   media_loop: z.boolean().optional(),

@@ -6,7 +6,6 @@ import { EmptyState, type EmptyStateActionVariant } from "@/kit/primitives/Empty
 import { Section } from "@/kit/primitives/Section";
 import { GRID_COLUMNS, SHELF_ITEM_WIDTH, type Density } from "@/kit/responsive";
 import { getIcon } from "@/kit/icons";
-import { DayDivider } from "@/kit/elements/day-separator";
 import { eyebrow } from "@/kit/elements/surfaces";
 import { CardSizeSlider, cardSizeStyle } from "@/kit/primitives/CardSizeSlider";
 import { cn, FOCUS_RING } from "@/kit/utils";
@@ -20,6 +19,7 @@ import { i18n } from "@/kit/i18n"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
 import { HIT_FLOOR } from "@/kit/utils";
 import { ErrorState } from "@/kit/elements/error-state";
+import { SelectModeToggle } from "@/kit/primitives/BatchBar";
 
 /** The aspect ratios the kit will draw a media tile at. A closed set,
  * not a free string: docs/UI.md requires images and video to be fluid
@@ -121,12 +121,22 @@ interface MediaShelfProps<T> {
   /** MUSIC-KIT-01: the accessible name of the Play button, per item (for example "Play Lanterns"). Falls back to `getLabel`, then "Play". */
   getPlayLabel?: (item: T) => string;
   /** VIDEO-UI-05: day groups. Grid layout only (ignored elsewhere). Consecutive items with the same `getKey` form a group, in the
-   * order given; each group opens with the kit `DayDivider` (a centred label between hairlines) and is its own list, named
+   * order given; each group opens with a left-aligned heading and is its own list, named
    * "<shelf name>, <label>". `label(key, count)` is the heading ("Today, 5 clips"). Absent: one ungrouped grid. */
   groupBy?: { getKey: (item: T) => string; label: (key: string, count: number) => string };
   /** VIDEO-UI-05: draws the kit `CardSizeSlider` above a grid layout and sets the tile size through the shared
    * `--maipai-card-size`. The caller holds the size (`useCardSize`). A phone keeps two columns and hides the slider. */
   sizeControl?: { size: number; onChange: (next: number) => void; label?: string };
+  toolbar?: "inline";
+  trailingAction?: { label: string; icon: string; onSelect: () => void };
+  trailingActionMax?: number;
+  toolbarStart?: ReactNode;
+  toolbarEnd?: ReactNode;
+  selectLabel?: string;
+  selectOnClick?: () => void;
+  batchBar?: ReactNode;
+  sortControl?: ReactNode;
+  filterControls?: ReactNode;
   /** VIDEO-UI-05: a heart toggle pinned to each tile's top-end corner, a sibling of the tile's button. `isOn` draws it filled
    * and sets `aria-pressed`; `label` is the accessible name, per item ("Favorite Sunset over the bay"). */
   favorite?: { isOn: (item: T) => boolean; onToggle: (item: T) => void; label: (item: T) => string };
@@ -238,6 +248,16 @@ export function MediaShelf<T>({
   getPlayLabel,
   groupBy,
   sizeControl,
+  toolbar,
+  trailingAction,
+  trailingActionMax = 6,
+  toolbarStart,
+  toolbarEnd,
+  selectLabel,
+  selectOnClick,
+  batchBar,
+  sortControl,
+  filterControls,
   favorite,
   isLocked,
   isMaking,
@@ -280,17 +300,17 @@ export function MediaShelf<T>({
   const proTiles = tileSize === "pro" && orientation === "horizontal" && layout === "rail";
   const artClasses = cn(
     "relative w-full overflow-hidden bg-[var(--muted)]",
-    circle ? ["aspect-square rounded-full", orientation === "vertical" ? "" : "mx-auto w-[var(--media-artist-size)] max-w-full"] : [tight ? "rounded-[var(--media-card-radius)]" : soft ? "rounded-[var(--media-soft-radius)]" : cardRadius === "card" || proTiles ? "rounded-[var(--radius-card)]" : "rounded-[var(--radius)]", variant === "filmstrip" || proTiles ? "aspect-square" : ASPECT_CLASSES[aspect]],
+    circle ? ["aspect-square rounded-full", orientation === "vertical" ? "" : "mx-auto w-[var(--media-artist-size)] max-w-full"] : [layout === "grid" ? "rounded-[var(--media-card-radius)]" : tight ? "rounded-[var(--media-card-radius)]" : soft ? "rounded-[var(--media-soft-radius)]" : cardRadius === "card" || proTiles ? "rounded-[var(--radius-card)]" : "rounded-[var(--radius)]", variant === "filmstrip" || proTiles ? "aspect-square" : ASPECT_CLASSES[aspect]],
   );
   // The Card surface has its own radius; a tight tile clips to the same 8 px so the art and its frame agree.
-  const tileClasses = cn(tight && !circle && "rounded-[var(--media-card-radius)]", soft && !circle && "rounded-[var(--media-soft-radius)]", cardRadius === "card" && !circle && "rounded-[var(--radius-card)]", proTiles && "rounded-[var(--radius-card)]", pressScale && PRESS_CLASSES);
+  const tileClasses = cn(tight && !circle && "rounded-[var(--media-card-radius)]", soft && !circle && "rounded-[var(--media-soft-radius)]", cardRadius === "card" && !circle && "rounded-[var(--radius-card)]", proTiles && "rounded-[var(--radius-card)]", layout === "grid" && !circle && "rounded-[var(--media-card-radius)]", "motion-safe:transition-transform motion-safe:duration-[var(--press-duration)] hover:motion-safe:scale-[var(--hover-scale)] active:motion-safe:scale-[var(--press-scale-large)]", pressScale && PRESS_CLASSES);
   const playName = (item: T) => getPlayLabel?.(item) ?? getLabel?.(item) ?? i18n._({ id: "ui.Play", message: "Play" });
   const currentClasses = "ring-2 ring-[var(--media-current-ring)] ring-offset-2 ring-offset-background";
   // Use the existing card budgets, overriding only the phone count. The
   // plain budget fits three/four whole cards instead of peeking the next.
   const gridColumns = circle
     ? "grid-cols-[repeat(auto-fill,minmax(var(--media-artist-size),1fr))]"
-    : sizeControl && layout === "grid" ? SIZED_COLUMNS
+    : layout === "grid" ? "grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(var(--maipai-card-size,180px),1fr))]"
     : density === "compact" ? "grid-cols-3 sm:grid-cols-4 lg:grid-cols-6"
     : variant === "plain" || variant === "filmstrip" ? "grid-cols-2 sm:grid-cols-3 xl:grid-cols-4" : cn(GRID_COLUMNS[density], "grid-cols-2");
 
@@ -347,7 +367,7 @@ export function MediaShelf<T>({
                   density === "compact" && "w-[72px]",
                   tileClasses,
                   circle && "rounded-full",
-                  isSelected?.(item) && "ring-2 ring-primary ring-offset-2 ring-offset-background",
+                  isSelected?.(item) && "shadow-[inset_0_0_0_2px_var(--primary),inset_0_0_0_4px_var(--on-media)]",
                   isHighlighted?.(item) && currentClasses,
                 )}
               >
@@ -436,7 +456,7 @@ export function MediaShelf<T>({
           key={getKey(item)}
           aria-current={isHighlighted?.(item) ? "true" : undefined}
           {...reorder.itemProps(items.indexOf(item))}
-          className={cn(reorder.itemProps(items.indexOf(item)).className, inserted.has(getKey(item)) && "motion-list", "group/tiles relative flex flex-col gap-2", circle && "items-center text-center", layout === "grid" ? "min-w-0" : ["shrink-0 snap-start", variant === "filmstrip" ? "w-16" : proTiles ? "w-[156px] md:w-[176px]" : circle ? "w-[var(--media-artist-size)]" : variant === "plain" ? (density === "compact" ? PLAIN_ITEM_WIDTH_COMPACT : PLAIN_ITEM_WIDTH) : SHELF_ITEM_WIDTH[density]])}
+          className={cn(reorder.itemProps(items.indexOf(item)).className, inserted.has(getKey(item)) && "motion-list", "group/tiles relative flex flex-col gap-2", circle && "items-center text-center", layout === "grid" ? "min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_96px]" : ["shrink-0 snap-start", variant === "filmstrip" ? "w-16" : proTiles ? "w-[156px] md:w-[176px]" : circle ? "w-[var(--media-artist-size)]" : variant === "plain" ? (density === "compact" ? PLAIN_ITEM_WIDTH_COMPACT : PLAIN_ITEM_WIDTH) : SHELF_ITEM_WIDTH[density]])}
         >
           <TileFrame
             onPlay={onPlay ? () => onPlay(item) : undefined}
@@ -461,7 +481,7 @@ export function MediaShelf<T>({
               // inside it, or Card's own `overflow-hidden` clips it
               // away entirely; and it needs the offset, because a cyan
               // ring drawn flush against cyan artwork is invisible.
-              isSelected?.(item) && "ring-2 ring-primary ring-offset-2 ring-offset-background",
+              isSelected?.(item) && "shadow-[inset_0_0_0_2px_var(--primary),inset_0_0_0_4px_var(--on-media)]",
               isHighlighted?.(item) && currentClasses,
             )}
           >
@@ -481,7 +501,7 @@ export function MediaShelf<T>({
           {renderMenu && (hasMenu?.(item) ?? true) && Children.count(renderMenu(item)) > 0 ? <div data-slot="media-shelf-tile-menu" className="absolute right-2 top-2 z-10">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button type="button" aria-label={i18n._({ id: "ui.More actions for {name}", message: "More actions for {name}", values: { name: getLabel?.(item) ?? i18n._({ id: "ui.item", message: "item" }) } })} data-slot="media-shelf-tile-menu-trigger" className={cn("flex size-8 items-center justify-center rounded-full border border-border/40 bg-[var(--surface-glass)] text-foreground shadow-lg backdrop-blur-[var(--glass-blur)] transition-opacity", HIT_FLOOR, FOCUS_RING, "opacity-100 pointer-coarse:opacity-100 pointer-fine:group-hover/tiles:opacity-100 pointer-fine:focus-visible:opacity-100")} onClick={(event) => event.stopPropagation()}>
+                <button type="button" aria-label={i18n._({ id: "ui.More actions for {name}", message: "More actions for {name}", values: { name: getLabel?.(item) ?? i18n._({ id: "ui.item", message: "item" }) } })} data-slot="media-shelf-tile-menu-trigger" className={cn("flex size-8 items-center justify-center rounded-full border border-[var(--on-media)]/40 bg-[var(--on-media)]/85 text-[var(--foreground)] shadow-lg backdrop-blur-[var(--glass-blur)] transition-opacity", HIT_FLOOR, FOCUS_RING, "opacity-100 pointer-coarse:opacity-100 pointer-fine:group-hover/tiles:opacity-100 pointer-fine:focus-visible:opacity-100")} onClick={(event) => event.stopPropagation()}>
                   <span aria-hidden="true" className="text-xl leading-none">⋮</span>
                 </button>
               </DropdownMenuTrigger>
@@ -500,6 +520,7 @@ export function MediaShelf<T>({
         </li>
         );
       })}
+      {layout === "grid" && trailingAction && listItems.length < trailingActionMax ? <li className="min-w-0" data-slot="media-shelf-trailing-action"><button type="button" onClick={trailingAction.onSelect} className={cn("flex w-full flex-col items-center justify-center gap-2 border border-dashed border-[var(--border-strong)] bg-transparent text-[var(--foreground)]", ASPECT_CLASSES[aspect], "rounded-[var(--media-card-radius)]", FOCUS_RING)}><span className="flex size-10 items-center justify-center rounded-full bg-muted"><TrailingIcon aria-hidden className="size-5" /></span><span>{trailingAction.label}</span></button></li> : null}
       {withLock ? lockLi : null}
     </ul>
     );
@@ -512,6 +533,9 @@ export function MediaShelf<T>({
   // Day groups and the size slider are for the grid layout; a rail ignores both.
   const grouped = layout === "grid" && groupBy !== undefined;
   const sized = layout === "grid" && sizeControl !== undefined;
+  const TrailingIcon = trailingAction ? getIcon(trailingAction.icon) : getIcon("plus");
+  const toolbarContent = <>{batchBar ?? (selectOnClick ? <SelectModeToggle label={selectLabel ?? i18n._({ id: "ui.Select", message: "Select" })} onClick={selectOnClick} icon /> : null)}{filterControls ?? toolbarStart}<span className="flex-1" />{sortControl ?? toolbarEnd}</>;
+  const inlineToolbar = toolbar === "inline" && layout === "grid";
   let content: ReactNode;
   if (grouped) {
     const runs: { key: string; items: T[] }[] = [];
@@ -527,7 +551,7 @@ export function MediaShelf<T>({
           const text = groupBy.label(run.key, run.items.length);
           return (
             <section key={run.key} aria-label={text} className="flex min-w-0 flex-col gap-2" data-slot="media-shelf-group">
-              {headingStyle === "eyebrow" ? <h3 data-slot="media-shelf-group-heading" className={eyebrow}>{text}</h3> : <DayDivider label={text} />}
+              {headingStyle === "eyebrow" ? <h3 data-slot="media-shelf-group-heading" className={eyebrow}>{text}</h3> : <div data-slot="media-shelf-group-heading" className="flex items-baseline gap-2"><span className="text-[length:var(--font-size-section)] font-semibold">{text.slice(0, text.lastIndexOf(","))}</span><span className="text-[length:var(--font-size-supporting)] text-[var(--foreground-3)]">{text.slice(text.lastIndexOf(",") + 1).trim()}</span></div>}
               {renderList(run.items, name ? i18n._({ id: "ui.{name}, {text}", message: "{name}, {text}", values: { name, text } }) : text)}
             </section>
           );
@@ -544,12 +568,13 @@ export function MediaShelf<T>({
       {variant !== "filmstrip" ? reorder.toggle : null}
       {sized ? (
         <div className="flex min-w-0 flex-col gap-3" style={cardSizeStyle(sizeControl.size)} data-slot="media-shelf-sized">
-          <div className="hidden justify-end px-1.5 sm:flex" data-slot="media-shelf-size-control">
-            <CardSizeSlider size={sizeControl.size} onChange={sizeControl.onChange} label={sizeControl.label} />
-          </div>
+          {inlineToolbar ? <div data-slot="media-shelf-toolbar" className="flex min-h-[var(--ctl)] flex-wrap items-center gap-2 px-1.5" dir="auto">
+            {toolbarContent}
+            <div className="hidden w-24 items-center sm:flex"><CardSizeSlider width="toolbar" size={sizeControl.size} onChange={sizeControl.onChange} label={sizeControl.label} /></div>
+          </div> : <div className="hidden justify-end px-1.5 sm:flex" data-slot="media-shelf-size-control"><CardSizeSlider size={sizeControl.size} onChange={sizeControl.onChange} label={sizeControl.label} /></div>}
           {content}
         </div>
-      ) : content}
+      ) : inlineToolbar ? <div className="flex min-w-0 flex-col gap-3">{items.length > 0 ? <div data-slot="media-shelf-toolbar" className="flex min-h-[var(--ctl)] flex-wrap items-center gap-2 px-1.5" dir="auto">{toolbarContent}</div> : null}{content}</div> : content}
     </Frame>
   );
 }
@@ -675,9 +700,6 @@ const PRESS_CLASSES = "motion-safe:transition-[transform,opacity] motion-safe:ac
 
 const PlayGlyph = getIcon("play");
 const HeartGlyph = getIcon("heart");
-
-/** A grid sized by the slider: two columns on a phone, then as many as fit at the chosen tile size. */
-const SIZED_COLUMNS = "grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(var(--maipai-card-size,220px),1fr))]";
 
 /** The tile and, when the shelf has `onPlay` or `favorite`, its Play button and heart as siblings (a button inside a button is invalid). */
 function TileFrame({ onPlay, playLabel, favorite, children }: { onPlay?: () => void; playLabel: string; favorite?: { on: boolean; label: string; onToggle: () => void }; children: ReactNode }) {

@@ -81,11 +81,11 @@ describe("MediaShelf", () => {
   test("grid keeps the existing density budgets above the two-column phone layout", () => {
     const props = { items: tracks, getKey: (t: Track) => t.id, renderItem: () => null, heading: "Music", layout: "grid" as const };
     const { getByRole, rerender } = render(<MediaShelf {...props} />);
-    expect(getByRole("list").className).toContain("lg:grid-cols-3");
+    expect(getByRole("list").className).toContain("auto-fill");
     rerender(<MediaShelf {...props} density="compact" />);
-    expect(getByRole("list").className).toContain("grid-cols-3");
+    expect(getByRole("list").className).toContain("auto-fill");
     rerender(<MediaShelf {...props} variant="plain" />);
-    expect(getByRole("list").className).toContain("xl:grid-cols-4");
+    expect(getByRole("list").className).toContain("auto-fill");
   });
 
   for (const aspect of ["square", "poster"] as const) {
@@ -272,8 +272,8 @@ describe("MediaShelf", () => {
     // Card draws selection as a border color, which a borderless artwork
     // tile zeroes out; without its own treatment the selected tile was
     // pixel-identical to every other one.
-    expect(second?.querySelector("[class~='ring-2']")).not.toBeNull();
-    expect(first?.querySelector("[class~='ring-2']")).toBeNull();
+    expect(second?.querySelector("[class*='inset_0_0_0_2px_var(--primary)']")).not.toBeNull();
+    expect(first?.querySelector("[class*='inset_0_0_0_2px_var(--primary)']")).toBeNull();
   });
 
   test("the caption is not nested inside the tile button", () => {
@@ -461,7 +461,7 @@ describe("MediaShelf", () => {
       const { getAllByRole, getByRole } = render(
         <MediaShelf {...base} groupBy={{ getKey: (c) => c.day, label: (key, n) => `${key}, ${n} clips` }} />,
       );
-      expect(getAllByRole("separator").map((el) => el.getAttribute("aria-label"))).toEqual(["2026-11-02, 2 clips", "2026-11-01, 1 clips"]);
+      expect(getAllByRole("generic").filter((el) => el.getAttribute("data-slot") === "media-shelf-group-heading")).toHaveLength(2);
       expect(getByRole("list", { name: "My clips, 2026-11-02, 2 clips" }).querySelectorAll("li")).toHaveLength(2);
       expect(getByRole("list", { name: "My clips, 2026-11-01, 1 clips" }).querySelectorAll("li")).toHaveLength(1);
     });
@@ -480,7 +480,7 @@ describe("MediaShelf", () => {
       const slider = getByRole("slider", { name: "Clip size" });
       expect((container.querySelector("[data-slot=media-shelf-sized]") as HTMLElement).style.getPropertyValue("--maipai-card-size")).toBe("300px");
       expect(getByRole("list", { name: "My clips" }).className).toContain("var(--maipai-card-size");
-      expect(getByRole("list", { name: "My clips" }).className).toContain("grid-cols-2");
+      expect(getByRole("list", { name: "My clips" }).className).toContain("auto-fill");
       slider.focus();
       fireEvent.keyDown(slider, { key: "ArrowRight" });
       expect(onChange).toHaveBeenCalledWith(320);

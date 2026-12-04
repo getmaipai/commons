@@ -592,7 +592,7 @@ function SortSelect({ control, state }: { control: ChoiceControl; state: Row }) 
   const chosen = typeof state[control.state] === "string" ? (state[control.state] as string) : control.options[0]!.value;
   return (
     <Select value={chosen} onValueChange={(value) => writer?.merge({ [control.state]: value })}>
-      <SelectTrigger aria-label={control.label} data-slot="shelf-sort" className="w-auto min-w-36">
+      <SelectTrigger aria-label={control.label} data-slot="shelf-sort" className="w-auto min-w-0 border-0 bg-transparent px-2 h-[var(--ctl)] text-sm">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -1507,6 +1507,7 @@ function badgeDot(value: unknown): ReactNode {
 /** PARITY-01: the sort select and filter chips sit outside the shelf's loading and empty states, so a filter that
  * matches nothing can still be changed back. */
 function MediaShelfNodeView({ node, state }: { node: MediaShelfNode; state: Row }) {
+  if (node.toolbar === "inline") return <MediaShelfBody node={node} state={state} />;
   if (!node.sort && !node.chips) return <MediaShelfBody node={node} state={state} />;
   return (
     <div className="flex min-w-0 flex-col gap-3" data-slot="shelf-with-controls">
@@ -1580,7 +1581,7 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
         const rest = pinned.length > 0 ? rows.filter((row) => !pinned.includes(row)) : rows;
         const shelf = (items: Row[], pinnedRow: boolean) => (
           <div className="flex min-w-0 flex-col gap-2">
-          {node.batch && !pinnedRow ? (selectMode ? <BatchBar count={selected.size} onExit={exitSelectMode}>{node.batch.actions.map((batchAction, i) => <Button key={i} variant={batchAction.variant === "destructive" ? "destructive" : "secondary"} disabled={batchAction.scope === "selected" && selected.size === 0} onClick={() => { const chosen = batchAction.scope === "all" ? items : items.filter((row) => selected.has(keyOf(row))); dispatch(batchAction.action, chosen, batchAction.scope === "all" ? undefined : exitSelectMode); }}>{batchAction.label}</Button>)}</BatchBar> : <SelectModeToggle label={node.batch.select_label ?? i18n._({ id: "ui.Select", message: "Select" })} onClick={() => setSelectMode(true)} />) : null}
+          {node.batch && !pinnedRow && !(node.toolbar === "inline" && node.layout === "grid") ? (selectMode ? <BatchBar count={selected.size} onExit={exitSelectMode}>{node.batch.actions.map((batchAction, i) => <Button key={i} variant={batchAction.variant === "destructive" ? "destructive" : "secondary"} disabled={batchAction.scope === "selected" && selected.size === 0} onClick={() => { const chosen = batchAction.scope === "all" ? items : items.filter((row) => selected.has(keyOf(row))); dispatch(batchAction.action, chosen, batchAction.scope === "all" ? undefined : exitSelectMode); }}>{batchAction.label}</Button>)}</BatchBar> : <SelectModeToggle label={node.batch.select_label ?? i18n._({ id: "ui.Select", message: "Select" })} onClick={() => setSelectMode(true)} />) : null}
           <MediaShelf
             items={items}
             getKey={keyOf}
@@ -1588,6 +1589,14 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
               ? { getKey: (row) => groupKeys.get(row) ?? "undated", label: (key, count) => i18n._({ id: "ui.{day}, {count} {noun}", message: "{day}, {count} {noun}", values: { day: key === "undated" ? i18n._({ id: "ui.Earlier", message: "Earlier" }) : dayHeading(key), count, noun: count === 1 ? noun.one : noun.other } }) }
               : undefined}
             sizeControl={node.size_control && !pinnedRow ? { size: tileSize, onChange: setTileSize } : undefined}
+            toolbar={node.toolbar}
+            selectLabel={node.batch?.select_label}
+            selectOnClick={node.batch && !pinnedRow && node.layout === "grid" ? () => setSelectMode(true) : undefined}
+            batchBar={node.batch && selectMode && !pinnedRow && node.layout === "grid" ? <><span className="text-sm text-muted-foreground">{i18n._({ id: "ui.{count} selected", message: "{count} selected", values: { count: selected.size } })}</span><Button variant="ghost" onClick={() => setSelected(new Set(items.map(keyOf)))}>{i18n._({ id: "ui.Select all", message: "Select all" })}</Button><Button variant="ghost" onClick={exitSelectMode}>{i18n._({ id: "ui.Cancel", message: "Cancel" })}</Button>{node.batch.actions.map((batchAction, i) => <Button key={i} variant={batchAction.variant === "destructive" ? "destructive" : "secondary"} disabled={batchAction.scope === "selected" && selected.size === 0} onClick={() => { const chosen = batchAction.scope === "all" ? items : items.filter((row) => selected.has(keyOf(row))); dispatch(batchAction.action, chosen, batchAction.scope === "all" ? undefined : exitSelectMode); }}>{batchAction.label}</Button>)}</> : undefined}
+            filterControls={node.chips && !pinnedRow ? <ChoiceChips control={node.chips} state={state} slot="shelf-chips" /> : undefined}
+            sortControl={node.sort && !pinnedRow ? <SortSelect control={node.sort} state={state} /> : undefined}
+            trailingAction={node.trailing_action && !pinnedRow ? { label: node.trailing_action.label, icon: node.trailing_action.icon, onSelect: () => dispatch(node.trailing_action!.action) } : undefined}
+            trailingActionMax={node.trailing_action_max}
             favorite={node.favorite
               ? {
                   isOn: favoriteOn,

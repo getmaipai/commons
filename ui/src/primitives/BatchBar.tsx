@@ -1,6 +1,7 @@
 import { i18n } from "@/kit/i18n"
 import type { ReactNode } from "react";
 import { Button } from "@/kit/ui/button";
+import { getIcon } from "@/kit/icons";
 
 interface BatchBarProps {
   count: number;
@@ -46,16 +47,20 @@ export function BatchBar({ count, onExit, children }: BatchBarProps) {
 interface SelectModeToggleProps {
   label: string;
   onClick: () => void;
+  icon?: boolean;
 }
 
 /** The button that enters select mode. Its own component only so every
  * list's entry point looks and behaves the same way. */
-export function SelectModeToggle({ label, onClick }: SelectModeToggleProps) {
+export const SelectModeCheck = getIcon("check");
+
+export function SelectModeToggle({ label, onClick, icon = false }: SelectModeToggleProps) {
   return (
     // `self-start`: same fix, same reason as BatchBar's own root above -
     // a bare Button with no row of its own is the shape most exposed to
     // a flex-column caller's default stretch.
-    <Button variant="ghost" onClick={onClick} className="self-start">
+    <Button variant="ghost" onClick={onClick} className={icon ? "self-start h-[var(--ctl)] min-h-[var(--ctl)]" : "self-start"}>
+      {icon ? <SelectModeCheck aria-hidden className="size-4" /> : null}
       {label}
     </Button>
   );
