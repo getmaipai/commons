@@ -1833,7 +1833,6 @@ msgstr "Bebé"
 #: src/elements/track-studio.tsx:618
 #: src/primitives/ArticleView.tsx:468
 #: src/primitives/DetailPane.tsx:31
-#: src/primitives/Tour.tsx:45
 #: src/primitives/Wizard.tsx:344
 #: src/stack/StackBrowserPage.tsx:438
 #, needs-review
@@ -3504,6 +3503,7 @@ msgstr ""
 #: src/elements/share-dialog.tsx:130
 #: src/primitives/BatchBar.tsx:40
 #: src/primitives/reorder.tsx:155
+#: src/primitives/Tour.tsx:50
 #: src/stack/StackAddModel.tsx:47
 #: src/stack/StackFreeSpace.tsx:108
 #: src/stack/StackMoveDialog.tsx:57
@@ -4261,12 +4261,6 @@ msgstr "Filtrar historias"
 #, needs-review
 msgid "ui.Find in conversation"
 msgstr "Buscar en la conversación"
-
-#. js-lingui-explicit-id
-#: src/primitives/Tour.tsx:46
-#, needs-review
-msgid "ui.Finish"
-msgstr "Terminar"
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:927
@@ -6474,7 +6468,7 @@ msgstr "siguiente"
 #: src/elements/question-flow.tsx:47
 #: src/elements/thread.aui.tsx:1721
 #: src/primitives/Player.tsx:190
-#: src/primitives/Tour.tsx:46
+#: src/primitives/Tour.tsx:50
 #, needs-review
 msgid "ui.Next"
 msgstr "Siguiente"
@@ -9998,7 +9992,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/primitives/PlayerSkipRangesShowcase.tsx:14
-#: src/primitives/Tour.tsx:43
+#: src/primitives/Tour.tsx:47
 #: src/primitives/Wizard.tsx:350
 #: src/schema/NodeRenderer.tsx:2171
 #, needs-review
@@ -10336,7 +10330,7 @@ msgid "ui.steady"
 msgstr "estable"
 
 #. js-lingui-explicit-id
-#: src/primitives/Tour.tsx:28
+#: src/primitives/Tour.tsx:34
 #: src/primitives/Wizard.tsx:114
 #, needs-review
 msgid "ui.Step {current} of {total}"
@@ -11690,6 +11684,11 @@ msgstr ""
 #, needs-review
 msgid "ui.try instead"
 msgstr "prueba esto"
+
+#. js-lingui-explicit-id
+#: src/primitives/Tour.tsx:49
+msgid "ui.Try it"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackActivityPage.tsx:45

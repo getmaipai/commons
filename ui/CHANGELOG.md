@@ -1,3 +1,7 @@
+## [ui-v0.5.894] - 2026-12-03
+
+- VC8: Tour cards now show step pips, optional looping examples and a Try it action; switches add a comfortable large size.
+
 ## [ui-v0.5.893] - 2026-12-03
 
 - VC4: Added context menus and platform-aware shortcut keys for pointer, keyboard and touch interactions.

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, mock, test } from "bun:test";
-import { cleanup, render, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import type { Controls, EventData, Props, TooltipRenderProps } from "react-joyride";
 
 let joyrideProps: Props | undefined;
@@ -101,8 +101,32 @@ describe("Tour", () => {
     const Tooltip = currentTooltip();
     const view = render(<Tooltip {...tooltipProps({ index: 1, size: 2, isLastStep: false })} />);
     const dialog = view.getByRole("alertdialog", { name: "Welcome" });
-    expect(dialog).toHaveTextContent("Step 2 of 2");
+    expect(dialog).toHaveTextContent("Welcome");
+    expect(view.getByRole("group", { name: "Step 2 of 2" }).children).toHaveLength(2);
+    expect(view.getByRole("group", { name: "Step 2 of 2" }).children[1]).toHaveAttribute("aria-current", "step");
     expect(dialog).toHaveTextContent("Here is the first stop.");
+  });
+
+  test("renders looping media with poster and invokes its action", () => {
+    const onAction = mock(() => {});
+    render(<Tour steps={[{ ...STEP, media: { src: "/demo.mp4", poster: "/demo.jpg", alt: "Example" }, actionLabel: "Try it", onAction }]} />);
+    const Tooltip = currentTooltip();
+    const view = render(<Tooltip {...tooltipProps({ step: { ...STEP, content: STEP.body, media: { src: "/demo.mp4", poster: "/demo.jpg", alt: "Example" }, actionLabel: "Try it", onAction } as never })} />);
+    const video = view.container.querySelector("video");
+    expect(video).toHaveAttribute("muted");
+    expect(video).toHaveAttribute("loop");
+    expect(video).toHaveAttribute("playsinline");
+    fireEvent.click(view.getByRole("button", { name: "Try it" }));
+    expect(onAction).toHaveBeenCalledTimes(1);
+  });
+
+  test("uses the poster instead of video for reduced motion", () => {
+    window.matchMedia = (query) => makeMediaQueryList(query, query === "(prefers-reduced-motion: reduce)");
+    render(<Tour steps={[{ ...STEP, media: { src: "/demo.mp4", poster: "/demo.jpg", alt: "Example" } }]} />);
+    const Tooltip = currentTooltip();
+    const view = render(<Tooltip {...tooltipProps({ step: ({  ...STEP, content: STEP.body, media: { src: "/demo.mp4", poster: "/demo.jpg", alt: "Example" } as never } as never) })} />);
+    expect(view.container.querySelector("video")).toBeNull();
+    expect(view.getByRole("img", { name: "Example" })).toHaveAttribute("src", "/demo.jpg");
   });
 
   test("reduced motion turns off Joyride and scroll animation options", () => {
@@ -118,7 +142,7 @@ describe("Tour", () => {
     window.innerWidth = 639;
     render(<Tour steps={[STEP, { ...STEP, target: "#second", placement: "top" }]} />);
     expect(currentJoyrideProps().steps.map((step) => step.placement)).toEqual(["bottom", "bottom"]);
-    expect(currentJoyrideProps().options?.width).toBe("calc(100vw - 2rem)");
+    expect(currentJoyrideProps().options?.width).toBe("calc(100vw - 24px)");
   });
 
   test("skips a missing target after one second and reports its step index", () => {

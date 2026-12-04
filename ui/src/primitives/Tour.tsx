@@ -2,7 +2,6 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Joyride, type EventData, type TooltipRenderProps, type Step } from "react-joyride";
 import { Button } from "@/kit/ui/button";
 import { Card } from "@/kit/primitives/Card";
-import { Progress } from "@/kit/primitives/Progress";
 import { i18n } from "@/kit/i18n";
 
 export interface TourStep {
@@ -10,6 +9,9 @@ export interface TourStep {
   title: string;
   body: string;
   placement?: Step["placement"];
+  media?: { src: string; poster: string; alt: string };
+  actionLabel?: string;
+  onAction?: () => void;
 }
 
 export interface TourProps {
@@ -25,25 +27,28 @@ function TourTooltip(props: TooltipRenderProps) {
   useEffect(() => bubbleRef.current?.focus({ preventScroll: true }), []);
   const title = String(props.step.title ?? "");
   const body = String(props.step.content ?? "");
+  const stepExtras = props.step as typeof props.step & TourStep;
+  const media = stepExtras.media;
+  const actionLabel = stepExtras.actionLabel;
+  const onAction = stepExtras.onAction;
   const count = i18n._({ id: "ui.Step {current} of {total}", message: "Step {current} of {total}", values: { current: props.index + 1, total: props.size } });
-
+  const reducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   return (
-    <Card
-      label={title}
-      className="flex w-full flex-col gap-4 p-4"
-    >
-      <div ref={bubbleRef} {...props.tooltipProps} aria-labelledby={titleId} tabIndex={-1} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
-          <h2 id={titleId} className="text-lg font-semibold">{title}</h2>
-          <p className="text-base text-muted-foreground">{body}</p>
-          <span className="text-sm text-muted-foreground">{count}</span>
-          <Progress mode="determinate" value={((props.index + 1) / props.size) * 100} label={count} />
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Button variant="ghost" {...props.skipProps}>{i18n._({ id: "ui.Skip", message: "Skip" })}</Button>
-          <div className="flex gap-2">
-            {props.index > 0 ? <Button variant="outline" {...props.backProps}>{i18n._({ id: "ui.Back", message: "Back" })}</Button> : null}
-            <Button {...props.primaryProps}>{props.isLastStep ? i18n._({ id: "ui.Finish", message: "Finish" }) : i18n._({ id: "ui.Next", message: "Next" })}</Button>
+    <Card label={title} className={`flex w-[calc(100vw-24px)] flex-col gap-3 rounded-[var(--radius-dock)] p-3 sm:w-[328px] ${media ? "min-[640px]:w-[464px] min-[640px]:flex-row" : ""}`}>
+      <div ref={bubbleRef} {...props.tooltipProps} aria-labelledby={titleId} tabIndex={-1} className="flex min-w-0 flex-1 flex-col gap-3">
+        {media ? reducedMotion ? <img src={media.poster} alt={media.alt} className="aspect-video w-full rounded-lg border border-border object-cover min-[640px]:w-[192px]" /> : <video aria-label={media.alt} src={media.src} poster={media.poster} muted loop playsInline autoPlay className="aspect-video w-full rounded-lg border border-border object-cover min-[640px]:w-[192px]" /> : null}
+        <div className="flex flex-1 flex-col gap-2">
+          <h2 id={titleId} className="text-base font-semibold leading-6">{title}</h2>
+          <p className="text-[13px] leading-5 text-muted-foreground">{body}</p>
+          <div role="group" aria-label={count} className="mt-auto flex items-center gap-1.5 pt-2">
+            {Array.from({ length: props.size }, (_, index) => <span key={index} aria-current={index === props.index ? "step" : undefined} className={`h-1.5 rounded-[4px] bg-primary transition-[width] duration-200 ${index === props.index ? "w-4" : "w-1.5 opacity-40"}`} />)}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 [&_button]:h-8 [&_button]:rounded-xl max-[639px]:[&_button]:h-11">
+            <Button variant="ghost" {...props.skipProps}>{i18n._({ id: "ui.Skip", message: "Skip" })}</Button>
+            <div className="flex gap-2">
+              {actionLabel && onAction ? <Button variant="secondary" onClick={onAction}>{i18n._({ id: "ui.Try it", message: "Try it" })}</Button> : null}
+              <Button {...props.primaryProps}>{props.isLastStep ? i18n._({ id: "ui.Done", message: "Done" }) : i18n._({ id: "ui.Next", message: "Next" })}</Button>
+            </div>
           </div>
         </div>
       </div>
@@ -88,6 +93,9 @@ export function Tour({ steps, onFinish, onSkip, onTargetMissing }: TourProps) {
       target: step.target ?? "body",
       title: step.title,
       content: step.body,
+      media: step.media,
+      actionLabel: step.actionLabel,
+      onAction: step.onAction,
       placement: centered ? "center" : phone ? "bottom" : step.placement ?? "bottom",
       hideOverlay: centered,
       targetWaitTimeout: 1000,
@@ -120,7 +128,7 @@ export function Tour({ steps, onFinish, onSkip, onTargetMissing }: TourProps) {
         targetWaitTimeout: 1000,
         dismissKeyAction: "close",
         scrollDuration: reducedMotion ? 0 : 300,
-        width: phone ? "calc(100vw - 2rem)" : 380,
+        width: phone ? "calc(100vw - 24px)" : 464,
       }}
       floatingOptions={{ hideArrow: true, shiftOptions: { padding: 16, crossAxis: true }, flipOptions: { padding: 16 } }}
       styles={{
