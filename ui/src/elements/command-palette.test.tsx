@@ -262,3 +262,26 @@ test("the default variant has no Top hit and no key hints", () => {
   expect(view.queryByRole("group", { name: "Top hit" })).toBeNull();
   expect(document.querySelector('[data-slot="command-palette-hints"]')).toBeNull();
 });
+
+test("disabled commands cannot run, announce their reason, and show the footer reason; enabled rows show about", () => {
+  const onRun = mock((_id: string) => {});
+  const view = render(<CommandPaletteDialog open onOpenChange={() => {}} title="Search" variant="spotlight" prefiltered commands={[{ id: "off", label: "Unavailable", group: "A", keys: [], disabledReason: "Save first to export." }, { id: "on", label: "Available", group: "A", keys: [], about: "Open the current project." }]} query="" activeId="off" onRun={onRun} />);
+  expect(view.getByRole("option", { name: /Unavailable/ }).getAttribute("aria-disabled")).toBe("true");
+  expect(view.getByRole("status").textContent).toBe("Save first to export.");
+  expect(view.getByRole("status").textContent).toBe("Save first to export.");
+  expect(view.getAllByText("Save first to export.")[0]?.getAttribute("title")).toBe("Save first to export.");
+  fireEvent.keyDown(view.getByRole("combobox"), { key: "Enter" });
+  fireEvent.click(view.getByRole("option", { name: /Unavailable/ }));
+  expect(onRun).not.toHaveBeenCalled();
+  view.rerender(<CommandPaletteDialog open onOpenChange={() => {}} title="Search" variant="spotlight" prefiltered commands={[{ id: "on", label: "Available", group: "A", keys: [], about: "Open the current project." }]} query="" activeId="on" onRun={onRun} />);
+  expect(view.getByText("Open the current project.")).toBeTruthy();
+});
+
+test("Tab cycles palette tabs in either direction", () => {
+  const onTabChange = mock((_id: string) => {});
+  const view = render(<CommandPaletteDialog open onOpenChange={() => {}} title="Tabs" commands={commands} query="" activeId="new-chat" tabs={[{ id: "one", label: "One" }, { id: "two", label: "Two" }, { id: "three", label: "Three" }]} activeTab="one" onTabChange={onTabChange} />);
+  fireEvent.keyDown(view.getByRole("combobox"), { key: "Tab" });
+  expect(onTabChange).toHaveBeenLastCalledWith("two");
+  fireEvent.keyDown(view.getByRole("combobox"), { key: "Tab", shiftKey: true });
+  expect(onTabChange).toHaveBeenLastCalledWith("three");
+});

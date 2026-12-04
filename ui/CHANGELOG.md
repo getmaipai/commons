@@ -1,3 +1,7 @@
+## [ui-v0.5.901] - 2026-12-04
+
+- VC7: Add disabled command explanations and about footers to the palette, plus a searchable, tabbed shortcut sheet.
+
 ## [ui-v0.5.900] - 2026-12-04
 
 - UC3: Add an inline media shelf toolbar, fill grid rows, polish selected tiles and offer an optional trailing action tile.

@@ -932,7 +932,7 @@ msgid "ui.A name, like home-accounts"
 msgstr "A name, like home-accounts"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:111
+#: src/elements/KitGalleryShowcase.tsx:115
 msgid "ui.A new picture is ready"
 msgstr "A new picture is ready"
 
@@ -942,7 +942,7 @@ msgid "ui.A number of words to aim for."
 msgstr "A number of words to aim for."
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:98
+#: src/elements/KitGalleryShowcase.tsx:102
 msgid "ui.A quiet garden"
 msgstr "A quiet garden"
 
@@ -1360,6 +1360,7 @@ msgstr "Alerts"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:131
+#: src/elements/KitGalleryShowcase.tsx:118
 msgid "ui.All"
 msgstr "All"
 
@@ -2332,6 +2333,11 @@ msgid "ui.Close compare"
 msgstr "Close compare"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Close dialog"
+msgstr "Close dialog"
+
+#. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1050
 msgid "ui.Close editor"
 msgstr "Close editor"
@@ -2377,7 +2383,7 @@ msgid "ui.Closing..."
 msgstr "Closing..."
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:111
+#: src/elements/KitGalleryShowcase.tsx:115
 msgid "ui.Clover update is ready"
 msgstr "Clover update is ready"
 
@@ -2427,7 +2433,13 @@ msgid "ui.Command Palette"
 msgstr "Command Palette"
 
 #. js-lingui-explicit-id
-#: src/elements/command-palette.tsx:395
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Command palette and shortcut sheet"
+msgstr "Command palette and shortcut sheet"
+
+#. js-lingui-explicit-id
+#: src/elements/command-palette.tsx:409
+#: src/elements/KitGalleryShowcase.tsx:118
 msgid "ui.Commands"
 msgstr "Commands"
 
@@ -2580,7 +2592,7 @@ msgid "ui.Context"
 msgstr "Context"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:113
+#: src/elements/KitGalleryShowcase.tsx:117
 msgid "ui.Context menu and shortcut keys"
 msgstr "Context menu and shortcut keys"
 
@@ -2825,6 +2837,11 @@ msgstr "Cover art for {title}"
 #: src/elements/thread-list.aui.tsx:197
 msgid "ui.Create"
 msgstr "Create"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Create a project"
+msgstr "Create a project"
 
 #. js-lingui-explicit-id
 #: src/stack/StackHealthPage.tsx:20
@@ -3194,7 +3211,7 @@ msgstr "done"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:34
-#: src/elements/KitGalleryShowcase.tsx:111
+#: src/elements/KitGalleryShowcase.tsx:115
 #: src/elements/prompt-bar.tsx:992
 #: src/elements/proposal-card.tsx:76
 #: src/elements/share-dialog.tsx:130
@@ -3490,6 +3507,11 @@ msgid "ui.editing"
 msgstr "editing"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Editing"
+msgstr "Editing"
+
+#. js-lingui-explicit-id
 #: src/elements/track-studio-edit.ts:64
 msgid "ui.eight"
 msgstr "eight"
@@ -3622,7 +3644,7 @@ msgid "ui.Error:"
 msgstr "Error:"
 
 #. js-lingui-explicit-id
-#: src/elements/command-palette.tsx:364
+#: src/elements/command-palette.tsx:378
 msgid "ui.esc"
 msgstr "esc"
 
@@ -3665,7 +3687,7 @@ msgid "ui.example.com or *.example.com"
 msgstr "example.com or *.example.com"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:63
+#: src/elements/KitGalleryShowcase.tsx:65
 msgid "ui.Existing kit parts and their current states."
 msgstr "Existing kit parts and their current states."
 
@@ -3716,9 +3738,19 @@ msgid "ui.Export for editing"
 msgstr "Export for editing"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Export is available after you save the project."
+msgstr "Export is available after you save the project."
+
+#. js-lingui-explicit-id
 #: src/elements/ContextMenuShowcase.tsx:11
 msgid "ui.Export pictures"
 msgstr "Export pictures"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Export project"
+msgstr "Export project"
 
 #. js-lingui-explicit-id
 #: src/stack/StackHardwarePage.tsx:158
@@ -3966,7 +3998,7 @@ msgid "ui.Flip vertical"
 msgstr "Flip vertical"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:111
+#: src/elements/KitGalleryShowcase.tsx:115
 msgid "ui.Floating task card"
 msgstr "Floating task card"
 
@@ -4060,6 +4092,7 @@ msgid "ui.Gamepad"
 msgstr "Gamepad"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
 #: src/settings/SettingsShellShowcase.tsx:20
 #: src/settings/SettingsShellShowcase.tsx:47
 msgid "ui.General"
@@ -4710,6 +4743,11 @@ msgid "ui.Key points"
 msgstr "Key points"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Keyboard shortcuts"
+msgstr "Keyboard shortcuts"
+
+#. js-lingui-explicit-id
 #: src/stack/StackNotificationsPage.tsx:73
 msgid "ui.Kind of channel"
 msgstr "Kind of channel"
@@ -5233,8 +5271,8 @@ msgid "ui.Making {percent}%"
 msgstr "Making {percent}%"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:111
-#: src/elements/KitGalleryShowcase.tsx:111
+#: src/elements/KitGalleryShowcase.tsx:115
+#: src/elements/KitGalleryShowcase.tsx:115
 msgid "ui.Making a garden picture"
 msgstr "Making a garden picture"
 
@@ -5245,7 +5283,7 @@ msgid "ui.Making a new reading"
 msgstr "Making a new reading"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:111
+#: src/elements/KitGalleryShowcase.tsx:115
 msgid "ui.Making a song"
 msgstr "Making a song"
 
@@ -5652,6 +5690,11 @@ msgid "ui.Move {title} up"
 msgstr "Move {title} up"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Move between results"
+msgstr "Move between results"
+
+#. js-lingui-explicit-id
 #: src/settings/LocationField.tsx:303
 msgid "ui.Move down"
 msgstr "Move down"
@@ -5783,6 +5826,11 @@ msgid "ui.Narrow host (scrolls sideways, readouts stay on one line)"
 msgstr "Narrow host (scrolls sideways, readouts stay on one line)"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Navigation"
+msgstr "Navigation"
+
+#. js-lingui-explicit-id
 #: src/stack/StackActivityPage.tsx:139
 #: src/stack/stackWords.ts:44
 msgid "ui.Needs a look"
@@ -5839,7 +5887,7 @@ msgid "ui.Neutral"
 msgstr "Neutral"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:111
+#: src/elements/KitGalleryShowcase.tsx:115
 msgid "ui.Neutral done"
 msgstr "Neutral done"
 
@@ -5888,6 +5936,7 @@ msgid "ui.New password"
 msgstr "New password"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
 #: src/elements/thread-list.aui.tsx:181
 msgid "ui.New project"
 msgstr "New project"
@@ -6007,7 +6056,7 @@ msgid "ui.No clip."
 msgstr "No clip."
 
 #. js-lingui-explicit-id
-#: src/elements/command-palette.tsx:424
+#: src/elements/command-palette.tsx:438
 msgid "ui.No command matches “{query}”"
 msgstr "No command matches “{query}”"
 
@@ -6461,6 +6510,11 @@ msgid "ui.Nothing matches"
 msgstr "Nothing matches"
 
 #. js-lingui-explicit-id
+#: src/elements/shortcut-sheet.tsx:56
+msgid "ui.Nothing matches. Try fewer words."
+msgstr "Nothing matches. Try fewer words."
+
+#. js-lingui-explicit-id
 #: src/stack/StackHealthPage.tsx:34
 msgid "ui.Nothing needs you"
 msgstr "Nothing needs you"
@@ -6758,6 +6812,11 @@ msgid "ui.Open original"
 msgstr "Open original"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Open palette preview"
+msgstr "Open palette preview"
+
+#. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:112
 msgid "ui.Open profile menu for {who}"
 msgstr "Open profile menu for {who}"
@@ -6766,6 +6825,21 @@ msgstr "Open profile menu for {who}"
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:112
 msgid "ui.Open profile menu for {who} ({reasons})"
 msgstr "Open profile menu for {who} ({reasons})"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Open search"
+msgstr "Open search"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Open selected result"
+msgstr "Open selected result"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Open shortcut sheet"
+msgstr "Open shortcut sheet"
 
 #. js-lingui-explicit-id
 #: src/elements/launcher-bubble.tsx:182
@@ -7382,8 +7456,8 @@ msgid "ui.Preferred"
 msgstr "Preferred"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:111
-#: src/elements/KitGalleryShowcase.tsx:111
+#: src/elements/KitGalleryShowcase.tsx:115
+#: src/elements/KitGalleryShowcase.tsx:115
 msgid "ui.Preparing a video"
 msgstr "Preparing a video"
 
@@ -7427,7 +7501,7 @@ msgid "ui.Preview"
 msgstr "Preview"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:115
+#: src/elements/KitGalleryShowcase.tsx:120
 msgid "ui.Preview largest text"
 msgstr "Preview largest text"
 
@@ -7513,6 +7587,11 @@ msgid "ui.Progress"
 msgstr "Progress"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Project"
+msgstr "Project"
+
+#. js-lingui-explicit-id
 #: src/elements/project-settings.tsx:64
 #: src/elements/thread-list.aui.tsx:182
 msgid "ui.Project name"
@@ -7540,6 +7619,10 @@ msgid "ui.Project-only"
 msgstr "Project-only"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+#: src/elements/KitGalleryShowcase.tsx:118
+#: src/elements/KitGalleryShowcase.tsx:118
+#: src/elements/KitGalleryShowcase.tsx:118
 #: src/elements/thread-list.aui.tsx:180
 msgid "ui.Projects"
 msgstr "Projects"
@@ -7731,6 +7814,7 @@ msgstr "Red"
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1042
+#: src/elements/KitGalleryShowcase.tsx:118
 #: src/elements/track-studio.tsx:632
 #: src/elements/track-studio.tsx:680
 msgid "ui.Redo"
@@ -8158,12 +8242,12 @@ msgid "ui.Restore {style}"
 msgstr "Restore {style}"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:115
+#: src/elements/KitGalleryShowcase.tsx:120
 msgid "ui.Restore default text"
 msgstr "Restore default text"
 
 #. js-lingui-explicit-id
-#: src/elements/command-palette.tsx:369
+#: src/elements/command-palette.tsx:383
 msgid "ui.Result type"
 msgstr "Result type"
 
@@ -8239,7 +8323,7 @@ msgid "ui.Right-click or long-press this collection"
 msgstr "Right-click or long-press this collection"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:113
+#: src/elements/KitGalleryShowcase.tsx:117
 msgid "ui.Right-click, Shift+F10, Menu key, or long-press"
 msgstr "Right-click, Shift+F10, Menu key, or long-press"
 
@@ -8316,7 +8400,7 @@ msgstr "Run on external GPU"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:65
-#: src/elements/KitGalleryShowcase.tsx:111
+#: src/elements/KitGalleryShowcase.tsx:115
 msgid "ui.Run status"
 msgstr "Run status"
 
@@ -8464,7 +8548,7 @@ msgid "ui.Saved sign-in (optional)"
 msgstr "Saved sign-in (optional)"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:111
+#: src/elements/KitGalleryShowcase.tsx:115
 msgid "ui.Saved to the garden."
 msgstr "Saved to the garden."
 
@@ -8540,6 +8624,7 @@ msgstr "Scroll to bottom"
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:254
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:298
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:300
+#: src/elements/shortcut-sheet.tsx:44
 #: src/elements/weather-forecast-page.tsx:256
 #: src/schema/NodeRenderer.tsx:705
 #: src/settings/groupSettings.ts:44
@@ -8623,6 +8708,11 @@ msgstr "Search or type an address"
 #: src/stack/StackModelsPage.tsx:114
 msgid "ui.Search results"
 msgstr "Search results"
+
+#. js-lingui-explicit-id
+#: src/elements/shortcut-sheet.tsx:44
+msgid "ui.Search shortcuts"
+msgstr "Search shortcuts"
 
 #. js-lingui-explicit-id
 #: src/primitives/TranscriptPanel.tsx:76
@@ -8970,6 +9060,11 @@ msgstr "Shared, view sharing"
 #: src/elements/ContextMenuShowcase.tsx:13
 msgid "ui.Sharing is available after this collection is saved"
 msgstr "Sharing is available after this collection is saved"
+
+#. js-lingui-explicit-id
+#: src/elements/shortcut-sheet.tsx:47
+msgid "ui.Shortcut categories"
+msgstr "Shortcut categories"
 
 #. js-lingui-explicit-id
 #: src/elements/ContextMenuShowcase.tsx:23
@@ -9372,6 +9467,11 @@ msgstr "Start a chat above. It will be saved in this project."
 #: src/elements/launcher-bubble.tsx:143
 msgid "ui.Start a conversation"
 msgstr "Start a conversation"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Start a new project."
+msgstr "Start a new project."
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-selection-bar.tsx:58
@@ -10514,14 +10614,19 @@ msgid "ui.To"
 msgstr "To"
 
 #. js-lingui-explicit-id
-#: src/elements/command-palette.tsx:434
+#: src/elements/command-palette.tsx:448
 msgid "ui.to move"
 msgstr "to move"
 
 #. js-lingui-explicit-id
-#: src/elements/command-palette.tsx:438
+#: src/elements/command-palette.tsx:452
 msgid "ui.to open"
 msgstr "to open"
+
+#. js-lingui-explicit-id
+#: src/elements/command-palette.tsx:454
+msgid "ui.to scope"
+msgstr "to scope"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-selection-bar.tsx:61
@@ -10633,7 +10738,7 @@ msgid "ui.Tracks. Left and right arrows move the playhead. Space plays."
 msgstr "Tracks. Left and right arrows move the playhead. Space plays."
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:98
+#: src/elements/KitGalleryShowcase.tsx:102
 msgid "ui.TrackStudio timeline geometry"
 msgstr "TrackStudio timeline geometry"
 
@@ -10768,7 +10873,7 @@ msgid "ui.Two readings, you can play and switch"
 msgstr "Two readings, you can play and switch"
 
 #. js-lingui-explicit-id
-#: src/elements/command-palette.tsx:92
+#: src/elements/command-palette.tsx:97
 msgid "ui.Type a command"
 msgstr "Type a command"
 
@@ -10841,6 +10946,7 @@ msgstr "Under a minute left"
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1039
 #: src/elements/image-editor.tsx:1599
+#: src/elements/KitGalleryShowcase.tsx:118
 #: src/elements/prompt-bar.tsx:288
 #: src/elements/track-studio.tsx:631
 #: src/elements/track-studio.tsx:679
@@ -11493,6 +11599,11 @@ msgstr "Wind"
 #: src/elements/weather-forecast-page.tsx:251
 msgid "ui.Wind direction"
 msgstr "Wind direction"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:118
+msgid "ui.Window"
+msgstr "Window"
 
 #. js-lingui-explicit-id
 #: src/elements/clip-compare.tsx:57

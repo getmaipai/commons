@@ -6,7 +6,7 @@ import { cn } from "cn";
 import { mono } from "./surfaces";
 import { pct, progressOf } from "./range";
 
-export const ELEMENT_PLAN = ["ActivityPopover", "TaskFloat", "StatusCard", "Toaster", "TrackStudio"] as const;
+export const ELEMENT_PLAN = ["ActivityPopover", "TaskFloat", "StatusCard", "Toaster", "TrackStudio", "CommandPalette", "ShortcutSheet"] as const;
 
 export function AgentPlan({
   steps,

@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogTitle } from "../ui/dialog";
 import { field, mono } from "./surfaces";
 import { SafeImage } from "../primitives/SafeImage";
 import { i18n } from "@/kit/i18n";
+import { ShortcutKeys } from "./shortcut-keys";
 
 export interface PaletteCommand {
   id: string;
@@ -30,6 +31,10 @@ export interface PaletteCommand {
   thumbnailUrl?: string;
   /** Text of a button-looking affordance shown on the active row; running the row does what it says. */
   actionLabel?: string;
+  /** A short explanation shown when this command cannot run. */
+  disabledReason?: string;
+  /** One-line explanation of what this command does. */
+  about?: string;
 }
 
 export interface PaletteTab {
@@ -153,6 +158,8 @@ export function CommandPalette({
   const ordered = groups.flatMap((group) =>
     matches.filter((command) => command.group === group),
   );
+  const activeCommand = ordered.find((command) => command.id === activeId);
+  const activeTabIndex = tabs?.findIndex((tab) => tab.id === activeTab) ?? -1;
 
   const spotlight = variant === "spotlight";
   // spotlight: the first match in display order becomes a lone top hit; `ordered` keeps it first so ArrowDown moves
@@ -202,7 +209,11 @@ export function CommandPalette({
         return;
       }
       const active = ordered.find((command) => command.id === activeId);
-      if (active && onRun) onRun(active.id);
+      if (active && !active.disabledReason && onRun) onRun(active.id);
+    } else if (event.key === "Tab" && tabs?.length && onTabChange) {
+      event.preventDefault();
+      const start = activeTabIndex < 0 ? (event.shiftKey ? 0 : -1) : activeTabIndex;
+      onTabChange(tabs[(start + (event.shiftKey ? -1 : 1) + tabs.length) % tabs.length]!.id);
     }
   };
 
@@ -224,9 +235,10 @@ export function CommandPalette({
       rich ? "min-h-20 py-3" : "min-h-14",
       command.id === activeId
         ? "bg-accent text-accent-foreground"
-        : onRun
+        : onRun && !command.disabledReason
           ? "hover:bg-foreground/[0.03]"
           : undefined,
+      command.disabledReason && "text-muted-foreground [&_img]:opacity-50 [&_svg]:opacity-50",
     );
     const keys = (
       <span className="flex shrink-0 gap-1">
@@ -258,10 +270,10 @@ export function CommandPalette({
     const content = spotlight ? (
       <>
         <span className={cn("bg-foreground/[0.05] text-muted-foreground flex shrink-0 items-center justify-center overflow-hidden rounded-xl [&_svg]:size-5", isTop ? "size-12" : "size-10")}>
-          {tileImage ? <SafeImage src={tileImage} alt="" className="size-full object-cover" /> : command.icon}
+          {tileImage ? <SafeImage src={tileImage} alt="" className={cn("size-full object-cover", command.disabledReason && "opacity-50")} /> : command.icon}
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className={cn("font-medium", isTop ? "text-base" : "text-sm", rich ? "" : "truncate")}>{highlighted(command.label, command.match)}</span>
+          <span className={cn("font-medium", isTop ? "text-base" : "text-sm", rich ? "" : "truncate", command.disabledReason && "text-muted-foreground")}>{highlighted(command.label, command.match)}</span>
           {details}
         </span>
         {action}
@@ -271,17 +283,17 @@ export function CommandPalette({
     ) : (
       <>
         {command.thumbnailUrl ? (
-          <SafeImage src={command.thumbnailUrl} alt="" className="size-10 shrink-0 rounded-lg object-cover" />
+          <SafeImage src={command.thumbnailUrl} alt="" className={cn("size-10 shrink-0 rounded-lg object-cover", command.disabledReason && "opacity-50")} />
         ) : command.iconUrl ? (
-          <SafeImage src={command.iconUrl} alt="" className="size-8 shrink-0 rounded-lg object-cover" />
+          <SafeImage src={command.iconUrl} alt="" className={cn("size-8 shrink-0 rounded-lg object-cover", command.disabledReason && "opacity-50")} />
         ) : command.icon ? (
-          <span className="bg-foreground/[0.05] text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-lg [&_svg]:size-4">{command.icon}</span>
+          <span className={cn("bg-foreground/[0.05] text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-lg [&_svg]:size-4", command.disabledReason && "opacity-50")}>{command.icon}</span>
         ) : (
           <span aria-hidden className="bg-foreground/[0.05] size-8 shrink-0 rounded-lg" />
         )}
         <span className="flex min-w-0 flex-1 flex-col">
           {command.source ? <span className="text-muted-foreground truncate text-xs">{command.source}</span> : null}
-          <span className={cn("text-sm font-medium", rich ? "" : "truncate")}>{highlighted(command.label, command.match)}</span>
+          <span className={cn("text-sm font-medium", rich ? "" : "truncate", command.disabledReason && "text-muted-foreground")}>{highlighted(command.label, command.match)}</span>
           {details}
         </span>
         {action}
@@ -297,8 +309,10 @@ export function CommandPalette({
         role="option"
         tabIndex={-1}
         aria-selected={command.id === activeId}
+        aria-disabled={command.disabledReason ? true : undefined}
+        title={command.disabledReason || undefined}
         onMouseDown={(event) => event.preventDefault()}
-        onClick={() => onRun(command.id)}
+        onClick={() => { if (!command.disabledReason) onRun(command.id); }}
         className={className}
       >
         {content}
@@ -427,21 +441,23 @@ export function CommandPalette({
       )}
       {spotlight ? (
         <div className="border-foreground/[0.07] text-muted-foreground flex items-center gap-3 border-t px-6 py-3 text-xs">
-          {footer ? <span className="min-w-0 flex-1">{footer}</span> : null}
+          {footer ? <span className="min-w-0 flex-1">{footer}</span> : <span className={cn("min-w-0 flex-1 truncate", activeCommand?.disabledReason && "text-[var(--color-status-warning-ink)]")} title={activeCommand?.disabledReason ?? activeCommand?.about}>{activeCommand?.disabledReason ?? activeCommand?.about}</span>}
           <div data-slot="command-palette-hints" className="max-sm:hidden ml-auto flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <span className={cn(field, mono, "rounded px-1.5 py-0.5")}>{"\u2191\u2193"}</span>
+              <ShortcutKeys keys={["ArrowUp", "/", "ArrowDown"]} />
               {i18n._({ id: "ui.to move", message: "to move" })}
             </span>
             <span className="flex items-center gap-1">
-              <span className={cn(field, mono, "rounded px-1.5 py-0.5")}>{"\u21B5"}</span>
+              <ShortcutKeys keys="Enter" />
               {i18n._({ id: "ui.to open", message: "to open" })}
             </span>
+            {tabs?.length ? <span className="flex items-center gap-1"><ShortcutKeys keys="Tab" />{i18n._({ id: "ui.to scope", message: "to scope" })}</span> : null}
           </div>
         </div>
       ) : footer ? (
         <div className="border-foreground/[0.07] text-muted-foreground border-t px-6 py-3 text-center text-xs">{footer}</div>
       ) : null}
+      <span role="status" aria-live="polite" className="sr-only">{activeCommand?.disabledReason ?? ""}</span>
     </div>
   );
 }
