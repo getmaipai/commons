@@ -28,6 +28,24 @@ class Condition(BaseModel):
     surface: Literal['desktop', 'phone'] | None = None
 
 
+class Media(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    src: constr(pattern=r'^(?:/api/plugins/|[^/])', min_length=1)
+    poster: constr(pattern=r'^(?:/api/plugins/|[^/])', min_length=1)
+    alt: constr(min_length=1)
+
+
+class TryIt(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    label: constr(min_length=1)
+    navigate: constr(pattern=r'^/') | None = None
+    state: dict[str, Any] | None = None
+
+
 class AudienceCopy(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -43,6 +61,8 @@ class Step(BaseModel):
     id: constr(min_length=1) | None = None
     target: constr(min_length=1) | None = None
     hero_slide: constr(min_length=1) | None = None
+    media: Media | None = None
+    try_it: TryIt | None = None
     title: constr(pattern=r'^[^—]*$', min_length=1, max_length=40) | None = None
     body: constr(pattern=r'^[^—]*$', min_length=1, max_length=140) | None = None
     title_by_audience: AudienceCopy | None = None
