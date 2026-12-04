@@ -44,7 +44,7 @@ describe("ActionBar", () => {
   test("the sticky bar's foot offset comes from the one value the shell's bottom bar publishes", async () => {
     const { readFileSync } = await import("node:fs");
     const css = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
-    expect(css).toContain('[data-slot="action-bar"][data-sticky] { bottom: max(var(--phone-nav-offset, 0px), env(safe-area-inset-bottom, 0px)); }');
+    expect(css).toContain('[data-slot="action-bar"][data-sticky] { bottom: var(--phone-nav-offset, 0px); }');
     expect(css).not.toMatch(/\[data-slot="action-bar"\]\[data-sticky\] \{ bottom: calc\(5rem/);
   });
 });

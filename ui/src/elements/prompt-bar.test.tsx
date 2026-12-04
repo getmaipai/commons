@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { PromptBar, type PromptBarChip } from "./prompt-bar";
+import { SplitViewLayoutContext } from "../primitives/SplitView";
 
 afterEach(cleanup);
 
@@ -96,6 +97,12 @@ describe("PromptBar", () => {
     expect(composer.contains(view.getByRole("combobox", { name: "Shape" }))).toBe(true);
     expect(composer.contains(view.getByRole("radio", { name: "Boost" }))).toBe(true);
     expect(composer.contains(view.getByRole("button", { name: "Make" }))).toBe(true);
+  });
+
+  test("dock reserves the shared phone nav offset and sits above the nav", () => {
+    const { container } = render(<SplitViewLayoutContext.Provider value="stacked"><PromptBar placement="panel" label="Describe" value="a fox" onValueChange={() => {}} onSubmit={() => {}} /></SplitViewLayoutContext.Provider>);
+    expect(container.querySelector('[data-slot="prompt-bar-dock-spacer"]')?.className).toContain("h-[calc(7rem+var(--phone-nav-offset,0px))]");
+    expect(container.querySelector('[data-mode="dock"]')?.className).toContain("bottom-[var(--phone-nav-offset,0px)]");
   });
 
   test("chat layout follows the compact Chat composer with one expanding field and one toolbar", () => {

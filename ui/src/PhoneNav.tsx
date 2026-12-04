@@ -102,10 +102,11 @@ export function PhoneNav({
       <nav
         data-slot="phone-nav"
         data-floating={floating ? "" : undefined}
+        data-glass={surface === "glass" ? "" : undefined}
         aria-label={label}
         style={floating ? { "--phone-nav-height": inset === "pro" ? "68px" : "5rem" } as CSSProperties : undefined}
         className={floating
-          ? cn("fixed z-30 flex rounded-full sm:hidden", inset === "pro" ? "inset-x-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] h-[68px] p-1" : "inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] max-h-16 p-1", surface === "glass" ? "bg-[var(--surface-glass)] backdrop-blur-[var(--glass-blur)] shadow-[var(--shadow-glass)] ring-1 ring-inset ring-[var(--hairline)]" : "bg-card shadow-lg")
+          ? cn("fixed z-30 flex rounded-full sm:hidden", inset === "pro" ? "inset-x-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] h-[68px] p-1" : "inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] max-h-16 p-1", "bg-[var(--surface-1)] border-t border-[var(--elevation-hairline)] shadow-[var(--elevation-2)]", surface === "glass" && "data-[glass]:bg-[var(--surface-glass)] data-[glass]:backdrop-blur-[var(--glass-blur)]")
           : cn("fixed inset-x-0 bottom-0 z-30 flex border-t border-border bg-background pb-[env(safe-area-inset-bottom)] sm:hidden", variant === "docked" && "px-2")}
       >
         {leading ? (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Loader2Icon } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "../ui/button";
@@ -37,19 +37,52 @@ export interface ActionBarProps {
 export function ActionBar({ primary, secondary, estimate, reason, note, sticky = true, label = i18n._({ id: "ui.Actions", message: "Actions" }), className }: ActionBarProps) {
   const lineId = useId();
   const noteId = useId();
+  const barRef = useRef<HTMLDivElement>(null);
+  const [barHeight, setBarHeight] = useState(0);
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar || typeof ResizeObserver === "undefined") return;
+    const findScrollContainer = () => {
+      let parent = bar.parentElement;
+      while (parent && parent !== document.body) {
+        const overflow = getComputedStyle(parent).overflowY;
+        if (overflow === "auto" || overflow === "scroll") return parent;
+        parent = parent.parentElement;
+      }
+      return document.documentElement;
+    };
+    const scrollContainer = findScrollContainer();
+    const previousPaddingBottom = scrollContainer.style.paddingBottom;
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      const height = entry.contentRect.height;
+      setBarHeight(height);
+      scrollContainer.style.setProperty("--action-bar-h", `${height}px`);
+      scrollContainer.style.paddingBottom = `calc(${previousPaddingBottom || "0px"} + var(--action-bar-h))`;
+    });
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      scrollContainer.style.removeProperty("--action-bar-h");
+      scrollContainer.style.paddingBottom = previousPaddingBottom;
+    };
+  }, []);
   const blocked = Boolean(reason);
   const line = reason ?? estimate;
   return (
     <div
       role="region"
+      ref={barRef}
       aria-label={label}
       data-slot="action-bar"
       data-sticky={sticky ? "" : undefined}
       data-blocked={blocked ? "" : undefined}
       data-compact={secondary ? "" : undefined}
+      style={{ "--action-bar-h": `${barHeight}px` } as React.CSSProperties}
       className={cn(
-        "flex w-full flex-col gap-2 border-t border-border bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6",
-        sticky && "sticky bottom-0 z-20",
+        "flex w-full flex-col gap-2 border-t border-[var(--elevation-hairline)] bg-[var(--surface-1)] px-4 py-3 shadow-[var(--elevation-2)] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6",
+        sticky && "sticky bottom-[var(--phone-nav-offset,0px)] z-20",
         secondary && "max-sm:[&_[data-slot=action-bar-line]]:sr-only max-sm:[&_[data-slot=action-bar-note]]:sr-only max-sm:py-2",
         className,
       )}

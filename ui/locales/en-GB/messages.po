@@ -5510,9 +5510,9 @@ msgstr ""
 #: src/elements/thread.aui.tsx:1478
 #: src/elements/video-player-actions.tsx:191
 #: src/elements/video-player.tsx:126
-#: src/PhoneNav.tsx:130
-#: src/PhoneNav.tsx:137
-#: src/PhoneNav.tsx:145
+#: src/PhoneNav.tsx:131
+#: src/PhoneNav.tsx:138
+#: src/PhoneNav.tsx:146
 #: src/primitives/ArticleView.tsx:480
 #: src/schema/NodeRenderer.tsx:2413
 #: src/schema/NodeRenderer.tsx:2739

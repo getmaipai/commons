@@ -754,12 +754,12 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
   // ---- dock: the box, Options and a round submit; everything else in a bottom sheet ----
   return (
     <>
-      <div aria-hidden="true" data-slot="prompt-bar-dock-spacer" className="h-28 shrink-0" />
+      <div aria-hidden="true" data-slot="prompt-bar-dock-spacer" className="h-[calc(7rem+var(--phone-nav-offset,0px))] shrink-0" />
       <form
         data-slot="prompt-bar"
         data-placement="panel"
         data-mode="dock"
-        className={cn("fixed inset-x-0 bottom-0 z-30 flex min-w-0 flex-col gap-2 border-t border-border bg-background px-3 pt-3", className)}
+        className={cn("fixed inset-x-0 bottom-[var(--phone-nav-offset,0px)] z-30 flex min-w-0 flex-col gap-2 border-t border-border bg-background px-3 pt-3", className)}
         onSubmit={(e) => { e.preventDefault(); trySubmit(); }}
       >
         {suggestionRow}

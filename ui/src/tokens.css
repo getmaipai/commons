@@ -3123,10 +3123,8 @@ html[data-pro-look] [data-slot="section-heading"] { border-left-width: 0; paddin
 
 /* PRO-LOOK-PHONE-2: the phone bar's height as one variable (0 where no bar is drawn, safe area included), so a part that sits above the bar reads it instead of repeating the numbers. */
 :root { --phone-nav-offset: 0px; }
-html:has([data-slot="phone-nav"]) { --phone-nav-offset: calc(49px + env(safe-area-inset-bottom, 0px)); }
-html:has([data-slot="phone-nav"][data-floating]) { --phone-nav-offset: calc(5rem + env(safe-area-inset-bottom, 0px)); }
-html[data-pro-look]:has([data-slot="phone-nav"][data-floating]) { --phone-nav-offset: calc(5.75rem + env(safe-area-inset-bottom, 0px)); }
-@media (min-width: 640px) { :root, html:has([data-slot="phone-nav"]), html[data-pro-look]:has([data-slot="phone-nav"][data-floating]) { --phone-nav-offset: 0px; } }
+html:has([data-slot="phone-nav"]) { --phone-nav-offset: calc(var(--phone-nav-height, 49px) + env(safe-area-inset-bottom, 0px) + 8px); }
+@media (min-width: 640px) { html:has([data-slot="phone-nav"]) { --phone-nav-offset: 0px; } }
 html[data-pro-look] [data-slot="global-mini-player"] { bottom: var(--phone-nav-offset); }
 /* IMMERSIVE-01: the phone Now Playing screen (the audio Player marks <html data-immersive-player> while it is up) is the whole screen: the app header and
  * section tabs step aside and the page's padding goes, so the cover and the wash reach the edges. The Player keeps its own room for the phone nav. */
@@ -3213,7 +3211,7 @@ html[data-pro-look] [data-slot="media-shelf"][data-orientation="vertical"] [data
 /* VIDEO-KIT-K6: the sticky action bar (elements/action-bar.tsx) sits above the shell's bottom bar. PhoneNav publishes --phone-nav-offset on the page
  * (its own height, the floating variant and the PRO look's extra gap included, and 0 from 640 px up), so the bar uses that one value instead of
  * its own guess; with no bottom bar it keeps the device's safe area. */
-[data-slot="action-bar"][data-sticky] { bottom: max(var(--phone-nav-offset, 0px), env(safe-area-inset-bottom, 0px)); }
+[data-slot="action-bar"][data-sticky] { bottom: var(--phone-nav-offset, 0px); }
 
 /* VIDEO-KIT-K9: MediaStage (elements/media-stage.tsx). Theme tokens only: the scrim and the glass come from --background, the text from
  * --foreground, the progress from --status-progress-ink. Under 860px the stage is 4 / 3 with tighter padding, and a hero drops its title

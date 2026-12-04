@@ -1,3 +1,7 @@
+## [ui-v0.5.896] - 2026-12-03
+
+- UC5: Give the floating phone nav an opaque surface and publish one height based offset for docked action and prompt bars.
+
 ## [ui-v0.5.895] - 2026-12-03
 
 - Run status popover: task progress rows, optional computer meters, notices and two-step Stop confirmation; add the floating task card, neutral StatusCard tone and calm toast duration and action styling. Registered both task elements in the kit gallery and element plan.
