@@ -116,6 +116,7 @@ export function MediaStageNodeView({ node, state, renderChild }: { node: MediaSt
         subtitle={text(node.subtitle)}
         titlePill={text(node.title_pill)}
         pills={pills}
+        pillsVariant={node.pills_variant === "bar" ? "bar" : "overlay"}
         zoom={node.zoom}
         statusPill={text(node.status_pill)}
         chips={chips}

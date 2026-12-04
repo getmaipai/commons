@@ -48,6 +48,7 @@ export interface StoryboardPlayerLabels {
   /** Names the scrub bar. */
   scrub: string;
   noPicture: string;
+  nothingDrawnHint: string;
   changing: string;
   loading: string;
   /** Said when the list is empty: what to do next. */
@@ -68,6 +69,7 @@ export const defaultStoryboardLabels = (): StoryboardPlayerLabels => ({
   shots: i18n._({ id: "ui.Shots", message: "Shots" }),
   scrub: i18n._({ id: "ui.Storyboard position", message: "Storyboard position" }),
   noPicture: i18n._({ id: "ui.No picture yet", message: "No picture yet" }),
+  nothingDrawnHint: i18n._({ id: "ui.Draft the pictures to see your film.", message: "Draft the pictures to see your film." }),
   changing: i18n._({ id: "ui.Changing this shot", message: "Changing this shot" }),
   loading: i18n._({ id: "ui.Loading the storyboard", message: "Loading the storyboard" }),
   empty: i18n._({ id: "ui.No shots yet. Add a shot to start your storyboard.", message: "No shots yet. Add a shot to start your storyboard." }),
@@ -287,7 +289,7 @@ export function StoryboardPlayer({ shots, bedSrc, affectedShotIds, note, value, 
 
   return (
     <div data-slot="storyboard-player" data-state={playing ? "playing" : "paused"} className={cn("flex w-full flex-col gap-3", className)}>
-      <div data-slot="storyboard-stage" data-bare={nothingDrawn ? "" : undefined} className={cn("relative w-full overflow-hidden rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--surface-stage)]", nothingDrawn ? "h-16" : "aspect-video")}>
+      <div data-slot="storyboard-stage" data-bare={nothingDrawn ? "" : undefined} className={cn("relative w-full overflow-hidden rounded-[var(--radius-ctl)] border border-[var(--border)] bg-[var(--surface-stage)]", nothingDrawn ? "h-16" : "aspect-video", !nothingDrawn && (shot?.still || shot?.clip) && "shadow-[var(--elevation-picture)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-[var(--elevation-hairline)] after:content-['']")}>
         {shot?.still && status !== "no_picture" ? (
           <SafeImage src={shot.still} alt={text.stillAlt(shot.caption)} tintSeed={shot.caption} className={cn("absolute inset-0 size-full object-cover transition-opacity motion-reduce:transition-none", status === "changing" && "opacity-40")} />
         ) : null}
@@ -297,7 +299,7 @@ export function StoryboardPlayer({ shots, bedSrc, affectedShotIds, note, value, 
         {status === "no_picture" || (!shot?.still && !shot?.clip) ? (
           <div data-slot="storyboard-no-picture" className={cn("absolute inset-0 flex items-center justify-center bg-[var(--surface-2)] text-[var(--muted-foreground)]", nothingDrawn ? "flex-row gap-2" : "flex-col gap-2")}>
             <ImageIcon className={nothingDrawn ? "size-5" : "size-10"} aria-hidden />
-            <p className="text-sm">{text.noPicture}</p>
+            <div className="text-center"><p className="m-0 text-sm">{text.noPicture}</p>{nothingDrawn && <p className="m-0 text-xs">{text.nothingDrawnHint}</p>}</div>
           </div>
         ) : null}
         {status === "changing" ? (
@@ -312,16 +314,16 @@ export function StoryboardPlayer({ shots, bedSrc, affectedShotIds, note, value, 
         <audio ref={bedAudio} src={bedSrc} preload="auto" />
       </div>
 
-      <div data-slot="storyboard-caption" className="min-h-[3rem] text-[var(--foreground)]">
+      {!nothingDrawn ? <div data-slot="storyboard-caption" className="min-h-[3rem] text-[var(--foreground)]">
         {line ? (
           <p className="text-base"><span className="me-2 font-semibold">{line.speaker}</span><span>{line.text}</span></p>
         ) : (
           <p className="text-base text-[var(--muted-foreground)]">{shot?.caption}</p>
         )}
         {note ? <p data-slot="storyboard-note" className="text-sm text-[var(--muted-foreground)]">{note}</p> : null}
-      </div>
+      </div> : null}
 
-      <div className="flex items-center gap-3">
+      {!nothingDrawn ? <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={toggle}
@@ -362,11 +364,12 @@ export function StoryboardPlayer({ shots, bedSrc, affectedShotIds, note, value, 
             <span data-slot="storyboard-thumb" aria-hidden className="absolute top-1/2 size-4 -translate-y-1/2 rounded-full border-2 border-[var(--primary)] bg-[var(--background)] shadow-sm" style={{ insetInlineStart: `calc(${pct}% - 0.5rem)` }} />
           </div>
         </div>
-      </div>
+      </div> : null}
 
       <ol ref={strip} data-slot="storyboard-strip" aria-label={text.shots} className="m-0 flex list-none snap-x gap-3 overflow-x-auto overflow-y-hidden p-0 pb-2">
         {shots.map((item, i) => {
           const selected = i === index;
+          const pending = !item.still && !item.clip;
           const itemStatus = affectedShotIds?.includes(item.id) ? "changing" : item.status ?? "ready";
           const length = safeDuration(item);
           const done = selected && length > 0 ? Math.min(1, Math.max(0, (time - starts[i]!) / length)) : 0;
@@ -376,14 +379,16 @@ export function StoryboardPlayer({ shots, bedSrc, affectedShotIds, note, value, 
                 type="button"
                 onClick={() => selectShot(i)}
                 aria-current={selected ? "true" : undefined}
+                aria-pressed={selected}
                 aria-label={text.shotName(i + 1, item.caption, Math.round(length))}
                 data-selected={selected ? "true" : undefined}
+                data-pending={pending ? "" : undefined}
                 className={cn(
-                  "flex min-h-[48px] w-[132px] flex-col gap-1 rounded-[var(--radius-thumb,0.75rem)] border p-1 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none",
-                  selected ? "border-[var(--primary)] bg-[var(--accent)]" : "border-[var(--border)] bg-[var(--surface-card)] hover:bg-[var(--accent)]",
+                  "flex min-h-[48px] w-[132px] flex-col gap-1 rounded-[var(--radius-ctl)] border p-1 text-start [font-feature-settings:'tnum'_1] transition-[transform,background-color] motion-safe:hover:scale-[var(--hover-scale)] active:scale-[var(--press-scale-large)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-reduce:transition-none",
+                  selected && pending ? "storyboard-selected-ring border-dashed border-[var(--border-strong)] bg-[var(--chip-fill)]" : selected ? "storyboard-selected-ring border-transparent bg-[var(--accent)]" : pending ? "border-dashed border-[var(--border-strong)] bg-[var(--chip-fill)]" : "border-[var(--border)] bg-[var(--surface-card)] hover:bg-[var(--accent)]",
                 )}
               >
-                <span className="relative block aspect-video w-full overflow-hidden rounded-[calc(var(--radius-thumb,0.75rem)-4px)] bg-[var(--surface-2)]">
+                  <span className="relative block aspect-video w-full overflow-hidden rounded-[calc(var(--radius-ctl)-4px)] bg-[var(--surface-2)]">
                   {item.still && itemStatus !== "no_picture" ? <SafeImage src={item.still} alt="" aria-hidden tintSeed={item.caption} className={cn("absolute inset-0 size-full object-cover", itemStatus === "changing" && "opacity-40")} /> : (
                     <span className="absolute inset-0 flex items-center justify-center text-[var(--muted-foreground)]"><ImageIcon className="size-5" aria-hidden /></span>
                   )}
@@ -400,6 +405,7 @@ export function StoryboardPlayer({ shots, bedSrc, affectedShotIds, note, value, 
           );
         })}
       </ol>
+      {nothingDrawn && note ? <p data-slot="storyboard-note" className="m-0 text-sm text-[var(--muted-foreground)]">{note}</p> : null}
     </div>
   );
 }

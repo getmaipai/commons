@@ -3233,7 +3233,7 @@ html[data-pro-look] [data-slot="media-shelf"][data-orientation="vertical"] [data
   width: 100%;
   aspect-ratio: var(--media-stage-aspect, 16 / 8.2);
   padding: 28px;
-  border-radius: 28px;
+  border-radius: var(--radius-ctl);
   overflow: hidden;
   overflow: clip;
   background: var(--muted);
@@ -3246,6 +3246,13 @@ html[data-pro-look] [data-slot="media-shelf"][data-orientation="vertical"] [data
 [data-slot="media-stage"][data-state="waiting"] :is([data-slot="media-stage-picture"], [data-slot="media-stage-scrim"], [data-slot="media-stage-skeleton"]), [data-slot="media-stage"][data-state="error"] :is([data-slot="media-stage-picture"], [data-slot="media-stage-scrim"], [data-slot="media-stage-skeleton"]) { border-radius: inherit; }
 [data-slot="media-stage-picture"], [data-slot="media-stage-scrim"], [data-slot="media-stage-skeleton"], [data-slot="media-stage-drift"] { position: absolute; inset: 0; }
 [data-slot="media-stage-picture"] { z-index: 0; overflow: hidden; }
+[data-slot="media-stage"][data-pills-variant="bar"] { padding: 0; box-shadow: var(--elevation-picture); }
+[data-slot="media-stage"][data-pills-variant="bar"] [data-slot="media-stage-picture"], [data-slot="media-stage"][data-pills-variant="bar"] [data-slot="media-stage-scrim"] { bottom: 40px; }
+[data-slot="media-stage"][data-pills-variant="bar"] [data-slot="media-stage-picture"]::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 1px solid var(--elevation-hairline); border-radius: inherit; }
+[data-slot="media-stage-pill-bar"] { position: absolute; z-index: 4; inset: auto 0 0; height: 40px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 12px; background: var(--surface-card); }
+[data-slot="media-stage"][data-pills-variant="bar"] [data-slot="media-stage-title"] { position: absolute; z-index: 4; bottom: 0; left: 12px; height: 40px; display: flex; align-items: center; font-size: 16px; }
+[data-slot="media-stage"][data-pills-variant="bar"] [data-slot="media-stage-pill"] { min-height: var(--ctl); height: var(--ctl); background: var(--primary); color: var(--primary-foreground); }
+[data-slot="storyboard-selected-ring"] { box-shadow: inset 0 0 0 2px var(--primary), inset 0 0 0 4px var(--on-media); }
 [data-slot="media-stage"][data-dim] [data-slot="media-stage-picture"] { filter: saturate(.55) brightness(.95); }
 [data-slot="media-stage-skeleton"] { background: var(--muted); }
 [data-slot="media-stage-drift"] { transform: scale(1.12); transform-origin: 50% 50%; }

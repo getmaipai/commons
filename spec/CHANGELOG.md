@@ -2389,3 +2389,7 @@ Additive throughout; every existing fixture still validates unchanged.
 
 - UI schema: add `media_shelf.variant: "filmstrip"` and `batch`, `split_view.aside_width: "control"` with `aside_footer`, `media_stage` zoom/status/chip props and `result_feed.look: "card"` with chip metadata and view-state fields.
 
+## [spec-v0.1.538] - 2026-12-04
+
+- Add the `bar` option to `media_stage.pills_variant`.
+

@@ -103,6 +103,8 @@ export interface MediaStageProps {
   /** Floating actions at the top right. On a wide screen they wrap and take at most 80% of the width; under 860 px they stay in one row
    * (never down over the title) and, from the third on, move into one "More" menu. */
   pills?: readonly MediaStagePill[];
+  /** Places pills in a control bar below the picture. */
+  pillsVariant?: "overlay" | "bar";
   /** A small label at the top left. */
   titlePill?: ReactNode;
   /** The composer (hero). It sits on a glass panel at the bottom. */
@@ -181,6 +183,7 @@ export function MediaStage({
   subtitle,
   overlay,
   pills,
+  pillsVariant = "overlay",
   titlePill,
   children,
   playButton,
@@ -217,6 +220,7 @@ export function MediaStage({
       data-state={state}
       data-aspect={aspectValue === "wide" || aspectValue === "standard" || aspectValue === "short" ? aspectValue : undefined}
       data-scrim={scrim}
+      data-pills-variant={pillsVariant}
       data-dim={waiting ? "" : undefined}
       data-looping={looping ? "" : undefined}
       data-drift={drifting ? "" : undefined}
@@ -244,7 +248,7 @@ export function MediaStage({
       {loading ? <span className="sr-only" role="status">{i18n._({ id: "ui.Loading", message: "Loading" })}</span> : null}
       {titlePill ? <div data-slot="media-stage-title-pill">{titlePill}</div> : null}
       {visiblePills.length > 0 ? (
-        <div data-slot="media-stage-pills">
+        <div data-slot={pillsVariant === "bar" ? "media-stage-pill-bar" : "media-stage-pills"}>
           {phone && visiblePills.length > 1 ? (
             <>
               {visiblePills.slice(0, 1).map((pill) => <PillButton key={pill.id} pill={pill} />)}

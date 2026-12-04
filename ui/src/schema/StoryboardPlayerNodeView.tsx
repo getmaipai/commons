@@ -129,7 +129,7 @@ export function StoryboardPlayerNodeView({ node, state }: { node: StoryboardPlay
         onClickCapture={() => { hold(); letGo(); }}
       >
         {/* A fresh player once the shots arrive: the kit starts on `value` only at mount. */}
-        <StoryboardPlayer key={loading ? "loading" : "ready"} shots={shots} bedSrc={bed} affectedShotIds={affectedShotIds} note={note} value={value} onValueChange={onShot} loading={loading} labels={{ loading: node.loading_text }} />
+        <StoryboardPlayer key={loading ? "loading" : "ready"} shots={shots} bedSrc={bed} affectedShotIds={affectedShotIds} note={note} value={value} onValueChange={onShot} loading={loading} labels={{ loading: node.loading_text, nothingDrawnHint: note ?? node.empty_state.text }} />
       </div>
       {lastError ? <p role="alert" className="text-destructive px-4 text-sm">{lastError}</p> : null}
       {pendingConfirm ? <ConfirmDialog pendingConfirm={pendingConfirm} /> : null}

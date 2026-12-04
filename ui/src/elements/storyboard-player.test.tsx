@@ -131,8 +131,26 @@ describe("StoryboardPlayer", () => {
   });
 
   test("while no shot has a picture or a clip the stage is one short line, not a tall box", () => {
-    const { container } = render(<StoryboardPlayer shots={shots.map((s) => ({ ...s, still: undefined, clip: undefined }))} />);
+    const bare = shots.map((s) => ({ ...s, still: undefined, clip: undefined }));
+    const { container, queryByRole, queryByText, getByText, getAllByRole } = render(<StoryboardPlayer shots={[...bare, { id: "d", caption: "The harbor", durationSec: 4 }]} labels={{ nothingDrawnHint: "Sketch the scenes" }} />);
     expect(container.querySelector("[data-slot=storyboard-stage]")!.hasAttribute("data-bare")).toBe(true);
+    expect(queryByRole("slider")).toBeNull();
+    expect(queryByRole("button", { name: "Play" })).toBeNull();
+    expect(queryByText("0:00 / 0:22")).toBeNull();
+    expect(container.querySelector('[data-slot="storyboard-time"]')).toBeNull();
+    expect(container.querySelector('[data-slot="storyboard-caption"]')).toBeNull();
+    expect(getByText("No picture yet")).toBeTruthy();
+    expect(getByText("Sketch the scenes")).toBeTruthy();
+    const tiles = getAllByRole("button", { name: /^Shot/ });
+    expect(tiles).toHaveLength(4);
+    expect(tiles[0]!.getAttribute("data-pending")).toBe("");
+    expect(tiles[0]!.className).toContain("border-dashed");
+    expect(tiles[0]!.getAttribute("aria-pressed")).toBe("true");
+    expect(tiles[0]!.className).toContain("storyboard-selected-ring");
+    const drawn = render(<StoryboardPlayer shots={[{ id: "x", caption: "One", durationSec: 4, still: "/x.png" }]} />);
+    expect(drawn.getByRole("slider")).toBeTruthy();
+    expect(drawn.getByRole("button", { name: "Play" })).toBeTruthy();
+    expect(drawn.container.querySelector('[data-slot="storyboard-caption"]')).toBeTruthy();
   });
 
   test("an empty list says what to do", () => {

@@ -889,6 +889,8 @@ describe("UI-BLOCKS-01: storyboard_player, action_bar, proposal_card, voice_line
       error_message: "em", error_actions: [{ label: "Try again", action }],
     };
     expect(validate(full)).toBe(true);
+    expect(validate({ ...node, pills_variant: "bar" })).toBe(true);
+    expect(validate({ ...node, pills_variant: "unknown" })).toBe(false);
     for (const size of ["hero", "stage"]) for (const scrim of ["soft", "strong"]) expect(validate({ ...node, size, scrim })).toBe(true);
     refused(node, [
       { size: "huge" },

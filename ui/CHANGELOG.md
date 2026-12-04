@@ -1,3 +1,7 @@
+## [ui-v0.5.905] - 2026-12-04
+
+- UC4: Show shot lists first for undrawn films, style pending and selected tiles, and add media stage pill bars.
+
 ## [ui-v0.5.904] - 2026-12-04
 
 - VC11: Add a FileGrid tile render hook and configurable Toast push duration.

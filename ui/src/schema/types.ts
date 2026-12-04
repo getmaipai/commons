@@ -1072,7 +1072,7 @@ const MediaStageBaseSchema = z.object({
   size: z.enum(["hero", "stage"]),
   zoom: z.boolean().optional(),
       chips: FieldPathSchema.optional(),
-  pills_variant: z.enum(["default", "icons"]).optional(),
+  pills_variant: z.enum(["default", "icons", "bar"]).optional(),
   status_pill: FieldPathSchema.optional(),
   media: z.object({ still: FieldPathSchema, loop: FieldPathSchema.optional(), position: FieldPathSchema.optional() }).strict(),
   description: FieldPathSchema,

@@ -12,6 +12,13 @@ const media = { still: "/still.png", loop: "/loop.mp4", position: "50% 30%" };
 const slot = (root: HTMLElement, name: string) => root.querySelector<HTMLElement>(`[data-slot="${name}"]`);
 
 describe("MediaStage", () => {
+  test("bar pills sit in a strip outside the picture box", () => {
+    const v = render(<MediaStage description="x" media={media} pillsVariant="bar" title="Film" pills={[{ id: "edit", label: "Edit", onSelect: () => {} }]} />);
+    const picture = slot(v.container, "media-stage-picture")!;
+    const pills = slot(v.container, "media-stage-pill-bar")!;
+    expect(pills.parentElement).not.toBe(picture);
+    expect(pills.getAttribute("data-slot")).toBe("media-stage-pill-bar");
+  });
   test("the picture is a named image and the still goes through SafeImage", () => {
     const v = render(<MediaStage description="A boat on a pond" media={media} />);
     expect(v.getByRole("img", { name: "A boat on a pond" })).toBeTruthy();
