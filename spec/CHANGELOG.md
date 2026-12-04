@@ -1,3 +1,7 @@
+## [spec-v0.1.537] - 2026-12-04
+
+- `ui/schema.json`: a `media_shelf` node takes optional `toolbar` (`inline`), `trailing_action` (label, icon, action) and `trailing_action_max`. All optional; absent keeps today's layout.
+
 ## [spec-v0.1.536] - 2026-12-03
 
 - `settings/areas.json`: regroup Settings sections under Yours, Use, The home and Maintenance without changing section definitions.
