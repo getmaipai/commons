@@ -1,3 +1,7 @@
+## [ui-v0.5.908] - 2026-12-04
+
+- VC3: Add planned, running and failed clip states, export filtering, and a generation console with retry and report hooks.
+
 ## [ui-v0.5.907] - 2026-12-04
 
 - VC12: `prompt_bar` can opt into a structured brief route with an editable review sheet, question answers, and an explicit allowlist of page state keys to apply. The original writer path is unchanged when absent.

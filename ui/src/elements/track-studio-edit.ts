@@ -342,7 +342,7 @@ export function toPlan(state: StudioState): StudioPlan {
       level_db: video.level_db,
       ...panOf(video),
       muted: video.muted,
-      pieces: video.pieces.map((p): PlanPiece => ({ ref: p.ref, in_s: p.in_s, out_s: p.out_s, level_db: p.level_db, fade_in_s: p.fade_in_s, fade_out_s: p.fade_out_s })),
+      pieces: video.pieces.filter((p) => p.state !== "planned").map((p): PlanPiece => ({ ref: p.ref, in_s: p.in_s, out_s: p.out_s, level_db: p.level_db, fade_in_s: p.fade_in_s, fade_out_s: p.fade_out_s })),
       transitions: video.pieces.slice(1).map((p, i) => {
         const x = effectiveCrossfade(video.pieces[i]!, p);
         const transition: PlanTransition = x > 0 ? { kind: (p.transition_kind === undefined || p.transition_kind === "fade" ? "crossfade" : p.transition_kind), seconds: round(x, 1) } : { kind: "cut", seconds: 0 };

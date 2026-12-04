@@ -74,6 +74,10 @@ export interface StudioPiece {
   /** Sound pieces: the host's own waveform of the whole source (0 to 1, about 400 to 800 values), so the browser need not decode it; or a JSON file of them. */
   peaks?: number[];
   peaks_url?: string;
+  /** Video media lifecycle. Absent means the media is ready. */
+  state?: "planned" | "running" | "failed";
+  progress?: number;
+  reason?: string;
 }
 
 export interface StudioLane {
@@ -117,7 +121,7 @@ export const pieceDuration = (p: Pick<StudioPiece, "in_s" | "out_s">): number =>
 
 export interface RawPiece {
   id?: unknown; ref?: unknown; src?: unknown; label?: unknown; poster?: unknown; in_s?: unknown; out_s?: unknown; source_s?: unknown; at_s?: unknown;
-  level_db?: unknown; fade_in_s?: unknown; fade_out_s?: unknown; crossfade_s?: unknown; audio_lead_s?: unknown; transition_kind?: unknown; duck?: unknown; peaks?: unknown; peaks_url?: unknown;
+  level_db?: unknown; fade_in_s?: unknown; fade_out_s?: unknown; crossfade_s?: unknown; audio_lead_s?: unknown; transition_kind?: unknown; duck?: unknown; peaks?: unknown; peaks_url?: unknown; state?: unknown; progress?: unknown; reason?: unknown;
 }
 export interface RawLane { id?: unknown; label?: unknown; hue?: unknown; level_db?: unknown; pan?: unknown; muted?: unknown; pieces?: unknown }
 
@@ -149,6 +153,9 @@ export function readPiece(raw: RawPiece, fallbackId: string): StudioPiece | null
     ...(STUDIO_TRANSITION_KINDS.some(({ kind }) => kind === raw.transition_kind) ? { transition_kind: raw.transition_kind as StudioTransitionKind } : {}),
     duck: raw.duck === true,
     ...givenPeaks(raw),
+    ...(raw.state === "planned" || raw.state === "running" || raw.state === "failed" ? { state: raw.state } : {}),
+    ...(typeof raw.progress === "number" && Number.isFinite(raw.progress) ? { progress: clamp(raw.progress, 0, 1) } : {}),
+    ...(typeof raw.reason === "string" ? { reason: raw.reason } : {}),
   };
 }
 

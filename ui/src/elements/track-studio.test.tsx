@@ -150,6 +150,25 @@ describe("the leak test: a locked clip draws and loads nothing", () => {
   });
 });
 
+describe("generation pieces", () => {
+  test("renders lifecycle states and selected generation console", async () => {
+    const { container, getByRole, getByLabelText } = open({
+      lanes: [{ id: "video", pieces: [
+        { id: "planned", ref: "p", src: "/p", label: "Planned shot", in_s: 0, out_s: 10, state: "planned" },
+        { id: "running", ref: "r", src: "/r", label: "Running shot", in_s: 0, out_s: 8, state: "running", progress: 0.5 },
+        { id: "failed", ref: "f", src: "/f", label: "Failed shot", in_s: 0, out_s: 5, state: "failed", reason: "The clip stopped early." },
+      ] }, { id: "voice", pieces: [] }, { id: "music", pieces: [] }],
+      generate: { prompt: "test", length_s: 10, limits: { min: 4, max: 20, step: 2 }, onPrompt: () => {}, onLength: () => {}, onGenerate: () => {}, note: "Ready" },
+    });
+    expect(container.querySelector('[data-piece="planned"]')).toHaveAttribute("data-state", "planned");
+    expect(container.querySelector('[data-piece="planned"] img')).toBeNull();
+    expect(getByRole("progressbar")).toHaveAttribute("aria-valuenow", "50");
+    fireEvent.click(getByLabelText(/Failed shot/));
+    expect(container.querySelector('[data-slot="track-studio-failed-popover"]')?.textContent).toContain("The clip stopped early.");
+    expect(container.querySelector('[data-slot="track-studio-generate-note"]')).toHaveClass("min-h-5");
+  });
+});
+
 describe("what is drawn", () => {
   test("three lanes in order, pieces named for a screen reader, a ruler, a transport and one chosen edit panel", async () => {
     const { container, getByRole } = open();

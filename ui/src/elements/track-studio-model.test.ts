@@ -25,6 +25,11 @@ describe("readState", () => {
     expect(readState([]).titles).toEqual([]);
     expect(readState({ lanes: [], titles: [{ text: "x".repeat(130), at_s: 0, len_s: 1, position: "bottom" }] }).titles[0]!.text).toHaveLength(120);
   });
+  test("round trips optional generation lifecycle data and preserves old pieces", () => {
+    const state = readState([{ id: "video", pieces: [{ id: "pending", src: "/pending", out_s: 10, state: "planned", progress: 0.3, reason: "queued" }] }]);
+    expect(laneOf(state, "video").pieces[0]).toMatchObject({ state: "planned", progress: 0.3, reason: "queued" });
+    expect(laneOf(readState([{ id: "video", pieces: [{ id: "old", src: "/old", out_s: 2 }] }]), "video").pieces[0]?.state).toBeUndefined();
+  });
   test("title timing includes its start and excludes its end", () => {
     const titles = readState({ lanes: [{ id: "video", pieces: [piece("v", { out_s: 10 })] }], titles: [{ id: "t", text: "hello", at_s: 2, len_s: 3, position: "middle" }] }).titles;
     expect(titleAtTime(titles, 1)).toBeNull();

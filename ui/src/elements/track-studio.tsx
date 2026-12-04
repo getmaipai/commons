@@ -42,6 +42,8 @@ import {
 import { i18n, kitLocaleTag } from "@/kit/i18n";
 import { Tabs, TabsList, TabsTrigger } from "@/kit/ui/tabs";
 import { Sheet, SheetContent } from "@/elements/ui/sheet";
+import { ErrorState } from "@/kit/elements/error-state";
+import { TrackStudioGenerate, type GenerateProps } from "./track-studio-generate";
 
 export type { StudioPiece, StudioLane, StudioState, StudioTitle } from "./track-studio-model";
 export type { StudioPlan, LevelStep, StudioLimits } from "./track-studio-edit";
@@ -101,6 +103,9 @@ export interface TrackStudioProps {
   /** Press of an Add button: resolves with the piece to add, or null when the person cancels. Absent: the three Add buttons are not drawn. */
   onAdd?: (kind: "clip" | "voice" | "music") => Promise<StudioAdded | null>;
   makeMore?: readonly StudioMakeMore[];
+  generate?: GenerateProps;
+  onRetryPiece?: (piece: StudioPiece) => void;
+  onReport?: (piece: StudioPiece) => void;
   /** The export job's card, drawn in the monitor's place with Keep editing. */
   exportCard?: ReactNode;
   onKeepEditing?: () => void;
@@ -184,6 +189,8 @@ function StudioBody(props: TrackStudioProps) {
   const [hist, setHist] = useState<Hist>(() => ({ h: startHistory(initial), key: null, at: 0 }));
   const state = hist.h.present;
   const [selected, setSelected] = useState<string | null>(null);
+  const [failedOpen, setFailedOpen] = useState<string | null>(null);
+  const selectedPiece = selected ? findPiece(state, selected)?.piece ?? null : null;
   const [selectedTitle, setSelectedTitle] = useState<string | null>(null);
   const [solo, setSolo] = useState<LaneId | null>(null);
   const [laneCard, setLaneCard] = useState<LaneId | null>(null);
@@ -563,7 +570,7 @@ function StudioBody(props: TrackStudioProps) {
                   selected={selected}
                   solo={solo}
                   media={media}
-                  select={(id) => { setSelected(id); if (isPhone && id) setInspectorOpen(true); }}
+                  select={(id) => { setSelected(id); setFailedOpen(null); if (isPhone && id) setInspectorOpen(true); }}
                   commit={commit}
                   setSolo={(on) => setSolo(on ? lane.id : null)}
                   seek={(t) => void seekTo(t)}
@@ -575,6 +582,7 @@ function StudioBody(props: TrackStudioProps) {
                   laneCard={laneCard}
                   setLaneCard={setLaneCard}
                   setSnapGuide={setSnapGuide}
+                  onFailed={setFailedOpen}
                 />
               ))}
               {snapGuide !== null ? <div aria-hidden="true" data-slot="track-studio-snap" className="pointer-events-none absolute top-[var(--studio-ruler-h)] bottom-0 z-30 w-px bg-primary shadow-[0_0_0_0.5px_var(--accent-line)]" style={{ left: labelW + snapGuide * pps }}><span className="absolute -top-1 left-1/2 size-[9px] -translate-x-1/2 rotate-45 bg-primary" /></div> : null}
@@ -647,7 +655,7 @@ function StudioBody(props: TrackStudioProps) {
         </div>
         {isPhone ? phoneToolbar : toolbar}
         <div className="grid min-w-0 gap-3 max-lg:contents lg:grid-cols-[minmax(0,1fr)_21rem]" data-slot="track-studio-top">
-          <div className="order-1 min-w-0 [&>div]:mx-auto [&>div]:max-h-[60vh]" data-slot="track-studio-main">{monitorEl}</div>
+          <div className="order-1 min-w-0 [&>div]:mx-auto [&>div]:max-h-[60vh]" data-slot="track-studio-main">{monitorEl}{showVideo && props.generate && selectedPiece ? <GenerationConsole piece={selectedPiece} generate={props.generate} onRetry={props.onRetryPiece} onReport={props.onReport} open={failedOpen === selectedPiece.id} /> : null}</div>
           <div className="bg-card order-3 flex min-w-0 flex-col gap-3 rounded-2xl p-3" data-slot="track-studio-side">
             {reasons ? <p className="text-muted-foreground text-sm">{reasons}</p> : null}
             {selected ? <div className="min-w-0" data-slot="track-studio-panels">{panelsEls}</div> : <p className="flex items-center gap-2 text-[13px] leading-6 text-muted-foreground"><PanelRightIcon className="size-4" aria-hidden />{i18n._({ id: "ui.Select a piece to adjust it", message: "Select a piece to adjust it" })}</p>}
@@ -696,6 +704,7 @@ function StudioBody(props: TrackStudioProps) {
       <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-span-2 lg:row-start-1" data-slot="track-studio-main">
       <div className="grid min-w-0 gap-4 lg:grid-cols-[21rem_minmax(0,1fr)]" data-slot="track-studio-top">
         {monitorEl}
+        {showVideo && props.generate && selectedPiece ? <GenerationConsole piece={selectedPiece} generate={props.generate} onRetry={props.onRetryPiece} onReport={props.onReport} open={failedOpen === selectedPiece.id} /> : null}
         <div className="bg-card flex min-w-0 flex-col gap-3 rounded-2xl p-4" data-slot="track-studio-tools">
           <div className="flex items-center justify-between gap-2">
             <h3 className={eyebrow}>{i18n._({ id: "ui.Edit", message: "Edit" })}</h3>
@@ -1020,6 +1029,13 @@ interface MediaState {
   thumbs: Record<string, { frames: string[]; duration: number } | undefined>;
 }
 
+function GenerationConsole({ piece, generate, onRetry, onReport, open }: { piece: StudioPiece; generate: GenerateProps; onRetry?: (piece: StudioPiece) => void; onReport?: (piece: StudioPiece) => void; open: boolean }) {
+  return <div className="mt-3 grid gap-2" data-slot="track-studio-generation-console">
+    {piece.state === "failed" && open ? <div className="w-[280px] max-w-full rounded-[12px] bg-card p-3" data-slot="track-studio-failed-popover"><ErrorState title={i18n._({ id: "ui.Clip generation failed", message: "Clip generation failed" })} sentence={piece.reason || i18n._({ id: "ui.It did not finish. Try again.", message: "It did not finish. Try again." })} action={{ label: i18n._({ id: "ui.Try again", message: "Try again" }), onSelect: () => onRetry?.(piece) }} onReport={onReport ? () => onReport(piece) : undefined} retrying={false} layout="card" /></div> : null}
+    <TrackStudioGenerate generate={generate} />
+  </div>;
+}
+
 interface LaneRowProps {
   lane: StudioLane;
   state: StudioState;
@@ -1041,9 +1057,10 @@ interface LaneRowProps {
   laneCard: LaneId | null;
   setLaneCard: (id: LaneId | null) => void;
   setSnapGuide: (t: number | null) => void;
+  onFailed: (id: string) => void;
 }
 
-function LaneRow({ lane, state, pps, labelW, timeW, selected, solo, media, select, commit, setSolo, seek, playhead, setLine, range, onDownload, snapOn, laneCard, setLaneCard, setSnapGuide }: LaneRowProps) {
+function LaneRow({ lane, state, pps, labelW, timeW, selected, solo, media, select, commit, setSolo, seek, playhead, setLine, range, onDownload, snapOn, laneCard, setLaneCard, setSnapGuide, onFailed }: LaneRowProps) {
   const placed = layoutLane(lane);
   const hue = `--hue-${lane.hue}`;
   const name = laneWord()[lane.id];
@@ -1081,7 +1098,7 @@ function LaneRow({ lane, state, pps, labelW, timeW, selected, solo, media, selec
       >
         {placed.length === 0 ? <span className="text-muted-foreground pointer-events-none absolute inset-y-0 left-3 flex items-center text-xs">{isStemLane(lane.id) ? i18n._({ id: "ui.No {lane} yet.", message: "No {lane} yet.", values: { lane: name.toLowerCase() } }) : lane.id === "voice" ? i18n._({ id: "ui.No voice yet.", message: "No voice yet." }) : lane.id === "music" ? i18n._({ id: "ui.No music yet.", message: "No music yet." }) : i18n._({ id: "ui.No clip.", message: "No clip." })}</span> : null}
         {placed.map((pl, i) => (
-          <PieceView key={pl.piece.id} lane={lane} state={state} index={i} start={pl.start} piece={pl.piece} pps={pps} hue={hue} selected={selected === pl.piece.id} count={placed.length} media={media} select={select} commit={commit} playhead={playhead} setLine={setLine} snapOn={snapOn} setSnapGuide={setSnapGuide} />
+          <PieceView key={pl.piece.id} lane={lane} state={state} index={i} start={pl.start} piece={pl.piece} pps={pps} hue={hue} selected={selected === pl.piece.id} count={placed.length} media={media} select={select} commit={commit} playhead={playhead} setLine={setLine} snapOn={snapOn} setSnapGuide={setSnapGuide} onFailed={onFailed} />
         ))}
       </div>
     </div>
@@ -1096,12 +1113,12 @@ function LaneToggle({ label, icon, on, onClick }: { label: string; icon: ReactNo
 
 interface PieceViewProps {
   lane: StudioLane; state: StudioState; index: number; start: number; piece: StudioPiece; pps: number; hue: string; selected: boolean; count: number; media: MediaState;
-  select: (id: string | null) => void; commit: (s: StudioState, key?: string) => void; playhead: () => number; setLine: (l: string) => void; snapOn: boolean; setSnapGuide: (t: number | null) => void;
+  select: (id: string | null) => void; commit: (s: StudioState, key?: string) => void; playhead: () => number; setLine: (l: string) => void; snapOn: boolean; setSnapGuide: (t: number | null) => void; onFailed: (id: string) => void;
 }
 
 let dragSeq = 0;
 
-function PieceView({ lane, state, index, start, piece, pps, hue, selected, count, media, select, commit, playhead, setLine, snapOn, setSnapGuide }: PieceViewProps) {
+function PieceView({ lane, state, index, start, piece, pps, hue, selected, count, media, select, commit, playhead, setLine, snapOn, setSnapGuide, onFailed }: PieceViewProps) {
   const dur = pieceDuration(piece);
   const width = Math.max(8, dur * pps);
   const left = start * pps;
@@ -1111,6 +1128,17 @@ function PieceView({ lane, state, index, start, piece, pps, hue, selected, count
   const audioLead = lane.id === "video" && index > 0 ? piece.audio_lead_s ?? 0 : 0;
   const origin = useRef<StudioState | null>(null);
   const [dragPos, setDragPos] = useState<{ x: number; y: number; time: number } | null>(null);
+  const priorMediaState = useRef(piece.state);
+  const [landing, setLanding] = useState(false);
+  useEffect(() => {
+    if ((priorMediaState.current === "planned" || priorMediaState.current === "running") && !piece.state) {
+      setLanding(true);
+      const timer = window.setTimeout(() => setLanding(false), 360);
+      priorMediaState.current = piece.state;
+      return () => window.clearTimeout(timer);
+    }
+    priorMediaState.current = piece.state;
+  }, [piece.state]);
 
   // Drag the piece (voice and music only: video pieces keep their order and ripple).
   const dragMove = useRef<{ x: number; at: number; key: string } | null>(null);
@@ -1195,14 +1223,19 @@ function PieceView({ lane, state, index, start, piece, pps, hue, selected, count
         onPointerMove={onBodyMove}
         onPointerUp={onBodyUp}
         onKeyDown={nudgeMove}
-        onClick={() => select(piece.id)}
-        className={cn("relative block size-full overflow-hidden text-left transition-[filter] duration-75 hover:brightness-[1.08] active:brightness-[1.16] motion-reduce:transition-none", width < 24 ? "rounded-none" : "rounded-[var(--studio-clip-radius)]", lane.id === "video" ? "cursor-pointer" : "cursor-grab", selected ? "outline-2 outline-primary [outline-style:solid] [outline-offset:-2px]" : "", FOCUS_RING)}
-        style={{ boxShadow: lane.id !== "video" ? `inset 0 0 0 1px color-mix(in oklab, var(${hue}) var(--studio-hue-ring), transparent)` : selected ? "inset 0 0 0 1px var(--primary)" : "inset 0 0 0 1px var(--hairline)", background: lane.id === "video" ? hueTintBackground(hue) : `color-mix(in oklab, var(${hue}) var(--studio-hue-fill), transparent)`, color: `var(${hue})` }}
+        onClick={() => { select(piece.id); if (piece.state === "failed") onFailed(piece.id); }}
+        className={cn("relative block size-full overflow-hidden text-left transition-[filter] duration-75 hover:brightness-[1.08] active:brightness-[1.16] motion-reduce:transition-none", landing && "animate-[studio-land_360ms_ease-out] motion-reduce:animate-none", width < 24 ? "rounded-none" : "rounded-[var(--studio-clip-radius)]", lane.id === "video" ? "cursor-pointer" : "cursor-grab", selected ? "outline-2 outline-primary [outline-style:solid] [outline-offset:-2px]" : "", FOCUS_RING)}
+        data-state={piece.state ?? "ready"}
+        aria-valuenow={piece.state === "running" ? Math.round((piece.progress ?? 0) * 100) : undefined}
+        role={piece.state === "running" ? "progressbar" : undefined}
+        style={{ boxShadow: lane.id !== "video" ? `inset 0 0 0 1px color-mix(in oklab, var(${hue}) var(--studio-hue-ring), transparent)` : piece.state === "failed" ? "inset 0 0 0 1px var(--danger-line)" : piece.state === "planned" ? "inset 0 0 0 1px color-mix(in oklab,var(--foreground) 30%,transparent)" : selected ? "inset 0 0 0 1px var(--primary)" : "inset 0 0 0 1px var(--hairline)", background: lane.id === "video" ? piece.state === "failed" ? "var(--danger-soft)" : piece.state === "planned" ? "color-mix(in oklab,var(--foreground) 4%,transparent)" : piece.state === "running" ? `linear-gradient(to right,color-mix(in oklab,var(--primary) 45%,var(--card)) ${(piece.progress ?? 0) * 100}%,var(--card) ${(piece.progress ?? 0) * 100}%)` : hueTintBackground(hue) : `color-mix(in oklab, var(${hue}) var(--studio-hue-fill), transparent)`, color: `var(${hue})`, ...(piece.state === "planned" ? { border: "1px dashed color-mix(in oklab,var(--foreground) 30%,transparent)" } : {}) }}
       >
-        {lane.id === "video" ? <Thumbs piece={piece} pps={pps} thumbs={media.thumbs[piece.src]} hasCaption={!!piece.label && width >= 24} /> : <Wave piece={piece} pps={pps} width={width} peaks={media.peaks[piece.src]} />}
+        {lane.id === "video" && piece.state !== "planned" ? <Thumbs piece={piece} pps={pps} thumbs={media.thumbs[piece.src]} hasCaption={!!piece.label && width >= 24} /> : lane.id !== "video" ? <Wave piece={piece} pps={pps} width={width} peaks={media.peaks[piece.src]} /> : null}
         <FadeRamps env={env} width={width} piece={piece} fadeIn={fadeIn} fadeOut={fadeOut} />
-        {width >= 24 ? <span className="bg-background/80 text-foreground pointer-events-none absolute top-1 left-1 rounded px-1 text-xs leading-4 font-bold">{index + 1}</span> : null}
+        {width >= 24 && piece.state !== "planned" ? <span className="bg-background/80 text-foreground pointer-events-none absolute top-1 left-1 rounded px-1 text-xs leading-4 font-bold">{index + 1}</span> : null}
         {lane.id === "video" && piece.label && width >= 24 ? <span className="bg-background/85 text-foreground pointer-events-none absolute inset-x-0 bottom-0 h-[var(--studio-caption-h)] truncate px-1 text-xs leading-[var(--studio-caption-h)]">{piece.label}</span> : null}
+        {lane.id === "video" && piece.state === "planned" ? <span className="text-[var(--fg3)] pointer-events-none absolute top-1 left-1 font-mono text-xs tabular-nums">{i18n._({ id: "ui.{seconds} s", message: "{seconds} s", values: { seconds: Math.round(dur) } })}</span> : null}
+        {lane.id === "video" && piece.state === "failed" ? <span className="absolute inset-x-1 top-1 flex items-center gap-1 text-xs text-destructive"><span aria-hidden="true">⚠</span>{piece.reason || i18n._({ id: "ui.It did not finish. Try again.", message: "It did not finish. Try again." })}</span> : null}
         {seam > 0 ? <span aria-hidden="true" data-seam className="border-primary pointer-events-none absolute inset-y-0 left-0 border-r bg-[repeating-linear-gradient(135deg,var(--primary)_0_2px,transparent_2px_5px)] opacity-70" style={{ width: Math.min(width, seam * pps) }} /> : null}
         {audioLead !== 0 ? <span aria-hidden="true" data-slot="track-studio-lead" className="bg-primary pointer-events-none absolute top-0 left-0 z-[1] h-0.5 w-full" /> : null}
       </button>

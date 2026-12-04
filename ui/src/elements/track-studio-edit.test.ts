@@ -8,6 +8,13 @@ import { setLaneLevel, setLaneMuted, setPieceLevel } from "./track-studio-model"
 import { snapTarget } from "./track-studio-edit";
 import { rulerTicks } from "./track-studio-model";
 
+describe("planned generation export", () => {
+  test("skips planned video pieces", () => {
+    const state = readState([{ id: "video", pieces: [{ id: "planned", ref: "planned", src: "/p", out_s: 5, state: "planned" }, { id: "ready", ref: "ready", src: "/r", out_s: 3 }] }]);
+    expect(toPlan(state).video.pieces.map((piece) => piece.ref)).toEqual(["ready"]);
+  });
+});
+
 describe("snapTarget", () => {
   test("snaps inside eight pixels and returns the edge", () => {
     expect(snapTarget(1, [1.1], 0.1)).toEqual({ t: 1.1, edge: 1.1 });
