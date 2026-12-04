@@ -1,3 +1,7 @@
+## [spec-v0.1.542] - 2026-12-04
+
+- `ui/schema.json`: billboard and media_shelf nodes accept optional `fit`, `dots`, `loading` and `title_position`. Existing pages remain valid.
+
 ## [spec-v0.1.541] - 2026-12-04
 
 - `tour` steps accept optional looping example media (`src`, `poster`, `alt`) and a declarative `try_it` action (`label`, in-app `navigate`, optional page `state`). Media paths use package assets or relative paths; external URLs are rejected to prevent phone-home requests. Existing tours remain valid.

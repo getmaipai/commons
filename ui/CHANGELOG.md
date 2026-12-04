@@ -1,3 +1,7 @@
+## [ui-v0.5.912] - 2026-12-04
+
+- Billboard: optional `fit` ("poster" shows the poster over a blurred copy), `dots` placement and `loading` skeleton. MediaShelf: optional `loading` skeleton and `title_position`. All default to the previous look.
+
 ## [ui-v0.5.911] - 2026-12-04
 
 - VC14: FileGrid optionally forwards mouse, touch long-press, and keyboard context-menu requests and renders a caller-provided tile menu trigger.
