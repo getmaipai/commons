@@ -155,6 +155,12 @@ describe("what is drawn", () => {
     const { container, getByRole } = open();
     await flush();
     expect([...container.querySelectorAll("[data-lane]")].map((l) => l.getAttribute("data-lane"))).toEqual(["video", "voice", "music"]);
+    expect(container.querySelector('[data-lane="video"]')?.getAttribute("data-lane-kind")).toBe("video");
+    expect(container.querySelector('[data-lane="voice"]')?.getAttribute("data-lane-kind")).toBe("audio");
+    expect(container.querySelector("[data-slot='track-studio-ruler'] > div:last-child")?.getAttribute("style")).toContain("--studio-ruler-h");
+    fireEvent.click(pieces(container, "video")[0]!);
+    expect(container.querySelectorAll('[data-piece-wrap] [data-handle]')).toHaveLength(2);
+    expect(container.querySelector('[data-lane="video"] [role="slider"][aria-label$="level, decibels"]')).toBeNull();
     expect(pieces(container, "video")).toHaveLength(3);
     expect(getByRole("button", { name: /Video piece 2 of 3, Paper boat B, 6 seconds/ })).toBeTruthy();
     expect(getByRole("button", { name: "Play" })).toBeTruthy();
@@ -171,16 +177,30 @@ describe("what is drawn", () => {
     expect(container.textContent).toContain("0:00 / 0:13");
   });
   test("lane Level, Mute and Solo, each named", async () => {
-    const { getByRole, getAllByRole } = open();
+    const { getByRole } = open();
     for (const lane of ["Video", "Voice", "Music"]) {
       expect(getByRole("button", { name: `Mute ${lane}` })).toBeTruthy();
       expect(getByRole("button", { name: `Solo ${lane}` })).toBeTruthy();
-      expect(getAllByRole("slider").some((s) => s.getAttribute("aria-label") === `${lane} level, decibels`)).toBe(true);
+      expect(document.querySelector(`[data-lane="${lane.toLowerCase()}"] [role="slider"][aria-label$="level, decibels"]`)).toBeNull();
     }
+    fireEvent.click(getByRole("button", { name: "Lane settings for Voice" }));
+    expect(document.querySelector('[data-lane="voice"] [data-lane-mix-popover] [role="slider"][aria-label="Voice level, decibels"]')).toBeTruthy();
+    expect(document.querySelector('[data-lane="voice"] [data-lane-mix-popover] [role="slider"][aria-label="Voice pan"]')).toBeTruthy();
     fireEvent.click(getByRole("button", { name: "Mute Voice" }));
     expect(getByRole("button", { name: "Mute Voice" }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(getByRole("button", { name: "Solo Music" }));
     expect(getByRole("button", { name: "Solo Music" }).getAttribute("aria-pressed")).toBe("true");
+  });
+  test("dragging an audio clip near another edge shows the snap line", async () => {
+    const { container } = open();
+    await flush();
+    const music = pieces(container, "music")[0] as HTMLElement;
+    music.setPointerCapture = () => undefined;
+    music.getBoundingClientRect = () => ({ left: 0, top: 0, right: 400, bottom: 44, width: 400, height: 44, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+    fireEvent.pointerDown(music, { clientX: 10, pointerId: 4 });
+    fireEvent.pointerMove(music, { clientX: 40, pointerId: 4 });
+    expect(container.querySelector('[data-slot="track-studio-snap"]')).toBeTruthy();
+    expect(container.querySelector('[data-slot="track-studio-snap"] span')?.className).toContain("size-[9px]");
   });
   test("the one lane with no piece says so; the monitor shows only for video", async () => {
     const { container, queryByText, rerender } = open({ lanes: [{ id: "video", pieces: lanes()[0]!.pieces }] });
@@ -313,15 +333,14 @@ describe("focus and pointer", () => {
     expect(getByRole("slider", { name: "Trim end of Paper boat A" }).getAttribute("aria-valuenow")).toBe("4");
     expect((getByRole("button", { name: "Undo" }) as HTMLButtonElement).disabled).toBe(true);
   });
-  test("trim handles keep a 40px visual height, 12/16px width and 48px hit layer", () => {
+  test("trim handles keep the token visual size and extended hit layer", () => {
     const { container, getByRole } = open();
     fireEvent.click(pieces(container, "video")[0]!);
     const handle = getByRole("slider", { name: "Trim start of Paper boat A" });
-    expect(handle.className).toContain("min-h-[40px]");
-    expect(handle.className).toContain("w-[12px]");
-    expect(handle.className).toContain("max-sm:w-[16px]");
+    expect(handle.className).toContain("h-[var(--studio-handle-h)]");
+    expect(handle.className).toContain("w-[var(--studio-handle-hit)]");
     expect(handle.className).toContain("before:inset-[min(0px,calc((100%-49px)/2))]");
-    expect(handle.querySelectorAll("[aria-hidden='true'] span")).toHaveLength(3);
+    expect(handle.querySelector("[aria-hidden='true']")?.className).toContain("w-[var(--studio-handle-w)]");
   });
   test("every control is a real button, slider or switch with a name", async () => {
     const { container } = open();
@@ -590,6 +609,7 @@ describe("MP-03 stem lanes", () => {
     expect(getByRole("button", { name: "Mute Drums" }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(getByRole("button", { name: "Solo Bass" }));
     expect(getByRole("button", { name: "Solo Bass" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(getByRole("button", { name: "Lane settings for Vocals" }));
     expect(slider(container, "Vocals level, decibels")).toBeTruthy();
   });
   test("the plan carries the stems with their mute and level", () => {
@@ -922,6 +942,7 @@ describe("K2 lane additions", () => {
   test("pan slider updates lane and plan", () => {
     const onPlanChange = mock((_p: StudioPlan, _c: boolean) => undefined);
     const { getByRole } = open({ onPlanChange });
+    fireEvent.click(getByRole("button", { name: "Lane settings for Voice" }));
     const pan = getByRole("slider", { name: "Voice pan" });
     expect(pan.getAttribute("aria-valuenow")).toBe("0");
     key(pan, "ArrowRight");
@@ -935,6 +956,7 @@ describe("K2 lane additions", () => {
   test("double click on dB readout resets level", () => {
     const onPlanChange = mock((_p: StudioPlan, _c: boolean) => undefined);
     const { getByRole, container } = open({ onPlanChange });
+    fireEvent.click(getByRole("button", { name: "Lane settings for Music" }));
     const level = getByRole("slider", { name: "Music level, decibels" });
     key(level, "ArrowRight");
     key(level, "ArrowRight");
@@ -948,8 +970,10 @@ describe("K2 lane additions", () => {
   test("download button calls onLaneDownload with lane id", () => {
     const onLaneDownload = mock((_id: string) => undefined);
     const { getByRole } = open({ onLaneDownload });
+    fireEvent.click(getByRole("button", { name: "Lane settings for Voice" }));
     fireEvent.click(getByRole("button", { name: "Download Voice" }));
     expect(onLaneDownload).toHaveBeenCalledWith("voice");
+    fireEvent.click(getByRole("button", { name: "Lane settings for Video" }));
     fireEvent.click(getByRole("button", { name: "Download Video" }));
     expect(onLaneDownload).toHaveBeenLastCalledWith("video");
     cleanup(); restore(); restore = installFakeMedia(); stubMatchMedia({});

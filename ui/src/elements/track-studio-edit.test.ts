@@ -5,6 +5,24 @@ import {
   setFadeIn, setFadeOut, snap, splitAt, startHistory, toPlan, trimEndBy, trimStartBy, undoHistory,
 } from "./track-studio-edit";
 import { setLaneLevel, setLaneMuted, setPieceLevel } from "./track-studio-model";
+import { snapTarget } from "./track-studio-edit";
+import { rulerTicks } from "./track-studio-model";
+
+describe("snapTarget", () => {
+  test("snaps inside eight pixels and returns the edge", () => {
+    expect(snapTarget(1, [1.1], 0.1)).toEqual({ t: 1.1, edge: 1.1 });
+  });
+  test("returns null outside the threshold", () => {
+    expect(snapTarget(1, [1.11], 0.1)).toBeNull();
+  });
+  test("chooses the nearest edge", () => {
+    expect(snapTarget(1, [0.95, 1.03], 0.1)).toEqual({ t: 1.03, edge: 1.03 });
+  });
+  test("keeps ruler labels at least 52px apart when zoomed out", () => {
+    const ticks = rulerTicks(60, 12);
+    expect(ticks.every((tick, index) => index === 0 || (tick - ticks[index - 1]!) * 12 >= 52)).toBe(true);
+  });
+});
 
 const piece = (id: string, o: Partial<StudioPiece> = {}): StudioPiece => ({ id, ref: id, src: `/f/${id}.mp4`, in_s: 0, out_s: 4, source_s: 10, at_s: 0, level_db: 0, fade_in_s: 0, fade_out_s: 0, crossfade_s: 0, duck: false, ...o });
 const base = (): StudioState =>

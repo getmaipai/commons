@@ -1,3 +1,7 @@
+## [ui-v0.5.899] - 2026-12-04
+
+- VC1: Rework TrackStudio timeline geometry, lane controls, clip captions, trim handles, playhead, snap feedback and touch targets.
+
 ## [ui-v0.5.898] - 2026-12-04
 
 - Restore the ActivityPopover public API and StatusCard activity rows while preserving VC5 run status features.

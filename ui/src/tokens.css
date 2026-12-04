@@ -124,10 +124,15 @@ body.style-neutral .text-hero em {
   --studio-handle-w: 6px;
   --studio-handle-h: 22px;
   --studio-handle-hit: 24px;
+  --studio-handle-edge: color-mix(in oklab, black 25%, transparent);
   --studio-playhead-tab-w: 13px;
   --studio-playhead-tab-h: 16px;
+  --studio-playhead-shadow: 0 1px 3px rgb(0 0 0 / 40%);
   --studio-snap-px: 8px;
   --studio-caption-h: 22px;
+  --studio-wave-h: 2px;
+  --studio-hue-fill: 16%;
+  --studio-hue-ring: 34%;
   --studio-touch: 44px;
   /* Radii, elevation and type scale (spec section 1). */
   --radius-card: 16px;
@@ -208,6 +213,8 @@ body.style-neutral .text-hero em {
   :root {
     --studio-lane-audio-h: 48px;
     --studio-handle-hit: 44px;
+    --studio-handle-edge: color-mix(in oklab, black 25%, transparent);
+    --studio-head-w: var(--studio-head-w-phone);
   }
 }
 

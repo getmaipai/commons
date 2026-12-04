@@ -7,7 +7,7 @@
 // the thumbnails and every media element live in this component's own state and are gone when it unmounts or the clip relocks (K4).
 
 import { useCallback, useEffect, useMemo, useRef, useState, useId, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { ArrowLeftIcon, ChevronDownIcon, ClapperboardIcon, ContrastIcon, DownloadIcon, MicIcon, MusicIcon, ShuffleIcon, SparklesIcon, XIcon, PauseIcon, PlayIcon, PlusIcon, Redo2Icon, RepeatIcon, ScissorsIcon, SkipBackIcon, Trash2Icon, Undo2Icon } from "lucide-react";
+import { ArrowLeftIcon, ChevronDownIcon, ClapperboardIcon, ContrastIcon, DownloadIcon, MicIcon, MusicIcon, ShuffleIcon, SparklesIcon, XIcon, PauseIcon, PlayIcon, PlusIcon, Redo2Icon, RepeatIcon, ScissorsIcon, SkipBackIcon, Trash2Icon, Undo2Icon, VolumeXIcon, HeadphonesIcon } from "lucide-react";
 import { cn, FOCUS_RING, hueTintBackground } from "@/kit/utils";
 import { useIsPhoneLayout } from "@/kit/hooks/useIsPhoneLayout";
 import { Button } from "@/kit/ui/button";
@@ -36,7 +36,7 @@ import {
 } from "./track-studio-model";
 import {
   DEFAULT_LEVEL_STEPS, DEFAULT_LIMITS, addPiece, applyBalance, canRedo, canUndo, crossfadeAfter, currentBalance, deletePiece, movePiece, planChanged, pushHistory, transitionKindAfter, setAudioLeadAfter,
-  redoHistory, resetPieceFades, resetPieceVolume, setCrossfadeAfter, setTransitionKindAfter, setFadeIn, setFadeOut, snap, snapEdges, splitAt, startHistory, toPlan, trimEndBy, trimStartBy, undoHistory, addTitle, updateTitle, removeTitle,
+  redoHistory, resetPieceFades, resetPieceVolume, setCrossfadeAfter, setTransitionKindAfter, setFadeIn, setFadeOut, snapTarget, snapEdges, splitAt, startHistory, toPlan, trimEndBy, trimStartBy, undoHistory, addTitle, updateTitle, removeTitle,
   type EditResult, type History, type LevelStep, type StudioLimits, type StudioPlan,
 } from "./track-studio-edit";
 import { i18n, kitLocaleTag } from "@/kit/i18n";
@@ -61,6 +61,8 @@ export interface StudioMakeMore { key: string; label: string; badge?: string; di
 export interface TrackStudioProps {
   /** The clip's raw lanes (see `readState`). Read once per `resetKey`. */
   lanes: unknown;
+  /** Snap moved audio pieces to nearby timeline edges. Enabled by default; Alt temporarily reverses it. */
+  snap?: boolean;
   /** Changes when a different clip opens; the plan, undo history and everything drawn start over. */
   resetKey?: string;
   title?: string;
@@ -132,9 +134,9 @@ export const SPLIT_LABEL = splitLabel();
 
 const NUDGE_S = 0.1;
 const NUDGE_BIG_S = 1;
-const LABEL_W = 160;
-const LABEL_W_PHONE = 112;
-const LANE_H = 76;
+const LABEL_W = 184;
+const LABEL_W_PHONE = 76;
+const LANE_H = 64;
 export const fitZoomPps = (viewW: number, labelW: number, film: number): number => Math.min(80, Math.max(12, Math.floor((viewW - labelW - 16) / (Math.max(film, 2) + 2))));
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -180,6 +182,7 @@ function StudioBody(props: TrackStudioProps) {
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedTitle, setSelectedTitle] = useState<string | null>(null);
   const [solo, setSolo] = useState<LaneId | null>(null);
+  const [laneCard, setLaneCard] = useState<LaneId | null>(null);
   const [loop, setLoop] = useState(false);
   const [loopSelLocal, setLoopSelLocal] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -187,6 +190,8 @@ function StudioBody(props: TrackStudioProps) {
   const [busy, setBusy] = useState<string | null>(null);
   const [panelTab, setPanelTab] = useState<StudioPanel>(panels[0] ?? "volume");
   const [zoom, setZoom] = useState<number | null>(null);
+  const [snapEnabled, setSnapEnabled] = useState(props.snap !== false);
+  const [snapGuide, setSnapGuide] = useState<number | null>(null);
   const [fxLocal, setFxLocal] = useState<StudioEffects>(() => readEffects(props.effects));
   const [selLocal, setSelLocal] = useState<StudioSelection | null>(null);
   const [showCard, setShowCard] = useState(false);
@@ -508,6 +513,7 @@ function StudioBody(props: TrackStudioProps) {
             <Button variant="outline" size="lg" className="rounded-full" aria-pressed={loop} onClick={() => setLoop((v) => !v)}><RepeatIcon />{i18n._({ id: "ui.Loop", message: "Loop" })}</Button>
           )}
           {isPhone ? null : <ZoomControl pps={pps} setZoom={setZoom} />}
+          <Button type="button" variant="outline" size="sm" aria-pressed={snapEnabled} aria-label={i18n._({ id: "ui.Snap", message: "Snap" })} onClick={() => setSnapEnabled((on) => !on)}>{i18n._({ id: "ui.Snap", message: "Snap" })}</Button>
           {audioKind && props.compare ? (
             <TooltipProvider>
               <Tooltip>
@@ -556,8 +562,13 @@ function StudioBody(props: TrackStudioProps) {
                   setLine={setLine}
                   range={range}
                   onDownload={props.onLaneDownload}
+                  snapOn={snapEnabled}
+                  laneCard={laneCard}
+                  setLaneCard={setLaneCard}
+                  setSnapGuide={setSnapGuide}
                 />
               ))}
+              {snapGuide !== null ? <div aria-hidden="true" data-slot="track-studio-snap" className="pointer-events-none absolute top-[var(--studio-ruler-h)] bottom-0 z-30 w-px bg-primary shadow-[0_0_0_0.5px_var(--accent-line)]" style={{ left: labelW + snapGuide * pps }}><span className="absolute -top-1 left-1/2 size-[9px] -translate-x-1/2 rotate-45 bg-primary" /></div> : null}
               {selection ? <SelectionBand selection={selection} pps={pps} labelW={labelW} /> : null}
               <Playhead store={timeStore} pps={pps} labelW={labelW} />
             </div>
@@ -611,7 +622,7 @@ function StudioBody(props: TrackStudioProps) {
       </>
     ) : null;
     return (
-      <section ref={sectionRef} aria-label={i18n._({ id: "ui.Studio", message: "Studio" })} data-slot="track-studio" data-layout="workspace" className="text-foreground flex min-w-0 flex-col gap-3" onKeyDown={onKeyDown}>
+      <section ref={sectionRef} aria-label={i18n._({ id: "ui.Studio", message: "Studio" })} data-slot="track-studio" data-layout="workspace" className="text-foreground flex min-w-0 flex-col gap-3 text-xs [&_*]:text-[length:inherit]" onKeyDown={onKeyDown}>
         <div ref={hostRef} hidden data-studio-host />
         <div role="status" aria-live="polite" className={line ? "text-destructive text-sm" : "sr-only"} data-slot="track-studio-line">{line}</div>
         <div className="order-0 flex min-w-0 items-center gap-2" data-slot="track-studio-bar">
@@ -639,7 +650,7 @@ function StudioBody(props: TrackStudioProps) {
   }
 
   return (
-    <section ref={sectionRef} aria-label={i18n._({ id: "ui.Studio", message: "Studio" })} data-slot="track-studio" className="text-foreground grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]" onKeyDown={onKeyDown}>
+      <section ref={sectionRef} aria-label={i18n._({ id: "ui.Studio", message: "Studio" })} data-slot="track-studio" className="text-foreground grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]" onKeyDown={onKeyDown}>
       <div ref={hostRef} hidden data-studio-host />
       <div role="status" aria-live="polite" className={cn("lg:col-span-2", line ? "text-destructive text-sm" : "sr-only")} data-slot="track-studio-line">{line}</div>
 
@@ -912,7 +923,7 @@ function TimeText({ store, film }: { store: TimeStore; film: number }) {
 
 function Playhead({ store, pps, labelW }: { store: TimeStore; pps: number; labelW: number }) {
   const t = useTime(store, 0.02);
-  return <div aria-hidden="true" data-slot="track-studio-playhead" className="bg-foreground pointer-events-none absolute top-0 bottom-0 z-20 w-px" style={{ left: labelW + t * pps }} />;
+  return <div aria-hidden="true" data-slot="track-studio-playhead" className="bg-primary pointer-events-none absolute top-0 bottom-0 z-20 w-[1.5px]" style={{ left: labelW + t * pps }} />;
 }
 
 /** The press, move and release of a range drag (audio studios). `move` answers true while it is drawing a range, so the caller does not also seek. */
@@ -938,8 +949,8 @@ function Ruler({ store, film, pps, labelW, timeW, seek, engine, range }: { store
       <div className="bg-card sticky left-0 z-30 shrink-0" style={{ width: labelW }} />
       <div
         ref={rowRef}
-        className="border-border relative h-8 cursor-pointer border-b"
-        style={{ width: timeW }}
+        className="border-border relative h-[var(--studio-ruler-h)] cursor-pointer border-b"
+        style={{ width: timeW, height: "var(--studio-ruler-h)" }}
         onPointerDown={(e) => {
           (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
           drag.current = { wasPlaying: engine.current?.isPlaying ?? false };
@@ -952,7 +963,7 @@ function Ruler({ store, film, pps, labelW, timeW, seek, engine, range }: { store
         onPointerCancel={() => { drag.current = null; range?.end(); }}
       >
         {ticks.map((tick) => (
-          <span key={tick} aria-hidden="true" className="text-muted-foreground border-border absolute top-0 h-full border-l pl-1 font-mono text-[11px] leading-8 select-none" style={{ left: tick * pps }}>{formatTime(tick)}</span>
+          <span key={tick} aria-hidden="true" className="text-muted-foreground border-border absolute top-0 h-full border-l pl-1 font-mono text-xs leading-[var(--studio-ruler-h)] select-none" style={{ left: tick * pps }}>{formatTime(tick)}</span>
         ))}
         <div
           role="slider"
@@ -962,7 +973,7 @@ function Ruler({ store, film, pps, labelW, timeW, seek, engine, range }: { store
           aria-valuemax={Math.round(film * 10) / 10}
           aria-valuenow={Math.round(t * 10) / 10}
           aria-valuetext={i18n._({ id: "ui.{current} of {total}", message: "{current} of {total}", values: { current: spokenTime(t), total: spokenTime(film) } })}
-          className={cn("bg-foreground absolute top-0 z-10 h-3 w-3 -translate-x-1/2 rounded-b-sm [clip-path:polygon(0_0,100%_0,50%_100%)]", FOCUS_RING)}
+          className={cn("bg-primary absolute top-0 z-10 flex h-7 w-7 -translate-x-1/2 items-start justify-center rounded-[4px_4px_8px_8px] shadow-[var(--studio-playhead-shadow)] before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-[''] after:absolute after:top-0 after:left-1/2 after:size-[var(--studio-playhead-tab-w)] after:-translate-x-1/2 after:rounded-[4px_4px_8px_8px] after:bg-primary after:[height:var(--studio-playhead-tab-h)] hover:scale-[var(--hover-scale)] active:scale-[1.15]", FOCUS_RING)}
           style={{ left: t * pps }}
           onKeyDown={(e) => {
             const step = e.shiftKey ? NUDGE_BIG_S : NUDGE_S;
@@ -1002,31 +1013,36 @@ interface LaneRowProps {
   setLine: (l: string) => void;
   range: RangeHandlers | null;
   onDownload?: (laneId: LaneId) => void;
+  snapOn: boolean;
+  laneCard: LaneId | null;
+  setLaneCard: (id: LaneId | null) => void;
+  setSnapGuide: (t: number | null) => void;
 }
 
-function LaneRow({ lane, state, pps, labelW, timeW, selected, solo, media, select, commit, setSolo, seek, playhead, setLine, range, onDownload }: LaneRowProps) {
+function LaneRow({ lane, state, pps, labelW, timeW, selected, solo, media, select, commit, setSolo, seek, playhead, setLine, range, onDownload, snapOn, laneCard, setLaneCard, setSnapGuide }: LaneRowProps) {
   const placed = layoutLane(lane);
   const hue = `--hue-${lane.hue}`;
   const name = laneWord()[lane.id];
   const bodyRef = useRef<HTMLDivElement>(null);
   return (
-    <div className="border-border flex border-b last:border-b-0" data-lane={lane.id}>
-      <div className="bg-card sticky left-0 z-30 flex shrink-0 gap-2 px-2 py-1.5" style={{ width: labelW, height: LANE_H, boxShadow: `inset 4px 0 0 var(${hue})` }}>
-        <div className="flex min-w-0 flex-1 flex-col justify-between pl-2">
-          <div className="flex items-start gap-1.5">
-            <LaneToggle label={i18n._({ id: "ui.Mute {lane}", message: "Mute {lane}", values: { lane: name } })} text="M" on={lane.muted} onClick={() => commit(setLaneMuted(state, lane.id, !lane.muted))} />
-            <span className="min-w-0 flex-1 text-xs leading-tight font-semibold break-words">{lane.label}</span>
-            <LaneToggle label={i18n._({ id: "ui.Solo {lane}", message: "Solo {lane}", values: { lane: name } })} text="S" on={solo === lane.id} onClick={() => setSolo(solo !== lane.id)} />
-          </div>
-          <LaneMixControls lane={lane} name={name} levelText={dbText(lane.level_db)} onLevel={(db) => commit(setLaneLevel(state, lane.id, db), `lane:${lane.id}`)} onPan={(pan) => commit(setLanePan(state, lane.id, pan), `pan:${lane.id}`)} onDownload={onDownload} />
+    <div className="flex gap-[var(--studio-lane-gap)]" data-lane={lane.id} data-lane-kind={lane.id === "video" ? "video" : "audio"}>
+      <div className="bg-[var(--lane-row)] sticky left-0 z-30 flex shrink-0 items-center rounded-lg px-2" style={{ width: labelW, height: lane.id === "video" ? "var(--studio-lane-video-h)" : "var(--studio-lane-audio-h)" }}>
+        <div className="flex min-w-0 w-full items-center gap-1.5">
+          <span className="flex size-4 shrink-0 items-center justify-center" style={{ color: `var(${hue})` }}>{lane.id === "video" ? <ClapperboardIcon className="size-4" aria-hidden /> : lane.id === "voice" || lane.id === "stem-vocals" ? <MicIcon className="size-4" aria-hidden /> : <MusicIcon className="size-4" aria-hidden />}</span>
+          <span className="flex min-w-0 flex-1 items-center gap-1.5">
+            <LaneToggle label={i18n._({ id: "ui.Mute {lane}", message: "Mute {lane}", values: { lane: name } })} icon={<VolumeXIcon aria-hidden />} on={lane.muted} onClick={() => commit(setLaneMuted(state, lane.id, !lane.muted))} />
+            <button type="button" className="min-w-0 flex-1 truncate text-left text-xs font-medium" aria-label={i18n._({ id: "ui.Lane settings for {lane}", message: "Lane settings for {lane}", values: { lane: name } })} onClick={() => setLaneCard(laneCard === lane.id ? null : lane.id)}>{lane.label}</button>
+            <LaneToggle label={i18n._({ id: "ui.Solo {lane}", message: "Solo {lane}", values: { lane: name } })} icon={<HeadphonesIcon aria-hidden />} on={solo === lane.id} onClick={() => setSolo(solo !== lane.id)} />
+          </span>
         </div>
+        {laneCard === lane.id ? <div className="absolute top-full left-0 z-40 rounded-lg bg-card p-2 shadow" data-lane-mix-popover><LaneMixControls lane={lane} name={name} levelText={dbText(lane.level_db)} onLevel={(db) => commit(setLaneLevel(state, lane.id, db), `lane:${lane.id}`)} onPan={(pan) => commit(setLanePan(state, lane.id, pan), `pan:${lane.id}`)} onDownload={onDownload} /></div> : null}
       </div>
       <div
         ref={bodyRef}
         role="group"
         aria-label={i18n._({ id: "ui.{lane} pieces", message: "{lane} pieces", values: { lane: name } })}
-        className={cn("relative", lane.muted && "opacity-50")}
-        style={{ width: timeW, height: LANE_H }}
+        className={cn("bg-[var(--lane-row)] relative rounded-lg", lane.muted && "opacity-50")}
+        style={{ width: timeW, height: lane.id === "video" ? "var(--studio-lane-video-h)" : "var(--studio-lane-audio-h)" }}
         onPointerDown={(e) => {
           if (e.target !== e.currentTarget) return;
           select(null);
@@ -1041,27 +1057,27 @@ function LaneRow({ lane, state, pps, labelW, timeW, selected, solo, media, selec
       >
         {placed.length === 0 ? <span className="text-muted-foreground pointer-events-none absolute inset-y-0 left-3 flex items-center text-xs">{isStemLane(lane.id) ? i18n._({ id: "ui.No {lane} yet.", message: "No {lane} yet.", values: { lane: name.toLowerCase() } }) : lane.id === "voice" ? i18n._({ id: "ui.No voice yet.", message: "No voice yet." }) : lane.id === "music" ? i18n._({ id: "ui.No music yet.", message: "No music yet." }) : i18n._({ id: "ui.No clip.", message: "No clip." })}</span> : null}
         {placed.map((pl, i) => (
-          <PieceView key={pl.piece.id} lane={lane} state={state} index={i} start={pl.start} piece={pl.piece} pps={pps} hue={hue} selected={selected === pl.piece.id} count={placed.length} media={media} select={select} commit={commit} playhead={playhead} setLine={setLine} />
+          <PieceView key={pl.piece.id} lane={lane} state={state} index={i} start={pl.start} piece={pl.piece} pps={pps} hue={hue} selected={selected === pl.piece.id} count={placed.length} media={media} select={select} commit={commit} playhead={playhead} setLine={setLine} snapOn={snapOn} setSnapGuide={setSnapGuide} />
         ))}
       </div>
     </div>
   );
 }
 
-function LaneToggle({ label, text, on, onClick }: { label: string; text: string; on: boolean; onClick: () => void }) {
+function LaneToggle({ label, icon, on, onClick }: { label: string; icon: ReactNode; on: boolean; onClick: () => void }) {
   return (
-    <button type="button" aria-label={label} aria-pressed={on} onClick={onClick} className={cn("relative flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']", on ? "bg-primary text-primary-foreground" : "bg-muted text-foreground", FOCUS_RING)}>{text}</button>
+    <button type="button" aria-label={label} aria-pressed={on} onClick={onClick} className={cn("relative flex size-7 shrink-0 items-center justify-center rounded-full before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']", on ? "bg-primary text-primary-foreground" : "bg-muted text-foreground", FOCUS_RING)}>{icon}</button>
   );
 }
 
 interface PieceViewProps {
   lane: StudioLane; state: StudioState; index: number; start: number; piece: StudioPiece; pps: number; hue: string; selected: boolean; count: number; media: MediaState;
-  select: (id: string | null) => void; commit: (s: StudioState, key?: string) => void; playhead: () => number; setLine: (l: string) => void;
+  select: (id: string | null) => void; commit: (s: StudioState, key?: string) => void; playhead: () => number; setLine: (l: string) => void; snapOn: boolean; setSnapGuide: (t: number | null) => void;
 }
 
 let dragSeq = 0;
 
-function PieceView({ lane, state, index, start, piece, pps, hue, selected, count, media, select, commit, playhead, setLine }: PieceViewProps) {
+function PieceView({ lane, state, index, start, piece, pps, hue, selected, count, media, select, commit, playhead, setLine, snapOn, setSnapGuide }: PieceViewProps) {
   const dur = pieceDuration(piece);
   const width = Math.max(8, dur * pps);
   const left = start * pps;
@@ -1070,6 +1086,7 @@ function PieceView({ lane, state, index, start, piece, pps, hue, selected, count
   const seam = lane.id === "video" && index > 0 ? effectiveCrossfade(lane.pieces[index - 1]!, piece) : 0;
   const audioLead = lane.id === "video" && index > 0 ? piece.audio_lead_s ?? 0 : 0;
   const origin = useRef<StudioState | null>(null);
+  const [dragPos, setDragPos] = useState<{ x: number; y: number; time: number } | null>(null);
 
   // Drag the piece (voice and music only: video pieces keep their order and ripple).
   const dragMove = useRef<{ x: number; at: number; key: string } | null>(null);
@@ -1078,6 +1095,7 @@ function PieceView({ lane, state, index, start, piece, pps, hue, selected, count
     if (lane.id === "video") return;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     dragMove.current = { x: e.clientX, at: piece.at_s, key: `move:${piece.id}:${++dragSeq}` };
+    setDragPos({ x: e.clientX + 14, y: e.clientY, time: piece.at_s });
     origin.current = state;
   };
   const onBodyMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -1086,14 +1104,16 @@ function PieceView({ lane, state, index, start, piece, pps, hue, selected, count
     const raw = d.at + (e.clientX - d.x) / pps;
     if (Math.abs(e.clientX - d.x) < 3) return;
     const edges = snapEdges(origin.current, piece.id, playhead());
-    // Snap the start edge, then the end edge, to the other pieces (8 px).
+    const enabled = snapOn !== e.altKey;
     const thr = 8 / pps;
-    const a = snap(raw, edges, thr);
-    const b = snap(raw + dur, edges, thr);
-    const at = a !== raw ? a : b !== raw + dur ? b - dur : raw;
+    const a = enabled ? snapTarget(raw, edges, thr) : null;
+    const b = enabled ? snapTarget(raw + dur, edges, thr) : null;
+    const at = a ? a.t : b ? b.t - dur : raw;
+    setSnapGuide(a?.edge ?? b?.edge ?? null);
+    setDragPos({ x: e.clientX + 14, y: e.clientY, time: at });
     commit(movePiece(origin.current, piece.id, Math.max(0, at)), d.key);
   };
-  const onBodyUp = () => { dragMove.current = null; origin.current = null; };
+  const onBodyUp = () => { dragMove.current = null; origin.current = null; setSnapGuide(null); setDragPos(null); };
 
   const nudgeMove = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
     if (lane.id === "video" || !e.altKey) return;
@@ -1141,7 +1161,7 @@ function PieceView({ lane, state, index, start, piece, pps, hue, selected, count
   const env = useMemo(() => pieceEnvelope(lane, index), [lane, index]);
 
   return (
-    <div className="absolute top-1 bottom-1" style={{ left, width }} data-piece-wrap={piece.id}>
+    <div className="absolute inset-y-0" style={{ left, width }} data-piece-wrap={piece.id}>
       <button
         type="button"
         data-piece={piece.id}
@@ -1152,21 +1172,23 @@ function PieceView({ lane, state, index, start, piece, pps, hue, selected, count
         onPointerUp={onBodyUp}
         onKeyDown={nudgeMove}
         onClick={() => select(piece.id)}
-        className={cn("relative block size-full overflow-hidden rounded-md border text-left", lane.id === "video" ? "cursor-pointer" : "cursor-grab", selected ? "ring-primary ring-2" : "", FOCUS_RING)}
-        style={{ borderColor: `var(${hue})`, background: hueTintBackground(hue), color: `var(${hue})` }}
+        className={cn("relative block size-full overflow-hidden text-left transition-[filter] duration-75 hover:brightness-[1.08] active:brightness-[1.16] motion-reduce:transition-none", width < 24 ? "rounded-none" : "rounded-[var(--studio-clip-radius)]", lane.id === "video" ? "cursor-pointer" : "cursor-grab", selected ? "outline-2 outline-primary [outline-style:solid] [outline-offset:-2px]" : "", FOCUS_RING)}
+        style={{ boxShadow: lane.id !== "video" ? `inset 0 0 0 1px color-mix(in oklab, var(${hue}) var(--studio-hue-ring), transparent)` : selected ? "inset 0 0 0 1px var(--primary)" : "inset 0 0 0 1px var(--hairline)", background: lane.id === "video" ? hueTintBackground(hue) : `color-mix(in oklab, var(${hue}) var(--studio-hue-fill), transparent)`, color: `var(${hue})` }}
       >
-        {lane.id === "video" ? <Thumbs piece={piece} pps={pps} thumbs={media.thumbs[piece.src]} /> : <Wave piece={piece} pps={pps} width={width} peaks={media.peaks[piece.src]} />}
+        {lane.id === "video" ? <Thumbs piece={piece} pps={pps} thumbs={media.thumbs[piece.src]} hasCaption={!!piece.label && width >= 24} /> : <Wave piece={piece} pps={pps} width={width} peaks={media.peaks[piece.src]} />}
         <FadeRamps env={env} width={width} piece={piece} fadeIn={fadeIn} fadeOut={fadeOut} />
-        <span className="bg-background/70 text-foreground pointer-events-none absolute top-0.5 left-1 max-w-[calc(100%-8px)] truncate rounded px-1 text-[11px] leading-4 font-semibold">{label}</span>
+        {width >= 24 ? <span className="bg-background/80 text-foreground pointer-events-none absolute top-1 left-1 rounded px-1 text-xs leading-4 font-bold">{index + 1}</span> : null}
+        {lane.id === "video" && piece.label && width >= 24 ? <span className="bg-background/85 text-foreground pointer-events-none absolute inset-x-0 bottom-0 h-[var(--studio-caption-h)] truncate px-1 text-xs leading-[var(--studio-caption-h)]">{piece.label}</span> : null}
         {seam > 0 ? <span aria-hidden="true" data-seam className="border-primary pointer-events-none absolute inset-y-0 left-0 border-r bg-[repeating-linear-gradient(135deg,var(--primary)_0_2px,transparent_2px_5px)] opacity-70" style={{ width: Math.min(width, seam * pps) }} /> : null}
         {audioLead !== 0 ? <span aria-hidden="true" data-slot="track-studio-lead" className="bg-primary pointer-events-none absolute top-0 left-0 z-[1] h-0.5 w-full" /> : null}
       </button>
-      {selected && hasPrev ? (
+      {selected && hasPrev && width >= 24 ? (
         <>
           <TrimHandle side="start" label={i18n._({ id: "ui.Trim start of {label}", message: "Trim start of {label}", values: { label } })} valueText={i18n._({ id: "ui.Starts {time} into the file", message: "Starts {time} into the file", values: { time: spokenTime(piece.in_s) } })} now={piece.in_s} min={0} max={piece.out_s - MIN_PIECE_S} {...hs} />
           <TrimHandle side="end" label={i18n._({ id: "ui.Trim end of {label}", message: "Trim end of {label}", values: { label } })} valueText={i18n._({ id: "ui.Ends {time} into the file", message: "Ends {time} into the file", values: { time: spokenTime(piece.out_s) } })} now={piece.out_s} min={piece.in_s + MIN_PIECE_S} max={piece.source_s ?? piece.out_s + 600} {...he} />
         </>
       ) : null}
+      {dragPos ? <span aria-hidden="true" className="bg-card text-foreground pointer-events-none fixed z-50 rounded-lg px-2 py-1 font-mono text-xs tabular-nums shadow" style={{ left: dragPos.x, top: dragPos.y + 14 }}>{formatClock(dragPos.time)} - {formatClock(dragPos.time + dur)}</span> : null}
     </div>
   );
 }
@@ -1183,19 +1205,20 @@ function TrimHandle({ side, label, valueText, now, min, max, ...rest }: { side: 
       aria-valuenow={Math.round(now * 10) / 10}
       aria-valuetext={valueText}
       data-handle={side}
-      className={cn("bg-primary absolute inset-y-0 z-10 h-full min-h-[40px] w-[12px] cursor-ew-resize touch-none before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-[''] max-sm:w-[16px]", side === "start" ? "-left-1 rounded-l-md" : "-right-1 rounded-r-md", FOCUS_RING)}
+      className={cn("absolute top-1/2 z-10 h-[var(--studio-handle-h)] w-[var(--studio-handle-hit)] -translate-y-1/2 cursor-ew-resize touch-none before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']", side === "start" ? "-left-[calc(var(--studio-handle-hit)/2)]" : "-right-[calc(var(--studio-handle-hit)/2)]", FOCUS_RING)}
+      style={{ width: "var(--studio-handle-hit)" }}
       {...rest}
-    ><span aria-hidden="true" className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col gap-1">{[0, 1, 2].map((n) => <span key={n} className="bg-primary-foreground size-1 rounded-full" />)}</span></div>
+    ><span aria-hidden="true" className="absolute top-1/2 left-1/2 h-[var(--studio-handle-h)] w-[var(--studio-handle-w)] -translate-x-1/2 -translate-y-1/2 rounded bg-primary shadow-[0_0_0_1px_var(--studio-handle-edge)]" /></div>
   );
 }
 
-function Thumbs({ piece, pps, thumbs }: { piece: StudioPiece; pps: number; thumbs: { frames: string[]; duration: number } | undefined }) {
+function Thumbs({ piece, pps, thumbs, hasCaption }: { piece: StudioPiece; pps: number; thumbs: { frames: string[]; duration: number } | undefined; hasCaption: boolean }) {
   const dur = pieceDuration(piece);
   const tileW = 96;
   const n = Math.max(1, Math.ceil((dur * pps) / tileW));
   const tileS = dur / n;
   return (
-    <span aria-hidden="true" className="absolute inset-0 flex">
+    <span aria-hidden="true" className="absolute inset-x-0 top-0 flex" style={{ bottom: hasCaption ? "var(--studio-caption-h)" : 0 }}>
       {Array.from({ length: n }, (_, k) => {
         const t = piece.in_s + (k + 0.5) * tileS;
         const frame = thumbs?.frames[Math.min(thumbs.frames.length - 1, Math.max(0, Math.floor(t / THUMB_STEP_S)))];
@@ -1214,10 +1237,9 @@ function Wave({ piece, pps, width, peaks: peaksIn }: { piece: StudioPiece; pps: 
   const data = peaks ? sliceBars(peaks.peaks, peaks.duration, piece.in_s, piece.out_s, bars) : [];
   const step = width / bars;
   const d = data.map((v, i) => { const h = Math.max(1.5, v * (H - 6)); return `M${(i * step + step / 2).toFixed(1)} ${((H - h) / 2).toFixed(1)}v${h.toFixed(1)}`; }).join("");
-  void pps;
   return (
     <svg aria-hidden="true" className="absolute inset-0 size-full" viewBox={`0 0 ${width} ${H}`} preserveAspectRatio="none">
-      {peaks ? <path d={d} stroke="currentColor" strokeWidth={Math.max(1, Math.min(2.5, step * 0.6))} strokeLinecap="round" fill="none" opacity={0.9} /> : <rect x="0" y={H / 2 - 1} width={width} height="2" fill="currentColor" opacity={0.25} />}
+      {peaks ? <path d={d} stroke="currentColor" strokeWidth={pps >= 40 ? 2 : Math.max(1, Math.min(2.5, step * 0.6))} strokeLinecap="round" fill="none" opacity={0.9} /> : <rect x="0" y={H / 2 - 1} width={width} height="var(--studio-wave-h)" fill="currentColor" opacity={0.25} />}
     </svg>
   );
 }

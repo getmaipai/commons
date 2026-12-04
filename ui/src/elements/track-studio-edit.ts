@@ -240,6 +240,16 @@ export function snap(t: number, edges: readonly number[], threshold: number): nu
   for (const e of edges) { const d = Math.abs(e - t); if (d <= bestD) { best = e; bestD = d; } }
   return best;
 }
+/** Return the nearest snap edge when it is within the threshold, including its time. */
+export function snapTarget(t: number, edges: readonly number[], threshold: number): { t: number; edge: number } | null {
+  let best: { t: number; edge: number } | null = null;
+  let bestD = threshold;
+  for (const edge of edges) {
+    const distance = Math.abs(edge - t);
+    if (distance <= bestD + 1e-9) { best = { t: edge, edge }; bestD = distance; }
+  }
+  return best;
+}
 /** The edges (start and end of every piece, and 0) of the other pieces, for snapping a moved piece. */
 export function snapEdges(state: StudioState, exceptId: string | null, playhead: number): number[] {
   const edges = [0, playhead];

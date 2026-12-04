@@ -372,9 +372,9 @@ export function spokenTime(t: number): string {
   const seconds = (n: number) => i18n._({ id: "ui.{count, plural, one {# second} other {# seconds}}", message: "{count, plural, one {# second} other {# seconds}}", values: { count: n } });
   return m > 0 ? (r > 0 ? i18n._({ id: "ui.{minutes} {seconds}", message: "{minutes} {seconds}", values: { minutes: minutes(m), seconds: seconds(r) } }) : minutes(m)) : seconds(r);
 }
-/** The ruler's tick step in seconds for a scale, so ticks stay at least 44 px apart. */
+/** The ruler's tick step in seconds for a scale, so ticks stay at least 52 px apart. */
 export function rulerStep(pxPerSec: number): number {
-  for (const step of [1, 2, 5, 10, 15, 30, 60]) if (step * pxPerSec >= 44) return step;
+  for (const step of [1, 2, 5, 10, 15, 30, 60]) if (step * pxPerSec >= 52) return step;
   return 60;
 }
 export function rulerTicks(length: number, pxPerSec: number): number[] {

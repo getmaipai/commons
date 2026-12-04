@@ -2,15 +2,32 @@
 // one place for the pseudo-element hit-area extension that was previously
 // hand-derived in button.tsx, toggle.tsx and checkbox.tsx.
 import { describe, expect, test, afterEach } from "bun:test";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import { hitArea } from "@/kit/utils";
 import { Button } from "@/kit/ui/button";
 import { Toggle } from "@/kit/ui/toggle";
 import { Checkbox } from "@/kit/ui/checkbox";
+import { TrackStudio } from "@/kit/elements/track-studio";
 
 afterEach(cleanup);
 
 describe("hitArea helper", () => {
+  test("Studio coarse-pointer lane, trim and playhead controls expose 44px hit insets", () => {
+    const previous = window.matchMedia;
+    window.matchMedia = ((query: string) => ({ matches: query === "(pointer: coarse)", media: query, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false })) as typeof window.matchMedia;
+    const lanes = [{ id: "video", pieces: [{ id: "cut", ref: "cut", src: "/cut.mp4", label: "Cut", in_s: 0, out_s: 4, source_s: 8 }] }, { id: "voice", pieces: [{ id: "voice", ref: "voice", src: "/voice.wav", label: "Voice", in_s: 0, out_s: 3, at_s: 0, source_s: 5 }] }, { id: "music", pieces: [] }];
+    const { container, getByRole } = render(<TrackStudio lanes={lanes} />);
+    const mute = getByRole("button", { name: "Mute Voice" });
+    const solo = getByRole("button", { name: "Solo Voice" });
+    expect(mute.className).toContain("before:inset-[min(0px,calc((100%-49px)/2))]");
+    expect(solo.className).toContain("before:inset-[min(0px,calc((100%-49px)/2))]");
+    fireEvent.click(container.querySelector("[data-piece='cut']")!);
+    const handle = getByRole("slider", { name: "Trim start of Cut" });
+    expect(handle.className).toContain("w-[var(--studio-handle-hit)]");
+    expect(getByRole("slider", { name: "Playhead" }).className).toContain("before:inset-[min(0px,calc((100%-49px)/2))]");
+    cleanup();
+    window.matchMedia = previous;
+  });
   test("returns the three full literal class strings", () => {
     expect(hitArea(1)).toBe("relative before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']");
     expect(hitArea(2)).toBe("relative before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']");
