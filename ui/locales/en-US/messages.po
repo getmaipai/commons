@@ -1054,7 +1054,7 @@ msgid "ui.active"
 msgstr "active"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:39
+#: src/elements/activity-popover.tsx:53
 msgid "ui.Activity"
 msgstr "Activity"
 
@@ -1874,7 +1874,7 @@ msgid "ui.Can view"
 msgstr "Can view"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:49
+#: src/elements/activity-popover.tsx:63
 #: src/elements/adult-lock.tsx:376
 #: src/elements/feedback-dialog.tsx:174
 #: src/elements/image-editor.tsx:1740
@@ -2246,6 +2246,11 @@ msgid "ui.Clear selection"
 msgstr "Clear selection"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:98
+msgid "ui.Clear this"
+msgstr "Clear this"
+
+#. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:244
 msgid "ui.Clear view"
 msgstr "Clear view"
@@ -2295,7 +2300,7 @@ msgstr "Clips"
 #: src/dashboard/components/ui/dialog.tsx:91
 #: src/dashboard/components/ui/dialog.tsx:129
 #: src/dashboard/components/ui/sheet.tsx:76
-#: src/elements/activity-popover.tsx:50
+#: src/elements/activity-popover.tsx:64
 #: src/elements/adult-lock.tsx:384
 #: src/elements/clip-feed.tsx:38
 #: src/elements/media-viewer.tsx:111
@@ -3114,7 +3119,7 @@ msgid "ui.Discuss"
 msgstr "Discuss"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:45
+#: src/elements/activity-popover.tsx:59
 msgid "ui.Disk"
 msgstr "Disk"
 
@@ -4919,7 +4924,7 @@ msgid "ui.Live"
 msgstr "Live"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:44
+#: src/elements/activity-popover.tsx:58
 msgid "ui.Load"
 msgstr "Load"
 
@@ -5195,23 +5200,23 @@ msgid "ui.Makeup"
 msgstr "Makeup"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:67
+#: src/elements/activity-popover.tsx:81
 msgid "ui.making"
 msgstr "making"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:41
+#: src/elements/activity-popover.tsx:55
 #: src/elements/music-track.tsx:38
 msgid "ui.Making"
 msgstr "Making"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:67
+#: src/elements/activity-popover.tsx:81
 msgid "ui.making {percent} percent"
 msgstr "making {percent} percent"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:68
+#: src/elements/activity-popover.tsx:82
 msgid "ui.Making {percent}%"
 msgstr "Making {percent}%"
 
@@ -5327,7 +5332,7 @@ msgid "ui.memory"
 msgstr "memory"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:43
+#: src/elements/activity-popover.tsx:57
 #: src/elements/project-settings.tsx:70
 msgid "ui.Memory"
 msgstr "Memory"
@@ -6414,7 +6419,7 @@ msgid "ui.Nothing is running right now."
 msgstr "Nothing is running right now."
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:54
+#: src/elements/activity-popover.tsx:68
 msgid "ui.Nothing is running."
 msgstr "Nothing is running."
 
@@ -6494,7 +6499,7 @@ msgid "ui.Nothing would change. Your setup already matches the recommendation."
 msgstr "Nothing would change. Your setup already matches the recommendation."
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:53
+#: src/elements/activity-popover.tsx:67
 msgid "ui.Notices"
 msgstr "Notices"
 
@@ -6662,6 +6667,7 @@ msgid "ui.Only the Stack's record is removed. The server itself is not touched."
 msgstr "Only the Stack's record is removed. The server itself is not touched."
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:98
 #: src/elements/cover-tile.tsx:22
 #: src/elements/media-viewer.tsx:125
 #: src/ui/media-tiles.tsx:53
@@ -7011,7 +7017,7 @@ msgid "ui.paused"
 msgstr "paused"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:40
+#: src/elements/activity-popover.tsx:54
 #: src/primitives/ArticleView.tsx:438
 #: src/primitives/ArticleView.tsx:537
 #: src/stack/StackActivityPage.tsx:44
@@ -8202,6 +8208,7 @@ msgid "ui.Retake point {time}"
 msgstr "Retake point {time}"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:98
 #: src/elements/error-state.tsx:47
 #: src/elements/job-progress.tsx:306
 #: src/elements/job-progress.tsx:380
@@ -8296,7 +8303,7 @@ msgid "ui.Run on external GPU"
 msgstr "Run on external GPU"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:51
+#: src/elements/activity-popover.tsx:65
 #: src/elements/KitGalleryShowcase.tsx:110
 msgid "ui.Run status"
 msgstr "Run status"
@@ -8652,6 +8659,11 @@ msgstr "Secret set"
 #: src/stack/StackOsUpdatesPage.tsx:94
 msgid "ui.Security"
 msgstr "Security"
+
+#. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:98
+msgid "ui.See all"
+msgstr "See all"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/Notifications.tsx:105
@@ -9423,7 +9435,7 @@ msgid "ui.Step {step} of {total} · {label}"
 msgstr "Step {step} of {total} · {label}"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:47
+#: src/elements/activity-popover.tsx:61
 #: src/elements/image-generation.tsx:21
 #: src/elements/music-track.tsx:35
 #: src/elements/video-player.tsx:114
@@ -9474,7 +9486,7 @@ msgid "ui.Stop recording"
 msgstr "Stop recording"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:48
+#: src/elements/activity-popover.tsx:62
 msgid "ui.Stop this task?"
 msgstr "Stop this task?"
 
@@ -9691,7 +9703,7 @@ msgid "ui.Tap to interrupt"
 msgstr "Tap to interrupt"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:42
+#: src/elements/activity-popover.tsx:56
 msgid "ui.Tasks"
 msgstr "Tasks"
 
@@ -9706,7 +9718,7 @@ msgid "ui.temperature"
 msgstr "temperature"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:46
+#: src/elements/activity-popover.tsx:60
 #: src/elements/weather-forecast-page.tsx:47
 msgid "ui.Temperature"
 msgstr "Temperature"
@@ -10285,7 +10297,7 @@ msgid "ui.this clip"
 msgstr "this clip"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:52
+#: src/elements/activity-popover.tsx:66
 #: src/stack/StackActivityPage.tsx:264
 #: src/stack/StackCategorySheet.tsx:60
 msgid "ui.This computer"

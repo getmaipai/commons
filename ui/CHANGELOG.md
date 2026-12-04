@@ -1,3 +1,7 @@
+## [ui-v0.5.898] - 2026-12-04
+
+- Restore the ActivityPopover public API and StatusCard activity rows while preserving VC5 run status features.
+
 ## [ui-v0.5.897] - 2026-12-03
 
 - VC9: Settings sidebar groups now read Yours, Use, The home and Maintenance.
