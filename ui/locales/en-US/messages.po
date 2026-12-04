@@ -218,7 +218,7 @@ msgstr "{done} of {total, plural, one {# shot} other {# shots}} done"
 #. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:370
 #: src/elements/job-progress.tsx:438
-#: src/elements/status-card.tsx:80
+#: src/elements/status-card.tsx:84
 #: src/stack/downloadWords.ts:27
 msgid "ui.{done} of {total}"
 msgstr "{done} of {total}"
@@ -931,6 +931,11 @@ msgid "ui.A name, like home-accounts"
 msgstr "A name, like home-accounts"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.A new picture is ready"
+msgstr "A new picture is ready"
+
+#. js-lingui-explicit-id
 #: src/settings/SettingsShowcase.tsx:37
 msgid "ui.A number of words to aim for."
 msgstr "A number of words to aim for."
@@ -1049,9 +1054,7 @@ msgid "ui.active"
 msgstr "active"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:87
-#: src/elements/activity-popover.tsx:87
-#: src/elements/activity-popover.tsx:92
+#: src/elements/activity-popover.tsx:39
 msgid "ui.Activity"
 msgstr "Activity"
 
@@ -1871,6 +1874,7 @@ msgid "ui.Can view"
 msgstr "Can view"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:49
 #: src/elements/adult-lock.tsx:376
 #: src/elements/feedback-dialog.tsx:174
 #: src/elements/image-editor.tsx:1740
@@ -2242,11 +2246,6 @@ msgid "ui.Clear selection"
 msgstr "Clear selection"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:104
-msgid "ui.Clear this"
-msgstr "Clear this"
-
-#. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:244
 msgid "ui.Clear view"
 msgstr "Clear view"
@@ -2296,6 +2295,7 @@ msgstr "Clips"
 #: src/dashboard/components/ui/dialog.tsx:91
 #: src/dashboard/components/ui/dialog.tsx:129
 #: src/dashboard/components/ui/sheet.tsx:76
+#: src/elements/activity-popover.tsx:50
 #: src/elements/adult-lock.tsx:384
 #: src/elements/clip-feed.tsx:38
 #: src/elements/media-viewer.tsx:111
@@ -2363,6 +2363,11 @@ msgstr "Closed"
 #: src/stack/StackBrowserPage.tsx:394
 msgid "ui.Closing..."
 msgstr "Closing..."
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Clover update is ready"
+msgstr "Clover update is ready"
 
 #. js-lingui-explicit-id
 #: src/elements/project-mark.tsx:98
@@ -2563,7 +2568,7 @@ msgid "ui.Context"
 msgstr "Context"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:110
+#: src/elements/KitGalleryShowcase.tsx:112
 msgid "ui.Context menu and shortcut keys"
 msgstr "Context menu and shortcut keys"
 
@@ -3109,6 +3114,11 @@ msgid "ui.Discuss"
 msgstr "Discuss"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:45
+msgid "ui.Disk"
+msgstr "Disk"
+
+#. js-lingui-explicit-id
 #: src/stack/StackModelsPage.tsx:254
 msgid "ui.Disk space"
 msgstr "Disk space"
@@ -3172,9 +3182,11 @@ msgstr "done"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:34
+#: src/elements/KitGalleryShowcase.tsx:110
 #: src/elements/prompt-bar.tsx:992
 #: src/elements/proposal-card.tsx:76
 #: src/elements/share-dialog.tsx:130
+#: src/elements/task-float.tsx:29
 #: src/primitives/BatchBar.tsx:40
 #: src/primitives/reorder.tsx:155
 #: src/primitives/Tour.tsx:50
@@ -3641,7 +3653,7 @@ msgid "ui.example.com or *.example.com"
 msgstr "example.com or *.example.com"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:60
+#: src/elements/KitGalleryShowcase.tsx:62
 msgid "ui.Existing kit parts and their current states."
 msgstr "Existing kit parts and their current states."
 
@@ -3940,6 +3952,11 @@ msgstr "Flip horizontal"
 #: src/elements/image-editor.tsx:1392
 msgid "ui.Flip vertical"
 msgstr "Flip vertical"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Floating task card"
+msgstr "Floating task card"
 
 #. js-lingui-explicit-id
 #: src/elements/project-mark.tsx:88
@@ -4902,6 +4919,11 @@ msgid "ui.Live"
 msgstr "Live"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:44
+msgid "ui.Load"
+msgstr "Load"
+
+#. js-lingui-explicit-id
 #: src/stack/StackMemoryNow.tsx:33
 msgid "ui.loading"
 msgstr "loading"
@@ -5173,33 +5195,42 @@ msgid "ui.Makeup"
 msgstr "Makeup"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:80
+#: src/elements/activity-popover.tsx:67
 msgid "ui.making"
 msgstr "making"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:77
-#: src/elements/activity-popover.tsx:88
-#: src/elements/activity-popover.tsx:88
+#: src/elements/activity-popover.tsx:41
 #: src/elements/music-track.tsx:38
 msgid "ui.Making"
 msgstr "Making"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:81
+#: src/elements/activity-popover.tsx:67
 msgid "ui.making {percent} percent"
 msgstr "making {percent} percent"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:78
+#: src/elements/activity-popover.tsx:68
 msgid "ui.Making {percent}%"
 msgstr "Making {percent}%"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Making a garden picture"
+msgstr "Making a garden picture"
 
 #. js-lingui-explicit-id
 #: src/elements/voice-line-row.tsx:57
 #: src/elements/VoiceLineRowShowcase.tsx:35
 msgid "ui.Making a new reading"
 msgstr "Making a new reading"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Making a song"
+msgstr "Making a song"
 
 #. js-lingui-explicit-id
 #: src/schema/MediaStageNodeView.tsx:82
@@ -5296,6 +5327,7 @@ msgid "ui.memory"
 msgstr "memory"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:43
 #: src/elements/project-settings.tsx:70
 msgid "ui.Memory"
 msgstr "Memory"
@@ -5788,6 +5820,11 @@ msgstr "Network routes could not be read. Reload the page."
 #: src/elements/project-mark.tsx:74
 msgid "ui.Neutral"
 msgstr "Neutral"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Neutral done"
+msgstr "Neutral done"
 
 #. js-lingui-explicit-id
 #: src/elements/band.tsx:63
@@ -6377,6 +6414,11 @@ msgid "ui.Nothing is running right now."
 msgstr "Nothing is running right now."
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:54
+msgid "ui.Nothing is running."
+msgstr "Nothing is running."
+
+#. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:125
 msgid "ui.Nothing is sent to the web until you press Enter."
 msgstr "Nothing is sent to the web until you press Enter."
@@ -6450,6 +6492,11 @@ msgstr "Nothing to show right now."
 #: src/stack/StackRecommended.tsx:77
 msgid "ui.Nothing would change. Your setup already matches the recommendation."
 msgstr "Nothing would change. Your setup already matches the recommendation."
+
+#. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:53
+msgid "ui.Notices"
+msgstr "Notices"
 
 #. js-lingui-explicit-id
 #: src/stack/StackNotificationsPage.tsx:143
@@ -6615,7 +6662,6 @@ msgid "ui.Only the Stack's record is removed. The server itself is not touched."
 msgstr "Only the Stack's record is removed. The server itself is not touched."
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:100
 #: src/elements/cover-tile.tsx:22
 #: src/elements/media-viewer.tsx:125
 #: src/ui/media-tiles.tsx:53
@@ -6965,7 +7011,7 @@ msgid "ui.paused"
 msgstr "paused"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:75
+#: src/elements/activity-popover.tsx:40
 #: src/primitives/ArticleView.tsx:438
 #: src/primitives/ArticleView.tsx:537
 #: src/stack/StackActivityPage.tsx:44
@@ -7318,6 +7364,12 @@ msgid "ui.Preferred"
 msgstr "Preferred"
 
 #. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Preparing a video"
+msgstr "Preparing a video"
+
+#. js-lingui-explicit-id
 #: src/elements/robot-face.tsx:29
 msgid "ui.present"
 msgstr "present"
@@ -7357,7 +7409,7 @@ msgid "ui.Preview"
 msgstr "Preview"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:112
+#: src/elements/KitGalleryShowcase.tsx:114
 msgid "ui.Preview largest text"
 msgstr "Preview largest text"
 
@@ -8088,7 +8140,7 @@ msgid "ui.Restore {style}"
 msgstr "Restore {style}"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:112
+#: src/elements/KitGalleryShowcase.tsx:114
 msgid "ui.Restore default text"
 msgstr "Restore default text"
 
@@ -8150,7 +8202,6 @@ msgid "ui.Retake point {time}"
 msgstr "Retake point {time}"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:99
 #: src/elements/error-state.tsx:47
 #: src/elements/job-progress.tsx:306
 #: src/elements/job-progress.tsx:380
@@ -8169,7 +8220,7 @@ msgid "ui.Right-click or long-press this collection"
 msgstr "Right-click or long-press this collection"
 
 #. js-lingui-explicit-id
-#: src/elements/KitGalleryShowcase.tsx:110
+#: src/elements/KitGalleryShowcase.tsx:112
 msgid "ui.Right-click, Shift+F10, Menu key, or long-press"
 msgstr "Right-click, Shift+F10, Menu key, or long-press"
 
@@ -8245,6 +8296,12 @@ msgid "ui.Run on external GPU"
 msgstr "Run on external GPU"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:51
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Run status"
+msgstr "Run status"
+
+#. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:78
 #: src/elements/message-queue.tsx:43
 #: src/elements/trace-waterfall.tsx:29
@@ -8266,6 +8323,11 @@ msgstr "Running elsewhere"
 #: src/stack/StackActivityPage.tsx:251
 msgid "ui.Running now"
 msgstr "Running now"
+
+#. js-lingui-explicit-id
+#: src/elements/task-float.tsx:25
+msgid "ui.Running tasks"
+msgstr "Running tasks"
 
 #. js-lingui-explicit-id
 #: src/stack/StackConnectionsPage.tsx:40
@@ -8381,6 +8443,11 @@ msgstr "Saved moments"
 #: src/stack/StackBrowserPage.tsx:609
 msgid "ui.Saved sign-in (optional)"
 msgstr "Saved sign-in (optional)"
+
+#. js-lingui-explicit-id
+#: src/elements/KitGalleryShowcase.tsx:110
+msgid "ui.Saved to the garden."
+msgstr "Saved to the garden."
 
 #. js-lingui-explicit-id
 #: src/schema/ImageEditorNodeView.tsx:129
@@ -8585,11 +8652,6 @@ msgstr "Secret set"
 #: src/stack/StackOsUpdatesPage.tsx:94
 msgid "ui.Security"
 msgstr "Security"
-
-#. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:83
-msgid "ui.See all"
-msgstr "See all"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/Notifications.tsx:105
@@ -9361,7 +9423,7 @@ msgid "ui.Step {step} of {total} · {label}"
 msgstr "Step {step} of {total} · {label}"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:102
+#: src/elements/activity-popover.tsx:47
 #: src/elements/image-generation.tsx:21
 #: src/elements/music-track.tsx:35
 #: src/elements/video-player.tsx:114
@@ -9376,6 +9438,11 @@ msgstr "Stop"
 #: src/stack/StackDownloads.tsx:34
 msgid "ui.Stop {name}"
 msgstr "Stop {name}"
+
+#. js-lingui-explicit-id
+#: src/elements/task-float.tsx:32
+msgid "ui.Stop {title}"
+msgstr "Stop {title}"
 
 #. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:1060
@@ -9407,10 +9474,20 @@ msgid "ui.Stop recording"
 msgstr "Stop recording"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:48
+msgid "ui.Stop this task?"
+msgstr "Stop this task?"
+
+#. js-lingui-explicit-id
 #: src/elements/composer-voice.aui.tsx:19
 #: src/elements/thread.aui.tsx:1192
 msgid "ui.Stop voice input"
 msgstr "Stop voice input"
+
+#. js-lingui-explicit-id
+#: src/elements/task-float.tsx:29
+msgid "ui.Stopped"
+msgstr "Stopped"
 
 #. js-lingui-explicit-id
 #: src/stack/activityWords.ts:69
@@ -9614,6 +9691,11 @@ msgid "ui.Tap to interrupt"
 msgstr "Tap to interrupt"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:42
+msgid "ui.Tasks"
+msgstr "Tasks"
+
+#. js-lingui-explicit-id
 #: src/elements/project-mark.tsx:77
 msgid "ui.Teal"
 msgstr "Teal"
@@ -9624,6 +9706,7 @@ msgid "ui.temperature"
 msgstr "temperature"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:46
 #: src/elements/weather-forecast-page.tsx:47
 msgid "ui.Temperature"
 msgstr "Temperature"
@@ -10202,6 +10285,7 @@ msgid "ui.this clip"
 msgstr "this clip"
 
 #. js-lingui-explicit-id
+#: src/elements/activity-popover.tsx:52
 #: src/stack/StackActivityPage.tsx:264
 #: src/stack/StackCategorySheet.tsx:60
 msgid "ui.This computer"
@@ -11395,6 +11479,7 @@ msgid "ui.Wipe up"
 msgstr "Wipe up"
 
 #. js-lingui-explicit-id
+#: src/elements/task-float.tsx:28
 #: src/stack/StackLorasPage.tsx:88
 msgid "ui.Work in progress"
 msgstr "Work in progress"
@@ -11408,6 +11493,7 @@ msgstr "working"
 #: src/elements/activity-feed.tsx:33
 #: src/elements/companion-stage.tsx:96
 #: src/elements/job-progress.tsx:97
+#: src/elements/task-float.tsx:29
 #: src/stack/StackBrowserPage.tsx:505
 #: src/stack/StackHealthPage.tsx:110
 #: src/stack/StackNotificationsPage.tsx:38

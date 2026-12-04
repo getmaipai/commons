@@ -22,6 +22,7 @@ export interface StatusCardProps {
   /** A tabular byte counter under the line: "120 MB of 1.2 GB", or just "120 MB" when the total is not known. */
   bytes?: { done: number; total?: number }
   textStyle?: "default" | "status"
+  tone?: "tinted" | "neutral"
   action?: { label: string; onSelect: () => void; tone?: "primary" | "quiet" }
   secondary?: { label: string; onSelect: () => void }
   accent?: "app" | "create"
@@ -49,7 +50,7 @@ const roles: Record<StatusCardKind, "status" | "alert"> = {
   progress: "status", waiting: "status", done: "status", attention: "alert", problem: "alert", info: "status",
 }
 
-export function StatusCard({ kind, stateWord, title, line, lead, icon, progress, thumb, bar, progressLabel, bytes, textStyle = "default", action, secondary, accent, className }: StatusCardProps) {
+export function StatusCard({ kind, stateWord, title, line, lead, icon, progress, thumb, bar, progressLabel, bytes, textStyle = "default", tone = "tinted", action, secondary, accent, className }: StatusCardProps) {
   const accentColor = accent === "create" ? "var(--accent-create)" : accent === "app" ? "var(--accent-app)" : tint.progress
   const ink = kind === "progress" ? accentColor : tint[kind]
   const barColor = kind === "progress" ? accentColor : tint[kind]
@@ -71,7 +72,10 @@ export function StatusCard({ kind, stateWord, title, line, lead, icon, progress,
   ) : thumb && kind === "done" ? <SafeImage src={thumb} alt="" kind="picture" width={56} height={56} className="size-14 shrink-0 rounded-xl object-cover" /> : (
     <div className="flex size-14 shrink-0 items-center justify-center rounded-full" style={{ background: bg[kind], color: ink }}>{icon}</div>
   )
-  return <section role={roles[kind]} data-status-kind={kind} style={{ background: statusCardSurface[kind] }} className={cn("@container flex flex-wrap items-center gap-4 rounded-[var(--radius-card)] p-4 ring-1 ring-inset ring-[var(--hairline)]", className)}>
+  const neutral = tone === "neutral" && kind !== "attention" && kind !== "problem"
+  const surface = neutral ? "var(--surface-2)" : statusCardSurface[kind]
+  const background = neutral ? surface : kind === "attention" || kind === "problem" ? bg[kind] : surface
+  return <section role={roles[kind]} data-status-kind={kind} data-tone={tone} style={{ background }} className={cn("@container flex flex-wrap items-center gap-4 rounded-[var(--radius-card)] p-4 ring-1 ring-inset ring-[var(--hairline)]", className)}>
     {lead ?? defaultLead}
     <div className="min-w-0 flex-1">
       {stateWord && <div className="text-[11px] font-medium uppercase tracking-[.1em]" style={{ color: ink }}>{stateWord}</div>}
@@ -81,8 +85,8 @@ export function StatusCard({ kind, stateWord, title, line, lead, icon, progress,
       {barValue !== undefined && <div role={progressLabel ? "progressbar" : undefined} aria-label={progressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.max(0, Math.min(100, barValue))} className="mt-2 h-1 overflow-hidden rounded-full bg-[var(--surface-1)]"><div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, barValue))}%`, background: barColor }} /></div>}
     </div>
     {(action || secondary) ? <div className="flex shrink-0 items-center gap-2 @max-[430px]:order-last @max-[430px]:basis-full @max-[430px]:ps-[72px]">
-        {action && <Button type="button" size="xs" shape="pill" variant={action.tone === "quiet" ? "outline" : "inverse"} onClick={action.onSelect}>{action.label}</Button>}
-        {secondary && <button type="button" className="text-sm text-muted-foreground underline-offset-4 hover:underline" onClick={secondary.onSelect}>{secondary.label}</button>}
+        {action && <span className="relative inline-flex before:absolute before:inset-[min(0px,calc((100%-45px)/2))] before:content-['']"><Button type="button" size="sm" shape="pill" variant={action.tone === "quiet" ? "outline" : "inverse"} onClick={action.onSelect}>{action.label}</Button></span>}
+        {secondary && <button type="button" aria-label={secondary.label} title={secondary.label} className="relative flex size-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted before:absolute before:inset-[min(0px,calc((100%-45px)/2))] before:content-['']" onClick={secondary.onSelect}><span aria-hidden="true">×</span></button>}
       </div> : null}
   </section>
 }

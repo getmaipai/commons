@@ -8,6 +8,12 @@ const MB = 1024 ** 2;
 const GB = 1024 ** 3;
 
 describe("StatusCard byte line", () => {
+  test("neutral done uses the base surface while problem keeps its tint", () => {
+    const v = render(<><StatusCard tone="neutral" kind="done" title="Ready" /><StatusCard tone="neutral" kind="problem" title="Issue" /></>);
+    const [done, problem] = [...v.container.querySelectorAll("section")] as [HTMLElement, HTMLElement];
+    expect(done.getAttribute("style")).toBe("background: var(--surface-2);");
+    expect(problem.getAttribute("style")).toBe("background: var(--tint-problem);");
+  });
   test("bytes line renders and updates", () => {
     const v = render(<StatusCard kind="progress" title="Downloading" bytes={{ done: 120 * MB, total: 1.2 * GB }} />);
     const line = v.container.querySelector("[data-slot=status-card-bytes]") as HTMLElement;

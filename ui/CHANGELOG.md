@@ -1,3 +1,7 @@
+## [ui-v0.5.895] - 2026-12-03
+
+- Run status popover: task progress rows, optional computer meters, notices and two-step Stop confirmation; add the floating task card, neutral StatusCard tone and calm toast duration and action styling. Registered both task elements in the kit gallery and element plan.
+
 ## [ui-v0.5.894] - 2026-12-03
 
 - VC8: Tour cards now show step pips, optional looping examples and a Try it action; switches add a comfortable large size.

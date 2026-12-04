@@ -1,116 +1,91 @@
 "use client";
 
-import { useMemo, useRef, type ReactNode } from "react";
-import { BellIcon, ImageIcon, MusicIcon, VideoIcon } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { BellIcon, XIcon } from "lucide-react";
 import { i18n } from "@/kit/i18n";
 import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/kit/ui/popover";
-import { StatusCard, type StatusCardKind } from "./status-card";
 
 export interface ActivityPopoverItem {
   id: string;
   state: "running" | "done" | "failed";
   title: string;
   subtitle?: string;
-  /** Muted line under the title. Falls back to step, then subtitle. */
   line?: string;
   stateWord?: string;
-  thumbnailUrl?: string;
-  kind?: "picture" | "video" | "music" | "voice";
-  /** Card kind override. Defaults by state: running is progress, done is done, failed is problem. */
-  cardKind?: StatusCardKind;
-  /** Custom lead icon. A done row without a thumbnail and with a kind uses the kind icon instead. */
-  icon?: ReactNode;
   progress?: number;
   step?: string;
-  project?: string;
   at?: string;
-  href?: string;
-  /** Label of the main action button. Defaults to "Open". */
-  actionLabel?: string;
-  onClear?: () => void;
-  /** Label of the clear action. Defaults to "Clear this". */
-  clearLabel?: string;
 }
 
+export interface ActivityNotice { id: string; title: string; line?: string; tone?: "info" | "attention" | "problem" }
+export interface ActivityMeters { memory?: { used: number; total: number }; temperature?: number; load?: number; disk?: number }
 export interface ActivityPopoverProps {
   items: ActivityPopoverItem[];
   onOpen: (id: string) => void;
   onStop?: (id: string) => void;
-  onRetry?: (id: string) => void;
-  emptyLabel: ReactNode;
-  /** How many rows the list shows before the See all row. Defaults to 5. */
+  emptyLabel?: React.ReactNode;
   limit?: number;
-  /** Label of the See all row. Defaults to "See all". */
-  seeAllLabel?: string;
-  onSeeAll?: () => void;
   trigger?: "bell" | "capsule";
   blocked?: boolean;
   blockedLabel?: string;
   runningLabel?: (percent: number | null) => string;
+  meters?: ActivityMeters;
+  notices?: ActivityNotice[];
+  summary?: string;
 }
 
-const cardKindFor = (state: ActivityPopoverItem["state"]): StatusCardKind => state === "running" ? "progress" : state === "done" ? "done" : "problem";
-
-const kindIconFor = (kind: NonNullable<ActivityPopoverItem["kind"]>): ReactNode => {
-  if (kind === "video") return <VideoIcon aria-hidden="true" className="size-5" />;
-  if (kind === "music" || kind === "voice") return <MusicIcon aria-hidden="true" className="size-5" />;
-  return <ImageIcon aria-hidden="true" className="size-5" />;
+const pct = (n?: number) => n === undefined || !Number.isFinite(n) ? null : Math.round(Math.max(0, Math.min(100, n <= 1 ? n * 100 : n)));
+const copy = {
+  activity: () => i18n._({ id: "ui.Activity", message: "Activity" }),
+  paused: () => i18n._({ id: "ui.Paused", message: "Paused" }),
+  making: () => i18n._({ id: "ui.Making", message: "Making" }),
+  tasks: () => i18n._({ id: "ui.Tasks", message: "Tasks" }),
+  memory: () => i18n._({ id: "ui.Memory", message: "Memory" }),
+  load: () => i18n._({ id: "ui.Load", message: "Load" }),
+  disk: () => i18n._({ id: "ui.Disk", message: "Disk" }),
+  temperature: () => i18n._({ id: "ui.Temperature", message: "Temperature" }),
+  stop: () => i18n._({ id: "ui.Stop", message: "Stop" }),
+  stopQuestion: () => i18n._({ id: "ui.Stop this task?", message: "Stop this task?" }),
+  cancel: () => i18n._({ id: "ui.Cancel", message: "Cancel" }),
+  close: () => i18n._({ id: "ui.Close", message: "Close" }),
+  runStatus: () => i18n._({ id: "ui.Run status", message: "Run status" }),
+  computer: () => i18n._({ id: "ui.This computer", message: "This computer" }),
+  notices: () => i18n._({ id: "ui.Notices", message: "Notices" }),
+  nothing: () => i18n._({ id: "ui.Nothing is running.", message: "Nothing is running." }),
 };
 
-const normalizedPercent = (progress: number | undefined): number | null => {
-  if (progress === undefined || !Number.isFinite(progress)) return null;
-  return Math.round(Math.max(0, Math.min(1, progress <= 1 ? progress : progress / 100)) * 100);
-};
-
-export function ActivityPopover({ items, onOpen, onStop, onRetry, emptyLabel, limit = 5, seeAllLabel, onSeeAll, trigger = "bell", blocked = false, blockedLabel, runningLabel }: ActivityPopoverProps) {
-  const ordered = useMemo(() => [...items].sort((a, b) => {
-    const rank = (state: ActivityPopoverItem["state"]) => state === "running" ? 0 : 1;
-    return rank(a.state) - rank(b.state) || (Date.parse(b.at ?? "") || 0) - (Date.parse(a.at ?? "") || 0);
-  }), [items]);
-  const visible = ordered.slice(0, limit);
-  const running = items.filter((item) => item.state === "running").length;
-  const firstRunning = items.find((item) => item.state === "running");
-  const percent = normalizedPercent(firstRunning?.progress);
-  const isCapsule = trigger === "capsule" && (blocked || running > 0);
-  const blockedText = blockedLabel ?? i18n._({ id: "ui.Paused", message: "Paused" });
-  const makingText = runningLabel?.(percent) ?? (percent === null
-    ? i18n._({ id: "ui.Making", message: "Making" })
-    : i18n._({ id: "ui.Making {percent}%", message: "Making {percent}%", values: { percent } }));
-  const accessibleState = blocked ? blockedText : (percent === null
-    ? i18n._({ id: "ui.making", message: "making" })
-    : i18n._({ id: "ui.making {percent} percent", message: "making {percent} percent", values: { percent } }));
+export function ActivityPopover({ items, onOpen, onStop, emptyLabel, limit = 5, trigger = "bell", blocked = false, blockedLabel, runningLabel, meters, notices = [], summary }: ActivityPopoverProps) {
+  const ordered = useMemo(() => [...items].sort((a, b) => (a.state === "running" ? 0 : 1) - (b.state === "running" ? 0 : 1) || (Date.parse(b.at ?? "") || 0) - (Date.parse(a.at ?? "") || 0)), [items]);
+  const jobs = ordered.filter((item) => item.state === "running");
+  const first = jobs[0];
+  const percent = pct(first?.progress);
+  const capsule = trigger === "capsule" && (blocked || jobs.length > 0);
+  const [confirmId, setConfirmId] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const seeAllText = seeAllLabel ?? i18n._({ id: "ui.See all", message: "See all" });
+  useEffect(() => { if (confirmId && !jobs.some((job) => job.id === confirmId)) setConfirmId(null); }, [confirmId, jobs]);
+  const accessible = blocked ? blockedLabel ?? copy.paused() : percent === null ? i18n._({ id: "ui.making", message: "making" }) : i18n._({ id: "ui.making {percent} percent", message: "making {percent} percent", values: { percent } });
+  const runLabel = runningLabel?.(percent) ?? (percent === null ? copy.making() : i18n._({ id: "ui.Making {percent}%", message: "Making {percent}%", values: { percent } }));
+  const close = () => setOpen(false);
+  const meterRows = meters ? [
+    meters.memory ? { label: copy.memory(), value: meters.memory.total > 0 ? meters.memory.used / meters.memory.total * 100 : 0, detail: `${meters.memory.used} / ${meters.memory.total}`, warn: meters.memory.total > 0 && meters.memory.used / meters.memory.total >= .95 } : null,
+    meters.load !== undefined ? { label: copy.load(), value: meters.load, detail: `${Math.round(meters.load)}%`, warn: false } : null,
+    meters.disk !== undefined ? { label: copy.disk(), value: meters.disk, detail: `${Math.round(meters.disk)}%`, warn: false } : null,
+    meters.temperature !== undefined ? { label: copy.temperature(), value: 0, detail: `${meters.temperature}°C`, warn: false, hot: meters.temperature >= 85 } : null,
+  ].filter(Boolean) as { label: string; value: number; detail: string; warn: boolean; hot?: boolean }[] : [];
 
-  return <Popover onOpenChange={(open) => { if (!open) requestAnimationFrame(() => triggerRef.current?.focus()); }}>
-    <PopoverTrigger asChild>
-      <button ref={triggerRef} type="button" aria-label={isCapsule ? `${i18n._({ id: "ui.Activity", message: "Activity" })}, ${accessibleState}` : i18n._({ id: "ui.Activity", message: "Activity" })} className={isCapsule ? "relative flex h-[var(--ctl)] items-center gap-2 rounded-full border border-[var(--elevation-hairline)] bg-[var(--surface-glass)] px-3 text-[13px] font-medium text-foreground backdrop-blur-[var(--glass-blur)] transition-[width] duration-[var(--motion-pill)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" : "relative flex size-12 items-center justify-center rounded-full text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"} data-slot={isCapsule ? "activity-capsule" : "activity-bell"}>
-        {isCapsule ? blocked ? <><span data-slot="activity-blocked-dot" aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--status-warning)]" /><span className="hidden min-[400px]:inline">{blockedText}</span></> : <><svg role="progressbar" aria-label={percent === null ? i18n._({ id: "ui.Making", message: "Making" }) : `${percent}%`} aria-valuemin={0} aria-valuemax={100} {...(percent === null ? {} : { "aria-valuenow": percent })} viewBox="0 0 16 16" className={`size-4 shrink-0 ${percent === null ? "animate-spin" : ""}`}><circle cx="8" cy="8" r="6" fill="none" stroke="var(--chip-press)" strokeWidth="2" /><circle cx="8" cy="8" r="6" fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeDasharray={percent === null ? undefined : `${percent * 0.377} 100`} transform="rotate(-90 8 8)" /></svg><span className="hidden min-[400px]:inline">{percent === null ? makingText : <>{i18n._({ id: "ui.Making", message: "Making" })} <span data-slot="activity-percent" className="inline-block min-w-[3ch] text-right tabular-nums">{percent}%</span></>}</span>{running > 1 ? <span className="text-muted-foreground">+{running - 1}</span> : null}</> : <><span className="flex size-11 items-center justify-center"><BellIcon aria-hidden="true" className="size-5" /></span>{running > 0 ? <span aria-hidden="true" className="absolute end-0 top-0 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-medium text-primary-foreground">{running}</span> : null}</>}
-      </button>
-    </PopoverTrigger>
-    <PopoverContent align="end" width="auto" className="w-[min(24rem,calc(100vw-2rem))] rounded-[var(--radius-card)] bg-[var(--surface-glass)] p-0 text-foreground shadow-[var(--shadow-glass)] ring-1 ring-inset ring-[var(--hairline)] backdrop-blur-[var(--glass-blur)]">
-      <PopoverHeader className="border-b border-border px-4 py-3"><PopoverTitle className="text-base">{i18n._({ id: "ui.Activity", message: "Activity" })}</PopoverTitle></PopoverHeader>
+  return <Popover open={open} onOpenChange={(next) => { setOpen(next); if (!next) { setConfirmId(null); requestAnimationFrame(() => triggerRef.current?.focus()); } }}>
+    <PopoverTrigger asChild><button ref={triggerRef} type="button" aria-label={capsule ? `${copy.activity()}, ${accessible}` : copy.activity()} className={capsule ? "relative flex h-[var(--ctl)] items-center gap-2 rounded-full border border-[var(--elevation-hairline)] bg-[var(--surface-glass)] px-3 text-[13px] font-medium text-foreground backdrop-blur-[var(--glass-blur)] transition-[width] duration-[var(--motion-pill)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" : "relative flex size-12 items-center justify-center rounded-full text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"} data-slot={capsule ? "activity-capsule" : "activity-bell"}>
+      {capsule ? blocked ? <><span data-slot="activity-blocked-dot" aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--status-warning)]" /><span className="hidden min-[400px]:inline">{blockedLabel ?? copy.paused()}</span></> : <><svg role="progressbar" aria-label={percent === null ? copy.making() : `${percent}%`} aria-valuemin={0} aria-valuemax={100} {...(percent === null ? {} : { "aria-valuenow": percent })} viewBox="0 0 16 16" className={`size-4 shrink-0 ${percent === null ? "animate-spin motion-reduce:animate-none" : ""}`}><circle cx="8" cy="8" r="6" fill="none" stroke="var(--chip-press)" strokeWidth="2" /><circle cx="8" cy="8" r="6" fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeDasharray={percent === null ? "30 100" : `${percent * .377} 100`} transform="rotate(-90 8 8)" /></svg><span className="hidden min-[400px]:inline">{percent === null ? runLabel : <>{copy.making()} <span data-slot="activity-percent" className="inline-block min-w-[3ch] text-right tabular-nums">{percent}%</span></>}</span>{jobs.length > 1 ? <span className="text-muted-foreground">+{jobs.length - 1}</span> : null}</> : <><span className="flex size-11 items-center justify-center"><BellIcon aria-hidden="true" className="size-5" /></span>{jobs.length > 0 ? <span aria-hidden="true" className="absolute end-0 top-0 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-medium text-primary-foreground">{jobs.length}</span> : null}</>}
+    </button></PopoverTrigger>
+    <PopoverContent align="end" width="auto" className="w-[min(20rem,calc(100vw-2rem))] rounded-[var(--radius-dock)] bg-[var(--surface-glass)] p-0 text-foreground shadow-[var(--shadow-glass)] ring-1 ring-inset ring-[var(--hairline)] backdrop-blur-[var(--glass-blur)]">
+      <PopoverHeader className="flex flex-row items-center justify-between border-b border-border px-4 py-3"><PopoverTitle className="text-base">{copy.runStatus()}</PopoverTitle><button type="button" aria-label={copy.close()} onClick={close} className="relative flex size-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']"><XIcon className="size-4" /></button></PopoverHeader>
       <div data-slot="activity-popover-list" className="max-h-[min(70vh,32rem)] overflow-y-auto overscroll-contain">
-        {ordered.length === 0 ? <div className="px-4 py-6 text-sm text-muted-foreground">{emptyLabel}</div> : <>
-          <ul className="space-y-2 p-2">
-            {visible.map((item) => {
-              const isRunning = item.state === "running";
-              const action = item.state === "failed" && onRetry
-                ? { label: i18n._({ id: "ui.Retry", message: "Retry" }), onSelect: () => onRetry(item.id), tone: "primary" as const }
-                : { label: item.actionLabel ?? i18n._({ id: "ui.Open", message: "Open" }), onSelect: () => onOpen(item.id), tone: isRunning ? "quiet" as const : "primary" as const };
-              const secondary = isRunning && onStop
-                ? { label: i18n._({ id: "ui.Stop", message: "Stop" }), onSelect: () => onStop(item.id) }
-                : item.state === "done" && item.onClear
-                  ? { label: item.clearLabel ?? i18n._({ id: "ui.Clear this", message: "Clear this" }), onSelect: item.onClear }
-                  : undefined;
-              return <li key={item.id}>
-                <StatusCard kind={item.cardKind ?? cardKindFor(item.state)} stateWord={item.stateWord} title={item.title} line={item.line ?? item.step ?? item.subtitle} icon={item.state === "done" && !item.thumbnailUrl && item.kind ? kindIconFor(item.kind) : item.icon} thumb={item.thumbnailUrl} progress={isRunning ? item.progress : undefined} action={action} secondary={secondary} />
-              </li>;
-            })}
-          </ul>
-          {ordered.length > limit && onSeeAll ? <div className="border-t border-border p-2"><button type="button" className="w-full min-h-12 rounded-md px-3 text-sm text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" onClick={onSeeAll}>{seeAllText}</button></div> : null}
-        </>}
+        <section aria-label={copy.tasks()}><h3 className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{copy.tasks()}</h3>{jobs.length === 0 ? <p className="px-4 py-4 text-sm text-muted-foreground">{emptyLabel ?? copy.nothing()}</p> : <ul className="divide-y divide-border">{jobs.slice(0, limit).map((job) => { const value = pct(job.progress); return <li key={job.id} className="group relative flex min-h-11 items-center gap-3 px-4 py-2"><button type="button" onClick={() => onOpen(job.id)} className="min-w-0 flex-1 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><span className="block truncate text-sm font-medium">{job.title}</span>{job.line || job.step || job.subtitle ? <span className="block truncate text-xs text-muted-foreground">{job.line ?? job.step ?? job.subtitle}</span> : null}</button>{value !== null ? <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{value}%</span> : null}{onStop && <button type="button" onClick={() => setConfirmId(job.id)} aria-label={copy.stop()} className="relative flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground opacity-100 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']"><XIcon className="size-4" /></button>}<div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[var(--progress-track)] bg-[var(--surface-1)]"><div className="h-full bg-[var(--primary)] transition-[width] duration-[450ms] ease-out motion-reduce:transition-none" style={{ width: `${value ?? 30}%` }} /></div></li>; })}</ul>}</section>
+        {meterRows.length ? <section aria-label={copy.computer()} className="border-t border-border px-4 py-3"><h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{copy.computer()}</h3><div className="space-y-2">{meterRows.map((meter) => <div key={meter.label} data-level={meter.warn ? "warn" : undefined} className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-2 text-xs"><span className="text-muted-foreground">{meter.label}</span>{meter.label !== copy.temperature() ? <div className="h-1 overflow-hidden rounded-full bg-[var(--surface-1)]"><div className={`h-full ${meter.warn ? "bg-[var(--status-warning)]" : "bg-[var(--primary)]"}`} style={{ width: `${Math.max(0, Math.min(100, meter.value))}%` }} /></div> : <span />}{meter.label === copy.temperature() ? <span style={meter.hot ? { color: "var(--destructive)" } : undefined}>{meter.detail}</span> : <span className="tabular-nums text-muted-foreground">{meter.detail}</span>}</div>)}</div></section> : null}
+        {notices.length ? <section className="border-t border-border px-4 py-3"><h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{copy.notices()}</h3><ul className="space-y-2">{notices.slice(0, 6).map((notice) => <li key={notice.id} data-tone={notice.tone ?? "info"}><p className="text-sm font-medium">{notice.title}</p>{notice.line ? <p className="text-xs text-muted-foreground">{notice.line}</p> : null}</li>)}</ul></section> : null}
       </div>
+      {first ? <footer className="border-t border-border px-4 py-3"><div className="flex items-center justify-between gap-3"><p className="min-w-0 truncate text-xs text-muted-foreground">{summary ?? `${first.title}${percent === null ? "" : ` · ${percent}%`}`}</p>{confirmId === first.id ? <div className="flex shrink-0 items-center gap-2"><span className="text-xs">{copy.stopQuestion()}</span><button type="button" className="rounded-full bg-destructive px-3 py-1.5 text-xs font-medium text-destructive-foreground" onClick={() => { onStop?.(first.id); setConfirmId(null); }}>{copy.stop()}</button><button type="button" className="rounded-full px-3 py-1.5 text-xs text-muted-foreground hover:bg-muted" onClick={() => setConfirmId(null)}>{copy.cancel()}</button></div> : onStop ? <button type="button" className="rounded-full px-3 py-1.5 text-xs font-medium hover:bg-muted" onClick={() => setConfirmId(first.id)}>{copy.stop()}</button> : null}</div></footer> : null}
     </PopoverContent>
   </Popover>;
 }
