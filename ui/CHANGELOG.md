@@ -1,3 +1,7 @@
+## [ui-v0.5.907] - 2026-12-04
+
+- VC12: `prompt_bar` can opt into a structured brief route with an editable review sheet, question answers, and an explicit allowlist of page state keys to apply. The original writer path is unchanged when absent.
+
 ## [ui-v0.5.906] - 2026-12-04
 
 - UC2: Add the floating prompt console placement, compact labeled chips and changed-value badge, with stacked dock fallback.

@@ -7,7 +7,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { renderWithQueryClient } from "../../tests/renderWithQueryClient";
 import { stubMatchMedia } from "../../tests/stubMatchMedia";
 import { NodeRenderer } from "@/kit/schema/NodeRenderer";
-import { PackageScopeContext } from "@/kit/schema/packageScope";
+import { PackageScopeContext, PageStateContext } from "@/kit/schema/packageScope";
 import { MediaHostContext, type MediaHost } from "@/kit/schema/mediaHost";
 import { PageNodeSchema, type UiNode } from "@/kit/schema/types";
 
@@ -170,6 +170,49 @@ describe("prompt_bar node", () => {
     await waitFor(() => expect((view.getByRole("button", { name: "Make" }) as HTMLButtonElement).disabled).toBe(false));
   });
 
+  test("brief writer opens a review sheet and Use this applies prompt and declared chip state", async () => {
+    globalThis.fetch = mock(() => Promise.resolve(new Response(JSON.stringify({ ok: true, brief: { readable: { text: "A fox in golden light" }, look: { style: { value: "watercolor" } }, camera: { move: { value: "slow orbit" } }, chips: { styleChoice: "anime" }, question: null }, note: null, passthrough: false }), { status: 200 }))) as unknown as typeof fetch;
+    const recipe = { ...(cardsNode as Record<string, unknown>), chips: [...((cardsNode as unknown as { chips: unknown[] }).chips), { state: "styleChoice", label: "Style", default: "none", options: [{ value: "none", label: "Plain" }, { value: "anime", label: "Anime" }] }], writer: { target: "/api/write", surface: "video" }, brief: { route: "/api/brief", apply: ["styleChoice"] } } as unknown as UiNode;
+    const { view, writes } = drawWith(recipe, { styleChoice: "none" });
+    fireEvent.change(view.getByRole("textbox", { name: "Describe your video" }), { target: { value: "fox" } });
+    fireEvent.click(view.getByRole("button", { name: "Write it better for me" }));
+    await view.findByText("A fox in golden light");
+    fireEvent.click(view.getByRole("button", { name: "Use this" }));
+    await waitFor(() => expect((view.getByRole("textbox", { name: "Describe your video" }) as HTMLTextAreaElement).value).toBe("A fox in golden light"));
+    expect(writes.at(-1)).toEqual({ prompt: "A fox in golden light", styleChoice: "anime" });
+  });
+
+  test("brief writer can keep my typed words exactly", async () => {
+    globalThis.fetch = mock(() => Promise.resolve(new Response(JSON.stringify({ ok: true, brief: { readable: { text: "Rewritten words" }, look: {}, camera: {}, chips: {}, question: null }, note: null, passthrough: false }), { status: 200 }))) as unknown as typeof fetch;
+    const recipe = { ...cardsNode, writer: { target: "/api/write", surface: "video" }, brief: { route: "/api/brief", apply: ["look"] } } as UiNode;
+    const view = draw(recipe);
+    fireEvent.change(view.getByRole("textbox", { name: "Describe your video" }), { target: { value: "my exact words" } });
+    fireEvent.click(view.getByRole("button", { name: "Write it better for me" }));
+    await view.findByText("Rewritten words");
+    fireEvent.click(view.getByRole("button", { name: "Use my words exactly" }));
+    await waitFor(() => expect((view.getByRole("textbox", { name: "Describe your video" }) as HTMLTextAreaElement).value).toBe("my exact words"));
+  });
+
+  test("brief route failure leaves prompt untouched and shows a plain next-step line", async () => {
+    globalThis.fetch = mock(() => Promise.resolve(new Response(JSON.stringify({ line: "Brief service is unavailable. Type your own words, or try again." }), { status: 503 }))) as unknown as typeof fetch;
+    const recipe = { ...cardsNode, writer: { target: "/api/write", surface: "video" }, brief: { route: "/api/brief", apply: ["look"] } } as UiNode;
+    const view = draw(recipe);
+    fireEvent.change(view.getByRole("textbox", { name: "Describe your video" }), { target: { value: "keep these words" } });
+    fireEvent.click(view.getByRole("button", { name: "Write it better for me" }));
+    await view.findByText(/unavailable|could not answer/i);
+    expect((view.getByRole("textbox", { name: "Describe your video" }) as HTMLTextAreaElement).value).toBe("keep these words");
+  });
+
+  test("without brief the legacy writer still posts to target and fills the text directly", async () => {
+    globalThis.fetch = mock((input: RequestInfo | URL) => { calls.push({ url: String(input), method: "POST", body: undefined }); return Promise.resolve(new Response(JSON.stringify({ text: "Legacy written text" }), { status: 200 })); }) as unknown as typeof fetch;
+    const recipe = { ...cardsNode, writer: { target: "/api/legacy-write", surface: "video" } } as UiNode;
+    const view = draw(recipe);
+    fireEvent.change(view.getByRole("textbox", { name: "Describe your video" }), { target: { value: "my words" } });
+    fireEvent.click(view.getByRole("button", { name: "Write it better for me" }));
+    await waitFor(() => expect((view.getByRole("textbox", { name: "Describe your video" }) as HTMLTextAreaElement).value).toBe("Legacy written text"));
+    expect(calls[0]?.url).toBe("/api/legacy-write");
+  });
+
   test("a call outside the package is refused", async () => {
     const bad = { ...(node as object), submit: { call: { target: "/api/plugins/other/make" } } } as UiNode;
     const view = draw(bad);
@@ -237,17 +280,18 @@ const panelNode = {
 } as unknown as UiNode;
 
 function drawWith(n: UiNode, state: Record<string, unknown>, host: MediaHost | null = null) {
+  const writes: Record<string, unknown>[] = [];
   const tree = (s: Record<string, unknown>) => (
     <MemoryRouter>
       <PackageScopeContext.Provider value={{ packageId: "videos" }}>
         <MediaHostContext.Provider value={host}>
-          <NodeRenderer node={n} state={s} />
+          <PageStateContext.Provider value={{ merge: (patch) => writes.push(patch) }}><NodeRenderer node={n} state={s} /></PageStateContext.Provider>
         </MediaHostContext.Provider>
       </PackageScopeContext.Provider>
     </MemoryRouter>
   );
   const view = renderWithQueryClient(tree(state));
-  return { view, update: (s: Record<string, unknown>) => view.rerender(<QueryClientProvider client={view.queryClient}>{tree(s)}</QueryClientProvider>) };
+  return { view, writes, update: (s: Record<string, unknown>) => view.rerender(<QueryClientProvider client={view.queryClient}>{tree(s)}</QueryClientProvider>) };
 }
 
 describe("prompt_bar node, VIDEO-UI-03", () => {

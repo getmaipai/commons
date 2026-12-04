@@ -36,7 +36,7 @@ import { Button } from "@/kit/ui/button";
 import { Input } from "@/kit/ui/input";
 import { Textarea } from "@/kit/ui/textarea";
 import { useIsPhoneLayout } from "@/kit/hooks/useIsPhoneLayout";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/kit/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/kit/ui/dialog";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "@/kit/ui/drawer";
 import { Dropzone } from "@/kit/ui/dropzone";
 import { FileGrid } from "@/kit/primitives/FileGrid";
@@ -936,6 +936,9 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
   const [writtenFrom, setWrittenFrom] = useState<string | null>(null);
   const [writing, setWriting] = useState(false);
   const [writeError, setWriteError] = useState<string | null>(null);
+  const [review, setReview] = useState<Record<string, unknown> | null>(null);
+  const [reviewText, setReviewText] = useState("");
+  const [reviewAnswer, setReviewAnswer] = useState("");
   function writeForMe(another: boolean) {
     if (!writerCfg || writing) return;
     const cast = (writerCfg.cast_states ?? refs.filter((ref) => ref.kind === "character" || ref.kind === "place" || ref.kind === "prop").map((ref) => ref.state))
@@ -947,16 +950,41 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
     const before = writtenFrom ?? text;
     setWriting(true);
     setWriteError(null);
-    request<{ text: string }>(writerCfg.target, {
+    const target = node.brief?.route ?? writerCfg.target;
+    const body = { surface: writerCfg.surface, words: before, cast, chips: chipValues, ...(Number.isFinite(secondsRaw) ? { seconds: secondsRaw } : {}), ...(previous ? { previous } : {}), ...(another ? { another: true } : {}), ...(another && reviewAnswer ? { answer: reviewAnswer } : {}) };
+    request<Record<string, unknown>>(target, {
       method: "POST", headers: { "content-type": "application/json" }, timeoutMs: 45_000,
-      body: JSON.stringify({ surface: writerCfg.surface, words: before, cast, chips: chipValues, ...(Number.isFinite(secondsRaw) ? { seconds: secondsRaw } : {}), ...(previous ? { previous } : {}), ...(another ? { another: true } : {}) }),
+      body: JSON.stringify(body),
     }).then((got) => {
+      if (node.brief) {
+        const brief = got.brief as Record<string, unknown> | undefined;
+        const readable = brief?.readable as Record<string, unknown> | undefined;
+        if (got.ok !== true || !brief || typeof readable?.text !== "string") { setWriteError(i18n._({ id: "ui.The brief could not be reviewed. Type your own words, or try again.", message: "The brief could not be reviewed. Type your own words, or try again." })); return; }
+        setReview(brief); setReviewText(readable.text); setReviewAnswer("");
+        return;
+      }
       setWrittenFrom(before);
-      setText(got.text);
-      writer?.merge({ [promptKey]: got.text });
+      const written = got.text;
+      if (typeof written !== "string") { setWriteError(i18n._({ id: "ui.The writer could not answer. Type your own words, or try again.", message: "The writer could not answer. Type your own words, or try again." })); return; }
+      setText(written);
+      writer?.merge({ [promptKey]: written });
     }, (err: unknown) => {
       setWriteError(err instanceof Error && err.message ? err.message : i18n._({ id: "ui.The writer could not answer. Type your own words, or try again.", message: "The writer could not answer. Type your own words, or try again." }));
     }).finally(() => setWriting(false));
+  }
+  function applyReview(exact = false) {
+    if (!review || !node.brief) return;
+    const values = (review.chips && typeof review.chips === "object" ? review.chips : {}) as Record<string, unknown>;
+    const patch: Record<string, unknown> = { [promptKey]: exact ? (writtenFrom ?? text) : reviewText };
+    for (const key of node.brief.apply) {
+      if (key === promptKey) continue;
+      if (key === "look" || key === "camera") {
+        const aspect = review[key] as Record<string, unknown> | undefined;
+        const line = aspect ? Object.values(aspect).map((v) => v && typeof v === "object" && "value" in v ? String((v as { value: unknown }).value) : "").filter(Boolean).join(", ") : "";
+        if (line) patch[key] = line;
+      } else if (key in values) patch[key] = values[key];
+    }
+    setText(String(patch[promptKey])); writer?.merge(patch); setWrittenFrom(exact ? null : (writtenFrom ?? text)); setReview(null);
   }
   function undoWritten() {
     if (writtenFrom === null) return;
@@ -1082,6 +1110,7 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
     }),
   } : undefined;
   return (
+    <>
     <PromptBar
       label={node.label}
       placeholder={node.placeholder}
@@ -1213,6 +1242,27 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
         onValueChange: (next) => { setTier(next); writer?.merge({ [node.tier!.state]: next }); },
       } : undefined}
     />
+    <Dialog open={Boolean(review)} onOpenChange={(open) => { if (!open) setReview(null); }}>
+      <DialogContent aria-describedby={undefined}>
+        <DialogHeader><DialogTitle>{i18n._({ id: "ui.Review your prompt", message: "Review your prompt" })}</DialogTitle><DialogDescription>{i18n._({ id: "ui.Edit the words or choose an answer before using this brief.", message: "Edit the words or choose an answer before using this brief." })}</DialogDescription></DialogHeader>
+        <div className="grid gap-3">
+          <label className="grid gap-1 text-sm">{i18n._({ id: "ui.Prompt", message: "Prompt" })}<Textarea value={reviewText} onChange={(event) => setReviewText(event.currentTarget.value)} /></label>
+          {(["look", "camera"] as const).map((key) => {
+            const aspect = review?.[key] as Record<string, unknown> | undefined;
+            const line = aspect ? Object.values(aspect).map((v) => v && typeof v === "object" && "value" in v ? String((v as { value: unknown }).value) : "").filter(Boolean).join(", ") : "";
+            const label = key === "look" ? i18n._({ id: "ui.Look", message: "Look" }) : i18n._({ id: "ui.Camera", message: "Camera" });
+            return line ? <p key={key} className="text-sm"><strong>{label}</strong>: {line}</p> : null;
+          })}
+          {(() => { const question = review?.question as { text?: string; options?: string[] } | null | undefined; return question?.text ? <fieldset className="grid gap-2"><legend>{question.text}</legend>{(question.options ?? []).map((choice) => <label key={choice} className="flex items-center gap-2"><input type="radio" name="brief-answer" value={choice} checked={reviewAnswer === choice} onChange={() => setReviewAnswer(choice)} />{choice}</label>)}</fieldset> : null; })()}
+        </div>
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={() => writeForMe(true)}>{i18n._({ id: "ui.Try another", message: "Try another" })}</Button>
+          <Button type="button" variant="outline" onClick={() => applyReview(true)}>{i18n._({ id: "ui.Use my words exactly", message: "Use my words exactly" })}</Button>
+          <Button type="button" onClick={() => applyReview()}>{i18n._({ id: "ui.Use this", message: "Use this" })}</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+    </>
   );
 }
 

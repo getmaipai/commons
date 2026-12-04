@@ -735,6 +735,11 @@ export const PromptBarNodeSchema = z.object({
     })
     .strict()
     .optional(),
+  /** Structured brief review is opt-in and keeps the legacy writer path when absent. */
+  brief: z.object({
+    route: z.string().regex(/^\/api\/[A-Za-z0-9_\/-]{1,80}$/),
+    apply: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/).max(40)).max(24),
+  }).strict().optional(),
   /** STYLES-04: up to `max` removable "suggested style" chips under the prompt, from a bound list of {id, name, kind}. */
   style_suggest: z
     .object({

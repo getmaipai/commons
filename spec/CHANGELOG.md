@@ -1,3 +1,7 @@
+## [spec-v0.1.540] - 2026-12-04
+
+- `ui/schema.json`: `prompt_bar` may opt into a structured brief review route and declare state keys the person may apply. Absent keeps the writer unchanged.
+
 ## [spec-v0.1.539] - 2026-12-04
 
 - `ui/schema.json`: chip `size` (`default` or `compact`), prompt `placement` gains `console`, and `changed_count_chip` shows the count of changed chip values on a folded group's More trigger. All optional; absent keeps today's layout.

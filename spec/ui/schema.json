@@ -6797,6 +6797,19 @@
             }
           }
         },
+        "brief": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["route", "apply"],
+          "description": "Optional structured brief writer. Posts the prompt words and selected chips to route, then reviews the returned MediaBrief before applying only the declared page state keys.",
+          "properties": {
+            "route": { "type": "string", "pattern": "^/api/[A-Za-z0-9_/-]{1,80}$" },
+            "apply": {
+              "type": "array", "maxItems": 24, "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 40 }
+            }
+          }
+        },
         "style_suggest": {
           "type": "object",
           "additionalProperties": false,
