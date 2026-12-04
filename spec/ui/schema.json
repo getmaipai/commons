@@ -1690,6 +1690,8 @@
           "minLength": 1,
           "description": "K8: dotted row-field name that seeds a `generated` fallback cover, so the same row always draws the same art. Default `id`. Only read when `fallback_art` is set."
         },
+        "title_position": { "type": "string", "enum": ["overlay", "below"], "default": "overlay", "description": "Card title placement: overlay on the artwork (default) or below the card." },
+        "loading": { "type": "boolean", "default": false, "description": "Draw the shelf's card skeleton while loading." },
         "item_progress_field": {
           "type": "string",
           "description": "MEDIA-PLAYER-01: dotted path to the played share, a number 0 to 1, drawn as a bar along the tile's bottom edge."
@@ -3551,6 +3553,9 @@
           "type": "boolean",
           "default": true
         },
+        "fit": { "type": "string", "enum": ["cover", "poster"], "default": "cover", "description": "Fit portrait artwork as a centered poster over a blurred fill, or cover the hero with artwork." },
+        "dots": { "type": "string", "enum": ["inside", "below"], "default": "inside", "description": "Place pagination dots inside the hero (default) or below it." },
+        "loading": { "type": "boolean", "default": false, "description": "Draw a hero skeleton while loading." },
         "item_key_field": {
           "type": "string"
         },

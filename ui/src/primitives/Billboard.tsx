@@ -6,6 +6,7 @@ import { cn, FOCUS_RING } from "@/kit/utils";
 import { AmbientGlow } from "@/kit/primitives/AmbientGlow";
 import { SafeImage, type ImageFallbackKind } from "@/kit/primitives/SafeImage";
 import { i18n } from "@/kit/i18n";
+import { Skeleton } from "@/kit/ui/skeleton";
 
 /** One action on a slide. */
 export interface BillboardAction {
@@ -53,6 +54,9 @@ export interface BillboardProps {
   /** Plex-style backdrop: a soft blurred color wash sampled once from each slide's art, behind the words at low opacity.
    * Static, silent on failure. Default on; `false` draws none. */
   ambient?: boolean;
+  fit?: "cover" | "poster";
+  dots?: "inside" | "below";
+  loading?: boolean;
 }
 
 function Icon({ name }: { name: string }) {
@@ -86,6 +90,9 @@ export function Billboard({
   dwellMs = 1500,
   onSlideChange,
   ambient = true,
+  fit = "cover",
+  dots = "inside",
+  loading = false,
 }: BillboardProps) {
   const [api, setApi] = useState<CarouselApi>();
   const [containedArt, setContainedArt] = useState<Record<string, boolean>>({});
@@ -126,6 +133,7 @@ export function Billboard({
   );
   useEffect(() => stopDwell, [stopDwell]);
 
+  if (loading) return <div data-slot="billboard-skeleton" role="status" aria-label={i18n._({ id: "ui.Loading", message: "Loading" })} className="w-full"><Skeleton className={cn("aspect-[21/9] max-h-[36rem] w-full rounded-[var(--radius-card)] bg-foreground/[0.08]")} /></div>;
   if (slides.length === 0) return null;
   const hero = size === "hero";
 
@@ -171,10 +179,10 @@ export function Billboard({
                   {containedArt[slide.id] ? <>
                     <SafeImage src={slide.art} alt="" aria-hidden kind={slide.kind ?? billboardKind} className="absolute inset-0 -z-20 size-full object-cover scale-125 blur-2xl opacity-60" />
                     <div aria-hidden data-slot="billboard-art" className="absolute inset-0 -z-[15]">
-                      <SafeImage src={slide.art} alt="" kind={slide.kind ?? billboardKind} onLoad={(event) => {
+                    <SafeImage src={slide.art} alt="" kind={slide.kind ?? billboardKind} onLoad={(event) => {
                         const image = event.currentTarget;
                         setContainedArt((previous) => ({ ...previous, [slide.id]: image.naturalWidth < 480 || image.naturalWidth / image.naturalHeight < 1.4 }));
-                      }} className="size-full object-cover object-top" />
+                    }} className={cn("size-full", fit === "poster" ? "object-contain object-center" : "object-cover object-top")} />
                     </div>
                   </> : <SafeImage src={slide.art} alt="" kind={slide.kind ?? billboardKind} onLoad={(event) => {
                     const image = event.currentTarget;
@@ -215,7 +223,7 @@ export function Billboard({
         ))}
       </CarouselContent>
       {slides.length > 1 ? (
-        <div className="absolute end-2 bottom-2 flex" data-slot="billboard-dots">
+        <div className={cn("flex", dots === "below" ? "relative justify-end" : "absolute end-2 bottom-2")} data-slot="billboard-dots" data-position={dots}>
           {slides.map((slide, index) => (
             <button
               key={slide.id}

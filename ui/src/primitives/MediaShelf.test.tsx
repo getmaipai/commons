@@ -44,6 +44,18 @@ describe("MediaShelf", () => {
     expect(container.querySelector('[data-slot="media-tile-backdrop"]')).toBeNull();
   });
 
+  test("loading draws card skeletons; title_position defaults below and overlays when requested", () => {
+    const props = { items: tracks, getKey: (t: Track) => t.id, renderItem: () => <span>art</span>, renderCaption: (t: Track) => <span>{t.title}</span> };
+    const below = render(<MediaShelf {...props} />);
+    expect(below.container.querySelector('[data-slot="media-shelf-caption"][data-position="below"]')).not.toBeNull();
+    below.rerender(<MediaShelf {...props} title_position="overlay" />);
+    expect(below.container.querySelector('[data-slot="media-shelf-caption"][data-position="overlay"]')).not.toBeNull();
+    expect(below.container.querySelector('[data-slot="media-shelf-caption"][data-position="below"]')).toBeNull();
+    below.rerender(<MediaShelf {...props} loading />);
+    expect(below.container.querySelectorAll('[data-slot="shelf-skeleton"] [data-slot="skeleton"]')).toHaveLength(7);
+    expect(below.container.querySelector('[data-slot="media-shelf"]')).toBeNull();
+  });
+
   test("backdrop decorates each image and contains the sharp art with hover and focus zoom", () => {
     const { container } = render(<MediaShelf items={tracks} getKey={(t) => t.id} renderItem={() => <img alt="Cover" src="/art.png" className="size-full object-cover" />} look="backdrop" />);
     const decorations = container.querySelectorAll('[data-slot="media-tile-backdrop"]');

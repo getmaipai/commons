@@ -1670,6 +1670,8 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
             isLocked={(row) => readField(row, node.locked_field ?? "locked") === true}
             isMaking={(row) => readField(row, node.making_field ?? "making") === true}
             aspect={node.aspect}
+            loading={node.loading}
+            title_position={node.title_position}
             look={node.look}
             heading={pinnedRow ? (node.pinned_heading ?? i18n._({ id: "ui.Pinned", message: "Pinned" })) : node.heading}
             headingStyle={node.heading_style}
@@ -2075,6 +2077,9 @@ function BillboardNodeView({ node, state }: { node: BillboardNode; state: Row })
             label={node.label ?? i18n._({ id: "ui.Featured", message: "Featured" })}
             size={node.size}
             autoplay={node.autoplay}
+            fit={node.fit}
+            dots={node.dots}
+            loading={node.loading}
             slides={rows.map((row) => ({
               id: String(readField(row, node.item_key_field)),
               kind: readField(row, "kind") ? pictureKind(readField(row, "kind")) : undefined,

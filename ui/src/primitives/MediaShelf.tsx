@@ -18,6 +18,7 @@ import { useReorder, type ReorderConfig } from "@/kit/primitives/reorder";
 import { i18n } from "@/kit/i18n"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
 import { HIT_FLOOR } from "@/kit/utils";
+import { ShelfSkeleton } from "@/kit/primitives/PageSkeleton";
 import { ErrorState } from "@/kit/elements/error-state";
 import { SelectModeToggle } from "@/kit/primitives/BatchBar";
 
@@ -165,6 +166,8 @@ interface MediaShelfProps<T> {
   getArtSeed?: (item: T) => string;
   /** K5: every tile's `SafeImage` shows a pulsing skeleton until its picture loads. */
   loadingSkeleton?: boolean;
+  loading?: boolean;
+  title_position?: "overlay" | "below";
 }
 
 type ArtProps = { fallbackArt?: SafeImageFallbackArt; artSeed?: string; loadingSkeleton?: boolean };
@@ -268,6 +271,8 @@ export function MediaShelf<T>({
   fallbackArt,
   getArtSeed,
   loadingSkeleton,
+  loading = false,
+  title_position = "below",
   error = false,
   onErrorRetry,
 }: MediaShelfProps<T>) {
@@ -286,6 +291,7 @@ export function MediaShelf<T>({
   // One identical tile for any number of locked items, in the shelf's own media box (a row in vertical lists).
   const lockTile = (shape: "fill" | "row") => <LockTile shape={shape} making={making} onUnlock={onUnlock} />;
   const { far } = useSurface();
+  if (loading) return <ShelfSkeleton />;
   if (error) return <ErrorState title={i18n._({ id: "ui.This shelf did not load. Try again.", message: "This shelf did not load. Try again." })} retrying={false} layout="inline" onRetry={onErrorRetry} retryLabel={i18n._({ id: "ui.Try again", message: "Try again" })} />;
   // The tile's media with the shelf's art props handed to its pictures.
   const mediaOf = (item: T) => {
@@ -373,6 +379,7 @@ export function MediaShelf<T>({
               >
                 <div className={cn(artClasses, density === "compact" && !circle && "rounded-[var(--media-compact-radius)]")}>
                   <TileArtwork media={media} look={look} />
+                  {renderCaption && title_position === "overlay" ? <div data-slot="media-shelf-caption" data-position="overlay" className="absolute inset-x-2 bottom-2 z-10 rounded-md bg-[var(--art-scrim-strong)] p-2 text-sm text-[var(--art-foreground)]">{renderCaption(item)}</div> : null}
                   <MediaTileOverlay
                     progress={clampProgress(getProgress?.(item))}
                     badge={renderBadge?.(item)}
@@ -487,6 +494,7 @@ export function MediaShelf<T>({
           >
             <div className={artClasses}>
               <TileArtwork media={media} look={look} />
+              {renderCaption && title_position === "overlay" ? <div data-slot="media-shelf-caption" data-position="overlay" className="absolute inset-x-2 bottom-2 z-10 rounded-md bg-[var(--art-scrim-strong)] p-2 text-sm text-[var(--art-foreground)]">{renderCaption(item)}</div> : null}
               <MediaTileOverlay
                 progress={clampProgress(getProgress?.(item))}
                 badge={renderBadge?.(item)}
@@ -508,13 +516,13 @@ export function MediaShelf<T>({
               <DropdownMenuContent align="end">{renderMenu(item)}</DropdownMenuContent>
             </DropdownMenu>
           </div> : null}
-          {renderCaption && variant !== "filmstrip" ? (
+          {renderCaption && variant !== "filmstrip" && title_position === "below" ? (
             // Outside the Card, not inside it: a caption is flow
             // content, which is invalid inside a button, and a caption
             // that holds its own control (a channel link, an overflow
             // menu) would be keyboard-unreachable nested in one. Same
             // rule List.renderAction follows.
-            <div className={cn("px-1 text-sm text-[var(--foreground)]", circle && "w-full")}>{renderCaption(item)}</div>
+            <div data-slot="media-shelf-caption" data-position="below" className={cn("px-1 text-sm text-[var(--foreground)]", circle && "w-full")}>{renderCaption(item)}</div>
           ) : null}
           {reorderControls(item, items.indexOf(item))}
         </li>

@@ -165,6 +165,25 @@ describe("Billboard", () => {
     }
   });
 
+  test("fit, dots, and loading keep defaults and render their requested variants", () => {
+    const restore = reducedMotion(false);
+    try {
+      const { container, rerender } = render(<Billboard label="Featured" slides={SLIDES} />);
+      expect(container.querySelector('[data-slot="billboard-dots"]')?.getAttribute("data-position")).toBe("inside");
+      const art = container.querySelector('img[src="/art/a.jpg"]') as HTMLImageElement;
+      Object.defineProperty(art, "naturalWidth", { configurable: true, value: 64 });
+      Object.defineProperty(art, "naturalHeight", { configurable: true, value: 96 });
+      fireEvent.load(art);
+      expect(container.querySelector('[data-art="contained"] img:last-child')?.className).toContain("object-cover");
+      rerender(<Billboard label="Featured" slides={SLIDES} fit="poster" dots="below" />);
+      expect(container.querySelector('[data-art="contained"] img:last-child')?.className).toContain("object-contain");
+      expect(container.querySelector('[data-slot="billboard-dots"]')?.getAttribute("data-position")).toBe("below");
+      rerender(<Billboard label="Featured" slides={SLIDES} loading />);
+      expect(container.querySelector('[data-slot="billboard-skeleton"] [data-slot="skeleton"]')).not.toBeNull();
+      expect(container.querySelector('[data-slot="billboard"]')).toBeNull();
+    } finally { restore(); }
+  });
+
   test("the dots move to a slide and report it", async () => {
     const restore = reducedMotion(false);
     const onSlideChange = mock((_: { id: string }) => {});

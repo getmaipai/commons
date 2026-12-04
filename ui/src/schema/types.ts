@@ -301,6 +301,8 @@ export const MediaShelfNodeSchema = z.object({
   // K8: what a tile with no art or a slow load shows (spec/ui/schema.json `media_shelf`); `art_seed_field` (default the row id) seeds the generated cover.
   fallback_art: z.enum(["generated", "icon"]).optional(),
   art_seed_field: z.string().min(1).optional(),
+  title_position: z.enum(["overlay", "below"]).default("overlay").optional(),
+  loading: z.boolean().optional(),
   on_select: ActionSchema.optional(),
   empty_state: EmptyStateNodeSchema.optional(),
 });
@@ -337,6 +339,9 @@ export const BillboardNodeSchema = z.object({
   label: z.string().min(1).max(60).optional(),
   size: z.enum(["card", "hero", "banner"]).default("card"),
   autoplay: z.boolean().default(true),
+  fit: z.enum(["cover", "poster"]).optional(),
+  dots: z.enum(["inside", "below"]).optional(),
+  loading: z.boolean().optional(),
   item_key_field: z.string(),
   item_title_field: z.string(),
   item_subtitle_field: z.string().optional(),
