@@ -550,7 +550,7 @@ export function MediaShelf<T>({
         {runs.map((run) => {
           const text = groupBy.label(run.key, run.items.length);
           return (
-            <section key={run.key} aria-label={text} className="flex min-w-0 flex-col gap-2" data-slot="media-shelf-group">
+            <section key={run.key} role="separator" aria-label={text} className="flex min-w-0 flex-col gap-2" data-slot="media-shelf-group">
               {headingStyle === "eyebrow" ? <h3 data-slot="media-shelf-group-heading" className={eyebrow}>{text}</h3> : <div data-slot="media-shelf-group-heading" className="flex items-baseline gap-2"><span className="text-[length:var(--font-size-section)] font-semibold">{text.slice(0, text.lastIndexOf(","))}</span><span className="text-[length:var(--font-size-supporting)] text-[var(--foreground-3)]">{text.slice(text.lastIndexOf(",") + 1).trim()}</span></div>}
               {renderList(run.items, name ? i18n._({ id: "ui.{name}, {text}", message: "{name}, {text}", values: { name, text } }) : text)}
             </section>
