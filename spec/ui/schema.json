@@ -1690,7 +1690,7 @@
           "minLength": 1,
           "description": "K8: dotted row-field name that seeds a `generated` fallback cover, so the same row always draws the same art. Default `id`. Only read when `fallback_art` is set."
         },
-        "title_position": { "type": "string", "enum": ["overlay", "below"], "default": "overlay", "description": "Card title placement: overlay on the artwork (default) or below the card." },
+        "title_position": { "type": "string", "enum": ["overlay", "below"], "default": "below", "description": "Card title placement: below the card (default) or overlaid on the artwork." },
         "loading": { "type": "boolean", "default": false, "description": "Draw the shelf's card skeleton while loading." },
         "item_progress_field": {
           "type": "string",
