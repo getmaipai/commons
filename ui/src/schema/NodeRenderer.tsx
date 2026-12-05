@@ -1274,8 +1274,8 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
           {submitDetail ? <p>{submitDetail}</p> : null}
         </div>
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={() => setPromptConfirmOpen(false)}>{node.confirm.cancel_label ?? "Cancel"}</Button>
-          <Button type="button" onClick={() => { setPromptConfirmOpen(false); runSubmit(); }}>{node.confirm.start_label ?? "Start"}</Button>
+          <Button type="button" variant="outline" onClick={() => setPromptConfirmOpen(false)}>{node.confirm.cancel_label ?? i18n._({ id: "ui.Cancel", message: "Cancel" })}</Button>
+          <Button type="button" onClick={() => { setPromptConfirmOpen(false); runSubmit(); }}>{node.confirm.start_label ?? i18n._({ id: "ui.Start", message: "Start" })}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog> : null}
