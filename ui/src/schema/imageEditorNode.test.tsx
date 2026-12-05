@@ -84,6 +84,11 @@ describe("image_editor node", () => {
     expect(parsed.comment_brush).toBe(true);
     expect(parsed.resize_upscale).toBe(true);
     expect(ImageEditorNodeSchema.parse({ type: "image_editor", bind: { source: "package", path: "p" }, resize_upscale: false }).resize_upscale).toBe(false);
+    const discoverable = ImageEditorNodeSchema.parse({ type: "image_editor", bind: { source: "package", path: "p" }, default_tool: "comment", comment_examples: ["Make the sky blue"] });
+    expect(discoverable.default_tool).toBe("comment");
+    expect(discoverable.comment_examples).toEqual(["Make the sky blue"]);
+    expect(() => ImageEditorNodeSchema.parse({ type: "image_editor", bind: { source: "package", path: "p" }, default_tool: "draw" })).toThrow();
+    expect(() => ImageEditorNodeSchema.parse({ type: "image_editor", bind: { source: "package", path: "p" }, comment_examples: Array(7).fill("Edit") })).toThrow();
     expect(() => ImageEditorNodeSchema.parse({ type: "image_editor", bind: { source: "package", path: "p" }, initial_tool: "draw" })).toThrow();
     expect(() => ImageEditorNodeSchema.parse({ type: "image_editor", bind: { source: "package", path: "p" }, handlers: { delete: { call: { target: "/x" } } } })).toThrow();
   });
@@ -119,8 +124,8 @@ describe("image_editor node", () => {
     expect(run.file).toBe("lib-2");
     expect(run.operation).toBe("crop");
     expect(run.args).toMatchObject({ aspect: "1:1", rotate: 0, flip_horizontal: false, flip_vertical: true, height: 1 });
-    await waitFor(() => getByRole("button", { name: "Apply" }));
-    fireEvent.click(getByRole("button", { name: "Apply" }));
+    await waitFor(() => getByRole("button", { name: "Keep" }));
+    fireEvent.click(getByRole("button", { name: "Keep" }));
     await waitFor(() => expect(calls.some((c) => c.url.endsWith("/actions/apply"))).toBe(true));
     expect(calls.find((c) => c.url.endsWith("/actions/apply"))!.body).toMatchObject({ file: "lib-1", token: "tok-1" });
     await waitFor(() => expect(container.querySelector("[data-slot=image-editor-picture] img")!.getAttribute("src")).toBe("/files/lib-3.png"));
@@ -172,8 +177,8 @@ describe("image_editor node", () => {
     fireEvent.click(await findByRole("radio", { name: "Crop" }));
     fireEvent.click(getByRole("radio", { name: "1:1" }));
     fireEvent.click(getByRole("button", { name: "Preview" }));
-    await waitFor(() => getByRole("button", { name: "Apply" }));
-    fireEvent.click(getByRole("button", { name: "Apply" }));
+    await waitFor(() => getByRole("button", { name: "Keep" }));
+    fireEvent.click(getByRole("button", { name: "Keep" }));
     await waitFor(() => getByText("Saved to your Library behind your Adult lock. Unlock it there to keep editing it."));
     expect(container.querySelector("[data-slot=image-editor-picture] img")!.getAttribute("src")).toBe("/files/lib-2.png");
     expect(container.innerHTML).not.toContain("lib-3.png");
@@ -297,7 +302,7 @@ describe("image_editor node: Add a picture, reference picture, tools not ready (
     expect(pickMedia).toHaveBeenCalledWith("picture");
     expect(calls.find((c) => c.url.endsWith("/actions/ref"))!.body).toMatchObject({ file: "lib-2", ref: "lib-7" });
     fireEvent.change(getByLabelText("Describe the change", { selector: "textarea" }), { target: { value: "Add the dog" } });
-    fireEvent.click(getByRole("button", { name: "Send" }));
+    fireEvent.click(getByRole("button", { name: "Make" }));
     await waitFor(() => expect(calls.some((c) => c.url.endsWith("/actions/comment"))).toBe(true));
     expect(calls.find((c) => c.url.endsWith("/actions/comment"))!.body).toMatchObject({ reference: { id: "lib-7", label: "Dog.png" } });
   });

@@ -257,6 +257,10 @@ export interface ImageEditorProps {
   operations?: readonly ImageEditorExtraOperation[];
   /** IMG-STUDIO-01: which tool is open at first. A tool that is disabled or not listed is ignored. */
   initialTool?: ImageEditorToolKey | ImageEditorStudioToolKey;
+  /** Opens this tool when the picture editor starts. A disabled or unlisted tool is ignored. */
+  defaultTool?: ImageEditorToolKey | ImageEditorStudioToolKey | "more";
+  /** Suggested descriptions shown as chips below the Comment prompt. Clicking one fills the prompt. */
+  commentExamples?: string[];
   /** IMG-STUDIO-01: draw Compare (before and after the first version). Default false. */
   compare?: boolean;
   /** IMG-STUDIO-01: Comment gains a Brush mode that sends `mask`. Default false. */
@@ -519,6 +523,8 @@ export function ImageEditor({
   tools,
   operations,
   initialTool,
+  defaultTool,
+  commentExamples = [],
   compare = false,
   commentBrush = false,
   resizeUpscale = true,
@@ -545,9 +551,11 @@ export function ImageEditor({
   // stays chosen when the panel is dismissed by a press on the picture (so drawing and cropping go on); the More menu is only a menu and ends.
   const [panelOpen, setPanelOpen] = useState(true);
   const [mode, setMode] = useState<Mode | null>(() => {
-    if (!initialTool || initialTool === "remove_background") return null;
-    const state = tools[initialTool];
-    return state?.enabled ? initialTool : null;
+    const startTool = defaultTool ?? initialTool;
+    if (startTool === "more") return operations && operations.length > 0 ? "more" : null;
+    if (!startTool || startTool === "remove_background") return null;
+    const state = tools[startTool];
+    return state?.enabled ? startTool : null;
   });
   const [crop, setCrop] = useState<CropState>(initialCrop);
   const [adjust, setAdjust] = useState<AdjustValues>(NO_ADJUST);
@@ -576,7 +584,8 @@ export function ImageEditor({
   const [notice, setNotice] = useState<string | null>(null);
 
   const [textDraft, setTextDraft] = useState<{ at: Point; value: string } | null>(null);
-  const [comment, setComment] = useState<{ region: Region | null; prompt: string } | null>(null);
+  const [comment, setComment] = useState<{ region: Region | null; prompt: string } | null>(() => mode === "comment" ? { region: null, prompt: "" } : null);
+  const [lastCommentPrompt, setLastCommentPrompt] = useState("");
   const [pins, setPins] = useState<Region[]>([]);
   const [reply, setReply] = useState<string | null>(null);
   const [versionsOpen, setVersionsOpen] = useState(false);
@@ -591,7 +600,7 @@ export function ImageEditor({
     setSeenVersion(currentVersionId);
     setPending(null);
     setTextDraft(null);
-    setComment(null);
+    setComment(mode === "comment" ? { region: null, prompt: "" } : null);
     setPins([]);
     setReply(null);
     setCrop(initialCrop);
@@ -787,6 +796,7 @@ export function ImageEditor({
       const version = await onApplyPending(pending.value, pending.label);
       setPending(null);
       clearLayers();
+      if (mode === "comment") setComment({ region: comment?.region ?? null, prompt: "" });
       onSelectVersion(version.id);
     } catch (err) {
       failWith(err, () => void applyPending());
@@ -864,9 +874,11 @@ export function ImageEditor({
     }
   }
 
-  async function sendComment() {
-    if (!comment || comment.prompt.trim().length === 0) return;
-    const request: ImageEditorCommentRequest = { prompt: comment.prompt.trim(), region: comment.region };
+  async function sendComment(promptOverride?: string) {
+    if (!comment || (promptOverride ?? comment.prompt).trim().length === 0) return;
+    const prompt = (promptOverride ?? comment.prompt).trim();
+    setLastCommentPrompt(prompt);
+    const request: ImageEditorCommentRequest = { prompt, region: comment.region };
     if (commentBrush && commentTool === "brush" && natural && mask.strokes.length > 0) {
       const png = await renderMaskPng(mask.strokes, natural);
       if (!png) {
@@ -1593,8 +1605,9 @@ export function ImageEditor({
         {pending.value.transparent ? " " + i18n._({ id: "ui.(transparent areas show as a checkerboard)", message: "(transparent areas show as a checkerboard)" }) : ""}
       </span>
       <Button type="button" size="sm" disabled={locked} onClick={() => void applyPending()}>
-        {i18n._({ id: "ui.Apply", message: "Apply" })}
+        {i18n._({ id: "ui.Keep", message: "Keep" })}
       </Button>
+      {pending.label === i18n._({ id: "ui.Changed as described", message: "Changed as described" }) ? <Button type="button" size="sm" variant="outline" disabled={locked || !lastCommentPrompt} onClick={() => void sendComment(lastCommentPrompt)}>{i18n._({ id: "ui.Try again", message: "Try again" })}</Button> : null}
       <Button type="button" size="sm" variant="outline" aria-label={i18n._({ id: "ui.Undo preview", message: "Undo preview" })} disabled={locked} onClick={discardPending}>
         {i18n._({ id: "ui.Undo", message: "Undo" })}
       </Button>
@@ -1715,6 +1728,20 @@ export function ImageEditor({
     </ToggleGroup>
   );
 
+  const commentCard = mode === "comment" && comment ? (
+        <Card className={cn("w-full py-3", compact ? "max-w-none" : "max-w-md")} data-slot="image-editor-comment-card">
+          <CardContent className="grid gap-2 px-3">
+            {commentBrush && commentTool === "brush" && comment.region === null && mask.strokes.length === 0 ? (
+              <p className="text-muted-foreground text-xs">{i18n._({ id: "ui.Nothing is painted, so this changes the whole picture.", message: "Nothing is painted, so this changes the whole picture." })}</p>
+            ) : null}
+            <Textarea aria-label={i18n._({ id: "ui.Describe the change", message: "Describe the change" })} placeholder={i18n._({ id: "ui.Describe the change", message: "Describe the change" })} value={comment.prompt} disabled={locked} autoFocus onChange={(event) => setComment({ ...comment, prompt: event.target.value })} />
+            {commentExamples.slice(0, 6).length > 0 ? <div className="flex flex-wrap gap-1.5" data-slot="image-editor-comment-examples">{commentExamples.slice(0, 6).map((example) => <Button key={example} type="button" size="sm" variant="outline" disabled={locked} onClick={() => setComment({ ...comment, prompt: example })}>{example}</Button>)}</div> : null}
+            {onPickReference ? <div className="flex flex-wrap items-center gap-2" data-slot="image-editor-reference">{reference ? <Badge variant="secondary" className="gap-1"><ImagePlusIcon aria-hidden /><span className="max-w-40 truncate">{reference.label}</span><button type="button" aria-label={i18n._({ id: "ui.Remove the reference picture", message: "Remove the reference picture" })} className="rounded-full" disabled={locked} onClick={() => setReference(null)}><XIcon aria-hidden className="size-3" /></button></Badge> : <Button type="button" size="sm" variant="ghost" disabled={locked} onClick={() => { void onPickReference().then((picked) => { if (picked) { setReference(picked); setError(null); } }).catch((err) => failWith(err)); }}><ImagePlusIcon aria-hidden />{i18n._({ id: "ui.Add a reference picture", message: "Add a reference picture" })}</Button>}</div> : null}
+            <div className="flex justify-end gap-2"><Button type="button" size="sm" variant="outline" onClick={() => { setComment(null); setReply(null); }}>{i18n._({ id: "ui.Cancel", message: "Cancel" })}</Button><Button type="button" size="sm" disabled={locked || comment.prompt.trim().length === 0} onClick={() => void sendComment()}>{i18n._({ id: "ui.Make", message: "Make" })}</Button></div>
+          </CardContent>
+        </Card>
+      ) : null;
+
   const notices = (
     <div className="flex flex-col items-center gap-2 px-3 empty:hidden" data-slot="image-editor-notices">
       {busy ? (
@@ -1770,70 +1797,7 @@ export function ImageEditor({
           <AlertDescription className="col-start-2">{errorMessage}</AlertDescription>
         </Alert>
       ) : null}
-      {mode === "comment" && comment ? (
-        <Card className="w-full max-w-md py-3" data-slot="image-editor-comment-card">
-          <CardContent className="grid gap-2 px-3">
-            {commentBrush && commentTool === "brush" && comment.region === null && mask.strokes.length === 0 ? (
-              <p className="text-muted-foreground text-xs">{i18n._({ id: "ui.Nothing is painted, so this changes the whole picture.", message: "Nothing is painted, so this changes the whole picture." })}</p>
-            ) : null}
-            <Textarea
-              aria-label={i18n._({ id: "ui.Describe the change", message: "Describe the change" })}
-              placeholder={i18n._({ id: "ui.Describe the change", message: "Describe the change" })}
-              value={comment.prompt}
-              disabled={locked}
-              autoFocus
-              onChange={(event) => setComment({ ...comment, prompt: event.target.value })}
-            />
-            {onPickReference ? (
-              <div className="flex flex-wrap items-center gap-2" data-slot="image-editor-reference">
-                {reference ? (
-                  <Badge variant="secondary" className="gap-1">
-                    <ImagePlusIcon aria-hidden />
-                    <span className="max-w-40 truncate">{reference.label}</span>
-                    <button type="button" aria-label={i18n._({ id: "ui.Remove the reference picture", message: "Remove the reference picture" })} className="rounded-full" disabled={locked} onClick={() => setReference(null)}>
-                      <XIcon aria-hidden className="size-3" />
-                    </button>
-                  </Badge>
-                ) : (
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="ghost"
-                    disabled={locked}
-                    onClick={() => {
-                      void onPickReference().then((picked) => {
-                        if (picked) {
-                          setReference(picked);
-                          setError(null);
-                        }
-                      }).catch((err) => failWith(err));
-                    }}
-                  >
-                    <ImagePlusIcon aria-hidden />
-                    {i18n._({ id: "ui.Add a reference picture", message: "Add a reference picture" })}
-                  </Button>
-                )}
-              </div>
-            ) : null}
-            <div className="flex justify-end gap-2">
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => {
-                  setComment(null);
-                  setReply(null);
-                }}
-              >
-                {i18n._({ id: "ui.Cancel", message: "Cancel" })}
-              </Button>
-              <Button type="button" size="sm" disabled={locked || comment.prompt.trim().length === 0} onClick={() => void sendComment()}>
-                {i18n._({ id: "ui.Send", message: "Send" })}
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      ) : null}
+      {!compact ? commentCard : null}
       {reply ? (
         <Alert role="status" className="w-full max-w-md" data-reply="true">
           <InfoIcon aria-hidden />
@@ -2026,6 +1990,7 @@ export function ImageEditor({
         <div className={workspace ? "flex min-h-0 min-w-0 flex-col" : "contents"}>
         {compact || workspace ? null : toolArea}
         {stage}
+        {compact ? <div className="w-full px-2" data-slot="image-editor-phone-comment">{commentCard}</div> : null}
         <div className="flex items-center justify-between gap-2 px-2 py-2" data-slot="image-editor-footer">
           {zoomControl}
           {compare ? (

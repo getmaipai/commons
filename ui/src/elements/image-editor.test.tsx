@@ -478,7 +478,7 @@ describe("remove background", () => {
     expect(busy()!.textContent).toContain("Cutting out the subject 40%");
     expect(within(busy()!).getByRole("progressbar").getAttribute("aria-valuenow")).toBe("40");
     await act(async () => finish(pendingResult));
-    await waitFor(() => expect(v.getByRole("button", { name: "Apply" })).toBeTruthy());
+    await waitFor(() => expect(v.getByRole("button", { name: "Keep" })).toBeTruthy());
     expect(v.getByRole("img", { name: "Sunset" }).getAttribute("src")).toBe(pendingResult.previewUrl);
     expect(busy()).toBeNull();
   });
@@ -497,7 +497,7 @@ describe("remove background", () => {
     fireEvent.click(v.getByRole("button", { name: "Cancel" }));
     expect(ctl.signal.aborted).toBe(true);
     await waitFor(() => expect(v.container.querySelector('[data-slot="image-editor-busy"]')).toBeNull());
-    expect(v.queryByRole("button", { name: "Apply" })).toBeNull();
+    expect(v.queryByRole("button", { name: "Keep" })).toBeNull();
     expect(v.queryByRole("alert")).toBeNull();
     expect(v.getByRole("img", { name: "Sunset" }).getAttribute("src")).toBe("https://example.test/v2.png");
   });
@@ -505,20 +505,20 @@ describe("remove background", () => {
   test("Apply saves a NEW version, then selects it", async () => {
     const v = setup();
     fireEvent.click(tool(v, "Remove BG"));
-    await waitFor(() => v.getByRole("button", { name: "Apply" }));
-    fireEvent.click(v.getByRole("button", { name: "Apply" }));
+    await waitFor(() => v.getByRole("button", { name: "Keep" }));
+    fireEvent.click(v.getByRole("button", { name: "Keep" }));
     await waitFor(() => expect(v.props.onApplyPending).toHaveBeenCalledTimes(1));
     expect(v.props.onApplyPending.mock.calls[0]).toEqual([pendingResult, "Background removed"]);
     await waitFor(() => expect(v.props.onSelectVersion).toHaveBeenCalledWith("v4"));
-    expect(v.queryByRole("button", { name: "Apply" })).toBeNull();
+    expect(v.queryByRole("button", { name: "Keep" })).toBeNull();
   });
 
   test("Undo discards the preview and shows the picture again", async () => {
     const v = setup();
     fireEvent.click(tool(v, "Remove BG"));
-    await waitFor(() => v.getByRole("button", { name: "Apply" }));
+    await waitFor(() => v.getByRole("button", { name: "Keep" }));
     fireEvent.click(v.getByRole("button", { name: "Undo preview" }));
-    expect(v.queryByRole("button", { name: "Apply" })).toBeNull();
+    expect(v.queryByRole("button", { name: "Keep" })).toBeNull();
     expect(v.getByRole("img", { name: "Sunset" }).getAttribute("src")).toBe("https://example.test/v2.png");
     expect(v.props.onApplyPending).not.toHaveBeenCalled();
   });
@@ -571,9 +571,9 @@ describe("erase", () => {
       expect(op.mask).toBeInstanceOf(Blob);
       expect(op.mask.type).toBe("image/png");
     }
-    await waitFor(() => v.getByRole("button", { name: "Apply" }));
+    await waitFor(() => v.getByRole("button", { name: "Keep" }));
     expect(v.getByText(/Preview: Object erased/)).toBeTruthy();
-    fireEvent.click(v.getByRole("button", { name: "Apply" }));
+    fireEvent.click(v.getByRole("button", { name: "Keep" }));
     await waitFor(() => expect(v.props.onApplyPending.mock.calls[0]![1]).toBe("Object erased"));
   });
 
@@ -588,7 +588,7 @@ describe("erase", () => {
     drag(v.container.querySelector("canvas")!, [30, 20], [60, 40]);
     await waitFor(() => expect(paintCalls()).toBeGreaterThan(0));
     fireEvent.click(v.getByRole("button", { name: "Erase" }));
-    await waitFor(() => v.getByRole("button", { name: "Apply" }));
+    await waitFor(() => v.getByRole("button", { name: "Keep" }));
     await waitFor(() => expect(paintCalls()).toBe(0));
     fireEvent.click(v.getByRole("button", { name: "Undo" }));
     await waitFor(() => expect(paintCalls()).toBeGreaterThan(0));
@@ -639,8 +639,8 @@ describe("resize", () => {
     fireEvent.click(v.getByRole("button", { name: "Resize" }));
     await waitFor(() => expect(v.props.onRunOperation).toHaveBeenCalledTimes(1));
     expect(v.props.onRunOperation.mock.calls[0]![0]).toEqual({ operation: "resize", width: 600, height: 400 });
-    await waitFor(() => v.getByRole("button", { name: "Apply" }));
-    fireEvent.click(v.getByRole("button", { name: "Apply" }));
+    await waitFor(() => v.getByRole("button", { name: "Keep" }));
+    fireEvent.click(v.getByRole("button", { name: "Keep" }));
     await waitFor(() => expect(v.props.onApplyPending.mock.calls[0]![1]).toBe("Resized to 600 x 400"));
   });
 
@@ -698,7 +698,7 @@ describe("comment", () => {
     const canvas = v.container.querySelector("canvas")!;
     drag(canvas, [60, 40], [60, 40]);
     const box = v.getByRole("textbox", { name: "Describe the change" });
-    const send = v.getByRole("button", { name: "Send" });
+    const send = v.getByRole("button", { name: "Make" });
     expect(send).toBeDisabled();
     fireEvent.change(box, { target: { value: "Make the sky pinker" } });
     fireEvent.click(send);
@@ -717,7 +717,7 @@ describe("comment", () => {
     fireEvent.click(tool(v, "Comment"));
     drag(v.container.querySelector("canvas")!, [30, 20], [90, 60]);
     fireEvent.change(v.getByRole("textbox", { name: "Describe the change" }), { target: { value: "Remove this" } });
-    fireEvent.click(v.getByRole("button", { name: "Send" }));
+    fireEvent.click(v.getByRole("button", { name: "Make" }));
     await waitFor(() => expect(v.props.onComment).toHaveBeenCalledTimes(1));
     expect(v.props.onComment.mock.calls[0]![0]).toEqual({
       prompt: "Remove this",
@@ -730,7 +730,7 @@ describe("comment", () => {
     fireEvent.click(tool(v, "Comment"));
     fireEvent.click(v.getByRole("button", { name: "Whole picture" }));
     fireEvent.change(v.getByRole("textbox", { name: "Describe the change" }), { target: { value: "Warmer colours" } });
-    fireEvent.click(v.getByRole("button", { name: "Send" }));
+    fireEvent.click(v.getByRole("button", { name: "Make" }));
     await waitFor(() => expect(v.props.onComment).toHaveBeenCalledTimes(1));
     expect(v.props.onComment.mock.calls[0]![0]).toEqual({ prompt: "Warmer colours", region: null });
   });
@@ -744,10 +744,40 @@ describe("comment", () => {
     fireEvent.click(tool(v, "Comment"));
     fireEvent.click(v.getByRole("button", { name: "Whole picture" }));
     fireEvent.change(v.getByRole("textbox", { name: "Describe the change" }), { target: { value: "Make it evening" } });
-    fireEvent.click(v.getByRole("button", { name: "Send" }));
-    await waitFor(() => expect(v.getByRole("button", { name: "Apply" })).toBeTruthy());
+    fireEvent.click(v.getByRole("button", { name: "Make" }));
+    await waitFor(() => expect(v.getByRole("button", { name: "Keep" })).toBeTruthy());
+    expect(v.getByRole("button", { name: "Try again" })).toBeTruthy();
     expect(v.getByText(/Preview: Changed as described/)).toBeTruthy();
     expect(onComment.mock.calls[0]![1]).toBeDefined();
+  });
+
+  test("defaultTool opens Comment and example chips fill the prompt without sending", () => {
+    const v = setup({ defaultTool: "comment", commentExamples: ["Make the sky blue", "Clarify her dress"] });
+    const prompt = v.getByRole("textbox", { name: "Describe the change" });
+    expect(prompt).toBeTruthy();
+    fireEvent.click(v.getByRole("button", { name: "Make the sky blue" }));
+    expect((prompt as HTMLTextAreaElement).value).toBe("Make the sky blue");
+    expect(v.props.onComment).not.toHaveBeenCalled();
+  });
+
+  test("keeping a comment preview leaves a fresh prompt for a chained edit", async () => {
+    const onComment = mock(async () => ({ message: "Done.", pending: pendingResult }));
+    const onApplyPending = mock(async () => ({ id: "v3", url: "https://example.test/v3.png", label: "Changed" }));
+    const v = setup({ onComment: onComment as never, onApplyPending: onApplyPending as never, defaultTool: "comment", commentExamples: ["Another edit"] });
+    fireEvent.click(v.getByRole("button", { name: "Whole picture" }));
+    fireEvent.change(v.getByRole("textbox", { name: "Describe the change" }), { target: { value: "First edit" } });
+    fireEvent.click(v.getByRole("button", { name: "Make" }));
+    await waitFor(() => expect(v.getByRole("button", { name: "Keep" })).toBeTruthy());
+    fireEvent.click(v.getByRole("button", { name: "Keep" }));
+    await waitFor(() => expect(onApplyPending).toHaveBeenCalledTimes(1));
+    expect(v.props.onSelectVersion).toHaveBeenCalledWith("v3");
+    expect((v.getByRole("textbox", { name: "Describe the change" }) as HTMLTextAreaElement).value).toBe("");
+    v.view.rerender(<ImageEditor {...v.props} versions={[...versions, { id: "v3", url: "https://example.test/v3.png", label: "Changed" }]} currentVersionId="v3" />);
+    fireEvent.click(v.getByRole("button", { name: "Undo" }));
+    expect(v.props.onSelectVersion).toHaveBeenLastCalledWith("v2");
+    fireEvent.click(v.getByRole("button", { name: "Another edit" }));
+    expect((v.getByRole("textbox", { name: "Describe the change" }) as HTMLTextAreaElement).value).toBe("Another edit");
+    expect(onComment).toHaveBeenCalledTimes(1);
   });
 
   test("Esc cancels the box, then leaves the tool", () => {
@@ -771,7 +801,7 @@ describe("comment", () => {
     fireEvent.click(tool(v, "Comment"));
     fireEvent.click(v.getByRole("button", { name: "Whole picture" }));
     fireEvent.change(v.getByRole("textbox", { name: "Describe the change" }), { target: { value: "x" } });
-    fireEvent.click(v.getByRole("button", { name: "Send" }));
+    fireEvent.click(v.getByRole("button", { name: "Make" }));
     expect((await v.findByRole("alert")).textContent).toContain("Could not reach the assistant.");
   });
 });
@@ -840,9 +870,9 @@ describe("history and keys", () => {
   test("Esc discards a preview before leaving the tool", async () => {
     const v = setup();
     fireEvent.click(tool(v, "Remove BG"));
-    await waitFor(() => v.getByRole("button", { name: "Apply" }), { timeout: 30000 });
+    await waitFor(() => v.getByRole("button", { name: "Keep" }), { timeout: 30000 });
     fireEvent.keyDown(v.getByRole("region", { name: "Picture stage" }), { key: "Escape" });
-    await waitFor(() => expect(v.queryByRole("button", { name: "Apply" })).toBeNull(), { timeout: 30000 });
+    await waitFor(() => expect(v.queryByRole("button", { name: "Keep" })).toBeNull(), { timeout: 30000 });
     expect(tool(v, "Remove BG").getAttribute("aria-checked")).toBe("true");
   }, 40000);
 
@@ -855,9 +885,9 @@ describe("history and keys", () => {
   test("a different current version clears pending work", async () => {
     const v = setup();
     fireEvent.click(tool(v, "Remove BG"));
-    await waitFor(() => v.getByRole("button", { name: "Apply" }));
+    await waitFor(() => v.getByRole("button", { name: "Keep" }));
     v.view.rerender(<ImageEditor {...v.props} currentVersionId="v3" />);
-    expect(v.queryByRole("button", { name: "Apply" })).toBeNull();
+    expect(v.queryByRole("button", { name: "Keep" })).toBeNull();
     expect(v.getByRole("img", { name: "Sunset" }).getAttribute("src")).toBe("https://example.test/v3.png");
   });
 });

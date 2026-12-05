@@ -442,6 +442,8 @@ function EditorOpen({ node, row, operations, toolStates }: { node: ImageEditorNo
         tools={tools}
         operations={shownOperations}
         initialTool={node.initial_tool === "more" ? undefined : node.initial_tool}
+        defaultTool={node.default_tool}
+        commentExamples={node.comment_examples}
         compare={node.compare}
         commentBrush={node.comment_brush && !!handlers.comment}
         resizeUpscale={node.resize_upscale}

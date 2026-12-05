@@ -126,9 +126,9 @@ describe("crop", () => {
       expect(op.width).toBe(1);
       expect(op.height).toBeCloseTo(2 / 3);
     }
-    await waitFor(() => v.getByRole("button", { name: "Apply" }));
+    await waitFor(() => v.getByRole("button", { name: "Keep" }));
     expect(v.queryByRole("group", { name: /Crop frame/ })).toBeNull();
-    fireEvent.click(v.getByRole("button", { name: "Apply" }));
+    fireEvent.click(v.getByRole("button", { name: "Keep" }));
     await waitFor(() => expect(v.props.onApplyPending.mock.calls[0]![1]).toBe("Cropped to 800 x 800"));
   });
 
@@ -212,7 +212,7 @@ describe("adjust", () => {
     fireEvent.click(v.getByRole("button", { name: "Preview" }));
     await waitFor(() => expect(v.props.onRunOperation).toHaveBeenCalledTimes(1));
     expect(lastOp(v)).toEqual({ operation: "adjust", brightness: 5, contrast: 0, saturation: 0, warmth: 0, auto: false });
-    await waitFor(() => v.getByRole("button", { name: "Apply" }));
+    await waitFor(() => v.getByRole("button", { name: "Keep" }));
     fireEvent.click(v.getByRole("button", { name: "Undo preview" }));
     // Discarding the preview brings the sliders' preview back; Reset zeroes them.
     fireEvent.click(v.getByRole("button", { name: "Reset" }));
@@ -277,7 +277,7 @@ describe("compare", () => {
   test("it compares a pending preview with the original, C toggles it from the stage, Escape closes it", async () => {
     const v = setup({ compare: true, currentVersionId: "v1" });
     fireEvent.click(tool(v, "Remove BG"));
-    await waitFor(() => v.getByRole("button", { name: "Apply" }));
+    await waitFor(() => v.getByRole("button", { name: "Keep" }));
     const stage = v.container.querySelector("[data-slot=image-editor-stage]")!;
     // a pending preview is something to compare with, even on the first version
     // Under load the preview's size can arrive a moment after Apply shows, so the first press of C may be early: press until it opens.
@@ -303,7 +303,7 @@ describe("comment brush and reference", () => {
     fireEvent.change(words, { target: { value: "Make it a beach" } });
     fireEvent.click(v.getByRole("button", { name: "Add a reference picture" }));
     await waitFor(() => v.getByText("Beach.png"));
-    fireEvent.click(v.getByRole("button", { name: "Send" }));
+    fireEvent.click(v.getByRole("button", { name: "Make" }));
     await waitFor(() => expect(v.props.onComment).toHaveBeenCalledTimes(1));
     const request = v.props.onComment.mock.calls[0]![0] as ImageEditorCommentRequest;
     expect(request.prompt).toBe("Make it a beach");
@@ -319,7 +319,7 @@ describe("comment brush and reference", () => {
     fireEvent.click(tool(v, "Comment"));
     drag(v.container.querySelector("canvas")!, [30, 20], [90, 60]);
     fireEvent.change(v.getByRole("textbox", { name: "Describe the change" }), { target: { value: "Brighter sky" } });
-    fireEvent.click(v.getByRole("button", { name: "Send" }));
+    fireEvent.click(v.getByRole("button", { name: "Make" }));
     await waitFor(() => expect(v.props.onComment).toHaveBeenCalledTimes(1));
     const request = v.props.onComment.mock.calls[0]![0] as ImageEditorCommentRequest;
     expect(request.region).not.toBeNull();
@@ -332,8 +332,8 @@ describe("comment brush and reference", () => {
     fireEvent.click(tool(v, "Comment"));
     fireEvent.click(v.getByRole("button", { name: "Whole picture" }));
     fireEvent.change(v.getByRole("textbox", { name: "Describe the change" }), { target: { value: "Warmer" } });
-    fireEvent.click(v.getByRole("button", { name: "Send" }));
-    await waitFor(() => v.getByRole("button", { name: "Apply" }));
+    fireEvent.click(v.getByRole("button", { name: "Make" }));
+    await waitFor(() => v.getByRole("button", { name: "Keep" }));
   });
 });
 
@@ -356,8 +356,8 @@ describe("the host's operations", () => {
     fireEvent.click(v.getByRole("button", { name: "Sharpen" }));
     await waitFor(() => expect(v.props.onRunOperation).toHaveBeenCalledTimes(1));
     expect(lastOp(v)).toEqual({ operation: "custom", id: "sharpen", args: {} });
-    await waitFor(() => v.getByRole("button", { name: "Apply" }));
-    fireEvent.click(v.getByRole("button", { name: "Apply" }));
+    await waitFor(() => v.getByRole("button", { name: "Keep" }));
+    fireEvent.click(v.getByRole("button", { name: "Keep" }));
     await waitFor(() => expect(v.props.onApplyPending.mock.calls[0]![1]).toBe("Sharpen"));
   });
 

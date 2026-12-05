@@ -2934,6 +2934,17 @@
           ],
           "description": "The tool open at first (for example `crop` from a Crop button). A tool that is not listed, or is disabled, is ignored."
         },
+        "default_tool": {
+          "type": "string",
+          "enum": ["markup", "comment", "remove_background", "erase", "resize", "crop", "adjust", "more"],
+          "description": "The tool open when the picture editor starts. A tool that is not listed, or is disabled, is ignored."
+        },
+        "comment_examples": {
+          "type": "array",
+          "maxItems": 6,
+          "items": { "type": "string" },
+          "description": "Up to six suggested prompts shown as chips under the Comment field. Selecting a chip fills the field without sending it."
+        },
         "tools": {
           "type": "array",
           "maxItems": 8,

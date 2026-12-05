@@ -1124,6 +1124,8 @@ export const ImageEditorNodeSchema = z.object({
   /** `workspace`: tool tiles with one-line descriptions on the right, a version strip under the picture. */
   layout: z.enum(["toolbar", "workspace"]).optional(),
   initial_tool: z.enum(IMAGE_EDITOR_TOOLS).optional(),
+  default_tool: z.enum(IMAGE_EDITOR_TOOLS).optional(),
+  comment_examples: z.array(z.string()).max(6).optional(),
   tools: z.array(z.enum(IMAGE_EDITOR_TOOLS)).max(8).refine((a) => new Set(a).size === a.length, "tools are unique").optional(),
   tool_reasons: z
     .object({ markup: ImageEditorReason.optional(), comment: ImageEditorReason.optional(), remove_background: ImageEditorReason.optional(), erase: ImageEditorReason.optional(), resize: ImageEditorReason.optional(), crop: ImageEditorReason.optional(), adjust: ImageEditorReason.optional() })
