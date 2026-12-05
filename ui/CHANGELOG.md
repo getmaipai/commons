@@ -1,3 +1,7 @@
+## [ui-v0.5.927] - 2026-12-05
+
+- `--radius-md` equals the card radius (12 px) in the base and the PRO look, so controls no longer draw 10 px corners.
+
 ## [ui-v0.5.926] - 2026-12-05
 
 - TrackStudio: J, K and L work as transport keys (J back ten seconds, K play or pause, L forward ten seconds).
