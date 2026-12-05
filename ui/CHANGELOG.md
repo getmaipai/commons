@@ -1,3 +1,7 @@
+## [ui-v0.5.943] - 2026-12-05
+
+- Fix: the route and page skeletons never appeared. Their `route-skeleton-in` keyframes sat inside `@theme`, where Tailwind drops a keyframe no `animate-*` utility names, so the skeleton stayed at opacity 0. The keyframes are top level now.
+
 ## [ui-v0.5.942] - 2026-12-05
 
 - `--radius-md` is the card radius in the generated look blocks too (the edit in tokens.css was overwritten by `gen:looks`; the source is scripts/gen-looks.ts), so the small Button draws 12 px.

@@ -2141,11 +2141,6 @@ body {
   --radius-xl: calc(var(--radius) + 4px);
   /* RouteSkeleton: invisible for its first 200 ms, then shown. A load that finishes sooner never flashes a skeleton, and a slow one still
      shows it. A delay, not motion, so reduced motion is unaffected. */
-  @keyframes route-skeleton-in {
-    to {
-      opacity: 1;
-    }
-  }
   /* SectionSidebar peek: the hidden column slides in from the start edge as it fades up, the way Chat's column does (COLUMN-02). Applied only
      through motion-safe:, so reduced motion gets none. */
   @keyframes section-sidebar-peek-in {
@@ -3527,6 +3522,16 @@ body:has([data-slot="prompt-bar-console-wrap"]) main:has([data-slot="prompt-bar-
   --rail-padding: 8px;
 }
 /* LOOKS-GENERATED:END */
+
+
+
+/* RouteSkeleton / PageSkeleton fade-in. Top level, not inside @theme: Tailwind drops a @theme keyframe that no animate-* utility names, and the skeletons
+   (which name it in an inline style) then stayed at opacity 0 for ever. */
+@keyframes route-skeleton-in {
+  to {
+    opacity: 1;
+  }
+}
 
 /* EASE-GENERATED:BEGIN (ui/scripts/gen-ease-tokens.ts, from spec/ease/presets.json; do not edit) */
 /* Targets: --target-min is the smallest control size; the rail reads --rail-button and --rail-width. */
