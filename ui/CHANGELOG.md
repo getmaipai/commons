@@ -1,3 +1,7 @@
+## [ui-v0.5.936] - 2026-12-05
+
+- Text fields keep their 48 px floor again: the rule sat in the base layer, where a utility such as `min-h-10` (the chat composer) beat it and drew the field 44 px tall. It is unlayered now; it sets no position, so the Studio handles stay untouched.
+
 ## [ui-v0.5.935] - 2026-12-05
 
 - PromptBar `stickySubmit`: the fixed Make button is not drawn while the bar's own submit is disabled (an empty prompt has nothing to make); it was a grey pill over the page text.
