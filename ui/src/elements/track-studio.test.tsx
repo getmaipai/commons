@@ -24,6 +24,7 @@ const realMatchMedia = window.matchMedia;
 const realFetch = globalThis.fetch;
 beforeEach(() => {
   document.body.replaceChildren(); // other test files leave elements behind; these tests count media elements in the whole document
+  localStorage.clear();
   restore = installFakeMedia();
   stubMatchMedia({});
   signals = [];
@@ -124,17 +125,21 @@ describe("the leak test: a locked clip draws and loads nothing", () => {
     expect(ctx.closed).toBe(true);
   });
 
-  test("nothing of the plan is kept in storage, the URL or a cache", async () => {
-    const setItem = spyOn(Storage.prototype, "setItem");
-    const search = window.location.search;
-    const cookie = document.cookie;
-    const { container } = open();
-    fireEvent.click(pieces(container, "video")[1]!);
-    key(container.querySelector("section")!, "Delete");
-    await flush();
-    expect(setItem).not.toHaveBeenCalled();
-    expect(window.location.search).toBe(search);
-    expect(document.cookie).toBe(cookie);
+  test("a changed plan is autosaved by clip key, recovered on reopen, and guarded on leave", async () => {
+    const first = open();
+    fireEvent.click(pieces(first.container, "video")[1]!);
+    key(first.container.querySelector("section")!, "Delete");
+    const leave = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(leave);
+    expect(leave.defaultPrevented).toBe(true);
+    await waitFor(() => expect(localStorage.getItem("track-studio:c")).not.toBeNull());
+    expect(localStorage.getItem("track-studio:another-clip")).toBeNull();
+    cleanup(); restore(); restore = installFakeMedia(); stubMatchMedia({});
+    const reopened = open();
+    expect(pieces(reopened.container, "video")).toHaveLength(2);
+    const reopenedLeave = new Event("beforeunload", { cancelable: true });
+    window.dispatchEvent(reopenedLeave);
+    expect(reopenedLeave.defaultPrevented).toBe(true);
   });
 
   test("no looping, no controls, no remote playback and no picture in picture on the monitor video", async () => {
@@ -274,6 +279,27 @@ describe("keyboard", () => {
     const loop = getByRole("button", { name: /Loop/ });
     key(loop, " ");
     expect(getByRole("button", { name: "Play" })).toBeTruthy();
+  });
+  test("J and L seek one second; K toggles playback", async () => {
+    const { container, getByRole } = open();
+    await flush();
+    const group = container.querySelector("[role='group'][aria-label^='Tracks']")!;
+    key(group, "l");
+    await waitFor(() => expect(Number(playhead(container).getAttribute("aria-valuenow"))).toBeCloseTo(1, 1));
+    key(group, "j");
+    await waitFor(() => expect(Number(playhead(container).getAttribute("aria-valuenow"))).toBe(0));
+    key(group, "k");
+    await waitFor(() => expect(getByRole("button", { name: "Pause" })).toBeTruthy());
+    key(group, "k");
+    await waitFor(() => expect(getByRole("button", { name: "Play" })).toBeTruthy());
+  });
+  test("the question mark and visible Shortcuts control call the host sheet hook", () => {
+    const onShortcuts = mock(() => undefined);
+    const { container, getByRole } = open({ onShortcuts, layout: "workspace" });
+    key(container.querySelector("[role='group'][aria-label^='Tracks']")!, "?");
+    expect(onShortcuts).toHaveBeenCalledTimes(1);
+    fireEvent.click(getByRole("button", { name: /Shortcuts/ }));
+    expect(onShortcuts).toHaveBeenCalledTimes(2);
   });
   test("S splits at the playhead, Delete removes the selected piece, Ctrl+Z and Ctrl+Shift+Z undo and redo", async () => {
     const { container } = open();

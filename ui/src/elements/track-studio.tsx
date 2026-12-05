@@ -186,7 +186,17 @@ function StudioBody(props: TrackStudioProps) {
   const isPhone = useBreakpoint().tier === "phone";
   const showVideo = (props.kind ?? "video") === "video";
   const initial = useMemo(() => readState({ lanes: props.lanes, titles: [] }), []); // eslint-disable-line react-hooks/exhaustive-deps -- one read per clip (resetKey remounts)
-  const [hist, setHist] = useState<Hist>(() => ({ h: startHistory(initial), key: null, at: 0 }));
+  const restored = useMemo(() => {
+    try {
+      const saved = localStorage.getItem(`track-studio:${props.resetKey ?? "clip"}`);
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (parsed && typeof parsed === "object" && "lanes" in parsed) return readState(parsed);
+      }
+    } catch { /* storage can be unavailable or contain an old/corrupt draft */ }
+    return initial;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- one restore per clip (resetKey remounts)
+  const [hist, setHist] = useState<Hist>(() => ({ h: startHistory(restored), key: null, at: 0 }));
   const state = hist.h.present;
   const [selected, setSelected] = useState<string | null>(null);
   const [failedOpen, setFailedOpen] = useState<string | null>(null);
@@ -256,6 +266,24 @@ function StudioBody(props: TrackStudioProps) {
   const changed = useMemo(() => planChanged(initial, state), [initial, state]);
   const plan = useMemo(() => toPlan(state), [state]);
   useEffect(() => { onPlanChange?.(plan, changed); }, [plan, changed, onPlanChange]);
+  // A clip-scoped browser draft survives reloads. The source lanes remain the host's baseline;
+  // only a changed plan is persisted, and undoing back to baseline removes the draft.
+  useEffect(() => {
+    if (!changed) {
+      try { localStorage.removeItem(`track-studio:${props.resetKey ?? "clip"}`); } catch { /* storage may be disabled */ }
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      try { localStorage.setItem(`track-studio:${props.resetKey ?? "clip"}`, JSON.stringify(state)); } catch { /* storage may be full or disabled */ }
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [changed, state, props.resetKey]);
+  useEffect(() => {
+    if (!changed) return;
+    const guard = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };
+    window.addEventListener("beforeunload", guard);
+    return () => window.removeEventListener("beforeunload", guard);
+  }, [changed]);
 
   // -- engine ----------------------------------------------------------------------------------------------------------
   useEffect(() => {
@@ -420,6 +448,9 @@ function StudioBody(props: TrackStudioProps) {
     if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
     if (mod || e.altKey) return;
     if ((e.key === "c" || e.key === "C") && audioKind && props.compare) { e.preventDefault(); toggleCompare(); return; }
+    if (e.key.toLowerCase() === "k") { e.preventDefault(); togglePlay(); return; }
+    if (e.key.toLowerCase() === "j") { e.preventDefault(); void seekTo(Math.max(0, playhead() - 1)); return; }
+    if (e.key.toLowerCase() === "l") { e.preventDefault(); void seekTo(Math.min(film, playhead() + 1)); return; }
     if (e.key === " " && !onButton) { e.preventDefault(); togglePlay(); return; }
     if (onButton) return;
     if (audioKind && (e.key === "[" || e.key === "]")) {
