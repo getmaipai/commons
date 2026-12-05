@@ -109,6 +109,7 @@ describe("rail profile avatar geometry", () => {
     expect(box.querySelector('[data-slot="rail-profile-badge"]')).not.toBeNull();
     expect(box.querySelector('[data-slot="rail-profile-dot"]')).not.toBeNull();
     expect(view.container.querySelector('[data-slot="rail-profile-badge"]')!.className).toContain("absolute");
+    expect(view.container.innerHTML).not.toMatch(/text-\[(?:10|11)px\]/);
   });
 });
 

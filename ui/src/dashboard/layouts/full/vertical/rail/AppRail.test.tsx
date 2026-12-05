@@ -66,6 +66,7 @@ describe("PRO-LOOK labelled rail variant", () => {
     expect(chat.className).toContain("bg-primary/15");
     expect(chat.querySelector('[data-slot="rail-indicator"]')).toBeNull();
     expect(chat.className).toContain("rounded-2xl");
+    expect(view.container.innerHTML).not.toMatch(/text-\[(?:10|11)px\]/);
   });
 });
 

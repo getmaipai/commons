@@ -131,7 +131,7 @@ function ItemTooltip({ name, status }: { name: string; status: ReturnType<RailIt
     <TooltipContent side="right">
       <span className="flex flex-col">
         <span>{name}</span>
-        {status?.title ? <span className="text-[11px] opacity-75">{status.title}</span> : null}
+        {status?.title ? <span className="text-xs opacity-75">{status.title}</span> : null}
       </span>
     </TooltipContent>
   );
@@ -279,7 +279,7 @@ export function RailEntries({ searchRemote, itemStatus, profile, activeAppHref, 
             }
           >
             {brandVisual}
-            {mobile || labelled ? <span className={labelled ? "text-[11px] font-semibold leading-none" : undefined}>{home.name}</span> : null}
+            {mobile || labelled ? <span className={labelled ? "text-xs font-semibold leading-none" : undefined}>{home.name}</span> : null}
             <StatusMark status={homeStatus} />
           </TooltipTrigger>
           <ItemTooltip name={home.name} status={homeStatus} />
@@ -322,7 +322,7 @@ export function RailEntries({ searchRemote, itemStatus, profile, activeAppHref, 
                   }
                 >
                   {Icon ? <Icon className={labelled ? "size-[var(--rail-icon-size,20px)] shrink-0" : "size-5 shrink-0"} aria-hidden /> : null}
-                  {mobile || labelled ? <span className={labelled ? "text-[11px] font-semibold leading-none" : undefined}>{item.name}</span> : null}
+                  {mobile || labelled ? <span className={labelled ? "text-xs font-semibold leading-none" : undefined}>{item.name}</span> : null}
                   <StatusMark status={status} />
                 </TooltipTrigger>
                 <ItemTooltip name={item.name} status={status} />
@@ -355,7 +355,7 @@ export function RailEntries({ searchRemote, itemStatus, profile, activeAppHref, 
                     }
                   >
                     <Icon className={labelled ? "size-[var(--rail-icon-size,20px)] shrink-0" : "size-5 shrink-0"} aria-hidden />
-                    {mobile || labelled ? <span className={labelled ? "text-[11px] font-semibold leading-none" : undefined}>{app.name}</span> : null}
+                    {mobile || labelled ? <span className={labelled ? "text-xs font-semibold leading-none" : undefined}>{app.name}</span> : null}
                     <StatusMark status={itemStatus?.(app)} />
                   </TooltipTrigger>
                   <ItemTooltip name={app.name} status={itemStatus?.(app)} />

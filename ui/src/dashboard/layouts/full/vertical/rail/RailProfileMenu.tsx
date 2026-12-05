@@ -135,7 +135,7 @@ export default function RailProfileMenu({
                 <span
                   data-slot="rail-profile-badge"
                   aria-hidden
-                  className={cn("absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[11px] leading-none font-medium ring-2 ring-[color:var(--app-rail-bg,var(--sidebar))]", countTone)}
+                  className={cn("absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-xs leading-none font-medium ring-2 ring-[color:var(--app-rail-bg,var(--sidebar))]", countTone)}
                 >
                   {count > 99 ? "99+" : count}
                 </span>
@@ -164,7 +164,7 @@ export default function RailProfileMenu({
           <TooltipContent side="right">
             <span className="flex flex-col">
               <span>{displayName || i18n._({ id: "ui.Profile", message: "Profile" })}</span>
-              {systemLine ? <span data-slot="rail-profile-system" className="text-[11px] opacity-75">{systemLine}</span> : null}
+              {systemLine ? <span data-slot="rail-profile-system" className="text-xs opacity-75">{systemLine}</span> : null}
             </span>
           </TooltipContent>
         </Tooltip>
