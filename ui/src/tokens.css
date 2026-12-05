@@ -3435,7 +3435,7 @@ body:has([data-slot="prompt-bar-console-wrap"]) main:has([data-slot="prompt-bar-
   --header-edge-color: transparent;
   --radius: var(--radius-card);
   --radius-sm: calc(var(--radius-card) - 4px);
-  --radius-md: calc(var(--radius-card) - 2px);
+  --radius-md: var(--radius-card);
   --radius-lg: var(--radius-card);
   --radius-xl: calc(var(--radius-card) + 4px);
   --radius-2xl: calc(var(--radius-card) + 8px);

@@ -1,3 +1,7 @@
+## [ui-v0.5.942] - 2026-12-05
+
+- `--radius-md` is the card radius in the generated look blocks too (the edit in tokens.css was overwritten by `gen:looks`; the source is scripts/gen-looks.ts), so the small Button draws 12 px.
+
 ## [ui-v0.5.941] - 2026-12-05
 
 - ToggleGroup (the `ui/toggle-group` primitive) is at least 48 px tall, like the dashboard one, so a settings segmented control meets the touch floor.

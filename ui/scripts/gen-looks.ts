@@ -55,7 +55,7 @@ export function renderLookBlock(data: Looks): string {
     if (b.header_edge === "none") emitted.push("  --header-edge-color: transparent;");
     if (b.header_edge === "hairline") emitted.push("  --header-edge-color: var(--hairline);");
     if (bundleName !== "standard") {
-      emitted.push("  --radius: var(--radius-card);", "  --radius-sm: calc(var(--radius-card) - 4px);", "  --radius-md: calc(var(--radius-card) - 2px);", "  --radius-lg: var(--radius-card);", "  --radius-xl: calc(var(--radius-card) + 4px);", "  --radius-2xl: calc(var(--radius-card) + 8px);", "  --radius-3xl: calc(var(--radius-card) + 12px);", "  --radius-4xl: calc(var(--radius-card) + 16px);");
+      emitted.push("  --radius: var(--radius-card);", "  --radius-sm: calc(var(--radius-card) - 4px);", "  --radius-md: var(--radius-card);", "  --radius-lg: var(--radius-card);", "  --radius-xl: calc(var(--radius-card) + 4px);", "  --radius-2xl: calc(var(--radius-card) + 8px);", "  --radius-3xl: calc(var(--radius-card) + 12px);", "  --radius-4xl: calc(var(--radius-card) + 16px);");
     }
     lines.push(`:root body.style-${look} {\n${emitted.join("\n")}\n}`);
     if (b.card_edge !== null) {
