@@ -46,6 +46,8 @@ export interface ActivityPopoverProps {
   meters?: ActivityMeters;
   notices?: ActivityNotice[];
   summary?: string;
+  footerHref?: string;
+  footerLabel?: string;
 }
 
 const pct = (n?: number) => n === undefined || !Number.isFinite(n) ? null : Math.round(Math.max(0, Math.min(100, n <= 1 ? n * 100 : n)));
@@ -68,7 +70,7 @@ const copy = {
   nothing: () => i18n._({ id: "ui.Nothing is running.", message: "Nothing is running." }),
 };
 
-export function ActivityPopover({ items, onOpen, onStop, onRetry, emptyLabel, limit = 5, seeAllLabel, onSeeAll, trigger = "bell", blocked = false, blockedLabel, runningLabel, meters, notices = [], summary }: ActivityPopoverProps) {
+export function ActivityPopover({ items, onOpen, onStop, onRetry, emptyLabel, limit = 5, seeAllLabel, onSeeAll, trigger = "bell", blocked = false, blockedLabel, runningLabel, meters, notices = [], summary, footerHref, footerLabel }: ActivityPopoverProps) {
   const ordered = useMemo(() => [...items].sort((a, b) => (a.state === "running" ? 0 : 1) - (b.state === "running" ? 0 : 1) || (Date.parse(b.at ?? "") || 0) - (Date.parse(a.at ?? "") || 0)), [items]);
   const jobs = ordered.filter((item) => item.state === "running");
   const first = jobs[0];
@@ -99,7 +101,7 @@ export function ActivityPopover({ items, onOpen, onStop, onRetry, emptyLabel, li
         {meterRows.length ? <section aria-label={copy.computer()} className="border-t border-border px-4 py-3"><h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{copy.computer()}</h3><div className="space-y-2">{meterRows.map((meter) => <div key={meter.label} data-level={meter.warn ? "warn" : undefined} className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-2 text-xs"><span className="text-muted-foreground">{meter.label}</span>{meter.label !== copy.temperature() ? <div className="h-1 overflow-hidden rounded-full bg-[var(--surface-1)]"><div className={`h-full ${meter.warn ? "bg-[var(--status-warning)]" : "bg-[var(--primary)]"}`} style={{ width: `${Math.max(0, Math.min(100, meter.value))}%` }} /></div> : <span />}{meter.label === copy.temperature() ? <span style={meter.hot ? { color: "var(--destructive)" } : undefined}>{meter.detail}</span> : <span className="tabular-nums text-muted-foreground">{meter.detail}</span>}</div>)}</div></section> : null}
         {notices.length ? <section className="border-t border-border px-4 py-3"><h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{copy.notices()}</h3><ul className="space-y-2">{notices.slice(0, 6).map((notice) => <li key={notice.id} data-tone={notice.tone ?? "info"}><p className="text-sm font-medium">{notice.title}</p>{notice.line ? <p className="text-xs text-muted-foreground">{notice.line}</p> : null}</li>)}</ul></section> : null}
       </div>
-      {first ? <footer className="border-t border-border px-4 py-3"><div className="flex items-center justify-between gap-3"><p className="min-w-0 truncate text-xs text-muted-foreground">{summary ?? `${first.title}${percent === null ? "" : ` · ${percent}%`}`}</p>{confirmId === first.id ? <div className="flex shrink-0 items-center gap-2"><span className="text-xs">{copy.stopQuestion()}</span><button type="button" className="rounded-full bg-destructive px-3 py-1.5 text-xs font-medium text-destructive-foreground" onClick={() => { onStop?.(first.id); setConfirmId(null); }}>{copy.stop()}</button><button type="button" className="rounded-full px-3 py-1.5 text-xs text-muted-foreground hover:bg-muted" onClick={() => setConfirmId(null)}>{copy.cancel()}</button></div> : onStop ? <button type="button" className="rounded-full px-3 py-1.5 text-xs font-medium hover:bg-muted" onClick={() => setConfirmId(first.id)}>{copy.stop()}</button> : null}</div></footer> : null}
+      {first || footerHref ? <footer className="border-t border-border px-4 py-3"><div className="flex items-center justify-between gap-3">{first ? <><p className="min-w-0 truncate text-xs text-muted-foreground">{summary ?? `${first.title}${percent === null ? "" : ` · ${percent}%`}`}</p>{confirmId === first.id ? <div className="flex shrink-0 items-center gap-2"><span className="text-xs">{copy.stopQuestion()}</span><button type="button" className="rounded-full bg-destructive px-3 py-1.5 text-xs font-medium text-destructive-foreground" onClick={() => { onStop?.(first.id); setConfirmId(null); }}>{copy.stop()}</button><button type="button" className="rounded-full px-3 py-1.5 text-xs text-muted-foreground hover:bg-muted" onClick={() => setConfirmId(null)}>{copy.cancel()}</button></div> : onStop ? <button type="button" className="rounded-full px-3 py-1.5 text-xs font-medium hover:bg-muted" onClick={() => setConfirmId(first.id)}>{copy.stop()}</button> : null}</> : <span />}{footerHref && footerLabel ? <a href={footerHref} className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-primary hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{footerLabel}</a> : null}</div></footer> : null}
     </PopoverContent>
   </Popover>;
 }

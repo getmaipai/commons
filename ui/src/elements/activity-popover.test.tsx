@@ -14,6 +14,12 @@ const entries: ActivityPopoverItem[] = [
 ];
 
 describe("ActivityPopover", () => {
+  test("renders the optional footer link when idle", async () => {
+    const view = render(<ActivityPopover items={[]} onOpen={() => {}} footerHref="/activity" footerLabel="View activity" />);
+    fireEvent.click(view.getByRole("button", { name: "Activity" }));
+    const link = await view.findByRole("link", { name: "View activity" });
+    expect(link.getAttribute("href")).toBe("/activity");
+  });
   test("orders running items first and then completed or failed items newest first", async () => {
     const view = render(<ActivityPopover items={entries} limit={10} onOpen={() => {}} emptyLabel="Nothing here" />);
     fireEvent.click(view.getByRole("button", { name: "Activity" }));

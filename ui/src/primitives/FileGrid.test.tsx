@@ -57,6 +57,20 @@ describe("FileGrid structure and semantics", () => {
     expect(onMenu.mock.calls[2]).toEqual([items[0]!, { x: 50, y: 40 }, "keyboard"]);
   });
 
+  test("opens the kit context menu from the tile when provided", () => {
+    const view = render(<FileGrid items={items.slice(0, 1)} label="Files" tileContextMenu={() => [{ id: "rename", label: "Rename file" }]} />);
+    const tile = tileButton(view, "Alfred");
+    fireEvent.contextMenu(tile, { clientX: 31, clientY: 42 });
+    expect(view.getByRole("menuitem", { name: "Rename file" })).toBeTruthy();
+  });
+
+  test("uses the legacy callback when kit menu content is absent", () => {
+    const onMenu = mock(() => {});
+    const view = render(<FileGrid items={items.slice(0, 1)} label="Files" onTileContextMenu={onMenu} />);
+    fireEvent.contextMenu(tileButton(view, "Alfred"), { clientX: 31, clientY: 42 });
+    expect(onMenu).toHaveBeenCalledTimes(1);
+  });
+
   test("a touch move cancels a pending long press", async () => {
     const onMenu = mock(() => {});
     const view = render(<FileGrid items={items} label="Files" onTileContextMenu={onMenu} />);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode, type TouchEvent } from "react";
 import { cardSizeGridTemplateColumns } from "@/kit/primitives/CardSizeSlider";
 import { FileTile, type FileTileData, type FileTileLabels } from "@/kit/primitives/FileTile";
+import { ContextMenu, type ContextMenuItem } from "@/kit/elements/context-menu";
 import { GRID_COLUMNS, type Density } from "@/kit/responsive";
 import { cn } from "@/kit/utils";
 
@@ -34,6 +35,8 @@ export interface FileGridProps {
   /** Wrap each rendered tile while keeping its list item and focus semantics intact. */
   renderTile?: (item: FileTileData, tile: ReactNode) => ReactNode;
   onTileContextMenu?: (item: FileTileData, point: { x: number; y: number }, source: "mouse" | "touch" | "keyboard") => void;
+  /** Render each tile as the trigger for the kit context menu. */
+  tileContextMenu?: (item: FileTileData) => ContextMenuItem[];
   tileMenuButton?: (item: FileTileData) => ReactNode;
   className?: string;
 }
@@ -80,6 +83,7 @@ export function FileGrid({
   captionOnArt,
   renderTile,
   onTileContextMenu,
+  tileContextMenu,
   tileMenuButton,
   className,
 }: FileGridProps) {
@@ -90,14 +94,14 @@ export function FileGrid({
   const touchStarts = useRef(new Map<string, { x: number; y: number; timer: ReturnType<typeof setTimeout> }>());
 
   useEffect(() => {
-    if (!onTileContextMenu) return;
+    if (!onTileContextMenu || tileContextMenu) return;
     const cancel = () => {
       for (const start of touchStarts.current.values()) clearTimeout(start.timer);
       touchStarts.current.clear();
     };
     window.addEventListener("scroll", cancel, true);
     return () => { window.removeEventListener("scroll", cancel, true); cancel(); };
-  }, [onTileContextMenu]);
+  }, [onTileContextMenu, tileContextMenu]);
 
   if (items.length === 0) return <>{empty ?? null}</>;
 
@@ -188,7 +192,7 @@ export function FileGrid({
         break;
       case "ContextMenu":
         event.preventDefault();
-        if (onTileContextMenu) {
+        if (onTileContextMenu && !tileContextMenu) {
           const rect = buttons.current.get(items[index]!.id)?.getBoundingClientRect();
           if (rect) onTileContextMenu(items[index]!, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }, "keyboard");
         } else cells.current.get(items[index]!.id)?.querySelector<HTMLButtonElement>('[data-slot="file-tile-actions"]')?.click();
@@ -196,7 +200,7 @@ export function FileGrid({
       case "F10":
         if (event.shiftKey) {
           event.preventDefault();
-          if (onTileContextMenu) {
+          if (onTileContextMenu && !tileContextMenu) {
             const rect = buttons.current.get(items[index]!.id)?.getBoundingClientRect();
             if (rect) onTileContextMenu(items[index]!, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }, "keyboard");
           } else cells.current.get(items[index]!.id)?.querySelector<HTMLButtonElement>('[data-slot="file-tile-actions"]')?.click();
@@ -229,24 +233,25 @@ export function FileGrid({
             if (el) cells.current.set(item.id, el);
             else cells.current.delete(item.id);
           }}
-          onContextMenu={onTileContextMenu ? (event) => { event.preventDefault(); onTileContextMenu(item, { x: event.clientX, y: event.clientY }, "mouse"); } : undefined}
-          onTouchStart={onTileContextMenu ? (event: TouchEvent<HTMLLIElement>) => {
+          onContextMenu={onTileContextMenu && !tileContextMenu ? (event) => { event.preventDefault(); onTileContextMenu(item, { x: event.clientX, y: event.clientY }, "mouse"); } : undefined}
+          onTouchStart={onTileContextMenu && !tileContextMenu ? (event: TouchEvent<HTMLLIElement>) => {
             const touch = event.touches[0]; if (!touch) return;
             const prior = touchStarts.current.get(item.id); if (prior) clearTimeout(prior.timer);
             const { clientX: x, clientY: y } = touch;
             const timer = setTimeout(() => { touchStarts.current.delete(item.id); onTileContextMenu(item, { x, y }, "touch"); }, 500);
             touchStarts.current.set(item.id, { x, y, timer });
           } : undefined}
-          onTouchMove={onTileContextMenu ? (event: TouchEvent<HTMLLIElement>) => {
+          onTouchMove={onTileContextMenu && !tileContextMenu ? (event: TouchEvent<HTMLLIElement>) => {
             const touch = event.touches[0]; const start = touchStarts.current.get(item.id);
             if (touch && start && Math.hypot(touch.clientX - start.x, touch.clientY - start.y) > 8) { clearTimeout(start.timer); touchStarts.current.delete(item.id); }
           } : undefined}
-          onTouchEnd={onTileContextMenu ? () => { const start = touchStarts.current.get(item.id); if (start) clearTimeout(start.timer); touchStarts.current.delete(item.id); } : undefined}
-          onTouchCancel={onTileContextMenu ? () => { const start = touchStarts.current.get(item.id); if (start) clearTimeout(start.timer); touchStarts.current.delete(item.id); } : undefined}
+          onTouchEnd={onTileContextMenu && !tileContextMenu ? () => { const start = touchStarts.current.get(item.id); if (start) clearTimeout(start.timer); touchStarts.current.delete(item.id); } : undefined}
+          onTouchCancel={onTileContextMenu && !tileContextMenu ? () => { const start = touchStarts.current.get(item.id); if (start) clearTimeout(start.timer); touchStarts.current.delete(item.id); } : undefined}
           // Off-screen tiles skip layout and paint; `auto` remembers the size once drawn.
           className="min-w-0 [contain-intrinsic-size:auto_15rem] [content-visibility:auto]"
         >
-          {renderTile ? renderTile(item, <FileTile
+          {(() => {
+          const tile = renderTile ? renderTile(item, <FileTile
             {...item}
             menuButton={tileMenuButton?.(item)}
             selected={selected.has(item.id)}
@@ -286,7 +291,9 @@ export function FileGrid({
               if (el) buttons.current.set(item.id, el);
               else buttons.current.delete(item.id);
             }}
-          />}
+          />;
+          return tileContextMenu ? <ContextMenu items={tileContextMenu(item)}><div className="contents">{tile}</div></ContextMenu> : tile;
+          })()}
         </li>
       ))}
     </ul>
