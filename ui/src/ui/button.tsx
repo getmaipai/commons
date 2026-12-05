@@ -43,7 +43,8 @@ const buttonVariants = cva(
         xs: `h-6 gap-1 px-2 text-xs ${hitArea(3)} has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3`,
         sm: `h-8 gap-1.5 px-3 ${hitArea(2)} has-[>svg]:px-2.5`,
         lg: "h-14 px-6 text-lg has-[>svg]:px-4",
-        icon: "size-12",
+        // 48 px at the standard spacing, but the density multiplier (0.9 on phones) takes it to 43.2: the pixel floor keeps the painted box at 44 or more.
+        icon: "size-12 min-h-[44px] min-w-[44px]",
         control: `h-[var(--control-height)] px-5 text-base has-[>svg]:px-4 ${HIT_FLOOR}`,
         "icon-control": `size-[var(--control-height)] ${HIT_FLOOR}`,
         "icon-xs": `size-6 ${hitArea(3)} [&_svg:not([class*='size-'])]:size-3`,

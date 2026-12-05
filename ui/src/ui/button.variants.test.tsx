@@ -82,6 +82,13 @@ describe("Button glass and control options (PRO-LOOK-KIT-01a)", () => {
     ]));
   });
 
+  test("the icon size keeps its painted box at 44 px or more even when the density multiplier shrinks size-12", () => {
+    const icon = cls(render(<Button size="icon" aria-label="Play" />).getByRole("button"));
+    expect(icon).toContain("size-12");
+    expect(icon).toContain("min-h-[44px]");
+    expect(icon).toContain("min-w-[44px]");
+  });
+
   test("control and icon-control sizes keep the 48px hit area", () => {
     const control = cls(render(<Button size="control">Save</Button>).getByRole("button"));
     expect(control).toContain("h-[var(--control-height)]");

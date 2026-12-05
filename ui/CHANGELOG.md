@@ -1,3 +1,7 @@
+## [ui-v0.5.928] - 2026-12-05
+
+- Button: the `icon` size keeps its painted box at 44 px or more (`min-h-[44px] min-w-[44px]`); under the phone density multiplier (0.9) `size-12` was 43.2 px.
+
 ## [ui-v0.5.927] - 2026-12-05
 
 - `--radius-md` equals the card radius (12 px) in the base and the PRO look, so controls no longer draw 10 px corners.
