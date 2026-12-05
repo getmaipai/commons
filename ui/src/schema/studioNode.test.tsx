@@ -75,6 +75,18 @@ function Harness({ host = null, studioNode = node }: { host?: MediaHost | null; 
 const pieces = (c: HTMLElement, lane: string) => c.querySelectorAll(`[data-lane="${lane}"] [data-piece]`);
 
 describe("studio node", () => {
+  test("Shortcuts dispatches the shell open-shortcuts event", async () => {
+    const onOpenShortcuts = mock(() => undefined);
+    window.addEventListener("maipai:open-shortcuts", onOpenShortcuts);
+    try {
+      const { findByRole } = renderWithQueryClient(<Harness studioNode={StudioNodeSchema.parse({ ...node, layout: "workspace" }) as unknown as UiNode} />);
+      fireEvent.click(await findByRole("button", { name: /Shortcuts/ }));
+      expect(onOpenShortcuts).toHaveBeenCalledTimes(1);
+    } finally {
+      window.removeEventListener("maipai:open-shortcuts", onOpenShortcuts);
+    }
+  });
+
   test("Export for editing is absent without its handler", async () => {
     const { queryByRole, findByRole } = renderWithQueryClient(<Harness />);
     await findByRole("button", { name: /Video piece 1 of 2/ });

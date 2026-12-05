@@ -166,6 +166,7 @@ function StudioOpen({ node, state, row }: { node: StudioNode; state: Row; row: R
         onExport={exportAction ? onExport : undefined}
         onExportNle={exportNleAction ? onExportNle : undefined}
         onAdd={onAdd}
+        onShortcuts={() => { if (typeof window !== "undefined") window.dispatchEvent(new Event("maipai:open-shortcuts")); }}
         makeMore={makeMore}
         exportCard={exportOpen && node.export_result ? <ExportCard result={node.export_result} state={state} /> : undefined}
         onKeepEditing={() => setExportOpen(false)}
