@@ -1,3 +1,7 @@
+## [ui-v0.5.941] - 2026-12-05
+
+- ToggleGroup (the `ui/toggle-group` primitive) is at least 48 px tall, like the dashboard one, so a settings segmented control meets the touch floor.
+
 ## [ui-v0.5.940] - 2026-12-05
 
 - Touch floors in px, immune to the phone density multiplier: the Switch hit layer reaches 48 px (`after:-inset-y-[15px]` / `[16px]`), the ToggleGroup root is at least 48 px tall, and the thread list header and row icon buttons keep a 24 px box (`min-h-[24px] min-w-[24px]`).

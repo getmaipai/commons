@@ -48,7 +48,7 @@ function ToggleGroup({
       data-fill={fill ? "true" : undefined}
       style={{ "--gap": gap } as React.CSSProperties}
       className={cn(
-        "group/toggle-group flex w-fit items-center gap-[--spacing(var(--gap))] rounded-md",
+        "group/toggle-group flex min-h-[48px] w-fit items-center gap-[--spacing(var(--gap))] rounded-md",
         variant === "segmented" && "rounded-full bg-muted p-1",
         fill && "w-full",
         wrap && "flex-wrap",
