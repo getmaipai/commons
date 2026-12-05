@@ -634,7 +634,7 @@ msgid "ui.{name}'s face, {expression}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:988
+#: src/elements/prompt-bar.tsx:1022
 #, needs-review
 msgid "ui.{names} and {last}"
 msgstr "{names} y {last}"
@@ -934,7 +934,7 @@ msgid "ui.+{resumedTokens} tokens"
 msgstr "+{resumedTokens} tokens"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:576
+#: src/elements/prompt-bar.tsx:610
 msgid "ui.⌘/Ctrl + Return"
 msgstr ""
 
@@ -1182,7 +1182,7 @@ msgid "ui.Activity"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:882
+#: src/elements/prompt-bar.tsx:916
 #: src/elements/track-studio.tsx:652
 #: src/elements/track-studio.tsx:652
 #: src/elements/track-studio.tsx:657
@@ -1193,12 +1193,12 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:267
 #: src/elements/composer-parts.tsx:288
-#: src/elements/prompt-bar.tsx:450
-#: src/elements/prompt-bar.tsx:688
-#: src/elements/prompt-bar.tsx:882
-#: src/elements/prompt-bar.tsx:904
-#: src/elements/prompt-bar.tsx:917
-#: src/elements/prompt-bar.tsx:933
+#: src/elements/prompt-bar.tsx:484
+#: src/elements/prompt-bar.tsx:722
+#: src/elements/prompt-bar.tsx:916
+#: src/elements/prompt-bar.tsx:938
+#: src/elements/prompt-bar.tsx:951
+#: src/elements/prompt-bar.tsx:967
 #, needs-review
 msgid "ui.Add {label}"
 msgstr "Añadir {label}"
@@ -2168,7 +2168,7 @@ msgid "ui.Cancelled. Nothing was changed."
 msgstr "Cancelado. No se cambió nada."
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:513
+#: src/elements/prompt-bar.tsx:547
 msgid "ui.Cannot reach the maker. Try again."
 msgstr ""
 
@@ -2185,7 +2185,7 @@ msgid "ui.Card size"
 msgstr "Tamaño de la tarjeta"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:1009
+#: src/elements/prompt-bar.tsx:1043
 #: src/settings/LocationField.tsx:249
 #: src/settings/SettingRow.tsx:205
 #: src/settings/SettingRow.tsx:263
@@ -2317,7 +2317,7 @@ msgid "ui.Chapters"
 msgstr "Capítulos"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:427
+#: src/elements/prompt-bar.tsx:461
 #, needs-review
 msgid "ui.Character: {name}"
 msgstr "Personaje: {name}"
@@ -2465,7 +2465,7 @@ msgid "ui.Clear"
 msgstr "Limpiar"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:892
+#: src/elements/prompt-bar.tsx:926
 msgid "ui.Clear {label}"
 msgstr ""
 
@@ -3562,7 +3562,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:34
 #: src/elements/KitGalleryShowcase.tsx:115
-#: src/elements/prompt-bar.tsx:1056
+#: src/elements/prompt-bar.tsx:1090
 #: src/elements/proposal-card.tsx:76
 #: src/elements/share-dialog.tsx:130
 #: src/elements/task-float.tsx:29
@@ -4983,7 +4983,7 @@ msgid "ui.ID"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:414
+#: src/elements/prompt-bar.tsx:448
 #, needs-review
 msgid "ui.Ideas"
 msgstr "Ideas"
@@ -5616,7 +5616,7 @@ msgid "ui.Loading article"
 msgstr "Cargando artículo"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:512
+#: src/elements/prompt-bar.tsx:546
 msgid "ui.Loading choices"
 msgstr ""
 
@@ -5842,7 +5842,8 @@ msgstr "MaiPai tuvo un problema al mostrar esta página. Recargar suele arreglar
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1740
-#: src/elements/prompt-bar.tsx:306
+#: src/elements/prompt-bar.tsx:310
+#: src/elements/prompt-bar.tsx:340
 #, needs-review
 msgid "ui.Make"
 msgstr "Crear"
@@ -6238,7 +6239,7 @@ msgstr "Fase lunar"
 #: src/elements/creation-header.tsx:145
 #: src/elements/image-editor.tsx:307
 #: src/elements/media-stage.tsx:60
-#: src/elements/prompt-bar.tsx:337
+#: src/elements/prompt-bar.tsx:371
 #: src/elements/thread.aui.tsx:1478
 #: src/elements/video-player-actions.tsx:191
 #: src/elements/video-player.tsx:126
@@ -6291,14 +6292,14 @@ msgstr "Ver más como esto"
 
 #. js-lingui-explicit-id
 #: src/elements/ContextMenuShowcase.tsx:14
-#: src/elements/prompt-bar.tsx:866
+#: src/elements/prompt-bar.tsx:900
 #: src/elements/thread-list.aui.tsx:1287
 #, needs-review
 msgid "ui.More options"
 msgstr "Más opciones"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:306
+#: src/elements/prompt-bar.tsx:340
 #, needs-review
 msgid "ui.More settings"
 msgstr "Más ajustes"
@@ -6840,7 +6841,7 @@ msgid "ui.No items available"
 msgstr "No hay elementos disponibles"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:513
+#: src/elements/prompt-bar.tsx:547
 msgid "ui.No makers yet. Ask an admin to add one."
 msgstr ""
 
@@ -7677,7 +7678,7 @@ msgid "ui.optional"
 msgstr "opcional"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:306
+#: src/elements/prompt-bar.tsx:340
 #, needs-review
 msgid "ui.Options"
 msgstr "Opciones"
@@ -8592,7 +8593,7 @@ msgid "ui.Raise {name}"
 msgstr "Subir {name}"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:569
+#: src/elements/prompt-bar.tsx:603
 msgid "ui.Randomize {label}"
 msgstr ""
 
@@ -8889,16 +8890,16 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:276
-#: src/elements/prompt-bar.tsx:912
-#: src/elements/prompt-bar.tsx:956
+#: src/elements/prompt-bar.tsx:946
+#: src/elements/prompt-bar.tsx:990
 #, needs-review
 msgid "ui.Remove {label}"
 msgstr "Quitar {label}"
 
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:263
-#: src/elements/prompt-bar.tsx:890
-#: src/elements/prompt-bar.tsx:903
+#: src/elements/prompt-bar.tsx:924
+#: src/elements/prompt-bar.tsx:937
 msgid "ui.Remove {label} {n}"
 msgstr ""
 
@@ -8979,7 +8980,7 @@ msgid "ui.Remove BG"
 msgstr "Quitar fondo"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:428
+#: src/elements/prompt-bar.tsx:462
 #, needs-review
 msgid "ui.Remove character {name}"
 msgstr "Quitar el personaje {name}"
@@ -9014,7 +9015,7 @@ msgid "ui.Remove location"
 msgstr "Quitar ubicación"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:428
+#: src/elements/prompt-bar.tsx:462
 #, needs-review
 msgid "ui.Remove style {name}"
 msgstr "Quitar el estilo {name}"
@@ -9128,8 +9129,8 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1415
 #: src/elements/image-editor.tsx:1454
-#: src/elements/prompt-bar.tsx:808
-#: src/elements/prompt-bar.tsx:855
+#: src/elements/prompt-bar.tsx:842
+#: src/elements/prompt-bar.tsx:889
 #: src/elements/track-studio.tsx:832
 #, needs-review
 msgid "ui.Reset"
@@ -10872,7 +10873,7 @@ msgid "ui.Style words for the song. Never lyrics."
 msgstr "Palabras de estilo para la canción. Nunca letras."
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:427
+#: src/elements/prompt-bar.tsx:461
 #, needs-review
 msgid "ui.Style: {name}"
 msgstr "Estilo: {name}"
@@ -10904,7 +10905,7 @@ msgid "ui.Submitting…"
 msgstr "Enviando…"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:423
+#: src/elements/prompt-bar.tsx:457
 #, needs-review
 msgid "ui.Suggested styles"
 msgstr "Estilos sugeridos"
@@ -12205,7 +12206,7 @@ msgstr ""
 #: src/elements/image-editor.tsx:1051
 #: src/elements/image-editor.tsx:1612
 #: src/elements/KitGalleryShowcase.tsx:118
-#: src/elements/prompt-bar.tsx:291
+#: src/elements/prompt-bar.tsx:293
 #: src/elements/track-studio.tsx:743
 #: src/primitives/PlayerSkipRangesShowcase.tsx:14
 #: src/schema/NodeRenderer.tsx:2277
@@ -13013,17 +13014,17 @@ msgid "ui.Wrench"
 msgstr "Llave inglesa"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:292
+#: src/elements/prompt-bar.tsx:294
 msgid "ui.Write another"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:296
+#: src/elements/prompt-bar.tsx:298
 msgid "ui.Write it better for me"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:296
+#: src/elements/prompt-bar.tsx:298
 msgid "ui.Write it for me"
 msgstr ""
 
@@ -13039,7 +13040,7 @@ msgid "ui.Writing"
 msgstr "Escritura"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:287
+#: src/elements/prompt-bar.tsx:289
 msgid "ui.Writing it for you…"
 msgstr ""
 
@@ -13050,7 +13051,7 @@ msgid "ui.Writing the key points…"
 msgstr "Escribiendo los puntos clave…"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:290
+#: src/elements/prompt-bar.tsx:292
 msgid "ui.Written for you"
 msgstr ""
 

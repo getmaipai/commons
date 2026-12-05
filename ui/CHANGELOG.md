@@ -1,3 +1,7 @@
+## [ui-v0.5.933] - 2026-12-05
+
+- The Tailwind theme `--radius-md` (and the dashboard theme copy) is the card radius, so `rounded-md` and the small Button draw 12 px, not 10 px.
+
 ## [ui-v0.5.932] - 2026-12-05
 
 - PromptBar: optional `stickySubmit` (default off). On a phone it adds a fixed Make button above the bottom navigation while the bar has scrolled out of view; it mirrors the bar's submit label and disabled state and presses its form. Chat and other hosts are unchanged.

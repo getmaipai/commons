@@ -576,7 +576,7 @@ msgid "ui.{name}'s face, {expression}"
 msgstr "{name}'s face, {expression}"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:988
+#: src/elements/prompt-bar.tsx:1022
 msgid "ui.{names} and {last}"
 msgstr "{names} and {last}"
 
@@ -843,7 +843,7 @@ msgid "ui.+{resumedTokens} tokens"
 msgstr "+{resumedTokens} tokens"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:576
+#: src/elements/prompt-bar.tsx:610
 msgid "ui.⌘/Ctrl + Return"
 msgstr "⌘/Ctrl + Return"
 
@@ -1070,7 +1070,7 @@ msgid "ui.Activity"
 msgstr "Activity"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:882
+#: src/elements/prompt-bar.tsx:916
 #: src/elements/track-studio.tsx:652
 #: src/elements/track-studio.tsx:652
 #: src/elements/track-studio.tsx:657
@@ -1081,12 +1081,12 @@ msgstr "Add"
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:267
 #: src/elements/composer-parts.tsx:288
-#: src/elements/prompt-bar.tsx:450
-#: src/elements/prompt-bar.tsx:688
-#: src/elements/prompt-bar.tsx:882
-#: src/elements/prompt-bar.tsx:904
-#: src/elements/prompt-bar.tsx:917
-#: src/elements/prompt-bar.tsx:933
+#: src/elements/prompt-bar.tsx:484
+#: src/elements/prompt-bar.tsx:722
+#: src/elements/prompt-bar.tsx:916
+#: src/elements/prompt-bar.tsx:938
+#: src/elements/prompt-bar.tsx:951
+#: src/elements/prompt-bar.tsx:967
 msgid "ui.Add {label}"
 msgstr "Add {label}"
 
@@ -1967,7 +1967,7 @@ msgid "ui.Cancelled. Nothing was changed."
 msgstr "Cancelled. Nothing was changed."
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:513
+#: src/elements/prompt-bar.tsx:547
 msgid "ui.Cannot reach the maker. Try again."
 msgstr "Cannot reach the maker. Try again."
 
@@ -1982,7 +1982,7 @@ msgid "ui.Card size"
 msgstr "Card size"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:1009
+#: src/elements/prompt-bar.tsx:1043
 #: src/settings/LocationField.tsx:249
 #: src/settings/SettingRow.tsx:205
 #: src/settings/SettingRow.tsx:263
@@ -2107,7 +2107,7 @@ msgid "ui.Chapters"
 msgstr "Chapters"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:427
+#: src/elements/prompt-bar.tsx:461
 msgid "ui.Character: {name}"
 msgstr "Character: {name}"
 
@@ -2245,7 +2245,7 @@ msgid "ui.Clear"
 msgstr "Clear"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:892
+#: src/elements/prompt-bar.tsx:926
 msgid "ui.Clear {label}"
 msgstr "Clear {label}"
 
@@ -3237,7 +3237,7 @@ msgstr "done"
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:34
 #: src/elements/KitGalleryShowcase.tsx:115
-#: src/elements/prompt-bar.tsx:1056
+#: src/elements/prompt-bar.tsx:1090
 #: src/elements/proposal-card.tsx:76
 #: src/elements/share-dialog.tsx:130
 #: src/elements/task-float.tsx:29
@@ -4527,7 +4527,7 @@ msgid "ui.ID"
 msgstr "ID"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:414
+#: src/elements/prompt-bar.tsx:448
 msgid "ui.Ideas"
 msgstr "Ideas"
 
@@ -5102,7 +5102,7 @@ msgid "ui.Loading article"
 msgstr "Loading article"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:512
+#: src/elements/prompt-bar.tsx:546
 msgid "ui.Loading choices"
 msgstr "Loading choices"
 
@@ -5302,7 +5302,8 @@ msgstr "MaiPai ran into a problem showing this page. Reloading usually fixes it.
 
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1740
-#: src/elements/prompt-bar.tsx:306
+#: src/elements/prompt-bar.tsx:310
+#: src/elements/prompt-bar.tsx:340
 msgid "ui.Make"
 msgstr "Make"
 
@@ -5669,7 +5670,7 @@ msgstr "Moon Phase"
 #: src/elements/creation-header.tsx:145
 #: src/elements/image-editor.tsx:307
 #: src/elements/media-stage.tsx:60
-#: src/elements/prompt-bar.tsx:337
+#: src/elements/prompt-bar.tsx:371
 #: src/elements/thread.aui.tsx:1478
 #: src/elements/video-player-actions.tsx:191
 #: src/elements/video-player.tsx:126
@@ -5718,13 +5719,13 @@ msgstr "More like this"
 
 #. js-lingui-explicit-id
 #: src/elements/ContextMenuShowcase.tsx:14
-#: src/elements/prompt-bar.tsx:866
+#: src/elements/prompt-bar.tsx:900
 #: src/elements/thread-list.aui.tsx:1287
 msgid "ui.More options"
 msgstr "More options"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:306
+#: src/elements/prompt-bar.tsx:340
 msgid "ui.More settings"
 msgstr "More settings"
 
@@ -6214,7 +6215,7 @@ msgid "ui.No items available"
 msgstr "No items available"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:513
+#: src/elements/prompt-bar.tsx:547
 msgid "ui.No makers yet. Ask an admin to add one."
 msgstr "No makers yet. Ask an admin to add one."
 
@@ -6985,7 +6986,7 @@ msgid "ui.optional"
 msgstr "optional"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:306
+#: src/elements/prompt-bar.tsx:340
 msgid "ui.Options"
 msgstr "Options"
 
@@ -7801,7 +7802,7 @@ msgid "ui.Raise {name}"
 msgstr "Raise {name}"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:569
+#: src/elements/prompt-bar.tsx:603
 msgid "ui.Randomize {label}"
 msgstr "Randomize {label}"
 
@@ -8069,15 +8070,15 @@ msgstr "Remove {count, plural, one {# model} other {# models}} and free {size}?"
 
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:276
-#: src/elements/prompt-bar.tsx:912
-#: src/elements/prompt-bar.tsx:956
+#: src/elements/prompt-bar.tsx:946
+#: src/elements/prompt-bar.tsx:990
 msgid "ui.Remove {label}"
 msgstr "Remove {label}"
 
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:263
-#: src/elements/prompt-bar.tsx:890
-#: src/elements/prompt-bar.tsx:903
+#: src/elements/prompt-bar.tsx:924
+#: src/elements/prompt-bar.tsx:937
 msgid "ui.Remove {label} {n}"
 msgstr "Remove {label} {n}"
 
@@ -8151,7 +8152,7 @@ msgid "ui.Remove BG"
 msgstr "Remove BG"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:428
+#: src/elements/prompt-bar.tsx:462
 msgid "ui.Remove character {name}"
 msgstr "Remove character {name}"
 
@@ -8181,7 +8182,7 @@ msgid "ui.Remove location"
 msgstr "Remove location"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:428
+#: src/elements/prompt-bar.tsx:462
 msgid "ui.Remove style {name}"
 msgstr "Remove style {name}"
 
@@ -8285,8 +8286,8 @@ msgstr "Reset"
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1415
 #: src/elements/image-editor.tsx:1454
-#: src/elements/prompt-bar.tsx:808
-#: src/elements/prompt-bar.tsx:855
+#: src/elements/prompt-bar.tsx:842
+#: src/elements/prompt-bar.tsx:889
 #: src/elements/track-studio.tsx:832
 msgid "ui.Reset"
 msgstr "Reset"
@@ -9872,7 +9873,7 @@ msgid "ui.Style words for the song. Never lyrics."
 msgstr "Style words for the song. Never lyrics."
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:427
+#: src/elements/prompt-bar.tsx:461
 msgid "ui.Style: {name}"
 msgstr "Style: {name}"
 
@@ -9901,7 +9902,7 @@ msgid "ui.Submitting…"
 msgstr "Submitting…"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:423
+#: src/elements/prompt-bar.tsx:457
 msgid "ui.Suggested styles"
 msgstr "Suggested styles"
 
@@ -11107,7 +11108,7 @@ msgstr "Under a minute left"
 #: src/elements/image-editor.tsx:1051
 #: src/elements/image-editor.tsx:1612
 #: src/elements/KitGalleryShowcase.tsx:118
-#: src/elements/prompt-bar.tsx:291
+#: src/elements/prompt-bar.tsx:293
 #: src/elements/track-studio.tsx:743
 #: src/primitives/PlayerSkipRangesShowcase.tsx:14
 #: src/schema/NodeRenderer.tsx:2277
@@ -11840,17 +11841,17 @@ msgid "ui.Wrench"
 msgstr "Wrench"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:292
+#: src/elements/prompt-bar.tsx:294
 msgid "ui.Write another"
 msgstr "Write another"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:296
+#: src/elements/prompt-bar.tsx:298
 msgid "ui.Write it better for me"
 msgstr "Write it better for me"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:296
+#: src/elements/prompt-bar.tsx:298
 msgid "ui.Write it for me"
 msgstr "Write it for me"
 
@@ -11865,7 +11866,7 @@ msgid "ui.Writing"
 msgstr "Writing"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:287
+#: src/elements/prompt-bar.tsx:289
 msgid "ui.Writing it for you…"
 msgstr "Writing it for you…"
 
@@ -11875,7 +11876,7 @@ msgid "ui.Writing the key points…"
 msgstr "Writing the key points…"
 
 #. js-lingui-explicit-id
-#: src/elements/prompt-bar.tsx:290
+#: src/elements/prompt-bar.tsx:292
 msgid "ui.Written for you"
 msgstr "Written for you"
 
