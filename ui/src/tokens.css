@@ -3365,8 +3365,8 @@ html[data-pro-look] [data-slot="media-shelf"][data-orientation="vertical"] [data
   }
 }
 
-  /* Unlayered, so a utility such as min-h-10 cannot shrink it: a text field cannot carry a pseudo-element, so it is drawn 48 px tall (the default look's density scale turned a 48 px class into 43). */
-:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"], [type="file"], [type="color"]), select, textarea):not([data-touch-target-exempt], [data-touch-target-exempt] *) { min-height: 48px; }
+  /* Unlayered and given element-plus-attribute specificity, so a utility such as min-h-10 (one class) cannot shrink it: a text field cannot carry a pseudo-element, so it is drawn 48 px tall (the default look's density scale turned a 48 px class into 43). */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"], [type="file"], [type="color"]):not([data-touch-target-exempt], [data-touch-target-exempt] *), select:not([data-touch-target-exempt], [data-touch-target-exempt] *), textarea:not([data-touch-target-exempt], [data-touch-target-exempt] *) { min-height: 48px; }
 
 /* NOWPLAYING-02: the seek and volume sliders let the page scroll when a finger drags up or down on them (Media Chrome sets touch-action none, which made the
  * player page hard to scroll because most of it is sliders); a sideways drag still moves the slider. */

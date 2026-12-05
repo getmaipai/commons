@@ -244,7 +244,7 @@ export function SettingsShell({
           </Fragment>)}</BreadcrumbList></Breadcrumb> : null}
           <div className="relative flex items-start gap-2">
             {collapsible?.collapsed && !peeking ? <SettingsColumnToggle buttonRef={collapsible.headerToggleRef} collapsed onToggle={collapsible.onToggle} /> : null}
-            <h1 className="text-[length:var(--settings-page-title-size)] leading-9 font-semibold">{title}</h1>
+            <h1 className="text-section font-semibold">{title}</h1>
           </div>
           {tabs && tabs.length >= 2 ? (
             <div data-slot="settings-tabs-scroll" className="-mx-6 mt-2 overflow-x-auto overflow-y-hidden px-6 lg:overflow-visible lg:overflow-y-visible">

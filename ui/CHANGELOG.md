@@ -1,3 +1,10 @@
+## [ui-v0.5.938] - 2026-12-05
+
+- Settings page title and section headings use the section type token (`text-section font-semibold`), the same as the All apps heading.
+- The theme `--radius-md` is the card radius in the Tailwind theme block too (the small Button still drew 10 px).
+- Touch Chip keeps a 44 px painted box under the phone density multiplier (`min-h-[44px]`).
+- Text fields: the 48 px floor selector no longer sits in `:where()` (zero specificity), so `min-h-10` cannot beat it.
+
 ## [ui-v0.5.937] - 2026-12-05
 
 - StatusCard `bytes.decimal`: count the byte line in 1000s (972.7 MB of 19.4 GB) for a card whose title quotes a download size the way a store does; the default stays in 1024s.

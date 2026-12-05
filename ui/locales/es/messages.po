@@ -242,7 +242,7 @@ msgstr "{done} de {total, plural, one {# plano} other {# planos}} listos"
 #. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:370
 #: src/elements/job-progress.tsx:438
-#: src/elements/status-card.tsx:84
+#: src/elements/status-card.tsx:92
 #: src/stack/downloadWords.ts:27
 #, needs-review
 msgid "ui.{done} of {total}"

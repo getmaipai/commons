@@ -372,7 +372,7 @@ export function SettingsRenderer({
                   // ("Household" twice) and failed landmark-unique.
                   <div key={group.id} id={`settings-${group.id}`} role="group" aria-label={titleOverrides[group.id] ?? sectionTitle(group.id)} className="flex flex-col gap-3">
                     {plainRows ? null : (
-                      <Heading className="text-[length:var(--settings-section-heading-size)] font-medium">
+                      <Heading className="text-section font-semibold">
                         {titleOverrides[group.id] ?? sectionTitle(group.id)}
                       </Heading>
                     )}

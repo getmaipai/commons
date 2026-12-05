@@ -219,7 +219,7 @@ msgstr "{done} of {total, plural, one {# shot} other {# shots}} done"
 #. js-lingui-explicit-id
 #: src/elements/job-progress.tsx:370
 #: src/elements/job-progress.tsx:438
-#: src/elements/status-card.tsx:84
+#: src/elements/status-card.tsx:92
 #: src/stack/downloadWords.ts:27
 msgid "ui.{done} of {total}"
 msgstr "{done} of {total}"

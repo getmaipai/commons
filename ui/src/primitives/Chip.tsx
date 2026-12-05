@@ -57,7 +57,7 @@ export function Chip({ children, selected, onClick, onRemove, removeLabel, tone 
       }
       aria-pressed={interactive && selected !== undefined ? selected : undefined}
       className={cn(
-        size === "touch" ? "inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-base transition-colors" : size === "strip" ? "inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm transition-colors" : "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-base transition-colors",
+        size === "touch" ? "inline-flex h-11 min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-base transition-colors" : size === "strip" ? "inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm transition-colors" : "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-base transition-colors",
         tone === "quiet"
           ? selected ? "border-transparent bg-foreground/10 text-foreground ring-1 ring-inset ring-[var(--hairline)]" : "border-transparent bg-transparent text-muted-foreground ring-1 ring-inset ring-[var(--hairline)]"
           : selected
