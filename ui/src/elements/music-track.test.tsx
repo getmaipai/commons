@@ -64,6 +64,19 @@ describe("MusicTrack compact card", () => {
     expect(view.getByRole("button", { name: "Extra" })).toBeTruthy();
   });
 
+  test("a failed card shows the host's recovery actions under the failure line", () => {
+    const view = render(<MusicTrack status="failed" title="Song" error="Too long." errorActions={<Button type="button">Make it shorter</Button>} />);
+    expect(view.getByRole("button", { name: "Make it shorter" })).toBeTruthy();
+    expect(view.container.querySelector('[data-slot="music-track-error-actions"]')).toBeTruthy();
+    view.rerender(<MusicTrack status="failed" title="Song" error="Too long." />);
+    expect(view.container.querySelector('[data-slot="music-track-error-actions"]')).toBeNull();
+  });
+
+  test("the hint shows on a finished card, not only while waiting", () => {
+    const view = render(<MusicTrack status="ready" title="Song" src="/song.m4a" hint="Take 2 was not made." />);
+    expect(view.getByText("Take 2 was not made.")).toBeTruthy();
+  });
+
   test("cover fallback appears when absent and after an image error", () => {
     const view = render(<MusicTrack status="ready" title="Song" src="/song.m4a" cover="/broken.jpg" coverAlt="Cover" />);
     const image = view.getByRole("img", { name: "Cover" });
