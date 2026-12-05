@@ -1,3 +1,7 @@
+## [ui-v0.5.939] - 2026-12-05
+
+- The Tailwind theme `--radius-md` is the card radius (the 0.5.933 change edited the wrong line), so the small Button draws 12 px.
+
 ## [ui-v0.5.938] - 2026-12-05
 
 - Settings page title and section headings use the section type token (`text-section font-semibold`), the same as the All apps heading.
