@@ -42,6 +42,17 @@ export interface SearchResult {
   action?: string;
 }
 
+/** An app action shown in the header palette. Actions without a disabled reason run through `onRun`. */
+export interface HeaderSearchAction {
+  kind: "action";
+  id: string;
+  label: string;
+  subtitle?: string;
+  icon?: ReactNode;
+  disabled?: boolean;
+  disabledReason?: string;
+}
+
 /** What a caller's web search answers: result rows (kind "web", `href` an outside address) and, when it gave none, a plain-words
  * reason from the caller's own server ("Web search is off for this household"). The kit never works the reason out itself. */
 export interface WebSearchResponse {
@@ -82,6 +93,10 @@ export interface HeaderSearchProps {
   webSearch?: (query: string) => Promise<WebSearchResponse>;
   /** When given, a typed query gets a last "Ask" row that calls this with the text. */
   onAsk?: (query: string) => void;
+  /** App actions to show in the Actions tab. */
+  actions?: HeaderSearchAction[];
+  /** Runs an enabled action selected from the palette. */
+  onAction?: (action: HeaderSearchAction) => void;
   /** The app rail draws this same button as a rail icon; merged over the header's own classes. */
   triggerClassName?: string;
   triggerIconClassName?: string;
@@ -102,6 +117,8 @@ export interface HeaderSearchOptions {
   recents?: SearchResult[];
   webSearch?: (query: string) => Promise<WebSearchResponse>;
   onAsk?: (query: string) => void;
+  actions?: HeaderSearchAction[];
+  onAction?: (action: HeaderSearchAction) => void;
 }
 export const HeaderSearchOptionsContext = createContext<HeaderSearchOptions>({});
 
@@ -150,11 +167,13 @@ function richOf(result: SearchResult): Partial<PaletteCommand> {
 
 /** The header's one global search: an icon button opening the kit's command-palette Element over the sidebar's pages, the
  * caller's recents and the caller's remote results. */
-const HeaderSearch = ({ remote, recents: recentsProp, onAsk: onAskProp, webSearch: webSearchProp, triggerClassName, triggerIconClassName, triggerDataSlot, triggerLabel, size = "lg", scope }: HeaderSearchProps = {}) => {
+const HeaderSearch = ({ remote, recents: recentsProp, onAsk: onAskProp, webSearch: webSearchProp, actions: actionsProp, onAction: onActionProp, triggerClassName, triggerIconClassName, triggerDataSlot, triggerLabel, size = "lg", scope }: HeaderSearchProps = {}) => {
   const options = useContext(HeaderSearchOptionsContext);
   const recents = scope ? undefined : (recentsProp ?? options.recents);
   const onAsk = scope ? undefined : (onAskProp ?? options.onAsk);
   const webSearch = scope ? undefined : (webSearchProp ?? options.webSearch);
+  const actions = scope ? undefined : (actionsProp ?? options.actions);
+  const onAction = scope ? undefined : (onActionProp ?? options.onAction);
   const [web, setWeb] = useState<WebState>({ status: "idle" });
   const webRequestRef = useRef(0);
   const [open, setOpen] = useState(false);
@@ -230,6 +249,14 @@ const HeaderSearch = ({ remote, recents: recentsProp, onAsk: onAskProp, webSearc
         out.push({ id: `page:${item.key}`, label: item.name, group: heading || i18n._({ id: "ui.Pages", message: "Pages" }), keys: [], icon: item.icon ? <item.icon /> : undefined });
         to.set(`page:${item.key}`, item.url);
       }
+      if (tab === "actions") for (const action of actions ?? []) out.push({ id: `action:${action.id}`, label: action.label, group: i18n._({ id: "ui.Actions", message: "Actions" }), keys: [], subtitle: action.subtitle, description: action.disabled ? action.disabledReason : undefined, icon: action.icon, disabledReason: action.disabled ? action.disabledReason ?? i18n._({ id: "ui.Unavailable", message: "Unavailable" }) : undefined });
+      return { commands: out, hrefs: to };
+    }
+    if (tab === "actions") {
+      for (const action of actions ?? []) {
+        if (!action.label.toLowerCase().includes(trimmed)) continue;
+        out.push({ id: `action:${action.id}`, label: action.label, group: i18n._({ id: "ui.Actions", message: "Actions" }), keys: [], subtitle: action.subtitle, description: action.disabled ? action.disabledReason : undefined, icon: action.icon, disabledReason: action.disabled ? action.disabledReason ?? i18n._({ id: "ui.Unavailable", message: "Unavailable" }) : undefined });
+      }
       return { commands: out, hrefs: to };
     }
     for (const { item } of tab === "all" || tab === "home" ? pages : []) {
@@ -248,7 +275,7 @@ const HeaderSearch = ({ remote, recents: recentsProp, onAsk: onAskProp, webSearc
     }
     if (onAsk && tab === "all") out.push({ id: ASK_ID, label: i18n._({ id: "ui.Ask: {query}", message: "Ask: {query}", values: { query: query.trim() } }), group: i18n._({ id: "ui.Ask", message: "Ask" }), keys: [], icon: <MessageCircle /> });
     return { commands: out, hrefs: to };
-  }, [query, pages, recents, remoteGroups, onAsk, tab, web]);
+  }, [query, pages, recents, remoteGroups, onAsk, tab, web, actions]);
 
   // The highlighted row follows the first command whenever the list changes under it, so Enter opens the top hit. The
   // Ask row is a last resort and never keeps the highlight once a real result exists.
@@ -287,6 +314,11 @@ const HeaderSearch = ({ remote, recents: recentsProp, onAsk: onAskProp, webSearc
   }
 
   function run(id: string) {
+    if (id.startsWith("action:")) {
+      const action = actions?.find((item) => `action:${item.id}` === id);
+      if (action && !action.disabled) onAction?.(action);
+      return;
+    }
     const typed = query.trim();
     onOpenChange(false);
     if (id === ASK_ID) {
@@ -302,6 +334,13 @@ const HeaderSearch = ({ remote, recents: recentsProp, onAsk: onAskProp, webSearc
 
   const onWebTab = tab === "web" && query.trim() !== "";
   const webMatches = web.status !== "idle" && web.query.toLowerCase() === query.trim().toLowerCase();
+  const paletteTabs: readonly PaletteTab[] | undefined = scope
+    ? undefined
+    : query.trim() === ""
+      ? actions?.length
+        ? [{ id: "all", label: i18n._({ id: "ui.All", message: "All" }) }, { id: "actions", label: i18n._({ id: "ui.Actions", message: "Actions" }) }]
+        : undefined
+      : [...tabs(), ...(actions?.length ? [{ id: "actions", label: i18n._({ id: "ui.Actions", message: "Actions" }) }] : []), ...(webSearch ? [webTab()] : [])];
   const emptyMessage = scope && query.trim() === ""
     ? i18n._({ id: "ui.Type to search {label}.", message: "Type to search {label}.", values: { label: scope.label } })
     : !onWebTab
@@ -348,7 +387,7 @@ const HeaderSearch = ({ remote, recents: recentsProp, onAsk: onAskProp, webSearc
         onQueryChange={setQuery}
         onActiveChange={setActiveId}
         onRun={run}
-        tabs={scope || query.trim() === "" ? undefined : webSearch ? [...tabs(), webTab()] : tabs()}
+        tabs={paletteTabs}
         activeTab={tab}
         onTabChange={setTab}
         onSubmitQuery={submitWeb}

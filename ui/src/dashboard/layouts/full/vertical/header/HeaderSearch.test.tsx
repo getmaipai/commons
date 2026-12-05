@@ -245,6 +245,31 @@ describe("HeaderSearch (SEARCH-MODERN-04): options from context", () => {
   });
 });
 
+describe("HeaderSearch actions", () => {
+  test("shows Actions only when actions exist", () => {
+    const empty = render(<MemoryRouter><HeaderSearch /></MemoryRouter>);
+    fireEvent.click(empty.getByRole("button", { name: "Search" }));
+    expect(empty.queryByRole("tab", { name: "Actions" })).toBeNull();
+    empty.unmount();
+
+    const view = render(<MemoryRouter><HeaderSearch actions={[{ kind: "action", id: "archive", label: "Archive" }]} onAction={() => {}} /></MemoryRouter>);
+    fireEvent.click(view.getByRole("button", { name: "Search" }));
+    expect(view.getByRole("tab", { name: "Actions" })).not.toBeNull();
+  });
+
+  test("disabled actions show their reason and Enter cannot run them", () => {
+    const ran: string[] = [];
+    const view = render(<MemoryRouter><HeaderSearch actions={[{ kind: "action", id: "export", label: "Export", disabled: true, disabledReason: "Save the project first." }]} onAction={(action) => ran.push(action.id)} /></MemoryRouter>);
+    fireEvent.click(view.getByRole("button", { name: "Search" }));
+    fireEvent.click(view.getByRole("tab", { name: "Actions" }));
+    const row = view.getByRole("option", { name: /Export/ });
+    expect(row.textContent).toContain("Save the project first.");
+    expect(row.getAttribute("aria-disabled")).toBe("true");
+    fireEvent.keyDown(view.getByPlaceholderText("Search..."), { key: "Enter" });
+    expect(ran).toEqual([]);
+  });
+});
+
 describe("HeaderSearch (WEB-TAB-02): the Web tab", () => {
   function setup(webSearch: (q: string) => Promise<{ results: { kind: string; id: string; title: string; href: string; source?: string; snippet?: string; action?: string }[]; note?: string }>) {
     const view = render(
