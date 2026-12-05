@@ -1,3 +1,7 @@
+## [ui-v0.5.945] - 2026-12-05
+
+- MediaShelf heading: the default and the `section` styles both use the section type token (`text-section font-semibold`), the same heading as the All apps and Settings pages (was 18 px bold).
+
 ## [ui-v0.5.943] - 2026-12-05
 
 - Fix: the route and page skeletons never appeared. Their `route-skeleton-in` keyframes sat inside `@theme`, where Tailwind drops a keyframe no `animate-*` utility names, so the skeleton stayed at opacity 0. The keyframes are top level now.

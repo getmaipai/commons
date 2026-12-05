@@ -782,7 +782,7 @@ function PlainShelfFrame({ heading, headingStyle, seeAll, children }: ShelfFrame
     <section className="flex min-w-0 flex-col gap-2" data-slot="media-shelf-plain">
       {heading || seeAll ? (
         <div className="flex items-center justify-between gap-3">
-          {heading ? <h2 className={headingStyle === "eyebrow" ? eyebrow : headingStyle === "section" ? "text-lg md:text-xl font-semibold tracking-tight text-foreground" : "text-lg font-bold tracking-tight text-foreground"}>{heading}</h2> : <span />}
+          {heading ? <h2 className={headingStyle === "eyebrow" ? eyebrow : "text-section font-semibold text-foreground"}>{heading}</h2> : <span />}
           {seeAll ? (
             <Button variant="ghost" size="sm" onClick={seeAll.onSelect} className={cn("text-muted-foreground font-semibold", headingStyle === "section" && "text-sm font-normal")}>
               {seeAll.label}{headingStyle === "section" ? <Chevron aria-hidden className="ms-1 size-4" /> : null}
