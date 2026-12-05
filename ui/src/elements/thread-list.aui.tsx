@@ -621,7 +621,7 @@ const ThreadListProjectsSection: FC<{
                 size="icon"
                 data-slot="aui_thread-list-projects-see-all"
                 aria-label={labels.seeAll}
-                className={cn("size-6 p-0", HIT_PACKED)}
+                className={cn("size-6 min-h-[24px] min-w-[24px] p-0", HIT_PACKED)}
                 onClick={() => projects.onSeeAll?.()}
               >
                 <SlidersHorizontalIcon className="size-3.5" />
@@ -634,7 +634,7 @@ const ThreadListProjectsSection: FC<{
                 data-slot="aui_thread-list-section-action"
                 aria-label={labels.newProject}
                 // A 24px box with a packed hit layer: it never reaches the neighbouring icon.
-                className={cn("size-6 p-0", HIT_PACKED)}
+                className={cn("size-6 min-h-[24px] min-w-[24px] p-0", HIT_PACKED)}
                 onClick={() => (projects.onNew ? projects.onNew() : setCreating(true))}
               >
                 <PlusIcon className="size-3.5" />
@@ -918,7 +918,7 @@ const ThreadListProjectRow: FC<{
                 variant="ghost"
                 size="icon"
                 data-slot="aui_thread-list-project-more"
-                className="data-[state=open]:bg-accent absolute end-1.5 top-1/2 size-6 -translate-y-1/2 p-0 opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-has-focus-visible:opacity-100 data-[state=open]:opacity-100 before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']"
+                className="data-[state=open]:bg-accent absolute end-1.5 top-1/2 size-6 min-h-[24px] min-w-[24px] -translate-y-1/2 p-0 opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-has-focus-visible:opacity-100 data-[state=open]:opacity-100 before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']"
               >
                 <MoreHorizontalIcon className="size-3.5" />
                 <span className="sr-only">{labels.projectOptions}</span>
@@ -1281,7 +1281,7 @@ const ThreadListItemMore: FC<{ onRename: () => void }> = ({ onRename }) => {
           variant="ghost"
           size="icon"
           data-slot="aui_thread-list-item-more"
-          className="data-[state=open]:bg-accent absolute end-1.5 top-1/2 size-6 -translate-y-1/2 p-0 opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-has-focus-visible:opacity-100 group-data-active:opacity-100 data-[state=open]:opacity-100 before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']"
+          className="data-[state=open]:bg-accent absolute end-1.5 top-1/2 size-6 min-h-[24px] min-w-[24px] -translate-y-1/2 p-0 opacity-0 [@media(hover:none)]:opacity-100 group-hover:opacity-100 group-has-focus-visible:opacity-100 group-data-active:opacity-100 data-[state=open]:opacity-100 before:absolute before:inset-[min(0px,calc((100%-49px)/2))] before:content-['']"
         >
           <MoreHorizontalIcon className="size-3.5" />
           <span className="sr-only">{i18n._({ id: "ui.More options", message: "More options" })}</span>

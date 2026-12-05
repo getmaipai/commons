@@ -1,3 +1,7 @@
+## [ui-v0.5.940] - 2026-12-05
+
+- Touch floors in px, immune to the phone density multiplier: the Switch hit layer reaches 48 px (`after:-inset-y-[15px]` / `[16px]`), the ToggleGroup root is at least 48 px tall, and the thread list header and row icon buttons keep a 24 px box (`min-h-[24px] min-w-[24px]`).
+
 ## [ui-v0.5.939] - 2026-12-05
 
 - The Tailwind theme `--radius-md` is the card radius (the 0.5.933 change edited the wrong line), so the small Button draws 12 px.

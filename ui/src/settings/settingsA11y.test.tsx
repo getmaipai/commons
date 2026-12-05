@@ -115,7 +115,7 @@ describe("KIT-SET-05 touch targets and layout contracts", () => {
     const search = container.querySelector("[data-slot=section-sidebar-search-input]") as HTMLElement;
     expect(search.closest("[data-slot=hit-field]")).not.toBeNull();
     const sw = container.querySelector("[data-slot=switch]") as HTMLElement;
-    expect(sw.className).toContain("after:-inset-y-3.5");
+    expect(sw.className).toContain("after:-inset-y-[15px]");
   });
 
   test("5b column rows are spaced by the token so neighbouring hit areas do not overlap", async () => {
