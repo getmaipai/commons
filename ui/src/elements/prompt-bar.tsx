@@ -328,7 +328,7 @@ export function PromptBar(props: PromptBarProps) {
   return (
     <div ref={box} data-slot="prompt-bar-sticky-host" className="min-w-0">
       <PromptBarCore {...props} />
-      {phone && away ? (
+      {phone && away && !disabled ? (
         <div data-slot="prompt-bar-sticky-submit" className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--phone-nav-offset,0px)+5rem)] z-40 flex justify-center px-4">
           <Button type="button" shape="pill" disabled={disabled} className="pointer-events-auto min-h-12 px-8 shadow-lg" onClick={() => box.current?.querySelector<HTMLFormElement>('form[data-slot="prompt-bar"]')?.requestSubmit()}>{submitLabel}</Button>
         </div>

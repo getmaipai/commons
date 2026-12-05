@@ -1,3 +1,7 @@
+## [ui-v0.5.935] - 2026-12-05
+
+- PromptBar `stickySubmit`: the fixed Make button is not drawn while the bar's own submit is disabled (an empty prompt has nothing to make); it was a grey pill over the page text.
+
 ## [ui-v0.5.934] - 2026-12-05
 
 - PromptBar `stickySubmit`: watches its own wrapper instead of the form inside it, so the fixed Make button also works when the form appears after its choices load (it never showed in Create).

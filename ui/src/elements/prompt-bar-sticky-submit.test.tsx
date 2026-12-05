@@ -49,6 +49,13 @@ describe("PromptBar stickySubmit", () => {
     expect(watched).toContain(host as Element);
   });
 
+  test("it is not drawn while the bar's own submit is disabled (an empty prompt has nothing to make)", () => {
+    stubMatchMedia({ "(max-width: 639.98px)": true });
+    const view = render(bar({ stickySubmit: true, value: "" }));
+    scrollAway(true);
+    expect(view.container.querySelector('[data-slot="prompt-bar-sticky-submit"]')).toBeNull();
+  });
+
   test("not on a wide screen", () => {
     stubMatchMedia({ "(max-width: 639.98px)": false });
     const view = render(bar({ stickySubmit: true }));
