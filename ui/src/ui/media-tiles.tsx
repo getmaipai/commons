@@ -3,7 +3,7 @@
 // pills, a shimmer while a song is being made, carousels with arrows, and the floating glass prompt bar. Colors are the kit's hue tokens through
 // custom properties, so nothing here carries a raw color.
 import { i18n } from "@/kit/i18n"
-import { useRef, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Button } from "@/kit/ui/button";
 import { getIcon } from "@/kit/icons";
 
@@ -30,7 +30,9 @@ export function coverVars(seed: string): Record<string, string> {
 
 /** A cover that fills its box. A real picture when there is one; otherwise three soft blurred lights from the song's id with the title in big type. */
 export function Cover({ id, title, url, big = false, bare = false }: { id: string; title: string; url: string | null; big?: boolean; bare?: boolean }) {
-  if (url) return <img src={url} alt="" className="size-full object-cover" />;
+  // A picture that fails to load (a deleted file, a dead link) falls back to the same seeded cover as no picture at all.
+  const [failed, setFailed] = useState<string | null>(null);
+  if (url && failed !== url) return <img src={url} alt="" className="size-full object-cover" onError={() => setFailed(url)} />;
   const v = coverVars(id);
   const light = "absolute size-4/5 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-3xl";
   return <div aria-hidden="true" className="bg-background relative flex size-full items-end overflow-hidden p-4" style={{ "--c1": v["--c1"], "--c2": v["--c2"], "--c3": v["--c3"], "--x1": v["--x1"], "--y1": v["--y1"], "--x2": v["--x2"], "--y2": v["--y2"], "--x3": v["--x3"], "--y3": v["--y3"] } as CSSProperties}>
@@ -80,6 +82,6 @@ export function MediaCarousel({ title, line, children, label }: { title: string;
         <Button type="button" variant="secondary" size="icon" aria-label={i18n._({ id: "ui.Later in {label}", message: "Later in {label}", values: { label } })} onClick={() => move(1)}><RightIcon className="size-4" aria-hidden="true" /></Button>
       </div>
     </div>
-    <ul ref={track} aria-label={label} className="-mx-4 flex snap-x list-none gap-4 overflow-x-auto overflow-y-hidden scroll-smooth px-4 pb-2 lg:-mx-6 lg:px-6 [&>li]:w-44 [&>li]:shrink-0 sm:[&>li]:w-52">{children}</ul>
+    <ul ref={track} aria-label={label} className="no-scrollbar -mx-4 flex snap-x list-none gap-4 overflow-x-auto overflow-y-hidden scroll-smooth px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:-mx-6 lg:px-6 [&>li]:w-44 [&>li]:shrink-0 sm:[&>li]:w-52">{children}</ul>
   </div>;
 }

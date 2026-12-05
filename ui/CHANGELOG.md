@@ -1,3 +1,7 @@
+## [ui-v0.5.925] - 2026-12-05
+
+- Cover: a picture that fails to load falls back to the seeded cover (it showed a broken image). MediaCarousel: the native scrollbar is hidden. ShortcutSheet: its category row sets overflow-y-hidden (the scroll axis lint was failing).
+
 ## [ui-v0.5.924] - 2026-12-05
 
 - The shared mono text style (feed group headings such as Today, 3 clips, small code and counts) is 12 px, so no rendered text is under 12 px.

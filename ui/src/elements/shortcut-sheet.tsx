@@ -44,7 +44,7 @@ export function ShortcutSheet({ open, onOpenChange, tabs, title }: {
             <input value={query} onChange={(event) => setQuery(event.target.value)} aria-label={i18n._({ id: "ui.Search shortcuts", message: "Search shortcuts" })} placeholder={i18n._({ id: "ui.Search", message: "Search" })} className="min-w-0 flex-1 bg-transparent text-sm outline-none" />
           </label>
         </header>
-        {tabs.length > 0 ? <div role="tablist" aria-label={i18n._({ id: "ui.Shortcut categories", message: "Shortcut categories" })} className="flex shrink-0 gap-2 overflow-x-auto border-b border-border px-4 py-2 sm:px-6">
+        {tabs.length > 0 ? <div role="tablist" aria-label={i18n._({ id: "ui.Shortcut categories", message: "Shortcut categories" })} className="flex shrink-0 gap-2 overflow-x-auto overflow-y-hidden border-b border-border px-4 py-2 sm:px-6">
           {tabs.map((item) => <button key={item.id} type="button" role="tab" aria-selected={item.id === tab?.id} onClick={() => setActiveTab(item.id)} className={cn("min-h-7 shrink-0 rounded-full px-3 text-sm", item.id === tab?.id ? "bg-accent text-primary" : "text-muted-foreground hover:text-foreground")}>{item.label}</button>)}
         </div> : null}
         <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
