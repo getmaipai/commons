@@ -9,6 +9,7 @@ import { cn } from "@/kit/utils";
 import { List } from "@/kit/primitives/List";
 import { CardGrid } from "@/kit/primitives/CardGrid";
 import { MediaShelf } from "@/kit/primitives/MediaShelf";
+import { ShelfSkeleton } from "@/kit/primitives/PageSkeleton";
 import { EpisodeList } from "@/kit/primitives/EpisodeList";
 import type { EpisodeMark } from "@/kit/primitives/EpisodeRow";
 import { LockTile, collapseLocked } from "@/kit/elements/adult-lock";
@@ -563,6 +564,7 @@ function PickerControl({ node, state, rows }: { node: PickerNode; state: Row; ro
 function BoundPickerView({ node, state }: { node: PickerNode & { bind: NonNullable<PickerNode["bind"]> }; state: Row }) {
   const query = useBinding<PackageDataBody>(node.bind, state);
   // A failed list of saved places never blocks the fixed options: the picker still opens.
+  if (node.hide_when_empty && !query.isPending && (query.data?.rows?.length ?? 0) === 0) return null;
   return <PickerControl node={node} state={state} rows={query.data?.rows ?? []} />;
 }
 
@@ -1574,6 +1576,7 @@ function MediaShelfNodeView({ node, state }: { node: MediaShelfNode; state: Row 
 
 function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
   const query = useBinding<Row[]>(node.bind, state);
+  const loading = typeof node.loading === "string" ? state[node.loading.slice(1)] === true : node.loading === true;
   const rows = query.data ?? [];
   const isMaking = Boolean(node.poll_while && rows.some((row) => node.poll_while!.values.includes(String(readField(row, node.poll_while!.field) ?? ""))));
   useEffect(() => {
@@ -1608,13 +1611,15 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
     {node.search ? <Input aria-label={node.search.placeholder} placeholder={node.search.placeholder} value={searchText} onChange={(event) => setSearchText(event.currentTarget.value)} className="min-h-12 w-full" /> : null}
     <AsyncState
       errorLayout="row"
-      data={query.data}
-      error={query.isError}
-      isFetching={query.isFetching}
+      data={loading ? [] : query.data}
+      error={loading ? false : query.isError}
+      isFetching={loading ? false : query.isFetching}
       onRetry={() => query.refetch()}
       errorMessage={i18n._({ id: "ui.Could not load this shelf.", message: "Could not load this shelf." })}
       // MEDIA-POLISH-01: a shelf that hides when empty gets its rows either way and draws nothing for none.
-      isEmpty={(rows) => rows.length === 0 && !node.hide_when_empty}
+      isEmpty={(rows) => !loading && rows.length === 0 && !node.hide_when_empty}
+      loadingLabel={loading ? i18n._({ id: "ui.Loading", message: "Loading" }) : undefined}
+      loadingShape="page"
       emptyIcon={node.empty_state?.icon ?? "inbox"}
       emptyText={node.empty_state?.text ?? i18n._({ id: "ui.Nothing here yet.", message: "Nothing here yet." })}
       emptyActionLabel={node.empty_state?.action ? (node.empty_state.action_label ?? actionLabel(node.empty_state.action)) : undefined}
@@ -1622,6 +1627,7 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
       onEmptyAction={node.empty_state?.action ? () => dispatch(node.empty_state!.action!) : undefined}
     >
       {(allRows) => {
+        if (loading) return <ShelfSkeleton />;
         const filteredRows = node.search && searchText.trim() ? allRows.filter((row) => node.search!.fields.some((field) => String(readField(row, field) ?? "").toLocaleLowerCase().includes(searchText.trim().toLocaleLowerCase()))) : allRows;
         if (node.hide_when_empty && allRows.length === 0) return null;
         if (node.search && searchText.trim() && filteredRows.length === 0) return <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Nothing matches", message: "Nothing matches" })}</p>;
@@ -1670,7 +1676,7 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
             isLocked={(row) => readField(row, node.locked_field ?? "locked") === true}
             isMaking={(row) => readField(row, node.making_field ?? "making") === true}
             aspect={node.aspect}
-            loading={node.loading}
+            loading={loading}
             title_position={node.title_position}
             look={node.look}
             heading={pinnedRow ? (node.pinned_heading ?? i18n._({ id: "ui.Pinned", message: "Pinned" })) : node.heading}
@@ -2079,7 +2085,7 @@ function BillboardNodeView({ node, state }: { node: BillboardNode; state: Row })
             autoplay={node.autoplay}
             fit={node.fit}
             dots={node.dots}
-            loading={node.loading}
+            loading={typeof node.loading === "string" ? state[node.loading.slice(1)] === true : node.loading}
             slides={rows.map((row) => ({
               id: String(readField(row, node.item_key_field)),
               kind: readField(row, "kind") ? pictureKind(readField(row, "kind")) : undefined,

@@ -302,7 +302,7 @@ export const MediaShelfNodeSchema = z.object({
   fallback_art: z.enum(["generated", "icon"]).optional(),
   art_seed_field: z.string().min(1).optional(),
   title_position: z.enum(["overlay", "below"]).default("below").optional(),
-  loading: z.boolean().optional(),
+  loading: z.union([z.boolean(), z.string().regex(/^\$[a-z][a-z0-9_]*$/)]).optional(),
   on_select: ActionSchema.optional(),
   empty_state: EmptyStateNodeSchema.optional(),
 });
@@ -341,7 +341,7 @@ export const BillboardNodeSchema = z.object({
   autoplay: z.boolean().default(true),
   fit: z.enum(["cover", "poster"]).optional(),
   dots: z.enum(["inside", "below"]).optional(),
-  loading: z.boolean().optional(),
+  loading: z.union([z.boolean(), z.string().regex(/^\$[a-z][a-z0-9_]*$/)]).optional(),
   item_key_field: z.string(),
   item_title_field: z.string(),
   item_subtitle_field: z.string().optional(),
@@ -551,6 +551,7 @@ export const PickerNodeSchema = z.object({
   label: z.string().min(1),
   placeholder: z.string().optional(),
   bind: PackageBindingSchema.optional(),
+  hide_when_empty: z.boolean().optional(),
   item_key_field: z.string().optional(),
   item_label_field: z.string().optional(),
   leading: z

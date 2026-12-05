@@ -161,6 +161,15 @@ describe("media variant node rendering", () => {
     expect(calls).toHaveLength(0);
   });
 
+  test("a bound picker with hide_when_empty draws nothing when its options list is empty", async () => {
+    globalThis.fetch = mock(() => Promise.resolve(new Response(JSON.stringify({ rows: [] }), { status: 200 }))) as unknown as typeof fetch;
+    const parsed = PickerNodeSchema.parse({ type: "picker", state: "season", label: "Seasons", bind: { source: "package", path: "seasons" }, item_key_field: "id", item_label_field: "label", hide_when_empty: true });
+    expect(PickerNodeSchema.parse({ type: "picker", state: "season", label: "Seasons", bind: { source: "package", path: "seasons" }, item_key_field: "id", item_label_field: "label" }).hide_when_empty).toBeUndefined();
+    const view = mount(parsed, "shows");
+    await waitFor(() => expect(view.container.querySelector('[data-slot="picker-control"]')).toBeNull());
+    expect(view.queryByRole("combobox", { name: "Seasons" })).toBeNull();
+  });
+
   test("show_when_field and hide_when_field draw each row action for one state of that field", async () => {
     const action = { call: { target: "/api/plugins/music/x", args: {} } };
     const node = MediaShelfNodeSchema.parse({ ...music.body[1], row_actions: [{ icon: "circle-dot", label: "Save", show_when_field: "playing", action }, { icon: "square", label: "Keep", hide_when_field: "playing", action }] });

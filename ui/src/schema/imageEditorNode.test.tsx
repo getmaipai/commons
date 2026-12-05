@@ -74,6 +74,7 @@ describe("image_editor node", () => {
   test("reads the picture by the Library file id in page state and opens the newest version", async () => {
     const { container, findByRole } = renderWithQueryClient(<Harness />);
     await findByRole("region", { name: "Picture stage" });
+    expect(container.querySelector('[data-slot="image-editor-node"]')?.className).toContain("pb-[var(--phone-nav-offset,0px)]");
     expect(calls.find((c) => c.url.endsWith("/data/picture"))!.body).toEqual({ id: "lib-1" });
     expect(container.querySelector("[data-slot=image-editor-picture] img")!.getAttribute("src")).toBe("/files/lib-2.png");
   });

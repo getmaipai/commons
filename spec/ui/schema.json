@@ -1691,7 +1691,7 @@
           "description": "K8: dotted row-field name that seeds a `generated` fallback cover, so the same row always draws the same art. Default `id`. Only read when `fallback_art` is set."
         },
         "title_position": { "type": "string", "enum": ["overlay", "below"], "default": "below", "description": "Card title placement: below the card (default) or overlaid on the artwork." },
-        "loading": { "type": "boolean", "default": false, "description": "Draw the shelf's card skeleton while loading." },
+        "loading": { "oneOf": [{ "type": "boolean" }, { "type": "string", "pattern": "^\\$[a-z][a-z0-9_]*$" }], "default": false, "description": "Draw the shelf's card skeleton while loading. A string such as `$loading` reads that boolean from page state." },
         "item_progress_field": {
           "type": "string",
           "description": "MEDIA-PLAYER-01: dotted path to the played share, a number 0 to 1, drawn as a bar along the tile's bottom edge."
@@ -3566,7 +3566,7 @@
         },
         "fit": { "type": "string", "enum": ["cover", "poster"], "default": "cover", "description": "Fit portrait artwork as a centered poster over a blurred fill, or cover the hero with artwork." },
         "dots": { "type": "string", "enum": ["inside", "below"], "default": "inside", "description": "Place pagination dots inside the hero (default) or below it." },
-        "loading": { "type": "boolean", "default": false, "description": "Draw a hero skeleton while loading." },
+        "loading": { "oneOf": [{ "type": "boolean" }, { "type": "string", "pattern": "^\\$[a-z][a-z0-9_]*$" }], "default": false, "description": "Draw a hero skeleton while loading. A string such as `$loading` reads that boolean from page state." },
         "item_key_field": {
           "type": "string"
         },
@@ -5998,6 +5998,11 @@
         },
         "bind": {
           "$ref": "#/$defs/package_binding"
+        },
+        "hide_when_empty": {
+          "type": "boolean",
+          "default": false,
+          "description": "When the bound options list is empty, draw nothing instead of the picker. Default false."
         },
         "item_key_field": {
           "type": "string"

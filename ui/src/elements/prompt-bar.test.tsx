@@ -105,6 +105,13 @@ describe("PromptBar", () => {
     expect(container.querySelector('[data-mode="dock"]')?.className).toContain("bottom-[var(--phone-nav-offset,0px)]");
   });
 
+  test("console dock is fixed to the phone viewport above the nav", () => {
+    const { container } = render(<PromptBar placement="console" label="Describe" value="a fox" onValueChange={() => {}} onSubmit={() => {}} />);
+    const wrap = container.querySelector('[data-slot="prompt-bar-console-wrap"]')!;
+    expect(wrap.className).toContain("fixed");
+    expect(wrap.className).toContain("bottom-[var(--phone-nav-offset,0px)]");
+  });
+
   test("chat layout follows the compact Chat composer with one expanding field and one toolbar", () => {
     const length: PromptBarChip = { id: "length", label: "Length", value: 5, onValueChange: () => {}, options: [{ value: 5, label: "5 seconds" }] };
     let picks = 0;

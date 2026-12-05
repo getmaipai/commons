@@ -85,6 +85,13 @@ describe("media_shelf", () => {
     expect(calls.filter((call) => call.url.endsWith("/data/recent"))).toHaveLength(2);
     view.unmount();
   });
+  test("loading can be driven by page state and renders the shelf skeleton", async () => {
+    const node = MediaShelfNodeSchema.parse({ type: "media_shelf", bind: { source: "package", path: "videos" }, item_key_field: "id", item_label_field: "title", item_media_field: "thumbnail", loading: "$loading" }) as unknown as UiNode;
+    expect(calls).toHaveLength(0);
+    const view = inVideos(node, null, { loading: true });
+    expect(view.container.querySelector('[data-slot="shelf-skeleton"]')).not.toBeNull();
+    expect(MediaShelfNodeSchema.safeParse({ type: "media_shelf", bind: { source: "package", path: "videos" }, item_key_field: "id", item_label_field: "title", item_media_field: "thumbnail", loading: "$loading.bad" }).success).toBe(false);
+  });
   test("parses the optional backdrop art look", () => {
     const node = MediaShelfNodeSchema.parse({ type: "media_shelf", bind: { source: "package", path: "clips", stream: false }, item_key_field: "id", item_label_field: "title", item_media_field: "thumbnail", look: "backdrop" });
     expect(node.look).toBe("backdrop");
@@ -208,6 +215,12 @@ describe("media_shelf filmstrip variant", () => {
 });
 
 describe("billboard", () => {
+  test("loading reads a page-state path and draws the skeleton", async () => {
+    const node = { ...(billboard as Record<string, unknown>), loading: "$loading" } as UiNode;
+    const view = inVideos(node, null, { loading: true });
+    expect(await view.findByRole("status", { name: "Loading" })).toBeTruthy();
+  });
+
   test("Play hands the slide's item to the host; Watch later calls the package", async () => {
     const onPlay = mock((_id: string) => {});
     const { findByRole, getAllByRole } = inVideos(billboard, { onPlay });

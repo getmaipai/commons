@@ -425,7 +425,7 @@ function EditorOpen({ node, row, operations, toolStates }: { node: ImageEditorNo
   }, [handlers.pick_reference, call, file, currentId, host]);
 
   return (
-    <div ref={frameRef} className="flex h-[min(52rem,calc(100dvh-8rem))] min-h-96 w-full flex-col gap-2" style={fitted ? { height: fitted } : undefined} data-slot="image-editor-node">
+    <div ref={frameRef} className="flex h-[min(52rem,calc(100dvh-8rem))] min-h-96 w-full flex-col gap-2 pb-[var(--phone-nav-offset,0px)] sm:pb-0" style={fitted ? { height: fitted } : undefined} data-slot="image-editor-node">
       <div className="min-h-0 flex-1">
       <ImageEditor
         layout={node.layout}
