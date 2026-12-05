@@ -1,3 +1,7 @@
+## [ui-v0.5.922] - 2026-12-05
+
+- PromptBar console: below lg the console renders through a portal into the page body, fixed above the phone nav with safe-area padding, so no page container can float it mid-screen.
+
 ## [ui-v0.5.921] - 2026-12-05
 
 - Chip: `size="touch"`, a 44 px tall chip for phone rows (the default is 32 px and relies on the row gap).
