@@ -84,6 +84,72 @@ export const Synth = z
         complexity: z.enum(["simple", "standard", "advanced"]),
         engagement: z.enum(["brief", "balanced", "curious"]),
         filler_density: z.enum(["none", "light", "frequent"]),
+        /**SPEECH-STYLE-01 (home docs/design/companion-speech-style-2026-10-25.md): how often this companion adds spoken-only sounds (fillers, interjections, nonverbal tags) and which ones. Optional: a companion with no style speaks exactly as written. It never changes filler_density, which is the written register. The household setting voice.hesitations stays the master cap, and a child or teen listener never hears any of it.*/
+        speech_style: z
+          .object({
+            rate: z
+              .enum(["none", "sparse", "light", "natural", "lively"])
+              .optional(),
+            /**References into the master list spec/voice/speech-sounds.json by id, each with a weight.*/
+            sounds: z
+              .array(
+                z
+                  .object({
+                    id: z
+                      .string()
+                      .regex(new RegExp("^[a-z][a-z0-9-]*$"))
+                      .max(40),
+                    weight: z.number().int().gte(1).lte(10),
+                  })
+                  .strict(),
+              )
+              .max(16)
+              .describe(
+                "References into the master list spec/voice/speech-sounds.json by id, each with a weight.",
+              )
+              .optional(),
+            /**Household-added fillers and interjections for this companion only, never tags. Checked against the output floor for every band when saved; never logged and never shared.*/
+            custom: z
+              .array(
+                z
+                  .object({
+                    id: z
+                      .string()
+                      .regex(new RegExp("^[a-z][a-z0-9-]*$"))
+                      .max(40),
+                    kind: z.enum(["filler", "interjection"]),
+                    text: z.string().min(1).max(40),
+                    where: z
+                      .array(z.enum(["start", "inline", "before", "after"]))
+                      .min(1)
+                      .max(2),
+                    on: z
+                      .array(
+                        z.enum([
+                          "any",
+                          "surprise",
+                          "agreement",
+                          "humor",
+                          "sympathy",
+                          "excitement",
+                        ]),
+                      )
+                      .max(5)
+                      .optional(),
+                  })
+                  .strict(),
+              )
+              .max(8)
+              .describe(
+                "Household-added fillers and interjections for this companion only, never tags. Checked against the output floor for every band when saved; never logged and never shared.",
+              )
+              .optional(),
+          })
+          .strict()
+          .describe(
+            "SPEECH-STYLE-01 (home docs/design/companion-speech-style-2026-10-25.md): how often this companion adds spoken-only sounds (fillers, interjections, nonverbal tags) and which ones. Optional: a companion with no style speaks exactly as written. It never changes filler_density, which is the written register. The household setting voice.hesitations stays the master cap, and a child or teen listener never hears any of it.",
+          )
+          .optional(),
         /**NAT-06: how this companion says a clock time aloud. formal keeps the part of day and says "four P M"; plain says "four o'clock"; loose is read by the prompt as "like four". Absent means plain on a spoken turn, today's behavior for a companion that sets nothing. The normalizer never rounds; loose maps to timeStyle plain.*/
         clock_style: z
           .enum(["formal", "plain", "loose"])

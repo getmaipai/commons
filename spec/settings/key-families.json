@@ -1,0 +1,64 @@
+[
+  {
+    "family": "companion.voice",
+    "scope": "household",
+    "selector": "select",
+    "range": {
+      "options_from": "voices.tts"
+    },
+    "default": "default",
+    "label": "{name}'s voice",
+    "help": "The voice {name} speaks with on a robot that has no voice of its own. \"default\" is Home's default voice.",
+    "level": "expert",
+    "secret": false,
+    "lives_in": "companions",
+    "honoured_by": [
+      "home"
+    ],
+    "key_template": "companion.voice.<id>"
+  },
+  {
+    "family": "companion.speech_rate",
+    "scope": "household",
+    "selector": "select",
+    "range": {
+      "options": [
+        "default",
+        "none",
+        "sparse",
+        "light",
+        "natural",
+        "lively"
+      ]
+    },
+    "default": "default",
+    "label": "How often {name} adds speech sounds",
+    "help": "How often {name} says things like \"um\", \"like\" or \"no way\" when speaking aloud. \"default\" is the rate {name} was made with. It never goes above the household setting \"Natural speech sounds\", and children and teens never hear them.",
+    "copy": {
+      "does": "Sets how often {name} adds small speech sounds when speaking aloud.",
+      "options": {
+        "default": "The rate {name} was made with.",
+        "none": "{name} speaks exactly as written.",
+        "sparse": "A rare sound, at most once per reply.",
+        "light": "A sound now and then, at most once per reply.",
+        "natural": "A little more often, at most twice per reply.",
+        "lively": "Often, like a chatty friend."
+      },
+      "option_labels": {
+        "default": "Default",
+        "none": "None",
+        "sparse": "Sparse",
+        "light": "Light",
+        "natural": "Natural",
+        "lively": "Lively"
+      }
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "companions",
+    "honoured_by": [
+      "home"
+    ],
+    "key_template": "companion.speech_rate.<id>"
+  }
+]

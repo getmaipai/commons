@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "rates": [
+    "none",
+    "sparse",
+    "light",
+    "natural",
+    "lively"
+  ],
+  "sounds": [
+    {
+      "id": "um",
+      "kind": "filler",
+      "text": "um,",
+      "where": [
+        "start",
+        "inline"
+      ],
+      "on": [
+        "any"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "uh",
+      "kind": "filler",
+      "text": "uh,",
+      "where": [
+        "start",
+        "inline"
+      ],
+      "on": [
+        "any"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "like",
+      "kind": "filler",
+      "text": "like,",
+      "where": [
+        "inline"
+      ],
+      "on": [
+        "any"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "you-know",
+      "kind": "filler",
+      "text": "you know,",
+      "where": [
+        "inline"
+      ],
+      "on": [
+        "any"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "well",
+      "kind": "filler",
+      "text": "well,",
+      "where": [
+        "start"
+      ],
+      "on": [
+        "any"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "hmm",
+      "kind": "filler",
+      "text": "hmm,",
+      "where": [
+        "start"
+      ],
+      "on": [
+        "any"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "i-mean",
+      "kind": "filler",
+      "text": "I mean,",
+      "where": [
+        "start",
+        "inline"
+      ],
+      "on": [
+        "any"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "no-way",
+      "kind": "interjection",
+      "text": "No way!",
+      "where": [
+        "before",
+        "after"
+      ],
+      "on": [
+        "surprise"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "get-out",
+      "kind": "interjection",
+      "text": "Get out!",
+      "where": [
+        "before",
+        "after"
+      ],
+      "on": [
+        "surprise"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "oh-my-gosh",
+      "kind": "interjection",
+      "text": "Oh my gosh,",
+      "where": [
+        "before"
+      ],
+      "on": [
+        "surprise"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "seriously",
+      "kind": "interjection",
+      "text": "Seriously?",
+      "where": [
+        "after"
+      ],
+      "on": [
+        "surprise"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "whoa",
+      "kind": "interjection",
+      "text": "Whoa.",
+      "where": [
+        "before"
+      ],
+      "on": [
+        "surprise"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "is-that-so",
+      "kind": "interjection",
+      "text": "Is that so.",
+      "where": [
+        "after"
+      ],
+      "on": [
+        "surprise"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "totally",
+      "kind": "interjection",
+      "text": "Totally.",
+      "where": [
+        "after"
+      ],
+      "on": [
+        "agreement"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "right",
+      "kind": "interjection",
+      "text": "Right.",
+      "where": [
+        "after"
+      ],
+      "on": [
+        "agreement"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "aw",
+      "kind": "interjection",
+      "text": "Aw,",
+      "where": [
+        "before"
+      ],
+      "on": [
+        "sympathy"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "oh-no",
+      "kind": "interjection",
+      "text": "Oh no,",
+      "where": [
+        "before"
+      ],
+      "on": [
+        "sympathy"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "cool",
+      "kind": "interjection",
+      "text": "Cool.",
+      "where": [
+        "after"
+      ],
+      "on": [
+        "excitement"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "yay",
+      "kind": "interjection",
+      "text": "Yay!",
+      "where": [
+        "after"
+      ],
+      "on": [
+        "excitement"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "laugh",
+      "kind": "tag",
+      "text": "laugh",
+      "where": [
+        "after"
+      ],
+      "on": [
+        "humor"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "chuckle",
+      "kind": "tag",
+      "text": "chuckle",
+      "where": [
+        "after"
+      ],
+      "on": [
+        "humor"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "sigh",
+      "kind": "tag",
+      "text": "sigh",
+      "where": [
+        "after"
+      ],
+      "on": [
+        "sympathy"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "gasp",
+      "kind": "tag",
+      "text": "gasp",
+      "where": [
+        "before"
+      ],
+      "on": [
+        "surprise"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "cough",
+      "kind": "tag",
+      "text": "cough",
+      "where": [
+        "before"
+      ],
+      "on": [
+        "opener"
+      ],
+      "floor": "reviewed"
+    },
+    {
+      "id": "clear-throat",
+      "kind": "tag",
+      "text": "clear throat",
+      "where": [
+        "before"
+      ],
+      "on": [
+        "opener"
+      ],
+      "floor": "reviewed"
+    }
+  ]
+}

@@ -563,6 +563,51 @@ class ExamplesAdultItem(RootModel[constr(min_length=1)]):
     root: constr(min_length=1)
 
 
+class Sound(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: constr(pattern=r'^[a-z][a-z0-9-]*$', max_length=40)
+    weight: conint(ge=1, le=10)
+
+
+class CustomItem(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: constr(pattern=r'^[a-z][a-z0-9-]*$', max_length=40)
+    kind: Literal['filler', 'interjection']
+    text: constr(min_length=1, max_length=40)
+    where: list[Literal['start', 'inline', 'before', 'after']] = Field(
+        ..., max_length=2, min_length=1
+    )
+    on: (
+        list[Literal['any', 'surprise', 'agreement', 'humor', 'sympathy', 'excitement']]
+        | None
+    ) = Field(None, max_length=5)
+
+
+class SpeechStyle(BaseModel):
+    """
+    SPEECH-STYLE-01 (home docs/design/companion-speech-style-2026-10-25.md): how often this companion adds spoken-only sounds (fillers, interjections, nonverbal tags) and which ones. Optional: a companion with no style speaks exactly as written. It never changes filler_density, which is the written register. The household setting voice.hesitations stays the master cap, and a child or teen listener never hears any of it.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    rate: Literal['none', 'sparse', 'light', 'natural', 'lively'] | None = None
+    sounds: list[Sound] | None = Field(
+        None,
+        description='References into the master list spec/voice/speech-sounds.json by id, each with a weight.',
+        max_length=16,
+    )
+    custom: list[CustomItem] | None = Field(
+        None,
+        description='Household-added fillers and interjections for this companion only, never tags. Checked against the output floor for every band when saved; never logged and never shared.',
+        max_length=8,
+    )
+
+
 class Social(BaseModel):
     """
     NAT-06: three baselines the turn's signal can override (a joke is dropped when the person is upset). Three steps, not percentages. Absent fields mean medium.
@@ -1149,6 +1194,10 @@ class Persona(BaseModel):
     complexity: Literal['simple', 'standard', 'advanced']
     engagement: Literal['brief', 'balanced', 'curious']
     filler_density: Literal['none', 'light', 'frequent']
+    speech_style: SpeechStyle | None = Field(
+        None,
+        description='SPEECH-STYLE-01 (home docs/design/companion-speech-style-2026-10-25.md): how often this companion adds spoken-only sounds (fillers, interjections, nonverbal tags) and which ones. Optional: a companion with no style speaks exactly as written. It never changes filler_density, which is the written register. The household setting voice.hesitations stays the master cap, and a child or teen listener never hears any of it.',
+    )
     clock_style: Literal['formal', 'plain', 'loose'] | None = Field(
         None,
         description='NAT-06: how this companion says a clock time aloud. formal keeps the part of day and says "four P M"; plain says "four o\'clock"; loose is read by the prompt as "like four". Absent means plain on a spoken turn, today\'s behavior for a companion that sets nothing. The normalizer never rounds; loose maps to timeStyle plain.',

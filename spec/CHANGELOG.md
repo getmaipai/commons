@@ -1,3 +1,9 @@
+## [spec-v0.1.548] - 2026-12-05
+
+- `voice/speech-sounds.json`: the master list of speech sounds (fillers, interjections and the six nonverbal tags), each with id, kind, text, where, the situation it answers and a reviewed floor mark. `voice/ts/speechSounds.ts` reads it.
+- `schemas/manifest.schema.json`: optional `companion.speech_style` (`rate`, up to 16 weighted `sounds`, up to 8 household `custom` fillers and interjections, never tags). A manifest without it is unchanged.
+- `settings/key-families.json`: the per-companion key families `companion.voice.<id>` (moved here from Home) and `companion.speech_rate.<id>` (`default`, `none`, `sparse`, `light`, `natural`, `lively`). Existing keys unchanged.
+
 ## [spec-v0.1.547] - 2026-12-05
 
 - `schemas/media-collection.schema.json`: a collection entry may carry an optional `ref` (`kind`, `key`) instead of a `media_id` or `file_id`, so a pin can name an album, artist or saved search as plain text. Existing records remain valid.
