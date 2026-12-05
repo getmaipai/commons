@@ -869,6 +869,7 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
     return node.tier?.tiers.find((t) => t.id === fromState)?.id ?? node.tier?.default ?? node.tier?.tiers[0]?.id ?? "standard";
   });
   const [busy, setBusy] = useState(false);
+  const [promptConfirmOpen, setPromptConfirmOpen] = useState(false);
 
   // STYLES-04: suggested chips. A chip showing is ON for the submit; a hand pick (a value other than the quiet one) always wins.
   const suggestCfg = node.style_suggest;
@@ -996,7 +997,7 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
     setWriteError(null);
   }
 
-  function submit() {
+  function runSubmit() {
     const item: Record<string, unknown> = { ...picked, [promptKey]: text.trim() };
     // A recipe field shown above the box rides with the submit under its own state name, so a `{blank_x}` argument fills with what was typed.
     for (const field of visibleFields) { const typed = state[field.state]; if (typeof typed === "string" && typed.trim()) item[field.state] = typed.trim(); }
@@ -1025,6 +1026,23 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
     setDismissed([]);
     setBusy(true);
     dispatch(modeAction ?? node.submit, [item], () => setBusy(false), { typedArgs: true });
+  }
+  const confirmRules = node.confirm ? (Array.isArray(node.confirm.when) ? node.confirm.when : [node.confirm.when]) : [];
+  const confirmationMatches = Boolean(node.confirm && confirmRules.some((rule) => {
+    const value = rule.state === node.tier?.state ? tier : (picked[rule.state] ?? state[rule.state]);
+    return "gte" in rule ? typeof value === "number" && value >= rule.gte : value === rule.eq || String(value) === String(rule.eq);
+  }));
+  const confirmBody = node.confirm?.body.replace(/\{([a-z][a-z0-9_]*)\}/g, (_match, key: string) => {
+    const raw = key === node.tier?.state ? tier : (picked[key] ?? state[key]);
+    if (raw === undefined || raw === null) return "";
+    const chip = chips.find((item) => item.state === key);
+    const option = chip?.options.find((item) => "value" in item && String(item.value) === String(raw));
+    const tierLabel = key === node.tier?.state ? node.tier?.tiers.find((item) => item.id === raw)?.label : undefined;
+    return option?.label ?? tierLabel ?? String(raw);
+  });
+  function submit() {
+    if (confirmationMatches && node.confirm) setPromptConfirmOpen(true);
+    else runSubmit();
   }
   // ONE-COMPOSER (COMPOSER-03): on a Create page the host lists the composer's modes. The bar then draws the kit composer: this page's
   // mode carries the node's own placeholder, chips (one popover per `group`), slots and Quality; the others are a name and an icon that
@@ -1244,6 +1262,23 @@ function PromptBarNodeView({ node, state }: { node: PromptBarNode; state: Row })
         onValueChange: (next) => { setTier(next); writer?.merge({ [node.tier!.state]: next }); },
       } : undefined}
     />
+    {node.confirm ? <Dialog open={promptConfirmOpen} onOpenChange={setPromptConfirmOpen}>
+      <DialogContent>
+        <DialogHeader><DialogTitle>{node.confirm.title}</DialogTitle><DialogDescription>{confirmBody}</DialogDescription></DialogHeader>
+        <div className="space-y-1 text-sm">
+          {chips.filter((chip) => !chipUnusable(chip, tier) && (!chip.fold || true)).map((chip) => {
+            const value = picked[chip.state];
+            const option = chip.options.find((item) => "value" in item && String(item.value) === String(value));
+            return <p key={chip.state}>{chip.label}: {option?.label ?? String(value ?? "")}</p>;
+          })}
+          {submitDetail ? <p>{submitDetail}</p> : null}
+        </div>
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={() => setPromptConfirmOpen(false)}>{node.confirm.cancel_label ?? "Cancel"}</Button>
+          <Button type="button" onClick={() => { setPromptConfirmOpen(false); runSubmit(); }}>{node.confirm.start_label ?? "Start"}</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog> : null}
     <Dialog open={Boolean(review)} onOpenChange={(open) => { if (!open) setReview(null); }}>
       <DialogContent aria-describedby={undefined}>
         <DialogHeader><DialogTitle>{i18n._({ id: "ui.Review your prompt", message: "Review your prompt" })}</DialogTitle><DialogDescription>{i18n._({ id: "ui.Edit the words or choose an answer before using this brief.", message: "Edit the words or choose an answer before using this brief." })}</DialogDescription></DialogHeader>

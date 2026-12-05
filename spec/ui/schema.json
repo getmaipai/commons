@@ -136,6 +136,20 @@
     }
   ],
   "$defs": {
+    "prompt_bar_confirm_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 40 },
+        "gte": { "type": "number" },
+        "eq": { "anyOf": [{ "type": "string" }, { "type": "number" }] }
+      },
+      "anyOf": [
+        { "properties": { "gte": { "type": "number" }, "eq": false } },
+        { "properties": { "eq": { "anyOf": [{ "type": "string" }, { "type": "number" }] }, "gte": false } }
+      ]
+    },
     "binding": {
       "type": "object",
       "additionalProperties": false,
@@ -6935,6 +6949,23 @@
         },
         "submit": {
           "$ref": "#/$defs/action"
+        },
+        "confirm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["when", "title", "body"],
+          "properties": {
+            "when": {
+              "anyOf": [
+                { "$ref": "#/$defs/prompt_bar_confirm_rule" },
+                { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/prompt_bar_confirm_rule" } }
+              ]
+            },
+            "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "body": { "type": "string", "minLength": 1, "maxLength": 500 },
+            "start_label": { "type": "string", "minLength": 1, "maxLength": 40, "default": "Start" },
+            "cancel_label": { "type": "string", "minLength": 1, "maxLength": 40, "default": "Cancel" }
+          }
         }
       }
     },

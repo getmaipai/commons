@@ -368,6 +368,15 @@ describe("UI schema, package apps", () => {
     expect(validate({ ...ok, tier: { state: "tier", tiers: [{ id: "ultra", label: "Ultra" }] } })).toBe(false);
   });
 
+  test("prompt_bar confirm accepts equality, threshold and any matching rule", () => {
+    const ok = { type: "prompt_bar", label: "Describe", submit: { call: { target: "/api/plugins/videos/make" } }, confirm: { when: { state: "seconds", gte: 10 }, title: "Long job", body: "About {seconds} seconds" } };
+    expect(validate(ok)).toBe(true);
+    expect(validate({ ...ok, confirm: { ...ok.confirm, when: { state: "quality", eq: "max" } } })).toBe(true);
+    expect(validate({ ...ok, confirm: { ...ok.confirm, when: [{ state: "seconds", gte: 10 }, { state: "quality", eq: "max" }], start_label: "Go" } })).toBe(true);
+    expect(validate({ ...ok, confirm: { ...ok.confirm, when: { state: "seconds", gte: 10, eq: "max" } } })).toBe(false);
+    expect(validate({ ...ok, confirm: { ...ok.confirm, body: "" } })).toBe(false);
+  });
+
   test("UC2: prompt_bar console placement, changed count chip and compact chip size validate", () => {
     const ok = { type: "prompt_bar", label: "Describe", submit: { call: { target: "/api/plugins/videos/make" } } };
     expect(validate({ ...ok, placement: "console", changed_count_chip: "look", chips: [{ state: "look", label: "Look", size: "compact", options: [{ value: "a", label: "A" }] }] })).toBe(true);

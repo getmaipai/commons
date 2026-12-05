@@ -725,6 +725,18 @@ export const PromptBarNodeSchema = z.object({
   field_size: z.enum(["default", "large"]).optional(),
   suggestions: z.array(z.object({ label: z.string().min(1).max(40), text: z.string().min(1).max(300) })).max(4).optional(),
   submit_detail: z.object({ state: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40), placement: z.enum(["below", "in_button"]).optional(), labels: z.record(z.string(), z.string().min(1).max(80)) }).optional(),
+  confirm: z.object({
+    when: z.union([
+      z.object({ state: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40), gte: z.number() }).strict(),
+      z.object({ state: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40), eq: z.union([z.string(), z.number()]) }).strict(),
+      z.array(z.union([
+        z.object({ state: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40), gte: z.number() }).strict(),
+        z.object({ state: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40), eq: z.union([z.string(), z.number()]) }).strict(),
+      ])).min(1),
+    ]),
+    title: z.string().min(1).max(120), body: z.string().min(1).max(500),
+    start_label: z.string().min(1).max(40).optional(), cancel_label: z.string().min(1).max(40).optional(),
+  }).strict().optional(),
   starts: z.enum(["picture", "video"]).optional(),
   /** A plain line that turns the bar's submit off and is shown under it (a coming-soon page). The host's `makingNotice` is not needed. */
   disabled_reason: z.string().min(1).max(160).optional(),

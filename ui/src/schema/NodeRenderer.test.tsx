@@ -9,6 +9,52 @@ import type { WidgetDescriptor, WidgetData } from "@/kit/widgets";
 
 afterEach(cleanup);
 
+describe("prompt_bar submit confirmation", () => {
+  const base = {
+    type: "prompt_bar" as const, label: "Describe", placeholder: "Describe it", allow_empty: true,
+    chips: [{ state: "seconds", label: "Length", options: [{ value: 5, label: "5 seconds" }, { value: 15, label: "15 seconds" }], default: 15 }],
+    submit_detail: { state: "seconds", labels: { "5": "About 8 minutes", "15": "About 25 minutes" } },
+    submit: { call: { target: "/api/plugins/videos/make" } },
+    confirm: { when: { state: "seconds", gte: 10 }, title: "Long job", body: "Confirm {seconds}", start_label: "Start", cancel_label: "Cancel" },
+  };
+
+  test("matching rule waits for Start; Cancel never submits", async () => {
+    let calls = 0;
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = mock(async () => { calls++; return new Response("{}", { status: 200 }); }) as unknown as typeof fetch;
+    try {
+      const view = renderNode(base);
+      fireEvent.click(view.getByRole("button", { name: "Make" }));
+      await view.findByText("Long job");
+      expect(view.getByText("Confirm 15 seconds")).toBeTruthy();
+      expect(view.getByText("Length: 15 seconds")).toBeTruthy();
+      expect(view.getAllByText("About 25 minutes")).toHaveLength(2);
+      expect(calls).toBe(0);
+      fireEvent.click(view.getByRole("button", { name: "Cancel" }));
+      expect(calls).toBe(0);
+      fireEvent.click(view.getByRole("button", { name: "Make" }));
+      await view.findByText("Long job");
+      fireEvent.click(view.getByRole("button", { name: "Start" }));
+      await waitFor(() => expect(calls).toBe(1));
+    } finally { globalThis.fetch = originalFetch; }
+  });
+
+  test("non matching rule submits immediately and array rules match any condition", async () => {
+    const originalFetch = globalThis.fetch;
+    let calls = 0;
+    globalThis.fetch = mock(async () => { calls++; return new Response("{}", { status: 200 }); }) as unknown as typeof fetch;
+    try {
+      const direct = renderNode({ ...base, chips: [{ state: "seconds", label: "Length", options: [{ value: 5, label: "5 seconds" }, { value: 15, label: "15 seconds" }], default: 5 }], confirm: { ...base.confirm, when: { state: "seconds", gte: 10 } } });
+      fireEvent.click(direct.getByRole("button", { name: "Make" }));
+      await waitFor(() => expect(calls).toBe(1));
+      cleanup();
+      const array = renderNode({ ...base, confirm: { ...base.confirm, when: [{ state: "seconds", eq: 5 }, { state: "seconds", gte: 15 }] } });
+      fireEvent.click(array.getByRole("button", { name: "Make" }));
+      await array.findByText("Long job");
+    } finally { globalThis.fetch = originalFetch; }
+  });
+});
+
 describe("player details_show", () => {
   const player = (details_show?: Array<"title" | "facts" | "description" | "chapters">) => ({
     type: "player" as const, bind: { source: "route" as const, path: "/api/media", stream: false }, details: true, kind: "audio" as const, autoplay_next: false, details_show,
