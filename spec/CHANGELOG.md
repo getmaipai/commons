@@ -1,3 +1,7 @@
+## [spec-v0.1.545] - 2026-12-05
+
+- `ui/schema.json`: `prompt_bar.confirm` (rules, title, body, start and cancel labels). Existing pages remain valid.
+
 ## [spec-v0.1.544] - 2026-12-05
 
 - `ui/schema.json`: `picker.hide_when_empty`; `billboard.loading` and `media_shelf.loading` accept a boolean or a `$state` path. Existing pages remain valid.

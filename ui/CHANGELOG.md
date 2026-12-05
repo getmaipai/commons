@@ -1,3 +1,7 @@
+## [ui-v0.5.918] - 2026-12-05
+
+- PromptBar: optional `confirm` shows a dialog before long jobs with the chip values and the estimate; the console status line is a contained pill so it stays readable over page content.
+
 ## [ui-v0.5.917] - 2026-12-05
 
 - PromptBar console: fixed above the phone nav on narrow screens (sticky from lg). Image editor: bottom padding for the phone nav. Picker: optional `hide_when_empty`. Billboard and MediaShelf: `loading` may be a boolean or a page-state path.
