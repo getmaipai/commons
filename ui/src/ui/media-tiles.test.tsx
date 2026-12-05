@@ -27,6 +27,13 @@ describe("media tiles", () => {
     expect(view.container.querySelector('[aria-hidden="true"]')).not.toBeNull();
   });
 
+  test("a carousel row's snap lines respect its side padding, so the first tile rests at the heading's edge (POL7a)", () => {
+    const view = render(<MediaCarousel title="Row" label="Row"><li>one</li></MediaCarousel>);
+    const list = view.container.querySelector("ul")!;
+    expect(list.className).toContain("scroll-px-4");
+    expect(list.className).toContain("lg:scroll-px-6");
+  });
+
   test("a carousel row hides its native scrollbar (POL7)", () => {
     const view = render(<MediaCarousel title="Row" label="Row"><li>one</li></MediaCarousel>);
     const list = view.container.querySelector("ul")!;

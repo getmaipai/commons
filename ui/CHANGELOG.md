@@ -1,3 +1,7 @@
+## [ui-v0.5.930] - 2026-12-05
+
+- MediaCarousel: scroll padding matches the row padding (`scroll-px-4`, `lg:scroll-px-6`), so a snapped row rests with its first tile at the heading edge instead of flush against the screen edge.
+
 ## [ui-v0.5.929] - 2026-12-05
 
 - StudioNodeView: the editor Shortcuts button fires the window event `maipai:open-shortcuts`, so a package page can open the host shortcut sheet.
