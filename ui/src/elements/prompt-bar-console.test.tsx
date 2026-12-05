@@ -32,6 +32,15 @@ describe("PromptBar placement console", () => {
     expect(focusable.at(-1)).toBe(view.getByRole("button", { name: "Generate" }));
   });
 
+  test("wide console keeps chips inline with its field and button", () => {
+    stubMatchMedia({ "(max-width: 639.98px)": false });
+    const view = renderConsole("side", { chips: [chip, { ...chip, id: "length", label: "Length" }] });
+    const row = view.container.querySelector('[data-slot="prompt-bar-console-chips"]')!;
+    expect(row.className).toContain("lg:flex-wrap");
+    expect(row.children).toHaveLength(2);
+    expect(view.getByRole("button", { name: "Generate" })).not.toBe(row);
+  });
+
   test("stacked layout retains the dock", () => {
     const view = renderConsole("stacked");
     expect(view.container.querySelector('[data-slot="prompt-bar-dock-spacer"]')).not.toBeNull();

@@ -349,6 +349,21 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
     return () => { observer?.disconnect(); column.style.removeProperty("--prompt-bar-console-height"); };
   }, [mode, status?.text, chips.length, folded.length]);
 
+  useEffect(() => {
+    if (mode !== "console") return;
+    const row = consoleWrap.current?.querySelector<HTMLElement>('[data-slot="prompt-bar-console-chips"]');
+    if (!row) return;
+    const update = () => {
+      if (row.scrollWidth - row.clientWidth - row.scrollLeft > 4) row.setAttribute("data-overflow", "true");
+      else row.removeAttribute("data-overflow");
+    };
+    update();
+    row.addEventListener("scroll", update, { passive: true });
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(row);
+    return () => { row.removeEventListener("scroll", update); observer?.disconnect(); };
+  }, [mode, chips.length, folded.length]);
+
   function trySubmit() { if (writeFirst) { if (ready) writer!.onWrite(false); return; } if (chatDistribution === "start_end" && inChat ? canChatSubmit : ready) onSubmit(); }
 
   const errorRow = (
@@ -578,15 +593,17 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
     const foldedChanged = folded.filter((chip) => chip.quietValue === undefined || String(chip.quietValue) !== String(chip.value)).length;
     const selectedCount = changedCountChip === "fold" ? foldedChanged : chips.filter((chip) => chip.id === changedCountChip && (chip.quietValue === undefined || String(chip.quietValue) !== String(chip.value))).length;
     const submitDisabled = !ready;
-    return <div ref={consoleWrap} data-slot="prompt-bar-console-wrap" className={cn("sticky bottom-[calc(var(--phone-nav-offset,0px)+16px)] z-30 mx-auto w-[min(992px,calc(100%-32px))]", className)}>
+    return <div ref={consoleWrap} data-slot="prompt-bar-console-wrap" className={cn("sticky bottom-[calc(var(--phone-nav-offset,0px)+8px)] z-30 mx-auto w-[min(992px,calc(100%-32px))]", className)}>
       <form data-slot="prompt-bar" data-placement="console" data-mode="console" data-layout={barLayout} className="" onSubmit={(e) => { e.preventDefault(); trySubmit(); }} onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && !composing.current) { e.preventDefault(); trySubmit(); } }}>
         {status ? <div role="status" data-status={status.state} className={cn("mb-1 flex h-5 items-center gap-2 truncate text-xs", status.state === "blocked" ? "text-[var(--color-status-warning-ink)]" : "text-muted-foreground")}><span className="min-w-0 flex-1 truncate">{status.text}</span>{status.remedyLabel ? <Button type="button" variant="outline" className="h-7 min-h-7" onClick={status.onRemedy}>{status.remedyLabel}</Button> : null}</div> : null}
-        <div data-slot="prompt-bar-console-box" className="relative grid grid-cols-1 items-end gap-3 rounded-[var(--radius-console)] border border-[var(--elevation-hairline)] bg-[var(--surface-glass)] p-3 pl-4 shadow-[var(--shadow-glass)] backdrop-blur-[var(--glass-blur)] backdrop-saturate-[var(--glass-saturate)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-[var(--hairline-hi)] focus-within:border-[var(--accent-line)] sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
+        <div data-slot="prompt-bar-console-box" className="relative grid grid-cols-1 items-end gap-3 rounded-[var(--radius-console)] border border-[var(--elevation-hairline)] bg-[var(--surface-glass)] p-3 pl-4 shadow-[var(--shadow-glass)] backdrop-blur-[var(--glass-blur)] backdrop-saturate-[var(--glass-saturate)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-[var(--hairline-hi)] focus-within:border-[var(--accent-line)] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-4">
           <div data-slot="prompt-bar-console-field" className="min-w-0 flex-1">
             <Textarea aria-label={label} placeholder={placeholder} value={value} maxLength={maxLength} onChange={(e) => onValueChange(e.target.value)} onCompositionStart={() => { composing.current = true; }} onCompositionEnd={() => { composing.current = false; }} onKeyDown={(e) => { if ((shortcut === "mod+enter" || !shortcut) && (e.metaKey || e.ctrlKey) && e.key === "Enter" && !composing.current) { e.preventDefault(); trySubmit(); } }} className="min-h-[68px] resize-none rounded-none border-0 bg-transparent p-0 text-[13px] leading-5 shadow-none placeholder:text-[var(--foreground-3)] focus-visible:ring-0" />
-            {chips.length ? <div data-slot="prompt-bar-console-chips" className="-ml-2 mt-2 flex min-w-0 flex-wrap items-center gap-1">{unfolded.map(consoleChip)}{folded.length ? <Collapsible data-slot="prompt-bar-console-more" className="flex"><CollapsibleTrigger asChild><button type="button" className="flex min-h-[var(--ctl)] items-center gap-1 rounded-[var(--radius-pill)] bg-[var(--chip-fill)] px-3 text-[13px] font-medium hover:bg-[var(--chip-hover)]">{moreChipLabel}{selectedCount > 0 ? <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--accent-soft)] px-1 text-[11px]">{selectedCount}</span> : null}<ChevronDown className="size-3.5" aria-hidden="true" /></button></CollapsibleTrigger><CollapsibleContent className="absolute bottom-full mb-2 flex flex-wrap gap-1 rounded-xl bg-card p-2 shadow-lg">{folded.map(consoleChip)}</CollapsibleContent></Collapsible> : null}</div> : null}
+            {chips.length ? <div data-slot="prompt-bar-console-chips" className="-ml-2 mt-2 flex min-w-0 flex-nowrap snap-x snap-mandatory touch-pan-x items-center gap-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] data-[overflow=true]:[mask-image:linear-gradient(to_right,black_calc(100%-var(--chip-scroll-fade,28px)),transparent)] [&::-webkit-scrollbar]:hidden lg:flex-wrap lg:overflow-visible lg:snap-none">
+              {unfolded.map((chip) => <div key={chip.id} className="shrink-0 snap-start lg:snap-align-none">{consoleChip(chip)}</div>)}
+              {folded.length ? <Collapsible data-slot="prompt-bar-console-more" className="flex shrink-0 snap-start lg:snap-align-none"><CollapsibleTrigger asChild><button type="button" className="flex min-h-[var(--ctl)] items-center gap-1 rounded-[var(--radius-pill)] bg-[var(--chip-fill)] px-3 text-[13px] font-medium hover:bg-[var(--chip-hover)]">{moreChipLabel}{selectedCount > 0 ? <span className="inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--accent-soft)] px-1 text-[11px]">{selectedCount}</span> : null}<ChevronDown className="size-3.5" aria-hidden="true" /></button></CollapsibleTrigger><CollapsibleContent className="absolute bottom-full mb-2 flex flex-wrap gap-1 rounded-xl bg-card p-2 shadow-lg">{folded.map(consoleChip)}</CollapsibleContent></Collapsible> : null}</div> : null}
           </div>
-          <div className="flex w-full flex-col items-stretch gap-1 sm:w-auto sm:items-center">{submitDetail ? <span id={detailId} data-slot="prompt-bar-detail" className="text-center text-xs text-muted-foreground">{submitDetail}</span> : null}<button type="submit" aria-label={submitLabel} aria-disabled={submitDisabled} onClick={(e) => { if (submitDisabled) e.preventDefault(); }} className={cn("min-h-[var(--ctl-touch)] w-full rounded-[var(--radius-dock)] bg-primary px-5 text-base font-semibold text-primary-foreground shadow-[var(--elevation-accent)] active:scale-[var(--press-scale-large)] sm:w-auto", submitDisabled && "opacity-[var(--disabled-primary)]")}>{submitLabel}</button></div>
+          <div className="flex w-full flex-col items-stretch gap-1 lg:w-auto lg:items-center">{submitDetail ? <span id={detailId} data-slot="prompt-bar-detail" className="text-center text-xs text-muted-foreground">{submitDetail}</span> : null}<button type="submit" aria-label={submitLabel} aria-disabled={submitDisabled} onClick={(e) => { if (submitDisabled) e.preventDefault(); }} className={cn("min-h-[var(--ctl-touch)] w-full rounded-[var(--radius-dock)] bg-primary px-5 text-base font-semibold text-primary-foreground shadow-[var(--elevation-accent)] active:scale-[var(--press-scale-large)] lg:w-auto", submitDisabled && "opacity-[var(--disabled-primary)]")}>{submitLabel}</button></div>
         </div>
       </form>
     </div>;
@@ -803,7 +820,7 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
         data-slot="prompt-bar"
         data-placement="panel"
         data-mode="dock"
-        className={cn("fixed inset-x-0 bottom-[var(--phone-nav-offset,0px)] z-30 flex min-w-0 flex-col gap-2 border-t border-border bg-background px-3 pt-3", className)}
+        className={cn("fixed inset-x-0 bottom-[calc(var(--phone-nav-offset,0px)+8px)] z-30 flex min-w-0 flex-col gap-2 border-t border-border bg-background px-3 pt-3", className)}
         onSubmit={(e) => { e.preventDefault(); trySubmit(); }}
       >
         {suggestionRow}
@@ -818,6 +835,7 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
             <ArrowUp className="size-5" aria-hidden="true" />
           </Button>
         </div>
+        {phone && unfolded.length ? <ComposerChips chips={unfolded.map((chip) => ({ id: chip.id, label: chip.label, group: chip.group, options: openOptions(chip).map((option) => ({ value: option.value, label: option.label, icon: option.icon as IconName | undefined })), value: chip.value, onValueChange: chip.onValueChange, quietValue: chip.quietValue as string | number | undefined }))} layout="scroll-row" quiet /> : null}
       </form>
       <Drawer open={sheetOpen} onOpenChange={setSheetOpen}>
         <DrawerContent aria-describedby={undefined}>

@@ -501,19 +501,19 @@ function useOverflowFade() {
 
 /** The mode's combined chips (each group one popover trigger, at most three, the rest under "More"), then the Quality chip. It is one
  * line: when it is wider than its room it scrolls with a fade at the edge. */
-export function ComposerChips({ chips, quality, quiet = false }: { chips: readonly ComposerChipData[]; quality?: ComposerChipData | null; /** The footer look (muted words, no icons or fills). */ quiet?: boolean }) {
+export function ComposerChips({ chips, quality, quiet = false, layout = "default" }: { chips: readonly ComposerChipData[]; quality?: ComposerChipData | null; /** The footer look (muted words, no icons or fills). */ quiet?: boolean; /** A single snapped chip row for narrow composers. */ layout?: "default" | "scroll-row" }) {
   const row = useOverflowFade();
   const groups = groupComposerChips(chips);
   // A single group over the cap is drawn as itself (its own name, icon and words); "More" is only for two or more extra groups.
   const overflow = groups.length - MAX_VISIBLE_GROUPS;
-  const shown = overflow === 1 ? groups : groups.slice(0, MAX_VISIBLE_GROUPS);
-  const rest = overflow >= 2 ? groups.slice(MAX_VISIBLE_GROUPS).flatMap((g) => g.chips) : [];
+  const shown = layout === "scroll-row" ? groups : overflow === 1 ? groups : groups.slice(0, MAX_VISIBLE_GROUPS);
+  const rest = layout === "scroll-row" ? [] : overflow >= 2 ? groups.slice(MAX_VISIBLE_GROUPS).flatMap((g) => g.chips) : [];
   if (groups.length === 0 && !quality) return null;
   return (
-    <div ref={row} data-slot="composer-chips" className="flex min-w-0 touch-pan-x flex-nowrap items-center gap-1.5 overflow-x-auto overflow-y-hidden [scrollbar-width:none] data-[overflow=true]:[mask-image:linear-gradient(to_right,black_calc(100%-28px),transparent)] [&::-webkit-scrollbar]:hidden">
-      {shown.map((g) => <ComposerChipPopover key={g.name} name={g.name} chips={g.chips} {...(quiet ? { variant: "quiet" as const } : {})} />)}
-      {rest.length > 0 ? <ComposerChipPopover name={i18n._({ id: "ui.More", message: "More" })} chips={rest} showSummary={false} slot="composer-more" /> : null}
-      {quality ? <ComposerChipPopover name={quality.label} chips={[quality]} slot="composer-quality" icon={<Sparkles className="size-5 shrink-0" aria-hidden="true" />} iconOnlyTrigger={!quiet} {...(quiet ? { variant: "quiet" as const } : {})} triggerLabel={`${quality.label}: ${chosenOption(quality)?.label ?? quality.label}`} /> : null}
+    <div ref={row} data-slot="composer-chips" data-layout={layout} className="flex min-w-0 touch-pan-x flex-nowrap snap-x snap-mandatory items-center gap-1.5 overflow-x-auto overflow-y-hidden [scrollbar-width:none] data-[overflow=true]:[mask-image:linear-gradient(to_right,black_calc(100%-var(--chip-scroll-fade,28px)),transparent)] [&::-webkit-scrollbar]:hidden">
+      {shown.map((g) => <div key={g.name} className={layout === "scroll-row" ? "shrink-0 snap-start" : "shrink-0"}><ComposerChipPopover name={g.name} chips={g.chips} {...(quiet ? { variant: "quiet" as const } : {})} /></div>)}
+      {rest.length > 0 ? <div className={layout === "scroll-row" ? "shrink-0 snap-start" : "shrink-0"}><ComposerChipPopover name={i18n._({ id: "ui.More", message: "More" })} chips={rest} showSummary={false} slot="composer-more" /></div> : null}
+      {quality ? <div className={layout === "scroll-row" ? "shrink-0 snap-start" : "shrink-0"}><ComposerChipPopover name={quality.label} chips={[quality]} slot="composer-quality" icon={<Sparkles className="size-5 shrink-0" aria-hidden="true" />} iconOnlyTrigger={!quiet} {...(quiet ? { variant: "quiet" as const } : {})} triggerLabel={`${quality.label}: ${chosenOption(quality)?.label ?? quality.label}`} /></div> : null}
     </div>
   );
 }
