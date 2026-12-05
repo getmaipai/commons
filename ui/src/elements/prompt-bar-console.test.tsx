@@ -46,6 +46,28 @@ describe("PromptBar placement console", () => {
     expect(view.container.querySelector('[data-slot="prompt-bar-dock-spacer"]')).not.toBeNull();
   });
 
+  test("phone console portals to the viewport with its fixed bottom offset", () => {
+    stubMatchMedia({ "(max-width: 639.98px)": true });
+    const container = document.createElement("div");
+    container.dataset.pageContainer = "true";
+    document.body.appendChild(container);
+    const view = render(<SplitViewLayoutContext.Provider value="side"><PromptBar label="Describe" placement="console" value="A fox" onValueChange={() => {}} onSubmit={() => {}} submitLabel="Generate" /></SplitViewLayoutContext.Provider>, { container });
+    const wrapper = document.body.querySelector('[data-slot="prompt-bar-console-wrap"]')!;
+    expect(wrapper.parentElement).toBe(document.body);
+    expect(wrapper.className).toContain("fixed");
+    expect(wrapper.className).toContain("bottom-[var(--phone-nav-offset,0px)]");
+    view.unmount();
+    container.remove();
+  });
+
+  test("wide console stays in its rendered page container", () => {
+    stubMatchMedia({ "(max-width: 639.98px)": false });
+    const view = renderConsole("side");
+    const wrapper = view.container.querySelector('[data-slot="prompt-bar-console-wrap"]')!;
+    expect(wrapper.parentElement).not.toBe(document.body);
+    expect(wrapper.className).toContain("lg:sticky");
+  });
+
   test("folded chips are inside More and its badge counts changed values", () => {
     const view = renderConsole("side", { chips: [{ ...chip, fold: true }], changedCountChip: "shape" });
     const more = view.getByRole("button", { name: /More/ });

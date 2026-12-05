@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { ChevronDown, Film, Image as ImageIcon, Mic, Plus, SlidersHorizontal, Trash2, ArrowUp, X, CircleAlert, RotateCcw, MoreHorizontal, LoaderCircle, Shuffle, Sparkles } from "lucide-react";
 import { cn } from "cn";
 import { FOCUS_RING_INSET, hitArea } from "../utils";
@@ -593,7 +594,7 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
     const foldedChanged = folded.filter((chip) => chip.quietValue === undefined || String(chip.quietValue) !== String(chip.value)).length;
     const selectedCount = changedCountChip === "fold" ? foldedChanged : chips.filter((chip) => chip.id === changedCountChip && (chip.quietValue === undefined || String(chip.quietValue) !== String(chip.value))).length;
     const submitDisabled = !ready;
-    return <div ref={consoleWrap} data-slot="prompt-bar-console-wrap" className={cn("fixed inset-x-0 bottom-[var(--phone-nav-offset,0px)] z-30 mx-auto w-[min(992px,calc(100%-32px))] lg:sticky lg:inset-x-auto lg:bottom-0", className)}>
+    const consoleContents = <div ref={consoleWrap} data-slot="prompt-bar-console-wrap" className={cn("fixed inset-x-0 bottom-[var(--phone-nav-offset,0px)] z-30 mx-auto w-[min(992px,calc(100%-32px))] pb-[env(safe-area-inset-bottom,0px)] lg:sticky lg:inset-x-auto lg:bottom-0 lg:pb-0", className)}>
       <form data-slot="prompt-bar" data-placement="console" data-mode="console" data-layout={barLayout} className="" onSubmit={(e) => { e.preventDefault(); trySubmit(); }} onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && !composing.current) { e.preventDefault(); trySubmit(); } }}>
         {status ? <div role="status" data-status={status.state} className={cn("mb-2 flex min-h-7 w-fit max-w-full items-center gap-2 rounded-full bg-[var(--surface-1)] px-3 py-1 text-xs ring-1 ring-inset ring-[var(--hairline)]", status.state === "blocked" ? "text-[var(--color-status-warning-ink)]" : "text-muted-foreground")}><span className="min-w-0 flex-1 truncate">{status.text}</span>{status.remedyLabel ? <Button type="button" variant="outline" className="h-7 min-h-7" onClick={status.onRemedy}>{status.remedyLabel}</Button> : null}</div> : null}
         <div data-slot="prompt-bar-console-box" className="relative grid grid-cols-1 items-end gap-3 rounded-[var(--radius-console)] border border-[var(--elevation-hairline)] bg-[var(--surface-glass)] p-3 pl-4 shadow-[var(--shadow-glass)] backdrop-blur-[var(--glass-blur)] backdrop-saturate-[var(--glass-saturate)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-[var(--hairline-hi)] focus-within:border-[var(--accent-line)] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-4">
@@ -607,6 +608,7 @@ export function PromptBar({ label, placeholder, value, onValueChange, maxLength,
         </div>
       </form>
     </div>;
+    return phone && typeof document !== "undefined" ? createPortal(consoleContents, document.body) : consoleContents;
   }
 
   // ---- inline: the original block, in its original order ----
