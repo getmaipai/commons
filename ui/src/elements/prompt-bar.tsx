@@ -315,13 +315,13 @@ export function PromptBar(props: PromptBarProps) {
   useEffect(() => {
     const root = box.current;
     if (!stickySubmit || !root) return;
-    const form = root.querySelector<HTMLElement>('form[data-slot="prompt-bar"]');
     const mirror = () => setDisabled(root.querySelector<HTMLButtonElement>('form[data-slot="prompt-bar"] button[type="submit"]')?.disabled ?? true);
     mirror();
     const watch = typeof MutationObserver === "undefined" ? null : new MutationObserver(mirror);
     watch?.observe(root, { subtree: true, attributes: true, attributeFilter: ["disabled"], childList: true });
-    const look = typeof IntersectionObserver === "undefined" || !form ? null : new IntersectionObserver(([entry]) => setAway(!!entry && !entry.isIntersecting), { threshold: 0 });
-    if (form) look?.observe(form);
+    // The host wraps the bar from the first render (the form inside can appear later, after its choices load), so the host is what is watched.
+    const look = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(([entry]) => setAway(!!entry && !entry.isIntersecting), { threshold: 0 });
+    look?.observe(root);
     return () => { watch?.disconnect(); look?.disconnect(); };
   }, [stickySubmit]);
   if (!stickySubmit) return <PromptBarCore {...props} />;

@@ -1,3 +1,7 @@
+## [ui-v0.5.934] - 2026-12-05
+
+- PromptBar `stickySubmit`: watches its own wrapper instead of the form inside it, so the fixed Make button also works when the form appears after its choices load (it never showed in Create).
+
 ## [ui-v0.5.933] - 2026-12-05
 
 - The Tailwind theme `--radius-md` (and the dashboard theme copy) is the card radius, so `rounded-md` and the small Button draw 12 px, not 10 px.

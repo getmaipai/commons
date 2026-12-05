@@ -7,9 +7,10 @@ import { PromptBar } from "./prompt-bar";
 const realMatchMedia = window.matchMedia;
 const RealObserver = globalThis.IntersectionObserver;
 let seen: Array<(entries: Array<{ isIntersecting: boolean }>) => void> = [];
+let watched: Element[] = [];
 beforeEach(() => {
-  seen = [];
-  globalThis.IntersectionObserver = class { constructor(cb: (entries: Array<{ isIntersecting: boolean }>) => void) { seen.push(cb); } observe() {} disconnect() {} unobserve() {} takeRecords() { return []; } root = null; rootMargin = ""; thresholds = []; } as never;
+  seen = []; watched = [];
+  globalThis.IntersectionObserver = class { constructor(cb: (entries: Array<{ isIntersecting: boolean }>) => void) { seen.push(cb); } observe(element: Element) { watched.push(element); } disconnect() {} unobserve() {} takeRecords() { return []; } root = null; rootMargin = ""; thresholds = []; } as never;
 });
 afterEach(() => { cleanup(); window.matchMedia = realMatchMedia; globalThis.IntersectionObserver = RealObserver; });
 
@@ -38,6 +39,14 @@ describe("PromptBar stickySubmit", () => {
     expect(made).toBe(1);
     scrollAway(false);
     expect(view.container.querySelector('[data-slot="prompt-bar-sticky-submit"]')).toBeNull();
+  });
+
+  test("it watches the host wrapper, which exists from the first render, not the form inside it (the form can appear later)", () => {
+    stubMatchMedia({ "(max-width: 639.98px)": true });
+    const view = render(bar({ stickySubmit: true }));
+    const host = view.container.querySelector('[data-slot="prompt-bar-sticky-host"]');
+    expect(host).not.toBeNull();
+    expect(watched).toContain(host as Element);
   });
 
   test("not on a wide screen", () => {
