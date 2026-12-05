@@ -4,6 +4,14 @@ import { Button } from "@/kit/ui/button"
 import { cn } from "@/kit/utils"
 import { i18n } from "@/kit/i18n"
 import { formatBytes } from "@/kit/format"
+
+const DECIMAL_UNITS = ["B", "KB", "MB", "GB", "TB", "PB"]
+const sizeOf = (bytes: number, decimal?: boolean) => {
+  if (!decimal) return formatBytes(bytes)
+  const exponent = bytes <= 0 ? 0 : Math.min(DECIMAL_UNITS.length - 1, Math.floor(Math.log10(bytes) / 3))
+  const value = Number((bytes / 1000 ** exponent).toFixed(1))
+  return `${value} ${DECIMAL_UNITS[exponent]}`
+}
 import { SafeImage } from "../primitives/SafeImage"
 
 export type StatusCardKind = "progress" | "waiting" | "done" | "attention" | "problem" | "info"
@@ -19,8 +27,8 @@ export interface StatusCardProps {
   thumb?: string
   bar?: number
   progressLabel?: string
-  /** A tabular byte counter under the line: "120 MB of 1.2 GB", or just "120 MB" when the total is not known. */
-  bytes?: { done: number; total?: number }
+  /** A tabular byte counter under the line: "120 MB of 1.2 GB", or just "120 MB" when the total is not known. `decimal` counts in 1000s, for a card whose title quotes a download size the way a store does. */
+  bytes?: { done: number; total?: number; decimal?: boolean }
   textStyle?: "default" | "status"
   tone?: "tinted" | "neutral"
   action?: { label: string; onSelect: () => void; tone?: "primary" | "quiet" }
@@ -81,7 +89,7 @@ export function StatusCard({ kind, stateWord, title, line, lead, icon, progress,
       {stateWord && <div className="text-[11px] font-medium uppercase tracking-[.1em]" style={{ color: ink }}>{stateWord}</div>}
       <div className={cn("truncate", textStyle === "status" ? "text-row font-semibold" : "text-base font-semibold")}>{title}</div>
       {line && <div className={cn("line-clamp-3 text-muted-foreground", textStyle === "status" ? "text-supporting" : "text-sm")}>{line}</div>}
-      {bytes && <div data-slot="status-card-bytes" className={cn("text-muted-foreground tabular-nums", textStyle === "status" ? "text-supporting" : "text-sm")}>{bytes.total !== undefined ? i18n._({ id: "ui.{done} of {total}", message: "{done} of {total}", values: { done: formatBytes(bytes.done), total: formatBytes(bytes.total) } }) : formatBytes(bytes.done)}</div>}
+      {bytes && <div data-slot="status-card-bytes" className={cn("text-muted-foreground tabular-nums", textStyle === "status" ? "text-supporting" : "text-sm")}>{bytes.total !== undefined ? i18n._({ id: "ui.{done} of {total}", message: "{done} of {total}", values: { done: sizeOf(bytes.done, bytes.decimal), total: sizeOf(bytes.total, bytes.decimal) } }) : sizeOf(bytes.done, bytes.decimal)}</div>}
       {barValue !== undefined && <div role={progressLabel ? "progressbar" : undefined} aria-label={progressLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.max(0, Math.min(100, barValue))} className="mt-2 h-1 overflow-hidden rounded-full bg-[var(--surface-1)]"><div className="h-full rounded-full" style={{ width: `${Math.max(0, Math.min(100, barValue))}%`, background: barColor }} /></div>}
     </div>
     {(action || secondary) ? <div className="flex shrink-0 items-center gap-2 @max-[430px]:order-last @max-[430px]:basis-full @max-[430px]:ps-[72px]">

@@ -1,3 +1,7 @@
+## [ui-v0.5.937] - 2026-12-05
+
+- StatusCard `bytes.decimal`: count the byte line in 1000s (972.7 MB of 19.4 GB) for a card whose title quotes a download size the way a store does; the default stays in 1024s.
+
 ## [ui-v0.5.936] - 2026-12-05
 
 - Text fields keep their 48 px floor again: the rule sat in the base layer, where a utility such as `min-h-10` (the chat composer) beat it and drew the field 44 px tall. It is unlayered now; it sets no position, so the Studio handles stay untouched.

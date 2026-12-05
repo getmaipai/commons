@@ -23,6 +23,11 @@ describe("StatusCard byte line", () => {
     expect(v.container.querySelector("[data-slot=status-card-bytes]")!.textContent).toBe("600 MB of 1.2 GB");
   });
 
+  test("decimal bytes count in 1000s, so the line matches a title that quotes the store size", () => {
+    const v = render(<StatusCard kind="progress" title="Downloading" bytes={{ done: 972_700_000, total: 19_443_246_692, decimal: true }} />);
+    expect(v.container.querySelector("[data-slot=status-card-bytes]")!.textContent).toBe("972.7 MB of 19.4 GB");
+  });
+
   test("bytes line without a total shows only what is done", () => {
     const v = render(<StatusCard kind="progress" title="Downloading" bytes={{ done: 120 * MB }} />);
     expect(v.container.querySelector("[data-slot=status-card-bytes]")!.textContent).toBe("120 MB");
