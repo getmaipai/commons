@@ -16,6 +16,11 @@ describe("Chip", () => {
     expect(container.querySelector("svg")).toBeNull();
   });
 
+  test("touch size is a 44 px tall chip (h-11) for phone rows", () => {
+    const { getByText } = render(<Chip size="touch" onClick={() => {}}>Verse</Chip>);
+    expect(getByText("Verse").closest("span")!.className).toContain("h-11");
+  });
+
   test("a non-interactive chip renders as plain content, not a button", () => {
     const { getByText, queryByRole } = render(<Chip>Sage</Chip>);
     expect(getByText("Sage").closest("span")?.className).toBe("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-base transition-colors border-border bg-transparent text-foreground");

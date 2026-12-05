@@ -1,3 +1,7 @@
+## [ui-v0.5.921] - 2026-12-05
+
+- Chip: `size="touch"`, a 44 px tall chip for phone rows (the default is 32 px and relies on the row gap).
+
 ## [ui-v0.5.920] - 2026-12-05
 
 - Input: a `leading` icon now gets its start padding in the default shape too (it was only the pill), so a search field no longer draws its icon over the first letters.

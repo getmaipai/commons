@@ -24,7 +24,8 @@ interface ChipProps {
   /** `quiet` (PRO-LOOK-01): a text-only pill with a hairline ring and no fill; selected fills it lightly (no check mark). For scrolling suggestion and filter rows. */
   tone?: "outline" | "surface" | "quiet";
   selectedTone?: "tint" | "inverse";
-  size?: "default" | "strip";
+  /** `touch` is a 44 px tall chip for phone rows where the row's own gap is not enough of a target. */
+  size?: "default" | "strip" | "touch";
 }
 
 /** docs/UI.md names Material 3's chip as the pattern to follow where
@@ -56,7 +57,7 @@ export function Chip({ children, selected, onClick, onRemove, removeLabel, tone 
       }
       aria-pressed={interactive && selected !== undefined ? selected : undefined}
       className={cn(
-        size === "strip" ? "inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm transition-colors" : "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-base transition-colors",
+        size === "touch" ? "inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-base transition-colors" : size === "strip" ? "inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm transition-colors" : "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-base transition-colors",
         tone === "quiet"
           ? selected ? "border-transparent bg-foreground/10 text-foreground ring-1 ring-inset ring-[var(--hairline)]" : "border-transparent bg-transparent text-muted-foreground ring-1 ring-inset ring-[var(--hairline)]"
           : selected
