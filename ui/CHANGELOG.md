@@ -1,4 +1,4 @@
-## [ui-v0.5.914] - 2026-12-05
+## [ui-v0.5.915] - 2026-12-05
 
 - PromptBar: below 640 px the chips sit in their own snapped, horizontally scrollable row under the prompt and the send button stays on the prompt row. ActivityPopover: solid surface so text over page content stays readable.
 

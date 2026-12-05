@@ -26,6 +26,6 @@ describe("PromptBar phone chip row", () => {
     expect(row.querySelectorAll(".snap-start")).toHaveLength(chips.length);
     expect(row.querySelectorAll("button")).toHaveLength(chips.length);
     expect(view.getByRole("button", { name: "Make" }).closest('[data-slot="composer-chips"]')).toBeNull();
-    expect(view.container.querySelector('[data-mode="dock"]')?.className).toContain("bottom-[calc(var(--phone-nav-offset,0px)+8px)]");
+    expect(view.container.querySelector('[data-mode="dock"]')?.className).toContain("bottom-[var(--phone-nav-offset,0px)]");
   });
 });
