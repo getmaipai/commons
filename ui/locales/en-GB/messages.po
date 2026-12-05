@@ -9657,7 +9657,7 @@ msgid "ui.Starting the browser..."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/StudioNodeView.tsx:202
+#: src/schema/StudioNodeView.tsx:203
 msgid "ui.Starting the export."
 msgstr ""
 

@@ -2933,12 +2933,12 @@ html[data-ease-motion="calm"] [data-slot="weather-sky"] [data-weather-group] { a
   --art-eyebrow: var(--progress-accent);
   /* Current track/next episode and the mockup's compact episode artwork. */
   --media-current-ring: var(--primary);
-  --media-compact-radius: 10px;
+  --media-compact-radius: 12px;
   /* MUSIC-KIT-01: the modern music look. All used only when a prop opts in, so the old look is unchanged. */
   /* MediaShelf cardRadius="tight": the 8 px card. */
   --media-card-radius: var(--radius-ctl);
   /* MediaShelf cardRadius="soft": the PRO-LOOK-01 18 pt soft card. */
-  --media-soft-radius: 18px;
+  --media-soft-radius: 16px;
   /* MediaShelf pressScale: how small a pressed tile gets. */
   --media-press-scale: var(--press-scale);
   /* MediaShelf onPlay: the round Play button's size. */

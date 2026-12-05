@@ -1,3 +1,7 @@
+## [ui-v0.5.931] - 2026-12-05
+
+- Radii stay on the 0/2/4/8/12/16/20/24 scale: the extra-small Button and icon Button cap at 12 px (was 10 px), the soft media card is 16 px (was 18 px) and the compact media radius is 12 px (was 10 px).
+
 ## [ui-v0.5.930] - 2026-12-05
 
 - MediaCarousel: scroll padding matches the row padding (`scroll-px-4`, `lg:scroll-px-6`), so a snapped row rests with its first tile at the heading edge instead of flush against the screen edge.
