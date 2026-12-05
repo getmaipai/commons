@@ -280,18 +280,38 @@ describe("keyboard", () => {
     key(loop, " ");
     expect(getByRole("button", { name: "Play" })).toBeTruthy();
   });
-  test("J and L seek one second; K toggles playback", async () => {
+  test("J and L seek ten seconds with clamping; K toggles playback", async () => {
     const { container, getByRole } = open();
     await flush();
     const group = container.querySelector("[role='group'][aria-label^='Tracks']")!;
     key(group, "l");
-    await waitFor(() => expect(Number(playhead(container).getAttribute("aria-valuenow"))).toBeCloseTo(1, 1));
+    await waitFor(() => expect(Number(playhead(container).getAttribute("aria-valuenow"))).toBeCloseTo(10, 1));
+    key(group, "L");
+    await waitFor(() => expect(Number(playhead(container).getAttribute("aria-valuenow"))).toBeCloseTo(13, 0));
     key(group, "j");
+    await waitFor(() => expect(Number(playhead(container).getAttribute("aria-valuenow"))).toBeCloseTo(3, 0));
+    key(group, "J");
     await waitFor(() => expect(Number(playhead(container).getAttribute("aria-valuenow"))).toBe(0));
     key(group, "k");
     await waitFor(() => expect(getByRole("button", { name: "Pause" })).toBeTruthy());
-    key(group, "k");
+    key(group, "K");
     await waitFor(() => expect(getByRole("button", { name: "Play" })).toBeTruthy());
+  });
+  test("J/K/L ignore modifiers and buttons, and C keeps its compare action", async () => {
+    const { container, getByRole } = open({ kind: "audio", compare: { before_url: "/a", after_url: "/b" } });
+    await flush();
+    const group = container.querySelector("[role='group'][aria-label^='Tracks']")!;
+    key(group, "l", { ctrlKey: true });
+    key(group, "j", { metaKey: true });
+    key(group, "k", { altKey: true });
+    expect(Number(playhead(container).getAttribute("aria-valuenow"))).toBe(0);
+    key(getByRole("button", { name: "Play" }), "l");
+    key(getByRole("button", { name: "Play" }), "k");
+    expect(Number(playhead(container).getAttribute("aria-valuenow"))).toBe(0);
+    expect(getByRole("button", { name: "Play" })).toBeTruthy();
+    const compare = container.querySelector<HTMLButtonElement>("[data-slot='track-studio-compare-toggle']")!;
+    key(group, "c");
+    expect(compare.getAttribute("aria-pressed")).toBe("true");
   });
   test("the question mark and visible Shortcuts control call the host sheet hook", () => {
     const onShortcuts = mock(() => undefined);

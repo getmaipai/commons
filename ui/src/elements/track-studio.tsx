@@ -448,11 +448,11 @@ function StudioBody(props: TrackStudioProps) {
     if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
     if (mod || e.altKey) return;
     if ((e.key === "c" || e.key === "C") && audioKind && props.compare) { e.preventDefault(); toggleCompare(); return; }
-    if (e.key.toLowerCase() === "k") { e.preventDefault(); togglePlay(); return; }
-    if (e.key.toLowerCase() === "j") { e.preventDefault(); void seekTo(Math.max(0, playhead() - 1)); return; }
-    if (e.key.toLowerCase() === "l") { e.preventDefault(); void seekTo(Math.min(film, playhead() + 1)); return; }
     if (e.key === " " && !onButton) { e.preventDefault(); togglePlay(); return; }
     if (onButton) return;
+    if (e.key === "j" || e.key === "J") { e.preventDefault(); void seekTo(Math.max(0, playhead() - 10)); return; }
+    if (e.key === "k" || e.key === "K") { e.preventDefault(); togglePlay(); return; }
+    if (e.key === "l" || e.key === "L") { e.preventDefault(); void seekTo(Math.min(film, playhead() + 10)); return; }
     if (audioKind && (e.key === "[" || e.key === "]")) {
       e.preventDefault();
       const p = playhead();
@@ -587,7 +587,7 @@ function StudioBody(props: TrackStudioProps) {
     <>
           {/* A scrollable region must be reachable by keyboard (axe scrollable-region-focusable); arrows then move the playhead. */}
           {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
-          <div ref={scrollRef} className="relative overflow-x-auto overflow-y-hidden pb-2" role="group" aria-label={i18n._({ id: "ui.Tracks. Left and right arrows move the playhead. Space plays.", message: "Tracks. Left and right arrows move the playhead. Space plays." })} tabIndex={0}>
+          <div ref={scrollRef} className="relative overflow-x-auto overflow-y-hidden pb-2" role="group" aria-label={i18n._({ id: "ui.Tracks. Left and right arrows move the playhead. J and L seek ten seconds; K and Space play.", message: "Tracks. Left and right arrows move the playhead. J and L seek ten seconds; K and Space play." })} tabIndex={0}>
             <div className="relative" style={{ width: labelW + timeW }}>
               <Ruler store={timeStore} film={film} pps={pps} labelW={labelW} timeW={timeW} seek={(t) => void seekTo(t)} engine={engineRef} range={range} />
               {visibleLanes.map((lane) => (
