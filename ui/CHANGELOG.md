@@ -1,5 +1,9 @@
 ## [ui-v0.5.914] - 2026-12-05
 
+- PromptBar: below 640 px the chips sit in their own snapped, horizontally scrollable row under the prompt and the send button stays on the prompt row. ActivityPopover: solid surface so text over page content stays readable.
+
+## [ui-v0.5.914] - 2026-12-05
+
 - PhoneNav: --phone-nav-offset now includes the floating bar's own bottom gap and height, so the global mini player, ActionBar and PromptBar sit above it instead of 35 px into it.
 
 ## [ui-v0.5.913] - 2026-12-05
