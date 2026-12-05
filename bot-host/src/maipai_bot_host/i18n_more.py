@@ -94,6 +94,7 @@ ES: dict[str, str] = {
     "settings.face.caption_size.large": "Grande",
     "settings.face.lang": "Palabras en la pantalla",
     "settings.ui.face.sending": "Enviando al robot. Puede tardar hasta dos minutos.",
+    "settings.ui.face.pack_installing": "Primero se instalan en el robot las caras de {tab}. Esto puede tardar hasta dos minutos.",
     "settings.ui.face.sending_title": "Enviando {name} al robot",
     "settings.ui.face.drawing_title": "El robot está dibujando esta cara",
     "settings.ui.face.got_it": "Entendido",
