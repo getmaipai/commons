@@ -1,3 +1,7 @@
+## [ui-v0.5.917] - 2026-12-05
+
+- PromptBar console: fixed above the phone nav on narrow screens (sticky from lg). Image editor: bottom padding for the phone nav. Picker: optional `hide_when_empty`. Billboard and MediaShelf: `loading` may be a boolean or a page-state path.
+
 ## [ui-v0.5.916] - 2026-12-05
 
 - ImageEditor: optional `defaultTool` / `default_tool` opens a tool on load, `commentExamples` / `comment_examples` draws example chips in the comment box, the send button reads Make and the preview reads Keep, Try again, Undo; full-width on phones. Header search: optional `actions` and `onAction`, an Actions tab and greyed-out disabled actions with their reason.
