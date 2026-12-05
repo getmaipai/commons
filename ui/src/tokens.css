@@ -2136,7 +2136,7 @@ body {
   --color-settings-selected: var(--settings-selected);
   --color-settings-accent: var(--settings-accent);
   --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   /* RouteSkeleton: invisible for its first 200 ms, then shown. A load that finishes sooner never flashes a skeleton, and a slow one still
