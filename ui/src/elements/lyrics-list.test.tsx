@@ -92,6 +92,14 @@ describe("LyricsList", () => {
     const bar = render(<LyricsList lines={long} currentTime={5} />).container.querySelector("[data-slot=progress]")!;
     expect(bar.closest("[aria-hidden=true]") ?? bar.getAttribute("aria-hidden") === "true" ? true : false).toBe(true);
   });
+  test("count-in shows before the first line when the intro is 2 s or longer", () => {
+    const intro = [{ t: 8, line: "A" }, { t: 12, line: "B" }];
+    expect(render(<LyricsList lines={intro} currentTime={6} />).container.querySelector("[data-slot=progress]")).not.toBeNull();
+    cleanup();
+    expect(render(<LyricsList lines={intro} currentTime={2} />).container.querySelector("[data-slot=progress]")).toBeNull();
+    cleanup();
+    expect(render(<LyricsList lines={[{ t: 1, line: "A" }]} currentTime={0.2} />).container.querySelector("[data-slot=progress]")).toBeNull();
+  });
   test("secondary line renders inside the button and seeks", () => {
     const onSeek: number[] = [];
     const view = render(<LyricsList lines={[{ t: 4, line: "Hola", secondary: "Hello" }]} onSeek={t => onSeek.push(t)} />);

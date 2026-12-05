@@ -72,7 +72,7 @@ export function LyricsList({ lines, text, currentTime = 0, onSeek, labels = { la
       const before = lines[i - 1];
       const prevEnd = before ? (before.words?.length ? before.words[before.words.length - 1]!.end : before.t + 2) : 0;
       const countStart = t - COUNT_IN_S;
-      const showCount = !!before && t - prevEnd >= 2 && lead >= Math.max(prevEnd, countStart) && lead < t;
+      const showCount = t - prevEnd >= 2 && lead >= Math.max(prevEnd, countStart) && lead < t;
       const countValue = showCount ? ((lead - Math.max(prevEnd, countStart)) / (t - Math.max(prevEnd, countStart))) * 100 : 0;
       const wiping = i === activeIndex && !!words?.length;
       const active = i === activeIndex;
