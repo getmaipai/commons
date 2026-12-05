@@ -198,6 +198,8 @@ export interface PromptBarProps {
   allowEmpty?: boolean;
   /** Called with Make or Cmd/Ctrl+Enter, only while the prompt is not empty and the bar is not disabled. */
   onSubmit: () => void;
+  /** On a phone, a Make button that stays above the bottom navigation while the bar itself has scrolled out of view, so a long form under the bar can be submitted without scrolling back up. It mirrors the bar's own submit (label, disabled state) and presses it. Default off: Chat and every other host are unchanged. */
+  stickySubmit?: boolean;
   /** True while a request is out: Make stays off so one tap makes one job. */
   busy?: boolean;
   /** Set when the bar cannot be used right now (for example the engine is not ready); shown under the box instead of an error. */
@@ -303,7 +305,39 @@ function WriterRow({ writer, hasText }: { writer: PromptBarWriter; hasText: bool
 
 /** The prompt box of a make flow: a text box, chips that each choose one value, the Standard, Boost, Max segment and one Make button.
  * It holds no state of its own. Videos Create draws it through the `prompt_bar` schema node and the chat video card draws it directly. */
-export function PromptBar({ label, placeholder, value, onValueChange, maxLength, fields = [], chips = [], modeSelector, modes, mode: selectedMode, onModeChange, quality, references = [], tier, submitLabel = i18n._({ id: "ui.Make", message: "Make" }), allowEmpty = false, fieldSize = "default", submitDetailPlacement = "below", onSubmit, busy = false, disabledReason, leading, error, className, placement = "inline", changedCountChip, layout: barLayout = "block", chatDistribution, suggestions = [], submitDetail, optionsLabel = i18n._({ id: "ui.Options", message: "Options" }), foldLabel = i18n._({ id: "ui.More settings", message: "More settings" }), suggestedStyles = [], onDismissSuggestion, shape = "default", accent, status, reset, onReset, menu = [], shortcut, writer }: PromptBarProps) {
+/** The bar, plus (with `stickySubmit` on a phone) a fixed Make button while the bar is scrolled out of view. */
+export function PromptBar(props: PromptBarProps) {
+  const { stickySubmit = false, submitLabel = i18n._({ id: "ui.Make", message: "Make" }) } = props;
+  const phone = useIsPhoneLayout();
+  const box = useRef<HTMLDivElement | null>(null);
+  const [away, setAway] = useState(false);
+  const [disabled, setDisabled] = useState(true);
+  useEffect(() => {
+    const root = box.current;
+    if (!stickySubmit || !root) return;
+    const form = root.querySelector<HTMLElement>('form[data-slot="prompt-bar"]');
+    const mirror = () => setDisabled(root.querySelector<HTMLButtonElement>('form[data-slot="prompt-bar"] button[type="submit"]')?.disabled ?? true);
+    mirror();
+    const watch = typeof MutationObserver === "undefined" ? null : new MutationObserver(mirror);
+    watch?.observe(root, { subtree: true, attributes: true, attributeFilter: ["disabled"], childList: true });
+    const look = typeof IntersectionObserver === "undefined" || !form ? null : new IntersectionObserver(([entry]) => setAway(!!entry && !entry.isIntersecting), { threshold: 0 });
+    if (form) look?.observe(form);
+    return () => { watch?.disconnect(); look?.disconnect(); };
+  }, [stickySubmit]);
+  if (!stickySubmit) return <PromptBarCore {...props} />;
+  return (
+    <div ref={box} data-slot="prompt-bar-sticky-host" className="min-w-0">
+      <PromptBarCore {...props} />
+      {phone && away ? (
+        <div data-slot="prompt-bar-sticky-submit" className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--phone-nav-offset,0px)+5rem)] z-40 flex justify-center px-4">
+          <Button type="button" shape="pill" disabled={disabled} className="pointer-events-auto min-h-12 px-8 shadow-lg" onClick={() => box.current?.querySelector<HTMLFormElement>('form[data-slot="prompt-bar"]')?.requestSubmit()}>{submitLabel}</Button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function PromptBarCore({ label, placeholder, value, onValueChange, maxLength, fields = [], chips = [], modeSelector, modes, mode: selectedMode, onModeChange, quality, references = [], tier, submitLabel = i18n._({ id: "ui.Make", message: "Make" }), allowEmpty = false, fieldSize = "default", submitDetailPlacement = "below", onSubmit, busy = false, disabledReason, leading, error, className, placement = "inline", changedCountChip, layout: barLayout = "block", chatDistribution, suggestions = [], submitDetail, optionsLabel = i18n._({ id: "ui.Options", message: "Options" }), foldLabel = i18n._({ id: "ui.More settings", message: "More settings" }), suggestedStyles = [], onDismissSuggestion, shape = "default", accent, status, reset, onReset, menu = [], shortcut, writer }: PromptBarProps) {
   const layout = useSplitViewLayout();
   const phone = useIsPhoneLayout();
   const mode: Mode = (placement === "panel" || placement === "console" || barLayout === "panel") && layout ? (layout === "side" ? placement === "console" ? "console" : "panel" : "dock") : placement === "console" ? "console" : "inline";
