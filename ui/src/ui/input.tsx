@@ -30,6 +30,8 @@ function Input({ className, type, valid, leading, shape = "default", fill = "out
         "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
         "data-[valid=true]:border-[color:var(--hue-teal)] data-[valid=true]:ring-[color:var(--hue-teal)]/30 data-[valid=true]:aria-invalid:border-destructive",
         shape === "pill" && (leading ? "rounded-full pe-5 ps-11" : "rounded-full px-5"),
+        // The leading icon sits at start-4 and is 1rem wide: any shape needs room for it, not only the pill.
+        leading && shape !== "pill" && "ps-10",
         className
       )}
       {...props}

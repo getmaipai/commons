@@ -29,3 +29,10 @@ test("Input leading content sits inside a pill and adjusts its start padding", (
   expect(getByLabelText("Ask").className).toContain("ps-11");
   expect(getByLabelText("Ask").className).toContain("pe-5");
 });
+
+test("Input leading content leaves room for the icon in the default shape too, so it never overlaps the text", () => {
+  const { getByLabelText, rerender } = render(<Input aria-label="Search" leading={<svg data-testid="glass" />} />);
+  expect(getByLabelText("Search").className).toContain("ps-10");
+  rerender(<Input aria-label="Search" />);
+  expect(getByLabelText("Search").className).not.toContain("ps-10");
+});

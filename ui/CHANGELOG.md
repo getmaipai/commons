@@ -1,3 +1,7 @@
+## [ui-v0.5.920] - 2026-12-05
+
+- Input: a `leading` icon now gets its start padding in the default shape too (it was only the pill), so a search field no longer draws its icon over the first letters.
+
 ## [ui-v0.5.919] - 2026-12-05
 
 - MusicTrack: optional `errorActions` slot under the failure line for recovery buttons the host wires; `hint` now also shows on a finished card (it showed only while waiting).
