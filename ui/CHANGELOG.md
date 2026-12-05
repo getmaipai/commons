@@ -1,3 +1,7 @@
+## [ui-v0.5.924] - 2026-12-05
+
+- The shared mono text style (feed group headings such as Today, 3 clips, small code and counts) is 12 px, so no rendered text is under 12 px.
+
 ## [ui-v0.5.923] - 2026-12-05
 
 - No rendered text under 12 px in the shell: the sidebar group label, the rail labels and the profile badge count use 12 px.
