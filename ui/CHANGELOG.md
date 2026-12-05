@@ -1,3 +1,7 @@
+## [ui-v0.5.926] - 2026-12-05
+
+- TrackStudio: J, K and L work as transport keys (J back ten seconds, K play or pause, L forward ten seconds).
+
 ## [ui-v0.5.925] - 2026-12-05
 
 - Cover: a picture that fails to load falls back to the seeded cover (it showed a broken image). MediaCarousel: the native scrollbar is hidden. ShortcutSheet: its category row sets overflow-y-hidden (the scroll axis lint was failing).
