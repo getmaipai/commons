@@ -45,3 +45,20 @@ describe("family picks record", () => {
     expect(() => MediaCollection.parse(old)).not.toThrow();
   });
 });
+
+describe("MUSIC-LISTEN-06 entry ref", () => {
+  const base = read("media-collection.queue.example.json");
+  const entry = { added_at: "2026-12-05T10:00:00Z", position: 0 };
+  const withItems = (items: unknown[]) => ({ ...base, kind: "pins", items });
+  test("a pin entry may carry only a ref (kind and key text)", () => {
+    const parsed = MediaCollection.parse(withItems([{ ...entry, ref: { kind: "album", key: "Some Album|someone" } }]));
+    expect(parsed.items[0]?.ref).toEqual({ kind: "album", key: "Some Album|someone" });
+  });
+  test("an entry with a media_id and no ref still validates", () => {
+    expect(() => MediaCollection.parse(withItems([{ ...entry, media_id: "media-abc123" }]))).not.toThrow();
+  });
+  test("rejects an empty ref, and a missing key", () => {
+    expect(() => MediaCollection.parse(withItems([{ ...entry, ref: { kind: "album", key: "" } }]))).toThrow();
+    expect(() => MediaCollection.parse(withItems([{ ...entry, ref: { kind: "album" } }]))).toThrow();
+  });
+});

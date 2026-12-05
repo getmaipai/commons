@@ -35,6 +35,17 @@ export const MediaCollection = z
               "IMAGE-COLLECTIONS-01. A household file (a Library picture) the entry points to instead of a media item. Image collections use it; every entry has a media_id or a file_id.",
             )
             .optional(),
+          /**MUSIC-LISTEN-06. What a pin points at when it is not a media item or a file: an album, an artist or a saved search is text, so the entry carries its kind (album, artist, playlist, track, search) and key as-is. Optional; an entry has a media_id, a file_id or a ref.*/
+          ref: z
+            .object({
+              kind: z.string().regex(new RegExp("^[a-z][a-z_]{0,31}$")),
+              key: z.string().min(1).max(300),
+            })
+            .strict()
+            .describe(
+              "MUSIC-LISTEN-06. What a pin points at when it is not a media item or a file: an album, an artist or a saved search is text, so the entry carries its kind (album, artist, playlist, track, search) and key as-is. Optional; an entry has a media_id, a file_id or a ref.",
+            )
+            .optional(),
           added_at: z.string().datetime({ offset: true }),
           position: z.number().int().gte(0),
           votes: z
@@ -60,7 +71,7 @@ export const MediaCollection = z
             .default(null),
         })
         .strict()
-        .and(z.union([z.any(), z.any()])),
+        .and(z.union([z.any(), z.any(), z.any()])),
     ),
     /**MEDIA-PARITY-02. What a playlist holds. A record without it is a music playlist. IMAGE-COLLECTIONS-01: image is a named collection of Library pictures, its entries carrying file_id.*/
     media_kind: z

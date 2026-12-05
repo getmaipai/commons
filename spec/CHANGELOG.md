@@ -1,3 +1,7 @@
+## [spec-v0.1.547] - 2026-12-05
+
+- `schemas/media-collection.schema.json`: a collection entry may carry an optional `ref` (`kind`, `key`) instead of a `media_id` or `file_id`, so a pin can name an album, artist or saved search as plain text. Existing records remain valid.
+
 ## [spec-v0.1.546] - 2026-12-05
 
 - `settings/keys.json`: `music.lyric_references_online` (household switch, off by default; lyric style references for the song writer). Existing keys unchanged.

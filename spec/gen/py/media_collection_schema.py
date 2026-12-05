@@ -16,6 +16,18 @@ from pydantic import (
 )
 
 
+class Ref(BaseModel):
+    """
+    MUSIC-LISTEN-06. What a pin points at when it is not a media item or a file: an album, an artist or a saved search is text, so the entry carries its kind (album, artist, playlist, track, search) and key as-is. Optional; an entry has a media_id, a file_id or a ref.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    kind: constr(pattern=r'^[a-z][a-z_]{0,31}$')
+    key: constr(min_length=1, max_length=300)
+
+
 class Vote(RootModel[constr(pattern=r'^person-[a-z0-9]{6,}$')]):
     root: constr(pattern=r'^person-[a-z0-9]{6,}$')
 
@@ -28,6 +40,10 @@ class Items(BaseModel):
     file_id: constr(pattern=r'^file-[a-z0-9]{6,}$') | None = Field(
         None,
         description='IMAGE-COLLECTIONS-01. A household file (a Library picture) the entry points to instead of a media item. Image collections use it; every entry has a media_id or a file_id.',
+    )
+    ref: Ref | None = Field(
+        None,
+        description='MUSIC-LISTEN-06. What a pin points at when it is not a media item or a file: an album, an artist or a saved search is text, so the entry carries its kind (album, artist, playlist, track, search) and key as-is. Optional; an entry has a media_id, a file_id or a ref.',
     )
     added_at: AwareDatetime
     position: conint(ge=0)
@@ -46,6 +62,32 @@ class Items1(BaseModel):
     file_id: constr(pattern=r'^file-[a-z0-9]{6,}$') = Field(
         ...,
         description='IMAGE-COLLECTIONS-01. A household file (a Library picture) the entry points to instead of a media item. Image collections use it; every entry has a media_id or a file_id.',
+    )
+    ref: Ref | None = Field(
+        None,
+        description='MUSIC-LISTEN-06. What a pin points at when it is not a media item or a file: an album, an artist or a saved search is text, so the entry carries its kind (album, artist, playlist, track, search) and key as-is. Optional; an entry has a media_id, a file_id or a ref.',
+    )
+    added_at: AwareDatetime
+    position: conint(ge=0)
+    votes: list[constr(pattern=r'^person-[a-z0-9]{6,}$')] = []
+    added_by: constr(pattern=r'^person-[a-z0-9]{6,}$') | None = None
+    status: Literal['want', 'watching', 'completed'] | None = Field(
+        None, description='Watchlist only.'
+    )
+
+
+class Items2(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    media_id: constr(pattern=r'^media-[a-z0-9]{6,}$') | None = None
+    file_id: constr(pattern=r'^file-[a-z0-9]{6,}$') | None = Field(
+        None,
+        description='IMAGE-COLLECTIONS-01. A household file (a Library picture) the entry points to instead of a media item. Image collections use it; every entry has a media_id or a file_id.',
+    )
+    ref: Ref = Field(
+        ...,
+        description='MUSIC-LISTEN-06. What a pin points at when it is not a media item or a file: an album, an artist or a saved search is text, so the entry carries its kind (album, artist, playlist, track, search) and key as-is. Optional; an entry has a media_id, a file_id or a ref.',
     )
     added_at: AwareDatetime
     position: conint(ge=0)
@@ -118,7 +160,7 @@ class MediaCollection(BaseModel):
         'family_picks',
     ]
     title: constr(min_length=1)
-    items: list[Items | Items1]
+    items: list[Items | Items1 | Items2]
     media_kind: Literal['music', 'video', 'image'] = Field(
         'music',
         description='MEDIA-PARITY-02. What a playlist holds. A record without it is a music playlist. IMAGE-COLLECTIONS-01: image is a named collection of Library pictures, its entries carrying file_id.',
