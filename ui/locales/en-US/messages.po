@@ -813,7 +813,7 @@ msgid "ui.{value} percent, {time} so far"
 msgstr "{value} percent, {time} so far"
 
 #. js-lingui-explicit-id
-#: src/ui/media-tiles.tsx:57
+#: src/ui/media-tiles.tsx:59
 msgid "ui.{verb} {title}"
 msgstr "{verb} {title}"
 
@@ -3453,7 +3453,7 @@ msgid "ui.Earlier"
 msgstr "Earlier"
 
 #. js-lingui-explicit-id
-#: src/ui/media-tiles.tsx:79
+#: src/ui/media-tiles.tsx:81
 msgid "ui.Earlier in {label}"
 msgstr "Earlier in {label}"
 
@@ -4917,7 +4917,7 @@ msgid "ui.Last used {date}"
 msgstr "Last used {date}"
 
 #. js-lingui-explicit-id
-#: src/ui/media-tiles.tsx:80
+#: src/ui/media-tiles.tsx:82
 msgid "ui.Later in {label}"
 msgstr "Later in {label}"
 
@@ -6844,7 +6844,7 @@ msgstr "Only the Stack's record is removed. The server itself is not touched."
 #: src/elements/activity-popover.tsx:100
 #: src/elements/cover-tile.tsx:22
 #: src/elements/media-viewer.tsx:125
-#: src/ui/media-tiles.tsx:53
+#: src/ui/media-tiles.tsx:55
 msgid "ui.Open"
 msgstr "Open"
 
@@ -10890,8 +10890,8 @@ msgstr "Tracks"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio.tsx:590
-msgid "ui.Tracks. Left and right arrows move the playhead. Space plays."
-msgstr "Tracks. Left and right arrows move the playhead. Space plays."
+msgid "ui.Tracks. Left and right arrows move the playhead. J and L seek ten seconds; K and Space play."
+msgstr "Tracks. Left and right arrows move the playhead. J and L seek ten seconds; K and Space play."
 
 #. js-lingui-explicit-id
 #: src/elements/KitGalleryShowcase.tsx:102
