@@ -3128,9 +3128,11 @@ html[data-ease-contrast="more"] [data-surface="studio"] {
 /* The PRO look draws a section title bare: no brand rule beside it. */
 html[data-pro-look] [data-slot="section-heading"] { border-left-width: 0; padding-left: 0; }
 
-/* PRO-LOOK-PHONE-2: the phone bar's height as one variable (0 where no bar is drawn, safe area included), so a part that sits above the bar reads it instead of repeating the numbers. */
+/* PRO-LOOK-PHONE-2: the phone nav's height plus its bottom gap as one variable (0 where no bar is drawn, safe area included), so a part that sits above it reads the occupied space instead of repeating the numbers. */
 :root { --phone-nav-offset: 0px; }
-html:has([data-slot="phone-nav"]) { --phone-nav-offset: calc(var(--phone-nav-height, 49px) + env(safe-area-inset-bottom, 0px) + 8px); }
+html:has([data-slot="phone-nav"]) { --phone-nav-offset: calc(49px + env(safe-area-inset-bottom, 0px) + 8px); }
+html:has([data-slot="phone-nav"][data-floating][data-inset="pro"]) { --phone-nav-offset: calc(68px + 1.5rem + env(safe-area-inset-bottom, 0px) + 8px); }
+html:has([data-slot="phone-nav"][data-floating]:not([data-inset="pro"])) { --phone-nav-offset: calc(5rem + 0.75rem + env(safe-area-inset-bottom, 0px) + 8px); }
 @media (min-width: 640px) { html:has([data-slot="phone-nav"]) { --phone-nav-offset: 0px; } }
 html[data-pro-look] [data-slot="global-mini-player"] { bottom: var(--phone-nav-offset); }
 /* IMMERSIVE-01: the phone Now Playing screen (the audio Player marks <html data-immersive-player> while it is up) is the whole screen: the app header and

@@ -102,6 +102,7 @@ export function PhoneNav({
       <nav
         data-slot="phone-nav"
         data-floating={floating ? "" : undefined}
+        data-inset={floating ? inset : undefined}
         data-glass={surface === "glass" ? "" : undefined}
         aria-label={label}
         style={floating ? { "--phone-nav-height": inset === "pro" ? "68px" : "5rem" } as CSSProperties : undefined}

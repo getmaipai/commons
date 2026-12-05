@@ -1,3 +1,7 @@
+## [ui-v0.5.914] - 2026-12-05
+
+- PhoneNav: --phone-nav-offset now includes the floating bar's own bottom gap and height, so the global mini player, ActionBar and PromptBar sit above it instead of 35 px into it.
+
 ## [ui-v0.5.913] - 2026-12-05
 
 - FileGrid: optional `tileContextMenu` renders each tile inside the kit ContextMenu (pointer, long-press, context-menu key); absent keeps the old callback. ActivityPopover: optional `footerHref` and `footerLabel` footer link, also when idle. Sidebar status line uses 12px text.
