@@ -1,3 +1,7 @@
+## [ui-v0.5.923] - 2026-12-05
+
+- No rendered text under 12 px in the shell: the sidebar group label, the rail labels and the profile badge count use 12 px.
+
 ## [ui-v0.5.922] - 2026-12-05
 
 - PromptBar console: below lg the console renders through a portal into the page body, fixed above the phone nav with safe-area padding, so no page container can float it mid-screen.

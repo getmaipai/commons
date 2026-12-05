@@ -384,8 +384,8 @@ body.style-neutral .text-hero em {
  * this ran at `far`/light. The default already carries its own
  * light/dark derivation; this rule only ever needed the size. */
 [data-slot="sidebar-group-label"] {
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  letter-spacing: 0.06em;
 }
 
 /* The settings column's group labels are ChatGPT's plain 14 px, not the
