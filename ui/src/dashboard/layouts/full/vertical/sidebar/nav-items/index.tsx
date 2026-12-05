@@ -16,7 +16,7 @@ interface NavItemProps {
 }
 
 export function navItemTooltip(name: string, statusTitle?: string) {
-  return <span className="flex flex-col"><span>{name}</span>{statusTitle ? <span className="text-[10px] opacity-75">{statusTitle}</span> : null}</span>;
+  return <span className="flex flex-col"><span>{name}</span>{statusTitle ? <span className="text-xs opacity-75">{statusTitle}</span> : null}</span>;
 }
 
 export default function NavItem({

@@ -1,3 +1,7 @@
+## [ui-v0.5.913] - 2026-12-05
+
+- FileGrid: optional `tileContextMenu` renders each tile inside the kit ContextMenu (pointer, long-press, context-menu key); absent keeps the old callback. ActivityPopover: optional `footerHref` and `footerLabel` footer link, also when idle. Sidebar status line uses 12px text.
+
 ## [ui-v0.5.912] - 2026-12-04
 
 - Billboard: optional `fit` ("poster" shows the poster over a blurred copy), `dots` placement and `loading` skeleton. MediaShelf: optional `loading` skeleton and `title_position`. All default to the previous look.
