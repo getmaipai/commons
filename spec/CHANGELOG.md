@@ -1,3 +1,7 @@
+## [spec-v0.1.546] - 2026-12-05
+
+- `settings/keys.json`: `music.lyric_references_online` (household switch, off by default; lyric style references for the song writer). Existing keys unchanged.
+
 ## [spec-v0.1.545] - 2026-12-05
 
 - `ui/schema.json`: `prompt_bar.confirm` (rules, title, body, start and cancel labels). Existing pages remain valid.
