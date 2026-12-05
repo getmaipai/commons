@@ -1,3 +1,7 @@
+## [spec-v0.1.543] - 2026-12-05
+
+- `ui/schema.json`: `image_editor` accepts optional `default_tool` and `comment_examples`. Existing pages remain valid.
+
 ## [spec-v0.1.542] - 2026-12-04
 
 - `ui/schema.json`: billboard and media_shelf nodes accept optional `fit`, `dots`, `loading` and `title_position`. Existing pages remain valid.

@@ -1,3 +1,7 @@
+## [ui-v0.5.916] - 2026-12-05
+
+- ImageEditor: optional `defaultTool` / `default_tool` opens a tool on load, `commentExamples` / `comment_examples` draws example chips in the comment box, the send button reads Make and the preview reads Keep, Try again, Undo; full-width on phones. Header search: optional `actions` and `onAction`, an Actions tab and greyed-out disabled actions with their reason.
+
 ## [ui-v0.5.915] - 2026-12-05
 
 - PromptBar: below 640 px the chips sit in their own snapped, horizontally scrollable row under the prompt and the send button stays on the prompt row. ActivityPopover: solid surface so text over page content stays readable.
