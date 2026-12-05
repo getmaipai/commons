@@ -1,3 +1,7 @@
+## [ui-v0.5.929] - 2026-12-05
+
+- StudioNodeView: the editor Shortcuts button fires the window event `maipai:open-shortcuts`, so a package page can open the host shortcut sheet.
+
 ## [ui-v0.5.928] - 2026-12-05
 
 - Button: the `icon` size keeps its painted box at 44 px or more (`min-h-[44px] min-w-[44px]`); under the phone density multiplier (0.9) `size-12` was 43.2 px.
