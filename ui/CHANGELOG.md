@@ -1,3 +1,7 @@
+## [ui-v0.5.946] - 2026-12-06
+
+- Equalizer: `bandsHz` is optional and defaults to the new export `EQ_ISO_BANDS_HZ` (31 Hz to 16 kHz, ten bands); optional `preampDb` and `onPreampChange` add a horizontal preamp slider (same range as the bands, shown only when `onPreampChange` is given). Additive: every existing call renders as before. The studio and Home's player render this one Equalizer.
+
 ## [ui-v0.5.945] - 2026-12-05
 
 - MediaShelf heading: the default and the `section` styles both use the section type token (`text-section font-semibold`), the same heading as the All apps and Settings pages (was 18 px bold).

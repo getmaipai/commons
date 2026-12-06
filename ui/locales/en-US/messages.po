@@ -3659,17 +3659,17 @@ msgid "ui.EQ"
 msgstr "EQ"
 
 #. js-lingui-explicit-id
-#: src/elements/equalizer.tsx:125
+#: src/elements/equalizer.tsx:141
 msgid "ui.EQ {band}, gain in decibels"
 msgstr "EQ {band}, gain in decibels"
 
 #. js-lingui-explicit-id
-#: src/elements/equalizer.tsx:112
+#: src/elements/equalizer.tsx:128
 msgid "ui.Equalizer"
 msgstr "Equalizer"
 
 #. js-lingui-explicit-id
-#: src/elements/equalizer.tsx:103
+#: src/elements/equalizer.tsx:119
 msgid "ui.Equalizer response curve"
 msgstr "Equalizer response curve"
 
@@ -6778,8 +6778,8 @@ msgstr "on"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:217
-#: src/elements/equalizer.tsx:94
-#: src/elements/equalizer.tsx:95
+#: src/elements/equalizer.tsx:101
+#: src/elements/equalizer.tsx:102
 #: src/elements/fan-tile.tsx:26
 #: src/elements/light-tile.tsx:17
 #: src/elements/switch-tile.tsx:6
@@ -7547,6 +7547,16 @@ msgstr "Point or box"
 #: src/elements/weather-forecast-page.tsx:244
 msgid "ui.Poor"
 msgstr "Poor"
+
+#. js-lingui-explicit-id
+#: src/elements/equalizer.tsx:109
+msgid "ui.Preamp"
+msgstr "Preamp"
+
+#. js-lingui-explicit-id
+#: src/elements/equalizer.tsx:111
+msgid "ui.Preamp, gain in decibels"
+msgstr "Preamp, gain in decibels"
 
 #. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:108

@@ -1,5 +1,5 @@
 // The equalizer element (kit K3): one gain slider per named band, an optional response curve, an On switch and a slot for a preset
-// menu. Controlled: the host owns the gains. Extracted from TrackStudio's EqPanel so the studio and Home's player share one control.
+// menu, plus an optional preamp slider. Controlled: the host owns the gains. The one equalizer definition: the studio and Home's player share it.
 import type { ReactNode } from "react";
 import { cn } from "@/kit/utils";
 import { i18n, kitLocaleTag } from "@/kit/i18n";
@@ -8,8 +8,8 @@ import { Switch } from "@/kit/ui/switch";
 import { eyebrow } from "./surfaces";
 
 export interface EqualizerProps {
-  /** Centre frequency of each band, in Hz, low to high. */
-  bandsHz: readonly number[];
+  /** Centre frequency of each band, in Hz, low to high (default `EQ_ISO_BANDS_HZ`, ten bands). */
+  bandsHz?: readonly number[];
   /** Gain in dB for each band, in the order of `bandsHz`. */
   gains: readonly number[];
   /** Reports the whole gains array after one band moves. */
@@ -23,6 +23,10 @@ export interface EqualizerProps {
   enabled?: boolean;
   /** Passing this shows the On switch. */
   onEnabledChange?(b: boolean): void;
+  /** Preamp gain in dB, same range as the bands (default 0). Shown only with `onPreampChange`. */
+  preampDb?: number;
+  /** Passing this shows a horizontal preamp slider above the bands. */
+  onPreampChange?(db: number): void;
   /** Slot for a preset menu, shown beside the On switch. */
   presets?: ReactNode;
   /** Draw the response curve above the bands (default true). */
@@ -32,6 +36,9 @@ export interface EqualizerProps {
   /** Accessible name of the band group (default "Equalizer"). */
   label?: string;
 }
+
+/** The ten octave bands, 31 Hz to 16 kHz: the default `bandsHz`. */
+export const EQ_ISO_BANDS_HZ: readonly number[] = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 
 const STEP_DB = 0.5;
 /** Narrowest a band column gets, so "+12 dB" never has to wrap; a narrower host scrolls sideways instead. */
@@ -75,7 +82,7 @@ export function eqCurvePath(gains: readonly number[], min = -12, max = 12): stri
   return pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)}`).join(" ");
 }
 
-export function Equalizer({ bandsHz, gains, onChange, min = -12, max = 12, orientation = "vertical", enabled = true, onEnabledChange, presets, showCurve = true, disabledReason, label }: EqualizerProps) {
+export function Equalizer({ bandsHz = EQ_ISO_BANDS_HZ, gains, onChange, min = -12, max = 12, orientation = "vertical", enabled = true, onEnabledChange, preampDb = 0, onPreampChange, presets, showCurve = true, disabledReason, label }: EqualizerProps) {
   const off = !enabled || !!disabledReason;
   const vertical = orientation === "vertical";
   const setBand = (i: number, v: number) => {
@@ -95,6 +102,15 @@ export function Equalizer({ bandsHz, gains, onChange, min = -12, max = 12, orien
               <span aria-hidden="true">{i18n._({ id: "ui.On", message: "On" })}</span>
             </label>
           ) : null}
+        </div>
+      ) : null}
+      {onPreampChange ? (
+        <div className="flex min-h-12 min-w-0 items-center gap-3" data-slot="equalizer-preamp">
+          <span className={cn(eyebrow, "w-16 shrink-0 text-[10px] whitespace-nowrap")}>{i18n._({ id: "ui.Preamp", message: "Preamp" })}</span>
+          <div className="min-w-0 flex-1">
+            <Slider orientation="horizontal" min={min} max={max} step={STEP_DB} value={[preampDb]} disabled={off} aria-label={i18n._({ id: "ui.Preamp, gain in decibels", message: "Preamp, gain in decibels" })} onValueChange={([v]) => onPreampChange(v ?? 0)} />
+          </div>
+          <span className="w-16 shrink-0 text-right text-xs whitespace-nowrap tabular-nums" data-eq-preamp-value="">{eqDbText(preampDb)}</span>
         </div>
       ) : null}
       <div className={cn("min-w-0", vertical && "overflow-x-auto")}>

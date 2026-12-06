@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, mock, test } from "bun:test";
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
-import { Equalizer } from "./equalizer";
+import { Equalizer, EQ_ISO_BANDS_HZ } from "./equalizer";
 
 afterEach(cleanup);
 
@@ -77,5 +77,38 @@ describe("Equalizer", () => {
   test("horizontal orientation lays the sliders flat", () => {
     const v = render(<Equalizer bandsHz={BANDS} gains={flat} onChange={() => {}} orientation="horizontal" />);
     for (const s of v.getAllByRole("slider")) expect(s.getAttribute("aria-orientation")).toBe("horizontal");
+  });
+
+  test("EQ_ISO_BANDS_HZ is the ten octave bands and is the default", () => {
+    expect([...EQ_ISO_BANDS_HZ]).toEqual([31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]);
+    const v = render(<Equalizer gains={new Array(10).fill(0)} onChange={() => {}} />);
+    expect(v.getAllByRole("slider").length).toBe(10);
+    expect(v.getByRole("slider", { name: "EQ 16 kHz, gain in decibels" })).toBeTruthy();
+  });
+
+  test("no preamp slider unless onPreampChange is given", () => {
+    const v = render(<Equalizer bandsHz={BANDS} gains={flat} onChange={() => {}} preampDb={3} />);
+    expect(v.queryByRole("slider", { name: "Preamp, gain in decibels" })).toBeNull();
+    expect(v.getAllByRole("slider").length).toBe(6);
+  });
+
+  test("the preamp slider is horizontal, spans -12 to 12 dB, reads out and reports a move", () => {
+    const onPreampChange = mock((_db: number) => undefined);
+    const v = render(<Equalizer bandsHz={BANDS} gains={flat} onChange={() => {}} preampDb={-3} onPreampChange={onPreampChange} />);
+    const s = v.getByRole("slider", { name: "Preamp, gain in decibels" });
+    expect(s.getAttribute("aria-orientation")).toBe("horizontal");
+    expect(s.getAttribute("aria-valuemin")).toBe("-12");
+    expect(s.getAttribute("aria-valuemax")).toBe("12");
+    expect(s.getAttribute("aria-valuenow")).toBe("-3");
+    expect(v.container.querySelector("[data-eq-preamp-value]")!.textContent).toBe("-3 dB");
+    fireEvent.keyDown(s, { key: "ArrowRight" });
+    expect(onPreampChange).toHaveBeenCalledWith(-2.5);
+  });
+
+  test("the preamp defaults to 0 dB and is disabled with the bands", () => {
+    const v = render(<Equalizer bandsHz={BANDS} gains={flat} onChange={() => {}} onPreampChange={() => {}} enabled={false} />);
+    const s = v.getByRole("slider", { name: "Preamp, gain in decibels" });
+    expect(s.getAttribute("aria-valuenow")).toBe("0");
+    expect(s.hasAttribute("data-disabled")).toBe(true);
   });
 });
