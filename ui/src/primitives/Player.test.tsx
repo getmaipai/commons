@@ -467,6 +467,69 @@ describe("Player", () => {
     expect(view.queryByRole("button", { name: "Close player: Lanterns" })).toBeNull();
   });
 
+  describe("mini dock loading state", () => {
+    const loadingBar = (extra: Record<string, unknown> = {}) => render(
+      <Player kind="audio" layout="mini" placement="dock" loading title="Pancakes" subtitle="Sage" poster="/art.png"
+        onExpand={() => {}} onPrevious={() => {}} onNext={() => {}} actionsSlot={<span data-testid="slot">like</span>} {...extra} />,
+    );
+
+    test("draws the same bar with the song's art, title and artist, and no audio source", () => {
+      const view = loadingBar();
+      const bar = view.container.querySelector('[data-slot="player"][data-layout="mini"][data-placement="dock"]')!;
+      expect(bar.getAttribute("data-loading")).toBe("true");
+      expect(bar.getAttribute("aria-busy")).toBe("true");
+      expect(bar.textContent).toContain("Pancakes");
+      expect(bar.textContent).toContain("Sage");
+      expect(bar.querySelector("img")?.getAttribute("src")).toBe("/art.png");
+      expect(view.getByTestId("slot")).toBeTruthy();
+      expect(view.container.querySelector("audio")?.hasAttribute("src")).toBe(false);
+    });
+
+    test("disables the transport and the expand button, so a press does nothing", () => {
+      const onExpand = mock(() => {});
+      const onNext = mock(() => {});
+      const view = loadingBar({ onExpand, onNext });
+      for (const name of ["Previous", "Next", "Open the player: Pancakes"]) expect((view.getByRole("button", { name }) as HTMLButtonElement).disabled).toBe(true);
+      fireEvent.click(view.getByRole("button", { name: "Next" }));
+      fireEvent.click(view.getByRole("button", { name: "Open the player: Pancakes" }));
+      expect(onNext).not.toHaveBeenCalled();
+      expect(onExpand).not.toHaveBeenCalled();
+      const play = view.container.querySelector('[data-slot="player-play"]')!;
+      expect(play.hasAttribute("disabled")).toBe(true);
+    });
+
+    test("shows an indeterminate progress line that sweeps, and stays still under reduced motion", () => {
+      const animate = mock(() => ({ cancel: () => {} }));
+      const original = HTMLElement.prototype.animate;
+      const originalMatch = window.matchMedia;
+      HTMLElement.prototype.animate = animate as never;
+      try {
+        const view = loadingBar();
+        expect(view.container.querySelector('[data-slot="player-hairline"]')).toBeNull();
+        const line = view.getByRole("progressbar", { name: "Loading" });
+        expect(line.hasAttribute("aria-valuenow")).toBe(false);
+        expect(animate).toHaveBeenCalledTimes(1);
+        expect(String(line.querySelector('[data-slot="player-loading-bar"]')!.className)).toContain("motion-reduce:w-full");
+        view.unmount();
+        animate.mockClear();
+        window.matchMedia = ((query: string) => ({ matches: query.includes("reduce"), media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as never;
+        const still = loadingBar();
+        expect(still.getByRole("progressbar", { name: "Loading" })).toBeTruthy();
+        expect(animate).not.toHaveBeenCalled();
+      } finally {
+        HTMLElement.prototype.animate = original;
+        window.matchMedia = originalMatch;
+      }
+    });
+
+    test("a bar that is not loading keeps its hairline and live controls", () => {
+      const view = render(<Player src="/a" kind="audio" layout="mini" title="Song" onNext={() => {}} />);
+      expect(view.container.querySelector('[data-slot="player-hairline"]')).not.toBeNull();
+      expect(view.queryByRole("progressbar")).toBeNull();
+      expect((view.getByRole("button", { name: "Next" }) as HTMLButtonElement).disabled).toBe(false);
+    });
+  });
+
   describe("MUSIC-KIT-01 props", () => {
     const touch = (el: Element, type: "pointerdown" | "pointerup", y: number, pointerType = "touch") => {
       const event = new Event(type, { bubbles: true }) as Event & Record<string, unknown>;

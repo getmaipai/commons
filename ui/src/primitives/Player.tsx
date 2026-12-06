@@ -151,6 +151,7 @@ export interface PlayerCopy {
   close: string;
   previous: string;
   next: string;
+  loading: string;
   resumedFrom: (time: string) => string;
   startOver: string;
   skipIntro: string;
@@ -188,6 +189,7 @@ export const defaultPlayerCopy = (): PlayerCopy => ({
   close: i18n._({ id: "ui.Close player", message: "Close player" }),
   previous: i18n._({ id: "ui.Previous", message: "Previous" }),
   next: i18n._({ id: "ui.Next", message: "Next" }),
+  loading: i18n._({ id: "ui.Loading", message: "Loading" }),
   resumedFrom: (time) => i18n._({ id: "ui.Resuming from {time}", message: "Resuming from {time}", values: { time } }),
   startOver: i18n._({ id: "ui.Start over", message: "Start over" }),
   skipIntro: i18n._({ id: "ui.Skip intro", message: "Skip intro" }),
@@ -210,8 +212,8 @@ export const defaultPlayerCopy = (): PlayerCopy => ({
 export type PlayerLayout = "video" | "audio" | "mini";
 
 export interface PlayerProps {
-  /** The media address (a hub file route). */
-  src: string;
+  /** The media address (a hub file route). Left out only while `loading`, before the address is known. */
+  src?: string;
   /** The element that plays it. Kept across layout changes, so docking to `mini` never restarts playback. */
   kind?: "video" | "audio";
   /** `video`: the picture with controls over it. `audio`: art, title and controls (Now playing). `mini`: the docked bar. */
@@ -319,6 +321,11 @@ export interface PlayerProps {
   /** MEDIA-POLISH-01: `dock` pins the mini layout to the bottom of the scrolling area it sits in, over the page with a
    * top border and a blurred card fill (the docked mini bar). Default `inline`. */
   placement?: "inline" | "dock";
+  /** The `mini` layout while the song or episode is still on its way: the same bar with its art, title and subtitle, but the
+   * transport and the expand button are disabled (the host's `actionsSlot` controls are the host's to disable) and the
+   * hairline becomes an indeterminate progress line that is still under reduced motion. `src` may be left out. Other layouts
+   * ignore it. Default off. */
+  loading?: boolean;
   /** MUSIC-KIT-01: in the `mini` layout, dragging up on the bar (touch or pen) calls `onExpand`, like tapping it. The
    * bar keeps its horizontal scroll; the swipe never fires a tap. Default off. */
   swipeUpToExpand?: boolean;
@@ -522,6 +529,7 @@ export function Player(props: PlayerProps) {
     mediaRef,
     media: external = null,
     placement = "inline",
+    loading: loadingProp = false,
     swipeUpToExpand = false,
     spectrum,
     ambient = true,
@@ -556,6 +564,17 @@ export function Player(props: PlayerProps) {
     skipMap,
   } = props;
   const copy = { ...defaultPlayerCopy(), ...props.copy };
+  const loading = loadingProp && layout === "mini";
+  // The loading line's sweep: a Web Animation on the bar, never started under reduced motion (the bar then stays still and full width).
+  const loadingBar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = loadingBar.current;
+    if (!loading || !node || typeof node.animate !== "function" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const sweep = node.animate([{ transform: "translateX(-100%)" }, { transform: "translateX(300%)" }], { duration: 1400, iterations: Infinity, easing: "ease-in-out" });
+    // Cancelling rejects `finished`; nobody waits on it.
+    sweep.finished?.catch(() => {});
+    return () => sweep.cancel();
+  }, [loading]);
   const liveProp = props.live === true;
   const chapters = useMemo(() => normalizeChapters(props.chapters), [props.chapters]);
 
@@ -1134,7 +1153,7 @@ export function Player(props: PlayerProps) {
     }
     // Under the audio and mini layouts a video plays without its picture (the bar shows the art instead).
     el.style.display = layout === "video" || el instanceof HTMLAudioElement ? "" : "none";
-    if (!type && el.getAttribute("src") !== src) el.setAttribute("src", src);
+    if (!type && src && el.getAttribute("src") !== src) el.setAttribute("src", src);
     controller.insertBefore(el, controller.firstChild);
     attachMedia(el);
     // An element that already played (back from the mini bar) carries on where it is; a fresh one resumes as usual.
@@ -1293,6 +1312,7 @@ export function Player(props: PlayerProps) {
     <MediaPlayButton
       data-slot="player-play"
       aria-label={playing ? copy.pause : copy.play}
+      disabled={loading || undefined}
       style={big ? (layout === "video" ? BIG_PLAY : BIG_PLAY_PAGE) : undefined}
       // Tailwind's preflight resets every element's padding, Media Chrome's :host padding included, so the
       // kit sets it here (Kibo UI's video player does the same).
@@ -1554,7 +1574,7 @@ export function Player(props: PlayerProps) {
   const transport = (big: boolean) => (
     <div className="flex items-center gap-1" data-slot="player-transport">
       {onPrevious ? (
-        <Button variant="ghost" size="icon" aria-label={copy.previous} onClick={onPrevious}>
+        <Button variant="ghost" size="icon" aria-label={copy.previous} disabled={loading} onClick={onPrevious}>
           <Icon name="skip-back" />
         </Button>
       ) : null}
@@ -1570,7 +1590,7 @@ export function Player(props: PlayerProps) {
         </MediaSeekForwardButton>
       ) : null}
       {onNext ? (
-        <Button variant="ghost" size="icon" aria-label={copy.next} onClick={() => onNext(upNext?.id)}>
+        <Button variant="ghost" size="icon" aria-label={copy.next} disabled={loading} onClick={() => onNext(upNext?.id)}>
           <Icon name="skip-forward" />
         </Button>
       ) : null}
@@ -1603,8 +1623,10 @@ export function Player(props: PlayerProps) {
         data-placement={placement}
         data-swipe-up={upOn ? "true" : undefined}
         data-swipe-skip={skipOn ? "true" : undefined}
-        onKeyDown={onKeyDown}
-        {...swipeHandlers}
+        data-loading={loading ? "true" : undefined}
+        aria-busy={loading || undefined}
+        onKeyDown={loading ? undefined : onKeyDown}
+        {...(loading ? {} : swipeHandlers)}
         className={cn(
           "relative w-full bg-card text-card-foreground",
           upOn && !skipOn && "touch-pan-x",
@@ -1613,7 +1635,11 @@ export function Player(props: PlayerProps) {
           placement === "dock" && "sticky bottom-0 z-30 border-t border-border bg-[color-mix(in_srgb,var(--card)_94%,transparent)] backdrop-blur-md",
         )}
       >
-        {live ? null : (
+        {loading ? (
+          <div role="progressbar" aria-label={copy.loading} data-slot="player-loading" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-0.5 overflow-hidden bg-border">
+            <div ref={loadingBar} data-slot="player-loading-bar" className="h-full w-1/3 bg-[var(--progress-accent)] motion-reduce:w-full motion-reduce:opacity-40" />
+          </div>
+        ) : live ? null : (
           <div aria-hidden data-slot="player-hairline" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px bg-border">
             <div className="h-full bg-[var(--progress-accent)]" style={{ width: `${progressPct}%` }} />
           </div>
@@ -1628,6 +1654,7 @@ export function Player(props: PlayerProps) {
                 variant="ghost"
                 align="start"
                 height="auto"
+                disabled={loading}
                 onClick={onExpand}
                 aria-label={`${copy.expand}: ${title}`}
                 className="min-w-0 flex-1 gap-3 px-1"
@@ -1746,7 +1773,7 @@ export function Player(props: PlayerProps) {
               ) : null}
               {actionsSlot}
               {onQueue || queueSlotOn ? <Button type="button" variant={queueSlotOn && queueOpen ? "secondary" : "ghost"} size="icon" className={tool} aria-label={copy.upNext} aria-pressed={queueSlotOn ? queueOpen : undefined} data-slot="player-queue" onClick={() => { if (queueSlotOn) setQueueOpen((value) => !value); onQueue?.(); }}><Icon name="list-music" /></Button> : null}
-              {lyrics || lyricsSlotOn ? <Button type="button" variant={lyricsOpen ? "secondary" : "ghost"} size="icon" className={tool} aria-label={lyricsLabel} aria-pressed={lyricsOpen} onClick={() => { if (!lyricsOpen && !lyricsSlotOn && !lyrics?.text && !lyrics?.lines?.length && requestedLyricsFor.current !== src) { requestedLyricsFor.current = src; onLyricsOpen?.(); } setTranscriptOpen(false); setLyricsOpen(value => !value); }}><Icon name="mic-vocal" /></Button> : null}
+              {lyrics || lyricsSlotOn ? <Button type="button" variant={lyricsOpen ? "secondary" : "ghost"} size="icon" className={tool} aria-label={lyricsLabel} aria-pressed={lyricsOpen} onClick={() => { if (!lyricsOpen && !lyricsSlotOn && !lyrics?.text && !lyrics?.lines?.length && requestedLyricsFor.current !== (src ?? null)) { requestedLyricsFor.current = src ?? null; onLyricsOpen?.(); } setTranscriptOpen(false); setLyricsOpen(value => !value); }}><Icon name="mic-vocal" /></Button> : null}
               {transcript?.length ? <Button type="button" variant={transcriptOpen ? "secondary" : "ghost"} size="icon" className={tool} aria-label={transcriptLabel} aria-pressed={transcriptOpen} data-slot="player-transcript-toggle" onClick={() => { setLyricsOpen(false); setTranscriptOpen((value) => !value); }}><Icon name="scroll-text" /></Button> : null}
               {sleepControl}
               {onShare ? <Button type="button" variant="ghost" size="icon" className={tool} aria-label={copy.share} data-slot="player-share" onClick={onShare}><Icon name="share" /></Button> : null}
