@@ -1,3 +1,7 @@
+## [spec-v0.1.549] - 2026-12-06
+
+- `settings/keys.json`: `chat.search_assist` default changes from `shadow` to `rescue` (same options); help text updated. A household that set a value keeps it.
+
 ## [spec-v0.1.548] - 2026-12-05
 
 - `voice/speech-sounds.json`: the master list of speech sounds (fillers, interjections and the six nonverbal tags), each with id, kind, text, where, the situation it answers and a reviewed floor mark. `voice/ts/speechSounds.ts` reads it.
