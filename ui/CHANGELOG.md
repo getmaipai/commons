@@ -1,3 +1,7 @@
+## [ui-v0.5.947] - 2026-12-06
+
+- Player: the `mini` layout takes an additive `loading` prop (use it with `placement="dock"`). It draws the same bar with the art, title and subtitle, disables the play, previous, next and expand controls, and swaps the hairline for an indeterminate progress line (`role="progressbar"`, labeled by `copy.loading`) that sweeps across the bottom edge and stays still and full width under `prefers-reduced-motion`. `src` is now optional so a host can draw the bar before it has an address; the host's own `actionsSlot` controls are the host's to disable. New copy key `loading` (reuses the existing "Loading" string).
+
 ## [ui-v0.5.946] - 2026-12-06
 
 - Equalizer: `bandsHz` is optional and defaults to the new export `EQ_ISO_BANDS_HZ` (31 Hz to 16 kHz, ten bands); optional `preampDb` and `onPreampChange` add a horizontal preamp slider (same range as the bands, shown only when `onPreampChange` is given). Additive: every existing call renders as before. The studio and Home's player render this one Equalizer.
