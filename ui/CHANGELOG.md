@@ -1,3 +1,7 @@
+## [ui-v0.5.948] - 2026-12-06
+
+- Player `loading` (mini): the title block is drawn plain, not as the expand button, so the art and title keep full strength like the playing bar; the close control is disabled too, and the disabled play button is dimmed (`aria-disabled`, `opacity-50`) like the other disabled controls.
+
 ## [ui-v0.5.947] - 2026-12-06
 
 - Player: the `mini` layout takes an additive `loading` prop (use it with `placement="dock"`). It draws the same bar with the art, title and subtitle, disables the play, previous, next and expand controls, and swaps the hairline for an indeterminate progress line (`role="progressbar"`, labeled by `copy.loading`) that sweeps across the bottom edge and stays still and full width under `prefers-reduced-motion`. `src` is now optional so a host can draw the bar before it has an address; the host's own `actionsSlot` controls are the host's to disable. New copy key `loading` (reuses the existing "Loading" string).

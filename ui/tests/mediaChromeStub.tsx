@@ -7,12 +7,12 @@
 // own drawing is checked in a real browser.
 import { forwardRef, type ReactNode } from "react";
 
-type StubProps = { children?: ReactNode; slot?: string; "aria-label"?: string; "data-slot"?: string; disabled?: boolean };
+type StubProps = { children?: ReactNode; slot?: string; "aria-label"?: string; "data-slot"?: string; disabled?: boolean; "aria-disabled"?: boolean; className?: string };
 
 function stub(name: string) {
-  const Component = forwardRef<HTMLDivElement, StubProps>(function Stub({ children, slot, "aria-label": label, "data-slot": dataSlot, disabled }, ref) {
+  const Component = forwardRef<HTMLDivElement, StubProps>(function Stub({ children, slot, "aria-label": label, "data-slot": dataSlot, disabled, "aria-disabled": ariaDisabled, className }, ref) {
     return (
-      <div ref={ref} data-media-chrome={name} slot={slot} aria-label={label} data-slot={dataSlot} {...(disabled ? ({ disabled: true } as Record<string, unknown>) : {})}>
+      <div ref={ref} data-media-chrome={name} slot={slot} aria-label={label} aria-disabled={ariaDisabled} className={className} data-slot={dataSlot} {...(disabled ? ({ disabled: true } as Record<string, unknown>) : {})}>
         {children}
       </div>
     );

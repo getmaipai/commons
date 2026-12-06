@@ -322,7 +322,8 @@ export interface PlayerProps {
    * top border and a blurred card fill (the docked mini bar). Default `inline`. */
   placement?: "inline" | "dock";
   /** The `mini` layout while the song or episode is still on its way: the same bar with its art, title and subtitle, but the
-   * transport and the expand button are disabled (the host's `actionsSlot` controls are the host's to disable) and the
+   * play, previous, next and close controls are disabled, the title block is plain (no expand button; a swipe does nothing),
+   * (the host's `actionsSlot` controls are the host's to disable) and the
    * hairline becomes an indeterminate progress line that is still under reduced motion. `src` may be left out. Other layouts
    * ignore it. Default off. */
   loading?: boolean;
@@ -1313,10 +1314,11 @@ export function Player(props: PlayerProps) {
       data-slot="player-play"
       aria-label={playing ? copy.pause : copy.play}
       disabled={loading || undefined}
+      aria-disabled={loading || undefined}
       style={big ? (layout === "video" ? BIG_PLAY : BIG_PLAY_PAGE) : undefined}
       // Tailwind's preflight resets every element's padding, Media Chrome's :host padding included, so the
       // kit sets it here (Kibo UI's video player does the same).
-      className={big ? "rounded-full p-5" : "p-3"}
+      className={cn(big ? "rounded-full p-5" : "p-3", loading && "opacity-50")}
     >
       <Icon slot="play" name="play" className={big ? "size-8" : "size-6"} />
       <Icon slot="pause" name="pause" className={big ? "size-8" : "size-6"} />
@@ -1649,12 +1651,11 @@ export function Player(props: PlayerProps) {
           {mediaElement}
           {spectrum ? <PlayerSpectrum levels={spectrum.levels} active={playing} /> : null}
           <div className="relative z-[1] flex w-full items-center gap-3 px-3 py-2">
-            {onExpand ? (
+            {onExpand && !loading ? (
               <Button
                 variant="ghost"
                 align="start"
                 height="auto"
-                disabled={loading}
                 onClick={onExpand}
                 aria-label={`${copy.expand}: ${title}`}
                 className="min-w-0 flex-1 gap-3 px-1"
@@ -1680,7 +1681,7 @@ export function Player(props: PlayerProps) {
               {actionsSlot}
               {castButtons}
             </div>
-            {onClose ? <Button variant="ghost" size="icon" aria-label={`${copy.close}: ${title}`} title={`${copy.close}: ${title}`} onClick={onClose}><Icon name="x" /></Button> : null}
+            {onClose ? <Button variant="ghost" size="icon" aria-label={`${copy.close}: ${title}`} title={`${copy.close}: ${title}`} disabled={loading} onClick={onClose}><Icon name="x" /></Button> : null}
           </div>
         </MediaController>
       </div>
