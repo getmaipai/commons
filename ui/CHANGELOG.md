@@ -1,3 +1,7 @@
+## [ui-v0.5.949] - 2026-12-06
+
+- Player `loading` (mini): the title block is the expand button again, disabled but not dimmed (`disabled:opacity-100`), so the loading bar has exactly the playing bar's height and the art and title keep full strength. Replaces the plain title block of 0.5.948.
+
 ## [ui-v0.5.948] - 2026-12-06
 
 - Player `loading` (mini): the title block is drawn plain, not as the expand button, so the art and title keep full strength like the playing bar; the close control is disabled too, and the disabled play button is dimmed (`aria-disabled`, `opacity-50`) like the other disabled controls.

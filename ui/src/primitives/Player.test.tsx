@@ -489,7 +489,7 @@ describe("Player", () => {
       const onClose = mock(() => {});
       const onNext = mock(() => {});
       const view = loadingBar({ onClose, onNext });
-      for (const name of ["Previous", "Next", "Close player: Pancakes"]) expect((view.getByRole("button", { name }) as HTMLButtonElement).disabled).toBe(true);
+      for (const name of ["Previous", "Next", "Close player: Pancakes", "Open the player: Pancakes"]) expect((view.getByRole("button", { name }) as HTMLButtonElement).disabled).toBe(true);
       fireEvent.click(view.getByRole("button", { name: "Next" }));
       fireEvent.click(view.getByRole("button", { name: "Close player: Pancakes" }));
       expect(onNext).not.toHaveBeenCalled();
@@ -500,11 +500,12 @@ describe("Player", () => {
       expect(String(play.className)).toContain("opacity-50");
     });
 
-    test("keeps the art and title at full strength: the expand button gives way to the plain title block", () => {
+    test("keeps the art and title at full strength and the bar's height: the expand button is disabled but not dimmed", () => {
       const view = loadingBar();
-      expect(view.queryByRole("button", { name: /Open the player/ })).toBeNull();
-      const title = view.getByText("Pancakes");
-      expect(title.closest("button")).toBeNull();
+      const expand = view.getByRole("button", { name: /Open the player/ }) as HTMLButtonElement;
+      expect(expand.disabled).toBe(true);
+      expect(String(expand.className)).toContain("disabled:opacity-100");
+      expect(view.getByText("Pancakes").closest("button")).toBe(expand);
     });
 
     test("shows an indeterminate progress line that sweeps, and stays still under reduced motion", () => {

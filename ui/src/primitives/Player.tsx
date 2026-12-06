@@ -322,8 +322,8 @@ export interface PlayerProps {
    * top border and a blurred card fill (the docked mini bar). Default `inline`. */
   placement?: "inline" | "dock";
   /** The `mini` layout while the song or episode is still on its way: the same bar with its art, title and subtitle, but the
-   * play, previous, next and close controls are disabled, the title block is plain (no expand button; a swipe does nothing),
-   * (the host's `actionsSlot` controls are the host's to disable) and the
+   * play, previous, next, close and expand controls are disabled (the title block keeps the bar's height and full strength; a swipe
+   * does nothing; the host's `actionsSlot` controls are the host's to disable) and the
    * hairline becomes an indeterminate progress line that is still under reduced motion. `src` may be left out. Other layouts
    * ignore it. Default off. */
   loading?: boolean;
@@ -1651,14 +1651,15 @@ export function Player(props: PlayerProps) {
           {mediaElement}
           {spectrum ? <PlayerSpectrum levels={spectrum.levels} active={playing} /> : null}
           <div className="relative z-[1] flex w-full items-center gap-3 px-3 py-2">
-            {onExpand && !loading ? (
+            {onExpand ? (
               <Button
                 variant="ghost"
                 align="start"
                 height="auto"
+                disabled={loading}
                 onClick={onExpand}
                 aria-label={`${copy.expand}: ${title}`}
-                className="min-w-0 flex-1 gap-3 px-1"
+                className={cn("min-w-0 flex-1 gap-3 px-1", loading && "disabled:opacity-100")}
               >
                 {art("size-12")}
                 <span className="min-w-0">
