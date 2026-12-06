@@ -1,3 +1,7 @@
+## [spec-v0.1.550] - 2026-12-06
+
+- `settings/keys.json`: `chat.search_assist` default returns to `shadow` (rescue holds the whole first reply until it ends, which delays first text); help text restored.
+
 ## [spec-v0.1.549] - 2026-12-06
 
 - `settings/keys.json`: `chat.search_assist` default changes from `shadow` to `rescue` (same options); help text updated. A household that set a value keeps it.
