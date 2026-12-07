@@ -542,6 +542,25 @@ for _text, _translations in _CHAT_MEMORY.items():
     for _code, _words in (("es", ES), ("fr", FR), ("de", DE), ("pt", PT), ("it", IT)):
         _words[_text] = _translations[_code]
 
+_SMARTER = {
+    "Smarter understanding": {
+        "en": "Smarter understanding", "es": "Comprensión más lista", "fr": "Compréhension améliorée",
+        "de": "Besseres Verstehen", "pt": "Compreensão mais inteligente", "it": "Comprensione più intelligente",
+    },
+    "Uses a small extra model to work out what you want. Stays on this computer.": {
+        "en": "Uses a small extra model to work out what you want. Stays on this computer.",
+        "es": "Usa un modelo pequeño adicional para entender lo que quieres. Se queda en este equipo.",
+        "fr": "Utilise un petit modèle supplémentaire pour comprendre ce que vous voulez. Reste sur cet ordinateur.",
+        "de": "Nutzt ein kleines Zusatzmodell, um zu erkennen, was Sie möchten. Bleibt auf diesem Computer.",
+        "pt": "Usa um pequeno modelo extra para entender o que você quer. Fica neste computador.",
+        "it": "Usa un piccolo modello aggiuntivo per capire cosa vuoi. Resta su questo computer.",
+    },
+}
+for _text, _translations in _SMARTER.items():
+    EN[_text] = _translations["en"]
+    for _code, _words in (("es", ES), ("fr", FR), ("de", DE), ("pt", PT), ("it", IT)):
+        _words[_text] = _translations[_code]
+
 _HEARING_UPGRADE = {
     "Better hearing: download 250 MB": {
         "en": "Better hearing: download 250 MB", "es": "Mejor audición: descargar 250 MB",
