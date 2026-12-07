@@ -547,8 +547,8 @@ _SMARTER = {
         "en": "Smarter understanding", "es": "Comprensión más lista", "fr": "Compréhension améliorée",
         "de": "Besseres Verstehen", "pt": "Compreensão mais inteligente", "it": "Comprensione più intelligente",
     },
-    "Uses a small extra model to work out what you want. Stays on this computer.": {
-        "en": "Uses a small extra model to work out what you want. Stays on this computer.",
+    "Uses a small extra model to understand you. Stays on this computer.": {
+        "en": "Uses a small extra model to understand you. Stays on this computer.",
         "es": "Usa un modelo pequeño adicional para entender lo que quieres. Se queda en este equipo.",
         "fr": "Utilise un petit modèle supplémentaire pour comprendre ce que vous voulez. Reste sur cet ordinateur.",
         "de": "Nutzt ein kleines Zusatzmodell, um zu erkennen, was Sie möchten. Bleibt auf diesem Computer.",
