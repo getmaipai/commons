@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/voice-library-entry.schema.json",
+  "title": "VoiceLibraryEntry",
+  "description": "VOICES-10: one voice a person can browse, hear and pick, in one shape whatever its source (a catalog voice package, a community corpus, the engine's own presets). A source adapter turns its own labels into this shape; the Voices browser reads only this shape, so a new corpus never changes the browser. `name` is a short plain name built from gender, accent and tone ('Warm, calm - US woman'), unique within a list, never a file id, a reader name or any real person's name; the corpus and `source.speaker_id` are shown only in the attribution view. `accent.verified` is true when the source states the accent as recorded fact (a studio corpus's speaker table) or an independent accent check agreed with its label; it is false when the label is only a guess, or the check disagreed or was unsure. The browser then says 'accent unverified' and keeps the voice. `clip.address` is where the source keeps the audio (a path inside its package); `clip.url` is the hub path the browser plays, filled in by the hub when it lists the entry. `render` says how the voice speaks once picked: `clip` clones the packaged clip through the installed engine into an ordinary HouseholdVoice record (no second store, no second clone path); `engine_preset` names a voice the engine already has. `recommended` is the source manifest's flag for the rows that sort first and carry the Recommended tag.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "gender", "language", "accent", "tone_tags", "source", "licence", "attribution", "clip", "render"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,40}/[a-z0-9][a-z0-9_.-]{0,80}$", "description": "`<source id>/<local id>`, stable across package versions; the value the browser sends back to pick or play the voice." },
+    "name": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The plain name the person sees. Never a file id, a reader name or a real person's name." },
+    "detail": { "type": "string", "maxLength": 120, "description": "Optional second line, such as 'Woman, United States'." },
+    "gender": { "type": "string", "enum": ["woman", "man", "neutral"] },
+    "language": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$", "description": "BCP 47 language tag, such as 'en'." },
+    "language_name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "country": { "type": ["string", "null"], "pattern": "^[A-Z]{2}(-[A-Z]{3})?$", "default": null, "description": "ISO 3166 code of the accent's country, or null when unknown." },
+    "country_name": { "type": ["string", "null"], "maxLength": 60, "default": null },
+    "accent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "verified"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The accent as the source labels it, such as 'American' or 'British'." },
+        "verified": { "type": "boolean", "description": "True when the source records the accent as fact or an independent accent check agreed with the label; false for a guess or a disagreement." }
+      }
+    },
+    "tone_tags": {
+      "type": "array",
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z-]{1,23}$" },
+      "description": "Plain tone words (warm, calm, bright, deep, clear, lively) the browser can filter by. Measured or declared by the source; may be empty."
+    },
+    "quality": { "type": "string", "enum": ["good", "great", "best"], "description": "Optional recording quality; sources that do not rate it leave it out." },
+    "recommended": { "type": "boolean", "default": false, "description": "The source manifest's flag for the Recommended row. Changing it is a manifest edit, never a code change." },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "corpus"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,40}$", "description": "The source adapter or package id, such as 'voice-zero'." },
+        "corpus": { "type": "string", "minLength": 1, "maxLength": 120, "description": "The collection's public name, shown in the attribution view." },
+        "speaker_id": { "type": ["string", "null"], "maxLength": 80, "default": null, "description": "The corpus's own speaker id, shown only in the attribution view." }
+      }
+    },
+    "licence": { "type": "string", "minLength": 1, "maxLength": 40, "description": "SPDX id such as 'CC0-1.0' or 'CC-BY-4.0'; never a non-commercial or no-derivatives licence." },
+    "attribution": { "type": "string", "minLength": 1, "maxLength": 400, "description": "The credit line the attribution view shows." },
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["media_type"],
+      "properties": {
+        "address": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Where the source keeps the audio, relative to the source (for a package, a path inside it)." },
+        "url": { "type": "string", "pattern": "^/", "maxLength": 400, "description": "The hub path the browser plays; filled in by the hub, never by a package." },
+        "media_type": { "type": "string", "enum": ["audio/wav", "audio/flac", "audio/mpeg"] },
+        "duration_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 600 },
+        "bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "render": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["clip", "engine_preset"] },
+        "voice_id": { "type": "string", "minLength": 1, "maxLength": 120, "description": "For `engine_preset`: the engine's own voice id." }
+      }
+    }
+  }
+}

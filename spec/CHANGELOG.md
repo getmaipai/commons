@@ -1,3 +1,7 @@
+## [spec-v0.1.552] - 2026-12-07
+
+- `voice-library-entry.schema.json`: new `VoiceLibraryEntry` record (VOICES-10), the one shape the Voices browser reads whatever the voice source (catalog voice package, community corpus, engine preset): plain name, gender, language, country, accent with a verified flag, tone tags, source id and corpus, licence and attribution, clip address and how to render it. Additive; nothing existing changes.
+
 ## [spec-v0.1.551] - 2026-12-07
 
 - Account records (ACCT-SPEC-01): new schemas and fixtures `linked-account` and `provider-preset`. `LinkedAccount` (`schemas/linked-account.schema.json`) is a person's link to an external mail or calendar account: provider id, address or login name, `auth` (`password`, `oauth`), granted `verbs` (`mail_read`, `mail_send`, `calendar_read`, `calendar_write`), `granted_scopes`, `status` (`active`, `failing`, `expired`, `revoked`) and the shared record fields (id, provenance, hlc). It has no secret field: the app password or refresh token is a write-only secret held by Home, never on the wire or in the record. `ProviderPreset` (`schemas/provider-preset.schema.json`) holds a known provider's connection defaults (sign-in style, imap/smtp/caldav hosts, verbs, scopes, quirks) so setup can prefill them. Test: `tests/ts/linked-account.test.ts`.
