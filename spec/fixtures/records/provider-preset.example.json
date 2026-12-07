@@ -1,0 +1,17 @@
+{
+  "id": "icloud",
+  "name": "iCloud",
+  "sign_in": "app_password",
+  "hosts": {
+    "imap": { "host": "imap.mail.me.com", "port": 993, "tls": "implicit" },
+    "smtp": { "host": "smtp.mail.me.com", "port": 587, "tls": "starttls" },
+    "caldav": { "host": "caldav.icloud.com", "port": 443, "tls": "implicit" }
+  },
+  "verbs": ["mail_read", "mail_send", "calendar_read", "calendar_write"],
+  "scopes": ["mail", "calendar"],
+  "quirks": {
+    "smtp_saves_sent": true,
+    "revoked_on_password_change": true
+  },
+  "steps_url": "https://support.example.com/icloud-app-password"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "acct-nova001",
+  "person_id": "person-nova01",
+  "provider": "gmail",
+  "account": "nova@gmail.example.com",
+  "label": "Work Gmail",
+  "auth": "oauth",
+  "verbs": ["mail_read", "calendar_read", "calendar_write"],
+  "granted_scopes": ["gmail.readonly", "calendar"],
+  "status": "active",
+  "expires_at": "2027-03-01T00:00:00Z",
+  "last_checked_at": "2026-12-02T10:30:00Z",
+  "provenance": "Connected in Settings",
+  "hlc": "1796227200000:0:nova01"
+}

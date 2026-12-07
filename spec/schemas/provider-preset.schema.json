@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/provider-preset.schema.json",
+  "title": "ProviderPreset",
+  "description": "ACCT-SPEC-01. A known mail or calendar provider's connection defaults so setup can prefill hosts, verbs and quirks. No field holds a secret; the app password or refresh token stays a write-only secret held by Home.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "sign_in",
+    "hosts",
+    "verbs"
+  ],
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host",
+        "port",
+        "tls"
+      ],
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "tls": {
+          "type": "string",
+          "enum": [
+            "implicit",
+            "starttls"
+          ]
+        }
+      }
+    }
+  },
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,40}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "sign_in": {
+      "type": "string",
+      "enum": [
+        "app_password",
+        "oauth_google",
+        "oauth_microsoft"
+      ]
+    },
+    "hosts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "imap": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "smtp": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "caldav": {
+          "$ref": "#/$defs/endpoint"
+        }
+      }
+    },
+    "verbs": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "mail_read",
+          "mail_send",
+          "calendar_read",
+          "calendar_write"
+        ]
+      }
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quirks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "smtp_saves_sent": {
+          "type": "boolean"
+        },
+        "app_password_only": {
+          "type": "boolean"
+        },
+        "revoked_on_password_change": {
+          "type": "boolean"
+        }
+      }
+    },
+    "steps_url": {
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}

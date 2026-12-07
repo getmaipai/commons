@@ -1,3 +1,7 @@
+## [spec-v0.1.551] - 2026-12-07
+
+- Account records (ACCT-SPEC-01): new schemas and fixtures `linked-account` and `provider-preset`. `LinkedAccount` (`schemas/linked-account.schema.json`) is a person's link to an external mail or calendar account: provider id, address or login name, `auth` (`password`, `oauth`), granted `verbs` (`mail_read`, `mail_send`, `calendar_read`, `calendar_write`), `granted_scopes`, `status` (`active`, `failing`, `expired`, `revoked`) and the shared record fields (id, provenance, hlc). It has no secret field: the app password or refresh token is a write-only secret held by Home, never on the wire or in the record. `ProviderPreset` (`schemas/provider-preset.schema.json`) holds a known provider's connection defaults (sign-in style, imap/smtp/caldav hosts, verbs, scopes, quirks) so setup can prefill them. Test: `tests/ts/linked-account.test.ts`.
+
 ## [spec-v0.1.550] - 2026-12-06
 
 - `settings/keys.json`: `chat.search_assist` default returns to `shadow` (rescue holds the whole first reply until it ends, which delays first text); help text restored.
