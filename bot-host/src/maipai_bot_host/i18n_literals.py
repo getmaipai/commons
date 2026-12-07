@@ -455,21 +455,13 @@ _WEB_SEARCH = {
         "fr": "Chercher des faits récents", "de": "Aktuelle Fakten suchen",
         "pt": "Buscar fatos recentes", "it": "Cerca fatti recenti",
     },
-    "Sends what you ask to DuckDuckGo. Turn it off to keep everything at home.": {
-        "en": "Sends what you ask to DuckDuckGo. Turn it off to keep everything at home.",
-        "es": "Envía lo que preguntas a DuckDuckGo. Desactívala para que todo quede en casa.",
-        "fr": "Envoie vos questions à DuckDuckGo. Désactivez-la pour que tout reste chez vous.",
-        "de": "Sendet deine Frage an DuckDuckGo. Schalte sie aus, damit alles zu Hause bleibt.",
-        "pt": "Envia sua pergunta ao DuckDuckGo. Desative para manter tudo em casa.",
-        "it": "Invia la tua domanda a DuckDuckGo. Disattivala per tenere tutto a casa.",
-    },
-    "Sends your words to DuckDuckGo. Turn it off to keep them at home.": {
-        "en": "Sends your words to DuckDuckGo. Turn it off to keep them at home.",
-        "es": "Envía tus palabras a DuckDuckGo. Desactívala para que queden en casa.",
-        "fr": "Envoie vos mots à DuckDuckGo. Désactivez-la pour qu'ils restent chez vous.",
-        "de": "Sendet deine Worte an DuckDuckGo. Schalte sie aus, damit sie zu Hause bleiben.",
-        "pt": "Envia suas palavras ao DuckDuckGo. Desative para mantê-las em casa.",
-        "it": "Invia le tue parole a DuckDuckGo. Disattivala per tenerle a casa.",
+    "Sends what you ask to a web search engine (DuckDuckGo, or Bing if DuckDuckGo does not answer). Turn it off to keep everything in your home.": {
+        "en": "Sends what you ask to a web search engine (DuckDuckGo, or Bing if DuckDuckGo does not answer). Turn it off to keep everything in your home.",
+        "es": "Envía lo que preguntas a un buscador web (DuckDuckGo o Bing si DuckDuckGo no responde). Desactívala para que todo permanezca en casa.",
+        "fr": "Envoie vos questions à un moteur de recherche Web (DuckDuckGo, ou Bing si DuckDuckGo ne répond pas). Désactivez-la pour que tout reste chez vous.",
+        "de": "Sendet deine Frage an eine Websuchmaschine (DuckDuckGo oder Bing, falls DuckDuckGo nicht antwortet). Schalte sie aus, damit alles bei dir zu Hause bleibt.",
+        "pt": "Envia o que você pergunta a um mecanismo de busca na web (DuckDuckGo ou Bing se o DuckDuckGo não responder). Desative para manter tudo em sua casa.",
+        "it": "Invia ciò che chiedi a un motore di ricerca sul web (DuckDuckGo o Bing se DuckDuckGo non risponde). Disattivala per mantenere tutto a casa tua.",
     },
     "Web search works only with the built-in local model.": {
         "en": "Web search works only with the built-in local model.",
