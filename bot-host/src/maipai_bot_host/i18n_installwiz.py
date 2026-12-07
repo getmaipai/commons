@@ -105,7 +105,7 @@ KEYS = [
     "Better",
     "Answers soonest, with plainer replies.",
     "Noticeably better replies, a little slower.",
-    "{download} to download, {memory} of memory while it runs",
+    "{download} to download, {memory} of GPU memory while it runs",
     "Suggested for this computer",
     "Downloads from {sites}. Nothing else is contacted.",
     "Download {size}",
@@ -228,7 +228,7 @@ _ES = [
     "Mejor",
     "Responde antes, con respuestas más sencillas.",
     "Respuestas notablemente mejores, algo más lenta.",
-    "{download} de descarga, {memory} de memoria mientras funciona",
+    "{download} de descarga, {memory} de memoria de GPU mientras funciona",
     "Sugerida para esta computadora",
     "Se descarga de {sites}. No se contacta nada más.",
     "Descargar {size}",
@@ -351,7 +351,7 @@ _FR = [
     "Meilleure",
     "Répond le plus vite, avec des réponses plus simples.",
     "Des réponses nettement meilleures, un peu plus lente.",
-    "{download} à télécharger, {memory} de mémoire pendant qu'elle tourne",
+    "{download} à télécharger, {memory} de mémoire GPU pendant qu'elle tourne",
     "Suggérée pour cet ordinateur",
     "Téléchargement depuis {sites}. Rien d'autre n'est contacté.",
     "Télécharger {size}",
@@ -474,7 +474,7 @@ _DE = [
     "Besser",
     "Antwortet am schnellsten, mit schlichteren Antworten.",
     "Spürbar bessere Antworten, etwas langsamer.",
-    "{download} Download, {memory} Arbeitsspeicher im Betrieb",
+    "{download} Download, {memory} GPU-Speicher im Betrieb",
     "Empfohlen für diesen Computer",
     "Der Download kommt von {sites}. Sonst wird nichts kontaktiert.",
     "{size} herunterladen",
@@ -597,7 +597,7 @@ _PT = [
     "Melhor",
     "Responde mais rápido, com respostas mais simples.",
     "Respostas bem melhores, um pouco mais lenta.",
-    "{download} para baixar, {memory} de memória enquanto roda",
+    "{download} para baixar, {memory} de memória de GPU enquanto roda",
     "Sugerida para este computador",
     "Baixa de {sites}. Nada mais é contatado.",
     "Baixar {size}",
@@ -720,7 +720,7 @@ _IT = [
     "Migliore",
     "Risponde prima, con risposte più semplici.",
     "Risposte nettamente migliori, un po' più lenta.",
-    "{download} da scaricare, {memory} di memoria mentre funziona",
+    "{download} da scaricare, {memory} di memoria GPU mentre funziona",
     "Consigliata per questo computer",
     "Si scarica da {sites}. Nient'altro viene contattato.",
     "Scarica {size}",
@@ -900,3 +900,29 @@ KEYS.extend(_TOLD)
 for _key in _TOLD:
     EN[_key] = _key
 CATALOGS["en"].update({key: key for key in _TOLD})
+
+# GPU memory wording of the local AI size cards (AI page and install wizard).
+_GPU = {
+    "{download} to download, {memory} of memory (RAM) while it runs": {
+        "es": "{download} de descarga, {memory} de memoria (RAM) mientras funciona",
+        "fr": "{download} à télécharger, {memory} de mémoire (RAM) pendant qu'elle tourne",
+        "de": "{download} Download, {memory} Arbeitsspeicher (RAM) im Betrieb",
+        "pt": "{download} para baixar, {memory} de memória (RAM) enquanto roda",
+        "it": "{download} da scaricare, {memory} di memoria (RAM) mentre funziona"
+    },
+    "GPU memory means the graphics memory the AI runs in: VRAM on a graphics card, or your computer's shared memory on a Mac. With no graphics card the AI uses normal memory (RAM) and answers more slowly.": {
+        "es": "La memoria de GPU es la memoria gráfica en la que se ejecuta la IA: la VRAM en una tarjeta gráfica, o la memoria compartida del equipo en un Mac. Sin tarjeta gráfica, la IA usa la memoria normal (RAM) y responde más despacio.",
+        "fr": "La mémoire GPU est la mémoire graphique dans laquelle l'IA s'exécute : la VRAM d'une carte graphique, ou la mémoire partagée de l'ordinateur sur un Mac. Sans carte graphique, l'IA utilise la mémoire normale (RAM) et répond plus lentement.",
+        "de": "GPU-Speicher ist der Grafikspeicher, in dem die KI läuft: VRAM bei einer Grafikkarte oder der gemeinsame Speicher des Computers bei einem Mac. Ohne Grafikkarte nutzt die KI den normalen Arbeitsspeicher (RAM) und antwortet langsamer.",
+        "pt": "A memória de GPU é a memória gráfica em que a IA roda: a VRAM em uma placa de vídeo, ou a memória compartilhada do computador em um Mac. Sem placa de vídeo, a IA usa a memória normal (RAM) e responde mais devagar.",
+        "it": "La memoria GPU è la memoria grafica in cui gira l'IA: la VRAM su una scheda grafica, o la memoria condivisa del computer su un Mac. Senza scheda grafica l'IA usa la memoria normale (RAM) e risponde più lentamente."
+    }
+}
+for _key, _translations in _GPU.items():
+    for _code, _translation in _translations.items():
+        if _code in CATALOGS:
+            CATALOGS[_code][_key] = _translation
+KEYS.extend(_GPU)
+for _key in _GPU:
+    EN[_key] = _key
+CATALOGS["en"].update({key: key for key in _GPU})
