@@ -1,0 +1,10 @@
+{
+  "lang": "sv",
+  "strings": {
+    "Remember things I say": "Kom ihåg det jag berättar",
+    "Stays on this computer.": "Stannar på den här datorn.",
+    "Forget everything": "Glöm allt",
+    "This deletes everything it remembered from your chats. It cannot be undone.": "Det här raderar allt den har kommit ihåg från dina samtal. Det går inte att ångra.",
+    "Forgotten": "Glömt"
+  }
+}

@@ -495,6 +495,53 @@ for _text, _translations in _WEB_SEARCH.items():
     for _code, _words in (("es", ES), ("fr", FR), ("de", DE), ("pt", PT), ("it", IT)):
         _words[_text] = _translations[_code]
 
+_CHAT_MEMORY = {
+    "Remember things I say": {
+        "en": "Remember things I say",
+        "es": "Recordar lo que le cuento",
+        "fr": "Retenir ce que je lui dis",
+        "de": "Sich merken, was ich erzähle",
+        "pt": "Lembrar do que eu contar",
+        "it": "Ricorda ciò che gli dico",
+    },
+    "Stays on this computer.": {
+        "en": "Stays on this computer.",
+        "es": "Se queda en este equipo.",
+        "fr": "Reste sur cet ordinateur.",
+        "de": "Bleibt auf diesem Computer.",
+        "pt": "Fica neste computador.",
+        "it": "Resta su questo computer.",
+    },
+    "Forget everything": {
+        "en": "Forget everything",
+        "es": "Olvidar todo",
+        "fr": "Tout oublier",
+        "de": "Alles vergessen",
+        "pt": "Esquecer tudo",
+        "it": "Dimentica tutto",
+    },
+    "This deletes everything it remembered from your chats. It cannot be undone.": {
+        "en": "This deletes everything it remembered from your chats. It cannot be undone.",
+        "es": "Esto borra todo lo que recordó de tus charlas. No se puede deshacer.",
+        "fr": "Cela efface tout ce qu’il a retenu de vos conversations. Impossible d’annuler.",
+        "de": "Das löscht alles, was es sich aus deinen Gesprächen gemerkt hat. Das lässt sich nicht rückgängig machen.",
+        "pt": "Isso apaga tudo o que ele lembrou das suas conversas. Não dá para desfazer.",
+        "it": "Questo cancella tutto ciò che ha ricordato dalle tue chat. Non si può annullare.",
+    },
+    "Forgotten": {
+        "en": "Forgotten",
+        "es": "Olvidado",
+        "fr": "Oublié",
+        "de": "Vergessen",
+        "pt": "Esquecido",
+        "it": "Dimenticato",
+    },
+}
+for _text, _translations in _CHAT_MEMORY.items():
+    EN[_text] = _translations["en"]
+    for _code, _words in (("es", ES), ("fr", FR), ("de", DE), ("pt", PT), ("it", IT)):
+        _words[_text] = _translations[_code]
+
 _HEARING_UPGRADE = {
     "Better hearing: download 250 MB": {
         "en": "Better hearing: download 250 MB", "es": "Mejor audición: descargar 250 MB",
