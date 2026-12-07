@@ -450,10 +450,10 @@ _WEB_SEARCH = {
         "en": "Web search", "es": "Búsqueda web", "fr": "Recherche web",
         "de": "Websuche", "pt": "Pesquisa na web", "it": "Ricerca web",
     },
-    "Search recent facts": {
-        "en": "Search recent facts", "es": "Buscar datos recientes",
-        "fr": "Chercher des faits récents", "de": "Aktuelle Fakten suchen",
-        "pt": "Buscar fatos recentes", "it": "Cerca fatti recenti",
+    "Search the web": {
+        "en": "Search the web", "es": "Buscar en la web",
+        "fr": "Rechercher sur le Web", "de": "Im Web suchen",
+        "pt": "Pesquisar na web", "it": "Cerca sul web",
     },
     "Sends what you ask to a web search engine (DuckDuckGo, or Bing if DuckDuckGo does not answer). Turn it off to keep everything in your home.": {
         "en": "Sends what you ask to a web search engine (DuckDuckGo, or Bing if DuckDuckGo does not answer). Turn it off to keep everything in your home.",
