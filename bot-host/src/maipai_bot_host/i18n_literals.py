@@ -455,13 +455,34 @@ _WEB_SEARCH = {
         "fr": "Chercher des faits récents", "de": "Aktuelle Fakten suchen",
         "pt": "Buscar fatos recentes", "it": "Cerca fatti recenti",
     },
-    "Sends what you ask to DuckDuckGo. Off keeps everything in your home.": {
-        "en": "Sends what you ask to DuckDuckGo. Off keeps everything in your home.",
-        "es": "Envía lo que preguntas a DuckDuckGo. Desactivado, todo queda en casa.",
-        "fr": "Envoie vos questions à DuckDuckGo. Désactivé, tout reste chez vous.",
-        "de": "Sendet deine Frage an DuckDuckGo. Aus: Alles bleibt bei dir zu Hause.",
-        "pt": "Envia sua pergunta ao DuckDuckGo. Desativado, tudo fica em casa.",
-        "it": "Invia la tua domanda a DuckDuckGo. Spenta, resta tutto a casa tua.",
+    "Sends what you ask to DuckDuckGo. Turn it off to keep everything at home.": {
+        "en": "Sends what you ask to DuckDuckGo. Turn it off to keep everything at home.",
+        "es": "Envía lo que preguntas a DuckDuckGo. Desactívala para que todo quede en casa.",
+        "fr": "Envoie vos questions à DuckDuckGo. Désactivez-la pour que tout reste chez vous.",
+        "de": "Sendet deine Frage an DuckDuckGo. Schalte sie aus, damit alles zu Hause bleibt.",
+        "pt": "Envia sua pergunta ao DuckDuckGo. Desative para manter tudo em casa.",
+        "it": "Invia la tua domanda a DuckDuckGo. Disattivala per tenere tutto a casa.",
+    },
+    "Sends your words to DuckDuckGo. Turn it off to keep them at home.": {
+        "en": "Sends your words to DuckDuckGo. Turn it off to keep them at home.",
+        "es": "Envía tus palabras a DuckDuckGo. Desactívala para que queden en casa.",
+        "fr": "Envoie vos mots à DuckDuckGo. Désactivez-la pour qu'ils restent chez vous.",
+        "de": "Sendet deine Worte an DuckDuckGo. Schalte sie aus, damit sie zu Hause bleiben.",
+        "pt": "Envia suas palavras ao DuckDuckGo. Desative para mantê-las em casa.",
+        "it": "Invia le tue parole a DuckDuckGo. Disattivala per tenerle a casa.",
+    },
+    "Web search works only with the built-in local model.": {
+        "en": "Web search works only with the built-in local model.",
+        "es": "La búsqueda web solo funciona con el modelo local integrado.",
+        "fr": "La recherche web fonctionne uniquement avec le modèle local intégré.",
+        "de": "Die Websuche funktioniert nur mit dem eingebauten lokalen Modell.",
+        "pt": "A pesquisa na web funciona apenas com o modelo local integrado.",
+        "it": "La ricerca web funziona solo con il modello locale integrato.",
+    },
+    "Built-in model only": {
+        "en": "Built-in model only", "es": "Solo modelo integrado",
+        "fr": "Modèle intégré uniquement", "de": "Nur eingebautes Modell",
+        "pt": "Apenas modelo integrado", "it": "Solo modello integrato",
     },
 }
 for _text, _translations in _WEB_SEARCH.items():
