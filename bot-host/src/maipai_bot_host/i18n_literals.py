@@ -445,6 +445,30 @@ _ROW_WORDS = {
         "Di giorno", "Di notte", "Assonnato dopo", "Addormentato dopo", "Avviso batteria scarica", "Dice una breve frase quando la batteria scende a questo livello.",
     ],
 }
+_WEB_SEARCH = {
+    "Web search": {
+        "en": "Web search", "es": "Búsqueda web", "fr": "Recherche web",
+        "de": "Websuche", "pt": "Pesquisa na web", "it": "Ricerca web",
+    },
+    "Search recent facts": {
+        "en": "Search recent facts", "es": "Buscar datos recientes",
+        "fr": "Chercher des faits récents", "de": "Aktuelle Fakten suchen",
+        "pt": "Buscar fatos recentes", "it": "Cerca fatti recenti",
+    },
+    "Sends what you ask to DuckDuckGo. Off keeps everything in your home.": {
+        "en": "Sends what you ask to DuckDuckGo. Off keeps everything in your home.",
+        "es": "Envía lo que preguntas a DuckDuckGo. Desactivado, todo queda en casa.",
+        "fr": "Envoie vos questions à DuckDuckGo. Désactivé, tout reste chez vous.",
+        "de": "Sendet deine Frage an DuckDuckGo. Aus: Alles bleibt bei dir zu Hause.",
+        "pt": "Envia sua pergunta ao DuckDuckGo. Desativado, tudo fica em casa.",
+        "it": "Invia la tua domanda a DuckDuckGo. Spenta, resta tutto a casa tua.",
+    },
+}
+for _text, _translations in _WEB_SEARCH.items():
+    EN[_text] = _translations["en"]
+    for _code, _words in (("es", ES), ("fr", FR), ("de", DE), ("pt", PT), ("it", IT)):
+        _words[_text] = _translations[_code]
+
 EN.update({text: text for text in _ROWS})
 for _code, _words in _ROW_WORDS.items():
     {"es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}[_code].update(dict(zip(_ROWS, _words, strict=True)))
