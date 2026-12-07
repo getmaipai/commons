@@ -1,6 +1,6 @@
 {
   "lang": "cs",
   "strings": {
-    "Sends what you ask to a web search engine (Bing or Yahoo, or Wikipedia for plain facts). Turn it off to keep everything in your home.": "Odesílá to, na co se ptáte, webovému vyhledávači (Bing nebo Yahoo, nebo Wikipedie pro jednoduchá fakta). Vypnutím zůstane vše doma."
+    "Sends what you ask to a web search engine (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo or Startpage, or Wikipedia for plain facts). Turn it off to keep everything in your home.": "Odesílá to, na co se ptáte, webovému vyhledávači (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo nebo Startpage, nebo Wikipedie pro jednoduchá fakta). Vypnutím zůstane vše doma."
   }
 }

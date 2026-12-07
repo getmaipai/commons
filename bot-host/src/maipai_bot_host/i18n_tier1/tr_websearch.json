@@ -1,6 +1,6 @@
 {
   "lang": "tr",
   "strings": {
-    "Sends what you ask to a web search engine (Bing or Yahoo, or Wikipedia for plain facts). Turn it off to keep everything in your home.": "Sorduğunuz şeyi bir web arama motoruna gönderir (Bing veya Yahoo, basit bilgiler için Wikipedia). Her şeyi evde tutmak için kapatın."
+    "Sends what you ask to a web search engine (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo or Startpage, or Wikipedia for plain facts). Turn it off to keep everything in your home.": "Sorduğunuz şeyi bir web arama motoruna gönderir (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo veya Startpage, basit bilgiler için Wikipedia). Her şeyi evde tutmak için kapatın."
   }
 }
