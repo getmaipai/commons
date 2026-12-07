@@ -549,11 +549,15 @@ _SMARTER = {
     },
     "Uses a small extra model to understand you. Stays on this computer.": {
         "en": "Uses a small extra model to understand you. Stays on this computer.",
-        "es": "Usa un modelo pequeño adicional para entender lo que quieres. Se queda en este equipo.",
-        "fr": "Utilise un petit modèle supplémentaire pour comprendre ce que vous voulez. Reste sur cet ordinateur.",
-        "de": "Nutzt ein kleines Zusatzmodell, um zu erkennen, was Sie möchten. Bleibt auf diesem Computer.",
-        "pt": "Usa um pequeno modelo extra para entender o que você quer. Fica neste computador.",
-        "it": "Usa un piccolo modello aggiuntivo per capire cosa vuoi. Resta su questo computer.",
+        "es": "Usa un modelo pequeño adicional para entenderte. Se queda en este equipo.",
+        "fr": "Utilise un petit modèle supplémentaire pour vous comprendre. Reste sur cet ordinateur.",
+        "de": "Nutzt ein kleines Zusatzmodell, um Sie zu verstehen. Bleibt auf diesem Computer.",
+        "pt": "Usa um pequeno modelo extra para entender você. Fica neste computador.",
+        "it": "Usa un piccolo modello aggiuntivo per capirti. Resta su questo computer.",
+    },
+    "Face groups": {
+        "en": "Face groups", "es": "Grupos de caras", "fr": "Groupes de visages",
+        "de": "Gesichtergruppen", "pt": "Grupos de rostos", "it": "Gruppi di volti",
     },
 }
 for _text, _translations in _SMARTER.items():
