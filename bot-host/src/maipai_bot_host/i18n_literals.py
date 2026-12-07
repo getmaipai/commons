@@ -495,6 +495,18 @@ for _text, _translations in _WEB_SEARCH.items():
     for _code, _words in (("es", ES), ("fr", FR), ("de", DE), ("pt", PT), ("it", IT)):
         _words[_text] = _translations[_code]
 
+_HEARING_UPGRADE = {
+    "Better hearing: download 250 MB": {
+        "en": "Better hearing: download 250 MB", "es": "Mejor audición: descargar 250 MB",
+        "fr": "Mieux entendre : télécharger 250 Mo", "de": "Besser hören: 250 MB herunterladen",
+        "pt": "Melhor audição: baixar 250 MB", "it": "Ascolto migliore: scarica 250 MB",
+    },
+}
+for _text, _translations in _HEARING_UPGRADE.items():
+    EN[_text] = _translations["en"]
+    for _code, _words in (("es", ES), ("fr", FR), ("de", DE), ("pt", PT), ("it", IT)):
+        _words[_text] = _translations[_code]
+
 EN.update({text: text for text in _ROWS})
 for _code, _words in _ROW_WORDS.items():
     {"es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}[_code].update(dict(zip(_ROWS, _words, strict=True)))

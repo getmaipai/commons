@@ -40,6 +40,7 @@
     "Your model server": "Din modellserver",
     "Your robot needs a speech-to-text address to hear you and a text-to-speech address to talk.": "Roboten din trenger en adresse for tale til tekst for å høre deg og en for tekst til tale for å snakke.",
     "Your voice goes to the servers of the vendor, outside your home.": "Stemmen din sendes til leverandørens servere utenfor hjemmet ditt.",
-    "the name your server uses": "navnet serveren din bruker"
+    "the name your server uses": "navnet serveren din bruker",
+    "Better hearing: download 250 MB": "Hør bedre: last ned 250 MB"
   }
 }
