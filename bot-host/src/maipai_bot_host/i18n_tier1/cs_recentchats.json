@@ -1,0 +1,7 @@
+{
+  "lang": "cs",
+  "strings": {
+    "Keep chats for review": "Uchovávat konverzace ke kontrole",
+    "Saves 50 recent turns in a private local file. Off clears it.": "Uchovává 50 nedávných konverzací v soukromém souboru. Vypnutím ho smažete."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "lang": "nl",
   "strings": {
-    "Sends what you ask to a web search engine (DuckDuckGo, or Bing if DuckDuckGo does not answer). Turn it off to keep everything in your home.": "Stuurt wat je vraagt naar een zoekmachine op internet (DuckDuckGo, of Bing als DuckDuckGo geen antwoord geeft). Schakel dit uit om alles thuis te houden."
+    "Sends questions to DuckDuckGo; uses Bing if needed. Turn off to keep them home.": "Stuurt vragen naar DuckDuckGo en gebruikt Bing als dat nodig is. Schakel dit uit om ze thuis te houden."
   }
 }

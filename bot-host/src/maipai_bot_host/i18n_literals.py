@@ -455,13 +455,13 @@ _WEB_SEARCH = {
         "fr": "Rechercher sur le Web", "de": "Im Web suchen",
         "pt": "Pesquisar na web", "it": "Cerca sul web",
     },
-    "Sends what you ask to a web search engine (DuckDuckGo, or Bing if DuckDuckGo does not answer). Turn it off to keep everything in your home.": {
-        "en": "Sends what you ask to a web search engine (DuckDuckGo, or Bing if DuckDuckGo does not answer). Turn it off to keep everything in your home.",
-        "es": "Envía lo que preguntas a un buscador web (DuckDuckGo o Bing si DuckDuckGo no responde). Desactívala para que todo permanezca en casa.",
-        "fr": "Envoie vos questions à un moteur de recherche Web (DuckDuckGo, ou Bing si DuckDuckGo ne répond pas). Désactivez-la pour que tout reste chez vous.",
-        "de": "Sendet deine Frage an eine Websuchmaschine (DuckDuckGo oder Bing, falls DuckDuckGo nicht antwortet). Schalte sie aus, damit alles bei dir zu Hause bleibt.",
-        "pt": "Envia o que você pergunta a um mecanismo de busca na web (DuckDuckGo ou Bing se o DuckDuckGo não responder). Desative para manter tudo em sua casa.",
-        "it": "Invia ciò che chiedi a un motore di ricerca sul web (DuckDuckGo o Bing se DuckDuckGo non risponde). Disattivala per mantenere tutto a casa tua.",
+    "Sends questions to DuckDuckGo; uses Bing if needed. Turn off to keep them home.": {
+        "en": "Sends questions to DuckDuckGo; uses Bing if needed. Turn off to keep them home.",
+        "es": "Envía preguntas a DuckDuckGo y usa Bing si hace falta. Desactívala para mantenerlas en casa.",
+        "fr": "Envoie les questions à DuckDuckGo et utilise Bing si besoin. Désactivez-la pour les garder chez vous.",
+        "de": "Sendet Fragen an DuckDuckGo und nutzt Bing bei Bedarf. Ausschalten, damit sie zu Hause bleiben.",
+        "pt": "Envia perguntas ao DuckDuckGo e usa o Bing se necessário. Desative para mantê-las em casa.",
+        "it": "Invia le domande a DuckDuckGo e usa Bing se serve. Disattivala per tenerle a casa.",
     },
     "Web search works only with the built-in local model.": {
         "en": "Web search works only with the built-in local model.",
@@ -475,6 +475,19 @@ _WEB_SEARCH = {
         "en": "Built-in model only", "es": "Solo modelo integrado",
         "fr": "Modèle intégré uniquement", "de": "Nur eingebautes Modell",
         "pt": "Apenas modelo integrado", "it": "Solo modello integrato",
+    },
+    "Keep chats for review": {
+        "en": "Keep chats for review", "es": "Guardar chats para revisarlos",
+        "fr": "Garder les conversations pour les consulter", "de": "Gespräche zur Ansicht speichern",
+        "pt": "Guardar conversas para revisão", "it": "Conserva le chat per rivederle",
+    },
+    "Saves 50 recent turns in a private local file. Off clears it.": {
+        "en": "Saves 50 recent turns in a private local file. Off clears it.",
+        "es": "Guarda 50 turnos recientes en un archivo local privado. Desactivado, se borra.",
+        "fr": "Conserve 50 échanges récents dans un fichier local privé. Désactivé, il est effacé.",
+        "de": "Speichert 50 letzte Gespräche privat lokal. Aus löscht die Datei.",
+        "pt": "Guarda 50 conversas recentes em arquivo local privado. Desative para apagar.",
+        "it": "Conserva 50 chat recenti in un file locale privato. Disattiva per cancellarlo.",
     },
 }
 for _text, _translations in _WEB_SEARCH.items():

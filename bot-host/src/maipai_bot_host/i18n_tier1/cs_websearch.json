@@ -1,6 +1,6 @@
 {
   "lang": "cs",
   "strings": {
-    "Sends what you ask to a web search engine (DuckDuckGo, or Bing if DuckDuckGo does not answer). Turn it off to keep everything in your home.": "Odesílá váš dotaz do internetového vyhledávače (DuckDuckGo, nebo Bing, pokud DuckDuckGo neodpoví). Vypnutím ponecháte vše doma."
+    "Sends questions to DuckDuckGo; uses Bing if needed. Turn off to keep them home.": "Odesílá otázky do DuckDuckGo a podle potřeby používá Bing. Vypnutím zůstanou doma."
   }
 }
