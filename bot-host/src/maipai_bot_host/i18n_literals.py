@@ -507,6 +507,39 @@ for _text, _translations in _HEARING_UPGRADE.items():
     for _code, _words in (("es", ES), ("fr", FR), ("de", DE), ("pt", PT), ("it", IT)):
         _words[_text] = _translations[_code]
 
+_MINI_AI = {
+    "Tiny": {"en": "Tiny", "es": "Muy pequeño", "fr": "Mini", "de": "Klein", "pt": "Minúsculo", "it": "Piccolo"},
+    "Small": {"en": "Small", "es": "Pequeño", "fr": "Petit", "de": "Klein", "pt": "Pequeno", "it": "Piccolo"},
+    "Medium": {"en": "Medium", "es": "Mediano", "fr": "Moyen", "de": "Mittel", "pt": "Médio", "it": "Medio"},
+    "Large": {"en": "Large", "es": "Grande", "fr": "Grand", "de": "Groß", "pt": "Grande", "it": "Grande"},
+    "Suggested for this computer": {"en": "Suggested for this computer", "es": "Recomendado para este equipo", "fr": "Conseillé pour cet ordinateur", "de": "Für diesen Computer empfohlen", "pt": "Recomendado para este computador", "it": "Consigliato per questo computer"},
+    "Model: {name}": {"en": "Model: {name}", "es": "Modelo: {name}", "fr": "Modèle : {name}", "de": "Modell: {name}", "pt": "Modelo: {name}", "it": "Modello: {name}"},
+    "Hearing: {name}": {"en": "Hearing: {name}", "es": "Escucha: {name}", "fr": "Écoute : {name}", "de": "Erkennung: {name}", "pt": "Audição: {name}", "it": "Riconoscimento: {name}"},
+    "Voice: {name}": {"en": "Voice: {name}", "es": "Voz: {name}", "fr": "Voix : {name}", "de": "Stimme: {name}", "pt": "Voz: {name}", "it": "Voce: {name}"},
+    "Smallest memory footprint.": {"en": "Smallest memory footprint.", "es": "El menor uso de memoria.", "fr": "L’empreinte mémoire la plus réduite.", "de": "Der geringste Speicherbedarf.", "pt": "Menor uso de memória.", "it": "Il minore uso di memoria."},
+    "It can miss details and invent answers.": {"en": "It can miss details and invent answers.", "es": "Puede pasar por alto detalles e inventar respuestas.", "fr": "Il peut manquer des détails et inventer des réponses.", "de": "Es kann Details übersehen und Antworten erfinden.", "pt": "Pode deixar passar detalhes e inventar respostas.", "it": "Può perdere dettagli e inventare risposte."},
+    "Stronger everyday replies than Tiny.": {"en": "Stronger everyday replies than Tiny.", "es": "Respuestas cotidianas mejores que Tiny.", "fr": "Des réponses quotidiennes plus solides que Tiny.", "de": "Bessere Alltagsantworten als Tiny.", "pt": "Respostas do dia a dia melhores que Tiny.", "it": "Risposte quotidiane migliori di Tiny."},
+    "It still makes mistakes on facts and names.": {"en": "It still makes mistakes on facts and names.", "es": "Aún puede equivocarse con datos y nombres.", "fr": "Il peut encore se tromper sur les faits et les noms.", "de": "Bei Fakten und Namen kann es noch Fehler machen.", "pt": "Ainda pode errar fatos e nomes.", "it": "Può ancora sbagliare fatti e nomi."},
+    "A stronger instruct model for everyday conversation.": {"en": "A stronger instruct model for everyday conversation.", "es": "Un modelo de instrucciones más capaz para conversar a diario.", "fr": "Un modèle instructif plus performant pour les conversations quotidiennes.", "de": "Ein stärkeres Anweisungsmodell für Gespräche im Alltag.", "pt": "Um modelo de instruções mais capaz para conversas do dia a dia.", "it": "Un modello instruction più capace per le conversazioni quotidiane."},
+    "It needs more memory and may answer slowly on CPU.": {"en": "It needs more memory and may answer slowly on CPU.", "es": "Necesita más memoria y puede responder despacio solo con CPU.", "fr": "Il demande plus de mémoire et peut répondre lentement sur CPU.", "de": "Es braucht mehr Speicher und antwortet auf der CPU möglicherweise langsam.", "pt": "Precisa de mais memória e pode responder devagar só na CPU.", "it": "Richiede più memoria e può rispondere lentamente sulla CPU."},
+    "The most capable local model in this set.": {"en": "The most capable local model in this set.", "es": "El modelo local más capaz de esta selección.", "fr": "Le modèle local le plus performant de cette sélection.", "de": "Das leistungsfähigste lokale Modell dieser Auswahl.", "pt": "O modelo local mais capaz desta seleção.", "it": "Il modello locale più capace di questa selezione."},
+    "It needs the most memory and can be slow on CPU.": {"en": "It needs the most memory and can be slow on CPU.", "es": "Es el que más memoria necesita y puede ir lento solo con CPU.", "fr": "Il demande le plus de mémoire et peut être lent sur CPU.", "de": "Es benötigt am meisten Speicher und kann auf der CPU langsam sein.", "pt": "É o que mais precisa de memória e pode ser lento só na CPU.", "it": "Richiede più memoria e può essere lento sulla CPU."},
+    "This computer is running the legacy Qwen2.5 1.5B. It still works. Choose a tier above to replace it.": {"en": "This computer is running the legacy Qwen2.5 1.5B. It still works. Choose a tier above to replace it.", "es": "Este equipo usa el antiguo Qwen2.5 1.5B. Sigue funcionando. Elige un nivel arriba para sustituirlo.", "fr": "Cet ordinateur utilise l’ancien Qwen2.5 1.5B. Il fonctionne toujours. Choisissez un niveau ci-dessus pour le remplacer.", "de": "Auf diesem Computer läuft noch das ältere Qwen2.5 1.5B. Es funktioniert weiter. Wähle oben eine Stufe zum Ersetzen.", "pt": "Este computador usa o Qwen2.5 1.5B antigo. Ele continua funcionando. Escolha um nível acima para substituí-lo.", "it": "Questo computer usa il vecchio Qwen2.5 1.5B. Funziona ancora. Scegli un livello sopra per sostituirlo."},
+    "Qwen2.5 0.5B": {"en": "Qwen2.5 0.5B", "es": "Qwen2.5 0.5B", "fr": "Qwen2.5 0.5B", "de": "Qwen2.5 0.5B", "pt": "Qwen2.5 0.5B", "it": "Qwen2.5 0.5B"},
+    "Qwen3 1.7B": {"en": "Qwen3 1.7B", "es": "Qwen3 1.7B", "fr": "Qwen3 1.7B", "de": "Qwen3 1.7B", "pt": "Qwen3 1.7B", "it": "Qwen3 1.7B"},
+    "Qwen3 4B Instruct 2507": {"en": "Qwen3 4B Instruct 2507", "es": "Qwen3 4B Instruct 2507", "fr": "Qwen3 4B Instruct 2507", "de": "Qwen3 4B Instruct 2507", "pt": "Qwen3 4B Instruct 2507", "it": "Qwen3 4B Instruct 2507"},
+    "Qwen3 8B": {"en": "Qwen3 8B", "es": "Qwen3 8B", "fr": "Qwen3 8B", "de": "Qwen3 8B", "pt": "Qwen3 8B", "it": "Qwen3 8B"},
+    "Moonshine tiny": {"en": "Moonshine tiny", "es": "Moonshine tiny", "fr": "Moonshine tiny", "de": "Moonshine tiny", "pt": "Moonshine tiny", "it": "Moonshine tiny"},
+    "Moonshine base": {"en": "Moonshine base", "es": "Moonshine base", "fr": "Moonshine base", "de": "Moonshine base", "pt": "Moonshine base", "it": "Moonshine base"},
+    "Piper LJSpeech medium": {"en": "Piper LJSpeech medium", "es": "Piper LJSpeech medium", "fr": "Piper LJSpeech medium", "de": "Piper LJSpeech medium", "pt": "Piper LJSpeech medium", "it": "Piper LJSpeech medium"},
+    "Advanced": {"en": "Advanced", "es": "Avanzado", "fr": "Avancé", "de": "Erweitert", "pt": "Avançado", "it": "Avanzate"},
+    "Change the voice in Settings > Voice. Hearing selection is not available yet.": {"en": "Change the voice in Settings > Voice. Hearing selection is not available yet.", "es": "Cambia la voz en Ajustes > Voz. Aún no se puede elegir la escucha.", "fr": "Changez la voix dans Paramètres > Voix. Le choix de la reconnaissance vocale n’est pas encore disponible.", "de": "Ändere die Stimme unter Einstellungen > Stimme. Die Spracherkennung lässt sich noch nicht auswählen.", "pt": "Mude a voz em Configurações > Voz. Ainda não é possível escolher o reconhecimento de fala.", "it": "Cambia la voce in Impostazioni > Voce. La selezione del riconoscimento vocale non è ancora disponibile."},
+}
+for _text, _translations in _MINI_AI.items():
+    EN[_text] = _translations["en"]
+    for _code, _words in (("es", ES), ("fr", FR), ("de", DE), ("pt", PT), ("it", IT)):
+        _words[_text] = _translations[_code]
+
 EN.update({text: text for text in _ROWS})
 for _code, _words in _ROW_WORDS.items():
     {"es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}[_code].update(dict(zip(_ROWS, _words, strict=True)))
