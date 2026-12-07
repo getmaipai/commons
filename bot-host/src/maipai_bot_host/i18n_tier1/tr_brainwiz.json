@@ -40,7 +40,6 @@
     "Your model server": "Model sunucun",
     "Your robot needs a speech-to-text address to hear you and a text-to-speech address to talk.": "Robotun seni duyması için konuşmadan metne, konuşması için metinden konuşmaya bir adrese ihtiyacı var.",
     "Your voice goes to the servers of the vendor, outside your home.": "Sesin, evinin dışındaki sağlayıcı sunucularına gider.",
-    "the name your server uses": "sunucunun kullandığı ad",
-    "Better hearing: download 250 MB": "Daha iyi duyma: 250 MB indir"
+    "the name your server uses": "sunucunun kullandığı ad"
   }
 }

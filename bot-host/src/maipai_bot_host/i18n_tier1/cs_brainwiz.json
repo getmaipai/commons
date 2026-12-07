@@ -40,7 +40,6 @@
     "Your model server": "Váš modelový server",
     "Your robot needs a speech-to-text address to hear you and a text-to-speech address to talk.": "Váš robot potřebuje adresu pro řeč na text, aby vás slyšel, a adresu pro text na řeč, aby mluvil.",
     "Your voice goes to the servers of the vendor, outside your home.": "Váš hlas jde na servery dodavatele, mimo váš domov.",
-    "the name your server uses": "název, který používá váš server",
-    "Better hearing: download 250 MB": "Lepší sluch: stáhnout 250 MB"
+    "the name your server uses": "název, který používá váš server"
   }
 }
