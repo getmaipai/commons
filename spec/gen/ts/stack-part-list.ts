@@ -144,6 +144,13 @@ export const StackPartList = z
                         "MODEL-BG-SPEC-01: whether the model may run unattended background turns (the heartbeat, errands, price watches), the ones no person is waiting on. Optional, and absent means false. A model with no record, or a record with no turn_budget, is treated as false too (org rule 8, fail safe): an unattended turn never starts on a model nobody has measured.",
                       )
                       .default(false),
+                    /**STRICT-ARGS-01: whether the engine enforces a tool's argument schema at sample time when the tool definition carries `strict: true` (enum values, required and extra keys cannot be broken by the model). Home sets `strict: true` on this model's tool definitions only when this is true. Optional, and absent means false: a model nobody has probed is sent no flag (org rule 8, fail safe). Measured 2026-12-07 on the Stack chat engine: 0 of 42 forced and automatic calls broke an enum with the flag, 10 of 30 forced calls broke it without.*/
+                    strict_tool_args: z
+                      .boolean()
+                      .describe(
+                        "STRICT-ARGS-01: whether the engine enforces a tool's argument schema at sample time when the tool definition carries `strict: true` (enum values, required and extra keys cannot be broken by the model). Home sets `strict: true` on this model's tool definitions only when this is true. Optional, and absent means false: a model nobody has probed is sent no flag (org rule 8, fail safe). Measured 2026-12-07 on the Stack chat engine: 0 of 42 forced and automatic calls broke an enum with the flag, 10 of 30 forced calls broke it without.",
+                      )
+                      .default(false),
                     /**The interim rule (simple-turn-pipeline-2026-09-22.md point 3): a question whose target is the world runs the model call with tool_choice required over the search tool.*/
                     always_search: z
                       .boolean()

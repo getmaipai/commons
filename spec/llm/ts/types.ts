@@ -28,6 +28,9 @@ export interface ToolFunctionDef {
    * `args` field, unchanged (turnEngine.ts maps ToolSpec.args here
    * directly, no reshaping). */
   parameters: unknown;
+  /** STRICT-ARGS-01: ask the engine to hold the model's call to `parameters` at sample time. Sent only for a model whose record has
+   * `turn_budget.strict_tool_args: true`; an engine that ignores it still returns a call, which Home validates as before. */
+  strict?: boolean;
 }
 
 export interface ToolDefinition {

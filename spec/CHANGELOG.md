@@ -1,3 +1,7 @@
+## [spec-v0.1.553] - 2026-12-07
+
+- `model-capabilities.schema.json`: optional `turn_budget.strict_tool_args` (STRICT-ARGS-01), whether the engine enforces tool argument schemas at sample time when a tool definition carries `strict: true`; absent means false. `llm/ts/types.ts`: optional `strict` on `ToolFunctionDef`. Additive.
+
 ## [spec-v0.1.552] - 2026-12-07
 
 - `voice-library-entry.schema.json`: new `VoiceLibraryEntry` record (VOICES-10), the one shape the Voices browser reads whatever the voice source (catalog voice package, community corpus, engine preset): plain name, gender, language, country, accent with a verified flag, tone tags, source id and corpus, licence and attribution, clip address and how to render it. Additive; nothing existing changes.
