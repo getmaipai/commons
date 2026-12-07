@@ -455,13 +455,13 @@ _WEB_SEARCH = {
         "fr": "Rechercher sur le Web", "de": "Im Web suchen",
         "pt": "Pesquisar na web", "it": "Cerca sul web",
     },
-    "Sends questions to DuckDuckGo; uses Bing if needed. Turn off to keep them home.": {
-        "en": "Sends questions to DuckDuckGo; uses Bing if needed. Turn off to keep them home.",
-        "es": "Envía preguntas a DuckDuckGo y usa Bing si hace falta. Desactívala para mantenerlas en casa.",
-        "fr": "Envoie les questions à DuckDuckGo et utilise Bing si besoin. Désactivez-la pour les garder chez vous.",
-        "de": "Sendet Fragen an DuckDuckGo und nutzt Bing bei Bedarf. Ausschalten, damit sie zu Hause bleiben.",
-        "pt": "Envia perguntas ao DuckDuckGo e usa o Bing se necessário. Desative para mantê-las em casa.",
-        "it": "Invia le domande a DuckDuckGo e usa Bing se serve. Disattivala per tenerle a casa.",
+    "Sends what you ask to a web search engine (Bing or Yahoo, or Wikipedia for plain facts). Turn it off to keep everything in your home.": {
+        "en": "Sends what you ask to a web search engine (Bing or Yahoo, or Wikipedia for plain facts). Turn it off to keep everything in your home.",
+        "es": "Envía lo que preguntas a un buscador web (Bing o Yahoo, o Wikipedia para datos sencillos). Desactívala para mantener todo en tu casa.",
+        "fr": "Envoie ce que vous demandez à un moteur de recherche (Bing ou Yahoo, ou Wikipédia pour les faits simples). Désactivez-la pour tout garder chez vous.",
+        "de": "Sendet Ihre Frage an eine Websuchmaschine (Bing oder Yahoo, oder Wikipedia für einfache Fakten). Ausschalten, damit alles bei Ihnen zu Hause bleibt.",
+        "pt": "Envia o que você pergunta a um mecanismo de busca (Bing ou Yahoo, ou a Wikipédia para fatos simples). Desative para manter tudo em casa.",
+        "it": "Invia ciò che chiedi a un motore di ricerca web (Bing o Yahoo, o Wikipedia per i fatti semplici). Disattivala per tenere tutto a casa.",
     },
     "Web search works only with the built-in local model.": {
         "en": "Web search works only with the built-in local model.",

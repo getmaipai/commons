@@ -1,6 +1,6 @@
 {
   "lang": "pl",
   "strings": {
-    "Sends questions to DuckDuckGo; uses Bing if needed. Turn off to keep them home.": "Wysyła pytania do DuckDuckGo i używa Bing w razie potrzeby. Wyłącz, aby pozostały w domu."
+    "Sends what you ask to a web search engine (Bing or Yahoo, or Wikipedia for plain facts). Turn it off to keep everything in your home.": "Wysyła to, o co pytasz, do wyszukiwarki internetowej (Bing lub Yahoo, albo Wikipedia dla prostych faktów). Wyłącz, aby wszystko zostało w domu."
   }
 }
