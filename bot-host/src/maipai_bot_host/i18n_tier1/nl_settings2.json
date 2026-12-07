@@ -23,7 +23,7 @@
     "Web search works only with the built-in local model.": "Zoeken op het web werkt alleen met het ingebouwde lokale model.",
     "Built-in model only": "Alleen ingebouwd model",
     "Smarter understanding": "Slimmer begrip",
-    "Uses a small extra model to work out what you want. Stays on this computer.": "Gebruikt een klein extra model om te bepalen wat je wilt. Blijft op deze computer.",
+    "Uses a small extra model to understand you. Stays on this computer.": "Gebruikt een klein extra model om te bepalen wat je wilt. Blijft op deze computer.",
     "Steady speech": "Vlotte spraak",
     "Speech tuning": "Spraakafstemming",
     "Builds the whole reply first when this computer is busy.": "Bouwt eerst het hele antwoord op als deze computer het druk heeft.",
@@ -45,6 +45,7 @@
     "It says one short line when the battery drops to this level.": "Hij zegt één korte zin als de batterij tot dit niveau daalt.",
     "doc.title.mini-ai-updates": "MaiPai Mini-AI bijwerken",
     "doc.title.remember-things": "Onthouden wat ik vertel",
-    "doc.title.stop-words": "Stopwoorden"
+    "doc.title.stop-words": "Stopwoorden",
+    "Face groups": "Gezichtsgroepen"
   }
 }

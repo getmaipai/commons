@@ -23,7 +23,7 @@
     "Web search works only with the built-in local model.": "Web araması yalnızca yerleşik yerel modelle çalışır.",
     "Built-in model only": "Yalnızca yerleşik model",
     "Smarter understanding": "Daha akıllı anlama",
-    "Uses a small extra model to work out what you want. Stays on this computer.": "Ne istediğinizi anlamak için küçük bir ek model kullanır. Bu bilgisayarda kalır.",
+    "Uses a small extra model to understand you. Stays on this computer.": "Ne istediğinizi anlamak için küçük bir ek model kullanır. Bu bilgisayarda kalır.",
     "Steady speech": "Kesintisiz konuşma",
     "Speech tuning": "Konuşma ayarı",
     "Builds the whole reply first when this computer is busy.": "Bu bilgisayar meşgulken önce yanıtın tamamını hazırlar.",
@@ -45,6 +45,7 @@
     "It says one short line when the battery drops to this level.": "Pil bu düzeye düştüğünde tek kısa bir cümle söyler.",
     "doc.title.mini-ai-updates": "MaiPai Mini yapay zekâsını güncelle",
     "doc.title.remember-things": "Anlattıklarımı hatırla",
-    "doc.title.stop-words": "Durdurma sözcükleri"
+    "doc.title.stop-words": "Durdurma sözcükleri",
+    "Face groups": "Yüz grupları"
   }
 }

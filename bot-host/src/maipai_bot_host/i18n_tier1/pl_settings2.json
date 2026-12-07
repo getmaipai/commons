@@ -23,7 +23,7 @@
     "Web search works only with the built-in local model.": "Wyszukiwanie w sieci działa tylko z wbudowanym modelem lokalnym.",
     "Built-in model only": "Tylko model wbudowany",
     "Smarter understanding": "Lepsze rozumienie",
-    "Uses a small extra model to work out what you want. Stays on this computer.": "Używa małego dodatkowego modelu, aby ustalić, czego chcesz. Zostaje na tym komputerze.",
+    "Uses a small extra model to understand you. Stays on this computer.": "Używa małego dodatkowego modelu, aby ustalić, czego chcesz. Zostaje na tym komputerze.",
     "Steady speech": "Płynna mowa",
     "Speech tuning": "Dostrajanie mowy",
     "Builds the whole reply first when this computer is busy.": "Gdy ten komputer jest zajęty, najpierw buduje całą odpowiedź.",
@@ -45,6 +45,7 @@
     "It says one short line when the battery drops to this level.": "Mówi jedno krótkie zdanie, gdy bateria spadnie do tego poziomu.",
     "doc.title.mini-ai-updates": "Zaktualizuj MaiPai Mini AI",
     "doc.title.remember-things": "Zapamiętuj to, co mówię",
-    "doc.title.stop-words": "Słowa zatrzymujące"
+    "doc.title.stop-words": "Słowa zatrzymujące",
+    "Face groups": "Grupy twarzy"
   }
 }

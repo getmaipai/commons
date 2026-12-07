@@ -23,7 +23,7 @@
     "Web search works only with the built-in local model.": "Hledání na webu funguje jen s vestavěným místním modelem.",
     "Built-in model only": "Jen vestavěný model",
     "Smarter understanding": "Chytřejší porozumění",
-    "Uses a small extra model to work out what you want. Stays on this computer.": "Používá malý další model, aby zjistil, co chcete. Zůstává v tomto počítači.",
+    "Uses a small extra model to understand you. Stays on this computer.": "Používá malý další model, aby zjistil, co chcete. Zůstává v tomto počítači.",
     "Steady speech": "Plynulá řeč",
     "Speech tuning": "Ladění řeči",
     "Builds the whole reply first when this computer is busy.": "Když je tento počítač vytížený, nejdřív sestaví celou odpověď.",
@@ -45,6 +45,7 @@
     "It says one short line when the battery drops to this level.": "Řekne jednu krátkou větu, když baterie klesne na tuto úroveň.",
     "doc.title.mini-ai-updates": "Aktualizace MaiPai Mini AI",
     "doc.title.remember-things": "Pamatovat si, co říkám",
-    "doc.title.stop-words": "Zastavovací slova"
+    "doc.title.stop-words": "Zastavovací slova",
+    "Face groups": "Skupiny obličejů"
   }
 }

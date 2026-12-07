@@ -23,7 +23,7 @@
     "Web search works only with the built-in local model.": "Websøgning virker kun med den indbyggede lokale model.",
     "Built-in model only": "Kun indbygget model",
     "Smarter understanding": "Bedre forståelse",
-    "Uses a small extra model to work out what you want. Stays on this computer.": "Bruger en lille ekstra model til at finde ud af, hvad du vil. Bliver på denne computer.",
+    "Uses a small extra model to understand you. Stays on this computer.": "Bruger en lille ekstra model til at finde ud af, hvad du vil. Bliver på denne computer.",
     "Steady speech": "Jævn tale",
     "Speech tuning": "Tale-justering",
     "Builds the whole reply first when this computer is busy.": "Bygger hele svaret først, når denne computer har travlt.",
@@ -45,6 +45,7 @@
     "It says one short line when the battery drops to this level.": "Den siger én kort sætning, når batteriet falder til dette niveau.",
     "doc.title.mini-ai-updates": "Opdater MaiPai Mini-AI",
     "doc.title.remember-things": "Husk det, jeg fortæller",
-    "doc.title.stop-words": "Stopord"
+    "doc.title.stop-words": "Stopord",
+    "Face groups": "Ansigtsgrupper"
   }
 }
