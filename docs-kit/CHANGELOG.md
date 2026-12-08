@@ -4,6 +4,12 @@ Versions follow semver, tagged `docs-kit-vX.Y.Z`. Everything stays `0.x` until S
 
 ## [Unreleased]
 
+## [docs-kit-v0.2.1] - 2026-12-08
+
+### Fixed
+- Scaffold sync calls the real docs gate (`standards/bin/docs-gate.ts`, std-v0.4.0): the repo, the repo that owns each shared folder, and the publish check on every copied file. The guessed `docs-gate.sh` call is gone.
+- Scaffold README passes the gate (it had no H1); it documents the baseline and `--require-gate`.
+
 ## [docs-kit-v0.2.0] - 2026-12-08
 
 ### Added

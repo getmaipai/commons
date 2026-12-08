@@ -47,8 +47,17 @@ describe.skipIf(!!process.env.SKIP_SCAFFOLD_BUILD)('scaffold build', () => {
   test('includes a page shared from another source root, with its link resolved', () => {
     const f = join(out, 'docs/user/shared/privacy.html');
     expect(existsSync(f)).toBe(true);
-    expect(read(f)).toContain('href="/docs/user/start"');
+    expect(read(f)).toContain('href="/docs/user/shared/words"');
   });
+  test('the docs gate refuses a bad page and the build fails', () => {
+    const bad = mkdtempSync(join(tmpdir(), 'sbbad-'));
+    const rb = Bun.spawnSync(['bash', join(root, 'scripts/build-scaffold.sh'), bad], { env: { ...process.env, BAD_PAGE: '1' }, timeout: 280_000 });
+    expect(rb.exitCode).not.toBe(0);
+    const log = rb.stdout.toString() + rb.stderr.toString();
+    expect(log).toContain('docs gate failed');
+    expect(log).toContain('docs/user/bad.md');
+    expect(existsSync(join(bad, 'docs/site/out/index.html'))).toBe(false);
+  }, 300_000);
   test('has About, Legal and a docs page; an unfronted plan is not published', () => {
     expect(existsSync(join(out, 'about.html')) || existsSync(join(out, 'about/index.html'))).toBe(true);
     expect(read(join(out, existsSync(join(out, 'legal.html')) ? 'legal.html' : 'legal/index.html'))).toContain('not affiliated with');

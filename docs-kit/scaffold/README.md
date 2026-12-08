@@ -3,6 +3,9 @@ title: "Run the __NAME__ site"
 type: how-to
 audience: developer
 ---
+
+# Run the __NAME__ site
+
 This folder is the public site for __NAME__: a landing page, a docs site, an About page and a Legal notice, built from the shared `@maipai/docs-kit`. Build it with `bun install` and `bun run build`; the static site lands in `out/`.
 
 ## Build and preview
@@ -24,7 +27,11 @@ You know it worked when `out/index.html` exists and the build prints no star-che
 
 `bun run sync` copies pages from the repo's `docs/` folder. A file is a page only when its front matter has `type:` and `audience:`. A file with no front matter (a log, plan or bench note) is never published. A file with only one of the two fails the sync.
 
-The sync calls the docs gate from the org standards core, `std-v0.4.0`. Until that tag exists the sync warns and continues; run `bun scripts/sync-docs.ts --require-gate` before publishing. The `TODO(std-v0.4.0)` in `scripts/sync-docs.ts` marks the line to confirm once the tag is out.
+Before it copies anything the sync runs the docs gate from the org standards core, `std-v0.4.0`: the gate on this repo, the gate on each repo that owns a shared source folder, then the publish check on every file copied. A new violation stops the build and prints the page and the rule.
+
+- The core is found through `MAIPAI_STANDARDS_DIR` (default: the `.github` checkout next to this repo). Without it the sync warns and continues for a local preview; add `--require-gate` (`bun scripts/sync-docs.ts --require-gate`) before publishing.
+- A repo that already has old pages writes its baseline once: `bun "$STANDARDS_DIR/standards/bin/docs-gate.ts" . --write-baseline`, where `STANDARDS_DIR` comes from `bash ../.github/standards/bin/ensure-tag.sh std-v0.4.0`. Commit `docs/.docs-gate-baseline.json`. A new site has none.
+- Fix a page, then run the gate with `--shrink` to drop its baseline entry. The baseline only shrinks.
 
 ## Include pages shared from another repo
 
@@ -36,7 +43,7 @@ Pages that several repos need live once, in one repo, and each site includes the
 
 - `from` is a folder relative to this repo's root, so the other repo must be checked out beside this one.
 - `into` is where the pages appear under `/docs`. Pages keep their folder shape and get a section in the sidebar.
-- Shared pages follow the same rules as your own: front matter with `type:` and `audience:`, and the docs gate runs on them too.
+- Shared pages follow the same rules as your own: front matter with `type:` and `audience:`. The gate runs on the repo that owns them (its own baseline applies), and the publish check runs on every shared file. The `from` folder must be inside a git checkout.
 - A relative link from a shared page to another published page becomes a site link. A relative link to anything unpublished stops the sync; use a full web address.
 - Two sources that publish the same address stop the sync. Change `into`.
 - A missing `from` folder stops the sync with the path it looked for.
