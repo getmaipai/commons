@@ -4,6 +4,11 @@ Versions follow semver, tagged `docs-kit-vX.Y.Z`. Everything stays `0.x` until S
 
 ## [Unreleased]
 
+## [docs-kit-v0.2.0] - 2026-12-08
+
+### Added
+- Scaffold docs sync accepts extra page roots through `docs-sources.json` (`from`, `into`), gates them, resolves their relative links and reports clashes.
+
 ## [docs-kit-v0.1.0] - 2026-12-08
 
 ### Added

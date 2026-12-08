@@ -26,6 +26,21 @@ You know it worked when `out/index.html` exists and the build prints no star-che
 
 The sync calls the docs gate from the org standards core, `std-v0.4.0`. Until that tag exists the sync warns and continues; run `bun scripts/sync-docs.ts --require-gate` before publishing. The `TODO(std-v0.4.0)` in `scripts/sync-docs.ts` marks the line to confirm once the tag is out.
 
+## Include pages shared from another repo
+
+Pages that several repos need live once, in one repo, and each site includes them at build time without copying them. Declare each shared folder in `docs-sources.json` next to `package.json`:
+
+```json
+{ "sources": [ { "from": "../bot/docs/user/shared", "into": "user/shared" } ] }
+```
+
+- `from` is a folder relative to this repo's root, so the other repo must be checked out beside this one.
+- `into` is where the pages appear under `/docs`. Pages keep their folder shape and get a section in the sidebar.
+- Shared pages follow the same rules as your own: front matter with `type:` and `audience:`, and the docs gate runs on them too.
+- A relative link from a shared page to another published page becomes a site link. A relative link to anything unpublished stops the sync; use a full web address.
+- Two sources that publish the same address stop the sync. Change `into`.
+- A missing `from` folder stops the sync with the path it looked for.
+
 ## Keep the chrome standard
 
 The nav has one Docs link, a Sponsor link and a "View on GitHub" link. The footer has the legal notice link and the licence line. The build fails if any source here contains a star count, a star button or code that reads star data from GitHub. Do not add per-site nav links; put extra links in `footerLinks` in `src/lib/site.ts`.

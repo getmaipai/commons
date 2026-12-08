@@ -44,6 +44,11 @@ describe.skipIf(!!process.env.SKIP_SCAFFOLD_BUILD)('scaffold build', () => {
     }
     expect(html).not.toMatch(/\bstars?\b|★/i);
   });
+  test('includes a page shared from another source root, with its link resolved', () => {
+    const f = join(out, 'docs/user/shared/privacy.html');
+    expect(existsSync(f)).toBe(true);
+    expect(read(f)).toContain('href="/docs/user/start"');
+  });
   test('has About, Legal and a docs page; an unfronted plan is not published', () => {
     expect(existsSync(join(out, 'about.html')) || existsSync(join(out, 'about/index.html'))).toBe(true);
     expect(read(join(out, existsSync(join(out, 'legal.html')) ? 'legal.html' : 'legal/index.html'))).toContain('not affiliated with');
