@@ -110,22 +110,6 @@ test("Coding sections follow the home and account audiences", () => {
   expect(account.tabs.find((t: any) => t.id === "coding")).toMatchObject({ min_role: "child", view: "account.coding_keys", needs: ["coding.allowed_for_me"] });
 });
 
-test("Home mode parses, matches its options, passes copy lint, and appears in the Coding card", () => {
-  const homeMode = keys.find(k => k.key === "coding.home_mode")!;
-  expect(SettingsKey.parse(homeMode)).toEqual(homeMode);
-  expect(homeMode).toMatchObject({ scope: "household", selector: "select", default: "normal",
-    range: { options: ["normal", "coding"] }, lives_in: "household.coding", level: "basic",
-    secret: false, honoured_by: ["home"] });
-  expect(homeMode.range.options).toContain(homeMode.default);
-  const baseline = read("settings/copy-lint-baseline.json");
-  expect(lintSettingCopy(keys, baseline)).toEqual([]);
-  const codingCard = read("settings/areas.json").areas.find((a: any) => a.id === "settings")
-    .sections.find((s: any) => s.id === "stack").cards;
-  expect(codingCard).toContainEqual({ label: "Coding", group: homeMode.lives_in, scope: "household", tab: "maintain" });
-  expect(SettingsKey.parse(read("fixtures/records/settings-key.coding-home-mode.example.json")))
-    .toEqual(read("fixtures/records/settings-key.coding-home-mode.example.json"));
-});
-
 test("coding mode readiness validates the fixture and keeps its eight items in order", () => {
   const schemaValidate = ajv.compile(read("schemas/coding-mode-readiness.schema.json"));
   const ids = ["coding_enabled", "engine", "pieces", "hardware", "memory", "self_test", "client", "bench"];

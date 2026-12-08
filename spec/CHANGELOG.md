@@ -1,3 +1,7 @@
+## [spec-v0.1.555] - 2026-12-08
+
+- Settings (QWEN4-ONLY-01): remove the `coding.home_mode` key and its fixture. Home no longer switches modes: chat and coding run on one model, so there is nothing to choose. The `CodingModeReadiness` record stays.
+
 ## [spec-v0.1.554] - 2026-12-08
 
 - Settings (ACCT-UI-02): view `account.connected_accounts` (a "Connected accounts" tab on the profile page, adults only) and the household card "Mail and calendar sign-in" (apps, Connections) with six write-only secret keys under `integrations.*` (`google_client_id`, `google_client_secret`, `microsoft_client_id`, `microsoft_client_secret`, `microsoft_tenant`, `other_server`). Additive.
