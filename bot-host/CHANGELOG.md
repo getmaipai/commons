@@ -1,3 +1,7 @@
+## bot-host-v0.3.0: the language framework (2026-12-08)
+
+`maipai_bot_host.i18n` (`t`, `catalog`, `normalize`, the merged catalogs), the word tables `i18n_*.py`, the tier 1 and fill word files (`i18n_tier1/`, `i18n_fill/`), `dashboard_languages` and `spelling_aliases`, moved from the StackChan host with their history. Self-contained: no import of any bot. Debt: 147 strings still name the first bot; a test holds that number as a ceiling that may only shrink, and the fix is a bot-name token filled in by each bot.
+
 ## bot-host-v0.2.0: the hal seam (2026-12-08)
 
 `maipai_bot_host.hal` (seam, envelope, errors), moved from the StackChan host with its history. Imports are now `from maipai_bot_host.hal.seam import ...`. Adds numpy and pydantic as dependencies. Known gap: the seam's axes and `HeadPose`/`AntennaPositions` are shaped for head-and-antenna bodies; a body with legs or no head needs the seam generalized before its repo uses it.

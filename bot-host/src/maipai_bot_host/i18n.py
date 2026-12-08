@@ -261,7 +261,7 @@ CATALOG: dict[str, dict[str, str]] = {
 
 def _merge_more() -> None:
     """Add the unit-extras words and the French, German, Portuguese and Italian catalogs (i18n_more.py)."""
-    from maipai_body import i18n_more as more
+    from maipai_bot_host import i18n_more as more
 
     CATALOG["en"].update(more.EN)
     CATALOG["es"].update(more.ES)
@@ -269,94 +269,94 @@ def _merge_more() -> None:
     CATALOG["de"] = more.DE
     CATALOG["pt"] = more.PT
     CATALOG["it"] = more.IT
-    from maipai_body import i18n_pictures as pictures
+    from maipai_bot_host import i18n_pictures as pictures
 
     for code, words in pictures.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_design as design
+    from maipai_bot_host import i18n_design as design
 
     for code, words in design.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_polish as polish
+    from maipai_bot_host import i18n_polish as polish
 
     for code, words in polish.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_remote as remote
+    from maipai_bot_host import i18n_remote as remote
 
     for code, words in remote.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_pages as swipe_pages_words
+    from maipai_bot_host import i18n_pages as swipe_pages_words
 
     for code, words in swipe_pages_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_lock as lock_words
+    from maipai_bot_host import i18n_lock as lock_words
 
     for code, words in lock_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_link as link_words
+    from maipai_bot_host import i18n_link as link_words
 
     for code, words in link_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_family as family_words
+    from maipai_bot_host import i18n_family as family_words
 
     for code, words in family_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_character as character_words
+    from maipai_bot_host import i18n_character as character_words
 
     for code, words in character_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_wakemaker as wakemaker_words
+    from maipai_bot_host import i18n_wakemaker as wakemaker_words
 
     for code, words in wakemaker_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_wake as wake_words
+    from maipai_bot_host import i18n_wake as wake_words
 
     for code, words in wake_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_dash as dash_words
+    from maipai_bot_host import i18n_dash as dash_words
 
     for code, words in dash_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_aitime as aitime_words
+    from maipai_bot_host import i18n_aitime as aitime_words
 
     for code, words in aitime_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_literals as literal_words
+    from maipai_bot_host import i18n_literals as literal_words
 
     for code, words in literal_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_wizard as wizard_words
+    from maipai_bot_host import i18n_wizard as wizard_words
 
     for code, words in wizard_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_addrobot as addrobot_words
+    from maipai_bot_host import i18n_addrobot as addrobot_words
 
     for code, words in addrobot_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_welcome as welcome_words
+    from maipai_bot_host import i18n_welcome as welcome_words
 
     for code, words in welcome_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_brainwiz as brainwiz_words
+    from maipai_bot_host import i18n_brainwiz as brainwiz_words
 
     for code, words in brainwiz_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_locks as locks_words
+    from maipai_bot_host import i18n_locks as locks_words
 
     for code, words in locks_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_leftcol as leftcol_words
+    from maipai_bot_host import i18n_leftcol as leftcol_words
 
     for code, words in leftcol_words.CATALOGS.items():
         CATALOG[code].update(words)
-    from maipai_body import i18n_installwiz as installwiz_words
+    from maipai_bot_host import i18n_installwiz as installwiz_words
 
     for code, words in installwiz_words.CATALOGS.items():
         CATALOG[code].update(words)
 
 
 def _merge_fill() -> None:
-    """Machine-drafted translations (not reviewed by a native speaker): host/maipai_body/i18n_fill/<lang>_<n>.json.
+    """Machine-drafted translations (not reviewed by a native speaker): host/maipai_bot_host/i18n_fill/<lang>_<n>.json.
     A fill only replaces a word that is still the English text or missing, so a reviewed translation always wins."""
     import json
     from pathlib import Path
@@ -372,7 +372,7 @@ def _merge_fill() -> None:
 
 
 def _merge_reviewed() -> None:
-    """Translations a native speaker has read and corrected: host/maipai_body/i18n_reviewed/<lang>.json, written by scripts/translation-pack.py import
+    """Translations a native speaker has read and corrected: maipai_bot_host/i18n_reviewed/<lang>.json, written by scripts/translation-pack.py import
     (docs/dev/translation-review/). Read last, so a reviewed word wins over a catalog word and over a machine draft."""
     import json
     from pathlib import Path
@@ -389,7 +389,7 @@ def _merge_reviewed() -> None:
 
 _merge_more()
 _merge_fill()
-from maipai_body import i18n_tier1 as _tier1  # noqa: E402  Dutch, Polish, Turkish, Swedish, Danish, Norwegian, Czech: machine drafts
+from maipai_bot_host import i18n_tier1 as _tier1  # noqa: E402  Dutch, Polish, Turkish, Swedish, Danish, Norwegian, Czech: machine drafts
 
 _tier1.register(CATALOG)
 ALL_LANGUAGES = SUPPORTED + _tier1.CODES  # SUPPORTED stays the six complete languages (the per-module word tables); tier 1 drafts are added here

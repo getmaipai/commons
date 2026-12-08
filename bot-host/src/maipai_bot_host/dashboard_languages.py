@@ -28,7 +28,7 @@ def flag(country: str) -> str:
 
 def entries() -> list[dict[str, Any]]:
     """Every dashboard language in catalog order: ``code``, ``flag``, ``native`` (its own name), ``label`` (flag and name) and ``draft``."""
-    from maipai_body import i18n, i18n_tier1
+    from maipai_bot_host import i18n, i18n_tier1
 
     out: list[dict[str, Any]] = []
     for code in i18n.ALL_LANGUAGES:
