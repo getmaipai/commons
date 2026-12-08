@@ -1,6 +1,6 @@
-"""Shared envelope clamping for a body profile's real client and fake (first used by the Reachy Mini body).
+"""Shared envelope clamping for a body profile's real client and fake .
 
-Both ``client.ReachyMiniClient`` and ``fake.FakeReachyMiniClient`` clamp
+A body's real client and its fake both clamp
 targets against ``profile.py``'s axes with this one set of checks, so the
 same test suite proves the same promise, "raises OutOfEnvelope before
 anything reaches the daemon", against both.
@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import math
 
-from maipai_body.hal.errors import OutOfEnvelope
-from maipai_body.hal.seam import AntennaPositions, AxisLimit, BodyProfile, HeadPose
+from maipai_bot_host.hal.errors import OutOfEnvelope
+from maipai_bot_host.hal.seam import AntennaPositions, AxisLimit, BodyProfile, HeadPose
 
 
 def axis_bounds_rad(axis: AxisLimit) -> tuple[float, float]:
@@ -28,10 +28,7 @@ def clamp_angle(profile: BodyProfile, axis_name: str, value: float) -> None:
     axis = profile.axis(axis_name)
     low, high = axis_bounds_rad(axis)
     if not (low <= value <= high):
-        raise OutOfEnvelope(
-            f"{axis_name} target {value:.4f} rad is outside "
-            f"[{low:.4f}, {high:.4f}] rad ({axis.source}, {axis.date})"
-        )
+        raise OutOfEnvelope(f"{axis_name} target {value:.4f} rad is outside [{low:.4f}, {high:.4f}] rad ({axis.source}, {axis.date})")
 
 
 def clamp_target(

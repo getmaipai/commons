@@ -1,13 +1,13 @@
 """The HAL seam every body profile implements.
 
 Nothing above this seam may learn a vendor's name (AGENTS.md;
-``docs/dev/design-reachy-mini-2026-09-27.md`` section 2). A body is a
+the bot repo's design notes). A body is a
 profile that declares its axes, channels, sensors and speech placement
 once (``BodyProfile``), and the actuator, state feed, audio, camera and
 IMU protocols below are the only way anything above the seam touches
-hardware. A body's own client module (``maipai_body.bodies.<id>.client``)
+hardware. A body's own client module (a bot's own ``bodies.<id>.client``)
 is the one place that imports a vendor SDK; a fake
-(``maipai_body.bodies.<id>.fake``) replays recorded fixtures through the
+(``bodies.<id>.fake``) replays recorded fixtures through the
 identical protocols so the same test suite runs against both.
 """
 
@@ -48,9 +48,7 @@ class BodyProfile(BaseModel):
     """One body's declaration: what it has, never how it is driven.
 
     ``capabilities`` are ids from the body-capability vocabulary
-    (commons' BODY-VOCAB-01 / RM-00, not yet landed in
-    ``commons/spec/vocab/`` as of this profile's writing; see
-    ``bodies/reachy_mini/profile.py`` for the reconciliation note).
+    (``commons/spec/vocab/``).
     """
 
     id: str

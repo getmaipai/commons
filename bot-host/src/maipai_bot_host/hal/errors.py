@@ -1,6 +1,6 @@
 """Errors the HAL seam raises.
 
-A body-specific client (``maipai_body.bodies.<id>.client``) never raises
+A body-specific client (a bot's own ``bodies.<id>.client``) never raises
 anything across the seam except these three and ``KeyError`` from
 ``BodyProfile.axis``. Anything above the seam catches these, never a
 vendor's own exception type.
