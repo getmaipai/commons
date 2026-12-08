@@ -1,5 +1,3 @@
-
-
 def test_display_name_and_persona_defaults_and_overrides():
     from maipai_bot_host.identity import BotIdentity
 
