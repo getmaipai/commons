@@ -1,0 +1,26 @@
+{
+ "lang": "da",
+ "strings": {
+  "Characters": "Karakterer",
+  "Use": "Brug",
+  "Copy": "Kopiér",
+  "Edit": "Rediger",
+  "Signed": "Signeret",
+  "Made at home": "Lavet derhjemme",
+  "Back to the plain robot": "Brug den enkle robot",
+  "Persona": "Personlighed",
+  "Voice name": "Stemmenavn",
+  "Screen color": "Skærmfarve",
+  "Save": "Gem",
+  "Pick one to change the face, the voice and the way of talking together.": "Vælg en for at ændre ansigt, stemme og måde at tale på samlet.",
+  "Install the {s} style first": "Installér først stilen {s}",
+  "Short name for the copy": "Kort navn til kopien",
+  "Delete this copy? The original stays.": "Slet denne kopi? Originalen bliver.",
+  "{n} of {m}": "{n} af {m}",
+  "A wake phrase needs a trained wake model. Without one it does nothing.": "En vækkefrase kræver en trænet vækkemodel. Uden den gør den ingenting.",
+  "Pick one of your copies to edit.": "Vælg en af dine kopier at redigere.",
+  "Default voice": "Standardstemme",
+  "Your speech engine has one voice. Voices appear here when it offers more.": "Din talemotor har én stemme. Flere stemmer vises her, når den tilbyder flere.",
+  "doc.title.characters": "Karakterer"
+ }
+}

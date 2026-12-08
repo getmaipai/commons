@@ -1,0 +1,32 @@
+{
+  "lang": "da",
+  "strings": {
+    "Background": "Baggrund",
+    "Brain": "Hjerne",
+    "Captions": "Undertekster",
+    "Character": "Karakter",
+    "Connect to Wi-Fi": "Opret forbindelse til Wi-Fi",
+    "Connected": "Forbundet",
+    "Control": "Kontrol",
+    "Default": "Standard",
+    "Diagnostics": "Diagnostik",
+    "Encrypted link": "Krypteret forbindelse",
+    "Find my robot": "Find min robot",
+    "General": "Generelt",
+    "Not set": "Ikke angivet",
+    "On": "Til",
+    "On now": "Til nu",
+    "Packs library": "Pakkebibliotek",
+    "Pair a robot": "Par en robot",
+    "Pick a look": "Vælg et udseende",
+    "Pick your robot": "Vælg din robot",
+    "Plain": "Almindelig",
+    "Privacy & Safety": "Privatliv og sikkerhed",
+    "Quiet": "Ro",
+    "Safety policy": "Sikkerhedspolitik",
+    "Try remote control": "Prøv fjernbetjeningen",
+    "Version": "Version",
+    "Voice": "Stemme",
+    "Your own model": "Din egen model"
+  }
+}

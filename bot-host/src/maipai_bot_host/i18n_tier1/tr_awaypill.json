@@ -1,0 +1,9 @@
+{
+ "lang": "tr",
+ "strings": {
+  "Ready": "Hazır",
+  "Needs a key": "Anahtar eksik",
+  "Needs a computer": "Bilgisayar eksik",
+  "Not set up (optional)": "Kurulmadı (isteğe bağlı)"
+ }
+}

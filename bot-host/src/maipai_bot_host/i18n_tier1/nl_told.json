@@ -1,0 +1,7 @@
+{
+ "lang": "nl",
+ "strings": {
+  "Your robot was told. It shows that it is being set up.": "Je robot is gewaarschuwd. Hij laat zien dat hij wordt ingesteld.",
+  "This robot's software is older, so its own screen may keep saying it is waiting. The install is still running.": "De software van deze robot is ouder, dus het scherm kan blijven zeggen dat hij wacht. De installatie loopt gewoon door."
+ }
+}

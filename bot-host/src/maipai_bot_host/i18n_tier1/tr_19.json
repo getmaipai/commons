@@ -1,0 +1,21 @@
+{
+  "lang": "tr",
+  "strings": {
+    "AI": "YZ",
+    "Choosing a public server means the robot or this computer contacts it.": "Herkese açık bir sunucu seçmek, robotun veya bu bilgisayarın ona bağlanması demektir.",
+    "Hosted": "Barındırılan",
+    "Listening engine": "Dinleme motoru",
+    "Model and address": "Model ve adres",
+    "My own server": "Kendi sunucum",
+    "Server address": "Sunucu adresi",
+    "Speaking engine": "Konuşma motoru",
+    "Speech": "Konuşma",
+    "Test the server": "Sunucuyu sına",
+    "The default contacts nothing outside your home.": "Varsayılan, evinizin dışında hiçbir şeye bağlanmaz.",
+    "The model and where it runs are under AI.": "Model ve çalıştığı yer YZ bölümünde.",
+    "The way it talks is under Personalize.": "Konuşma biçimi Özelleştir bölümünde.",
+    "This robot's firmware cannot change its time server yet. Update the firmware.": "Bu robotun yazılımı saat sunucusunu henüz değiştiremiyor. Yazılımı güncelle.",
+    "Time source": "Saat kaynağı",
+    "doc.title.time": "Saat"
+  }
+}

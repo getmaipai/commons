@@ -1,0 +1,29 @@
+{
+  "lang": "tr",
+  "strings": {
+    "Stop": "Durdur",
+    "Stopping": "Durduruluyor",
+    "Starting": "Başlatılıyor",
+    "Working": "Çalışıyor",
+    "Downloading from {site}": "{site} adresinden indiriliyor",
+    "Checking the file": "Dosya denetleniyor",
+    "Unpacking": "Açılıyor",
+    "Putting the new AI in place": "Yeni yapay zekâ yerine konuyor",
+    "Installing the speech runtime": "Konuşma çalışma ortamı kuruluyor",
+    "Testing the AI": "Yapay zekâ test ediliyor",
+    "{part}, file {n} of {of}": "{part}, dosya {n}/{of}",
+    "{done} of {total}": "{done} / {total}",
+    "{speed} per second": "saniyede {speed}",
+    "Less than a minute left": "Bir dakikadan az kaldı",
+    "About 1 minute left": "Yaklaşık 1 dakika kaldı",
+    "About {minutes} minutes left": "Yaklaşık {minutes} dakika kaldı",
+    "Small understanding model": "Küçük anlama modeli",
+    "Person and face detectors": "Kişi ve yüz algılayıcıları",
+    "Speech runtime": "Konuşma çalışma ortamı",
+    "Installing {percent}%": "Kuruluyor {percent}%",
+    "This downloads the new AI first. Your current AI keeps working until it is ready.": "Önce yeni yapay zekâ indirilir. Mevcut yapay zekân yenisi hazır olana kadar çalışmaya devam eder.",
+    "Stopped. The downloaded parts are kept. Press Download to continue.": "Durduruldu. İndirilen parçalar saklandı. Devam etmek için İndir düğmesine bas.",
+    "Stopped. The downloaded parts are kept. Press Update to continue.": "Durduruldu. İndirilen parçalar saklandı. Devam etmek için Güncelle düğmesine bas.",
+    "An install is already running. Wait for it, or press Stop.": "Bir kurulum zaten çalışıyor. Bitmesini bekle ya da Durdur'a bas."
+  }
+}

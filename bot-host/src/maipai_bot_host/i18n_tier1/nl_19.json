@@ -1,0 +1,21 @@
+{
+  "lang": "nl",
+  "strings": {
+    "AI": "AI",
+    "Choosing a public server means the robot or this computer contacts it.": "Een openbare server kiezen betekent dat de robot of deze computer er contact mee maakt.",
+    "Hosted": "Gehost",
+    "Listening engine": "Luistermotor",
+    "Model and address": "Model en adres",
+    "My own server": "Mijn eigen server",
+    "Server address": "Serveradres",
+    "Speaking engine": "Spraakmotor",
+    "Speech": "Spraak",
+    "Test the server": "Server testen",
+    "The default contacts nothing outside your home.": "De standaardkeuze maakt geen contact buiten je huis.",
+    "The model and where it runs are under AI.": "Het model en waar het draait vind je onder AI.",
+    "The way it talks is under Personalize.": "Hoe het praat vind je onder Aanpassen.",
+    "This robot's firmware cannot change its time server yet. Update the firmware.": "De firmware van deze robot kan zijn tijdserver nog niet wijzigen. Werk de firmware bij.",
+    "Time source": "Tijdbron",
+    "doc.title.time": "Tijd"
+  }
+}

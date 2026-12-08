@@ -1,0 +1,16 @@
+{
+  "lang": "tr",
+  "strings": {
+    "Home": "Ana sayfa",
+    "Who it is": "Kim olduğu",
+    "How it sounds": "Sesi",
+    "How it acts": "Davranışı",
+    "Dashboard language": "Panel dili",
+    "Draft": "Taslak",
+    "Type the six digits shown on the robot.": "Robotun ekranındaki altı haneyi yaz.",
+    "About {n} minutes left.": "Yaklaşık {n} dakika kaldı.",
+    "Less than 2 minutes left.": "2 dakikadan az kaldı.",
+    "Less than a minute left.": "Bir dakikadan az kaldı.",
+    "What the robot speaks and shows. Not this screen's language.": "Robotun konuştuğu ve gösterdiği dil. Bu ekranın dili değil."
+  }
+}

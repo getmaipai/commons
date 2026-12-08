@@ -1,0 +1,10 @@
+{
+  "lang": "pl",
+  "strings": {
+    "Remember things I say": "Zapamiętuj to, co mówię",
+    "Stays on this computer.": "Zostaje na tym komputerze.",
+    "Forget everything": "Zapomnij wszystko",
+    "This deletes everything it remembered from your chats. It cannot be undone.": "To usuwa wszystko, co zapamiętał z Twoich rozmów. Nie można tego cofnąć.",
+    "Forgotten": "Zapomniano"
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "lang": "tr",
+ "strings": {
+  "Characters": "Karakterler",
+  "Use": "Kullan",
+  "Copy": "Kopyala",
+  "Edit": "Düzenle",
+  "Signed": "İmzalı",
+  "Made at home": "Evde yapıldı",
+  "Back to the plain robot": "Sade robotu kullan",
+  "Persona": "Kişilik",
+  "Voice name": "Ses adı",
+  "Screen color": "Ekran rengi",
+  "Save": "Kaydet",
+  "Pick one to change the face, the voice and the way of talking together.": "Yüzü, sesi ve konuşma tarzını birlikte değiştirmek için birini seç.",
+  "Install the {s} style first": "Önce {s} stilini yükle",
+  "Short name for the copy": "Kopya için kısa ad",
+  "Delete this copy? The original stays.": "Bu kopya silinsin mi? Orijinal kalır.",
+  "{n} of {m}": "{n} / {m}",
+  "A wake phrase needs a trained wake model. Without one it does nothing.": "Uyandırma ifadesi için eğitilmiş bir uyandırma modeli gerekir. Onsuz hiçbir şey yapmaz.",
+  "Pick one of your copies to edit.": "Düzenlemek için kopyalarından birini seç.",
+  "Default voice": "Varsayılan ses",
+  "Your speech engine has one voice. Voices appear here when it offers more.": "Konuşma motorunun tek bir sesi var. Daha fazlasını sunduğunda sesler burada görünür.",
+  "doc.title.characters": "Karakterler"
+ }
+}

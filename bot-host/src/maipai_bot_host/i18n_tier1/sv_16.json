@@ -1,0 +1,16 @@
+{
+  "lang": "sv",
+  "strings": {
+    "Personalize": "Anpassa",
+    "Personalize your robot": "Anpassa din robot",
+    "Start from": "Börja med",
+    "Colors": "Färger",
+    "How it talks": "Hur den pratar",
+    "Mood colors": "Stämningsfärger",
+    "The eyes lean a little toward a color for each mood.": "Ögonen drar lite mot en färg för varje stämning.",
+    "The brain you chose sets how the robot talks.": "Hjärnan du valde styr hur roboten pratar.",
+    "Tap a line to fill the box.": "Tryck på en rad för att fylla rutan.",
+    "Copy a character to change its voice.": "Kopiera en karaktär för att ändra dess röst.",
+    "doc.title.personalize": "Anpassa din robot"
+  }
+}

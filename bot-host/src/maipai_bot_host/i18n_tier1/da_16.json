@@ -1,0 +1,16 @@
+{
+  "lang": "da",
+  "strings": {
+    "Personalize": "Tilpas",
+    "Personalize your robot": "Tilpas din robot",
+    "Start from": "Start med",
+    "Colors": "Farver",
+    "How it talks": "Hvordan den taler",
+    "Mood colors": "Stemningsfarver",
+    "The eyes lean a little toward a color for each mood.": "Øjnene læner sig lidt mod en farve for hvert humør.",
+    "The brain you chose sets how the robot talks.": "Den hjerne, du valgte, bestemmer, hvordan robotten taler.",
+    "Tap a line to fill the box.": "Tryk på en linje for at udfylde feltet.",
+    "Copy a character to change its voice.": "Kopiér en figur for at ændre dens stemme.",
+    "doc.title.personalize": "Tilpas din robot"
+  }
+}

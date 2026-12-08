@@ -1,0 +1,21 @@
+{
+ "lang": "tr",
+ "strings": {
+  "Desk": "Masa",
+  "Flip": "Çevirmeli",
+  "Clock color": "Saat rengi",
+  "Clock font": "Saat yazı tipi",
+  "Segments": "Segmentler",
+  "Round": "Yuvarlak",
+  "Slim": "İnce",
+  "White": "Beyaz",
+  "Amber": "Kehribar",
+  "Green": "Yeşil",
+  "Cyan": "Camgöbeği",
+  "Blue": "Mavi",
+  "Pink": "Pembe",
+  "Red": "Kırmızı",
+  "Violet": "Mor",
+  "Clock look": "Saat görünümü"
+ }
+}

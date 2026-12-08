@@ -1,0 +1,15 @@
+{
+  "lang": "nl",
+  "strings": {
+    "settings.ui.pol.scene.m.funny": "Grappig",
+    "settings.ui.pol.scene.m.crying": "Huilend",
+    "settings.ui.pol.scene.m.loving": "Verliefd",
+    "settings.ui.pol.scene.m.embarrassed": "Verlegen",
+    "settings.ui.pol.scene.m.cool": "Cool",
+    "settings.ui.pol.scene.m.relaxed": "Ontspannen",
+    "settings.ui.pol.scene.m.delicious": "Lekker",
+    "settings.ui.pol.scene.m.kissy": "Kusjes",
+    "settings.ui.pol.scene.m.confident": "Zelfverzekerd",
+    "settings.ui.pol.scene.m.confused": "Verward"
+  }
+}

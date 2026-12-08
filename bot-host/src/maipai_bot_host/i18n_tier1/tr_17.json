@@ -1,0 +1,6 @@
+{
+  "lang": "tr",
+  "strings": {
+    "settings.ui.ln.no_proof": "Bu robot eşleştirme anahtarının kanıtı olmadan bağlandı. Yazılımını güncelleyin."
+  }
+}

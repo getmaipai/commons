@@ -1,0 +1,29 @@
+{
+  "lang": "nl",
+  "strings": {
+    "Stop": "Stop",
+    "Stopping": "Stoppen",
+    "Starting": "Starten",
+    "Working": "Bezig",
+    "Downloading from {site}": "Downloaden van {site}",
+    "Checking the file": "Bestand controleren",
+    "Unpacking": "Uitpakken",
+    "Putting the new AI in place": "De nieuwe AI wordt geplaatst",
+    "Installing the speech runtime": "Spraakmodule installeren",
+    "Testing the AI": "De AI testen",
+    "{part}, file {n} of {of}": "{part}, bestand {n} van {of}",
+    "{done} of {total}": "{done} van {total}",
+    "{speed} per second": "{speed} per seconde",
+    "Less than a minute left": "Nog minder dan een minuut",
+    "About 1 minute left": "Nog ongeveer 1 minuut",
+    "About {minutes} minutes left": "Nog ongeveer {minutes} minuten",
+    "Small understanding model": "Klein begripsmodel",
+    "Person and face detectors": "Persoon- en gezichtsdetectors",
+    "Speech runtime": "Spraakmodule",
+    "Installing {percent}%": "Installeren {percent}%",
+    "This downloads the new AI first. Your current AI keeps working until it is ready.": "Eerst wordt de nieuwe AI gedownload. Je huidige AI blijft werken tot de nieuwe klaar is.",
+    "Stopped. The downloaded parts are kept. Press Download to continue.": "Gestopt. De gedownloade delen blijven bewaard. Druk op Downloaden om door te gaan.",
+    "Stopped. The downloaded parts are kept. Press Update to continue.": "Gestopt. De gedownloade delen blijven bewaard. Druk op Bijwerken om door te gaan.",
+    "An install is already running. Wait for it, or press Stop.": "Er loopt al een installatie. Wacht erop of druk op Stop."
+  }
+}

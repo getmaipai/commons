@@ -1,0 +1,16 @@
+{
+  "lang": "cs",
+  "strings": {
+    "Home": "Domů",
+    "Who it is": "Kdo to je",
+    "How it sounds": "Jak zní",
+    "How it acts": "Jak se chová",
+    "Dashboard language": "Jazyk panelu",
+    "Draft": "Koncept",
+    "Type the six digits shown on the robot.": "Zadej šest číslic zobrazených na robotovi.",
+    "About {n} minutes left.": "Zbývá asi {n} minut.",
+    "Less than 2 minutes left.": "Zbývají méně než 2 minuty.",
+    "Less than a minute left.": "Zbývá méně než minuta.",
+    "What the robot speaks and shows. Not this screen's language.": "Co robot říká a ukazuje. Není to jazyk této obrazovky."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "lang": "cs",
+  "strings": {
+    "settings.ui.ln.no_proof": "Tento robot se připojil bez důkazu klíče párování. Aktualizujte jeho firmware."
+  }
+}

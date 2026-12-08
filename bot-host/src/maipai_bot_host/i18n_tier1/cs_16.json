@@ -1,0 +1,16 @@
+{
+  "lang": "cs",
+  "strings": {
+    "Personalize": "Přizpůsobit",
+    "Personalize your robot": "Přizpůsob si robota",
+    "Start from": "Začít od",
+    "Colors": "Barvy",
+    "How it talks": "Jak mluví",
+    "Mood colors": "Barvy nálad",
+    "The eyes lean a little toward a color for each mood.": "Oči se při každé náladě trochu přiklánějí k jedné barvě.",
+    "The brain you chose sets how the robot talks.": "Zvolený mozek určuje, jak robot mluví.",
+    "Tap a line to fill the box.": "Klepnutím na řádek vyplníš pole.",
+    "Copy a character to change its voice.": "Zkopíruj postavu, abys změnil její hlas.",
+    "doc.title.personalize": "Přizpůsob si robota"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "lang": "pl",
+  "strings": {
+    "settings.ui.ln.no_proof": "Ten robot połączył się bez dowodu posiadania klucza parowania. Zaktualizuj jego firmware."
+  }
+}

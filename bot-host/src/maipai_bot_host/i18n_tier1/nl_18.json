@@ -1,0 +1,16 @@
+{
+  "lang": "nl",
+  "strings": {
+    "Home": "Thuis",
+    "Who it is": "Wie het is",
+    "How it sounds": "Hoe het klinkt",
+    "How it acts": "Hoe het zich gedraagt",
+    "Dashboard language": "Taal van het dashboard",
+    "Draft": "Concept",
+    "Type the six digits shown on the robot.": "Typ de zes cijfers die op de robot staan.",
+    "About {n} minutes left.": "Nog ongeveer {n} minuten.",
+    "Less than 2 minutes left.": "Minder dan 2 minuten over.",
+    "Less than a minute left.": "Minder dan een minuut over.",
+    "What the robot speaks and shows. Not this screen's language.": "Wat de robot zegt en toont. Niet de taal van dit scherm."
+  }
+}

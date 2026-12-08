@@ -1,0 +1,29 @@
+{
+  "lang": "da",
+  "strings": {
+    "Stop": "Stop",
+    "Stopping": "Stopper",
+    "Starting": "Starter",
+    "Working": "Arbejder",
+    "Downloading from {site}": "Henter fra {site}",
+    "Checking the file": "Kontrollerer filen",
+    "Unpacking": "Pakker ud",
+    "Putting the new AI in place": "Sætter den nye AI på plads",
+    "Installing the speech runtime": "Installerer talemotoren",
+    "Testing the AI": "Tester AI-en",
+    "{part}, file {n} of {of}": "{part}, fil {n} af {of}",
+    "{done} of {total}": "{done} af {total}",
+    "{speed} per second": "{speed} i sekundet",
+    "Less than a minute left": "Under et minut tilbage",
+    "About 1 minute left": "Cirka 1 minut tilbage",
+    "About {minutes} minutes left": "Cirka {minutes} minutter tilbage",
+    "Small understanding model": "Lille forståelsesmodel",
+    "Person and face detectors": "Person- og ansigtsdetektorer",
+    "Speech runtime": "Talemotor",
+    "Installing {percent}%": "Installerer {percent}%",
+    "This downloads the new AI first. Your current AI keeps working until it is ready.": "Den nye AI hentes først. Din nuværende AI virker, indtil den nye er klar.",
+    "Stopped. The downloaded parts are kept. Press Download to continue.": "Stoppet. De hentede dele er gemt. Tryk på Download for at fortsætte.",
+    "Stopped. The downloaded parts are kept. Press Update to continue.": "Stoppet. De hentede dele er gemt. Tryk på Opdater for at fortsætte.",
+    "An install is already running. Wait for it, or press Stop.": "En installation kører allerede. Vent, eller tryk på Stop."
+  }
+}

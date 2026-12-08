@@ -1,0 +1,32 @@
+{
+  "lang": "nl",
+  "strings": {
+    "Background": "Achtergrond",
+    "Brain": "Brein",
+    "Captions": "Ondertitels",
+    "Character": "Personage",
+    "Connect to Wi-Fi": "Verbind met Wi-Fi",
+    "Connected": "Verbonden",
+    "Control": "Bediening",
+    "Default": "Standaard",
+    "Diagnostics": "Diagnose",
+    "Encrypted link": "Versleutelde verbinding",
+    "Find my robot": "Mijn robot vinden",
+    "General": "Algemeen",
+    "Not set": "Niet ingesteld",
+    "On": "Aan",
+    "On now": "Nu aan",
+    "Packs library": "Pakkettenbibliotheek",
+    "Pair a robot": "Een robot koppelen",
+    "Pick a look": "Kies een uiterlijk",
+    "Pick your robot": "Kies je robot",
+    "Plain": "Gewoon",
+    "Privacy & Safety": "Privacy en veiligheid",
+    "Quiet": "Stilte",
+    "Safety policy": "Veiligheidsbeleid",
+    "Try remote control": "Probeer de afstandsbediening",
+    "Version": "Versie",
+    "Voice": "Stem",
+    "Your own model": "Je eigen model"
+  }
+}

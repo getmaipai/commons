@@ -1,0 +1,21 @@
+{
+  "lang": "pl",
+  "strings": {
+    "AI": "AI",
+    "Choosing a public server means the robot or this computer contacts it.": "Wybór serwera publicznego oznacza, że robot lub ten komputer się z nim łączy.",
+    "Hosted": "Hostowany",
+    "Listening engine": "Silnik słuchania",
+    "Model and address": "Model i adres",
+    "My own server": "Mój własny serwer",
+    "Server address": "Adres serwera",
+    "Speaking engine": "Silnik mowy",
+    "Speech": "Mowa",
+    "Test the server": "Przetestuj serwer",
+    "The default contacts nothing outside your home.": "Wartość domyślna nie łączy się z niczym poza domem.",
+    "The model and where it runs are under AI.": "Model i miejsce jego działania są w AI.",
+    "The way it talks is under Personalize.": "Sposób mówienia jest w Personalizuj.",
+    "This robot's firmware cannot change its time server yet. Update the firmware.": "Oprogramowanie tego robota nie może jeszcze zmienić serwera czasu. Zaktualizuj oprogramowanie.",
+    "Time source": "Źródło czasu",
+    "doc.title.time": "Czas"
+  }
+}

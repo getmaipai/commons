@@ -1,0 +1,31 @@
+{
+ "lang": "fr",
+ "strings": {
+  "settings.ui.face.pack_installing": "Installation d'abord des visages {tab} sur le robot. Cela peut prendre jusqu'à deux minutes.",
+  "settings.ui.ln.no_proof": "Ce robot s'est connecté sans prouver sa clé d'appairage. Mettez son firmware à jour.",
+  "settings.ui.ln.plain_warning": "Ce robot se connecte sans chiffrement. Toute personne sur votre Wi-Fi pourrait lire ce qu'il dit et entend. Choisissez Obligatoire une fois que le robot s'est connecté en chiffré, ou appairez-le de nouveau pour obtenir la liaison chiffrée.",
+  "settings.ui.char.title": "Pack de personnage",
+  "settings.ui.char.help": "Installez un personnage illustré partagé comme visage de ce robot. Le pack est d'abord vérifié. Il remplace les images actuelles du visage. Appuyez ensuite sur Envoyer à l'unité pour l'afficher.",
+  "settings.ui.char.choose": "Choisir un pack de personnage (.zip)",
+  "settings.ui.char.import": "Installer le pack",
+  "settings.ui.char.checking": "Vérification du pack...",
+  "settings.ui.char.done": "Pack de personnage installé. Appuyez sur Envoyer à l'unité pour l'afficher sur le visage du robot.",
+  "settings.ui.char.too_big": "Ce fichier dépasse 8 Mo. Choisissez un pack plus petit.",
+  "settings.ui.char.problems": "Ce pack a des problèmes :",
+  "settings.ui.char.unreadable": "Ce fichier n'a pas pu être lu. Choisissez un pack de personnage .zip.",
+  "settings.ui.ww.title": "Créez votre propre mot d'éveil",
+  "settings.ui.ww.help": "Enregistrez votre mot, puis d'autres paroles. L'entraînement se fait sur cet ordinateur. Rien n'est envoyé.",
+  "settings.ui.ww.name": "Le mot (lettres minuscules)",
+  "settings.ui.ww.rec_word": "Enregistrer le mot",
+  "settings.ui.ww.rec_other": "Enregistrer d'autres paroles",
+  "settings.ui.ww.counts": "Enregistré : {w} du mot, {o} d'autres paroles. Il en faut au moins {n} de chaque.",
+  "settings.ui.ww.train": "Entraîner et vérifier",
+  "settings.ui.ww.install": "Installer",
+  "settings.ui.ww.clear": "Recommencer",
+  "settings.ui.ww.recording": "Enregistrement... parlez maintenant.",
+  "settings.ui.ww.no_mic": "Cette page ne peut pas utiliser de microphone ici. Ouvrez la page de réglages sur l'ordinateur hôte.",
+  "settings.ui.ww.result": "Vérification : ",
+  "settings.ui.ww.installed": "Installé : {w}. Le robot ne l'utilise pas encore.",
+  "settings.ui.ww.error": "Cela n'a pas fonctionné. Réessayez."
+ }
+}

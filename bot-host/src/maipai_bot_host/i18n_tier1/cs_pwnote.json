@@ -1,0 +1,6 @@
+{
+ "lang": "cs",
+ "strings": {
+  "Checked here: the password has 8 to 63 characters. Whether it is the right password is only known when the robot joins your network.": "Zde se kontroluje: heslo má 8 až 63 znaků. Zda je správné, se pozná až ve chvíli, kdy se robot připojí k vaší síti."
+ }
+}

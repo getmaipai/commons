@@ -1,0 +1,29 @@
+{
+  "lang": "cs",
+  "strings": {
+    "Stop": "Zastavit",
+    "Stopping": "Zastavuji",
+    "Starting": "Spouštím",
+    "Working": "Pracuji",
+    "Downloading from {site}": "Stahuji z {site}",
+    "Checking the file": "Kontroluji soubor",
+    "Unpacking": "Rozbaluji",
+    "Putting the new AI in place": "Zavádím novou AI",
+    "Installing the speech runtime": "Instaluji řečový modul",
+    "Testing the AI": "Testuji AI",
+    "{part}, file {n} of {of}": "{part}, soubor {n} z {of}",
+    "{done} of {total}": "{done} z {total}",
+    "{speed} per second": "{speed} za sekundu",
+    "Less than a minute left": "Zbývá méně než minuta",
+    "About 1 minute left": "Zbývá asi 1 minuta",
+    "About {minutes} minutes left": "Zbývá asi {minutes} min",
+    "Small understanding model": "Malý model porozumění",
+    "Person and face detectors": "Detektory osob a obličejů",
+    "Speech runtime": "Řečový modul",
+    "Installing {percent}%": "Instaluje se {percent}%",
+    "This downloads the new AI first. Your current AI keeps working until it is ready.": "Nejdřív se stáhne nová AI. Vaše současná AI funguje dál, dokud nebude nová připravená.",
+    "Stopped. The downloaded parts are kept. Press Download to continue.": "Zastaveno. Stažené části zůstaly zachovány. Pokračujte stisknutím Stáhnout.",
+    "Stopped. The downloaded parts are kept. Press Update to continue.": "Zastaveno. Stažené části zůstaly zachovány. Pokračujte stisknutím Aktualizovat.",
+    "An install is already running. Wait for it, or press Stop.": "Instalace už běží. Počkejte, nebo stiskněte Zastavit."
+  }
+}

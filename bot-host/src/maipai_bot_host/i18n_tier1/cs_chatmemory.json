@@ -1,0 +1,10 @@
+{
+  "lang": "cs",
+  "strings": {
+    "Remember things I say": "Pamatovat si, co říkám",
+    "Stays on this computer.": "Zůstává v tomto počítači.",
+    "Forget everything": "Zapomenout vše",
+    "This deletes everything it remembered from your chats. It cannot be undone.": "Tím se smaže vše, co si zapamatoval z vašich rozhovorů. Nelze to vrátit zpět.",
+    "Forgotten": "Zapomenuto"
+  }
+}
