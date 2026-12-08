@@ -5,6 +5,10 @@ __pycache__/
 *.pyc
 .venv/
 build/
-site/
+/site/
+docs/site/node_modules/
+docs/site/out/
+docs/site/.next/
+docs/site/.kit/
 .DS_Store
 *.actual.png
