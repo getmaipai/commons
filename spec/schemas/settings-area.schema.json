@@ -152,6 +152,7 @@
         "home.media_music",
         "home.media_styles",
         "account.coding_keys",
+        "account.connected_accounts",
         "ai.job_choices",
         "ai.always_on",
         "ai.glance"

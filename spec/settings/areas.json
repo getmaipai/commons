@@ -68,6 +68,14 @@
               "id": "profile",
               "label": "Profile",
               "view": "account.profile"
+            },
+            {
+              "id": "accounts",
+              "label": "Connected accounts",
+              "bands": [
+                "adult"
+              ],
+              "view": "account.connected_accounts"
             }
           ],
           "scope": "person"
@@ -1074,6 +1082,12 @@
               "group": "household.notifications",
               "scope": "household",
               "tab": "integrations"
+            },
+            {
+              "label": "Mail and calendar sign-in",
+              "group": "household.account_clients",
+              "scope": "household",
+              "tab": "integrations"
             }
           ],
           "tabs": [
@@ -1093,7 +1107,11 @@
             "live view",
             "alarm",
             "home assistant",
-            "telegram"
+            "telegram",
+            "mail",
+            "calendar",
+            "google",
+            "microsoft"
           ],
           "detail": {
             "param": "id",
