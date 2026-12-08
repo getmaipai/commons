@@ -1,6 +1,6 @@
 {
   "lang": "pl",
   "strings": {
-    "Sends what you ask to a web search engine (Yahoo, Brave, DuckDuckGo, Mojeek or Startpage, or Wikipedia for plain facts). Turn it off to keep everything in your home.": "Wysyła to, o co pytasz, do wyszukiwarki internetowej (Yahoo, Brave, DuckDuckGo, Mojeek lub Startpage, albo Wikipedia dla prostych faktów). Wyłącz, aby wszystko zostało w domu."
+    "Sends what you ask to a web search engine (Yahoo, Brave, DuckDuckGo, Mojeek or Startpage, or Wikipedia). Turn it off to keep everything in your home.": "Wysyła to, o co pytasz, do wyszukiwarki internetowej (Yahoo, Brave, DuckDuckGo, Mojeek lub Startpage, albo Wikipedia). Wyłącz, aby wszystko zostało w domu."
   }
 }
