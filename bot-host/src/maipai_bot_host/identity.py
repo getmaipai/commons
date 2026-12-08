@@ -6,7 +6,7 @@ shared modules read it with ``current()``. A host that never configured an ident
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 
 
@@ -18,6 +18,17 @@ class BotIdentity:
     settings_port_default: int = 8051
     # Extra watched-part rows the bot adds to the shared table: name -> (plain sentence, short label on the robot's banner row).
     extra_parts: Mapping[str, tuple[str, str]] = field(default_factory=dict)
+    # How the bot is named to a person in spoken and written text ("StackChan"). Empty means use ``command``.
+    product_name: str = ""
+    # Returns the bot's persona text for the brain's system prompt. None means the brain uses no extra persona text.
+    persona_text: Callable[[], str] | None = None
+
+    @property
+    def display_name(self) -> str:
+        return self.product_name or self.command
+
+    def persona(self) -> str:
+        return self.persona_text() if self.persona_text else ""
 
 
 _current: BotIdentity | None = None
