@@ -1,0 +1,6 @@
+{
+  "lang": "sv",
+  "strings": {
+    "settings.ui.ln.no_proof": "Den här roboten anslöt utan bevis för sin parningsnyckel. Uppdatera dess firmware."
+  }
+}

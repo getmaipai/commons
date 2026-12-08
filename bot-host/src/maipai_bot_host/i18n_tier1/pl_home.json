@@ -1,0 +1,22 @@
+{
+  "lang": "pl",
+  "strings": {
+    "Found a robot": "Znaleziono robota",
+    "Pair": "Sparuj",
+    "Previously seen": "Widziane wcześniej",
+    "Details": "Szczegóły",
+    "Set up another robot": "Skonfiguruj kolejnego robota",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Jeszcze nie sparowano kluczem. Jest potrzebne do podpisanych linków i trybu Poza domem.",
+    "Look: {look} {label}": "Wygląd: {look} {label}",
+    "style": "styl",
+    "character": "postać",
+    "Muted: the robot does not listen.": "Wyciszono: robot nie słucha.",
+    "(muted on the robot's face)": "(wyciszono na twarzy robota)",
+    "(muted from the dashboard)": "(wyciszono w panelu)",
+    "Unmute": "Włącz mikrofon",
+    "Volume is 0: the robot will not be heard.": "Głośność wynosi 0: robota nie będzie słychać.",
+    "Raise": "Zwiększ",
+    "Tap the robot's face to mute or unmute.": "Dotknij twarzy robota, aby wyciszyć lub włączyć mikrofon.",
+    "Turn the microphone on? The robot will listen again.": "Włączyć mikrofon? Robot znów będzie słuchać."
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "lang": "sv",
+ "strings": {
+  "Checked here: the password has 8 to 63 characters. Whether it is the right password is only known when the robot joins your network.": "Kontrolleras här: lösenordet har 8 till 63 tecken. Om det är rätt lösenord vet man först när roboten ansluter till ditt nätverk."
+ }
+}

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "maipai-bot-host"
-version = "0.2.0"
+version = "0.3.0"
 description = "The shared host framework for MaiPai robot repos: one server page, brain setup, settings and install for every bot."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -33,3 +33,15 @@ testpaths = ["tests"]
 [tool.ruff]
 target-version = "py312"
 line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/maipai_bot_host/i18n*.py" = ["E501"]
+"src/maipai_bot_host/dashboard_languages.py" = ["E501"]
+"src/maipai_bot_host/i18n_dash.py" = ["F601"]  # a word table repeats "Deleted" in each language block; the last wins
+
+[tool.ruff.format]
+# The moved word tables keep their layout (one line per word) so their history stays readable.
+exclude = ["src/maipai_bot_host/i18n*.py", "src/maipai_bot_host/dashboard_languages.py", "src/maipai_bot_host/spelling_aliases.py"]

@@ -1,0 +1,21 @@
+{
+ "lang": "nl",
+ "strings": {
+  "Desk": "Bureau",
+  "Flip": "Klapkaart",
+  "Clock color": "Kleur van de klok",
+  "Clock font": "Lettertype van de klok",
+  "Segments": "Segmenten",
+  "Round": "Rond",
+  "Slim": "Slank",
+  "White": "Wit",
+  "Amber": "Amber",
+  "Green": "Groen",
+  "Cyan": "Cyaan",
+  "Blue": "Blauw",
+  "Pink": "Roze",
+  "Red": "Rood",
+  "Violet": "Violet",
+  "Clock look": "Klokstijl"
+ }
+}

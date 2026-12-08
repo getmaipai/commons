@@ -1,0 +1,16 @@
+{
+  "lang": "nb",
+  "strings": {
+    "Personalize": "Tilpass",
+    "Personalize your robot": "Tilpass roboten din",
+    "Start from": "Start med",
+    "Colors": "Farger",
+    "How it talks": "Hvordan den snakker",
+    "Mood colors": "Stemningsfarger",
+    "The eyes lean a little toward a color for each mood.": "Øynene heller litt mot en farge for hvert humør.",
+    "The brain you chose sets how the robot talks.": "Hjernen du valgte, bestemmer hvordan roboten snakker.",
+    "Tap a line to fill the box.": "Trykk på en linje for å fylle boksen.",
+    "Copy a character to change its voice.": "Kopier en figur for å endre stemmen.",
+    "doc.title.personalize": "Tilpass roboten din"
+  }
+}

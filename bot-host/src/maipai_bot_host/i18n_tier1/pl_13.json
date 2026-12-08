@@ -1,0 +1,26 @@
+{
+ "lang": "pl",
+ "strings": {
+  "Characters": "Postacie",
+  "Use": "Użyj",
+  "Copy": "Kopiuj",
+  "Edit": "Edytuj",
+  "Signed": "Podpisana",
+  "Made at home": "Zrobiona w domu",
+  "Back to the plain robot": "Użyj zwykłego robota",
+  "Persona": "Osobowość",
+  "Voice name": "Nazwa głosu",
+  "Screen color": "Kolor ekranu",
+  "Save": "Zapisz",
+  "Pick one to change the face, the voice and the way of talking together.": "Wybierz jedną, aby zmienić razem twarz, głos i sposób mówienia.",
+  "Install the {s} style first": "Najpierw zainstaluj styl {s}",
+  "Short name for the copy": "Krótka nazwa kopii",
+  "Delete this copy? The original stays.": "Usunąć tę kopię? Oryginał zostaje.",
+  "{n} of {m}": "{n} z {m}",
+  "A wake phrase needs a trained wake model. Without one it does nothing.": "Fraza wywołująca wymaga wytrenowanego modelu. Bez niego nic nie robi.",
+  "Pick one of your copies to edit.": "Wybierz jedną ze swoich kopii do edycji.",
+  "Default voice": "Głos domyślny",
+  "Your speech engine has one voice. Voices appear here when it offers more.": "Twój silnik mowy ma jeden głos. Kolejne głosy pojawią się tutaj, gdy będzie ich więcej.",
+  "doc.title.characters": "Postacie"
+ }
+}

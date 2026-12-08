@@ -1,0 +1,10 @@
+{
+  "lang": "nb",
+  "strings": {
+    "Remember things I say": "Husk det jeg forteller",
+    "Stays on this computer.": "Blir på denne datamaskinen.",
+    "Forget everything": "Glem alt",
+    "This deletes everything it remembered from your chats. It cannot be undone.": "Dette sletter alt den har husket fra samtalene dine. Det kan ikke angres.",
+    "Forgotten": "Glemt"
+  }
+}

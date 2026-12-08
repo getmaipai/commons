@@ -1,0 +1,6 @@
+{
+  "lang": "da",
+  "strings": {
+    "settings.ui.ln.no_proof": "Denne robot oprettede forbindelse uden bevis for sin parringsnøgle. Opdater dens firmware."
+  }
+}

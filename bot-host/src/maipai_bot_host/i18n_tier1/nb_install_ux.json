@@ -1,0 +1,29 @@
+{
+  "lang": "nb",
+  "strings": {
+    "Stop": "Stopp",
+    "Stopping": "Stopper",
+    "Starting": "Starter",
+    "Working": "Jobber",
+    "Downloading from {site}": "Laster ned fra {site}",
+    "Checking the file": "Kontrollerer filen",
+    "Unpacking": "Pakker ut",
+    "Putting the new AI in place": "Setter den nye AI-en på plass",
+    "Installing the speech runtime": "Installerer talemotoren",
+    "Testing the AI": "Tester AI-en",
+    "{part}, file {n} of {of}": "{part}, fil {n} av {of}",
+    "{done} of {total}": "{done} av {total}",
+    "{speed} per second": "{speed} per sekund",
+    "Less than a minute left": "Under ett minutt igjen",
+    "About 1 minute left": "Cirka 1 minutt igjen",
+    "About {minutes} minutes left": "Cirka {minutes} minutter igjen",
+    "Small understanding model": "Liten forståelsesmodell",
+    "Person and face detectors": "Person- og ansiktsdetektorer",
+    "Speech runtime": "Talemotor",
+    "Installing {percent}%": "Installerer {percent}%",
+    "This downloads the new AI first. Your current AI keeps working until it is ready.": "Den nye AI-en lastes ned først. Den nåværende AI-en fortsetter å virke til den nye er klar.",
+    "Stopped. The downloaded parts are kept. Press Download to continue.": "Stoppet. De nedlastede delene er beholdt. Trykk på Last ned for å fortsette.",
+    "Stopped. The downloaded parts are kept. Press Update to continue.": "Stoppet. De nedlastede delene er beholdt. Trykk på Oppdater for å fortsette.",
+    "An install is already running. Wait for it, or press Stop.": "En installasjon pågår allerede. Vent, eller trykk på Stopp."
+  }
+}

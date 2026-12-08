@@ -1,0 +1,16 @@
+{
+  "lang": "nl",
+  "strings": {
+    "Personalize": "Aanpassen",
+    "Personalize your robot": "Personaliseer je robot",
+    "Start from": "Begin met",
+    "Colors": "Kleuren",
+    "How it talks": "Hoe het praat",
+    "Mood colors": "Stemmingskleuren",
+    "The eyes lean a little toward a color for each mood.": "De ogen neigen bij elke stemming een beetje naar een kleur.",
+    "The brain you chose sets how the robot talks.": "Het brein dat je koos bepaalt hoe de robot praat.",
+    "Tap a line to fill the box.": "Tik op een regel om het vak te vullen.",
+    "Copy a character to change its voice.": "Kopieer een personage om de stem te wijzigen.",
+    "doc.title.personalize": "Personaliseer je robot"
+  }
+}

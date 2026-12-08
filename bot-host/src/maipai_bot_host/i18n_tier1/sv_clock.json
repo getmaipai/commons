@@ -1,0 +1,21 @@
+{
+ "lang": "sv",
+ "strings": {
+  "Desk": "Skrivbord",
+  "Flip": "Vändkort",
+  "Clock color": "Klockans färg",
+  "Clock font": "Klockans typsnitt",
+  "Segments": "Segment",
+  "Round": "Rund",
+  "Slim": "Smal",
+  "White": "Vit",
+  "Amber": "Bärnsten",
+  "Green": "Grön",
+  "Cyan": "Cyan",
+  "Blue": "Blå",
+  "Pink": "Rosa",
+  "Red": "Röd",
+  "Violet": "Violett",
+  "Clock look": "Klockans utseende"
+ }
+}

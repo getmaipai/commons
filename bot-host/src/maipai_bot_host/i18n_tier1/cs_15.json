@@ -1,0 +1,32 @@
+{
+  "lang": "cs",
+  "strings": {
+    "Background": "Pozadí",
+    "Brain": "Mozek",
+    "Captions": "Titulky",
+    "Character": "Postava",
+    "Connect to Wi-Fi": "Připojit k Wi-Fi",
+    "Connected": "Připojeno",
+    "Control": "Ovládání",
+    "Default": "Výchozí",
+    "Diagnostics": "Diagnostika",
+    "Encrypted link": "Šifrované spojení",
+    "Find my robot": "Najít mého robota",
+    "General": "Obecné",
+    "Not set": "Nenastaveno",
+    "On": "Zapnuto",
+    "On now": "Právě zapnuto",
+    "Packs library": "Knihovna balíčků",
+    "Pair a robot": "Spárovat robota",
+    "Pick a look": "Vybrat vzhled",
+    "Pick your robot": "Vybrat robota",
+    "Plain": "Základní",
+    "Privacy & Safety": "Soukromí a bezpečnost",
+    "Quiet": "Ticho",
+    "Safety policy": "Zásady zabezpečení",
+    "Try remote control": "Vyzkoušet dálkové ovládání",
+    "Version": "Verze",
+    "Voice": "Hlas",
+    "Your own model": "Váš vlastní model"
+  }
+}

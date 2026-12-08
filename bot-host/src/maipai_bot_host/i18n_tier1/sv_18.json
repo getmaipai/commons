@@ -1,0 +1,16 @@
+{
+  "lang": "sv",
+  "strings": {
+    "Home": "Hem",
+    "Who it is": "Vem den är",
+    "How it sounds": "Hur det låter",
+    "How it acts": "Hur den beter sig",
+    "Dashboard language": "Panelens språk",
+    "Draft": "Utkast",
+    "Type the six digits shown on the robot.": "Skriv de sex siffrorna som visas på roboten.",
+    "About {n} minutes left.": "Cirka {n} minuter kvar.",
+    "Less than 2 minutes left.": "Mindre än 2 minuter kvar.",
+    "Less than a minute left.": "Mindre än en minut kvar.",
+    "What the robot speaks and shows. Not this screen's language.": "Det roboten säger och visar. Inte språket på den här skärmen."
+  }
+}

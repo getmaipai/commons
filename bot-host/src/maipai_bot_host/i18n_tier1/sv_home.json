@@ -1,0 +1,22 @@
+{
+  "lang": "sv",
+  "strings": {
+    "Found a robot": "Hittade en robot",
+    "Pair": "Para ihop",
+    "Previously seen": "Sedda tidigare",
+    "Details": "Detaljer",
+    "Set up another robot": "Konfigurera en robot till",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Inte ihopparad med en nyckel än. Behövs för signerade länkar och Borta från hemmet.",
+    "Look: {look} {label}": "Utseende: {look} {label}",
+    "style": "stil",
+    "character": "figur",
+    "Muted: the robot does not listen.": "Ljud av: Roboten lyssnar inte.",
+    "(muted on the robot's face)": "(ljud av på robotens ansikte)",
+    "(muted from the dashboard)": "(ljud av från instrumentpanelen)",
+    "Unmute": "Slå på mikrofonen",
+    "Volume is 0: the robot will not be heard.": "Volymen är 0: Roboten hörs inte.",
+    "Raise": "Höj",
+    "Tap the robot's face to mute or unmute.": "Tryck på ansiktet för att tysta eller slå på.",
+    "Turn the microphone on? The robot will listen again.": "Slå på mikrofonen? Roboten börjar lyssna igen."
+  }
+}

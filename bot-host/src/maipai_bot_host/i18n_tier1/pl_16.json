@@ -1,0 +1,16 @@
+{
+  "lang": "pl",
+  "strings": {
+    "Personalize": "Personalizuj",
+    "Personalize your robot": "Spersonalizuj swojego robota",
+    "Start from": "Zacznij od",
+    "Colors": "Kolory",
+    "How it talks": "Jak mówi",
+    "Mood colors": "Kolory nastroju",
+    "The eyes lean a little toward a color for each mood.": "Oczy lekko przechylają się ku kolorowi dla każdego nastroju.",
+    "The brain you chose sets how the robot talks.": "Wybrany mózg decyduje o tym, jak robot mówi.",
+    "Tap a line to fill the box.": "Dotknij linii, aby wypełnić pole.",
+    "Copy a character to change its voice.": "Skopiuj postać, aby zmienić jej głos.",
+    "doc.title.personalize": "Spersonalizuj swojego robota"
+  }
+}

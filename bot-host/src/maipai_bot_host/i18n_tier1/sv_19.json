@@ -1,0 +1,21 @@
+{
+  "lang": "sv",
+  "strings": {
+    "AI": "AI",
+    "Choosing a public server means the robot or this computer contacts it.": "Att välja en offentlig server betyder att roboten eller den här datorn kontaktar den.",
+    "Hosted": "Värdad",
+    "Listening engine": "Lyssningsmotor",
+    "Model and address": "Modell och adress",
+    "My own server": "Min egen server",
+    "Server address": "Serveradress",
+    "Speaking engine": "Talmotor",
+    "Speech": "Tal",
+    "Test the server": "Testa servern",
+    "The default contacts nothing outside your home.": "Standardvalet kontaktar inget utanför ditt hem.",
+    "The model and where it runs are under AI.": "Modellen och var den körs finns under AI.",
+    "The way it talks is under Personalize.": "Hur den pratar finns under Anpassa.",
+    "This robot's firmware cannot change its time server yet. Update the firmware.": "Den här robotens firmware kan inte ändra tidsservern än. Uppdatera firmware.",
+    "Time source": "Tidskälla",
+    "doc.title.time": "Tid"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "lang": "da",
+  "strings": {
+    "Found a robot": "Fandt en robot",
+    "Pair": "Par",
+    "Previously seen": "Set før",
+    "Details": "Detaljer",
+    "Set up another robot": "Opsæt endnu en robot",
+    "Not paired with a key yet. This is needed for signed links and Away from home.": "Endnu ikke parret med en nøgle. Det er nødvendigt til signerede links og Væk hjemmefra.",
+    "Look: {look} {label}": "Udseende: {look} {label}",
+    "style": "stil",
+    "character": "figur",
+    "Muted: the robot does not listen.": "Slået fra: Robotten lytter ikke.",
+    "(muted on the robot's face)": "(slået fra på robottens ansigt)",
+    "(muted from the dashboard)": "(slået fra fra betjeningspanelet)",
+    "Unmute": "Slå mikrofon til",
+    "Volume is 0: the robot will not be heard.": "Lydstyrken er 0: Robotten kan ikke høres.",
+    "Raise": "Skru op",
+    "Tap the robot's face to mute or unmute.": "Tryk på robottens ansigt for at slå mikrofonen til eller fra.",
+    "Turn the microphone on? The robot will listen again.": "Slå mikrofonen til? Robotten lytter igen."
+  }
+}

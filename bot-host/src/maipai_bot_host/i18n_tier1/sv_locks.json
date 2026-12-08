@@ -1,0 +1,18 @@
+{
+  "lang": "sv",
+  "strings": {
+    "How to turn it on": "Så slår du på det",
+    "In robot.toml, set enabled = true under [packages.{name}]. Then restart the host.": "Sätt enabled = true under [packages.{name}] i robot.toml. Starta sedan om värden.",
+    "Install a pack, style or game": "Installera ett paket, en stil eller ett spel",
+    "Make a wake word": "Skapa ett väckningsord",
+    "Needs Wi-Fi joined on the robot.": "Kräver att roboten har Wi-Fi anslutet.",
+    "Needs a brain chosen.": "Kräver att en hjärna är vald.",
+    "Needs a firmware update with a time source.": "Kräver en firmware-uppdatering med tidskälla.",
+    "Needs a trained wake model.": "Kräver en tränad väckningsordsmodell.",
+    "Needs the interpreter package switched on.": "Kräver att tolkpaketet är påslaget.",
+    "Needs the language coach package switched on.": "Kräver att språktränarpaketet är påslaget.",
+    "Needs the robot adopted. Plug it in with the USB cable.": "Kräver att roboten är övertagen. Anslut den med USB-kabeln.",
+    "Needs the wake word package switched on.": "Kräver att väckningsordspaketet är påslaget.",
+    "Show me how": "Visa mig hur"
+  }
+}

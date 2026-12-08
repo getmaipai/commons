@@ -1,0 +1,29 @@
+{
+  "lang": "sv",
+  "strings": {
+    "Stop": "Stoppa",
+    "Stopping": "Stoppar",
+    "Starting": "Startar",
+    "Working": "Arbetar",
+    "Downloading from {site}": "Hämtar från {site}",
+    "Checking the file": "Kontrollerar filen",
+    "Unpacking": "Packar upp",
+    "Putting the new AI in place": "Lägger den nya AI:n på plats",
+    "Installing the speech runtime": "Installerar talmotorn",
+    "Testing the AI": "Testar AI:n",
+    "{part}, file {n} of {of}": "{part}, fil {n} av {of}",
+    "{done} of {total}": "{done} av {total}",
+    "{speed} per second": "{speed} per sekund",
+    "Less than a minute left": "Mindre än en minut kvar",
+    "About 1 minute left": "Cirka 1 minut kvar",
+    "About {minutes} minutes left": "Cirka {minutes} minuter kvar",
+    "Small understanding model": "Liten förståelsemodell",
+    "Person and face detectors": "Person- och ansiktsdetektorer",
+    "Speech runtime": "Talmotor",
+    "Installing {percent}%": "Installerar {percent}%",
+    "This downloads the new AI first. Your current AI keeps working until it is ready.": "Den nya AI:n laddas ned först. Din nuvarande AI fortsätter fungera tills den nya är klar.",
+    "Stopped. The downloaded parts are kept. Press Download to continue.": "Stoppad. De nedladdade delarna sparas. Tryck på Ladda ned för att fortsätta.",
+    "Stopped. The downloaded parts are kept. Press Update to continue.": "Stoppad. De nedladdade delarna sparas. Tryck på Uppdatera för att fortsätta.",
+    "An install is already running. Wait for it, or press Stop.": "En installation pågår redan. Vänta eller tryck på Stoppa."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "lang": "tr",
+  "strings": {
+    "Remember things I say": "Anlattıklarımı hatırla",
+    "Stays on this computer.": "Bu bilgisayarda kalır.",
+    "Forget everything": "Her şeyi unut",
+    "This deletes everything it remembered from your chats. It cannot be undone.": "Bu, sohbetlerinizden hatırladığı her şeyi siler. Geri alınamaz.",
+    "Forgotten": "Unutuldu"
+  }
+}

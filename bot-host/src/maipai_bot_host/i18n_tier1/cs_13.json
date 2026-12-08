@@ -1,0 +1,26 @@
+{
+ "lang": "cs",
+ "strings": {
+  "Characters": "Postavy",
+  "Use": "Použít",
+  "Copy": "Kopírovat",
+  "Edit": "Upravit",
+  "Signed": "Podepsaná",
+  "Made at home": "Vyrobená doma",
+  "Back to the plain robot": "Použít obyčejného robota",
+  "Persona": "Osobnost",
+  "Voice name": "Název hlasu",
+  "Screen color": "Barva obrazovky",
+  "Save": "Uložit",
+  "Pick one to change the face, the voice and the way of talking together.": "Vyber jednu, aby se společně změnil obličej, hlas a způsob mluvení.",
+  "Install the {s} style first": "Nejdřív nainstaluj styl {s}",
+  "Short name for the copy": "Krátký název kopie",
+  "Delete this copy? The original stays.": "Smazat tuto kopii? Originál zůstane.",
+  "{n} of {m}": "{n} z {m}",
+  "A wake phrase needs a trained wake model. Without one it does nothing.": "Probouzecí fráze potřebuje natrénovaný probouzecí model. Bez něj nic nedělá.",
+  "Pick one of your copies to edit.": "Vyber jednu ze svých kopií k úpravě.",
+  "Default voice": "Výchozí hlas",
+  "Your speech engine has one voice. Voices appear here when it offers more.": "Tvůj řečový modul má jeden hlas. Další hlasy se zde objeví, až jich bude nabízet víc.",
+  "doc.title.characters": "Postavy"
+ }
+}

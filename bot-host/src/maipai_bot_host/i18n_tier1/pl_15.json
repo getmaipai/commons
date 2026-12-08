@@ -1,0 +1,32 @@
+{
+  "lang": "pl",
+  "strings": {
+    "Background": "Tło",
+    "Brain": "Mózg",
+    "Captions": "Napisy",
+    "Character": "Postać",
+    "Connect to Wi-Fi": "Połącz z Wi-Fi",
+    "Connected": "Połączono",
+    "Control": "Sterowanie",
+    "Default": "Domyślne",
+    "Diagnostics": "Diagnostyka",
+    "Encrypted link": "Szyfrowane połączenie",
+    "Find my robot": "Znajdź mojego robota",
+    "General": "Ogólne",
+    "Not set": "Nie ustawiono",
+    "On": "Wł.",
+    "On now": "Włączone teraz",
+    "Packs library": "Biblioteka pakietów",
+    "Pair a robot": "Sparuj robota",
+    "Pick a look": "Wybierz wygląd",
+    "Pick your robot": "Wybierz robota",
+    "Plain": "Zwykły",
+    "Privacy & Safety": "Prywatność i bezpieczeństwo",
+    "Quiet": "Cisza",
+    "Safety policy": "Zasady bezpieczeństwa",
+    "Try remote control": "Wypróbuj pilota",
+    "Version": "Wersja",
+    "Voice": "Głos",
+    "Your own model": "Twój własny model"
+  }
+}

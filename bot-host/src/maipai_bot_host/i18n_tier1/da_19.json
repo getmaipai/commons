@@ -1,0 +1,21 @@
+{
+  "lang": "da",
+  "strings": {
+    "AI": "AI",
+    "Choosing a public server means the robot or this computer contacts it.": "At vælge en offentlig server betyder, at robotten eller denne computer kontakter den.",
+    "Hosted": "Hostet",
+    "Listening engine": "Lyttemotor",
+    "Model and address": "Model og adresse",
+    "My own server": "Min egen server",
+    "Server address": "Serveradresse",
+    "Speaking engine": "Talemotor",
+    "Speech": "Tale",
+    "Test the server": "Test serveren",
+    "The default contacts nothing outside your home.": "Standarden kontakter intet uden for dit hjem.",
+    "The model and where it runs are under AI.": "Modellen og hvor den kører findes under AI.",
+    "The way it talks is under Personalize.": "Måden den taler på findes under Tilpas.",
+    "This robot's firmware cannot change its time server yet. Update the firmware.": "Denne robots firmware kan ikke ændre sin tidsserver endnu. Opdater firmwaren.",
+    "Time source": "Tidskilde",
+    "doc.title.time": "Tid"
+  }
+}

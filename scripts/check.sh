@@ -91,7 +91,7 @@ if [ "$DOCS_ONLY" = 0 ]; then
       (cd bot-host && uv build --wheel --out-dir "$BH_TMP/dist" >/dev/null \
         && uv venv --python 3.13 "$BH_TMP/venv" >/dev/null \
         && uv pip install --python "$BH_TMP/venv/bin/python" "$BH_TMP"/dist/*.whl >/dev/null \
-        && (cd "$BH_TMP" && "$BH_TMP/venv/bin/python" -c "import maipai_bot_host as m; assert m.__version__ != '0.0.0+source', m.__version__")) \
+        && (cd "$BH_TMP" && "$BH_TMP/venv/bin/python" -c "import maipai_bot_host as m; assert m.__version__ != '0.0.0+source', m.__version__; from maipai_bot_host import i18n_tier1 as t1; assert t1.files('nl'), 'the wheel carries no word files'; assert m.__file__ and 'site-packages' in m.__file__")) \
         || { rm -rf "$BH_TMP"; echo "bot-host: the built wheel did not install and import in a clean venv."; exit 1; }
       rm -rf "$BH_TMP"
     fi

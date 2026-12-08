@@ -1,0 +1,9 @@
+{
+ "lang": "pl",
+ "strings": {
+  "Ready": "Gotowe",
+  "Needs a key": "Brak klucza",
+  "Needs a computer": "Brak komputera",
+  "Not set up (optional)": "Nie skonfigurowano (opcjonalnie)"
+ }
+}

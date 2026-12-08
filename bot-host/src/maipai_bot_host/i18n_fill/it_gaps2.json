@@ -1,0 +1,31 @@
+{
+ "lang": "it",
+ "strings": {
+  "settings.ui.face.pack_installing": "Prima si installano sul robot i volti {tab}. Può richiedere fino a due minuti.",
+  "settings.ui.ln.no_proof": "Questo robot si è connesso senza dimostrare la sua chiave di abbinamento. Aggiorna il suo firmware.",
+  "settings.ui.ln.plain_warning": "Questo robot si sta connettendo senza cifratura. Chiunque sia sul tuo Wi-Fi potrebbe leggere ciò che dice e sente. Scegli Obbligatorio dopo che il robot si è connesso in modo cifrato, oppure abbinalo di nuovo per ottenere il collegamento cifrato.",
+  "settings.ui.char.title": "Pacchetto personaggio",
+  "settings.ui.char.help": "Installa un personaggio illustrato condiviso come volto di questo robot. Il pacchetto viene prima controllato. Sostituisce le immagini ora presenti sul volto. Poi premi Invia all'unità per mostrarlo.",
+  "settings.ui.char.choose": "Scegli un pacchetto personaggio (.zip)",
+  "settings.ui.char.import": "Installa il pacchetto",
+  "settings.ui.char.checking": "Controllo del pacchetto...",
+  "settings.ui.char.done": "Pacchetto personaggio installato. Premi Invia all'unità per mostrarlo sul volto del robot.",
+  "settings.ui.char.too_big": "Quel file supera 8 MB. Scegli un pacchetto più piccolo.",
+  "settings.ui.char.problems": "Questo pacchetto ha dei problemi:",
+  "settings.ui.char.unreadable": "Quel file non può essere letto. Scegli un pacchetto personaggio .zip.",
+  "settings.ui.ww.title": "Crea la tua parola di attivazione",
+  "settings.ui.ww.help": "Registra la tua parola, poi altro parlato. L'addestramento avviene su questo computer. Non viene caricato nulla.",
+  "settings.ui.ww.name": "La parola (lettere minuscole)",
+  "settings.ui.ww.rec_word": "Registra la parola",
+  "settings.ui.ww.rec_other": "Registra altro parlato",
+  "settings.ui.ww.counts": "Registrato: {w} della parola, {o} di altro parlato. Ne servono almeno {n} di ciascuno.",
+  "settings.ui.ww.train": "Addestra e controlla",
+  "settings.ui.ww.install": "Installa",
+  "settings.ui.ww.clear": "Ricomincia",
+  "settings.ui.ww.recording": "Registrazione... parla ora.",
+  "settings.ui.ww.no_mic": "Questa pagina non può usare un microfono qui. Apri la pagina delle impostazioni sul computer host.",
+  "settings.ui.ww.result": "Controllo: ",
+  "settings.ui.ww.installed": "Installato: {w}. Il robot non lo usa ancora.",
+  "settings.ui.ww.error": "Non ha funzionato. Riprova."
+ }
+}

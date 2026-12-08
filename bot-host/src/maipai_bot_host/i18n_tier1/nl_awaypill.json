@@ -1,0 +1,9 @@
+{
+ "lang": "nl",
+ "strings": {
+  "Ready": "Klaar",
+  "Needs a key": "Sleutel ontbreekt",
+  "Needs a computer": "Computer ontbreekt",
+  "Not set up (optional)": "Niet ingesteld (optioneel)"
+ }
+}

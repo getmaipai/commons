@@ -1,0 +1,16 @@
+{
+  "lang": "tr",
+  "strings": {
+    "Personalize": "Özelleştir",
+    "Personalize your robot": "Robotunu kişiselleştir",
+    "Start from": "Şuradan başla",
+    "Colors": "Renkler",
+    "How it talks": "Nasıl konuşur",
+    "Mood colors": "Ruh hali renkleri",
+    "The eyes lean a little toward a color for each mood.": "Gözler her ruh hali için biraz bir renge kayar.",
+    "The brain you chose sets how the robot talks.": "Seçtiğin beyin robotun nasıl konuşacağını belirler.",
+    "Tap a line to fill the box.": "Kutuyu doldurmak için bir satıra dokun.",
+    "Copy a character to change its voice.": "Sesini değiştirmek için bir karakteri kopyala.",
+    "doc.title.personalize": "Robotunu kişiselleştir"
+  }
+}

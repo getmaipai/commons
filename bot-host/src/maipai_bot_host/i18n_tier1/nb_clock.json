@@ -1,0 +1,21 @@
+{
+ "lang": "nb",
+ "strings": {
+  "Desk": "Skrivebord",
+  "Flip": "Vendekort",
+  "Clock color": "Klokkens farge",
+  "Clock font": "Klokkens skrifttype",
+  "Segments": "Segmenter",
+  "Round": "Rund",
+  "Slim": "Smal",
+  "White": "Hvit",
+  "Amber": "Rav",
+  "Green": "Grønn",
+  "Cyan": "Cyan",
+  "Blue": "Blå",
+  "Pink": "Rosa",
+  "Red": "Rød",
+  "Violet": "Fiolett",
+  "Clock look": "Klokkens utseende"
+ }
+}

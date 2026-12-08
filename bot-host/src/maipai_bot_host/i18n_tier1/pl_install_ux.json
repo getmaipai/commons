@@ -1,0 +1,29 @@
+{
+  "lang": "pl",
+  "strings": {
+    "Stop": "Zatrzymaj",
+    "Stopping": "Zatrzymuję",
+    "Starting": "Uruchamiam",
+    "Working": "Pracuję",
+    "Downloading from {site}": "Pobieranie z {site}",
+    "Checking the file": "Sprawdzanie pliku",
+    "Unpacking": "Rozpakowywanie",
+    "Putting the new AI in place": "Wstawianie nowej AI",
+    "Installing the speech runtime": "Instalowanie silnika mowy",
+    "Testing the AI": "Testowanie AI",
+    "{part}, file {n} of {of}": "{part}, plik {n} z {of}",
+    "{done} of {total}": "{done} z {total}",
+    "{speed} per second": "{speed} na sekundę",
+    "Less than a minute left": "Zostało mniej niż minuta",
+    "About 1 minute left": "Zostało około 1 minuty",
+    "About {minutes} minutes left": "Zostało około {minutes} min",
+    "Small understanding model": "Mały model rozumienia",
+    "Person and face detectors": "Detektory osób i twarzy",
+    "Speech runtime": "Silnik mowy",
+    "Installing {percent}%": "Instalowanie {percent}%",
+    "This downloads the new AI first. Your current AI keeps working until it is ready.": "Najpierw zostanie pobrana nowa AI. Obecna AI działa dalej, dopóki nowa nie będzie gotowa.",
+    "Stopped. The downloaded parts are kept. Press Download to continue.": "Zatrzymano. Pobrane części zostały zachowane. Naciśnij Pobierz, aby kontynuować.",
+    "Stopped. The downloaded parts are kept. Press Update to continue.": "Zatrzymano. Pobrane części zostały zachowane. Naciśnij Aktualizuj, aby kontynuować.",
+    "An install is already running. Wait for it, or press Stop.": "Instalacja już trwa. Poczekaj albo naciśnij Zatrzymaj."
+  }
+}

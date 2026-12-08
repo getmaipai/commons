@@ -1,0 +1,21 @@
+{
+ "lang": "cs",
+ "strings": {
+  "Desk": "Stolní",
+  "Flip": "Překlápěcí",
+  "Clock color": "Barva hodin",
+  "Clock font": "Písmo hodin",
+  "Segments": "Segmenty",
+  "Round": "Kulaté",
+  "Slim": "Úzké",
+  "White": "Bílá",
+  "Amber": "Jantarová",
+  "Green": "Zelená",
+  "Cyan": "Azurová",
+  "Blue": "Modrá",
+  "Pink": "Růžová",
+  "Red": "Červená",
+  "Violet": "Fialová",
+  "Clock look": "Vzhled hodin"
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "lang": "pl",
+  "strings": {
+    "settings.ui.pol.scene.m.funny": "Zabawny",
+    "settings.ui.pol.scene.m.crying": "Płaczący",
+    "settings.ui.pol.scene.m.loving": "Zakochany",
+    "settings.ui.pol.scene.m.embarrassed": "Wstydliwy",
+    "settings.ui.pol.scene.m.cool": "Cool",
+    "settings.ui.pol.scene.m.relaxed": "Zrelaksowany",
+    "settings.ui.pol.scene.m.delicious": "Pyszne",
+    "settings.ui.pol.scene.m.kissy": "Całus",
+    "settings.ui.pol.scene.m.confident": "Pewny siebie",
+    "settings.ui.pol.scene.m.confused": "Zdezorientowany"
+  }
+}

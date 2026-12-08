@@ -1,0 +1,9 @@
+{
+ "lang": "nb",
+ "strings": {
+  "Ready": "Klar",
+  "Needs a key": "Nøkkel mangler",
+  "Needs a computer": "Datamaskin mangler",
+  "Not set up (optional)": "Ikke satt opp (valgfritt)"
+ }
+}

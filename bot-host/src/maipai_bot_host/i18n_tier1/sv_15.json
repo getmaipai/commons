@@ -1,0 +1,32 @@
+{
+  "lang": "sv",
+  "strings": {
+    "Background": "Bakgrund",
+    "Brain": "Hjärna",
+    "Captions": "Undertexter",
+    "Character": "Karaktär",
+    "Connect to Wi-Fi": "Anslut till Wi-Fi",
+    "Connected": "Ansluten",
+    "Control": "Kontroll",
+    "Default": "Standard",
+    "Diagnostics": "Diagnostik",
+    "Encrypted link": "Krypterad länk",
+    "Find my robot": "Hitta min robot",
+    "General": "Allmänt",
+    "Not set": "Inte angiven",
+    "On": "På",
+    "On now": "På nu",
+    "Packs library": "Paketbibliotek",
+    "Pair a robot": "Para ihop en robot",
+    "Pick a look": "Välj ett utseende",
+    "Pick your robot": "Välj din robot",
+    "Plain": "Enkel",
+    "Privacy & Safety": "Integritet och säkerhet",
+    "Quiet": "Tyst",
+    "Safety policy": "Säkerhetspolicy",
+    "Try remote control": "Prova fjärrkontrollen",
+    "Version": "Version",
+    "Voice": "Röst",
+    "Your own model": "Din egen modell"
+  }
+}

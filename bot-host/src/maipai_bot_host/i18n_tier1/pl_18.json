@@ -1,0 +1,16 @@
+{
+  "lang": "pl",
+  "strings": {
+    "Home": "Dom",
+    "Who it is": "Kim jest",
+    "How it sounds": "Jak brzmi",
+    "How it acts": "Jak się zachowuje",
+    "Dashboard language": "Język panelu",
+    "Draft": "Szkic",
+    "Type the six digits shown on the robot.": "Wpisz sześć cyfr widocznych na robocie.",
+    "About {n} minutes left.": "Zostało około {n} minut.",
+    "Less than 2 minutes left.": "Zostało mniej niż 2 minuty.",
+    "Less than a minute left.": "Zostało mniej niż minuta.",
+    "What the robot speaks and shows. Not this screen's language.": "To, co robot mówi i pokazuje. To nie jest język tego ekranu."
+  }
+}

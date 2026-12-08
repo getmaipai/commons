@@ -1,0 +1,15 @@
+{
+  "lang": "da",
+  "strings": {
+    "settings.ui.pol.scene.m.funny": "Sjov",
+    "settings.ui.pol.scene.m.crying": "Grædende",
+    "settings.ui.pol.scene.m.loving": "Forelsket",
+    "settings.ui.pol.scene.m.embarrassed": "Genert",
+    "settings.ui.pol.scene.m.cool": "Cool",
+    "settings.ui.pol.scene.m.relaxed": "Afslappet",
+    "settings.ui.pol.scene.m.delicious": "Lækker",
+    "settings.ui.pol.scene.m.kissy": "Kys",
+    "settings.ui.pol.scene.m.confident": "Selvsikker",
+    "settings.ui.pol.scene.m.confused": "Forvirret"
+  }
+}

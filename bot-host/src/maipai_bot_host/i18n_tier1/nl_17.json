@@ -1,0 +1,6 @@
+{
+  "lang": "nl",
+  "strings": {
+    "settings.ui.ln.no_proof": "Deze robot maakte verbinding zonder bewijs van zijn koppelsleutel. Werk zijn firmware bij."
+  }
+}
