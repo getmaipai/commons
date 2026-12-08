@@ -455,13 +455,13 @@ _WEB_SEARCH = {
         "fr": "Rechercher sur le Web", "de": "Im Web suchen",
         "pt": "Pesquisar na web", "it": "Cerca sul web",
     },
-    "Sends what you ask to a web search engine (Yahoo, Brave, DuckDuckGo, Mojeek or Startpage, or Wikipedia). Turn it off to keep everything in your home.": {
-        "en": "Sends what you ask to a web search engine (Yahoo, Brave, DuckDuckGo, Mojeek or Startpage, or Wikipedia). Turn it off to keep everything in your home.",
-        "es": "Envía lo que preguntas a un buscador web (Yahoo, Brave, DuckDuckGo, Mojeek o Startpage, o Wikipedia). Desactívala para mantener todo en tu casa.",
-        "fr": "Envoie ce que vous demandez à un moteur de recherche (Yahoo, Brave, DuckDuckGo, Mojeek ou Startpage, ou Wikipédia). Désactivez-la pour tout garder chez vous.",
-        "de": "Sendet Ihre Frage an eine Websuchmaschine (Yahoo, Brave, DuckDuckGo, Mojeek oder Startpage, oder Wikipedia). Ausschalten, damit alles bei Ihnen zu Hause bleibt.",
-        "pt": "Envia o que você pergunta a um mecanismo de busca (Yahoo, Brave, DuckDuckGo, Mojeek ou Startpage, ou a Wikipédia). Desative para manter tudo em casa.",
-        "it": "Invia ciò che chiedi a un motore di ricerca web (Yahoo, Brave, DuckDuckGo, Mojeek o Startpage, o Wikipedia). Disattivala per tenere tutto a casa.",
+    "Sends what you ask to Wikipedia, Google News or Bing News, or a web search engine (Yahoo, Brave, Startpage or DuckDuckGo). Turn it off to keep everything in your home.": {
+        "en": "Sends what you ask to Wikipedia, Google News or Bing News, or a web search engine (Yahoo, Brave, Startpage or DuckDuckGo). Turn it off to keep everything in your home.",
+        "es": "Envía lo que preguntas a Wikipedia, Google News o Bing News, o a un buscador web (Yahoo, Brave, Startpage o DuckDuckGo). Desactívala para mantener todo en tu casa.",
+        "fr": "Envoie ce que vous demandez à Wikipédia, Google Actualités ou Bing Actualités, ou à un moteur de recherche (Yahoo, Brave, Startpage ou DuckDuckGo). Désactivez-la pour tout garder chez vous.",
+        "de": "Sendet Ihre Frage an Wikipedia, Google News oder Bing News oder an eine Websuchmaschine (Yahoo, Brave, Startpage oder DuckDuckGo). Ausschalten, damit alles bei Ihnen zu Hause bleibt.",
+        "pt": "Envia o que você pergunta à Wikipédia, ao Google Notícias ou ao Bing Notícias, ou a um mecanismo de busca (Yahoo, Brave, Startpage ou DuckDuckGo). Desative para manter tudo em casa.",
+        "it": "Invia ciò che chiedi a Wikipedia, Google News o Bing News, o a un motore di ricerca web (Yahoo, Brave, Startpage o DuckDuckGo). Disattivala per tenere tutto a casa.",
     },
     "Web search works only with the built-in local model.": {
         "en": "Web search works only with the built-in local model.",
