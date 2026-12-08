@@ -1,3 +1,14 @@
+## bot-host: one shared host framework for every bot (2026-12-08, owner)
+
+Many bot repos (`stackchan`, `reachy-mini`, later ones) run the same host: the server page, brain setup (own model, small local model, cloud, MaiPai Home), settings, languages, pairing, install and updates. A fix made once should reach every bot by bumping a pin.
+
+- A Python workspace `bot-host` (package `maipai-bot-host`, tag `bot-host-vX.Y.Z`) and a `bot-template` workspace (repo skeleton, docs layout, checks) join `ui`, `core` and `spec`. Python stays the host language.
+- `spec` keeps definitions and fixtures only; each bot repo vendors a stamped copy with a drift check.
+- The package imports no bot and no MaiPai product; a bot never imports another bot; robot repos never import Home. Bots plug in through a body plug-in API (profile, capabilities, settings pages and options, setup steps).
+- Users install one bot with one command and never clone another repo; the host arrives as a pinned dependency.
+- This replaces the 2026-11-15 "no shared robot code repo" rule in the `stackchan` decisions (items 2 and 10, amended the same day).
+- Not built yet. Phase 1 gives the workspace real packaging (`spec` has no `[build-system]` today) and an `ensure-tag.sh` path for it. Plan: the private note `bot-shared-framework-plan-2026-12-08.md`.
+
 ## spec-v0.1.223: a package's settings section may omit scope (2026-10-23)
 
 Section `scope` is required only in the central file (checked by `checkAreas`); package manifests that contribute a `settings_area` stay valid.
