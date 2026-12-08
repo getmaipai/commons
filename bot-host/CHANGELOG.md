@@ -1,3 +1,7 @@
+## bot-host-v0.9.0: the speech package (2026-12-08)
+
+Slice 6: `maipai_bot_host.speech` (34 modules and the data files `kws_*.txt`, `offline_clips.json`, `clip_voice.json`), moved from the StackChan host, plus `maipai_bot_host.cue` (`Cue`, `Phase`, `map_cue_to_primitive`) and `maipai_bot_host.spec_pin`. Five seams a bot fills in once, from its package `__init__`: `model_assets.configure_pin_source` (where asset pins come from), `spec_pin.configure` (how the bot finds the spec directory; `MAIPAI_SPEC_DIR` always wins), `speech.kws.configure_command_phrases` (the fixed command phrases, read on first use), `speech.delivery_mode.configure_keys` (the bot's setting-key module, read on first use) and `speech.local_speech.configure_repo_root` (audio captures are refused inside it). The audio-debug default folder is `~/<command>-models/hostdata-lab/audio-debug`. New dependencies: `scipy`, `websockets`. Logger names are now `maipai_bot_host.speech.*`. No bot name appears in the package.
+
 ## bot-host-v0.8.1: the bot command token in the shared words (2026-12-08)
 
 The lowercase `stackchan` in shared words (the hotspot name `stackchan-XXXX`, `stackchan flash`) is now `@@command@@`, so each bot shows its own command. Four English sentence keys changed with it (the Wi-Fi hotspot sentences and the two flash-hint lines); the shown words for a bot whose command is `stackchan` are unchanged. The ceiling test now counts the name in any case.

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "maipai-bot-host"
-version = "0.8.1"
+version = "0.9.0"
 description = "The shared host framework for MaiPai robot repos: one server page, brain setup, settings and install for every bot."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -13,6 +13,8 @@ dependencies = [
     "numpy>=2.0,<3",
     "pydantic>=2.13,<3",
     "requests>=2.32,<3",
+    "scipy>=1.14,<2",
+    "websockets>=15.0,<16",
 ]
 
 [dependency-groups]
@@ -44,6 +46,10 @@ select = ["E", "F", "I", "UP"]
 "src/maipai_bot_host/part_labels.py" = ["E501"]
 "src/maipai_bot_host/supervisor.py" = ["E501"]
 "src/maipai_bot_host/brain/*.py" = ["E501"]
+"src/maipai_bot_host/speech/*.py" = ["E501"]
+"src/maipai_bot_host/cue.py" = ["E501"]
+"src/maipai_bot_host/model_assets.py" = ["E501"]
+"tests/test_*.py" = ["E501"]
 "src/maipai_bot_host/brain_setup/*.py" = ["E501"]
 "src/maipai_bot_host/i18n_dash.py" = ["F601"]  # a word table repeats "Deleted" in each language block; the last wins
 

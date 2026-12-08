@@ -1,0 +1,11 @@
+{
+  "about": "The one voice every pre-rendered speech clip is made in: the live local speech server's voice. Change it here, then run scripts/render-voice-clips.sh; scripts/voice-clips-check.py fails any clip with another voice id (owner rule, 2026-11-25).",
+  "id": "piper:en_US-lessac-medium:sid0:speed1.0",
+  "engine": "piper (sherpa-onnx)",
+  "model": "en_US-lessac-medium",
+  "speaker": 0,
+  "speed": 1.0,
+  "server": "~/<command>-models/speech_server.py",
+  "license": "Blizzard 2013 Lessac voice data; see the model card",
+  "license_checked": false
+}
