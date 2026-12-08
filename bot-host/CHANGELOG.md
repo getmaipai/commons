@@ -1,3 +1,7 @@
+## bot-host-v0.6.0: shared configuration and voice brain (2026-12-08)
+
+Moves the brain, brain setup and route framework into the shared host package. The body supplies identity, state reporting, assets and speech adapters. Adds shared configuration models and a reader that validates the bot's complete robot.toml composition without owning its unit keys.
+
 ## bot-host-v0.5.0: reply variants, reply tags, speaker evidence, model assets (2026-12-08)
 
 Slice 4 step 2, the leaf modules the voice brain needs: `reply_variants`, `reply_tags`, `speaker_evidence`, `model_assets`, moved from the StackChan host. No bot names, no bot imports. Also `BotIdentity.product_name` and `persona_text`.
