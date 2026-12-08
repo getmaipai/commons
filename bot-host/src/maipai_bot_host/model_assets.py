@@ -7,6 +7,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from maipai_bot_host import seams
+
 _CHUNK_BYTES = 1 << 16
 
 
@@ -34,22 +36,18 @@ def configure_asset_fetcher(fetcher: Callable[[PinnedAsset, Path], Path] | None)
     _hub_fetcher = fetcher
 
 
-_pin_source: Callable[[str, str], PinnedAsset] | None = None
-
-
 def configure_pin_source(source: Callable[[str, str], PinnedAsset] | None) -> None:
     """The bot says where its asset pins come from (the shared spec's asset list): ``source(asset_id, unavailable_hint)``."""
-    global _pin_source
-    _pin_source = source
+    seams.set_pin_source(source)
 
 
 def pinned_asset(asset_id: str, *, unavailable_hint: str = "") -> PinnedAsset:
     """Build a consumer pin from the bot's pin source, never from a local copy."""
-    if _pin_source is None:
+    if seams.pin_source is None:
         raise RuntimeError(
             "No asset pin source is set. The bot's package must call maipai_bot_host.model_assets.configure_pin_source when it is imported."
         )
-    return _pin_source(asset_id, unavailable_hint)
+    return seams.pin_source(asset_id, unavailable_hint)
 
 
 def asset_path(asset: PinnedAsset, cache_dir: Path) -> Path:

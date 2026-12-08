@@ -10,18 +10,17 @@ import os
 from collections.abc import Callable
 from pathlib import Path
 
-_resolver: Callable[[], Path] | None = None
+from maipai_bot_host import seams
 
 
 def configure(resolver: Callable[[], Path] | None) -> None:
-    global _resolver
-    _resolver = resolver
+    seams.set_spec_resolver(resolver)
 
 
 def spec_root() -> Path:
     configured = os.environ.get("MAIPAI_SPEC_DIR")
     if configured:
         return Path(configured)
-    if _resolver is None:
+    if seams.spec_resolver is None:
         raise RuntimeError("No spec directory is known. Set MAIPAI_SPEC_DIR, or have the bot's package call spec_pin.configure.")
-    return Path(_resolver())
+    return Path(seams.spec_resolver())

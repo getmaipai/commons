@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import requests
 
-from maipai_bot_host import identity
+from maipai_bot_host import identity, seams
 from maipai_bot_host.speech.stt_stream import WAKE_PATIENCE_S, SttStreamError, SttStreamResult
 from maipai_bot_host.speech.tts_playback import TtsLinkLost, TtsResult, resample_audio
 
@@ -184,13 +184,9 @@ def _dump_uplink(samples: np.ndarray) -> None:
         LOG.warning("local speech: could not save the uplink clip; check the folder in MAIPAI_DUMP_UPLINK")
 
 
-_repo_root: Path | None = None
-
-
 def configure_repo_root(path: Path | None) -> None:
     """Name the bot's repository folder: audio captures are refused inside it (a capture holds a person's voice)."""
-    global _repo_root
-    _repo_root = Path(path).resolve() if path is not None else None
+    seams.set_repo_root(path)
 
 
 def _audio_debug_dir() -> Path:
@@ -205,7 +201,7 @@ def _audio_debug_dir() -> Path:
 
 def _save_audio_debug(samples: np.ndarray, *, text: str, kind: str, speech_offset_s: float, speech_s: float) -> None:
     folder = _audio_debug_dir()
-    repo_root = _repo_root
+    repo_root = seams.repo_root
     try:
         resolved = folder.resolve()
         if repo_root is not None and (resolved == repo_root or repo_root in resolved.parents):

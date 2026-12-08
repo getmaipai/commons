@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from maipai_bot_host import model_assets, spec_pin
+from maipai_bot_host import model_assets, seams, spec_pin
 from maipai_bot_host.speech import delivery_mode, kws
 
 
@@ -35,16 +35,33 @@ def test_spec_root_prefers_the_environment_then_the_bots_resolver(monkeypatch, t
 
 
 def test_pinned_asset_asks_the_configured_source(monkeypatch):
-    monkeypatch.setattr(model_assets, "_pin_source", lambda i, h: model_assets.PinnedAsset(i, "f", "0" * 64, h))
+    monkeypatch.setattr(seams, "pin_source", lambda i, h: model_assets.PinnedAsset(i, "f", "0" * 64, h))
     assert model_assets.pinned_asset("x", unavailable_hint="why").unavailable_hint == "why"
-    monkeypatch.setattr(model_assets, "_pin_source", None)
+    monkeypatch.setattr(seams, "pin_source", None)
     with pytest.raises(RuntimeError, match="pin source"):
         model_assets.pinned_asset("x")
 
 
 def test_delivery_keys_come_from_the_bot(monkeypatch):
-    monkeypatch.setattr(delivery_mode, "_keys_source", None)
+    monkeypatch.setattr(seams, "setting_keys_source", None)
     with pytest.raises(RuntimeError, match="setting keys"):
         delivery_mode.keys.SPEECH_RTF_HIGH_KEY
-    monkeypatch.setattr(delivery_mode, "_keys_source", lambda: type("K", (), {"SPEECH_RTF_HIGH_KEY": "k"}))
+    monkeypatch.setattr(seams, "setting_keys_source", lambda: type("K", (), {"SPEECH_RTF_HIGH_KEY": "k"}))
     assert delivery_mode.keys.SPEECH_RTF_HIGH_KEY == "k"
+
+
+def test_filling_the_seams_loads_no_heavy_module():
+    import subprocess
+    import sys
+
+    code = (
+        "import sys, maipai_bot_host.seams as s; s.set_repo_root(None); assert 'numpy' not in sys.modules and 'requests' not in sys.modules"
+    )
+    assert subprocess.run([sys.executable, "-c", code], check=False).returncode == 0
+
+
+def test_turn_client_reexports_the_shared_turn_event():
+    from maipai_bot_host.brain.events import TurnEvent
+    from maipai_bot_host.speech import turn_client
+
+    assert turn_client.TurnEvent is TurnEvent

@@ -16,6 +16,7 @@ from typing import Any
 
 import requests
 
+from maipai_bot_host.brain.events import TurnEvent  # noqa: F401  (re-exported: the run loop imports it from here)
 from maipai_bot_host.cue import Cue, Phase
 
 
@@ -30,30 +31,6 @@ class TurnAuthFailed(RuntimeError):
     unrotated (403 - ROBOT-DEVICE-01's own gate) - distinct from
     :class:`TurnLinkLost`, since the fix is re-redeeming through
     `HubLinkClient`, not reconnecting the same stale credential."""
-
-
-@dataclass
-class TurnEvent:
-    """One thing worth acting on from the stream: a cue to render, or
-    the reply text once it's known. Not every wire event produces one
-    (`status`, `reasoning`, `spoken_cue` have no cue mapping at the
-    floor - EXPR-03's own future job, not this module's)."""
-
-    cue: Cue | None = None
-    reply_text: str | None = None  # set only on the DONE event
-    conversation_id: str | None = None
-    turn_id: str | None = None
-    # The move a reply plan named at its `react` slot. The wire carries no
-    # such field yet, so the real client never sets it; the run loop's
-    # react hook reads it (MOVES-01, behind a flag).
-    react_move: str | None = None
-    # The hub's response generation for this turn (STT-TURN-02), read from the
-    # stamped events; the speech request echoes it so a cut reply is refused.
-    generation: int | None = None
-    # One piece of the reply as it is written (a wire `delta`). `delta_whole` marks a piece that is
-    # already a complete sentence. The final event still carries the whole reply in `reply_text`.
-    delta_text: str | None = None
-    delta_whole: bool = False
 
 
 @dataclass

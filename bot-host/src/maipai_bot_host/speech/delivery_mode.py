@@ -18,26 +18,26 @@ from typing import Any
 
 import numpy as np
 
+from maipai_bot_host import seams
+
 
 class _Keys:
     """The bot's setting-key module, read on first use: its names and its two readers (``speech_adaptive``, ``speech_delivery_settings``)."""
 
     def __getattr__(self, name: str) -> Any:
-        if _keys_source is None:
+        if seams.setting_keys_source is None:
             raise RuntimeError(
                 "No speech setting keys are set. The bot's package must call maipai_bot_host.speech.delivery_mode.configure_keys when it is imported."
             )
-        return getattr(_keys_source(), name)
+        return getattr(seams.setting_keys_source(), name)
 
 
-_keys_source: Callable[[], Any] | None = None
 keys = _Keys()
 
 
 def configure_keys(source: Callable[[], Any] | None) -> None:
     """``source()`` returns the bot's setting-key module (a callable so the bot may import it late)."""
-    global _keys_source
-    _keys_source = source
+    seams.set_setting_keys(source)
 
 
 LOG = logging.getLogger("maipai_bot_host.speech.delivery_mode")

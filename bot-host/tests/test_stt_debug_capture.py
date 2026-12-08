@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from maipai_bot_host.speech import local_speech
+from maipai_bot_host import seams
 from maipai_bot_host.speech.local_speech import LocalSttClient
 
 
@@ -93,7 +93,7 @@ def test_only_newest_twenty_pairs_remain(tmp_path, monkeypatch):
 def test_repo_folder_is_refused(tmp_path, monkeypatch):
     repo = tmp_path / "repo"
     folder = repo / ".runs" / "should-not-be-created"
-    monkeypatch.setattr(local_speech, "_repo_root", repo.resolve())
+    monkeypatch.setattr(seams, "repo_root", repo.resolve())
     monkeypatch.setenv("MAIPAI_DEV_AUDIO_CAPTURE", "1")
     monkeypatch.setenv("MAIPAI_DEV_AUDIO_DIR", str(folder))
     samples, engine = voice()

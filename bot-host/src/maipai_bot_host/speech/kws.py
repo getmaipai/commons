@@ -38,6 +38,7 @@ from typing import Protocol
 import numpy as np
 import numpy.typing as npt
 
+from maipai_bot_host import seams
 from maipai_bot_host.model_assets import ensure_asset, pinned_asset
 from maipai_bot_host.speech.capture import BLOCK_DURATION_S
 
@@ -61,25 +62,24 @@ _POLL_SLEEP_S = 0.01
 _TAIL_PAD_S = 0.3  # zeros that let the last token of a phrase decode
 _CHUNK_SAMPLES = 5120  # one encoder chunk of the pinned model, 320 ms at 16 kHz
 
-_phrase_source: Callable[[], Iterable[str]] | None = None
 _keyword_phrases: tuple[str, ...] | None = None
 
 
 def configure_command_phrases(source: Callable[[], Iterable[str]] | None) -> None:
     """The bot names its fixed command phrases (the first phrase of each command); read on first use, so it may import late."""
-    global _phrase_source, _keyword_phrases
-    _phrase_source = source
+    global _keyword_phrases
+    seams.set_command_phrases(source)
     _keyword_phrases = None
 
 
 def keyword_phrases() -> tuple[str, ...]:
     global _keyword_phrases
     if _keyword_phrases is None:
-        if _phrase_source is None:
+        if seams.command_phrases_source is None:
             raise RuntimeError(
                 "No command phrases are set. The bot's package must call maipai_bot_host.speech.kws.configure_command_phrases when it is imported."
             )
-        _keyword_phrases = tuple(_phrase_source())
+        _keyword_phrases = tuple(seams.command_phrases_source())
     return _keyword_phrases
 
 

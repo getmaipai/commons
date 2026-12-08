@@ -1,3 +1,7 @@
+## bot-host-v0.9.1: light seams, one TurnEvent (2026-12-08)
+
+`maipai_bot_host.seams`: the five answers a bot gives the shared speech code (asset pins, spec directory, command phrases, setting keys, repo root) live in one module that imports nothing heavy, so a bot fills them without loading numpy or requests; the old `configure_*` functions still work and write there. `speech.turn_client` re-exports `brain.events.TurnEvent` instead of defining a second one.
+
 ## bot-host-v0.9.0: the speech package (2026-12-08)
 
 Slice 6: `maipai_bot_host.speech` (34 modules and the data files `kws_*.txt`, `offline_clips.json`, `clip_voice.json`), moved from the StackChan host, plus `maipai_bot_host.cue` (`Cue`, `Phase`, `map_cue_to_primitive`) and `maipai_bot_host.spec_pin`. Five seams a bot fills in once, from its package `__init__`: `model_assets.configure_pin_source` (where asset pins come from), `spec_pin.configure` (how the bot finds the spec directory; `MAIPAI_SPEC_DIR` always wins), `speech.kws.configure_command_phrases` (the fixed command phrases, read on first use), `speech.delivery_mode.configure_keys` (the bot's setting-key module, read on first use) and `speech.local_speech.configure_repo_root` (audio captures are refused inside it). The audio-debug default folder is `~/<command>-models/hostdata-lab/audio-debug`. New dependencies: `scipy`, `websockets`. Logger names are now `maipai_bot_host.speech.*`. No bot name appears in the package.
