@@ -50,7 +50,6 @@
   "update.part_missing": "Brakuje pliku wydania {name} w {folder}. Pobierz cały folder wydania ponownie.",
   "update.part_mismatch": "Plik wydania {name} nie zgadza się z podpisanym rozmiarem lub skrótem, więc nic nie wgrano. Pobierz wydanie ponownie z oficjalnego źródła.",
   "update.wrong_preset": "To wydanie ma preset {found}, a Ty prosisz o {wanted}. Podaj --preset {found} albo wybierz wydanie {wanted}.",
-  "update.wrong_chip": "To wydanie jest dla {found}, a nie dla ESP32-S3. Użyj wydania StackChan.",
   "update.slot_rule": "Obraz aplikacji zostawiłby {free:.1f} procent mniejszego slotu aktualizacji wolne, poniżej reguły {need:d} procent. Użyj mniejszej kompilacji albo presetu home, jeśli się zmieści.",
   "update.no_table": "Wydanie nie ma tablicy partycji, więc nie można sprawdzić reguły wolnego slotu i nic nie wgrano. Pobierz cały folder wydania ponownie.",
   "update.slot_ok": "Obraz aplikacji {size:,} bajtów w slocie {slot:,} bajtów: {free:.1f} procent wolne (reguła: co najmniej {need:d} procent).",

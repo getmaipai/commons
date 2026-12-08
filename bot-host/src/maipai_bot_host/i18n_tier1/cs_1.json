@@ -50,7 +50,6 @@
   "update.part_missing": "Soubor vydání {name} chybí ve složce {folder}. Stáhni celou složku vydání znovu.",
   "update.part_mismatch": "Soubor vydání {name} neodpovídá podepsané velikosti nebo otisku, takže se nic nenahrálo. Stáhni vydání znovu z oficiálního zdroje.",
   "update.wrong_preset": "Toto vydání je předvolba {found}, ale ty chceš {wanted}. Zadej --preset {found}, nebo vyber vydání {wanted}.",
-  "update.wrong_chip": "Toto vydání je pro {found}, ne pro ESP32-S3. Použij vydání StackChan.",
   "update.slot_rule": "Obraz aplikace by v menším slotu aktualizace nechal volných {free:.1f} procent, což je pod pravidlem {need:d} procent. Použij menší sestavení, nebo předvolbu home, pokud se vejde.",
   "update.no_table": "Vydání nemá tabulku oddílů, takže pravidlo volného slotu nejde ověřit a nic se nenahrálo. Stáhni celou složku vydání znovu.",
   "update.slot_ok": "Obraz aplikace {size:,} bajtů ze slotu {slot:,} bajtů: volných {free:.1f} procent (pravidlo: aspoň {need:d} procent).",

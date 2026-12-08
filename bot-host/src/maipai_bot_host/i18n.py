@@ -97,9 +97,6 @@ CATALOG: dict[str, dict[str, str]] = {
             "This release is the {found} preset but you asked for {wanted}. "
             "Pass --preset {found} or pick the {wanted} release."
         ),
-        "update.wrong_chip": (
-            "This release is for {found}, not ESP32-S3. Use the StackChan release."
-        ),
         "update.slot_rule": (
             "The app image would leave {free:.1f} percent of the smaller update slot free, "
             "below the {need:d} percent rule. Use a smaller build, or the home preset only "
@@ -222,9 +219,6 @@ CATALOG: dict[str, dict[str, str]] = {
         "update.wrong_preset": (
             "Esta version es el perfil {found} pero pediste {wanted}. "
             "Usa --preset {found} o elige la version {wanted}."
-        ),
-        "update.wrong_chip": (
-            "Esta version es para {found}, no para ESP32-S3. Usa la version de StackChan."
         ),
         "update.slot_rule": (
             "La imagen dejaria {free:.1f} por ciento libre en la ranura mas pequena, por "

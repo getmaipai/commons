@@ -25,7 +25,7 @@ KEYS = [
     "It has no password. Your phone may say there is no internet. That is fine.",
     "Join its Wi-Fi",
     "Leave the other boxes empty and tap Save.",
-    "Let's set up your StackChan",
+    "Let's set up your @@bot@@",
     "Look at the robot. Type the six digits it shows and press Approve. Then tap Keep on the robot.",
     "Name your robot",
     "No cloud. No account.",
@@ -36,12 +36,11 @@ KEYS = [
     "Power on",
     "Start over",
     "Suggest a name",
-    "Switch on your StackChan and wait a moment.",
+    "Switch on your @@bot@@ and wait a moment.",
     "Takes about three minutes. Everything stays in your home.",
     "Tap Keep on the robot",
     "Tap your home Wi-Fi.",
     "The Home address is the one from the earlier screen, with nothing extra.",
-    "The StackChan robot with big friendly eyes.",
     "The address on the next screen.",
     "The page opens by itself. If it does not, type the address from the robot's screen into your browser.",
     "The password of your Wi-Fi.",
@@ -68,7 +67,7 @@ KEYS = [
     "Found {name}",
     "Adopt",
     "Rebuild",
-    "This USB device is not a StackChan.",
+    "This USB device is not a @@bot@@.",
     "If it does not show up: press and hold the small reset button on the robot for about 3 seconds, until its green light comes on, then let go and try again.",
     "Plug in your first robot first.",
     "Plug in your first robot to unlock this",
@@ -144,7 +143,6 @@ _ES = [
     "Toca Conservar en el robot",
     "Toca tu Wi-Fi de casa.",
     "La Home address es la de la pantalla anterior, sin nada más.",
-    "El robot StackChan con unos ojos grandes y simpáticos.",
     "La dirección de la pantalla siguiente.",
     "La página se abre sola. Si no, escribe en tu navegador la dirección que muestra la pantalla del robot.",
     "La contraseña de tu Wi-Fi.",
@@ -247,7 +245,6 @@ _FR = [
     "Touchez Conserver sur le robot",
     "Touchez le Wi-Fi de votre maison.",
     "La Home address est celle de l'écran précédent, sans rien de plus.",
-    "Le robot StackChan avec de grands yeux souriants.",
     "L'adresse de l'écran suivant.",
     "La page s'ouvre seule. Sinon, saisissez dans votre navigateur l'adresse affichée sur l'écran du robot.",
     "Le mot de passe de votre Wi-Fi.",
@@ -350,7 +347,6 @@ _DE = [
     "Am Roboter auf Behalten tippen",
     "Tippen Sie auf Ihr WLAN zu Hause.",
     "Die Home address ist die vom vorherigen Bildschirm, ohne Zusätze.",
-    "Der StackChan-Roboter mit großen, freundlichen Augen.",
     "Die Adresse vom nächsten Bildschirm.",
     "Die Seite öffnet sich von selbst. Falls nicht, geben Sie die Adresse vom Bildschirm des Roboters in Ihren Browser ein.",
     "Das Passwort Ihres WLANs.",
@@ -453,7 +449,6 @@ _PT = [
     "Toque em Manter no robô",
     "Toque no Wi-Fi da sua casa.",
     "O Home address é o da tela anterior, sem nada a mais.",
-    "O robô StackChan com olhos grandes e simpáticos.",
     "O endereço da próxima tela.",
     "A página abre sozinha. Se não abrir, digite no navegador o endereço que aparece na tela do robô.",
     "A senha do seu Wi-Fi.",
@@ -556,7 +551,6 @@ _IT = [
     "Tocca Mantieni sul robot",
     "Tocca il Wi-Fi di casa tua.",
     "Home address è quello della schermata precedente, senza aggiunte.",
-    "Il robot StackChan con grandi occhi simpatici.",
     "L'indirizzo della schermata successiva.",
     "La pagina si apre da sola. Se non si apre, scrivi nel browser l'indirizzo mostrato sullo schermo del robot.",
     "La password del tuo Wi-Fi.",
@@ -626,14 +620,6 @@ _IT = [
 ]
 
 EN = {k: k for k in KEYS}
-# The English sentence is the key; these three name the robot with the bot-name token (filled by i18n.t from the bot's identity).
-EN.update(
-    {
-        "Let's set up your StackChan": "Let's set up your @@bot@@",
-        "Switch on your StackChan and wait a moment.": "Switch on your @@bot@@ and wait a moment.",
-        "This USB device is not a StackChan.": "This USB device is not a @@bot@@.",
-    }
-)
 CATALOGS: dict[str, dict[str, str]] = {"en": EN}
 for _code, _words in (("es", _ES), ("fr", _FR), ("de", _DE), ("pt", _PT), ("it", _IT)):
     CATALOGS[_code] = dict(zip(KEYS, _words, strict=True))

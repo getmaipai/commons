@@ -43,12 +43,9 @@ def test_word_files_are_valid_json_with_a_lang_and_strings():
 
 
 def test_bot_names_in_the_catalogs_only_shrink():
-    # Debt, 2026-12-08: the moved catalogs still name the first bot in some strings. Replace them with a bot-name token and lower this
-    # number; it may never grow (a new bot adds its own words through its repo, not here).
-    # Version 0.7.0 set it to 101: every string true for any robot now uses @@bot@@ or @@command@@. What is left is true only for the
-    # StackChan unit (flashing, the ESP32-S3 release check, its Wi-Fi hotspot name, its looks, its cloud, its doc titles) plus the English
-    # sentences used as lookup keys. Removing those is the next step: they move to the StackChan repo.
-    ceiling = 101
+    # Since 0.8.0 the shared words name no bot: words true for any robot use @@bot@@ or @@command@@, and a bot's own words come through
+    # `register_overlay` from its repo. This ceiling is 0 and may not rise.
+    ceiling = 0
     count = 0
     for path in PKG.rglob("*"):
         if path.is_file() and path.suffix in (".py", ".json"):
@@ -85,8 +82,8 @@ def test_command_token_is_filled_from_the_identity_in_every_language(reachy):
 
 
 def test_english_sentence_keys_use_the_token_too(reachy):
-    assert i18n.t("en", "Switch on your StackChan and wait a moment.") == "Switch on your Reachy Mini and wait a moment."
-    assert i18n.t("de", "Switch on your StackChan and wait a moment.") == "Schalten Sie Ihren Reachy Mini ein und warten Sie einen Moment."
+    assert i18n.t("en", "Switch on your @@bot@@ and wait a moment.") == "Switch on your Reachy Mini and wait a moment."
+    assert i18n.t("de", "Switch on your @@bot@@ and wait a moment.") == "Schalten Sie Ihren Reachy Mini ein und warten Sie einen Moment."
 
 
 def test_no_identity_gives_the_generic_wording(no_identity):

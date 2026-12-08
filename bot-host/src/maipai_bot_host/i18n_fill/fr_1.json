@@ -10,7 +10,6 @@
   "update.part_missing": "Le fichier de publication {name} est absent de {folder}. Téléchargez de nouveau le dossier complet de publication.",
   "update.part_mismatch": "Le fichier de publication {name} ne correspond pas à la taille ou à l’empreinte signée ; rien n’a donc été flashé. Téléchargez de nouveau la publication depuis la source officielle.",
   "update.wrong_preset": "Cette publication utilise le préréglage {found}, mais vous avez demandé {wanted}. Indiquez --preset {found} ou choisissez la publication {wanted}.",
-  "update.wrong_chip": "Cette publication est prévue pour {found}, pas pour ESP32-S3. Utilisez la publication StackChan.",
   "update.slot_rule": "L’image de l’application laisserait {free:.1f} % de l’emplacement de mise à jour le plus petit disponible, sous la limite de {need:d} %. Utilisez une version plus petite, ou le préréglage Home seulement s’il tient.",
   "update.no_table": "La publication ne contient pas de table de partitions. La règle d’espace libre ne peut donc pas être vérifiée et rien n’a été flashé. Téléchargez de nouveau le dossier complet de publication.",
   "update.slot_ok": "Image de l’application : {size:,} octets sur un emplacement de {slot:,} octets ; {free:.1f} % libres (minimum requis : {need:d} %).",

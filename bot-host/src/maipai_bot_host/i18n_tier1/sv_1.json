@@ -50,7 +50,6 @@
   "update.part_missing": "Versionsfilen {name} saknas i {folder}. Ladda ner hela versionsmappen igen.",
   "update.part_mismatch": "Versionsfilen {name} stämmer inte med sin signerade storlek eller hash, så inget flashades. Ladda ner versionen igen från den officiella källan.",
   "update.wrong_preset": "Den här versionen är förinställningen {found}, men du bad om {wanted}. Ange --preset {found} eller välj versionen {wanted}.",
-  "update.wrong_chip": "Den här versionen är för {found}, inte ESP32-S3. Använd StackChan-versionen.",
   "update.slot_rule": "Appavbilden skulle lämna {free:.1f} procent av den mindre uppdateringsplatsen ledig, under regeln på {need:d} procent. Använd ett mindre bygge, eller förinställningen home bara om den får plats.",
   "update.no_table": "Versionen har ingen partitionstabell, så regeln om ledig plats kan inte kontrolleras och inget flashades. Ladda ner hela versionsmappen igen.",
   "update.slot_ok": "Appavbild {size:,} byte av en plats på {slot:,} byte: {free:.1f} procent ledigt (regel: minst {need:d} procent).",

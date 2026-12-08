@@ -50,7 +50,6 @@
   "update.part_missing": "Releasebestand {name} ontbreekt in {folder}. Download de hele releasemap opnieuw.",
   "update.part_mismatch": "Releasebestand {name} komt niet overeen met de ondertekende grootte of hash, dus er is niets geflasht. Download de release opnieuw van de officiele bron.",
   "update.wrong_preset": "Deze release is de preset {found}, maar je vroeg om {wanted}. Geef --preset {found} mee of kies de release {wanted}.",
-  "update.wrong_chip": "Deze release is voor {found}, niet voor ESP32-S3. Gebruik de StackChan-release.",
   "update.slot_rule": "De app-image laat {free:.1f} procent van de kleinere updateslot vrij, onder de regel van {need:d} procent. Gebruik een kleinere build, of de home-preset alleen als die past.",
   "update.no_table": "De release heeft geen partitietabel, dus de regel voor vrije slotruimte kan niet worden gecontroleerd en er is niets geflasht. Download de hele releasemap opnieuw.",
   "update.slot_ok": "App-image {size:,} bytes van een slot van {slot:,} bytes: {free:.1f} procent vrij (regel: minimaal {need:d} procent).",

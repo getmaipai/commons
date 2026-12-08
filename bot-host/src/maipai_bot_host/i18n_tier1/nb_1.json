@@ -50,7 +50,6 @@
   "update.part_missing": "Utgivelsesfilen {name} mangler i {folder}. Last ned hele utgivelsesmappen på nytt.",
   "update.part_mismatch": "Utgivelsesfilen {name} stemmer ikke med den signerte størrelsen eller hashen, så ingenting ble flashet. Last ned utgivelsen på nytt fra den offisielle kilden.",
   "update.wrong_preset": "Denne utgivelsen er forhåndsvalget {found}, men du ba om {wanted}. Bruk --preset {found} eller velg utgivelsen {wanted}.",
-  "update.wrong_chip": "Denne utgivelsen er for {found}, ikke ESP32-S3. Bruk StackChan-utgivelsen.",
   "update.slot_rule": "App-bildet ville latt {free:.1f} prosent av den minste oppdateringsplassen stå ledig, under regelen på {need:d} prosent. Bruk et mindre bygg, eller home-forhåndsvalget bare hvis det passer.",
   "update.no_table": "Utgivelsen har ingen partisjonstabell, så regelen om ledig plass kan ikke sjekkes og ingenting ble flashet. Last ned hele utgivelsesmappen på nytt.",
   "update.slot_ok": "App-bilde på {size:,} byte i en plass på {slot:,} byte: {free:.1f} prosent ledig (regel: minst {need:d} prosent).",

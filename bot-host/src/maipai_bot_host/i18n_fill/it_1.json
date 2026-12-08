@@ -10,7 +10,6 @@
   "update.part_missing": "Il file di rilascio {name} manca in {folder}. Scarica di nuovo l'intera cartella del rilascio.",
   "update.part_mismatch": "Il file di rilascio {name} non corrisponde alla dimensione o all'hash firmati, quindi non è stato installato nulla. Scarica di nuovo il rilascio dalla fonte ufficiale.",
   "update.wrong_preset": "Questo rilascio usa la configurazione {found}, ma hai richiesto {wanted}. Passa --preset {found} oppure scegli il rilascio {wanted}.",
-  "update.wrong_chip": "Questo rilascio è per {found}, non per ESP32-S3. Usa il rilascio StackChan.",
   "update.slot_rule": "L'immagine dell'app lascerebbe libero il {free:.1f} percento dello slot di aggiornamento più piccolo, meno del {need:d} percento richiesto. Usa una compilazione più piccola oppure la configurazione home, solo se ci sta.",
   "update.no_table": "Il rilascio non contiene una tabella delle partizioni, quindi non è possibile verificare lo spazio libero e non è stato installato nulla. Scarica di nuovo l'intera cartella del rilascio.",
   "update.slot_ok": "Immagine app: {size:,} byte su uno slot di {slot:,} byte; {free:.1f} percento libero (regola: almeno {need:d} percento).",

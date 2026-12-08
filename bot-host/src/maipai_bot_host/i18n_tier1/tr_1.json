@@ -50,7 +50,6 @@
   "update.part_missing": "{name} sürüm dosyası {folder} içinde yok. Sürüm klasörünün tamamını yeniden indir.",
   "update.part_mismatch": "{name} sürüm dosyası imzalı boyutuyla veya özetiyle eşleşmiyor, bu yüzden hiçbir şey yüklenmedi. Sürümü resmi kaynaktan yeniden indir.",
   "update.wrong_preset": "Bu sürüm {found} ön ayarı, ama sen {wanted} istedin. --preset {found} ver ya da {wanted} sürümünü seç.",
-  "update.wrong_chip": "Bu sürüm {found} içindir, ESP32-S3 için değil. StackChan sürümünü kullan.",
   "update.slot_rule": "Uygulama imajı küçük güncelleme alanının yüzde {free:.1f} kadarını boş bırakır, bu da yüzde {need:d} kuralının altında. Daha küçük bir yapı kullan ya da sığıyorsa home ön ayarını kullan.",
   "update.no_table": "Sürümde bölüm tablosu yok, bu yüzden boş alan kuralı denetlenemez ve hiçbir şey yüklenmedi. Sürüm klasörünün tamamını yeniden indir.",
   "update.slot_ok": "Uygulama imajı {size:,} bayt, alan {slot:,} bayt: yüzde {free:.1f} boş (kural: en az yüzde {need:d}).",

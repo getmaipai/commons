@@ -1,3 +1,7 @@
+## bot-host-v0.8.0: no bot names in the shared words (2026-12-08)
+
+The three sentence keys that named the first bot are now `Let's set up your @@bot@@`, `Switch on your @@bot@@ and wait a moment.` and `This USB device is not a @@bot@@.` (a caller passes the token key; the shown words are unchanged). Doc titles use the token. The words true only for the StackChan unit (`update.wrong_chip`, its picture caption, its cloud sentence) left commons for that repo's overlay (`i18n.register_overlay`). The ceiling test is 0 and may not rise.
+
 ## bot-host-v0.7.0: bot-name token and overlay API (2026-12-08)
 
 Two additive steps so a second robot stops showing "StackChan" on its pages. (1) Words that are true for any robot now write `@@bot@@` (the bot's display name) and `@@command@@` (its command) instead of the first bot's name; `i18n.t`, `i18n.catalog` and the tier 1 readers fill them from `identity.current()` on every call (no identity: "your robot", "robot"; `identity.fill_tokens` does the work). The English sentence keys are unchanged. (2) `i18n.register_overlay(lang, words)`: a bot repo adds or overrides words for one language; overlay words win, an English overlay fills gaps for other languages, `ALL_LANGUAGES` is unchanged. Debt left: 101 occurrences of "StackChan" (was 147), all true only for the StackChan unit (flashing, the ESP32-S3 release check, its hotspot name, its looks, its cloud, its doc titles) or English sentence keys; the ceiling test holds 101. Removing the remaining StackChan-only keys is the next step: they move to the StackChan repo.
