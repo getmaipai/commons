@@ -4,7 +4,7 @@
   "settings.ui.net.sig.ok": "Dobry",
   "settings.ui.net.sig.weak": "Słaby",
   "settings.ui.net.paired": "Sparowane z tym komputerem",
-  "settings.ui.net.pair_help": "Uruchom stackchan pair na tym komputerze, potem wpisz kod na robocie.",
+  "settings.ui.net.pair_help": "Uruchom @@command@@ pair na tym komputerze, potem wpisz kod na robocie.",
   "settings.ui.beh.head": "Ruch głowy",
   "settings.ui.beh.head_help": "Pozwala urządzeniu obracać głowę, by patrzeć na Ciebie i rozglądać się po pokoju.",
   "settings.ui.beh.sleep": "Uśpienie i wyłączanie ekranu",

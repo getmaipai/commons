@@ -1,7 +1,7 @@
 {
  "lang": "sv",
  "strings": {
-  "settings.title": "StackChan-inställningar",
+  "settings.title": "@@bot@@-inställningar",
   "settings.unit": "Enhet",
   "settings.unit_name": "Enhetens namn",
   "settings.unit_pick": "Enhet",
@@ -35,7 +35,7 @@
   "settings.update": "Uppdatera",
   "settings.save": "Spara",
   "settings.language": "Språk",
-  "settings.no_units": "Ingen ihopparad enhet ännu. Kör stackchan pair och ange sedan koden på enheten.",
+  "settings.no_units": "Ingen ihopparad enhet ännu. Kör @@command@@ pair och ange sedan koden på enheten.",
   "settings.saved": "Sparat.",
   "settings.local_only": "Öppna den här sidan på värddatorn för att ändra inställningar.",
   "settings.update.started": "Uppdateringen har startat. Enheten startar om när den är klar.",

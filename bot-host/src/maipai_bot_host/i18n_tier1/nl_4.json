@@ -4,7 +4,7 @@
   "settings.ui.net.sig.ok": "Goed",
   "settings.ui.net.sig.weak": "Zwak",
   "settings.ui.net.paired": "Gekoppeld met deze computer",
-  "settings.ui.net.pair_help": "Voer stackchan pair uit op deze computer en typ de code op de robot.",
+  "settings.ui.net.pair_help": "Voer @@command@@ pair uit op deze computer en typ de code op de robot.",
   "settings.ui.beh.head": "Hoofdbeweging",
   "settings.ui.beh.head_help": "Laat de eenheid zijn hoofd draaien om naar jou en rond te kijken in de kamer.",
   "settings.ui.beh.sleep": "Slaap en schermtime-out",

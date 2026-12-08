@@ -4,7 +4,7 @@
   "settings.ui.net.sig.ok": "Bra",
   "settings.ui.net.sig.weak": "Svakt",
   "settings.ui.net.paired": "Paret med denne datamaskinen",
-  "settings.ui.net.pair_help": "Kjør stackchan pair på denne datamaskinen og skriv koden på roboten.",
+  "settings.ui.net.pair_help": "Kjør @@command@@ pair på denne datamaskinen og skriv koden på roboten.",
   "settings.ui.beh.head": "Hodebevegelse",
   "settings.ui.beh.head_help": "Lar enheten snu hodet for å se på deg og rundt i rommet.",
   "settings.ui.beh.sleep": "Hvile og skjermtidsavbrudd",

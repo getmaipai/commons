@@ -1,7 +1,7 @@
 {
  "lang": "nb",
  "strings": {
-  "settings.title": "StackChan-innstillinger",
+  "settings.title": "@@bot@@-innstillinger",
   "settings.unit": "Enhet",
   "settings.unit_name": "Navn på enheten",
   "settings.unit_pick": "Enhet",
@@ -35,7 +35,7 @@
   "settings.update": "Oppdater",
   "settings.save": "Lagre",
   "settings.language": "Språk",
-  "settings.no_units": "Ingen paret enhet ennå. Kjør stackchan pair og skriv inn koden på enheten.",
+  "settings.no_units": "Ingen paret enhet ennå. Kjør @@command@@ pair og skriv inn koden på enheten.",
   "settings.saved": "Lagret.",
   "settings.local_only": "Åpne denne siden på vertsdatamaskinen for å endre innstillinger.",
   "settings.update.started": "Oppdateringen er startet. Enheten starter på nytt når den er ferdig.",

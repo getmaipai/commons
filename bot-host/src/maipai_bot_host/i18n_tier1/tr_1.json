@@ -1,7 +1,7 @@
 {
  "lang": "tr",
  "strings": {
-  "settings.title": "StackChan ayarları",
+  "settings.title": "@@bot@@ ayarları",
   "settings.unit": "Cihaz",
   "settings.unit_name": "Cihaz adı",
   "settings.unit_pick": "Cihaz",
@@ -35,7 +35,7 @@
   "settings.update": "Güncelle",
   "settings.save": "Kaydet",
   "settings.language": "Dil",
-  "settings.no_units": "Henüz eşleşmiş cihaz yok. stackchan pair komutunu çalıştır, sonra kodu cihaza gir.",
+  "settings.no_units": "Henüz eşleşmiş cihaz yok. @@command@@ pair komutunu çalıştır, sonra kodu cihaza gir.",
   "settings.saved": "Kaydedildi.",
   "settings.local_only": "Ayarları değiştirmek için bu sayfayı ana bilgisayarda aç.",
   "settings.update.started": "Güncelleme başladı. Bitince cihaz yeniden başlar.",

@@ -1,7 +1,7 @@
 {
  "lang": "nl",
  "strings": {
-  "settings.title": "StackChan-instellingen",
+  "settings.title": "@@bot@@-instellingen",
   "settings.unit": "Eenheid",
   "settings.unit_name": "Naam van de eenheid",
   "settings.unit_pick": "Eenheid",
@@ -35,7 +35,7 @@
   "settings.update": "Update",
   "settings.save": "Opslaan",
   "settings.language": "Taal",
-  "settings.no_units": "Nog geen gekoppelde eenheid. Voer stackchan pair uit en typ dan de code op de eenheid in.",
+  "settings.no_units": "Nog geen gekoppelde eenheid. Voer @@command@@ pair uit en typ dan de code op de eenheid in.",
   "settings.saved": "Opgeslagen.",
   "settings.local_only": "Open deze pagina op de hostcomputer om instellingen te wijzigen.",
   "settings.update.started": "Update gestart. De eenheid start opnieuw op als de update klaar is.",

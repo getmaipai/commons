@@ -4,7 +4,7 @@
   "settings.ui.net.sig.ok": "İyi",
   "settings.ui.net.sig.weak": "Zayıf",
   "settings.ui.net.paired": "Bu bilgisayarla eşleşti",
-  "settings.ui.net.pair_help": "Bu bilgisayarda stackchan pair çalıştır, sonra kodu robota yaz.",
+  "settings.ui.net.pair_help": "Bu bilgisayarda @@command@@ pair çalıştır, sonra kodu robota yaz.",
   "settings.ui.beh.head": "Baş hareketi",
   "settings.ui.beh.head_help": "Cihazın sana ve odaya bakmak için başını çevirmesini sağlar.",
   "settings.ui.beh.sleep": "Uyku ve ekran zaman aşımı",

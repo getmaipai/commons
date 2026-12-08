@@ -3,16 +3,29 @@
 
 English is the source. Spanish is a full second catalog; a missing Spanish key falls back to
 English so a page never shows a bare key. Languages are "en" and "es" (docs/design/languages.md).
+
+Public: ``t``, ``catalog``, ``normalize``, ``register_overlay``, ``CATALOG``, ``ALL_LANGUAGES``.
+
+Bot-name tokens: a word that is true for any robot writes the robot as ``@@bot@@`` (its name) and its command as ``@@command@@``.
+``t`` and ``catalog`` fill them from ``identity.current()`` (``display_name`` and ``command``) on every call, and use "your robot" and
+"robot" when no identity is configured. ``CATALOG`` itself holds the raw tokens; read words through ``t`` or ``catalog``.
+
+Overlay: a bot repo calls ``register_overlay(lang, words)`` once, at import time, to add words or override shared ones for one language.
+Lookup order for a language: its overlay, its base words, the English overlay, the English base words.
 """
 
 from __future__ import annotations
+
+from collections.abc import Mapping
+
+from maipai_bot_host import identity
 
 SUPPORTED = ("en", "es", "fr", "de", "pt", "it")
 DEFAULT = "en"
 
 CATALOG: dict[str, dict[str, str]] = {
     "en": {
-        "settings.title": "StackChan settings",
+        "settings.title": "@@bot@@ settings",
         "settings.unit": "Unit",
         "settings.unit_name": "Unit name",
         "settings.unit_pick": "Unit",
@@ -46,7 +59,7 @@ CATALOG: dict[str, dict[str, str]] = {
         "settings.update": "Update",
         "settings.save": "Save",
         "settings.language": "Language",
-        "settings.no_units": "No paired unit yet. Run stackchan pair, then enter the code on the unit.",
+        "settings.no_units": "No paired unit yet. Run @@command@@ pair, then enter the code on the unit.",
         "settings.saved": "Saved.",
         "settings.local_only": "Open this page on the host computer to change settings.",
         "settings.update.started": "Update started. The unit restarts when it finishes.",
@@ -132,7 +145,7 @@ CATALOG: dict[str, dict[str, str]] = {
         "settings.face.reset": "Back to the plain face",
     },
     "es": {
-        "settings.title": "Ajustes de StackChan",
+        "settings.title": "Ajustes de @@bot@@",
         "settings.unit": "Unidad",
         "settings.unit_name": "Nombre de la unidad",
         "settings.unit_pick": "Unidad",
@@ -167,7 +180,7 @@ CATALOG: dict[str, dict[str, str]] = {
         "settings.save": "Guardar",
         "settings.language": "Idioma",
         "settings.no_units": (
-            "Aun no hay unidades emparejadas. Ejecuta stackchan pair e ingresa el codigo "
+            "Aun no hay unidades emparejadas. Ejecuta @@command@@ pair e ingresa el codigo "
             "en la unidad."
         ),
         "settings.saved": "Guardado.",
@@ -402,14 +415,37 @@ def normalize(lang: str | None) -> str:
     return code if code in ALL_LANGUAGES else DEFAULT
 
 
+_OVERLAYS: dict[str, dict[str, str]] = {}
+
+
+def register_overlay(lang: str, words: Mapping[str, str]) -> None:
+    """Add or override words for one language (a bot repo's own sentences). Overlay words win over the shared words of that language;
+    an English overlay also fills gaps for the other languages, as the shared English words do. Calling again with the same words is
+    harmless; a later call wins for a key both give. ``lang`` must be one of ``ALL_LANGUAGES``."""
+    code = (lang or "").strip().lower().replace("_", "-").split("-")[0]
+    if code not in ALL_LANGUAGES:
+        raise ValueError(f"Unknown language {lang!r} for register_overlay. Use one of: {', '.join(ALL_LANGUAGES)}.")
+    _OVERLAYS.setdefault(code, {}).update(words)
+
+
 def t(lang: str | None, key: str, **values: object) -> str:
     code = normalize(lang)
-    text = CATALOG[code].get(key) or CATALOG[DEFAULT].get(key) or key
+    text = (
+        _OVERLAYS.get(code, {}).get(key)
+        or CATALOG[code].get(key)
+        or _OVERLAYS.get(DEFAULT, {}).get(key)
+        or CATALOG[DEFAULT].get(key)
+        or key
+    )
+    text = identity.fill_tokens(text, for_format=bool(values))
     return text.format(**values) if values else text
 
 
 def catalog(lang: str | None) -> dict[str, str]:
-    """Every key for one language, English filling gaps, for the page."""
+    """Every key for one language, English filling gaps, for the page. Bot-name tokens are filled from the current identity."""
+    code = normalize(lang)
     merged = dict(CATALOG[DEFAULT])
-    merged.update(CATALOG[normalize(lang)])
-    return merged
+    merged.update(_OVERLAYS.get(DEFAULT, {}))
+    merged.update(CATALOG[code])
+    merged.update(_OVERLAYS.get(code, {}))
+    return {key: identity.fill_tokens(text) for key, text in merged.items()}

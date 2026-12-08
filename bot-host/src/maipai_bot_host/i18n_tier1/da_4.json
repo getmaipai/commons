@@ -4,7 +4,7 @@
   "settings.ui.net.sig.ok": "Godt",
   "settings.ui.net.sig.weak": "Svagt",
   "settings.ui.net.paired": "Parret med denne computer",
-  "settings.ui.net.pair_help": "Kør stackchan pair på denne computer og skriv koden på robotten.",
+  "settings.ui.net.pair_help": "Kør @@command@@ pair på denne computer og skriv koden på robotten.",
   "settings.ui.beh.head": "Hovedbevægelse",
   "settings.ui.beh.head_help": "Lader enheden dreje hovedet for at se på dig og rundt i rummet.",
   "settings.ui.beh.sleep": "Dvale og skærmtimeout",

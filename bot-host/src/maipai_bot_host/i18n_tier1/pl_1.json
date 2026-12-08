@@ -1,7 +1,7 @@
 {
  "lang": "pl",
  "strings": {
-  "settings.title": "Ustawienia StackChan",
+  "settings.title": "Ustawienia @@bot@@",
   "settings.unit": "Urządzenie",
   "settings.unit_name": "Nazwa urządzenia",
   "settings.unit_pick": "Urządzenie",
@@ -35,7 +35,7 @@
   "settings.update": "Aktualizuj",
   "settings.save": "Zapisz",
   "settings.language": "Język",
-  "settings.no_units": "Nie ma jeszcze sparowanego urządzenia. Uruchom stackchan pair, a potem wpisz kod na urządzeniu.",
+  "settings.no_units": "Nie ma jeszcze sparowanego urządzenia. Uruchom @@command@@ pair, a potem wpisz kod na urządzeniu.",
   "settings.saved": "Zapisano.",
   "settings.local_only": "Aby zmienić ustawienia, otwórz tę stronę na komputerze-hoście.",
   "settings.update.started": "Aktualizacja rozpoczęta. Urządzenie zrestartuje się po jej zakończeniu.",

@@ -4,7 +4,7 @@
   "settings.ui.net.sig.ok": "Dobrý",
   "settings.ui.net.sig.weak": "Slabý",
   "settings.ui.net.paired": "Spárováno s tímto počítačem",
-  "settings.ui.net.pair_help": "Spusť stackchan pair na tomto počítači a zadej kód na robotu.",
+  "settings.ui.net.pair_help": "Spusť @@command@@ pair na tomto počítači a zadej kód na robotu.",
   "settings.ui.beh.head": "Pohyb hlavy",
   "settings.ui.beh.head_help": "Dovolí jednotce otáčet hlavou, aby se dívala na tebe a po místnosti.",
   "settings.ui.beh.sleep": "Spánek a vypnutí obrazovky",

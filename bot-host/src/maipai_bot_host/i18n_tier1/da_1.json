@@ -1,7 +1,7 @@
 {
  "lang": "da",
  "strings": {
-  "settings.title": "StackChan-indstillinger",
+  "settings.title": "@@bot@@-indstillinger",
   "settings.unit": "Enhed",
   "settings.unit_name": "Enhedens navn",
   "settings.unit_pick": "Enhed",
@@ -35,7 +35,7 @@
   "settings.update": "Opdater",
   "settings.save": "Gem",
   "settings.language": "Sprog",
-  "settings.no_units": "Ingen parret enhed endnu. Kør stackchan pair, og skriv så koden ind på enheden.",
+  "settings.no_units": "Ingen parret enhed endnu. Kør @@command@@ pair, og skriv så koden ind på enheden.",
   "settings.saved": "Gemt.",
   "settings.local_only": "Åbn denne side på værtscomputeren for at ændre indstillinger.",
   "settings.update.started": "Opdateringen er startet. Enheden genstarter, når den er færdig.",

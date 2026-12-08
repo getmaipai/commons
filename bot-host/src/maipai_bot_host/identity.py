@@ -49,3 +49,24 @@ def current() -> BotIdentity:
             "No bot identity is set. The bot's package must call maipai_bot_host.identity.configure(BotIdentity(...)) when it is imported."
         )
     return _current
+
+
+BOT_TOKEN = "@@bot@@"
+COMMAND_TOKEN = "@@command@@"
+GENERIC_BOT = "robot"
+GENERIC_COMMAND = "robot"
+
+
+def fill_tokens(text: str, *, for_format: bool = False) -> str:
+    """Replace ``@@bot@@`` with the bot's display name and ``@@command@@`` with its command, read from the identity on every call
+    (nothing is cached, so a changed identity shows at once). With no identity configured: "robot" and "robot". Run it before
+    ``str.format``; ``for_format=True`` doubles braces in the inserted names so the format call turns them back."""
+    if "@@" not in text:
+        return text
+    if _current is None:
+        bot, command = GENERIC_BOT, GENERIC_COMMAND
+    else:
+        bot, command = _current.display_name, _current.command
+    if for_format:
+        bot, command = bot.replace("{", "{{").replace("}", "}}"), command.replace("{", "{{").replace("}", "}}")
+    return text.replace(BOT_TOKEN, bot).replace(COMMAND_TOKEN, command)

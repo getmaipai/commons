@@ -1,7 +1,7 @@
 {
  "lang": "cs",
  "strings": {
-  "settings.title": "Nastavení StackChan",
+  "settings.title": "Nastavení @@bot@@",
   "settings.unit": "Jednotka",
   "settings.unit_name": "Název jednotky",
   "settings.unit_pick": "Jednotka",
@@ -35,7 +35,7 @@
   "settings.update": "Aktualizovat",
   "settings.save": "Uložit",
   "settings.language": "Jazyk",
-  "settings.no_units": "Zatím není spárovaná žádná jednotka. Spusť stackchan pair a zadej kód na jednotce.",
+  "settings.no_units": "Zatím není spárovaná žádná jednotka. Spusť @@command@@ pair a zadej kód na jednotce.",
   "settings.saved": "Uloženo.",
   "settings.local_only": "Pro změnu nastavení otevři tuto stránku na hostitelském počítači.",
   "settings.update.started": "Aktualizace začala. Po dokončení se jednotka restartuje.",
