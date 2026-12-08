@@ -39,7 +39,7 @@
     "Not adopted yet. Plug it in with the USB cable.": "Zatím nepřijat. Připojte ho kabelem USB.",
     "Nothing yet? Check these three things.": "Pořád nic? Zkontrolujte tyto tři věci.",
     "Older ways to set up a robot. Use them if USB does not work.": "Starší způsoby nastavení robota. Použijte je, pokud USB nefunguje.",
-    "On your phone, open the Wi-Fi settings and join the network that starts with stackchan.": "V telefonu otevřete nastavení Wi-Fi a připojte se k síti, jejíž název začíná stackchan.",
+    "On your phone, open the Wi-Fi settings and join the network that starts with @@command@@.": "V telefonu otevřete nastavení Wi-Fi a připojte se k síti, jejíž název začíná @@command@@.",
     "Open its setup page": "Otevřít jeho stránku nastavení",
     "Open the install page": "Otevřít instalační stránku",
     "Or type this name instead:": "Nebo napište místo toho toto jméno:",

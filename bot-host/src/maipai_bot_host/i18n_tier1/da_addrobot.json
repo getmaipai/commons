@@ -9,10 +9,10 @@
     "Add your first robot": "Tilføj din første robot",
     "Power on the robot": "Tænd for robotten",
     "Turn the robot on. A new robot, or one that was reset to factory settings, opens its own Wi-Fi.": "Tænd for robotten. En ny robot, eller en der er nulstillet til fabriksindstillinger, åbner sit eget Wi-Fi.",
-    "Its screen says Wi-Fi setup, a network named stackchan-XXXX, the address http://192.168.4.1 and a six-digit setup code.": "Skærmen viser Wi-Fi setup, et netværk der hedder stackchan-XXXX, adressen http://192.168.4.1 og en sekscifret opsætningskode.",
+    "Its screen says Wi-Fi setup, a network named @@command@@-XXXX, the address http://192.168.4.1 and a six-digit setup code.": "Skærmen viser Wi-Fi setup, et netværk der hedder @@command@@-XXXX, adressen http://192.168.4.1 og en sekscifret opsætningskode.",
     "The XXXX is four characters that are different on every robot. That Wi-Fi has no password.": "XXXX er fire tegn, som er forskellige på hver robot. Det Wi-Fi har ingen adgangskode.",
     "Connect it to your Wi-Fi": "Forbind den med dit Wi-Fi",
-    "On your phone, join the Wi-Fi named stackchan-XXXX.": "Forbind din telefon med Wi-Fi-netværket stackchan-XXXX.",
+    "On your phone, join the Wi-Fi named @@command@@-XXXX.": "Forbind din telefon med Wi-Fi-netværket @@command@@-XXXX.",
     "Open http://192.168.4.1 if the setup page does not open by itself.": "Åbn http://192.168.4.1, hvis opsætningssiden ikke åbner af sig selv.",
     "Fill in these fields:": "Udfyld disse felter:",
     "Setup code: the six digits on the robot screen.": "Setup code: de seks cifre på robottens skærm.",
@@ -42,7 +42,7 @@
     "Type a name for your robot.": "Skriv et navn til din robot.",
     "Give your robot a name. You can change it later in Personalize.": "Giv din robot et navn. Du kan ændre det senere under Tilpas.",
     "1. Power on the robot.": "1. Tænd for robotten.",
-    "2. On your phone, join the Wi-Fi named stackchan-XXXX that the robot shows.": "2. Forbind din telefon med Wi-Fi-netværket stackchan-XXXX, som robotten viser.",
+    "2. On your phone, join the Wi-Fi named @@command@@-XXXX that the robot shows.": "2. Forbind din telefon med Wi-Fi-netværket @@command@@-XXXX, som robotten viser.",
     "3. Type this address and your Wi-Fi password on the page that opens.": "3. Skriv denne adresse og din Wi-Fi-adgangskode på siden, der åbner."
   }
 }

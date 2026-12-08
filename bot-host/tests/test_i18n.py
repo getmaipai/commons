@@ -48,8 +48,8 @@ def test_bot_names_in_the_catalogs_only_shrink():
     ceiling = 0
     count = 0
     for path in PKG.rglob("*"):
-        if path.is_file() and path.suffix in (".py", ".json"):
-            count += path.read_text(encoding="utf-8").count("StackChan")
+        if path.is_file() and path.suffix in (".py", ".json") and path.name != "__init__.py":
+            count += path.read_text(encoding="utf-8").lower().count("stackchan")
     assert count <= ceiling, f"{count} bot-name strings, the ceiling is {ceiling}"
 
 

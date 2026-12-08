@@ -39,7 +39,7 @@
     "Not adopted yet. Plug it in with the USB cable.": "Ikke adoptert ennå. Koble den til med USB-kabelen.",
     "Nothing yet? Check these three things.": "Fortsatt ingenting? Sjekk disse tre tingene.",
     "Older ways to set up a robot. Use them if USB does not work.": "Eldre måter å sette opp en robot på. Bruk dem hvis USB ikke fungerer.",
-    "On your phone, open the Wi-Fi settings and join the network that starts with stackchan.": "Åpne wifi-innstillingene på telefonen, og koble til nettverket som har et navn som starter med stackchan.",
+    "On your phone, open the Wi-Fi settings and join the network that starts with @@command@@.": "Åpne wifi-innstillingene på telefonen, og koble til nettverket som har et navn som starter med @@command@@.",
     "Open its setup page": "Åpne oppsettsiden dens",
     "Open the install page": "Åpne installasjonssiden",
     "Or type this name instead:": "Eller skriv dette navnet i stedet:",

@@ -9,10 +9,10 @@
     "Add your first robot": "Dodaj swojego pierwszego robota",
     "Power on the robot": "Włącz robota",
     "Turn the robot on. A new robot, or one that was reset to factory settings, opens its own Wi-Fi.": "Włącz robota. Nowy robot, albo przywrócony do ustawień fabrycznych, otwiera własną sieć Wi-Fi.",
-    "Its screen says Wi-Fi setup, a network named stackchan-XXXX, the address http://192.168.4.1 and a six-digit setup code.": "Na jego ekranie widać Wi-Fi setup, sieć o nazwie stackchan-XXXX, adres http://192.168.4.1 i sześciocyfrowy kod konfiguracji.",
+    "Its screen says Wi-Fi setup, a network named @@command@@-XXXX, the address http://192.168.4.1 and a six-digit setup code.": "Na jego ekranie widać Wi-Fi setup, sieć o nazwie @@command@@-XXXX, adres http://192.168.4.1 i sześciocyfrowy kod konfiguracji.",
     "The XXXX is four characters that are different on every robot. That Wi-Fi has no password.": "XXXX to cztery znaki, inne w każdym robocie. Ta sieć Wi-Fi nie ma hasła.",
     "Connect it to your Wi-Fi": "Połącz go z twoim Wi-Fi",
-    "On your phone, join the Wi-Fi named stackchan-XXXX.": "Na telefonie połącz się z siecią Wi-Fi o nazwie stackchan-XXXX.",
+    "On your phone, join the Wi-Fi named @@command@@-XXXX.": "Na telefonie połącz się z siecią Wi-Fi o nazwie @@command@@-XXXX.",
     "Open http://192.168.4.1 if the setup page does not open by itself.": "Otwórz http://192.168.4.1, jeśli strona konfiguracji nie otworzy się sama.",
     "Fill in these fields:": "Wypełnij te pola:",
     "Setup code: the six digits on the robot screen.": "Setup code: sześć cyfr na ekranie robota.",
@@ -42,7 +42,7 @@
     "Type a name for your robot.": "Wpisz nazwę dla swojego robota.",
     "Give your robot a name. You can change it later in Personalize.": "Nadaj robotowi nazwę. Możesz ją później zmienić w Personalizuj.",
     "1. Power on the robot.": "1. Włącz robota.",
-    "2. On your phone, join the Wi-Fi named stackchan-XXXX that the robot shows.": "2. Na telefonie połącz się z siecią Wi-Fi o nazwie stackchan-XXXX, którą pokazuje robot.",
+    "2. On your phone, join the Wi-Fi named @@command@@-XXXX that the robot shows.": "2. Na telefonie połącz się z siecią Wi-Fi o nazwie @@command@@-XXXX, którą pokazuje robot.",
     "3. Type this address and your Wi-Fi password on the page that opens.": "3. Wpisz ten adres i hasło do swojego Wi-Fi na stronie, która się otworzy."
   }
 }

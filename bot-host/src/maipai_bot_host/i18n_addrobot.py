@@ -2,7 +2,7 @@
 """Words of the first-run path (settings_ui_p_addrobot.py: the address card, the empty Home card and the Add a robot wizard): the English sentence is the key, like i18n_dash.
 
 The names the robot's own setup page shows stay in English in every language, because the robot page says them in English: Setup code, Home address, Travel key,
-Home hub private address, Save, Joining, Saved, and the network name stackchan-XXXX. Kept in its own file so the lanes never edit the same word table.
+Home hub private address, Save, Joining, Saved, and the network name <command>-XXXX. Kept in its own file so the lanes never edit the same word table.
 The tier 1 drafts are in i18n_tier1/<code>_addrobot.json. Placement: host."""
 
 from __future__ import annotations
@@ -16,10 +16,10 @@ KEYS = [
     "Add your first robot",
     "Power on the robot",
     "Turn the robot on. A new robot, or one that was reset to factory settings, opens its own Wi-Fi.",
-    "Its screen says Wi-Fi setup, a network named stackchan-XXXX, the address http://192.168.4.1 and a six-digit setup code.",
+    "Its screen says Wi-Fi setup, a network named @@command@@-XXXX, the address http://192.168.4.1 and a six-digit setup code.",
     "The XXXX is four characters that are different on every robot. That Wi-Fi has no password.",
     "Connect it to your Wi-Fi",
-    "On your phone, join the Wi-Fi named stackchan-XXXX.",
+    "On your phone, join the Wi-Fi named @@command@@-XXXX.",
     "Open http://192.168.4.1 if the setup page does not open by itself.",
     "Fill in these fields:",
     "Setup code: the six digits on the robot screen.",
@@ -49,7 +49,7 @@ KEYS = [
     "Type a name for your robot.",
     "Give your robot a name. You can change it later in Personalize.",
     "1. Power on the robot.",
-    "2. On your phone, join the Wi-Fi named stackchan-XXXX that the robot shows.",
+    "2. On your phone, join the Wi-Fi named @@command@@-XXXX that the robot shows.",
     "3. Type this address and your Wi-Fi password on the page that opens.",
 ]
 
@@ -62,10 +62,10 @@ _ES = [
     "Añade tu primer robot",
     "Enciende el robot",
     "Enciende el robot. Un robot nuevo, o uno restablecido a los ajustes de fábrica, abre su propia red Wi-Fi.",
-    "Su pantalla dice Wi-Fi setup, una red llamada stackchan-XXXX, la dirección http://192.168.4.1 y un código de configuración de seis dígitos.",
+    "Su pantalla dice Wi-Fi setup, una red llamada @@command@@-XXXX, la dirección http://192.168.4.1 y un código de configuración de seis dígitos.",
     "Las XXXX son cuatro caracteres distintos en cada robot. Esa red Wi-Fi no tiene contraseña.",
     "Conéctalo a tu Wi-Fi",
-    "En tu teléfono, conéctate a la red Wi-Fi llamada stackchan-XXXX.",
+    "En tu teléfono, conéctate a la red Wi-Fi llamada @@command@@-XXXX.",
     "Abre http://192.168.4.1 si la página de configuración no se abre sola.",
     "Rellena estos campos:",
     "Setup code: los seis dígitos de la pantalla del robot.",
@@ -95,7 +95,7 @@ _ES = [
     "Escribe un nombre para tu robot.",
     "Dale un nombre a tu robot. Puedes cambiarlo después en Personalizar.",
     "1. Enciende el robot.",
-    "2. En tu teléfono, conéctate a la red Wi-Fi llamada stackchan-XXXX que muestra el robot.",
+    "2. En tu teléfono, conéctate a la red Wi-Fi llamada @@command@@-XXXX que muestra el robot.",
     "3. Escribe esta dirección y la contraseña de tu Wi-Fi en la página que se abre.",
 ]
 _FR = [
@@ -107,10 +107,10 @@ _FR = [
     "Ajoutez votre premier robot",
     "Allumez le robot",
     "Allumez le robot. Un robot neuf, ou remis aux réglages d'usine, ouvre son propre réseau Wi-Fi.",
-    "Son écran affiche Wi-Fi setup, un réseau nommé stackchan-XXXX, l'adresse http://192.168.4.1 et un code de configuration à six chiffres.",
+    "Son écran affiche Wi-Fi setup, un réseau nommé @@command@@-XXXX, l'adresse http://192.168.4.1 et un code de configuration à six chiffres.",
     "Les XXXX sont quatre caractères différents sur chaque robot. Ce réseau Wi-Fi n'a pas de mot de passe.",
     "Connectez-le à votre Wi-Fi",
-    "Sur votre téléphone, rejoignez le réseau Wi-Fi nommé stackchan-XXXX.",
+    "Sur votre téléphone, rejoignez le réseau Wi-Fi nommé @@command@@-XXXX.",
     "Ouvrez http://192.168.4.1 si la page de configuration ne s'ouvre pas toute seule.",
     "Remplissez ces champs :",
     "Setup code : les six chiffres sur l'écran du robot.",
@@ -140,7 +140,7 @@ _FR = [
     "Saisissez un nom pour votre robot.",
     "Donnez un nom à votre robot. Vous pourrez le changer plus tard dans Adapter.",
     "1. Allumez le robot.",
-    "2. Sur votre téléphone, rejoignez le réseau Wi-Fi nommé stackchan-XXXX que le robot affiche.",
+    "2. Sur votre téléphone, rejoignez le réseau Wi-Fi nommé @@command@@-XXXX que le robot affiche.",
     "3. Saisissez cette adresse et le mot de passe de votre Wi-Fi sur la page qui s'ouvre.",
 ]
 _DE = [
@@ -152,10 +152,10 @@ _DE = [
     "Fügen Sie Ihren ersten Roboter hinzu",
     "Roboter einschalten",
     "Schalten Sie den Roboter ein. Ein neuer Roboter, oder einer nach dem Zurücksetzen auf die Werkseinstellungen, öffnet sein eigenes WLAN.",
-    "Sein Bildschirm zeigt Wi-Fi setup, ein Netz namens stackchan-XXXX, die Adresse http://192.168.4.1 und einen sechsstelligen Einrichtungscode.",
+    "Sein Bildschirm zeigt Wi-Fi setup, ein Netz namens @@command@@-XXXX, die Adresse http://192.168.4.1 und einen sechsstelligen Einrichtungscode.",
     "Die XXXX sind vier Zeichen, die bei jedem Roboter anders sind. Dieses WLAN hat kein Passwort.",
     "Mit Ihrem WLAN verbinden",
-    "Verbinden Sie Ihr Telefon mit dem WLAN namens stackchan-XXXX.",
+    "Verbinden Sie Ihr Telefon mit dem WLAN namens @@command@@-XXXX.",
     "Öffnen Sie http://192.168.4.1, wenn sich die Einrichtungsseite nicht von selbst öffnet.",
     "Füllen Sie diese Felder aus:",
     "Setup code: die sechs Ziffern auf dem Bildschirm des Roboters.",
@@ -185,7 +185,7 @@ _DE = [
     "Geben Sie Ihrem Roboter einen Namen.",
     "Geben Sie Ihrem Roboter einen Namen. Sie können ihn später unter Anpassen ändern.",
     "1. Schalten Sie den Roboter ein.",
-    "2. Verbinden Sie Ihr Telefon mit dem WLAN namens stackchan-XXXX, das der Roboter anzeigt.",
+    "2. Verbinden Sie Ihr Telefon mit dem WLAN namens @@command@@-XXXX, das der Roboter anzeigt.",
     "3. Geben Sie auf der Seite, die sich öffnet, diese Adresse und Ihr WLAN-Passwort ein.",
 ]
 _PT = [
@@ -197,10 +197,10 @@ _PT = [
     "Adicione seu primeiro robô",
     "Ligue o robô",
     "Ligue o robô. Um robô novo, ou um restaurado para as configurações de fábrica, abre a própria rede Wi-Fi.",
-    "A tela dele mostra Wi-Fi setup, uma rede chamada stackchan-XXXX, o endereço http://192.168.4.1 e um código de configuração de seis dígitos.",
+    "A tela dele mostra Wi-Fi setup, uma rede chamada @@command@@-XXXX, o endereço http://192.168.4.1 e um código de configuração de seis dígitos.",
     "Os XXXX são quatro caracteres diferentes em cada robô. Essa rede Wi-Fi não tem senha.",
     "Conecte-o ao seu Wi-Fi",
-    "No seu telefone, entre na rede Wi-Fi chamada stackchan-XXXX.",
+    "No seu telefone, entre na rede Wi-Fi chamada @@command@@-XXXX.",
     "Abra http://192.168.4.1 se a página de configuração não abrir sozinha.",
     "Preencha estes campos:",
     "Setup code: os seis dígitos na tela do robô.",
@@ -230,7 +230,7 @@ _PT = [
     "Digite um nome para o seu robô.",
     "Dê um nome ao seu robô. Você pode mudá-lo depois em Personalizar.",
     "1. Ligue o robô.",
-    "2. No seu telefone, entre na rede Wi-Fi chamada stackchan-XXXX que o robô mostra.",
+    "2. No seu telefone, entre na rede Wi-Fi chamada @@command@@-XXXX que o robô mostra.",
     "3. Digite este endereço e a senha do seu Wi-Fi na página que abrir.",
 ]
 _IT = [
@@ -242,10 +242,10 @@ _IT = [
     "Aggiungi il tuo primo robot",
     "Accendi il robot",
     "Accendi il robot. Un robot nuovo, o ripristinato alle impostazioni di fabbrica, apre una propria rete Wi-Fi.",
-    "Il suo schermo mostra Wi-Fi setup, una rete chiamata stackchan-XXXX, l'indirizzo http://192.168.4.1 e un codice di configurazione di sei cifre.",
+    "Il suo schermo mostra Wi-Fi setup, una rete chiamata @@command@@-XXXX, l'indirizzo http://192.168.4.1 e un codice di configurazione di sei cifre.",
     "Le XXXX sono quattro caratteri diversi su ogni robot. Quella rete Wi-Fi non ha password.",
     "Collegalo al tuo Wi-Fi",
-    "Sul telefono, unisciti alla rete Wi-Fi chiamata stackchan-XXXX.",
+    "Sul telefono, unisciti alla rete Wi-Fi chiamata @@command@@-XXXX.",
     "Apri http://192.168.4.1 se la pagina di configurazione non si apre da sola.",
     "Compila questi campi:",
     "Setup code: le sei cifre sullo schermo del robot.",
@@ -275,7 +275,7 @@ _IT = [
     "Scrivi un nome per il tuo robot.",
     "Dai un nome al tuo robot. Potrai cambiarlo più tardi in Personalizza.",
     "1. Accendi il robot.",
-    "2. Sul telefono, unisciti alla rete Wi-Fi chiamata stackchan-XXXX che il robot mostra.",
+    "2. Sul telefono, unisciti alla rete Wi-Fi chiamata @@command@@-XXXX che il robot mostra.",
     "3. Scrivi questo indirizzo e la password del tuo Wi-Fi nella pagina che si apre.",
 ]
 

@@ -2,7 +2,7 @@
 """Words of the welcome screen and the full-screen Add a robot wizard (settings_ui_p_addrobot.py, lane welcome): the English sentence is the key, like i18n_addrobot.
 
 The names the robot's own setup page shows stay in English in every language, because the robot page says them in English: Setup code, Network, Password, Home address, Save and
-Saved. The word Wi-Fi and the network name that starts with stackchan stay as they are. Kept in its own file so the lanes never edit the same word table.
+Saved. The word Wi-Fi and the network name that starts with @@command@@ stay as they are. Kept in its own file so the lanes never edit the same word table.
 The tier 1 drafts are in i18n_tier1/<code>_welcome.json. Placement: host."""
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ KEYS = [
     "Name your robot",
     "No cloud. No account.",
     "Nothing yet? Check these three things.",
-    "On your phone, open the Wi-Fi settings and join the network that starts with stackchan.",
+    "On your phone, open the Wi-Fi settings and join the network that starts with @@command@@.",
     "Open its setup page",
     "Or type this name instead:",
     "Power on",
@@ -132,7 +132,7 @@ _ES = [
     "Ponle nombre a tu robot",
     "Sin nube. Sin cuenta.",
     "¿Todavía nada? Revisa estas tres cosas.",
-    "En tu teléfono, abre los ajustes de Wi-Fi y conéctate a la red que empieza por stackchan.",
+    "En tu teléfono, abre los ajustes de Wi-Fi y conéctate a la red que empieza por @@command@@.",
     "Abre su página de configuración",
     "O escribe este nombre en su lugar:",
     "Encender",
@@ -234,7 +234,7 @@ _FR = [
     "Donnez un nom à votre robot",
     "Pas de cloud. Pas de compte.",
     "Toujours rien ? Vérifiez ces trois points.",
-    "Sur votre téléphone, ouvrez les réglages Wi-Fi et rejoignez le réseau dont le nom commence par stackchan.",
+    "Sur votre téléphone, ouvrez les réglages Wi-Fi et rejoignez le réseau dont le nom commence par @@command@@.",
     "Ouvrir sa page de réglage",
     "Ou saisissez plutôt ce nom :",
     "Allumer",
@@ -336,7 +336,7 @@ _DE = [
     "Geben Sie Ihrem Roboter einen Namen",
     "Keine Cloud. Kein Konto.",
     "Noch nichts? Prüfen Sie diese drei Punkte.",
-    "Öffnen Sie auf Ihrem Telefon die WLAN-Einstellungen und treten Sie dem Netzwerk bei, dessen Name mit stackchan beginnt.",
+    "Öffnen Sie auf Ihrem Telefon die WLAN-Einstellungen und treten Sie dem Netzwerk bei, dessen Name mit @@command@@ beginnt.",
     "Seine Einrichtungsseite öffnen",
     "Oder geben Sie stattdessen diesen Namen ein:",
     "Einschalten",
@@ -438,7 +438,7 @@ _PT = [
     "Dê um nome ao seu robô",
     "Sem nuvem. Sem conta.",
     "Ainda nada? Confira estas três coisas.",
-    "No seu telefone, abra os ajustes de Wi-Fi e entre na rede cujo nome começa com stackchan.",
+    "No seu telefone, abra os ajustes de Wi-Fi e entre na rede cujo nome começa com @@command@@.",
     "Abrir a página de configuração dele",
     "Ou digite este nome no lugar:",
     "Ligar",
@@ -540,7 +540,7 @@ _IT = [
     "Dai un nome al tuo robot",
     "Niente cloud. Niente account.",
     "Ancora niente? Controlla queste tre cose.",
-    "Sul telefono apri le impostazioni Wi-Fi e collegati alla rete il cui nome inizia con stackchan.",
+    "Sul telefono apri le impostazioni Wi-Fi e collegati alla rete il cui nome inizia con @@command@@.",
     "Apri la sua pagina di configurazione",
     "Oppure scrivi questo nome:",
     "Accendi",

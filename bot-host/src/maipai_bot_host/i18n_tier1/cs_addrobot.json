@@ -9,10 +9,10 @@
     "Add your first robot": "Přidejte svého prvního robota",
     "Power on the robot": "Zapněte robota",
     "Turn the robot on. A new robot, or one that was reset to factory settings, opens its own Wi-Fi.": "Zapněte robota. Nový robot, nebo robot vrácený do továrního nastavení, otevře vlastní Wi-Fi.",
-    "Its screen says Wi-Fi setup, a network named stackchan-XXXX, the address http://192.168.4.1 and a six-digit setup code.": "Na jeho displeji je Wi-Fi setup, síť s názvem stackchan-XXXX, adresa http://192.168.4.1 a šestimístný kód pro nastavení.",
+    "Its screen says Wi-Fi setup, a network named @@command@@-XXXX, the address http://192.168.4.1 and a six-digit setup code.": "Na jeho displeji je Wi-Fi setup, síť s názvem @@command@@-XXXX, adresa http://192.168.4.1 a šestimístný kód pro nastavení.",
     "The XXXX is four characters that are different on every robot. That Wi-Fi has no password.": "XXXX jsou čtyři znaky, které jsou u každého robota jiné. Tato Wi-Fi nemá heslo.",
     "Connect it to your Wi-Fi": "Připojte ho k vaší Wi-Fi",
-    "On your phone, join the Wi-Fi named stackchan-XXXX.": "V telefonu se připojte k Wi-Fi s názvem stackchan-XXXX.",
+    "On your phone, join the Wi-Fi named @@command@@-XXXX.": "V telefonu se připojte k Wi-Fi s názvem @@command@@-XXXX.",
     "Open http://192.168.4.1 if the setup page does not open by itself.": "Otevřete http://192.168.4.1, pokud se stránka pro nastavení neotevře sama.",
     "Fill in these fields:": "Vyplňte tato pole:",
     "Setup code: the six digits on the robot screen.": "Setup code: šest číslic na displeji robota.",
@@ -42,7 +42,7 @@
     "Type a name for your robot.": "Napište jméno pro svého robota.",
     "Give your robot a name. You can change it later in Personalize.": "Dejte svému robotovi jméno. Později ho můžete změnit v Přizpůsobit.",
     "1. Power on the robot.": "1. Zapněte robota.",
-    "2. On your phone, join the Wi-Fi named stackchan-XXXX that the robot shows.": "2. V telefonu se připojte k Wi-Fi s názvem stackchan-XXXX, kterou robot ukazuje.",
+    "2. On your phone, join the Wi-Fi named @@command@@-XXXX that the robot shows.": "2. V telefonu se připojte k Wi-Fi s názvem @@command@@-XXXX, kterou robot ukazuje.",
     "3. Type this address and your Wi-Fi password on the page that opens.": "3. Na stránce, která se otevře, napište tuto adresu a heslo své Wi-Fi."
   }
 }

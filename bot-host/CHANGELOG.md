@@ -1,3 +1,7 @@
+## bot-host-v0.8.1: the bot command token in the shared words (2026-12-08)
+
+The lowercase `stackchan` in shared words (the hotspot name `stackchan-XXXX`, `stackchan flash`) is now `@@command@@`, so each bot shows its own command. Four English sentence keys changed with it (the Wi-Fi hotspot sentences and the two flash-hint lines); the shown words for a bot whose command is `stackchan` are unchanged. The ceiling test now counts the name in any case.
+
 ## bot-host-v0.8.0: no bot names in the shared words (2026-12-08)
 
 The three sentence keys that named the first bot are now `Let's set up your @@bot@@`, `Switch on your @@bot@@ and wait a moment.` and `This USB device is not a @@bot@@.` (a caller passes the token key; the shown words are unchanged). Doc titles use the token. The words true only for the StackChan unit (`update.wrong_chip`, its picture caption, its cloud sentence) left commons for that repo's overlay (`i18n.register_overlay`). The ceiling test is 0 and may not rise.

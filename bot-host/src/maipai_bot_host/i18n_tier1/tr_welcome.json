@@ -39,7 +39,7 @@
     "Not adopted yet. Plug it in with the USB cable.": "Henüz sahiplenilmedi. USB kablosuyla bağla.",
     "Nothing yet? Check these three things.": "Hâlâ bir şey yok mu? Şu üç şeyi kontrol et.",
     "Older ways to set up a robot. Use them if USB does not work.": "Robotu kurmanın eski yolları. USB çalışmazsa kullan.",
-    "On your phone, open the Wi-Fi settings and join the network that starts with stackchan.": "Telefonunda Wi-Fi ayarlarını aç ve adı stackchan ile başlayan ağa bağlan.",
+    "On your phone, open the Wi-Fi settings and join the network that starts with @@command@@.": "Telefonunda Wi-Fi ayarlarını aç ve adı @@command@@ ile başlayan ağa bağlan.",
     "Open its setup page": "Kurulum sayfasını aç",
     "Open the install page": "Kurulum sayfasını aç",
     "Or type this name instead:": "Ya da bunun yerine bu adı yaz:",

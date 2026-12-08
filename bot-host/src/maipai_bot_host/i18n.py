@@ -112,7 +112,7 @@ CATALOG: dict[str, dict[str, str]] = {
         ),
         "update.not_newer": (
             "The unit runs {unit} and the release is {release}, so there is nothing to "
-            "update. Use stackchan flash to put this exact version on the unit."
+            "update. Use @@command@@ flash to put this exact version on the unit."
         ),
         "update.needs_port": (
             "Say which serial port the unit is on, for example --port /dev/cu.usbmodem101. "
@@ -128,7 +128,7 @@ CATALOG: dict[str, dict[str, str]] = {
         ),
         "update.no_host": (
             "No running host answered at {url}, so the unit was not updated over the air. "
-            "Start the host, or use stackchan flash --port PORT over USB."
+            "Start the host, or use @@command@@ flash --port PORT over USB."
         ),
         "update.dry": "Dry run: checked everything, flashed nothing.",
         "update.ok": "Release {version} ({preset}) passed every check.",
@@ -234,7 +234,7 @@ CATALOG: dict[str, dict[str, str]] = {
         ),
         "update.not_newer": (
             "La unidad tiene {unit} y la version es {release}, asi que no hay nada que "
-            "actualizar. Usa stackchan flash para instalar esta version exacta."
+            "actualizar. Usa @@command@@ flash para instalar esta version exacta."
         ),
         "update.needs_port": (
             "Indica el puerto serie de la unidad, por ejemplo --port /dev/cu.usbmodem101. "
@@ -250,7 +250,7 @@ CATALOG: dict[str, dict[str, str]] = {
         ),
         "update.no_host": (
             "Ningun host respondio en {url}, asi que la unidad no se actualizo por aire. "
-            "Inicia el host, o usa stackchan flash --port PUERTO por USB."
+            "Inicia el host, o usa @@command@@ flash --port PUERTO por USB."
         ),
         "update.dry": "Simulacion: se reviso todo, no se instalo nada.",
         "update.ok": "La version {version} (perfil {preset}) paso todas las revisiones.",
