@@ -11,6 +11,9 @@ regex = '''tskey-[A-Za-z0-9]+-[A-Za-z0-9]{8,}'''
 keywords = ["tskey-"]
 
 [allowlist]
+paths = [
+  '''docs/site/(\.next|out|node_modules|\.kit)/''',  # site build output and dependencies, never tracked
+]
 description = "Obvious test fakes, never real secrets"
 regexes = [
   '''FAKETESTKEY''',
