@@ -455,13 +455,13 @@ _WEB_SEARCH = {
         "fr": "Rechercher sur le Web", "de": "Im Web suchen",
         "pt": "Pesquisar na web", "it": "Cerca sul web",
     },
-    "Sends what you ask to a web search engine (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo or Startpage, or Wikipedia for plain facts). Turn it off to keep everything in your home.": {
-        "en": "Sends what you ask to a web search engine (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo or Startpage, or Wikipedia for plain facts). Turn it off to keep everything in your home.",
-        "es": "Envía lo que preguntas a un buscador web (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo o Startpage, o Wikipedia para datos sencillos). Desactívala para mantener todo en tu casa.",
-        "fr": "Envoie ce que vous demandez à un moteur de recherche (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo ou Startpage, ou Wikipédia pour les faits simples). Désactivez-la pour tout garder chez vous.",
-        "de": "Sendet Ihre Frage an eine Websuchmaschine (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo oder Startpage, oder Wikipedia für einfache Fakten). Ausschalten, damit alles bei Ihnen zu Hause bleibt.",
-        "pt": "Envia o que você pergunta a um mecanismo de busca (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo ou Startpage, ou a Wikipédia para fatos simples). Desative para manter tudo em casa.",
-        "it": "Invia ciò che chiedi a un motore di ricerca web (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo o Startpage, o Wikipedia per i fatti semplici). Disattivala per tenere tutto a casa.",
+    "Sends what you ask to a web search engine (Yahoo, Brave, DuckDuckGo, Mojeek or Startpage, or Wikipedia for plain facts). Turn it off to keep everything in your home.": {
+        "en": "Sends what you ask to a web search engine (Yahoo, Brave, DuckDuckGo, Mojeek or Startpage, or Wikipedia for plain facts). Turn it off to keep everything in your home.",
+        "es": "Envía lo que preguntas a un buscador web (Yahoo, Brave, DuckDuckGo, Mojeek o Startpage, o Wikipedia para datos sencillos). Desactívala para mantener todo en tu casa.",
+        "fr": "Envoie ce que vous demandez à un moteur de recherche (Yahoo, Brave, DuckDuckGo, Mojeek ou Startpage, ou Wikipédia pour les faits simples). Désactivez-la pour tout garder chez vous.",
+        "de": "Sendet Ihre Frage an eine Websuchmaschine (Yahoo, Brave, DuckDuckGo, Mojeek oder Startpage, oder Wikipedia für einfache Fakten). Ausschalten, damit alles bei Ihnen zu Hause bleibt.",
+        "pt": "Envia o que você pergunta a um mecanismo de busca (Yahoo, Brave, DuckDuckGo, Mojeek ou Startpage, ou a Wikipédia para fatos simples). Desative para manter tudo em casa.",
+        "it": "Invia ciò che chiedi a un motore di ricerca web (Yahoo, Brave, DuckDuckGo, Mojeek o Startpage, o Wikipedia per i fatti semplici). Disattivala per tenere tutto a casa.",
     },
     "Web search works only with the built-in local model.": {
         "en": "Web search works only with the built-in local model.",

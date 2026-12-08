@@ -1,6 +1,6 @@
 {
   "lang": "sv",
   "strings": {
-    "Sends what you ask to a web search engine (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo or Startpage, or Wikipedia for plain facts). Turn it off to keep everything in your home.": "Skickar det du frågar till en webbsökmotor (Bing, Yahoo, Brave, Google, Mojeek, DuckDuckGo eller Startpage, eller Wikipedia för enkla fakta). Stäng av för att hålla allt hemma."
+    "Sends what you ask to a web search engine (Yahoo, Brave, DuckDuckGo, Mojeek or Startpage, or Wikipedia for plain facts). Turn it off to keep everything in your home.": "Skickar det du frågar till en webbsökmotor (Yahoo, Brave, DuckDuckGo, Mojeek eller Startpage, eller Wikipedia för enkla fakta). Stäng av för att hålla allt hemma."
   }
 }
