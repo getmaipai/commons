@@ -1,3 +1,7 @@
+## [spec-v0.1.554] - 2026-12-08
+
+- Settings (ACCT-UI-02): view `account.connected_accounts` (a "Connected accounts" tab on the profile page, adults only) and the household card "Mail and calendar sign-in" (apps, Connections) with six write-only secret keys under `integrations.*` (`google_client_id`, `google_client_secret`, `microsoft_client_id`, `microsoft_client_secret`, `microsoft_tenant`, `other_server`). Additive.
+
 ## [spec-v0.1.553] - 2026-12-07
 
 - `model-capabilities.schema.json`: optional `turn_budget.strict_tool_args` (STRICT-ARGS-01), whether the engine enforces tool argument schemas at sample time when a tool definition carries `strict: true`; absent means false. `llm/ts/types.ts`: optional `strict` on `ToolFunctionDef`. Additive.
