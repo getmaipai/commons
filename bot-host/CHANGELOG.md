@@ -1,3 +1,7 @@
+## bot-host-v0.5.0: reply variants, reply tags, speaker evidence, model assets (2026-12-08)
+
+Slice 4 step 2, the leaf modules the voice brain needs: `reply_variants`, `reply_tags`, `speaker_evidence`, `model_assets`, moved from the StackChan host. No bot names, no bot imports. Also `BotIdentity.product_name` and `persona_text`.
+
 ## bot-host-v0.4.0: bot identity and the host lifecycle basics (2026-12-08)
 
 `maipai_bot_host.identity` (`BotIdentity`, `configure`, `current`): a bot names itself once (command, API prefix, settings port variable, its own watched-part rows) and shared code reads it instead of writing a bot name. Moved from the StackChan host (stackchan 532bf611; earlier history is in that repo): `supervisor`, `part_labels` (advice text takes the bot's command), `child_gate`, `chaos`.
