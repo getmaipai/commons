@@ -1,0 +1,15 @@
+{
+  "note": "The one source for the landing page. Edit a line here, not in the page code. Each bullet must be true today; cut one that stops being true.",
+  "hero": {
+    "eyebrow": "TODO one short line: what it is",
+    "title": { "before": "TODO the promise, ", "hl": "plainly", "after": "." },
+    "lead": "TODO two sentences a non-technical person can read.",
+    "small": "Open source, AGPL-3.0. TODO the platforms it runs on."
+  },
+  "cta": { "label": "Get started", "href": "/docs" },
+  "areas": [
+    { "slug": "one", "name": "TODO first feature", "card": "TODO one sentence.", "icon": "<path d=\"M5 19c0-4 3-6 3-6l3 3s-2 3-6 3zM9 13c0-5 5-9 11-9 0 6-4 11-9 11\"/>" },
+    { "slug": "two", "name": "TODO second feature", "card": "TODO one sentence.", "icon": "<path d=\"M4 12h16M12 4v16\"/>" },
+    { "slug": "three", "name": "TODO third feature", "card": "TODO one sentence.", "icon": "<circle cx=\"12\" cy=\"12\" r=\"8\"/>" }
+  ]
+}

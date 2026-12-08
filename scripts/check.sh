@@ -39,7 +39,7 @@ if [ "$DOCS_ONLY" = 0 ]; then
   # failing on spec's missing node_modules because the old single loop
   # installed, linted and tested one workspace at a time in the same
   # core/ui/spec order lint itself needs to already be satisfied for.
-  for workspace in core ui spec; do
+  for workspace in core ui spec docs-kit; do
     if [ -f "$workspace/package.json" ]; then
       echo "== $workspace: install"
       (cd "$workspace" && bun install --silent)
@@ -56,7 +56,7 @@ if [ "$DOCS_ONLY" = 0 ]; then
     (cd spec && MAIPAI_STANDARDS_DIR="$(cd "$STANDARDS_DIR" && pwd)" bun run scripts/bundle-schemas.ts)
   fi
 
-  for workspace in core ui spec; do
+  for workspace in core ui spec docs-kit; do
     if [ -f "$workspace/package.json" ]; then
       echo "== $workspace: lint"
       (cd "$workspace" && bun run lint)

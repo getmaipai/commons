@@ -1,0 +1,19 @@
+import features from '../../features.json';
+import release from '../../content/release.json';
+import type { Area, SiteConfig } from '@maipai/docs-kit/types';
+
+export const site: SiteConfig = {
+  product: '__PRODUCT__',
+  name: '__NAME__',
+  repo: { user: '__USER__', repo: '__REPO__' },
+  logo: { light: '/brand/logo-light.svg', dark: '/brand/logo-dark.svg' },
+  docsHref: '/docs',
+  getStartedHref: '/docs',
+  sponsorHref: 'https://github.com/sponsors/__USER__',
+  legalHref: '/legal',
+  aboutHref: '/about',
+};
+
+export const areas: Area[] = features.areas.map((a) => ({ slug: a.slug, title: a.name, line: a.card, icon: a.icon }));
+export const docsAreaBase = '/docs';
+export { features, release };

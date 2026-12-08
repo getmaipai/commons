@@ -7,9 +7,9 @@
 # overrides the source.
 set -euo pipefail
 
-export WT_INSTALL_DIRS="core ui spec"
+export WT_INSTALL_DIRS="core ui spec docs-kit"
 export WT_T2_GLOBS="spec/schemas/* spec/gen/* spec/vocab/* spec/records/* spec/settings/* spec/safety/* spec/stack/* spec/status/* spec/errors/* spec/ui/* */src/index.ts scripts/ensure-tag.sh"
-export WT_TEST_WORKSPACES="core ui spec"
+export WT_TEST_WORKSPACES="core ui spec docs-kit"
 common="$(git rev-parse --git-common-dir)"
 case "$common" in /*) ;; *) common="$(cd "$common" && pwd)" ;; esac
 std="$(cd "$common/.." && pwd)/../.github"

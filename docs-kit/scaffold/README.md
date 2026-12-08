@@ -1,0 +1,39 @@
+---
+title: "Run the __NAME__ site"
+type: how-to
+audience: developer
+---
+This folder is the public site for __NAME__: a landing page, a docs site, an About page and a Legal notice, built from the shared `@maipai/docs-kit`. Build it with `bun install` and `bun run build`; the static site lands in `out/`.
+
+## Build and preview
+
+1. Run `bun install`.
+2. Run `bun run dev` to preview on port 3030, or `bun run build` for the static export in `out/`.
+3. Run `bun run serve` to open the built site on port 3031.
+
+You know it worked when `out/index.html` exists and the build prints no star-check errors.
+
+## Edit the landing page
+
+- Change `features.json`: the hero text and one card per feature. Replace every `TODO` before publishing.
+- The "Latest release" block comes from the newest released section of the repo's `CHANGELOG.md`. Nothing to edit.
+- Replace `public/brand/logo-light.svg` and `logo-dark.svg` with the real logo from `brand/`. Never redraw it.
+- Change `src/app/about/page.tsx` so the checks list matches the repo's `docs/VERIFICATION.md`.
+
+## Publish docs pages
+
+`bun run sync` copies pages from the repo's `docs/` folder. A file is a page only when its front matter has `type:` and `audience:`. A file with no front matter (a log, plan or bench note) is never published. A file with only one of the two fails the sync.
+
+The sync calls the docs gate from the org standards core, `std-v0.4.0`. Until that tag exists the sync warns and continues; run `bun scripts/sync-docs.ts --require-gate` before publishing. The `TODO(std-v0.4.0)` in `scripts/sync-docs.ts` marks the line to confirm once the tag is out.
+
+## Keep the chrome standard
+
+The nav has one Docs link, a Sponsor link and a "View on GitHub" link. The footer has the legal notice link and the licence line. The build fails if any source here contains a star count, a star button or code that reads star data from GitHub. Do not add per-site nav links; put extra links in `footerLinks` in `src/lib/site.ts`.
+
+## Publish the site
+
+Publishing is a local build and a push to the `gh-pages` branch. There is no workflow. For a project site set `DOCS_BASE_PATH=/<repo>` before building.
+
+## Update the kit
+
+The kit comes from `getmaipai/commons`, tag `docs-kit-vX.Y.Z`. Change the `file:` path in `package.json` to the new tag's worktree (`scripts/ensure-tag.sh docs-kit <tag>` in commons prints it), then run `bun install --force`. Every build copies the pinned kit into `.kit/` (git-ignored, never edited).

@@ -1,3 +1,7 @@
+## docs-kit-v0.1.0: one site kit and a site scaffold (2026-12-08)
+
+The Stack and Home each carried a copy of the same site kit (`docs/site/src/kit`, `docs/site-fumadocs/src/kit`). It is now the fourth workspace, `docs-kit/` (`@maipai/docs-kit`, tagged `docs-kit-vX.Y.Z`, public, imports no product), with a scaffold and `scripts/new-site.sh`. Chrome is standard: one Docs link, Sponsor, View on GitHub, a legal notice link and the licence line; no star counts. Decision: Jesse, 2026-12-08 (docs-gate brief, decisions 9 to 11). commons has no `docs/design/RULES.md`, so no architect verdict applies. Adoption (swap each site's copy for the package) is one session per repo.
+
 ## bot-host: one shared host framework for every bot (2026-12-08, owner)
 
 Many bot repos (`stackchan`, `reachy-mini`, later ones) run the same host: the server page, brain setup (own model, small local model, cloud, MaiPai Home), settings, languages, pairing, install and updates. A fix made once should reach every bot by bumping a pin.
