@@ -653,6 +653,38 @@ for _text, _translations in _MINI_UPDATES.items():
     for _code, _words in (("es", ES), ("fr", FR), ("de", DE), ("pt", PT), ("it", IT)):
         _words[_text] = _translations[_code]
 
+# Install progress, Stop and the tier change that keeps the working AI (docs/design/mini-updates.md): the six shipped languages here, the seven tier 1 drafts in i18n_tier1/<code>_install_ux.json.
+_INSTALL_UX = {
+    "Stop": {"en": "Stop", "es": "Detener", "fr": "Arrêter", "de": "Stopp", "pt": "Parar", "it": "Ferma"},
+    "Stopping": {"en": "Stopping", "es": "Deteniendo", "fr": "Arrêt en cours", "de": "Wird gestoppt", "pt": "Parando", "it": "Arresto in corso"},
+    "Starting": {"en": "Starting", "es": "Iniciando", "fr": "Démarrage", "de": "Start", "pt": "Iniciando", "it": "Avvio"},
+    "Working": {"en": "Working", "es": "Trabajando", "fr": "Traitement", "de": "Arbeite", "pt": "Trabalhando", "it": "In corso"},
+    "Downloading from {site}": {"en": "Downloading from {site}", "es": "Descargando desde {site}", "fr": "Téléchargement depuis {site}", "de": "Download von {site}", "pt": "Baixando de {site}", "it": "Download da {site}"},
+    "Checking the file": {"en": "Checking the file", "es": "Comprobando el archivo", "fr": "Vérification du fichier", "de": "Datei wird geprüft", "pt": "Verificando o arquivo", "it": "Controllo del file"},
+    "Unpacking": {"en": "Unpacking", "es": "Descomprimiendo", "fr": "Décompression", "de": "Wird entpackt", "pt": "Descompactando", "it": "Decompressione"},
+    "Putting the new AI in place": {"en": "Putting the new AI in place", "es": "Colocando la nueva IA", "fr": "Mise en place de la nouvelle IA", "de": "Die neue KI wird eingesetzt", "pt": "Colocando a nova IA no lugar", "it": "Sistemazione della nuova IA"},
+    "Installing the speech runtime": {"en": "Installing the speech runtime", "es": "Instalando el motor de voz", "fr": "Installation du moteur vocal", "de": "Die Sprachlaufzeit wird installiert", "pt": "Instalando o motor de fala", "it": "Installazione del motore vocale"},
+    "Testing the AI": {"en": "Testing the AI", "es": "Probando la IA", "fr": "Test de l'IA", "de": "Die KI wird getestet", "pt": "Testando a IA", "it": "Test dell'IA"},
+    "{part}, file {n} of {of}": {"en": "{part}, file {n} of {of}", "es": "{part}, archivo {n} de {of}", "fr": "{part}, fichier {n} sur {of}", "de": "{part}, Datei {n} von {of}", "pt": "{part}, arquivo {n} de {of}", "it": "{part}, file {n} di {of}"},
+    "{done} of {total}": {"en": "{done} of {total}", "es": "{done} de {total}", "fr": "{done} sur {total}", "de": "{done} von {total}", "pt": "{done} de {total}", "it": "{done} di {total}"},
+    "{speed} per second": {"en": "{speed} per second", "es": "{speed} por segundo", "fr": "{speed} par seconde", "de": "{speed} pro Sekunde", "pt": "{speed} por segundo", "it": "{speed} al secondo"},
+    "Less than a minute left": {"en": "Less than a minute left", "es": "Queda menos de un minuto", "fr": "Il reste moins d'une minute", "de": "Weniger als eine Minute übrig", "pt": "Falta menos de um minuto", "it": "Manca meno di un minuto"},
+    "About 1 minute left": {"en": "About 1 minute left", "es": "Queda aproximadamente 1 minuto", "fr": "Il reste environ 1 minute", "de": "Noch etwa 1 Minute", "pt": "Falta cerca de 1 minuto", "it": "Manca circa 1 minuto"},
+    "About {minutes} minutes left": {"en": "About {minutes} minutes left", "es": "Quedan aproximadamente {minutes} minutos", "fr": "Il reste environ {minutes} minutes", "de": "Noch etwa {minutes} Minuten", "pt": "Faltam cerca de {minutes} minutos", "it": "Mancano circa {minutes} minuti"},
+    "Small understanding model": {"en": "Small understanding model", "es": "Modelo pequeño de comprensión", "fr": "Petit modèle de compréhension", "de": "Kleines Verständnismodell", "pt": "Modelo pequeno de compreensão", "it": "Piccolo modello di comprensione"},
+    "Person and face detectors": {"en": "Person and face detectors", "es": "Detectores de personas y caras", "fr": "Détecteurs de personnes et de visages", "de": "Personen- und Gesichtserkennung", "pt": "Detectores de pessoas e rostos", "it": "Rilevatori di persone e volti"},
+    "Speech runtime": {"en": "Speech runtime", "es": "Motor de voz", "fr": "Moteur vocal", "de": "Sprachlaufzeit", "pt": "Motor de fala", "it": "Motore vocale"},
+    "Installing {percent}%": {"en": "Installing {percent}%", "es": "Instalando {percent}%", "fr": "Installation {percent}%", "de": "Installiere {percent}%", "pt": "Instalando {percent}%", "it": "Installazione {percent}%"},
+    "This downloads the new AI first. Your current AI keeps working until it is ready.": {"en": "This downloads the new AI first. Your current AI keeps working until it is ready.", "es": "Esto descarga primero la nueva IA. Tu IA actual sigue funcionando hasta que esté lista.", "fr": "Cela télécharge d'abord la nouvelle IA. Votre IA actuelle continue de fonctionner jusqu'à ce que la nouvelle soit prête.", "de": "Dabei wird zuerst die neue KI heruntergeladen. Ihre aktuelle KI arbeitet weiter, bis die neue bereit ist.", "pt": "Isto baixa primeiro a nova IA. Sua IA atual continua funcionando até a nova estar pronta.", "it": "Prima viene scaricata la nuova IA. L'IA attuale continua a funzionare finché quella nuova non è pronta."},
+    "Stopped. The downloaded parts are kept. Press Download to continue.": {"en": "Stopped. The downloaded parts are kept. Press Download to continue.", "es": "Detenido. Las partes descargadas se conservan. Pulsa Descargar para continuar.", "fr": "Arrêté. Les parties téléchargées sont conservées. Appuyez sur Télécharger pour continuer.", "de": "Gestoppt. Die heruntergeladenen Teile bleiben erhalten. Tippen Sie auf Herunterladen, um fortzufahren.", "pt": "Parado. As partes baixadas foram mantidas. Toque em Baixar para continuar.", "it": "Interrotto. Le parti scaricate sono conservate. Premi Scarica per continuare."},
+    "Stopped. The downloaded parts are kept. Press Update to continue.": {"en": "Stopped. The downloaded parts are kept. Press Update to continue.", "es": "Detenido. Las partes descargadas se conservan. Pulsa Actualizar para continuar.", "fr": "Arrêté. Les parties téléchargées sont conservées. Appuyez sur Mettre à jour pour continuer.", "de": "Gestoppt. Die heruntergeladenen Teile bleiben erhalten. Tippen Sie auf Aktualisieren, um fortzufahren.", "pt": "Parado. As partes baixadas foram mantidas. Toque em Atualizar para continuar.", "it": "Interrotto. Le parti scaricate sono conservate. Premi Aggiorna per continuare."},
+    "An install is already running. Wait for it, or press Stop.": {"en": "An install is already running. Wait for it, or press Stop.", "es": "Ya hay una instalación en marcha. Espera a que termine o pulsa Detener.", "fr": "Une installation est déjà en cours. Attendez qu'elle finisse ou appuyez sur Arrêter.", "de": "Eine Installation läuft bereits. Warten Sie ab oder tippen Sie auf Stopp.", "pt": "Uma instalação já está em andamento. Espere ou toque em Parar.", "it": "Un'installazione è già in corso. Attendi, oppure premi Ferma."},
+}
+for _text, _translations in _INSTALL_UX.items():
+    EN.setdefault(_text, _translations["en"])
+    for _code, _words in (("es", ES), ("fr", FR), ("de", DE), ("pt", PT), ("it", IT)):
+        _words.setdefault(_text, _translations[_code])
+
 EN.update({text: text for text in _ROWS})
 for _code, _words in _ROW_WORDS.items():
     {"es": ES, "fr": FR, "de": DE, "pt": PT, "it": IT}[_code].update(dict(zip(_ROWS, _words, strict=True)))
