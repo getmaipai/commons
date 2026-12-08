@@ -17,7 +17,7 @@ Public (2026-09-20): every product (`home`, `stack`, `bot`, `go`) and every
 | `ui/` | `@maipai/ui` | Home (Go and catalog packages later) |
 | `core/` | `@maipai/core` | Home, Stack |
 | `spec/` | `@maipai/spec` | Home, Stack, Catalog (Bot and Go later) |
-| `bot-host/` (planned, 2026-12-08) | `maipai-bot-host` (Python) | every bot repo (`stackchan`, `reachy-mini`, later ones) |
+| `bot-host/` | `maipai-bot-host` (Python) | every bot repo (`stackchan`, `reachy-mini`, later ones) |
 
 A consumer pins one of these tags and states it in its own dev docs. Bumping is two edits in the consumer: the tag in its
 `scripts/check.sh` and the matching `file:` path in its

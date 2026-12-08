@@ -78,6 +78,25 @@ if [ "$DOCS_ONLY" = 0 ]; then
     fi
   fi
 
+  if [ -f "bot-host/pyproject.toml" ]; then
+    echo "== bot-host: ruff"
+    (cd bot-host && uv run --python 3.13 ruff check . && uv run --python 3.13 ruff format --check .)
+
+    if [ "$PRE_ONLY" = 0 ]; then
+      echo "== bot-host: pytest"
+      (cd bot-host && uv run --python 3.13 pytest -q)
+      # A clean environment must install the package and import it, as a bot repo's pin does.
+      echo "== bot-host: clean install"
+      BH_TMP="$(mktemp -d)"
+      (cd bot-host && uv build --wheel --out-dir "$BH_TMP/dist" >/dev/null \
+        && uv venv --python 3.13 "$BH_TMP/venv" >/dev/null \
+        && uv pip install --python "$BH_TMP/venv/bin/python" "$BH_TMP"/dist/*.whl >/dev/null \
+        && (cd "$BH_TMP" && "$BH_TMP/venv/bin/python" -c "import maipai_bot_host as m; assert m.__version__ != '0.0.0+source', m.__version__")) \
+        || { rm -rf "$BH_TMP"; echo "bot-host: the built wheel did not install and import in a clean venv."; exit 1; }
+      rm -rf "$BH_TMP"
+    fi
+  fi
+
   # ensure-tag.sh: proves it creates a worktree for an existing tag and
   # reuses it on a second call (SHARED-PIN-01), and refuses an unknown
   # tag. core-v0.1.0 always exists in this repo's history, so it's a
