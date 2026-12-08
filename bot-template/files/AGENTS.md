@@ -1,0 +1,45 @@
+# @@BOT_NAME@@
+
+Host program (`host/`) for the @@BOT_NAME@@ robot, package `@@PACKAGE@@`, command `@@COMMAND@@`, repo `@@REPO@@`.
+Org standards (writing style, privacy, PII) apply; see `getmaipai/.github`. This file comes from the bot template (commons `bot-template/`): the rules above `## This robot` are synced, so change them in commons, not here.
+
+## Hard rules
+- No dependency on any other MaiPai repo except the pinned `maipai-bot-host` package: no submodule, no runtime call, no import. Never import Home. `scripts/boundary-check.sh` enforces it.
+- Shared host code (server page, brain setup, settings, pairing, updates) lives in commons `bot-host` and arrives only through the pin. Fix it there once; never copy it here.
+- Vendored snapshots from commons `spec` are definitions and fixtures, never host code, and carry a drift check.
+- Pin `maipai-bot-host` to a tag in `host/pyproject.toml`: `maipai-bot-host @ git+https://github.com/getmaipai/commons@bot-host-vX.Y.Z#subdirectory=bot-host`.
+- No em dashes, no filler vocabulary. American spelling. Every error message says what went wrong and what to do.
+- Every feature has a body half (the robot and the host, always here) and a brain half (own model or a Home adapter). A missing brain half hides the feature.
+- An optional feature that is off costs no memory and is not imported.
+- Never commit keys, tokens, real names, real addresses or LAN IPs. Examples use 192.0.2.x and example.com.
+
+## Who does the work
+Owner routing: edits go to API workers and Codex first, then the local coder, then a Claude subscription session. A Claude agent is never the first choice for edits, test fixing or builds. A decided change of at most three files with a test that can fail is edited by the session that holds the context.
+Workers are one-shot: put the full scope, the files they own, the stop point, the tests and the done criteria in the launch brief. Workers commit by file name and never push. One worker per disjoint file set.
+
+## Commands
+- `bash scripts/install-hooks.sh` sets the repo-local hooks path (once per clone).
+- `bash scripts/fresh-check.sh` says in one line whether this checkout is current; `check.sh` runs it first.
+- `bash scripts/check.sh` is the full gate (hygiene, boundary, lint, secrets, docs grade, indexes). It runs no tests. Bot-only gates go in `scripts/check-extra.sh`.
+- `bash scripts/verify.sh host|docs` proves a change: one result line, the exit code is the verdict, the log is `.runs/verify-<mode>.log`. Name the mode in the `Test:` line. A bot adds a mode with `scripts/verify-<mode>.sh`.
+- `bash scripts/land.sh` lands your committed branch on `origin/main` (rebase, push, one line). `bash scripts/gitx.sh <args>` is git with the https env named by `MAIPAI_GIT_ENV` applied.
+- `bash scripts/run-bg.sh NAME -- cmd...` runs a long command with output in `.runs/NAME.log`; `--wait NAME` blocks until it ends. Never poll with a sleep loop.
+- `bash scripts/timeout.sh SECS cmd` stands in for a missing `timeout`.
+- `bash scripts/repo-map.sh` and `python3 scripts/make-script-index.py` regenerate the repo and script indexes; the pre-commit hook does it too.
+- `bash scripts/sync-bot.sh --check` (from commons `bot-template/`, pass this repo) shows drift from the template; `--apply` takes the fix.
+
+## Working economically
+- Read `docs/design/INDEX.md` and the one file for your slice; do not grep or read the whole tree.
+- Do not paste build output, test logs or diffs into a message; give the path.
+- Write results to `.runs/<slice>.result.md` (15 lines) and reply with one line.
+- Stop after three failed attempts at the same step and report; do not widen scope.
+- Use scripts for anything deterministic; use a model only for judgement.
+- Never run two writers on the same files; own your directory.
+- Keep this file under 100 lines; move detail to `docs/design/`.
+
+## This robot
+Fill this in. Keep it short and link to `docs/design/` for detail.
+- What the robot is, its hardware and its body files.
+- Where the first-read page is (`docs/design/...`).
+- Rules that hold for this robot only.
+- The commands only this robot has (build, flash, simulate).

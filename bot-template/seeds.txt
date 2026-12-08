@@ -1,0 +1,5 @@
+# Intent: files new-bot.sh writes once and the bot then owns. They go into the new repo's .bot-template-ignore, so sync-bot.sh skips them.
+README.md
+SECURITY.md
+VERIFY.md
+scripts/spelling-allow.txt

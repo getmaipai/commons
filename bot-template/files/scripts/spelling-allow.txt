@@ -1,0 +1,6 @@
+# Allow-list for scripts/spelling-check.py. Format: <path glob> :: <regex>  (skip matching lines)  or  <path glob> :: *  (skip the file).
+# Bot-owned: sync-bot.sh never overwrites it. Each block says why. The old spelling lives only where renaming would break a wire,
+# a shared record, a device or another language.
+
+# Vendored text from the shared spec: not ours to edit.
+host/spec-vendor/* :: *

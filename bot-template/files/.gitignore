@@ -1,0 +1,10 @@
+.runs/
+data-scratch/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+build/
+site/
+.DS_Store
+*.actual.png

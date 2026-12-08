@@ -1,0 +1,19 @@
+# Source-level secret rules for @@BOT_NAME@@. The file-level check is scripts/check-no-keys.py.
+title = "@@COMMAND@@ secret rules"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "private-network-auth-key"
+description = "Private-network auth key"
+regex = '''tskey-[A-Za-z0-9]+-[A-Za-z0-9]{8,}'''
+keywords = ["tskey-"]
+
+[allowlist]
+description = "Obvious test fakes, never real secrets"
+regexes = [
+  '''FAKETESTKEY''',
+  '''private-secret-123''',
+  '''00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff''',
+]
