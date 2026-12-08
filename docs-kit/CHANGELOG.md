@@ -4,6 +4,11 @@ Versions follow semver, tagged `docs-kit-vX.Y.Z`. Everything stays `0.x` until S
 
 ## [Unreleased]
 
+## [docs-kit-v0.2.2] - 2026-12-08
+
+### Changed
+- Scaffold pins the org standards core to `std-v0.4.1` (was `std-v0.4.0`), which fixes the docs link 404.
+
 ## [docs-kit-v0.2.1] - 2026-12-08
 
 ### Fixed
