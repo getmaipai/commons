@@ -50,7 +50,7 @@ Pages that several repos need live once, in one repo, and each site includes the
 
 ## Keep the chrome standard
 
-The nav has one Docs link, a Sponsor link and a "View on GitHub" link. The footer has the legal notice link and the licence line. The build fails if any source here contains a star count, a star button or code that reads star data from GitHub. Do not add per-site nav links; put extra links in `footerLinks` in `src/lib/site.ts`.
+The nav has one Docs link, a Sponsor link and a "View on GitHub" link. The footer has the legal notice link and the licence line. The build fails if any source here contains a star count, a star button or code that reads star data from GitHub. If the product has a try-it demo, set `demo: { label: 'Try it', href: '...' }` in `src/lib/site.ts`: the nav gets a link beside Docs and the landing hero gets a secondary button (an internal path gets the base path; a full web address is used as is). Without `demo` nothing renders; the README link row of the repo carries the same link second, after Docs. Do not add other per-site nav links; put extra links in `footerLinks` in `src/lib/site.ts`.
 
 ## Publish the site
 

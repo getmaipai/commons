@@ -11,6 +11,8 @@ export type SiteConfig = {
   legalHref: string; // the Legal notice page
   privacyHref?: string;
   aboutHref?: string; // the AI transparency About page
+  /** Optional try-it demo (playground, simulator, live demo). Renders a nav link beside Docs and a secondary hero button. */
+  demo?: { label: string; href: string };
   license?: string; // defaults to AGPL-3.0
   /** Extra footer links (a sister product, an integrations list). Never in the nav. */
   footerLinks?: { text: string; href: string }[];

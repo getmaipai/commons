@@ -12,6 +12,8 @@ export const site: SiteConfig = {
   sponsorHref: 'https://github.com/sponsors/__USER__',
   legalHref: '/legal',
   aboutHref: '/about',
+  // Try-it demo (playground, simulator, live demo): uncomment to show a link beside Docs and a hero button.
+  // demo: { label: 'Try it', href: '/demo' },
 };
 
 export const areas: Area[] = features.areas.map((a) => ({ slug: a.slug, title: a.name, line: a.card, icon: a.icon }));

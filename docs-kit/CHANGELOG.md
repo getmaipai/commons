@@ -4,6 +4,11 @@ Versions follow semver, tagged `docs-kit-vX.Y.Z`. Everything stays `0.x` until S
 
 ## [Unreleased]
 
+## [docs-kit-v0.2.3] - 2026-12-09
+
+### Added
+- Optional `demo: { label, href }` in `SiteConfig`: a nav link beside Docs and a secondary hero button (`DemoCta`, and `Hero` takes an optional `site`). Nothing renders without it. The scaffold landing page and README cover it.
+
 ## [docs-kit-v0.2.2] - 2026-12-08
 
 ### Changed

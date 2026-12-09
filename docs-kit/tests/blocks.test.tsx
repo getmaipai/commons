@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
-  AreaCards, Banner, Chips, FamiliarCards, Footer, Hero, InfoCards, Kit, Nav, Section, Sponsors, StackBand, Stats,
+  AreaCards, Banner, Chips, DemoCta, FamiliarCards, Footer, Hero, InfoCards, Kit, Nav, Section, Sponsors, StackBand, Stats,
 } from '../src/blocks';
 import { CopyCommand } from '../src/client';
 import type { SiteConfig } from '../src/types';
@@ -20,6 +20,25 @@ const site: SiteConfig = {
   aboutHref: '/about',
 };
 const html = (el: React.ReactElement) => renderToStaticMarkup(el);
+
+describe('demo link', () => {
+  const demo = { label: 'Try it', href: '/play' };
+  test('nothing renders without a demo', () => {
+    expect(html(<Nav site={site} />)).not.toContain('Try it');
+    expect(html(<DemoCta site={site} />)).toBe('');
+  });
+  test('nav link sits right after Docs, hero button renders', () => {
+    const nav = html(<Nav site={{ ...site, demo }} />);
+    expect(nav.indexOf('Try it')).toBeGreaterThan(nav.indexOf('>Docs<'));
+    expect(nav.indexOf('Try it')).toBeLessThan(nav.indexOf('Sponsor'));
+    expect(html(<DemoCta site={{ ...site, demo }} />)).toContain('class="btn"');
+    const hero = html(<Hero site={{ ...site, demo }} eyebrow="e" title="T" lead="l" small="s" command="c" ctas={null} badges={null} switches={[]} caption="c" />);
+    expect(hero).toContain('Try it');
+  });
+  test('a full web address is used as is', () => {
+    expect(html(<Nav site={{ ...site, demo: { label: 'Live demo', href: 'https://demo.example.com/' } }} />)).toContain('href="https://demo.example.com/"');
+  });
+});
 
 describe('nav', () => {
   const out = html(<Nav site={site} />);

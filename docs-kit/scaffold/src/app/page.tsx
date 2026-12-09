@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Footer, InfoCards, Kit, Nav, Section, Sponsors } from '@maipai/docs-kit';
+import { DemoCta, Footer, InfoCards, Kit, Nav, Section, Sponsors } from '@maipai/docs-kit';
 import { features, release, site } from '@/lib/site';
 
 export const metadata = { title: site.name, description: features.hero.lead };
@@ -21,6 +21,7 @@ export default function Page() {
             <div className="cta">
               <Link className="btn pri" href={features.cta.href}>{features.cta.label}</Link>
               <a className="btn" href={`https://github.com/${site.repo.user}/${site.repo.repo}/releases`}>Releases</a>
+              <DemoCta site={site} />
             </div>
           </div>
         </div>

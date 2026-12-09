@@ -42,6 +42,7 @@ export function Nav({ site }: { site: SiteConfig }) {
         <div className="links">
           {site.featuresHref && <SiteLink className="opt" href={site.featuresHref}>Features</SiteLink>}
           <SiteLink href={site.docsHref}>Docs</SiteLink>
+          {site.demo && <SiteLink href={site.demo.href}>{site.demo.label}</SiteLink>}
           <a href={site.sponsorHref}>Sponsor</a>
         </div>
         <span className="sp" />
@@ -95,10 +96,15 @@ export function Footer({ site }: { site: SiteConfig }) {
 export type Switch = { name: string; note: string; on: boolean };
 
 /** Split hero: text left, an illustrated switch panel right. */
+/** Secondary hero button for the site's demo. Renders nothing when no demo is set. */
+export function DemoCta({ site }: { site: SiteConfig }) {
+  return site.demo ? <SiteLink className="btn" href={site.demo.href}>{site.demo.label}</SiteLink> : null;
+}
+
 export function Hero({
-  eyebrow, title, lead, small, command, ctas, badges, switches, caption,
+  site, eyebrow, title, lead, small, command, ctas, badges, switches, caption,
 }: {
-  eyebrow: string; title: ReactNode; lead: string; small: string; command: string;
+  site?: SiteConfig; eyebrow: string; title: ReactNode; lead: string; small: string; command: string;
   ctas: ReactNode; badges: ReactNode; switches: Switch[]; caption: string;
 }) {
   return (
@@ -109,7 +115,7 @@ export function Hero({
           <h1>{title}</h1>
           <p className="lead">{lead}</p>
           <p className="small">{small}</p>
-          <div className="cta">{ctas}</div>
+          <div className="cta">{ctas}{site && <DemoCta site={site} />}</div>
           <CopyCommand command={command} />
           <div className="dl">{badges}</div>
         </div>
