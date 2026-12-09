@@ -22,6 +22,10 @@ class BotIdentity:
     product_name: str = ""
     # Returns the bot's persona text for the brain's system prompt. None means the brain uses no extra persona text.
     persona_text: Callable[[], str] | None = None
+    # The dashboard's brand mark (one file for both themes; an optional "{theme}" becomes light or dark) and the name beside it.
+    # Empty means the shared default. A bot sets these in its package ``__init__``; the dashboard shell reads them on every call.
+    brand_icon: str = "/assets/brand/maipai-icon-light.png"
+    brand_title: str = "MaiPai"
 
     @property
     def display_name(self) -> str:
@@ -30,6 +34,9 @@ class BotIdentity:
     def persona(self) -> str:
         return self.persona_text() if self.persona_text else ""
 
+
+DEFAULT_BRAND_ICON = "/assets/brand/maipai-icon-light.png"
+DEFAULT_BRAND_TITLE = "MaiPai"
 
 _current: BotIdentity | None = None
 

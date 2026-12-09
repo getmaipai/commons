@@ -1,3 +1,7 @@
+## bot-host-v0.10.0: the dashboard shell and style (2026-12-09)
+
+Phase 4, slice 1. `maipai_bot_host.shell_style` (the six-item `NAV`, `CSS`, `WRAPPED_CSS`, `sidebar_html`, `search_html`, `bottom_html`, `SPONSOR_LINE`) and `maipai_bot_host.dashboard_shell` (`apply`, `TABS`, `ACTIVE`, `labels`, `CSS`) move into the shared host, so one layout fix reaches every bot. Two optional `BotIdentity` fields, read on every call: `brand_icon` (default `/assets/brand/maipai-icon-light.png`; an optional `{theme}` becomes `light` or `dark`) and `brand_title` (default `MaiPai`, the name beside the mark). One new light seam, `seams.set_footer(css, html_fn)`, gives each bot its own page footer (its legal notice); the default is none. Nothing imports a bot package. A host with no identity configured gets the defaults.
+
 ## bot-host-v0.9.1: light seams, one TurnEvent (2026-12-08)
 
 `maipai_bot_host.seams`: the five answers a bot gives the shared speech code (asset pins, spec directory, command phrases, setting keys, repo root) live in one module that imports nothing heavy, so a bot fills them without loading numpy or requests; the old `configure_*` functions still work and write there. `speech.turn_client` re-exports `brain.events.TurnEvent` instead of defining a second one.

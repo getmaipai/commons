@@ -1,0 +1,153 @@
+# ruff: noqa: E501
+"""The one look of the dashboard: six sidebar items (Home, Personalize, AI, Network, Control, System), a wide search field, one column of
+rounded groups. A bot's settings page and the pages wrapped by ``dashboard_shell`` both use these tokens, the sidebar and the search field,
+so there is one definition of each. What is bot-specific (the brand mark and the brand title) comes from ``identity.BotIdentity``,
+read on every call, so a bot can configure it in its package ``__init__``."""
+
+from __future__ import annotations
+
+import html
+
+from maipai_bot_host import identity
+
+# The label of the second item. The one place to change it: the nav, the page title and the search path read this constant, and it is also the i18n key of
+# ``i18n_dash.py`` (one entry per language).
+# search path read this constant, and it is also the i18n key of ``i18n_dash.py`` (one entry per language).
+PERSONALIZE_LABEL = "Personalize"
+# The label of the first item (the dashboard of all robots). The same rule: one constant, one i18n key.
+HOME_LABEL = "Home"
+# The label of the third item (AI is its own section, away from System and Control). The same rule: one constant, one i18n key.
+AI_LABEL = "AI"
+# (id, label, path, icon path). The path of a settings page item opens the settings page on that item.
+NAV: tuple[tuple[str, str, str, str], ...] = (
+    ("home", HOME_LABEL, "/settings#home", "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"),
+    (
+        "personalize",
+        PERSONALIZE_LABEL,
+        "/settings#personalize",
+        "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2 2.2.8-2.2.8L19 22l-.8-2.2-2.2-.8 2.2-.8z",
+    ),
+    (
+        "ai",
+        AI_LABEL,
+        "/settings#ai",
+        "M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 003 3h1V4zM15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-3 3h-1V4z",
+    ),
+    ("network", "Network", "/settings#network", "M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0M12 20h.01"),
+    ("control", "Control", "/settings#control", "M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"),
+    (
+        "system",
+        "System",
+        "/settings#system",
+        "M12 8a4 4 0 100 8 4 4 0 000-8zM3 12h2M19 12h2M12 3v2M12 19v2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4",
+    ),
+)
+SEARCH_PLACEHOLDER = "Search settings"
+SPONSOR_LINE = 'Support this project: <a href="https://github.com/sponsors/JesseWebDotCom">GitHub Sponsors</a>.'
+
+CSS = """
+:root{color-scheme:light dark;--bg:#f2f2f7;--grp:#fff;--grp2:#f2f2f7;--sep:#e5e5ea;--fg:#1c1c1e;--mut:#6c6c70;--ac:#0066d6;--on-ac:#fff;--ok:#1f9d55;--warn:#b26a00;--bad:#d1342b;--side:#f9f9fb;--pill:#fff;--hover:rgba(60,60,67,.07);--font:system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--grp:#1c1c1e;--grp2:#2c2c2e;--sep:#38383a;--fg:#f2f2f7;--mut:#98989f;--ac:#4da3ff;--on-ac:#001a33;--ok:#32d583;--warn:#f0b64a;--bad:#ff6b61;--side:#111113;--pill:#555559;--hover:rgba(235,235,245,.08)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--grp:#1c1c1e;--grp2:#2c2c2e;--sep:#38383a;--fg:#f2f2f7;--mut:#98989f;--ac:#4da3ff;--on-ac:#001a33;--ok:#32d583;--warn:#f0b64a;--bad:#ff6b61;--side:#111113;--pill:#555559;--hover:rgba(235,235,245,.08)}
+:root[data-theme=light]{color-scheme:light}
+.side{position:static;height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:232px;flex:none;background:var(--side);border-right:1px solid var(--sep);padding:20px 12px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box;font-family:var(--font)}
+.side .brand{display:flex;align-items:center;gap:10px;padding:0 8px;font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--fg);text-decoration:none}
+.side .brand img{width:30px;height:30px;display:block}
+.side .nv{display:flex;flex-direction:column;gap:2px}
+.side .nv a,.side .nv button{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--fg);font:500 15px/1 var(--font);text-align:left;text-decoration:none;cursor:pointer}
+.side .nv a:hover,.side .nv button:hover{background:var(--hover)}
+.side .nv [aria-current=page],.side .nv [aria-current=page]:hover,.side .nv [aria-current=page]:focus-visible,.side .nv [aria-current=page]:active{background:var(--ac);color:var(--on-ac)}
+.side .nv a:focus-visible,.side .nv button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}.side .nv [aria-current=page]:focus-visible{outline-color:var(--fg)}
+.side .nv svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side .foot{margin-top:auto;padding:0 8px;font-size:12px;color:var(--mut);line-height:1.4}.side .foot a{color:var(--mut)}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:14px 0 10px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-family:var(--font)}
+.find{position:relative;flex:1 1 auto;min-width:0}
+.a2 .find input,.find input{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:0;background:var(--grp);color:var(--fg);font:400 17px/1.2 var(--font);padding:0 16px 0 44px;box-shadow:0 0 0 1px var(--sep) inset;transition:box-shadow .15s}
+.a2 .find input{padding:0 16px 0 44px;background:var(--grp);min-height:44px;border-radius:12px;font:400 17px/1.2 var(--font)}
+.find input:focus{outline:0;box-shadow:0 0 0 2px var(--ac) inset}
+.find svg{position:absolute;left:14px;top:12px;width:20px;height:20px;stroke:var(--mut);fill:none;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+@media (max-width:760px){.side{display:none}}
+html{height:100%;overflow:hidden}
+body.a2{margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);color:var(--fg);font:400 17px/1.4 var(--font);-webkit-font-smoothing:antialiased}
+/* an app shell: the window never scrolls; the nav column and the main pane are the only scroll containers (a sticky column moved with the page in Safari) */
+.a2 .app{display:grid;grid-template-columns:232px minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+.a2 .pane{height:100%;min-height:0;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 clamp(16px,4vw,48px) 96px;outline:0}
+.a2 .col{max-width:720px;margin:0 auto}
+.a2 .brand .lt{display:block}.a2 .brand .dk{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brand .lt{display:none}:root:not([data-theme=light]) .brand .dk{display:block}}
+:root[data-theme=dark] .brand .lt{display:none}:root[data-theme=dark] .brand .dk{display:block}
+.bottom{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--side) 90%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--sep);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+.bottom a{display:flex;flex:1 1 0;flex-direction:column;align-items:center;gap:3px;min-width:56px;padding:4px 2px;white-space:nowrap;overflow:hidden;border-radius:10px;color:var(--mut);font:500 11px/1 var(--font);text-decoration:none}
+.bottom a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottom a[aria-current=page]{color:var(--ac)}
+.side .nv a.nl,.bottom a.nl{color:var(--mut);opacity:.55;cursor:not-allowed}.side .nv a.nl:hover{background:none}.nlk{margin-left:auto;display:inline-flex}.nlk svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bottom a.nl .nlk{position:absolute;margin:0;transform:translate(14px,-12px)}.bottom a{position:relative}
+.a2 .foot2{margin:40px 0 0;color:var(--mut);font-size:13px;text-align:center}.a2 .foot2 a{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:760px){
+ .a2 .app{display:block;height:100vh;height:100dvh}.a2 .pane{padding:0 16px 120px}
+ .bottom{display:flex!important}.lt{font-size:30px}
+}
+"""
+
+
+def brand_icon() -> str:
+    """The brand mark's URL, from the bot's identity (read now, not at import). One file for both themes, never redrawn; an optional ``{theme}``
+    in the value becomes ``light`` or ``dark``. With no identity configured, the default mark."""
+    return _brand()[0]
+
+
+def brand_title() -> str:
+    """The name beside the brand mark, from the bot's identity (read now). With no identity configured, "MaiPai"."""
+    return _brand()[1]
+
+
+def _brand() -> tuple[str, str]:
+    try:
+        ident = identity.current()
+    except RuntimeError:
+        return identity.DEFAULT_BRAND_ICON, identity.DEFAULT_BRAND_TITLE
+    return ident.brand_icon or identity.DEFAULT_BRAND_ICON, ident.brand_title or identity.DEFAULT_BRAND_TITLE
+
+
+def sidebar_html(active: str, *, buttons: bool = False) -> str:
+    """The sidebar. ``buttons`` makes the items buttons (the settings page switches pages without a reload); otherwise they are links."""
+    icon_url, title = brand_icon(), html.escape(brand_title())
+    items = []
+    for ident, label, path, icon in NAV:
+        cur = ' aria-current="page"' if ident == active else ""
+        svg = f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>'
+        items.append(f'<a href="{path}" data-nav="{ident}"{cur}>{svg}{label}</a>')
+    return (
+        f'<nav class="side" aria-label="Sections"><a class="brand" href="/settings#home"><img class="lt" src="{icon_url.replace("{theme}", "light")}" alt="" width="30" height="30"><img class="dk" src="{icon_url.replace("{theme}", "dark")}" alt="" width="30" height="30">{title}</a>'
+        f'<div class="nv">{"".join(items)}</div><div class="foot">{SPONSOR_LINE}</div></nav>'
+    )
+
+
+def search_html() -> str:
+    """The wide search field. On a page that is not the settings page it sends the question to the settings page, which shows the answers."""
+    return (
+        '<form class="find" role="search" action="/settings" method="get"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg>'
+        f'<input type="search" name="q" aria-label="{SEARCH_PLACEHOLDER}" placeholder="{SEARCH_PLACEHOLDER}" autocomplete="off"></form>'
+    )
+
+
+def bottom_html(active: str) -> str:
+    """The six items as a bar at the foot of a phone screen."""
+    links = "".join(
+        f'<a href="{path}" data-nav="{ident}"{" aria-current=page" if ident == active else ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{label}</a>'
+        for ident, label, path, icon in NAV
+    )
+    return f'<nav class="bottom" aria-label="Sections">{links}</nav>'
+
+
+# The pages wrapped by dashboard_shell keep their own colors under these names; the new tokens replace them.
+WRAPPED_CSS = """
+:root:root:root{--card:var(--grp);--card2:var(--grp2);--line:var(--sep);--muted:var(--mut);--accent:var(--ac);--on-accent:var(--on-ac);--good:var(--ok);--surface:var(--grp)}
+.a2 main{max-width:none;margin:0;padding:0 0 24px;font:400 17px/1.45 var(--font)}
+.a2 main>h1:first-child{font:700 34px/1.1 var(--font);letter-spacing:-.025em;margin:18px 0 12px}
+.a2 main h2{font:600 13px/1.2 var(--font);color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:24px 0 8px 4px}
+.a2 .card{background:var(--grp);border-radius:14px;border:0;padding:16px}
+.a2 button{background:var(--ac);color:var(--on-ac);border-radius:10px;font:600 16px/1 var(--font)}
+.a2 button.plain{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.a2 input,.a2 select{background:var(--grp2);color:var(--fg);border:0;border-radius:10px;min-height:44px;padding:0 12px;font:400 17px/1.2 var(--font)}
+"""
