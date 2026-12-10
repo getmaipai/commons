@@ -11,6 +11,7 @@ brain/own_llm.py
 brain/recent_chats.py
 brain/tool_slots.py
 brain/web_search_gate.py
+brain_kinds.py
 brain_route.py
 brain_setup/catalog.py
 brain_setup/controller.py

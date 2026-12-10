@@ -7,7 +7,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from maipai_bot_host import brain_route
+from maipai_bot_host import brain_kinds, brain_route
 from maipai_bot_host.brain_setup import catalog, modes, runner, tester, updates
 from maipai_bot_host.brain_setup.installer import Installer
 
@@ -54,6 +54,8 @@ class BrainSetup:
             "route": brain_route.read(self.config_path),
             "hosted_proven": brain_route.HOSTED_PROVEN,
             "voice_line": brain_route.VOICE_LINE,
+            "kinds": brain_kinds.kinds(),
+            "stock_selected": brain_kinds.stock_brain() is not None and brain_route.read(self.config_path) == "hosted",
             "home_url": raw.get("home", {}).get("url", ""),
             "llm_url": llm.get("url", ""),
             "model": llm.get("model", ""),
@@ -107,6 +109,10 @@ class BrainSetup:
         was_hosted = brain_route.read(self.config_path) == "hosted"
         was_local = self.current()["mode"] == "local"
         leave = {"note": brain_route.LEAVE_NOTE} if was_hosted else {}
+        if mode == brain_kinds.STOCK:
+            if brain_kinds.stock_brain() is None:
+                return {"ok": False, "error": "This robot has no stock brain. Pick home, own or local."}
+            mode = "hosted"  # the stock kind is the hosted route; its logic is unchanged
         try:
             if mode == "hosted":
                 if not brain_route.HOSTED_PROVEN:

@@ -11,6 +11,20 @@ from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
+class StockBrain:
+    """The bot maker's own software as the robot ships: the one brain kind a body declares once, on its identity."""
+
+    label: str  # the kind's name on the Brain page, for example "Cloud"
+    description: str  # one plain sentence under the label
+    uses_cloud_service: bool  # true: conversations leave the home (shows the notice, counts as an outside-address path)
+    needs_account: bool = False  # true: the card adds the account line
+
+    def __post_init__(self) -> None:
+        if not self.label.strip() or not self.description.strip():
+            raise ValueError("A stock brain needs a label and a description. Give both when you declare BotIdentity.stock_brain.")
+
+
+@dataclass(frozen=True)
 class BotIdentity:
     command: str  # the command a person types, for example in advice text: "Run `<command> pair`"
     api_prefix: str  # where the bot's own HTTP API lives, for example "/api/<command>"
@@ -32,6 +46,9 @@ class BotIdentity:
     # The shared capabilities this bot's body implements (names in ``capabilities.KNOWN``). Shared code asks
     # ``capabilities.supports(name)``; a bot adds a name when it gains the skill.
     capabilities: frozenset[str] = frozenset()
+    # The maker's own software as the robot ships, offered as the brain kind ``stock`` next to Home, Own and Local Mini.
+    # None means this bot has no stock kind and the kind is not listed.
+    stock_brain: StockBrain | None = None
 
     @property
     def display_name(self) -> str:
