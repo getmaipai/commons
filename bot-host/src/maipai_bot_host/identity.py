@@ -26,6 +26,9 @@ class BotIdentity:
     # Empty means the shared default. A bot sets these in its package ``__init__``; the dashboard shell reads them on every call.
     brand_icon: str = "/assets/brand/maipai-icon-light.png"
     brand_title: str = "MaiPai"
+    # The dashboard's sidebar and bottom bar: (id, label, path, icon path) items. None or empty means the shared six
+    # (``shell_style.NAV``). Read on every call through ``shell_style.nav()``.
+    nav: tuple[tuple[str, str, str, str], ...] | None = None
 
     @property
     def display_name(self) -> str:

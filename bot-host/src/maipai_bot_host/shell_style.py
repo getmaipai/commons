@@ -1,5 +1,6 @@
 # ruff: noqa: E501
-"""The one look of the dashboard: six sidebar items (Home, Personalize, AI, Network, Control, System), a wide search field, one column of
+"""The one look of the dashboard: a sidebar (six items by default: Home, Personalize, AI, Network, Control, System; a bot may set its own
+through ``BotIdentity.nav``, read by ``nav()``), a wide search field, one column of
 rounded groups. A bot's settings page and the pages wrapped by ``dashboard_shell`` both use these tokens, the sidebar and the search field,
 so there is one definition of each. What is bot-specific (the brand mark and the brand title) comes from ``identity.BotIdentity``,
 read on every call, so a bot can configure it in its package ``__init__``."""
@@ -43,6 +44,17 @@ NAV: tuple[tuple[str, str, str, str], ...] = (
     ),
 )
 SEARCH_PLACEHOLDER = "Search settings"
+
+
+def nav() -> tuple[tuple[str, str, str, str], ...]:
+    """The sidebar items for this bot: ``BotIdentity.nav`` when set, else the shared six (``NAV``). Read now, never at import."""
+    try:
+        custom = identity.current().nav
+    except RuntimeError:
+        return NAV
+    return tuple(tuple(item) for item in custom) if custom else NAV  # type: ignore[misc]
+
+
 SPONSOR_LINE = 'Support this project: <a href="https://github.com/sponsors/JesseWebDotCom">GitHub Sponsors</a>.'
 
 CSS = """
@@ -113,7 +125,7 @@ def sidebar_html(active: str, *, buttons: bool = False) -> str:
     """The sidebar. ``buttons`` makes the items buttons (the settings page switches pages without a reload); otherwise they are links."""
     icon_url, title = brand_icon(), html.escape(brand_title())
     items = []
-    for ident, label, path, icon in NAV:
+    for ident, label, path, icon in nav():
         cur = ' aria-current="page"' if ident == active else ""
         svg = f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>'
         items.append(f'<a href="{path}" data-nav="{ident}"{cur}>{svg}{label}</a>')
@@ -132,10 +144,10 @@ def search_html() -> str:
 
 
 def bottom_html(active: str) -> str:
-    """The six items as a bar at the foot of a phone screen."""
+    """The nav items (six by default) as a bar at the foot of a phone screen."""
     links = "".join(
         f'<a href="{path}" data-nav="{ident}"{" aria-current=page" if ident == active else ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{label}</a>'
-        for ident, label, path, icon in NAV
+        for ident, label, path, icon in nav()
     )
     return f'<nav class="bottom" aria-label="Sections">{links}</nav>'
 

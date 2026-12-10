@@ -1,3 +1,7 @@
+## bot-host-v0.10.1: a bot can set its own dashboard nav (2026-12-09)
+
+New optional `BotIdentity.nav`: a tuple of `(id, label, path, icon path)` items. Empty or `None` keeps the shared six. `shell_style.nav()` returns the current set and is read on every call by `sidebar_html`, `bottom_html` and `dashboard_shell` (`tabs()`, `nav_labels()`, and the `TABS` and `labels` attributes, now computed on access). A page key whose mapped item is not in the bot's nav falls back to the first item with the same id, else `home`; `dashboard_shell.resolve_active` never raises.
+
 ## bot-host-v0.10.0: the dashboard shell and style (2026-12-09)
 
 Phase 4, slice 1. `maipai_bot_host.shell_style` (the six-item `NAV`, `CSS`, `WRAPPED_CSS`, `sidebar_html`, `search_html`, `bottom_html`, `SPONSOR_LINE`) and `maipai_bot_host.dashboard_shell` (`apply`, `TABS`, `ACTIVE`, `labels`, `CSS`) move into the shared host, so one layout fix reaches every bot. Two optional `BotIdentity` fields, read on every call: `brand_icon` (default `/assets/brand/maipai-icon-light.png`; an optional `{theme}` becomes `light` or `dark`) and `brand_title` (default `MaiPai`, the name beside the mark). One new light seam, `seams.set_footer(css, html_fn)`, gives each bot its own page footer (its legal notice); the default is none. Nothing imports a bot package. A host with no identity configured gets the defaults.

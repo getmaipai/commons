@@ -104,3 +104,53 @@ def test_shell_modules_do_not_import_a_bot():
 
     for mod in (dashboard_shell, shell_style):
         assert "maipai_body" not in inspect.getsource(mod).replace("never imports", "")
+
+
+MIC = "M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM5 11a7 7 0 0014 0M12 18v3"
+
+
+def _four_item_nav():
+    by_id = {item[0]: item for item in shell_style.NAV}
+    return (
+        by_id["home"][:3] + (by_id["home"][3],),
+        ("voice", "Voice", "/settings#voice", MIC),
+        by_id["ai"],
+        by_id["system"],
+    )
+
+
+def test_custom_nav_renders_four_sidebar_and_bottom_items():
+    _configure(nav=_four_item_nav())
+    side = shell_style.sidebar_html("voice")
+    bottom = shell_style.bottom_html("voice")
+    assert side.count("data-nav=") == 4 and bottom.count("data-nav=") == 4
+    assert 'data-nav="voice" aria-current="page"' in side and "Personalize" not in side
+    assert f'<path d="{MIC}"/>' in bottom
+    assert [t[0] for t in dashboard_shell.TABS] == ["home", "voice", "ai", "system"]
+    assert set(dashboard_shell.labels) == {"home", "voice", "ai", "system"}
+    out = dashboard_shell.apply(PAGE, "health")
+    assert out.count("data-nav=") == 8 and 'data-nav="system" aria-current="page"' in out
+    assert '<form class="find"' in out and 'name="q"' in out  # search still works
+
+
+def test_default_nav_still_six_and_empty_nav_means_default():
+    identity._current = None
+    assert shell_style.nav() is shell_style.NAV
+    for empty in (None, ()):
+        _configure(nav=empty)
+        assert shell_style.nav() is shell_style.NAV
+        assert shell_style.sidebar_html("home").count("data-nav=") == 6
+        assert shell_style.bottom_html("home").count("data-nav=") == 6
+
+
+def test_active_falls_back_when_item_missing_from_nav():
+    _configure(nav=(("home", "Home", "/settings#home", "M0 0"), ("voice", "Voice", "/settings#voice", "M0 0")))
+    assert dashboard_shell.resolve_active("health") == "home"  # "system" is not in this nav, and "health" is not an id
+    assert dashboard_shell.resolve_active("brain") == "home"
+    assert dashboard_shell.resolve_active("voice") == "voice"
+    assert dashboard_shell.resolve_active("nonsense") == "home"
+    out = dashboard_shell.apply(PAGE, "legal")
+    assert 'data-nav="home" aria-current="page"' in out
+    _configure(nav=(("voice", "Voice", "/settings#voice", "M0 0"),))
+    assert dashboard_shell.resolve_active("health") == "home"  # no "home" in the nav: still no error
+    dashboard_shell.apply(PAGE, "health")
