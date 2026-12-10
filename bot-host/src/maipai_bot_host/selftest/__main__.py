@@ -13,6 +13,7 @@ import sys
 from collections.abc import Callable, Sequence
 from io import TextIOBase
 
+from maipai_bot_host import identity
 from maipai_bot_host.selftest.client import (
     SelfTestServerError,
     SelfTestUnreachable,
@@ -31,13 +32,24 @@ def _parse_only(raw: str | None) -> list[str] | None:
     return [name for name in names if name] or None
 
 
+def _default_prog() -> str:
+    """``python -m <the bot's package>.selftest`` when an identity is set, else the shared package's own name."""
+    try:
+        package = identity.current().package
+    except RuntimeError:
+        package = "maipai_bot_host"
+    return f"python -m {package}.selftest"
+
+
 def main(
     argv: Sequence[str] | None = None,
     *,
     stdout: TextIOBase = sys.stdout,
     runner: Callable[..., list[CheckResult]] = run_remote,
-    prog: str = "python -m maipai_bot_host.selftest",
+    prog: str | None = None,
 ) -> int:
+    if prog is None:
+        prog = _default_prog()
     parser = argparse.ArgumentParser(
         prog=prog,
         description="Run the robot's selftest checks from a terminal.",

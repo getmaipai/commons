@@ -1,66 +1,86 @@
-bot-host 0.23.0: the shared settings backend. The routes both bots serve on the settings page become one base class, maipai_bot_host/settings_backend.py: SettingsBackendBase. Each bot's SettingsBackend becomes a subclass that keeps only its own routes.
+bot-host 0.23.0: the expression engine, YuNet, selftest, dashboard server and body table. Bot-neutral code from both bots' expression/engine.py, vision/yunet.py, selftest/__init__.py and __main__.py, dashboard/__init__.py, __main__.py and server.py, and bodies/registry.py is in maipai_bot_host. Every difference between the bots is a seam below. Shared code names no bot (a test greps the new files) and imports neither a motion worker nor a renderer at import time.
 
 MAPPING (old name in a bot repo -> new name in commons)
-reachy / stackchan settings_page.SettingsBackend.route_get, route_post   -> SettingsBackendBase.route_get / route_post, which dispatch through the tables routes_get and routes_post
-settings_page.StreamingRoute (both)                                   -> settings_backend.StreamingRoute
-settings_page.TOKEN_ACCESS, SettingsBackend.token_access (both)       -> settings_backend.TOKEN_ACCESS, SettingsBackendBase.token_access
-settings_page.JSON (both)                                             -> settings_backend.JSON (and HTML)
-the "{ 'error': t(lang, 'settings.local_only') }" 403 (both)          -> SettingsBackendBase._local_only (GET, a tuple of status, type, bytes), _refused (POST, a tuple of status, dict), _post_lang (the body's lang, else the page's)
-state() (reachy: host_address, language, host_version, robot)        -> SettingsBackendBase.state (host_address, language, host_version, then state_extras()); reachy's `robot` goes in its state_extras
-_host_version() (both)                                                -> SettingsBackendBase.host_version() (BackendDeps.host_version, else the installed version of identity.dist_name)
-render_page(lang) (both)                                              -> SettingsBackendBase.render_page(lang) (settings_ui.render_page); GET /settings
-STATE, PHONE_LINK, QR, BRAIN, BRAIN_PAGE, HEALTH, HEALTH_PAGE, WAKEWORD, INTERPRETER, WEB_SEARCH, RECENT_CHATS, CHAT_MEMORY, SMARTER, LANGUAGE_COACH, VOICES, VOICE_TEST, SERVICE_KEEP_RUNNING (the PREFIX + name constants)
-                                                                      -> route-table keys: "/settings", "/phone-link", "/qr", "/brain", "~/brain", "/health", "~/health", "/wakeword", "/interpreter", "/web-search", "/recent-chats", "/chat-memory", "/smarter-understanding", "/language-coach", "/voices", "/voice/test", "/service/keep-running" (read under identity.api_prefix; "~" is the address as written)
-_phone_link_view, _wakeword_post, _brain_post, _language_coach_post, _package_flag   -> same names on SettingsBackendBase
-reachy _switch(path, body, lang), stackchan's four inline switch blocks -> SettingsBackendBase._switch_post (one table, _SWITCHES, holds each switch's package, words and what turning it off does)
-_asset, _brand_asset, ASSET_KINDS (both)                              -> SettingsBackendBase._asset, _brand_asset, ASSET_KINDS (the folder comes from BackendDeps.assets_dir)
-voice_picker property, _llm_config (both)                             -> SettingsBackendBase.voice_picker, _llm_config (BackendDeps.voice_picker_factory, load_config_at)
-the repeated try/except around web search, recent chats, chat memory GET -> _web_search_get, _flag_get, _package_flag (a config that cannot be read answers "not available", as before)
+both expression/engine.py (ExpressionEngine, ExpressionOutcome, SLEEP_BREATHE_*)   -> expression/engine.py. The StackChan-only branches became ExpressionHooks fields; the Reachy path is the default. The engine no longer imports .motion_worker or the Reachy step table: the bot hands them over in the hooks' MotionKit.
+both expression/__init__.py (registers the renderers)   -> stays in the bot as the place that imports its renderers and calls seams.set_expression_hooks; the shared expression/__init__.py is a docstring.
+both vision/yunet.py   -> vision/yunet.py (Face, YuNetDetector, LazyFaceDetector, SCORE_THRESHOLD, MAX_INPUT_WIDTH). Log lines start with identity.current().display_name; logger maipai_bot_host.vision.yunet.
+both selftest/__init__.py   -> selftest/__init__.py (Check, CheckResult, Status, format_report, overall_ok, run_selftest, and the new checks()). StackChanSelfTestContext and stackchan_checks stay in the bot.
+both selftest/__main__.py   -> selftest/__main__.py (already shared; main(prog=None) now defaults to "python -m <identity.package>.selftest"). The bot's __main__ stays a two-line caller.
+both dashboard/__init__.py   -> dashboard/__init__.py (DashboardServer loads on first use).
+both dashboard/__main__.py   -> dashboard/__main__.py (the parser, the wait loop, the stop). The body, the settings backend and the pairing store are built by DashboardHooks.body_factory.
+both dashboard/server.py (DashboardServer, the handler, ASSETS, _CUES, _DIRECT, MAX_JSON_BYTES)   -> dashboard/server.py. StackChan's pairing routes, pairing page, nav link, picture upload cap and PairingStore are DashboardHooks fields.
+both bodies/registry.py (BodyEntry, BODIES, DEFAULT_BODY, selected)   -> bodies/registry.py (BodyEntry, register_bodies, selected; BODIES and DEFAULT_BODY are set by register_bodies). The table is the bot's.
+New in commons: expression/hooks.py (ExpressionHooks, MotionKit, hooks_for), dashboard/hooks.py (DashboardHooks, DashboardBody), seams.set_expression_hooks, set_dashboard_hooks, set_selftest_checks.
+The bot deletes its copies and imports from maipai_bot_host where its own code still calls them. A bot file kept at a shared path (expression/engine.py, vision/yunet.py, dashboard/server.py, bodies/registry.py) is flagged by the boundary check: delete it, or list it in docs/design/boundary-debt.txt while it is a thin re-export.
 
 SEAMS
-BackendDeps (a dataclass; every field optional; no field is an import of the bot's package):
-  load_config           () -> the bot's whole config model, read on every call (.packages.<name>.enabled, .brain, .brain_route, .local_stack.enabled, .llm). None: services.get("load_config").
-  load_config_at        (path) -> the same model read from that robot.toml, never creating a starter file. None: the voice list reads no [llm].
-  config_path           () -> the robot.toml the package switches write, read on every call. None: maipai_bot_host.config.example_config_path.
-  voice_picker_factory  (llm: () -> [llm] config or None) -> the Voice page's picker (view, test, stop, download). None: voice_picker.VoicePicker with no voice link.
-  health                () -> the host's health document (health.build_health). None: the host sets backend.health later; until then the health routes answer nothing.
-  host_version          () -> the host version string. None: version of identity.dist_name, else "".
-  assets_dir            the folder that holds brand/ (served at /assets/brand/<name>, PNG only). None: no picture is served.
-  brain_setup           brain_setup.controller.BrainSetup (the Brain page and the smarter-understanding download). The host may also assign backend.brain_setup.
-  switch_prefix_refusal False (default): an address under a package switch that no route names is "not found". True: a non-admin gets 403 there first (what Reachy did).
-The api prefix is never a field: it is identity.current().api_prefix, read on every request.
-Attributes the host sets after construction, as before: health, brain_setup, service_state ({"can_install"}), service_handover, language_coach, wakeword, interpreter, phone_link ({"lan","base","token"}); each is None until set, and its routes answer "off" or nothing.
-Optional packages: the language coach and interpreter errors (maipai_packages.language_coach.CoachError, maipai_packages.interpreter.InterpreterError) are found by import when a route raises, so the host needs the package only when it switches that package on.
+Register once, when the bot package is imported, and import the bot's own expression package before any ExpressionEngine or DashboardServer is built.
 
-How each bot fills BackendDeps
-  StackChan:  load_config = lambda: maipai_body.config.load_config(); load_config_at = lambda p: maipai_body.config.load_config(p); config_path = lambda: maipai_body.config.example_config_path() (look it up late: tests patch it); voice_picker_factory = lambda llm: VoicePicker(llm=llm, voice_link=lambda: backend.pair_exchange); health = None (the host sets backend.health); host_version = None (identity.dist_name is "maipai-bot"); assets_dir = the folder beside its settings_page.py that holds brand/ and firstrun/; brain_setup = None (set by the host); switch_prefix_refusal False.
-  Reachy:     load_config = lambda: maipai_body.robot_config.load_config(); load_config_at = lambda p: maipai_body.robot_config.load_config(p); config_path = None (the shared default is its robot.toml); voice_picker_factory = None (no voice link); health, brain_setup = None; host_version = None (dist_name "maipai-reachy-mini"); assets_dir = its assets folder (brand/ only); switch_prefix_refusal True.
+1. seams.set_expression_hooks(profile_id: str, hooks: ExpressionHooks | None)    (None removes the entry; read when an ExpressionEngine is built; a profile with none raises NotSupported naming this call)
+   ExpressionHooks(frozen dataclass):
+     motion: MotionKit                       required
+     renderer_factory: () -> PrimitiveRenderer | None = None     None: renderers.renderer_for(profile.id) (the registry, as before)
+     renders_on_device: bool = False         True: a primitive is drawn by renderer(primitive, device, profile, doa_angle_rad=direction); "stop" calls device.hold(); nothing is queued on the worker
+     expression_device: (client) -> device | None = None         no function: the client is the device
+     render_turn_state: (state, device, *, mood, firmware_version) -> None = None     None: engine.render_turn_state does nothing; the device is expression_device or the client
+     breathes_asleep: bool = True            False: sleep_breathe never starts a breath
+   MotionKit(frozen dataclass):
+     worker_factory: (client, profile, *, threaded, speech_rms_provider, initial_target, state_feed_factory) -> worker   the worker needs: dropped_cues, close, antenna_probe, set_speech_rms, drop_stale_target, stop, last_target, submit_sequence(layer, seq, release_on_end=), running, flush, set_layer, clear_layer, tick, _clock
+     layer: enum with EXPRESSION, GAZE, IDLE
+     target: MotionTarget(pose=, antennas=, body_yaw=, owned_axes=)
+     entry_blend_seconds: (previous, target) -> float
+     build_steps: (primitive, profile, *, doa_angle_rad=0.0) -> steps with .pose, .antennas, .body_yaw (any may be None)
+   StackChan registers, for profile id "stackchan":
+     ExpressionHooks(motion=MotionKit(MotionWorker, MotionLayer, MotionTarget, entry_blend_seconds, build_steps),   # build_steps is the step table it already imported; its stackchan path never calls it
+                     renders_on_device=True, expression_device=lambda client: getattr(client, "expression_device", None),
+                     render_turn_state=maipai_body.bodies.stackchan.renderer.render_cue, breathes_asleep=False)
+     and keeps `from maipai_body.bodies.stackchan import renderer` (it registers the "stackchan" column in renderers).
+   Reachy registers, for each profile id it builds an engine for ("reachy_mini"):
+     ExpressionHooks(motion=MotionKit(MotionWorker, MotionLayer, MotionTarget, entry_blend_seconds, build_steps))   (all else default)
+     and keeps `from . import reachy_mini_renderer` (it registers the "reachy_mini" column).
 
-What each bot's SettingsBackend becomes
-  Reachy:     class SettingsBackend(SettingsBackendBase) with __init__(self, *, robot=None, host_address="", language="en") that builds its BackendDeps and calls super().__init__(deps, host_address=..., language=...); it keeps self.robot and returns it from state_extras (`{"robot": self.robot()}`). Nothing else: no route methods, no tables. Delete its PREFIX, route constants, route_get, route_post, _switch, _brain_post, _language_coach_post, _wakeword_post, _phone_link_view, _asset, voice_picker, _llm_config, _package_flag, _host_version, StreamingRoute, _NoRedirectHandler (unused). Keep render_page only if it adds tokens (it does not: the base calls settings_ui.render_page).
-  StackChan:  class SettingsBackend(SettingsBackendBase) with its unit __init__ (devices, store, live, faces, ...) calling super().__init__(deps, host_address=..., language=...). It extends the tables:
-                routes_get  = {**SettingsBackendBase.routes_get, "/unit/": ..., "/faces/": ..., "/characters/": ..., "/packs": ..., "/remote-access": ..., "/people": ..., "/pantry": ..., "/installed": ..., "~/on-my-robot": ..., "~/about": ..., "/pairings/found": ..., "/pairings/waiting": ..., "/kit-faces": ..., "/kitface.png": ..., "/install/": ..., "~/install": ..., "~/install/": ..., "~/virtual": ..., "~/assets/firstrun/": ...}
-                routes_post = {**SettingsBackendBase.routes_post, "/unit/": ..., "/faces/": ..., "/characters/": ..., "/packs/": ..., "/remote-access": ..., "/people": ..., "/pantry/": ..., "/installed/": ..., "/pairings/code-entry": ..., "/pairings/code": ..., "/install/": ..., "~/install/fetch": ..., "/settings/": "_settings_post"}   (the last is the per-unit save and update under <api>/settings/<device>)
-              It overrides state(lang) (units, default_unit, host_lan, update_source_set; the base state is only the generic part), render_page(lang) (it adds the __CARDMAP__ tokens, then calls super), and ASSET_KINDS (adds "firstrun"; its assets_dir holds both folders). Two of its own checks stay in route_get / route_post as an override that runs first and then calls super(): the MAIPAI_DEV_* lab routes (dev/ota, dev/logs, dev/look, kit-support, dev virtual unit) and the closing "<api>/settings/..." not-found (the old route_get answered 404 for any unknown address under <api>/settings; the base returns None, so the subclass turns None for that prefix into its 404 if it wants to keep it).
-              Pair "voice_picker_factory" and its pairing server through its own attribute pair_exchange, as it does now.
-  Both: delete the tests listed under TESTS once their cases pass against the subclass.
+2. seams.set_dashboard_hooks(hooks: DashboardHooks | None)
+   DashboardHooks(frozen dataclass), all optional:
+     static_dir: Path | None                 the folder with dashboard.html, dashboard.js, dashboard.css; None: those three addresses answer 404 and say to register it
+     settings_prefixes: tuple[str, ...]      GET prefixes sent to the settings backend besides "/settings" and f"{identity.api_prefix}/settings"
+     nav_links: tuple[(label, href), ...]    put before "Settings" in the nav bar added to "/"
+     get_route: (handler, path) -> bool      True: the bot answered; runs before every other GET route
+     post_route: (handler, path, body) -> bool   True: answered; runs after the settings POST routes, inside the BodyLost 503 / OutOfEnvelope 422 / NotSupported 501 handling, before /api/muted and /api/primitive/*
+        the handler offers _send(status, bytes, content_type), _json(status, payload), _error(status, message), _local_admin(), client_address, headers, server (the DashboardServer: .extras, .profile, .settings, .engine)
+     make_extras: () -> dict                 used when DashboardServer gets no extras=; the dict is DashboardServer.extras
+     make_settings: (extras) -> backend      used when DashboardServer gets no settings=; none: seams.settings_backend_factory(); neither: RuntimeError naming both
+     body_factory: (argparse.Namespace with fake, daemon_host, daemon_port, host, port) -> DashboardBody(client, profile, settings=None, extras={})
+   DashboardServer(client, profile, *, host="127.0.0.1", port=8050, state_hz=10.0, settings=None, extras=None). The settings backend keeps its own signature: route_get(path, lang, admin) and route_post(path, body, admin), plus .language.
+   The POST size cap is local_guard.limit_for(path): 1 MB, or what the bot's seams.settings_body_limit returns (StackChan: 72 MB where "picture" is in the path). The message says "that upload is too large; use a smaller picture" above 1 MB and "that request is too large; send less data" otherwise.
+   StackChan registers: static_dir its static folder; settings_prefixes ("/api/stackchan/faces/", "/api/stackchan/unit/", "/api/stackchan/people"); nav_links (("StackChan pairing", "/pairing"),);
+     get_route: GET /api/stackchan/pairings/code -> 405 "Start pairing with a POST from this computer, or run `stackchan pair`."; GET /api/stackchan/pairings/pending (local admin only, the list of pending requests); GET /pairing -> its _pairing_page();
+     post_route: /api/stackchan/pairings/code, /redeem, /approve, /refuse, /revoke exactly as in its server.py, reading the store from handler.server.extras["pairing_store"];
+     make_extras: lambda: {"pairing_store": PairingStore()}; make_settings: lambda extras: SettingsBackend(devices=extras["pairing_store"].paired_devices);
+     body_factory: the Reachy profile, the fake or real client, load_config(), PairingStore(default_pairing_path()), SettingsBackend(devices=..., store=LayeredStore(UnitSettingsStore(), config.units), host_address=f"{args.host}:{args.port}", update_source=..., public_key=..., preset=..., language=...) and extras={"pairing_store": store}.
+     Its own dashboard/server.py becomes: a DashboardServer subclass that takes pairing_store= and sets self.pairing_store = self.extras["pairing_store"] if its tests or code read that name; its dashboard/__main__.py is `from maipai_bot_host.dashboard.__main__ import main` and the raise SystemExit line.
+   Reachy registers: static_dir its static folder; seams.set_settings_backend_factory(SettingsBackend) (the old default SettingsBackend()); body_factory: REACHY_MINI_PROFILE, FakeReachyMiniClient(profile) when args.fake else ReachyMiniClient(profile, host=args.daemon_host, port=args.daemon_port), SettingsBackend(host_address=f"{args.host}:{args.port}", language=load_config().home.language). Its old PREFIX (settings_page.PREFIX) must equal its identity api_prefix "/api/reachy-mini": the server reads the identity.
 
-Differences between the bots, and what the base does about each
-  brain apply (needs_consent): StackChan answers 200 for {"ok": false, "needs_consent": true}; Reachy answered 400. The base is StackChan's (a question, not an error); Reachy's controller returns that only for a stock brain with a cloud service.
-  address under a package switch that has no route ("/web-search/other", a POST to "/web-search"): Reachy refused a non-admin with 403 and otherwise answered nothing; StackChan answered nothing. Behind BackendDeps.switch_prefix_refusal (Reachy True).
-  _asset / _brand_asset: were class methods that read the bot's own folder; now instance methods that read BackendDeps.assets_dir. The 404 text is the same.
-  state(): Reachy's is the base plus robot (state_extras); StackChan's is its own (units), an override.
-  The 403 text uses the settings language of the request for GETs, the body's lang (else the page's) for most POSTs and the page's own language for the package switches, the voice routes, Forget everything and the embed download, exactly as both bots did.
+3. seams.set_selftest_checks(source: () -> Iterable[Check] | None)   read on every selftest.checks() call (so the bot may build its context late); default: no checks.
+   StackChan: lambda: stackchan_checks(<its StackChanSelfTestContext>). Reachy: nothing (its list stays empty until it has checks).
+
+4. bodies.registry.register_bodies(entries: Iterable[BodyEntry], *, default: str) -> tuple[BodyEntry, ...]   BodyEntry(id, words, hosted=False); the default must be one of the ids (ValueError names the known ids); selected() before any registration raises RuntimeError.
+   Reachy: BODIES = register_bodies((BodyEntry("reachy_mini", ("reachy_mini", "reachy-mini", "reachy")), BodyEntry("fake", ("fake", "fake_replay"))), default="reachy_mini"); DEFAULT_BODY = "reachy_mini".
+   StackChan: BODIES = register_bodies((BodyEntry("reachy_mini", ("reachy_mini", "reachy-mini", "reachy"), hosted=False), BodyEntry("stackchan", ("stackchan", "fake"), hosted=True)), default="reachy_mini").
+   A bot module that wants `BODIES` as its own name takes the returned tuple.
+
+5. vision.yunet needs nothing registered: it reads identity.current().display_name (no identity: "Face detection ..." with no name). Reachy's display name is its product_name ("Reachy"), so its lines now start "Reachy face detection ..." where they had no name; StackChan's are unchanged ("StackChan face detector warm-up failed ...").
+
+BEHAVIOR NOTES
+Same as before for both bots except: the yunet log lines (Reachy gains its name; the logger is maipai_bot_host.vision.yunet); selftest --help shows the identity's package; a body or dashboard with nothing registered fails with one plain sentence naming the call; the dashboard no longer imports the bot's expression package (the bot does, as above).
 
 LEFT (not moved, with reasons)
-  Everything under StackChan's unit routes: unit/, faces/, characters/, packs, remote-access, people, pantry, installed, pairings, install, kit faces, the dev and virtual-unit lab routes, the per-unit save and update, and the unit data layer behind them (state's units, _unit_facts, host_lan, firmware checks, polish, pictures, device, remote, activity). They read the open unit and have no Reachy counterpart.
-  StackChan's _speech_voices (the speech voices of a unit's characters): it reads a unit's characters, the shared voice list route uses the picker instead.
-  Reachy's `robot` fact and its `robot` argument: its own, one robot.
-  firstrun pictures (StackChan): the base serves brand/ only; its subclass adds the kind and the route.
-  _NoRedirectHandler and the kit face preview fetch (StackChan): a unit feature.
-  Not a deps field: a data folder. No moved route reads one (the service and update files use seams.data_dir_fn); add one when a route needs it.
+motion worker (motion_worker.py: MotionWorker, MotionLayer, MotionTarget, entry_blend_seconds) and the step table (reachy_mini_renderer.build_steps and the renderers): they name a body or were not in the copies; the bot passes them in MotionKit.
+dashboard static files (dashboard.html, .js, .css): not in the copies; the bot gives the folder in static_dir.
+StackChan's selftest checks and context (selftest/stackchan.py), its pairing store and routes, and each bot's SettingsBackend: they read the unit, the pairing file and the bot's config.
+dashboard/server.py itself: moved whole. Its 189 differing lines were all StackChan's pairing routes, picture cap, nav link and PairingStore, which are the hooks above.
+Not tests of these modules (stay where they are): test_expression_renderer(s), test_expression_cue_mapping, test_pack_engine_one_draw, test_wake_engine_real_model, test_sherpa_engines, test_settings_engine_pages, test_dashboard_routes (the settings table).
 
 TESTS
-New in commons: tests/test_settings_backend.py (a fake deps object and a fake brain, picker and packages; every generic route under each bot's identity through the `bot` fixture: state, page, phone link, QR, brand pictures, health, brain reads and buttons, the four package switches with their refusals, Forget everything, the embed download, interpreter, language coach, wake word, voices and voice test, keep-running; the language of a refusal; unknown routes return None; token_access passthrough to the server and a real server with a token login; the tables extend, override and keep the base unchanged; longest prefix and exact key; a handler that returns None; the shared file names no bot and imports no maipai_body; importing it loads nothing heavy).
-Redundant in a bot once it subclasses the base (the commons test covers the route and its refusal): the route cases of tests/test_chat_memory_page.py (the switch and Forget round trip; keep the page-script test), tests/test_service_and_health.py (the health route case; keep the away-notice case), tests/test_web_search.py (the web search and recent chats round trips) and tests/test_language_coach_logic.py (the dashboard routes case, _backend(...)). Not moved: tests/test_settings_token.py (Reachy's copy tests local_guard.SettingsAuth only, which has no commons test yet; StackChan's also drives a real server with its sim) and tests/test_recent_chats.py (it tests the recent_chats module, not a route).
-Stay in the bots: every test that needs the bot's settings_sim or its unit routes, the language coach, interpreter and web search logic tests (they test the packages, not the routes), test_kokoro_voices.py, test_motor_health.py, test_speech_health_push.py, test_plain_health.py.
+New in commons: tests/test_expression_engine_hooks.py (27: every cue rule of the bots' test_expression_engine on a recording motion kit, plus each hook: worker path, on-device path with and without an expression device, stop on both paths, turn-state render, the asleep rule, layers, registry fallback, missing hooks), tests/test_dashboard_server_hooks.py (58 across both bots' identities: the shared routes, origin, type and size guards, settings prefixes and language, page files and nav links, get and post route hooks, extras and the settings default, the launcher), tests/test_selftest_registry_yunet.py (the runner tests moved from both bots, the check-list seam, the command name, the body table mechanism, the YuNet log lines for both identities, and the no-bot-name and no-heavy-import checks over every moved module).
+Redundant in a bot once it imports the shared code: its test_body_registry (replaced by the registry tests; keep a one-line test that its own table selects its bodies), the runner half of test_selftest (the first 118 lines), and the cue-rule half of test_expression_engine.
+Stay in the bots: tests that need the real worker and fake client (test_expression_engine's stop-in-flight, serialized writes, pose and antenna checks of each primitive), the StackChan checks half of test_selftest (lines 124 to 389: they need StackChanSelfTestContext), and any test of the pairing routes (they move to the bot's route hooks).

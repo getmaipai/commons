@@ -28,6 +28,9 @@ sensor_settle_s: float = 30.0  # seconds light and camera readings are ignored a
 service_env_extra: dict[str, str] = {}  # fixed environment variables the managed service always sets (name -> value)
 service_env_pass: tuple[str, ...] = ()  # more variables a hand-started host hands to the service (the settings port variable always is)
 settings_table_source: Any = None  # a SettingsTable, or a callable returning one: the page table of the settings engine
+expression_hooks: dict[str, Any] = {}  # profile id -> expression.hooks.ExpressionHooks: the motion kit and per-body rules of the engine
+dashboard_hooks: Any = None  # a dashboard.hooks.DashboardHooks: the bot's routes, links, extras and body factory for the dashboard server
+selftest_checks_source: Callable[[], Iterable[Any]] | None = None  # () -> the bot's list of selftest.core.Check; None means no checks
 health_pair_wording: bool = False  # True: an empty robot list says "paired" and names `<command> pair`; False: "connected"
 
 
@@ -113,3 +116,25 @@ def set_settings_table(source: Any) -> None:
     """The bot's page table for the shared settings page engine (``settings_ui``): a ``SettingsTable`` or a callable that returns one."""
     global settings_table_source
     settings_table_source = source
+
+
+def set_expression_hooks(profile_id: str, hooks: Any) -> None:
+    """The per-body rules of the shared expression engine, for the body profile named ``profile_id``: an
+    ``expression.hooks.ExpressionHooks`` (its motion kit and its optional renderer factory, device, turn-state render and asleep rule).
+    ``None`` removes the entry. The engine reads it when an ``ExpressionEngine`` is built."""
+    if hooks is None:
+        expression_hooks.pop(profile_id, None)
+    else:
+        expression_hooks[profile_id] = hooks
+
+
+def set_dashboard_hooks(hooks: Any) -> None:
+    """The bot's additions to the shared dashboard server: a ``dashboard.hooks.DashboardHooks`` (or ``None`` for none)."""
+    global dashboard_hooks
+    dashboard_hooks = hooks
+
+
+def set_selftest_checks(source: Callable[[], Iterable[Any]] | None) -> None:
+    """The bot's selftest check list: a function returning ``selftest.core.Check`` items, called each time the checks are read."""
+    global selftest_checks_source
+    selftest_checks_source = source
