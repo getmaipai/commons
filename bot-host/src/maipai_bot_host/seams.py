@@ -19,6 +19,10 @@ repo_root: Path | None = None  # the bot's repository folder (audio captures are
 footer_css: str = ""  # the bot's page footer style (for example its legal notice), added to every wrapped dashboard page
 footer_html_fn: Callable[[], str] | None = None  # returns the bot's page footer markup; None means no footer
 
+settings_backend_factory: Callable[[], Any] | None = None  # () -> the bot's settings page backend (route_get, route_post, language)
+settings_body_limit: Callable[[str], int | None] | None = None  # (path) -> largest POST body in bytes, None = local_guard.MAX_JSON_BODY
+settings_prepare_body: Callable[[str, dict, str], None] | None = None  # (path, body, client_ip) -> None; may add server-made fields
+
 
 def set_pin_source(source: Callable[[str, str], Any] | None) -> None:
     global pin_source
@@ -50,3 +54,20 @@ def set_footer(css: str, html_fn: Callable[[], str]) -> None:
     global footer_css, footer_html_fn
     footer_css = css
     footer_html_fn = html_fn
+
+
+def set_settings_backend_factory(factory: Callable[[], Any] | None) -> None:
+    global settings_backend_factory
+    settings_backend_factory = factory
+
+
+def set_settings_body_limit(hook: Callable[[str], int | None] | None) -> None:
+    """The bot's per-path cap on a settings POST body. Return None to use the shared default."""
+    global settings_body_limit
+    settings_body_limit = hook
+
+
+def set_settings_prepare_body(hook: Callable[[str, dict, str], None] | None) -> None:
+    """A step run on each settings POST body after it is parsed and any client "_source" is dropped; it gets the path and the client IP."""
+    global settings_prepare_body
+    settings_prepare_body = hook
