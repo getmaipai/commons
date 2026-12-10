@@ -10,6 +10,7 @@ import json
 import platform
 import subprocess
 import sys
+from collections.abc import Mapping
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
@@ -296,20 +297,17 @@ _ITEM_NAMES = {  # item id in tiers.json -> the module name that holds the Item 
 }
 
 
-class _TierItems:
-    """Read-only view of the tier items by id; each read returns the Item the module name holds right now."""
+class _TierItems(Mapping):
+    """Read-only mapping of tier item id -> Item; each read returns the Item the module name holds right now."""
 
     def __getitem__(self, item_id: str) -> Item:
         return globals()[_ITEM_NAMES[item_id]]
 
-    def __contains__(self, item_id: object) -> bool:
-        return item_id in _ITEM_NAMES
-
     def __iter__(self):
         return iter(_ITEM_NAMES)
 
-    def keys(self):
-        return _ITEM_NAMES.keys()
+    def __len__(self) -> int:
+        return len(_ITEM_NAMES)
 
 
 TIER_ITEMS = _TierItems()

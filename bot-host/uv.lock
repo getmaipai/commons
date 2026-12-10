@@ -180,7 +180,7 @@ wheels = [
 
 [[package]]
 name = "maipai-bot-host"
-version = "0.22.0"
+version = "0.22.1"
 source = { editable = "." }
 dependencies = [
     { name = "numpy" },

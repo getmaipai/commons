@@ -116,3 +116,9 @@ def test_a_replaced_speech_item_reaches_the_plan(monkeypatch):
     fake = dataclasses.replace(catalog.SPEECH_TO_TEXT_BASE, url="https://example.test/stt.tar.bz2")
     monkeypatch.setattr(catalog, "SPEECH_TO_TEXT_BASE", fake)
     assert fake in catalog.plan("macos-arm64", "small")
+
+
+def test_tier_items_is_a_full_read_only_mapping():
+    items = catalog.TIER_ITEMS
+    assert set(items.keys()) == set(iter(items)) and len(items) == len(list(items.values()))
+    assert items.get("nope") is None and dict(items.items())["qwen3-1.7b-q4_k_m"] is catalog.MODELS["small"]
