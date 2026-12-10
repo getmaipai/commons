@@ -118,12 +118,6 @@ def test_a_replaced_speech_item_reaches_the_plan(monkeypatch):
     assert fake in catalog.plan("macos-arm64", "small")
 
 
-def test_tier_items_is_a_full_read_only_mapping():
-    items = catalog.TIER_ITEMS
-    assert set(items.keys()) == set(iter(items)) and len(items) == len(list(items.values()))
-    assert items.get("nope") is None and dict(items.items())["qwen3-1.7b-q4_k_m"] is catalog.MODELS["small"]
-
-
 def test_tier_items_accepts_monkeypatch_setitem_and_restores(monkeypatch):
     import dataclasses
 
@@ -133,4 +127,18 @@ def test_tier_items_accepts_monkeypatch_setitem_and_restores(monkeypatch):
     monkeypatch.setitem(catalog.TIER_ITEMS, key, fake)
     assert fake in catalog.plan("macos-arm64", "small")
     monkeypatch.undo()
-    assert catalog.TIER_ITEMS[key] is original and catalog.TIER_ITEMS._override == {}
+    assert catalog.TIER_ITEMS[key] is original
+
+
+def test_setattr_then_setitem_leaves_nothing_behind_after_undo(monkeypatch):
+    """The bots' fixtures replace an Item on the module and in TIER_ITEMS; monkeypatch undoes attributes before items."""
+    import dataclasses
+
+    key = "moonshine-base-en-int8"
+    original = catalog.TIER_ITEMS[key]
+    fake = dataclasses.replace(original, source="example.test")
+    monkeypatch.setattr(catalog, "SPEECH_TO_TEXT_BASE", fake)
+    monkeypatch.setitem(catalog.TIER_ITEMS, key, fake)
+    assert fake in catalog.plan("macos-arm64", "small")
+    monkeypatch.undo()
+    assert original in catalog.plan("macos-arm64", "small") and fake not in catalog.plan("macos-arm64", "small")

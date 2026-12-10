@@ -10,7 +10,6 @@ import json
 import platform
 import subprocess
 import sys
-from collections.abc import MutableMapping
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
@@ -286,7 +285,7 @@ TTS_FOLDER = "vits-piper-en_US-ljspeech-medium-int8"
 # The four Mini tiers (Tiny, Small, Medium, Large) live in tiers.json beside this file: which model and speech parts, their sizes, memory and
 # labels. The file names each download by an id in TIER_ITEMS; the URL, SHA-256 and size of the download stay on its Item above.
 TIERS_FILE = "tiers.json"
-_ITEM_NAMES = {  # item id in tiers.json -> the module name that holds the Item (looked up when used, so a test may replace the Item)
+_ITEM_NAMES = {  # item id in tiers.json -> the module name that holds the Item
     "qwen2.5-0.5b-instruct-q4_k_m": "_TINY_MODEL",
     "qwen3-1.7b-q4_k_m": "_SMALL_MODEL",
     "qwen3-4b-instruct-2507-q4_k_m": "_MEDIUM_MODEL",
@@ -295,39 +294,21 @@ _ITEM_NAMES = {  # item id in tiers.json -> the module name that holds the Item 
     "moonshine-base-en-int8": "SPEECH_TO_TEXT_BASE",
     "piper-ljspeech-medium-int8": "TEXT_TO_SPEECH",
 }
+# A plain dict, as before: ``monkeypatch.setitem(catalog.TIER_ITEMS, id, item)`` works. A test or bot may instead replace the Item on the module
+# (``monkeypatch.setattr(catalog, "SPEECH_TO_TEXT_BASE", item)``); ``tier_item`` honors that too: a module name that no longer holds the Item it
+# held at import wins over the dict entry.
+TIER_ITEMS: dict[str, Item] = {item_id: globals()[name] for item_id, name in _ITEM_NAMES.items()}
+_IMPORTED_ITEMS: dict[str, Item] = dict(TIER_ITEMS)
 
 
-class _TierItems(MutableMapping):
-    """Tier item id -> Item. A read returns the Item the module name holds right now (so ``monkeypatch.setattr(catalog, "SPEECH_TO_TEXT_BASE", ...)``
-    works) unless an item was assigned here (``monkeypatch.setitem(catalog.TIER_ITEMS, id, item)``); assigning the module's own Item back clears the override."""
-
-    def __init__(self) -> None:
-        self._override: dict[str, Item] = {}
-
-    def __getitem__(self, item_id: str) -> Item:
-        if item_id in self._override:
-            return self._override[item_id]
-        return globals()[_ITEM_NAMES[item_id]]
-
-    def __setitem__(self, item_id: str, item: Item) -> None:
-        if item_id in _ITEM_NAMES and item is globals()[_ITEM_NAMES[item_id]]:
-            self._override.pop(item_id, None)
-        else:
-            self._override[item_id] = item
-
-    def __delitem__(self, item_id: str) -> None:
-        if item_id not in self._override:
-            raise KeyError(item_id)
-        del self._override[item_id]
-
-    def __iter__(self):
-        return iter({**_ITEM_NAMES, **dict.fromkeys(self._override)})
-
-    def __len__(self) -> int:
-        return len({**_ITEM_NAMES, **dict.fromkeys(self._override)})
+def tier_item(item_id: str) -> Item:
+    """The Item for a tier item id as of now (see TIER_ITEMS)."""
+    held = globals()[_ITEM_NAMES[item_id]] if item_id in _ITEM_NAMES else None
+    if held is not None and held is not _IMPORTED_ITEMS[item_id]:
+        return held
+    return TIER_ITEMS[item_id]
 
 
-TIER_ITEMS = _TierItems()
 TIER_IDS = ("tiny", "small", "medium", "large")
 _TIER_SIZES = {"model_bytes": 0, "stt_bytes": 1, "tts_bytes": 2}  # size key -> position among the item ids (model, then speech items)
 
@@ -348,7 +329,7 @@ def _need(obj: dict[str, Any], key: str, kind: type | tuple[type, ...], where: s
 def _item(item_id: Any, where: str) -> Item:
     if item_id not in TIER_ITEMS:
         raise _tiers_error(where, f"the item id {item_id!r} is not in the catalog (known: {', '.join(TIER_ITEMS)})")
-    return TIER_ITEMS[item_id]
+    return tier_item(item_id)
 
 
 def parse_tiers(raw: Any) -> list[dict[str, Any]]:
@@ -392,7 +373,7 @@ def load_tiers() -> dict[str, Any]:
 TIERS_RAW = load_tiers()
 TIERS: dict[str, dict[str, Any]] = {t["id"]: t for t in TIERS_RAW["tiers"]}
 
-MODELS = {name: TIER_ITEMS[t["model_item"]] for name, t in TIERS.items()}
+MODELS = {name: tier_item(t["model_item"]) for name, t in TIERS.items()}
 LEGACY_MODELS = {
     "legacy_small": _TINY_MODEL,
     "legacy_better": Item(
@@ -496,7 +477,7 @@ def plan(platform_id: str, choice: str) -> list[Item]:
         raise ValueError("Pick Tiny, Small, Medium or Large.")
     model = MODELS.get(choice, LEGACY_MODELS.get(choice))
     if choice in TIERS:
-        stt, tts = (TIER_ITEMS[i] for i in TIERS[choice]["speech_items"])
+        stt, tts = (tier_item(i) for i in TIERS[choice]["speech_items"])
     else:
         stt, tts = SPEECH_TO_TEXT_TINY if choice in ("legacy_small", "legacy_better") else SPEECH_TO_TEXT_BASE, TEXT_TO_SPEECH
     return [RUNTIMES[platform_id], model, stt, tts, EMBED_MODEL]
