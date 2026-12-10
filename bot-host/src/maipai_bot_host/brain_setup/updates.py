@@ -18,11 +18,8 @@ from maipai_bot_host.brain_setup import catalog
 COMPONENTS = ("runtime", "model", "stt", "tts", "kws")
 NAMES = {"runtime": "AI runtime", "model": "Language model", "stt": "Hearing", "tts": "Voice", "kws": "Stop words"}
 TIER_LABELS = {
-    "tiny": "Tiny",
-    "small": "Small",
-    "medium": "Medium",
-    "large": "Large",
-    "legacy_small": "Tiny",
+    **catalog.TIER_LABELS,
+    "legacy_small": catalog.TIER_LABELS["tiny"],
     "legacy_better": "Legacy",
     "better": "Legacy",
 }

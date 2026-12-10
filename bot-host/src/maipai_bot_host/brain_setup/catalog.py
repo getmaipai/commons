@@ -6,11 +6,14 @@ deliberate change here, with its test.
 
 from __future__ import annotations
 
+import json
 import platform
 import subprocess
 import sys
 from dataclasses import dataclass
+from importlib import resources
 from pathlib import Path
+from typing import Any
 
 LLAMA_RELEASE = "b12503"
 _LLAMA = f"https://github.com/ggml-org/llama.cpp/releases/download/{LLAMA_RELEASE}/llama-{LLAMA_RELEASE}-bin-"
@@ -143,41 +146,6 @@ _LARGE_MODEL = Item(
     "huggingface.co",
 )
 
-MODELS = {"tiny": _TINY_MODEL, "small": _SMALL_MODEL, "medium": _MEDIUM_MODEL, "large": _LARGE_MODEL}
-LEGACY_MODELS = {
-    "legacy_small": _TINY_MODEL,
-    "legacy_better": Item(
-        "model",
-        "Legacy language model (Qwen2.5 1.5B)",
-        _QWEN.format(
-            repo="Qwen2.5-1.5B-Instruct-GGUF", rev="91cad51170dc346986eccefdc2dd33a9da36ead9", file="qwen2.5-1.5b-instruct-q4_k_m.gguf"
-        ),
-        "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
-        1117320736,
-        "file",
-        "model/qwen2.5-1.5b-instruct-q4_k_m.gguf",
-        "Apache-2.0",
-        "huggingface.co",
-    ),
-}
-LEGACY_MODELS["better"] = LEGACY_MODELS["legacy_better"]  # old robot.toml choice
-MODEL_NAMES = {
-    "tiny": "qwen2.5-0.5b-instruct",
-    "small": "qwen3-1.7b-instruct",
-    "medium": "qwen3-4b-instruct-2507",
-    "large": "qwen3-8b-instruct",
-    "legacy_small": "qwen2.5-0.5b-instruct",
-    "legacy_better": "qwen2.5-1.5b-instruct",
-    "better": "qwen2.5-1.5b-instruct",
-}
-# Budgets round up the highest measured CPU/GPU RSS; reserve 600 MB for speech.
-# See the 2026-12-07 CPU and GPU snapshots in docs/design/mini-models.md.
-MODEL_MEMORY_MB = {"tiny": 800, "small": 2700, "medium": 5500, "large": 9500, "legacy_small": 800, "legacy_better": 1400, "better": 1400}
-SPEECH_MEMORY_MB = 600
-VISIBLE_CHOICES = ("tiny", "small", "medium", "large")
-LARGE_FIRST_TOKEN_LIMIT_S = 0.5
-MEASURED_LARGE_FIRST_TOKEN_S = 0.034  # 5-run Mac GPU median in docs/design/mini-models.md
-
 # The small model behind "Smarter understanding" (brain/intent_router.py): all-MiniLM-L6-v2, Apache-2.0, Q8_0 GGUF from second-state,
 # pinned at the repo commit below. It is a component of every tier. Q8_0 matches the F16 file at cosine 0.999 or better
 # (docs/design/intent-router.md); Q4 is not used.
@@ -309,19 +277,125 @@ VOICE_FILE_MEMBERS = (
     "tokens.txt",
     "MODEL_CARD",
 )  # what is kept from a voice package; the espeak data is shared
-STT_FOLDERS = {
-    "tiny": "sherpa-onnx-moonshine-tiny-en-int8",
-    "small": "sherpa-onnx-moonshine-base-en-int8",
-    "medium": "sherpa-onnx-moonshine-base-en-int8",
-    "large": "sherpa-onnx-moonshine-base-en-int8",
-    "legacy_small": "sherpa-onnx-moonshine-tiny-en-int8",
-    "legacy_better": "sherpa-onnx-moonshine-tiny-en-int8",
-    "better": "sherpa-onnx-moonshine-tiny-en-int8",
-}
 STT_BASE_FOLDER = "sherpa-onnx-moonshine-base-en-int8"  # inside the unpacked archive
 STT_TINY_FOLDER = "sherpa-onnx-moonshine-tiny-en-int8"  # kept for Tiny and for existing installs
 STT_FOLDER = STT_BASE_FOLDER
 TTS_FOLDER = "vits-piper-en_US-ljspeech-medium-int8"
+
+# The four Mini tiers (Tiny, Small, Medium, Large) live in tiers.json beside this file: which model and speech parts, their sizes, memory and
+# labels. The file names each download by an id in TIER_ITEMS; the URL, SHA-256 and size of the download stay on its Item above.
+TIERS_FILE = "tiers.json"
+TIER_ITEMS: dict[str, Item] = {
+    "qwen2.5-0.5b-instruct-q4_k_m": _TINY_MODEL,
+    "qwen3-1.7b-q4_k_m": _SMALL_MODEL,
+    "qwen3-4b-instruct-2507-q4_k_m": _MEDIUM_MODEL,
+    "qwen3-8b-q4_k_m": _LARGE_MODEL,
+    "moonshine-tiny-en-int8": SPEECH_TO_TEXT_TINY,
+    "moonshine-base-en-int8": SPEECH_TO_TEXT_BASE,
+    "piper-ljspeech-medium-int8": TEXT_TO_SPEECH,
+}
+TIER_IDS = ("tiny", "small", "medium", "large")
+_TIER_SIZES = {"model_bytes": 0, "stt_bytes": 1, "tts_bytes": 2}  # size key -> position among the item ids (model, then speech items)
+
+
+def _tiers_error(where: str, problem: str) -> ValueError:
+    return ValueError(f"brain_setup/{TIERS_FILE}: {where}: {problem}. Fix that key in the file.")
+
+
+def _need(obj: dict[str, Any], key: str, kind: type | tuple[type, ...], where: str) -> Any:
+    if key not in obj:
+        raise _tiers_error(where, f"the key {key!r} is missing")
+    value = obj[key]
+    if isinstance(value, bool) or not isinstance(value, kind):
+        raise _tiers_error(f"{where}.{key}", f"expected {kind.__name__ if isinstance(kind, type) else 'a number'}, found {value!r}")
+    return value
+
+
+def _item(item_id: Any, where: str) -> Item:
+    if item_id not in TIER_ITEMS:
+        raise _tiers_error(where, f"the item id {item_id!r} is not in the catalog (known: {', '.join(TIER_ITEMS)})")
+    return TIER_ITEMS[item_id]
+
+
+def parse_tiers(raw: Any) -> list[dict[str, Any]]:
+    """Check the parsed tiers.json and return its tier list; raises ValueError naming the file and the key that is wrong."""
+    if not isinstance(raw, dict):
+        raise _tiers_error("top level", "expected an object")
+    _need(raw, "speech_memory_mb", int, "top level")
+    tiers = _need(raw, "tiers", list, "top level")
+    if tuple(t.get("id") if isinstance(t, dict) else None for t in tiers) != TIER_IDS:
+        raise _tiers_error("tiers", f"the ids must be {', '.join(TIER_IDS)} in that order")
+    for tier in tiers:
+        where = f"tiers[{tier['id']}]"
+        for key in ("label", "model_item", "model_name", "stt_folder"):
+            _need(tier, key, str, where)
+        _need(tier, "memory_mb", int, where)
+        _need(tier, "recommend_from_memory_mb", int, where)
+        speech = _need(tier, "speech_items", list, where)
+        sizes = _need(tier, "sizes", dict, where)
+        if len(speech) != 2:
+            raise _tiers_error(f"{where}.speech_items", "expected two ids: speech to text, then text to speech")
+        items = [_item(tier["model_item"], f"{where}.model_item")] + [_item(i, f"{where}.speech_items") for i in speech]
+        for key, position in _TIER_SIZES.items():
+            size = _need(sizes, key, int, f"{where}.sizes")
+            if size != items[position].size:
+                raise _tiers_error(f"{where}.sizes.{key}", f"{size} does not match the catalog item size {items[position].size}")
+        if "first_token_limit_s" in tier or tier["id"] == "large":
+            _need(tier, "first_token_limit_s", (int, float), where)
+    return tiers
+
+
+def load_tiers() -> dict[str, Any]:
+    """Read tiers.json from the package data; a missing or unreadable file raises ValueError naming it."""
+    try:
+        raw = json.loads(resources.files(__package__).joinpath(TIERS_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"brain_setup/{TIERS_FILE}: cannot read it as JSON ({exc}). Restore the file from the package.") from exc
+    parse_tiers(raw)
+    return raw
+
+
+TIERS_RAW = load_tiers()
+TIERS: dict[str, dict[str, Any]] = {t["id"]: t for t in TIERS_RAW["tiers"]}
+
+MODELS = {name: TIER_ITEMS[t["model_item"]] for name, t in TIERS.items()}
+LEGACY_MODELS = {
+    "legacy_small": _TINY_MODEL,
+    "legacy_better": Item(
+        "model",
+        "Legacy language model (Qwen2.5 1.5B)",
+        _QWEN.format(
+            repo="Qwen2.5-1.5B-Instruct-GGUF", rev="91cad51170dc346986eccefdc2dd33a9da36ead9", file="qwen2.5-1.5b-instruct-q4_k_m.gguf"
+        ),
+        "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+        1117320736,
+        "file",
+        "model/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "Apache-2.0",
+        "huggingface.co",
+    ),
+}
+LEGACY_MODELS["better"] = LEGACY_MODELS["legacy_better"]  # old robot.toml choice
+TIER_LABELS = {name: t["label"] for name, t in TIERS.items()}
+MODEL_NAMES = {
+    **{name: t["model_name"] for name, t in TIERS.items()},
+    "legacy_small": "qwen2.5-0.5b-instruct",
+    "legacy_better": "qwen2.5-1.5b-instruct",
+    "better": "qwen2.5-1.5b-instruct",
+}
+# Budgets round up the highest measured CPU/GPU RSS; reserve 600 MB for speech.
+# See the 2026-12-07 CPU and GPU snapshots in docs/design/mini-models.md.
+MODEL_MEMORY_MB = {**{name: t["memory_mb"] for name, t in TIERS.items()}, "legacy_small": 800, "legacy_better": 1400, "better": 1400}
+SPEECH_MEMORY_MB = TIERS_RAW["speech_memory_mb"]
+VISIBLE_CHOICES = tuple(TIERS)
+LARGE_FIRST_TOKEN_LIMIT_S = TIERS["large"]["first_token_limit_s"]
+MEASURED_LARGE_FIRST_TOKEN_S = 0.034  # 5-run Mac GPU median in docs/design/mini-models.md
+STT_FOLDERS = {
+    **{name: t["stt_folder"] for name, t in TIERS.items()},
+    "legacy_small": "sherpa-onnx-moonshine-tiny-en-int8",
+    "legacy_better": "sherpa-onnx-moonshine-tiny-en-int8",
+    "better": "sherpa-onnx-moonshine-tiny-en-int8",
+}
 KWS_ASSET_ID = "sherpa-kws-zipformer-gigaspeech-3_3m"  # the stop-word model pin in the shared robot asset list
 
 
@@ -387,8 +461,11 @@ def plan(platform_id: str, choice: str) -> list[Item]:
     if choice not in MODELS and choice not in LEGACY_MODELS:
         raise ValueError("Pick Tiny, Small, Medium or Large.")
     model = MODELS.get(choice, LEGACY_MODELS.get(choice))
-    stt = SPEECH_TO_TEXT_TINY if choice in ("tiny", "legacy_small", "legacy_better") else SPEECH_TO_TEXT_BASE
-    return [RUNTIMES[platform_id], model, stt, TEXT_TO_SPEECH, EMBED_MODEL]
+    if choice in TIERS:
+        stt, tts = (TIER_ITEMS[i] for i in TIERS[choice]["speech_items"])
+    else:
+        stt, tts = SPEECH_TO_TEXT_TINY if choice in ("legacy_small", "legacy_better") else SPEECH_TO_TEXT_BASE, TEXT_TO_SPEECH
+    return [RUNTIMES[platform_id], model, stt, tts, EMBED_MODEL]
 
 
 def needs(platform_id: str, choice: str) -> dict[str, int]:
@@ -424,14 +501,13 @@ def recommended_choice(
     memory_mb: int | None, gpu_backend: bool = True, *, large_first_token_s: float | None = MEASURED_LARGE_FIRST_TOKEN_S
 ) -> str:
     """Suggest a tier from memory and backend; Large requires a measured first token within 0.5 seconds."""
-    if memory_mb is None or memory_mb < 8000:
-        rank = 0
-    elif memory_mb < 16000:
-        rank = 1
-    elif memory_mb < 32000:
-        rank = 2
-    else:
-        rank = 3 if large_first_token_s is not None and large_first_token_s <= LARGE_FIRST_TOKEN_LIMIT_S else 2
+    rank = 0
+    for index, name in enumerate(TIERS):
+        if memory_mb is not None and memory_mb >= TIERS[name]["recommend_from_memory_mb"]:
+            rank = index
+    limit = TIERS[VISIBLE_CHOICES[rank]].get("first_token_limit_s")
+    if limit is not None and (large_first_token_s is None or large_first_token_s > limit):
+        rank -= 1
     if not gpu_backend:
         rank = max(0, rank - 1)
     return VISIBLE_CHOICES[rank]

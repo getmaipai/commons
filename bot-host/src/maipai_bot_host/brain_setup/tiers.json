@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "speech_memory_mb": 600,
+  "tiers": [
+    {
+      "id": "tiny",
+      "label": "Tiny",
+      "model_item": "qwen2.5-0.5b-instruct-q4_k_m",
+      "model_name": "qwen2.5-0.5b-instruct",
+      "speech_items": ["moonshine-tiny-en-int8", "piper-ljspeech-medium-int8"],
+      "stt_folder": "sherpa-onnx-moonshine-tiny-en-int8",
+      "sizes": {"model_bytes": 491400032, "stt_bytes": 107600538, "tts_bytes": 21090429},
+      "memory_mb": 800,
+      "recommend_from_memory_mb": 0
+    },
+    {
+      "id": "small",
+      "label": "Small",
+      "model_item": "qwen3-1.7b-q4_k_m",
+      "model_name": "qwen3-1.7b-instruct",
+      "speech_items": ["moonshine-base-en-int8", "piper-ljspeech-medium-int8"],
+      "stt_folder": "sherpa-onnx-moonshine-base-en-int8",
+      "sizes": {"model_bytes": 1282439584, "stt_bytes": 250807309, "tts_bytes": 21090429},
+      "memory_mb": 2700,
+      "recommend_from_memory_mb": 8000
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "model_item": "qwen3-4b-instruct-2507-q4_k_m",
+      "model_name": "qwen3-4b-instruct-2507",
+      "speech_items": ["moonshine-base-en-int8", "piper-ljspeech-medium-int8"],
+      "stt_folder": "sherpa-onnx-moonshine-base-en-int8",
+      "sizes": {"model_bytes": 2497281120, "stt_bytes": 250807309, "tts_bytes": 21090429},
+      "memory_mb": 5500,
+      "recommend_from_memory_mb": 16000
+    },
+    {
+      "id": "large",
+      "label": "Large",
+      "model_item": "qwen3-8b-q4_k_m",
+      "model_name": "qwen3-8b-instruct",
+      "speech_items": ["moonshine-base-en-int8", "piper-ljspeech-medium-int8"],
+      "stt_folder": "sherpa-onnx-moonshine-base-en-int8",
+      "sizes": {"model_bytes": 5027783488, "stt_bytes": 250807309, "tts_bytes": 21090429},
+      "memory_mb": 9500,
+      "recommend_from_memory_mb": 32000,
+      "first_token_limit_s": 0.5
+    }
+  ]
+}
