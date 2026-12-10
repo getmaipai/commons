@@ -12,6 +12,7 @@ brain/recent_chats.py
 brain/tool_slots.py
 brain/web_search_gate.py
 brain_kinds.py
+brain_page.py
 brain_route.py
 brain_setup/catalog.py
 brain_setup/controller.py
@@ -38,6 +39,9 @@ expression/suppression.py
 hal/envelope.py
 hal/errors.py
 hal/seam.py
+health.py
+host_release.py
+host_update.py
 i18n.py
 i18n_addrobot.py
 i18n_aitime.py
@@ -89,6 +93,9 @@ link/store.py
 link/supervisor.py
 link/timesync.py
 local_guard.py
+logging_setup.py
+measure/budget.py
+measure/stats.py
 model_assets.py
 packages.py
 packages_contract.py
@@ -107,15 +114,20 @@ presence/observations.py
 presence/power.py
 presence/safety.py
 presence/sleep_auto.py
+presence/thermal.py
 presence/touch.py
+qr.py
 reply_tags.py
 reply_variants.py
 robot/api.py
 robot/core.py
 robot/models.py
+run_loop.py
 seams.py
 selftest/client.py
 selftest/core.py
+service_cmd.py
+service_handover.py
 service_threads.py
 services.py
 settings_keys.py
@@ -167,3 +179,4 @@ vision/live_view.py
 vision/models.py
 vision/recognize.py
 vision/watch.py
+voice_picker.py

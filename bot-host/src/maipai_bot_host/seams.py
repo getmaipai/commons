@@ -23,6 +23,11 @@ footer_html_fn: Callable[[], str] | None = None  # returns the bot's page footer
 settings_backend_factory: Callable[[], Any] | None = None  # () -> the bot's settings page backend (route_get, route_post, language)
 settings_body_limit: Callable[[str], int | None] | None = None  # (path) -> largest POST body in bytes, None = local_guard.MAX_JSON_BODY
 settings_prepare_body: Callable[[str, dict, str], None] | None = None  # (path, body, client_ip) -> None; may add server-made fields
+data_dir_fn: Callable[[], Path] | None = None  # () -> the data folder; None: MAIPAI_BOT_DATA_DIR, else ~/.local/share/maipai-bot
+sensor_settle_s: float = 30.0  # seconds light and camera readings are ignored after a set down (run_loop)
+service_env_extra: dict[str, str] = {}  # fixed environment variables the managed service always sets (name -> value)
+service_env_pass: tuple[str, ...] = ()  # more variables a hand-started host hands to the service (the settings port variable always is)
+health_pair_wording: bool = False  # True: an empty robot list says "paired" and names `<command> pair`; False: "connected"
 
 
 def set_pin_source(source: Callable[[str, str], Any] | None) -> None:
@@ -78,3 +83,26 @@ def set_settings_prepare_body(hook: Callable[[str, dict, str], None] | None) -> 
     """A step run on each settings POST body after it is parsed and any client "_source" is dropped; it gets the path and the client IP."""
     global settings_prepare_body
     settings_prepare_body = hook
+
+
+def set_data_dir(fn: Callable[[], Path] | None) -> None:
+    """The bot's data folder function. The service, update and handover commands keep their files there."""
+    global data_dir_fn
+    data_dir_fn = fn
+
+
+def set_sensor_settle_s(seconds: float) -> None:
+    global sensor_settle_s
+    sensor_settle_s = float(seconds)
+
+
+def set_service_env(extra: dict[str, str] | None = None, pass_through: Iterable[str] = ()) -> None:
+    """What the managed service sets (``extra``: name -> value) and copies from the starting environment (``pass_through``)."""
+    global service_env_extra, service_env_pass
+    service_env_extra = dict(extra or {})
+    service_env_pass = tuple(pass_through)
+
+
+def set_health_pair_wording(paired: bool) -> None:
+    global health_pair_wording
+    health_pair_wording = bool(paired)

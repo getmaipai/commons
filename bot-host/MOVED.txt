@@ -1,143 +1,67 @@
-maipai_body.dashboard.telemetry -> maipai_bot_host.dashboard.telemetry
-maipai_body.expression.gaze -> maipai_bot_host.expression.gaze
-maipai_body.expression.idle -> maipai_bot_host.expression.idle
-maipai_body.expression.primitives -> maipai_bot_host.expression.primitives
-maipai_body.expression.renderers -> maipai_bot_host.expression.renderers
-maipai_body.expression.scripted_source -> maipai_bot_host.expression.scripted_source
-maipai_body.expression.suppression -> maipai_bot_host.expression.suppression
-maipai_body.indicator -> maipai_bot_host.indicator
-maipai_body.indicator.director -> maipai_bot_host.indicator.director
-maipai_body.indicator.live -> maipai_bot_host.indicator.live
-maipai_body.indicator.looks -> maipai_bot_host.indicator.looks
-maipai_body.indicator.settings -> maipai_bot_host.indicator.settings
-maipai_body.initiative -> maipai_bot_host.initiative
-maipai_body.initiative.alarm -> maipai_bot_host.initiative.alarm
-maipai_body.initiative.offer -> maipai_bot_host.initiative.offer
-maipai_body.link -> maipai_bot_host.link
-maipai_body.link.address_walk -> maipai_bot_host.link.address_walk
-maipai_body.link.assets -> maipai_bot_host.link.assets
-maipai_body.link.channel -> maipai_bot_host.link.channel
-maipai_body.link.client -> maipai_bot_host.link.client
-maipai_body.link.commands -> maipai_bot_host.link.commands
-maipai_body.link.discovery -> maipai_bot_host.link.discovery
-maipai_body.link.hello -> maipai_bot_host.link.hello
-maipai_body.link.lifecycle -> maipai_bot_host.link.lifecycle
-maipai_body.link.offline -> maipai_bot_host.link.offline
-maipai_body.link.prints -> maipai_bot_host.link.prints
-maipai_body.link.replay -> maipai_bot_host.link.replay
-maipai_body.link.roster -> maipai_bot_host.link.roster
-maipai_body.link.rung0 -> maipai_bot_host.link.rung0
-maipai_body.link.state -> maipai_bot_host.link.state
-maipai_body.link.state_machine -> maipai_bot_host.link.state_machine
-maipai_body.link.status -> maipai_bot_host.link.status
-maipai_body.link.store -> maipai_bot_host.link.store
-maipai_body.link.supervisor -> maipai_bot_host.link.supervisor
-maipai_body.link.timesync -> maipai_bot_host.link.timesync
-maipai_body.presence -> maipai_bot_host.presence
-maipai_body.presence.arbitration -> maipai_bot_host.presence.arbitration
-maipai_body.presence.attention -> maipai_bot_host.presence.attention
-maipai_body.presence.carry_reaction -> maipai_bot_host.presence.carry_reaction
-maipai_body.presence.doa -> maipai_bot_host.presence.doa
-maipai_body.presence.entries -> maipai_bot_host.presence.entries
-maipai_body.presence.funnel -> maipai_bot_host.presence.funnel
-maipai_body.presence.knock -> maipai_bot_host.presence.knock
-maipai_body.presence.motion_state -> maipai_bot_host.presence.motion_state
-maipai_body.presence.motor_health -> maipai_bot_host.presence.motor_health
-maipai_body.presence.motor_types -> maipai_bot_host.presence.motor_types
-maipai_body.presence.observations -> maipai_bot_host.presence.observations
-maipai_body.presence.power -> maipai_bot_host.presence.power
-maipai_body.presence.safety -> maipai_bot_host.presence.safety
-maipai_body.presence.sleep_auto -> maipai_bot_host.presence.sleep_auto
-maipai_body.presence.touch -> maipai_bot_host.presence.touch
-maipai_body.robot -> maipai_bot_host.robot
-maipai_body.robot.api -> maipai_bot_host.robot.api
-maipai_body.robot.core -> maipai_bot_host.robot.core
-maipai_body.robot.models -> maipai_bot_host.robot.models
-maipai_body.selftest.__main__ -> maipai_bot_host.selftest.__main__
-maipai_body.selftest.client -> maipai_bot_host.selftest.client
-maipai_body.selftest.core -> maipai_bot_host.selftest.core
-maipai_body.service_threads -> maipai_bot_host.service_threads
-maipai_body.speaker_fusion -> maipai_bot_host.speaker_fusion
-maipai_body.tailnet_address -> maipai_bot_host.tailnet_address
-maipai_body.tailnet_devices -> maipai_bot_host.tailnet_devices
-maipai_body.vision -> maipai_bot_host.vision
-maipai_body.vision.align -> maipai_bot_host.vision.align
-maipai_body.vision.capture -> maipai_bot_host.vision.capture
-maipai_body.vision.embed -> maipai_bot_host.vision.embed
-maipai_body.vision.gallery -> maipai_bot_host.vision.gallery
-maipai_body.vision.landmarks -> maipai_bot_host.vision.landmarks
-maipai_body.vision.live_view -> maipai_bot_host.vision.live_view
-maipai_body.vision.models -> maipai_bot_host.vision.models
-maipai_body.vision.recognize -> maipai_bot_host.vision.recognize
-maipai_body.vision.watch -> maipai_bot_host.vision.watch
-(new, light, shared) maipai_bot_host.expression  # the bot keeps its own maipai_body.expression/__init__.py
-(new, light, shared) maipai_bot_host.selftest  # the bot keeps its own maipai_body.selftest/__init__.py
-(new, light, shared) maipai_bot_host.dashboard  # the bot keeps its own maipai_body.dashboard/__init__.py
+maipai_body.brain_page -> maipai_bot_host.brain_page
+maipai_body.health -> maipai_bot_host.health
+maipai_body.host_release -> maipai_bot_host.host_release
+maipai_body.host_update -> maipai_bot_host.host_update
+maipai_body.logging_setup -> maipai_bot_host.logging_setup
+maipai_body.measure.budget -> maipai_bot_host.measure.budget
+maipai_body.measure.stats -> maipai_bot_host.measure.stats
+maipai_body.presence.thermal -> maipai_bot_host.presence.thermal
+maipai_body.qr -> maipai_bot_host.qr
+maipai_body.run_loop -> maipai_bot_host.run_loop
+maipai_body.service_cmd -> maipai_bot_host.service_cmd
+maipai_body.service_handover -> maipai_bot_host.service_handover
+maipai_body.voice_picker -> maipai_bot_host.voice_picker
+(new, light, shared) maipai_bot_host.measure  # the bot keeps its own maipai_body.measure/__init__.py
 
 SEAMS:
-seams.packaged_robot_assets: Path | None, set with seams.set_packaged_robot_assets(path: Path | None). Each bot whose wheel carries its own robot-assets.json (the old maipai_body/robot-assets.json) must call seams.set_packaged_robot_assets(<that file>) in its package __init__, before anything imports maipai_bot_host.link.assets or maipai_bot_host.vision.models. The shared spec directory (spec_pin) still wins when it has assets/robot-assets.json.
-identity (existing, now also read by link.lifecycle): LinkLifecycle(label=None) now defaults to the bot's display name (identity.current().display_name, "robot" with no identity). It used to default to "Reachy Mini". Reachy must set BotIdentity.product_name="Reachy Mini"; StackChan passes label or keeps its own.
-spec_pin.configure (existing): link.assets and vision.models read spec_root() at import, so a bot must configure spec_pin (or set MAIPAI_SPEC_DIR) before importing them, as before.
+BotIdentity (all new fields optional; an empty value takes the default shown, filled in when the identity is built, so identity.current().<field> is always the final text):
+  repo: str = ""                  GitHub "owner/name" releases come from. Empty: the update command refuses in plain words.
+  service_label: str = ""         launchd label. Default "com.maipai.<command>". MAIPAI_SERVICE_LABEL still overrides it (tests).
+  service_unit: str = ""          systemd user unit. Default "<command>.service".
+  service_task: str = ""          Windows task name and the service description ("<task> host"). Default "MaiPai <display_name>".
+  dist_name: str = ""             installed distribution name for version lookups. Default "maipai-<command>".
+  package: str = "maipai_body"    the bot's importable package: `python -m <package>.cli ...` and the import check after an update.
+  Exact values each bot declares:
+    StackChan: repo="getmaipai/stackchan", dist_name="maipai-bot". (label "com.maipai.stackchan", unit "stackchan.service" and task "MaiPai StackChan" come out of the defaults with command="stackchan", product_name="StackChan"; package stays "maipai_body".)
+    Reachy Mini: repo="getmaipai/reachy-mini", service_task="MaiPai Reachy Mini". (label "com.maipai.reachy-mini", unit "reachy-mini.service" and dist_name "maipai-reachy-mini" come out of the defaults with command="reachy-mini"; its product_name is "Reachy", so the task must be declared; package stays "maipai_body".)
+seams.data_dir_fn: Callable[[], Path] | None, set with seams.set_data_dir(fn). The data folder of service, update and handover files and of the service log. None means MAIPAI_BOT_DATA_DIR, else ~/.local/share/maipai-bot.
+  StackChan: seams.set_data_dir(lambda: Path(os.environ.get("MAIPAI_BOT_DATA_DIR") or Path.home() / ".local/share/maipai-bot")) (or leave it None, which gives the same folder).
+  Reachy Mini: seams.set_data_dir(<its paths.data_dir>), imported late inside the lambda.
+seams.sensor_settle_s: float = 30.0, set with seams.set_sensor_settle_s(seconds). Seconds light and camera readings are ignored after a set down (run_loop.note_set_down reads it on each call).
+  StackChan: seams.set_sensor_settle_s(<maipai_body.bodies.stackchan.orientation.SENSOR_SETTLE_S>). Reachy Mini: leave the default 30.0.
+seams.service_env_extra: dict[str, str] = {} and seams.service_env_pass: tuple[str, ...] = (), set together with seams.set_service_env(extra, pass_through). extra: fixed variables the managed service always sets (also written into the Windows task file after MAIPAI_LOG_FILE). pass_through: variables copied from the starting environment when set; HOME, MAIPAI_BODY and identity.settings_port_env are always copied.
+  StackChan: seams.set_service_env({"MAIPAI_HUB_HOST": "1"}, ["MAIPAI_XIAOZHI_PORT", "MAIPAI_STACKCHAN_AVATAR_PORT", "MAIPAI_STACKCHAN_SETTINGS_PORT", "MAIPAI_VISION_PORT"]).
+  Reachy Mini: nothing (both empty).
+seams.health_pair_wording: bool = False, set with seams.set_health_pair_wording(paired). True: an empty robot list in the health text and page says "No robot is paired yet. Run `<command> pair`, or open the settings page." / "No robot is paired yet."; False: "No robot is connected yet. Check that it is on, or open the settings page." / "No robot is connected yet."
+  StackChan: seams.set_health_pair_wording(True). Reachy Mini: default False.
+services (existing, maipai_bot_host.services): host_update.configured_host_key() calls services.get("load_config")().update.host_key. Both bots already register "load_config"; a bot without it gets a plain error.
+health.build_health(..., away=None): the per-robot "away_message" key and the "lost the host for N minutes" line exist only when away is not None. StackChan passes a dict always (`getattr(behavior, "away_notices", None) or {}`); Reachy Mini passes nothing, so its document and text are unchanged.
+logging_setup.configure_logging(hosted: bool | None = None, *, root=None): hosted None reads MAIPAI_HUB_HOST=1. A hosted host raises "maipai_bot_host", the identity's package and "maipai_packages" to INFO. Reachy Mini's configure_logging(True/False) calls keep working (the argument is the same first positional one, formerly named verbose). The "no robot is connected" filter accepts "No robot is connected" and "No <display_name> is connected" (logging_setup.no_robot_texts()).
+run_loop.ConversationLoop(expression_engine: Any, face_detector: FaceDetectorLike | None): the bot's ExpressionEngine and FiveLandmarkDetector are passed in as before; the shared module only types them loosely (vision.recognize.FaceDetectorLike) and imports no bot module.
+Module names kept readable: service_cmd.LABEL, UNIT, TASK and host_release.REPO, RELEASE_BASE still work (computed from the identity on each read); the code uses service_cmd.label(), unit(), task() and host_release.repo(), release_base().
 
-NOTES (code changes beyond the import rewrite; no behavior change):
-vision.recognize: the detector argument is the Protocol maipai_bot_host.vision.recognize.FaceDetectorLike (a detect(frame_bgr) -> list[FiveLandmarks] method). It no longer imports vision.detect. FiveLandmarks now comes from maipai_bot_host.vision.landmarks; a bot's FiveLandmarkDetector still returns it.
-vision.embed: onnxruntime is imported when SFaceEmbedder is built, not at import (bot-host does not depend on onnxruntime; the bot does).
-link/__init__: exports (HubAddress, HubLinkClient, HubPairing, PairingResult, PairingStore, discover_hub) load on first use through __getattr__; names and behavior are the same.
-selftest.__main__: main(argv, *, stdout, runner, prog="python -m maipai_bot_host.selftest"). A bot keeps a two-line maipai_body/selftest/__main__.py: `from maipai_bot_host.selftest.__main__ import main` and `raise SystemExit(main(prog="python -m maipai_body.selftest"))` under `if __name__ == "__main__"`.
-Logger names are now maipai_bot_host.<package>.<module> (they were maipai_body.<package>.<module>).
-Comments and docstrings that named a bot were reworded. Where the two bots differed by one line (link.roster, link.assets, link.commands, robot.api, vision.landmarks, selftest.client, presence.sleep_auto) the Reachy copy was taken.
-After the move, each bot deletes the moved files, rewrites imports of the names above to maipai_bot_host.*, and keeps selftest/__init__.py, dashboard/__init__.py, dashboard/__main__.py, dashboard/server.py and expression/__init__.py.
+NOTES (code changes beyond the import rewrite; each message is what the bot printed before, with the command written from the identity):
+Every `stackchan ...` / `reachy-mini ...` in a message is identity.current().command; the user agent is "<command>-host-update"; health reads its port variable, default port and route from settings_port_env, settings_port_default and api_prefix; the log file is <data dir>/logs/<command>.log; the update key reader, the installed-version lookup (dist_name) and the import check (package) come from the identity.
+Logger names are now maipai_bot_host.run_loop and maipai_bot_host.presence.thermal (they were maipai_body.*).
+measure.stats moved with measure.budget (budget imports it; the two bots' copies were identical). budget.psutil_lister imports psutil when called; bot-host does not depend on it (the bot does).
+New dependency: segno (qr.py). psutil is a dev dependency only (one test).
+Where the two bots differed by one line the StackChan copy was taken (qr, voice_picker, brain_page: docstrings only).
 
 LEFT:
-vision.detect: imports the reachy_mini SDK (FaceDetector) at import. Stays in the bots; recognize now takes a Protocol.
-vision.yunet: 8 diff lines (the bot name in log text); not near-identical.
-vision.look_fast, vision.jpeg, link.checkin, robot.display, selftest.stackchan, selftest.stackchan_wiring, presence.night, presence.auto_dance, expression.rest: exist in one bot only.
-presence.thermal: imports measure.budget (THERMAL_PATH, parse_thermal_millidegrees, parse_throttled); measure is not a candidate. Move measure.budget first, then this.
-expression.engine: 34 diff lines of StackChan-only branches (profile id "stackchan", expression_device, render_turn_state, the asleep rule) and imports of bodies.stackchan.renderer and expression.reachy_mini_renderer. Needs an engine seam (per-profile render hooks) in a later slice.
-expression.reachy_mini_renderer, expression.envelope (REACHY_MINI_EXPRESSION_ENVELOPE), expression.motion_worker (imports that envelope), expression.__init__ (registers the renderers, imports bodies.stackchan.renderer): name a body in module, constant and profile id. Move after a neutral rename.
-dashboard.__init__ (imports dashboard.server), dashboard.__main__ (12 diff lines, imports bodies), dashboard.server (198 diff lines): stay.
-selftest.__init__: 3 diff lines and imports selftest.stackchan; stays.
-logging_setup: 18 diff lines; not near-identical.
-Tests left in the bots: every test that imports a bot body, app, run_loop, measure, moves, expression.engine, expression.reachy_mini_renderer or presence.thermal; test_touch_wiring, test_watch_run_loop and test_sleep_wiring (need tests/test_run_loop._make_loop); and test_the_loop_refuses_the_camera_while_held_or_in_an_alarm from test_live_view.py (needs run_loop; the rest of that file moved, so the bots keep just that one test).
+measure (everything except stats and budget: bench, battery, stamps, report, stand_in_hub, loop_bench, ...): not asked in this slice; they name the daemon and the unit's own processes. measure/__init__ stays in each bot, a light shared one now exists.
+service_cmd on Windows: written, not tested on a Windows machine (as before).
+dashboard server, cli.py, app.py, expression engine: unchanged, still in the bots.
+Each bot still passes its own ExpressionEngine and FiveLandmarkDetector to ConversationLoop.
 
-TESTS (moved to bot-host/tests, identical to the bot copies except maipai_body -> maipai_bot_host, selftest/vision import fixes and the removed live_view test; the bots delete these files):
-test_alarm.py
-test_doa.py
-test_expression_suppression.py
-test_gaze.py
-test_idle.py
-test_indicator_settings.py
-test_link_address_walk.py
-test_link_changed_address_identity.py
-test_link_client.py
-test_link_client_https.py
-test_link_client_refresh_address.py
-test_link_discovery.py
-test_link_ladder_status.py
-test_link_lifecycle.py
-test_link_lifecycle_ladder.py
-test_link_replay_gate.py
-test_link_state_machine.py
-test_link_store.py
-test_link_supervisor.py
-test_live_view.py
-test_offer.py
-test_presence_arbitration.py
-test_presence_entries.py
-test_presence_funnel.py
-test_presence_safety.py
-test_prints.py
-test_selftest_cli.py
-test_service_threads.py
-test_speaker_fusion.py
-test_state_reporter.py
-test_supervisor.py
-test_timesync.py
-test_touch_detector.py
-test_vision_align.py
-test_vision_embed.py
-test_vision_gallery.py
-test_vision_recognize.py
-test_watch_levels.py
-ladder_fakes.py (helper)
-tests/__init__.py (new; the moved tests import `from tests.ladder_fakes` and `from tests.test_link_client` as they do in the bots)
+TESTS (moved to bot-host/tests with identity fixtures: conftest `bot` runs a test once as StackChan and once as Reachy Mini; the exact per-bot text is in test_host_services_bots.py):
+test_measure_budget.py: the bots delete theirs (sc_ and rm_ copies were identical).
+test_thermal.py: the bots delete theirs (identical).
+test_logging_no_robot.py: the bots delete theirs.
+test_host_update.py: the bots delete theirs.
+test_host_update_channel.py: the bots delete theirs, except these four, which stay (they need the bot's config, example file or cli): test_update_host_key_is_one_setting_in_the_one_update_section, test_the_example_config_documents_host_key, test_the_cli_passes_from_and_check_to_the_service_update, test_the_cli_passes_allow_older_to_the_service_update. The key is now signed in pure Python, so the StackChan copy's openssl_cli import is not needed.
+test_service_and_health.py: the bots delete theirs, except test_the_settings_routes_serve_the_health_document_to_this_computer_only (both) and test_a_units_away_notice_shows_on_the_health_page_in_plain_words (StackChan only; they need the bot's backend and app).
+test_service_handover.py: the bots delete theirs, except test_the_button_route_needs_the_host_computer_a_confirm_and_a_service_that_is_not_installed (needs the bot's settings backend).
+test_qr.py: the bots delete the svg and route-body tests; they keep the backend route, real server and dashboard helper tests (those using settings_sim, settings_ui and SettingsServer).
+test_voice_picker.py: the bots delete the list-row, test-sentence and kokoro/kitten tests and the translation test of the picker's messages; they keep the bridge tests (reaction_state, voice_sample_wav), the route tests, the page tests, the page-sentence translation test and the docs test.
+test_host_services_bots.py (new, shared): identity defaults and the exact StackChan and Reachy Mini names, messages, user agent, port, health text, windows file, seam setters, the settle seam, and the rule that the moved files name no bot and import no maipai_body.
+Stay in the bots (they need a body, the expression engine, fake clients or tests.test_run_loop._make_loop): every run_loop test (test_run_loop, test_run_loop_live, test_run_loop_settle, test_bargein_run_loop, test_link_ladder_run_loop, test_link_loss_run_loop, test_offer_run_loop, test_watch_run_loop, test_motor_run_loop), test_motor_health, test_plain_health (scans the bot's source and degraded_banner), test_speech_health_push, test_games_budget_revisions (StackChan firmware patches). A bot that patched run_loop.SENSOR_SETTLE_S patches seams.sensor_settle_s instead.

@@ -29,6 +29,14 @@ When the bot's `StockBrain.uses_cloud_service` is true, choosing Stock needs a r
 - Changing the notice text means raising `brain_kinds.NOTICE_VERSION`; everyone is asked again.
 - With the flag false nothing is asked and no `[stock]` table is written.
 
+## Host services
+
+`service_cmd`, `service_handover`, `host_update`, `host_release`, `health`, `logging_setup`, `qr`, `voice_picker`, `brain_page` and `run_loop` serve every bot. They name no bot; they read the identity and a few seams:
+- `BotIdentity` gains optional `repo` (GitHub owner/name for releases), `service_label`, `service_unit`, `service_task`, `dist_name` and `package`. Empty values take defaults from `command` and `display_name`.
+- `seams.set_data_dir(fn)` gives the data folder. `seams.set_service_env(extra, pass_through)` adds fixed and handed-over service variables. `seams.set_health_pair_wording(bool)` picks "paired" or "connected" for an empty robot list. `seams.sensor_settle_s` is the set-down settle time of the run loop.
+- A bot registers `services.configure({"load_config": ...})`; the update command reads `update.host_key` from it.
+- `MOVED.txt` lists the exact values each bot declares.
+
 ## Pin a tag
 
 In a bot repo's `pyproject.toml`:

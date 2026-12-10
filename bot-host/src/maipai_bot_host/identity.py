@@ -49,6 +49,25 @@ class BotIdentity:
     # The maker's own software as the robot ships, offered as the brain kind ``stock`` next to Home, Own and Local Mini.
     # None means this bot has no stock kind and the kind is not listed.
     stock_brain: StockBrain | None = None
+    # The host services (release check, update, managed service, health). Each is optional; an empty value takes the derived default
+    # filled in below, so ``identity.current().service_label`` is always the final text.
+    repo: str = ""  # the GitHub "owner/name" releases are fetched from; empty means this bot has no release channel
+    service_label: str = ""  # the macOS launchd label; default "com.maipai.<command>"
+    service_unit: str = ""  # the Linux systemd user unit; default "<command>.service"
+    service_task: str = ""  # the Windows task name and the service description ("<task> host"); default "MaiPai <display name>"
+    dist_name: str = ""  # the installed distribution name, for version lookups; default "maipai-<command>"
+    package: str = "maipai_body"  # the bot's importable Python package: `python -m <package>.cli`, and the install check of an update
+
+    def __post_init__(self) -> None:
+        # frozen dataclass: fill the derived defaults once, at construction
+        if not self.service_label:
+            object.__setattr__(self, "service_label", f"com.maipai.{self.command}")
+        if not self.service_unit:
+            object.__setattr__(self, "service_unit", f"{self.command}.service")
+        if not self.service_task:
+            object.__setattr__(self, "service_task", f"MaiPai {self.display_name}")
+        if not self.dist_name:
+            object.__setattr__(self, "dist_name", f"maipai-{self.command}")
 
     @property
     def display_name(self) -> str:
