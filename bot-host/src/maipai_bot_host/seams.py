@@ -16,6 +16,7 @@ spec_resolver: Callable[[], Path] | None = None  # the shared spec directory
 command_phrases_source: Callable[[], Iterable[str]] | None = None  # the first phrase of each fixed command
 setting_keys_source: Callable[[], Any] | None = None  # the bot's setting-key module
 repo_root: Path | None = None  # the bot's repository folder (audio captures are refused inside it)
+packaged_robot_assets: Path | None = None  # the robot-assets.json a bot's wheel carries; used when the shared spec directory has none
 footer_css: str = ""  # the bot's page footer style (for example its legal notice), added to every wrapped dashboard page
 footer_html_fn: Callable[[], str] | None = None  # returns the bot's page footer markup; None means no footer
 
@@ -47,6 +48,12 @@ def set_setting_keys(source: Callable[[], Any] | None) -> None:
 def set_repo_root(path: Path | None) -> None:
     global repo_root
     repo_root = Path(path).resolve() if path is not None else None
+
+
+def set_packaged_robot_assets(path: Path | None) -> None:
+    """The asset pin file a bot's wheel carries. ``link.assets`` reads it at import, so set it before that module is imported."""
+    global packaged_robot_assets
+    packaged_robot_assets = Path(path) if path is not None else None
 
 
 def set_footer(css: str, html_fn: Callable[[], str]) -> None:

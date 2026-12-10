@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 class StockBrain:
     """The bot maker's own software as the robot ships: the one brain kind a body declares once, on its identity."""
 
-    label: str  # the kind's name on the Brain page, for example "Cloud"
+    label: str  # the kind's name on the Brain page
     description: str  # one plain sentence under the label
     uses_cloud_service: bool  # true: conversations leave the home (shows the notice, counts as an outside-address path)
     needs_account: bool = False  # true: the card adds the account line

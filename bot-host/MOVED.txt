@@ -1,0 +1,143 @@
+maipai_body.dashboard.telemetry -> maipai_bot_host.dashboard.telemetry
+maipai_body.expression.gaze -> maipai_bot_host.expression.gaze
+maipai_body.expression.idle -> maipai_bot_host.expression.idle
+maipai_body.expression.primitives -> maipai_bot_host.expression.primitives
+maipai_body.expression.renderers -> maipai_bot_host.expression.renderers
+maipai_body.expression.scripted_source -> maipai_bot_host.expression.scripted_source
+maipai_body.expression.suppression -> maipai_bot_host.expression.suppression
+maipai_body.indicator -> maipai_bot_host.indicator
+maipai_body.indicator.director -> maipai_bot_host.indicator.director
+maipai_body.indicator.live -> maipai_bot_host.indicator.live
+maipai_body.indicator.looks -> maipai_bot_host.indicator.looks
+maipai_body.indicator.settings -> maipai_bot_host.indicator.settings
+maipai_body.initiative -> maipai_bot_host.initiative
+maipai_body.initiative.alarm -> maipai_bot_host.initiative.alarm
+maipai_body.initiative.offer -> maipai_bot_host.initiative.offer
+maipai_body.link -> maipai_bot_host.link
+maipai_body.link.address_walk -> maipai_bot_host.link.address_walk
+maipai_body.link.assets -> maipai_bot_host.link.assets
+maipai_body.link.channel -> maipai_bot_host.link.channel
+maipai_body.link.client -> maipai_bot_host.link.client
+maipai_body.link.commands -> maipai_bot_host.link.commands
+maipai_body.link.discovery -> maipai_bot_host.link.discovery
+maipai_body.link.hello -> maipai_bot_host.link.hello
+maipai_body.link.lifecycle -> maipai_bot_host.link.lifecycle
+maipai_body.link.offline -> maipai_bot_host.link.offline
+maipai_body.link.prints -> maipai_bot_host.link.prints
+maipai_body.link.replay -> maipai_bot_host.link.replay
+maipai_body.link.roster -> maipai_bot_host.link.roster
+maipai_body.link.rung0 -> maipai_bot_host.link.rung0
+maipai_body.link.state -> maipai_bot_host.link.state
+maipai_body.link.state_machine -> maipai_bot_host.link.state_machine
+maipai_body.link.status -> maipai_bot_host.link.status
+maipai_body.link.store -> maipai_bot_host.link.store
+maipai_body.link.supervisor -> maipai_bot_host.link.supervisor
+maipai_body.link.timesync -> maipai_bot_host.link.timesync
+maipai_body.presence -> maipai_bot_host.presence
+maipai_body.presence.arbitration -> maipai_bot_host.presence.arbitration
+maipai_body.presence.attention -> maipai_bot_host.presence.attention
+maipai_body.presence.carry_reaction -> maipai_bot_host.presence.carry_reaction
+maipai_body.presence.doa -> maipai_bot_host.presence.doa
+maipai_body.presence.entries -> maipai_bot_host.presence.entries
+maipai_body.presence.funnel -> maipai_bot_host.presence.funnel
+maipai_body.presence.knock -> maipai_bot_host.presence.knock
+maipai_body.presence.motion_state -> maipai_bot_host.presence.motion_state
+maipai_body.presence.motor_health -> maipai_bot_host.presence.motor_health
+maipai_body.presence.motor_types -> maipai_bot_host.presence.motor_types
+maipai_body.presence.observations -> maipai_bot_host.presence.observations
+maipai_body.presence.power -> maipai_bot_host.presence.power
+maipai_body.presence.safety -> maipai_bot_host.presence.safety
+maipai_body.presence.sleep_auto -> maipai_bot_host.presence.sleep_auto
+maipai_body.presence.touch -> maipai_bot_host.presence.touch
+maipai_body.robot -> maipai_bot_host.robot
+maipai_body.robot.api -> maipai_bot_host.robot.api
+maipai_body.robot.core -> maipai_bot_host.robot.core
+maipai_body.robot.models -> maipai_bot_host.robot.models
+maipai_body.selftest.__main__ -> maipai_bot_host.selftest.__main__
+maipai_body.selftest.client -> maipai_bot_host.selftest.client
+maipai_body.selftest.core -> maipai_bot_host.selftest.core
+maipai_body.service_threads -> maipai_bot_host.service_threads
+maipai_body.speaker_fusion -> maipai_bot_host.speaker_fusion
+maipai_body.tailnet_address -> maipai_bot_host.tailnet_address
+maipai_body.tailnet_devices -> maipai_bot_host.tailnet_devices
+maipai_body.vision -> maipai_bot_host.vision
+maipai_body.vision.align -> maipai_bot_host.vision.align
+maipai_body.vision.capture -> maipai_bot_host.vision.capture
+maipai_body.vision.embed -> maipai_bot_host.vision.embed
+maipai_body.vision.gallery -> maipai_bot_host.vision.gallery
+maipai_body.vision.landmarks -> maipai_bot_host.vision.landmarks
+maipai_body.vision.live_view -> maipai_bot_host.vision.live_view
+maipai_body.vision.models -> maipai_bot_host.vision.models
+maipai_body.vision.recognize -> maipai_bot_host.vision.recognize
+maipai_body.vision.watch -> maipai_bot_host.vision.watch
+(new, light, shared) maipai_bot_host.expression  # the bot keeps its own maipai_body.expression/__init__.py
+(new, light, shared) maipai_bot_host.selftest  # the bot keeps its own maipai_body.selftest/__init__.py
+(new, light, shared) maipai_bot_host.dashboard  # the bot keeps its own maipai_body.dashboard/__init__.py
+
+SEAMS:
+seams.packaged_robot_assets: Path | None, set with seams.set_packaged_robot_assets(path: Path | None). Each bot whose wheel carries its own robot-assets.json (the old maipai_body/robot-assets.json) must call seams.set_packaged_robot_assets(<that file>) in its package __init__, before anything imports maipai_bot_host.link.assets or maipai_bot_host.vision.models. The shared spec directory (spec_pin) still wins when it has assets/robot-assets.json.
+identity (existing, now also read by link.lifecycle): LinkLifecycle(label=None) now defaults to the bot's display name (identity.current().display_name, "robot" with no identity). It used to default to "Reachy Mini". Reachy must set BotIdentity.product_name="Reachy Mini"; StackChan passes label or keeps its own.
+spec_pin.configure (existing): link.assets and vision.models read spec_root() at import, so a bot must configure spec_pin (or set MAIPAI_SPEC_DIR) before importing them, as before.
+
+NOTES (code changes beyond the import rewrite; no behavior change):
+vision.recognize: the detector argument is the Protocol maipai_bot_host.vision.recognize.FaceDetectorLike (a detect(frame_bgr) -> list[FiveLandmarks] method). It no longer imports vision.detect. FiveLandmarks now comes from maipai_bot_host.vision.landmarks; a bot's FiveLandmarkDetector still returns it.
+vision.embed: onnxruntime is imported when SFaceEmbedder is built, not at import (bot-host does not depend on onnxruntime; the bot does).
+link/__init__: exports (HubAddress, HubLinkClient, HubPairing, PairingResult, PairingStore, discover_hub) load on first use through __getattr__; names and behavior are the same.
+selftest.__main__: main(argv, *, stdout, runner, prog="python -m maipai_bot_host.selftest"). A bot keeps a two-line maipai_body/selftest/__main__.py: `from maipai_bot_host.selftest.__main__ import main` and `raise SystemExit(main(prog="python -m maipai_body.selftest"))` under `if __name__ == "__main__"`.
+Logger names are now maipai_bot_host.<package>.<module> (they were maipai_body.<package>.<module>).
+Comments and docstrings that named a bot were reworded. Where the two bots differed by one line (link.roster, link.assets, link.commands, robot.api, vision.landmarks, selftest.client, presence.sleep_auto) the Reachy copy was taken.
+After the move, each bot deletes the moved files, rewrites imports of the names above to maipai_bot_host.*, and keeps selftest/__init__.py, dashboard/__init__.py, dashboard/__main__.py, dashboard/server.py and expression/__init__.py.
+
+LEFT:
+vision.detect: imports the reachy_mini SDK (FaceDetector) at import. Stays in the bots; recognize now takes a Protocol.
+vision.yunet: 8 diff lines (the bot name in log text); not near-identical.
+vision.look_fast, vision.jpeg, link.checkin, robot.display, selftest.stackchan, selftest.stackchan_wiring, presence.night, presence.auto_dance, expression.rest: exist in one bot only.
+presence.thermal: imports measure.budget (THERMAL_PATH, parse_thermal_millidegrees, parse_throttled); measure is not a candidate. Move measure.budget first, then this.
+expression.engine: 34 diff lines of StackChan-only branches (profile id "stackchan", expression_device, render_turn_state, the asleep rule) and imports of bodies.stackchan.renderer and expression.reachy_mini_renderer. Needs an engine seam (per-profile render hooks) in a later slice.
+expression.reachy_mini_renderer, expression.envelope (REACHY_MINI_EXPRESSION_ENVELOPE), expression.motion_worker (imports that envelope), expression.__init__ (registers the renderers, imports bodies.stackchan.renderer): name a body in module, constant and profile id. Move after a neutral rename.
+dashboard.__init__ (imports dashboard.server), dashboard.__main__ (12 diff lines, imports bodies), dashboard.server (198 diff lines): stay.
+selftest.__init__: 3 diff lines and imports selftest.stackchan; stays.
+logging_setup: 18 diff lines; not near-identical.
+Tests left in the bots: every test that imports a bot body, app, run_loop, measure, moves, expression.engine, expression.reachy_mini_renderer or presence.thermal; test_touch_wiring, test_watch_run_loop and test_sleep_wiring (need tests/test_run_loop._make_loop); and test_the_loop_refuses_the_camera_while_held_or_in_an_alarm from test_live_view.py (needs run_loop; the rest of that file moved, so the bots keep just that one test).
+
+TESTS (moved to bot-host/tests, identical to the bot copies except maipai_body -> maipai_bot_host, selftest/vision import fixes and the removed live_view test; the bots delete these files):
+test_alarm.py
+test_doa.py
+test_expression_suppression.py
+test_gaze.py
+test_idle.py
+test_indicator_settings.py
+test_link_address_walk.py
+test_link_changed_address_identity.py
+test_link_client.py
+test_link_client_https.py
+test_link_client_refresh_address.py
+test_link_discovery.py
+test_link_ladder_status.py
+test_link_lifecycle.py
+test_link_lifecycle_ladder.py
+test_link_replay_gate.py
+test_link_state_machine.py
+test_link_store.py
+test_link_supervisor.py
+test_live_view.py
+test_offer.py
+test_presence_arbitration.py
+test_presence_entries.py
+test_presence_funnel.py
+test_presence_safety.py
+test_prints.py
+test_selftest_cli.py
+test_service_threads.py
+test_speaker_fusion.py
+test_state_reporter.py
+test_supervisor.py
+test_timesync.py
+test_touch_detector.py
+test_vision_align.py
+test_vision_embed.py
+test_vision_gallery.py
+test_vision_recognize.py
+test_watch_levels.py
+ladder_fakes.py (helper)
+tests/__init__.py (new; the moved tests import `from tests.ladder_fakes` and `from tests.test_link_client` as they do in the bots)
