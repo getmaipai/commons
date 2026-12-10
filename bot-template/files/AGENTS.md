@@ -13,6 +13,14 @@ Org standards (writing style, privacy, PII) apply; see `getmaipai/.github`. This
 - An optional feature that is off costs no memory and is not imported.
 - Never commit keys, tokens, real names, real addresses or LAN IPs. Examples use 192.0.2.x and example.com.
 
+## Commons first
+Every MaiPai bot follows one design, one set of standards and one machinery; each bot has its own ingredients (like one plant grown in two countries: same plant, different soil). When this bot builds a capability another bot's hardware cannot run yet (a safety check, a technique), it still goes into commons `bot-host`; each bot declares what it implements. Only body-specific code stays here: hardware, firmware, robot SDK, this bot's own wording. It covers the dashboard, code, README and docs.
+- Before writing code here, ask: does `maipai_bot_host` already have it (search the pinned package)? Is it the same for every bot? Then change commons first: worktree there, tests, `bot-host-vX.Y.Z` tag, bump the pin here. A body-specific part stays here as a seam the shared code calls.
+- Declare capabilities in `BotIdentity(capabilities=frozenset({...}))`; shared code asks `capabilities.supports(name)`, and a shared page hides a feature with `capabilities.when_supported(name, html)`. A new name goes into `capabilities.KNOWN` in commons first.
+- Docs: shared user and dev pages live in commons `bot-host/docs` with `@@bot@@` and `@@command@@` tokens; this repo keeps only pages true for this robot, under other names. The README keeps the shared skeleton (what it is, install, start, where things are).
+- Packages follow the shared package contract (`check_package`, registry) from `bot-host` once the pinned tag has it.
+- `scripts/boundary-check.sh` fails on a file that duplicates a shared module (`scripts/shared-modules.txt`) or page (`scripts/shared-docs.txt`). Old copies wait in `docs/design/boundary-debt.txt`; it only shrinks.
+
 ## Who does the work
 Owner routing: edits go to API workers and Codex first, then the local coder, then a Claude subscription session. A Claude agent is never the first choice for edits, test fixing or builds. A decided change of at most three files with a test that can fail is edited by the session that holds the context.
 Workers are one-shot: put the full scope, the files they own, the stop point, the tests and the done criteria in the launch brief. Workers commit by file name and never push. One worker per disjoint file set.

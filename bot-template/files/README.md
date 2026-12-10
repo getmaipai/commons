@@ -14,6 +14,7 @@ bash scripts/check.sh
 
 ## Where things are
 
+- Commons first: shared code and shared docs live in commons `bot-host`; this repo keeps only what is true for this robot's body (see `AGENTS.md`, "Commons first").
 - `AGENTS.md`: the rules for every session and worker.
 - `host/`: the host program.
 - `scripts/INDEX.md`: one line per script.

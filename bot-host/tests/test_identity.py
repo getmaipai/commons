@@ -9,3 +9,32 @@ def test_display_name_and_persona_defaults_and_overrides():
     )
     assert named.display_name == "Bot"
     assert named.persona() == "Be kind."
+
+
+def test_capabilities_declare_ask_and_hide():
+    import pytest
+
+    from maipai_bot_host import capabilities, identity
+    from maipai_bot_host.identity import BotIdentity
+
+    saved = identity._current
+    try:
+        identity._current = None
+        assert capabilities.declared() == frozenset()
+        assert capabilities.supports("camera") is False
+        identity.configure(
+            BotIdentity(command="bot", api_prefix="/api/bot", settings_port_env="BOT_PORT", capabilities=frozenset({"camera", "motion"}))
+        )
+        assert capabilities.supports("camera") and capabilities.supports("motion")
+        assert not capabilities.supports("speaker_id")
+        assert capabilities.when_supported("camera", "<b>Look</b>") == "<b>Look</b>"
+        assert capabilities.when_supported("speaker_id", "<b>Who</b>") == ""
+        assert capabilities.when_supported("speaker_id", "<b>Who</b>", "n/a") == "n/a"
+        with pytest.raises(ValueError, match="Unknown bot capability: cmaera"):
+            capabilities.supports("cmaera")
+        with pytest.raises(ValueError, match="Unknown bot capability: flying"):
+            identity.configure(
+                BotIdentity(command="bot", api_prefix="/api/bot", settings_port_env="BOT_PORT", capabilities=frozenset({"flying"}))
+            )
+    finally:
+        identity._current = saved

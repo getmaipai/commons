@@ -114,6 +114,16 @@ printf '[project]\nname = "maipai-sample"\ndependencies = [\n  "maipai-bot-host"
 check_fails "boundary-check.sh refuses an unpinned maipai-bot-host" bash "$BOT/scripts/boundary-check.sh"
 printf '[project]\nname = "maipai-sample"\ndependencies = [\n  "maipai-home>=1",\n]\n' > "$BOT/host/pyproject.toml"
 check_fails "boundary-check.sh refuses a dependency on another MaiPai package" bash "$BOT/scripts/boundary-check.sh"
+printf '[project]\nname = "maipai-sample"\ndependencies = [\n  "maipai-bot-host @ git+https://github.com/getmaipai/commons@bot-host-v0.1.0#subdirectory=bot-host",\n]\n' > "$BOT/host/pyproject.toml"
+printf 'x = 1\n' > "$BOT/host/maipai_sample/shell_style.py"
+check_fails "boundary-check.sh refuses a copy of a shared bot-host module" bash "$BOT/scripts/boundary-check.sh"
+printf 'host/maipai_sample/shell_style.py\n' > "$BOT/docs/design/boundary-debt.txt"
+check "boundary-check.sh accepts a duplicate that is on the debt list" bash -c "cd '$BOT' && bash scripts/boundary-check.sh | grep -q 'boundary: ok'"
+rm -f "$BOT/host/maipai_sample/shell_style.py" "$BOT/docs/design/boundary-debt.txt"
+mkdir -p "$BOT/docs/user"; printf '# Faq\n' > "$BOT/docs/user/faq.md"
+check_fails "boundary-check.sh refuses a copy of a shared docs page" bash "$BOT/scripts/boundary-check.sh"
+rm -f "$BOT/docs/user/faq.md"
+check "AGENTS.md carries the Commons first section" grep -qx '## Commons first' "$BOT/AGENTS.md"
 echo
 if [ "$fails" -eq 0 ]; then echo "PASS ($checks checks)"; exit 0; fi
 echo "FAIL ($fails of $checks checks failed)"; exit 1

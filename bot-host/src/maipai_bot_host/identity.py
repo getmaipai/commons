@@ -29,6 +29,9 @@ class BotIdentity:
     # The dashboard's sidebar and bottom bar: (id, label, path, icon path) items. None or empty means the shared six
     # (``shell_style.NAV``). Read on every call through ``shell_style.nav()``.
     nav: tuple[tuple[str, str, str, str], ...] | None = None
+    # The shared capabilities this bot's body implements (names in ``capabilities.KNOWN``). Shared code asks
+    # ``capabilities.supports(name)``; a bot adds a name when it gains the skill.
+    capabilities: frozenset[str] = frozenset()
 
     @property
     def display_name(self) -> str:
@@ -47,10 +50,18 @@ _current: BotIdentity | None = None
 def configure(identity: BotIdentity) -> None:
     """Set this host's identity. Safe to call again with the same value; the last call wins."""
     global _current
+    from maipai_bot_host import capabilities
+
+    capabilities.validate(identity.capabilities)
     _current = identity
     from maipai_bot_host import part_labels
 
     part_labels.register(identity.extra_parts)
+
+
+def declared_capabilities() -> frozenset[str]:
+    """The configured bot's capabilities; empty when no identity is configured."""
+    return frozenset() if _current is None else frozenset(_current.capabilities)
 
 
 def current() -> BotIdentity:

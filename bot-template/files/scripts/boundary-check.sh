@@ -3,7 +3,9 @@
 # Fails when (1) a Python file under host/ imports a MaiPai module other than @@MODULE@@ and maipai_bot_host (never Home, never another bot),
 # (2) host/pyproject.toml depends on a MaiPai package other than the pinned maipai-bot-host (and not pinned to a bot-host tag),
 # (3) a tracked file under host/@@MODULE@@ looks like Home feature logic (household, identity, other devices) and is not on the debt list.
-# The debt list (docs/design/boundary-debt.txt) holds the old modules still waiting to leave; it may only shrink. A missing list is empty.
+# (4) duplication: a tracked file under host/@@MODULE@@ whose path is a commons bot-host module (scripts/shared-modules.txt), or a docs page that is a
+# commons bot-host docs page (scripts/shared-docs.txt), is a copy of shared work and must go (use the pinned package; its pages come from bot-host/docs).
+# The debt list (docs/design/boundary-debt.txt, repo-relative paths) holds the old modules and pages still waiting to leave; it may only shrink. A missing list is empty.
 set -eu
 cd "$(dirname "$0")/.."
 DEBT=docs/design/boundary-debt.txt
@@ -38,5 +40,24 @@ while IFS= read -r f; do
   grep -qxF "$f" "$DEBT" 2>/dev/null && continue
   say "boundary: $f looks like Home feature logic and is not on the debt list. $QUESTIONS"
 done < <(git ls-files -co --exclude-standard host/@@MODULE@@ 2>/dev/null | grep -E "$PATTERN" || true)
+# (4) duplicated shared modules and docs pages
+if [ -f scripts/shared-modules.txt ]; then
+  while IFS= read -r rel; do
+    case "$rel" in ''|'#'*) continue;; esac
+    f="host/@@MODULE@@/$rel"
+    git ls-files -co --exclude-standard --error-unmatch "$f" >/dev/null 2>&1 || continue
+    grep -qxF "$f" "$DEBT" 2>/dev/null && continue
+    say "boundary: $f duplicates a commons bot-host module (maipai_bot_host/$rel). Delete it and import the shared one, or if this robot truly needs a different body, rename it and keep only the body-specific part. Commons first: see AGENTS.md. Waiting removals go on the debt list."
+  done < scripts/shared-modules.txt
+fi
+if [ -f scripts/shared-docs.txt ]; then
+  while IFS= read -r rel; do
+    case "$rel" in ''|'#'*) continue;; esac
+    f="docs/$rel"
+    git ls-files -co --exclude-standard --error-unmatch "$f" >/dev/null 2>&1 || continue
+    grep -qxF "$f" "$DEBT" 2>/dev/null && continue
+    say "boundary: $f is a copy of a shared commons page (bot-host/docs/$rel). Delete it: shared pages are published from commons with this robot's name filled in. Keep only pages true for this robot alone, under another name."
+  done < scripts/shared-docs.txt
+fi
 [ $bad -eq 0 ] && echo "boundary: ok"
 exit $bad

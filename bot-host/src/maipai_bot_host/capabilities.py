@@ -1,0 +1,53 @@
+"""What a bot can do, declared once, so shared code and pages can ask instead of guessing.
+
+Every bot follows the same design and machinery; each has its own body. A capability is a bot-neutral skill the shared host knows how
+to run (a safety check, a technique). A bot lists the ones its hardware and firmware implement in ``BotIdentity.capabilities``. Shared
+code asks ``supports(name)``; a shared page wraps a feature in ``when_supported(name, html)`` so a bot without it never shows it.
+A later bot, or a new version of an old one, switches a capability on by adding the name: no shared code changes.
+
+New capability: add its name and one plain sentence to ``KNOWN`` here (commons first), tag, then bots declare it. A name that is not
+in ``KNOWN`` is refused when the identity is configured, so a typo cannot silently hide a feature.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+
+KNOWN: dict[str, str] = {
+    "camera": "The bot has a camera and can look at its surroundings.",
+    "child_gate": "The bot applies the shared child and teen reply gate before it speaks.",
+    "motion": "The bot can move its body (head, arms, wheels) on a cue.",
+    "own_brain": "The bot can run its own small model without the Home hub.",
+    "speaker_id": "The bot can tell who is speaking from their voice.",
+    "wake_word": "The bot listens for a wake word on its own microphone.",
+}
+
+
+def validate(names: Iterable[str]) -> frozenset[str]:
+    """Return the names as a set, or raise one plain error naming every unknown one."""
+    found = frozenset(names)
+    unknown = sorted(found - KNOWN.keys())
+    if unknown:
+        raise ValueError(
+            f"Unknown bot capability: {', '.join(unknown)}. Known: {', '.join(sorted(KNOWN))}. "
+            "Fix the spelling in BotIdentity.capabilities, or add the new capability to maipai_bot_host/capabilities.py in commons first."
+        )
+    return found
+
+
+def declared() -> frozenset[str]:
+    """The capabilities the configured bot declares. No identity configured: none."""
+    from maipai_bot_host import identity
+
+    return identity.declared_capabilities()
+
+
+def supports(name: str) -> bool:
+    """True when the configured bot declares ``name``. An unknown name is a bug and raises, so a typo never reads as "not supported"."""
+    validate([name])
+    return name in declared()
+
+
+def when_supported(name: str, html: str, otherwise: str = "") -> str:
+    """``html`` when the configured bot supports ``name``, else ``otherwise`` (empty by default): how a shared page hides a feature."""
+    return html if supports(name) else otherwise
