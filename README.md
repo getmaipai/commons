@@ -1,14 +1,21 @@
-# getmaipai/commons
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/getmaipai/.github/main/brand/maipai-brand-logo-dark.png">
+    <img src="https://raw.githubusercontent.com/getmaipai/.github/main/brand/maipai-brand-logo-light.png" alt="The MaiPai logo" width="320">
+  </picture>
+</p>
 
-The org's libraries: code every MaiPai product imports, published once and
-pinned by tag rather than copied. Decided 2026-09-20 (see
-[docs/dev.md](docs/dev.md)) when the Stack was refocused as Home's engine
-layer and its reconciled kit, plus the helpers Home and the Stack had each
-grown their own copy of, needed one home instead of two.
+<h3 align="center">The shared libraries behind every MaiPai product.</h3>
 
-Public (2026-09-20): every product (`home`, `stack`, `bot`, `go`) and every
-`catalog` package pins a tag here, no credential required. The repo was named
-`shared` until 2026-09-20; the old address redirects.
+<p align="center">
+
+[Documentation](docs/dev.md) · [Releases](https://github.com/getmaipai/commons/tags) · [Sponsor](https://github.com/sponsors/getmaipai)
+
+</p>
+
+Code every MaiPai product imports, published once and pinned by tag rather than copied. Nothing here phones home, and nothing here imports a product. Decided 2026-09-20 (see [the design record](docs/dev.md)) when the Stack became Home's engine layer.
+
+Status: pre-1.0. Home and the Stack run these libraries daily; expect rough edges.
 
 ## Workspaces and their tags
 
@@ -44,11 +51,27 @@ Org standards apply and are auto-loaded from the parent directory
 
 `bash scripts/check.sh` from the repo root is the pre-commit gate: each
 workspace's own lint and tests, then the pinned `@maipai/standards` core
-(std-v0.3.0, resolved through a per-tag worktree beside this checkout).
+(std-v0.4.2, resolved through a per-tag worktree beside this checkout).
 
-License: AGPL-3.0, see [LICENSE](LICENSE). MaiPai is open-source software
-for personal, self-hosted, non-commercial use by you and your household;
-it is not affiliated with, endorsed by, or sponsored by any platform it
-can connect to; all product names and trademarks belong to their
-respective owners; you are responsible for complying with the terms and
-laws that apply to you and the services you access.
+## Documentation
+
+- [Developer docs](docs/dev.md): the pin mechanics, SHARED-PIN-01, and why there is no registry.
+- [Site kit](docs-kit/README.md): the `@maipai/docs-kit` package and its scaffold.
+- Found a bug? Open an issue on this repo.
+
+## How it was built
+
+MaiPai Commons was built with the help of AI. All code is tested and scanned before release.
+
+## Sponsor
+
+MaiPai is free and open source. Sponsorships pay for the hardware and time it takes to build and test it. [Sponsor on GitHub](https://github.com/sponsors/getmaipai).
+
+<details>
+<summary>Legal notice</summary>
+
+MaiPai is open-source software for personal, self-hosted, non-commercial use by you and your household. It is not affiliated with, endorsed by, or sponsored by any platform it can connect to. All product names and trademarks belong to their respective owners. You are responsible for complying with the terms and laws that apply to you and the services you access.
+
+</details>
+
+Code and documentation are licensed under [AGPL-3.0](LICENSE).
