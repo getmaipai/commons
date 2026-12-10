@@ -39,6 +39,7 @@ class SettingsBackendLike(Protocol):
         """None for an unknown path, else ``(status, JSON-able payload)``."""
         ...
 
+
 LOOPBACK = {"127.0.0.1", "::1"}
 FAILED = (
     "The host hit an unexpected problem with that action and nothing was changed. "
@@ -120,25 +121,22 @@ class _Handler(BaseHTTPRequestHandler):
             return False
         self._error(
             HTTPStatus.FORBIDDEN,
-            "That request named another address. Open the settings page on this host at "
-            "http://127.0.0.1.",
+            "That request named another address. Open the settings page on this host at http://127.0.0.1.",
         )
         return True
 
     def do_GET(self) -> None:  # noqa: N802
         if self._login_needed():
             return
-        self._set_cookie = (
-            self.server.auth is not None
-            and not self._local()
-            and "token=" in urlsplit(self.path).query
-        )
+        self._set_cookie = self.server.auth is not None and not self._local() and "token=" in urlsplit(self.path).query
         if not self._token_login() and self._host_refused():
             return
         parts = urlsplit(self.path)
-        lang = (parse_qs(parts.query).get("lang") or [""])[0] or self.headers.get(
-            "Accept-Language", ""
-        ).split(",")[0] or self.server.backend.language
+        lang = (
+            (parse_qs(parts.query).get("lang") or [""])[0]
+            or self.headers.get("Accept-Language", "").split(",")[0]
+            or self.server.backend.language
+        )
         try:
             routed = self.server.backend.route_get(parts.path, normalize(lang), self._admin(), parts.query)
         except Exception:
@@ -172,9 +170,7 @@ class _Handler(BaseHTTPRequestHandler):
             return
         host, origin = self.headers.get("Host", ""), self.headers.get("Origin")
         by_token = not self._local() and self._token_login()
-        if (not by_token and not local_guard.host_is_local(host)) or (
-            origin is not None and urlsplit(origin).netloc != host
-        ):
+        if (not by_token and not local_guard.host_is_local(host)) or (origin is not None and urlsplit(origin).netloc != host):
             return self._error(
                 HTTPStatus.FORBIDDEN,
                 "That request came from another page. Open the settings page on this host.",
@@ -226,7 +222,9 @@ class SettingsServer(ThreadingHTTPServer):
     ) -> None:
         if auth is None and host not in LOOPBACK:
             # A page that listens beyond this computer must ask for the settings token; refuse the combination so a later change cannot open it.
-            raise ValueError("The settings page cannot listen beyond this computer without a settings token. Pass a SettingsAuth, or bind to 127.0.0.1.")
+            raise ValueError(
+                "The settings page cannot listen beyond this computer without a settings token. Pass a SettingsAuth, or bind to 127.0.0.1."
+            )
         super().__init__((host, port), _Handler)
         self.backend = backend
         self.auth = auth  # None: loopback only, no login
@@ -252,7 +250,9 @@ def make_server(host: str = "127.0.0.1", port: int | None = None, auth: local_gu
     environment variable, then its default port."""
     factory = seams.settings_backend_factory
     if factory is None:
-        raise RuntimeError("No settings backend is set. The bot's package must call maipai_bot_host.seams.set_settings_backend_factory(...) when it is imported.")
+        raise RuntimeError(
+            "No settings backend is set. The bot's package must call maipai_bot_host.seams.set_settings_backend_factory(...) when it is imported."
+        )
     if port is None:
         import os
 

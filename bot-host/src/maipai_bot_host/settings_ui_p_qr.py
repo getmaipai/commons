@@ -34,7 +34,6 @@ function qrEl(text,label){
 """
 
 
-
 def js() -> str:
     """The helper's script, with ``__API__`` filled from the bot's identity (read on every call, nothing cached)."""
     from maipai_bot_host import identity
