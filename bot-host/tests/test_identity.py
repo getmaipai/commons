@@ -43,8 +43,19 @@ def test_capabilities_declare_ask_and_hide():
 def test_capability_registry_has_the_agreed_names():
     from maipai_bot_host import capabilities
 
-    agreed = {"camera", "canned_clips", "child_gate", "egress_guard", "health_panel", "motion", "own_brain",
-              "persistent_journal", "resource_guard", "speaker_id", "wake_word"}
+    agreed = {
+        "camera",
+        "canned_clips",
+        "child_gate",
+        "egress_guard",
+        "health_panel",
+        "motion",
+        "own_brain",
+        "persistent_journal",
+        "resource_guard",
+        "speaker_id",
+        "wake_word",
+    }
     assert set(capabilities.KNOWN) == agreed
     assert capabilities.validate(agreed) == frozenset(agreed)
     assert all(text.endswith(".") for text in capabilities.KNOWN.values())
