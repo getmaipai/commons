@@ -130,6 +130,7 @@ service_cmd.py
 service_handover.py
 service_threads.py
 services.py
+settings_backend.py
 settings_keys.py
 settings_server.py
 settings_ui/budget.py
