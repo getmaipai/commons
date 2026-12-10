@@ -122,3 +122,15 @@ def test_tier_items_is_a_full_read_only_mapping():
     items = catalog.TIER_ITEMS
     assert set(items.keys()) == set(iter(items)) and len(items) == len(list(items.values()))
     assert items.get("nope") is None and dict(items.items())["qwen3-1.7b-q4_k_m"] is catalog.MODELS["small"]
+
+
+def test_tier_items_accepts_monkeypatch_setitem_and_restores(monkeypatch):
+    import dataclasses
+
+    key = "moonshine-base-en-int8"
+    original = catalog.TIER_ITEMS[key]
+    fake = dataclasses.replace(original, url="https://example.test/other.tar.bz2")
+    monkeypatch.setitem(catalog.TIER_ITEMS, key, fake)
+    assert fake in catalog.plan("macos-arm64", "small")
+    monkeypatch.undo()
+    assert catalog.TIER_ITEMS[key] is original and catalog.TIER_ITEMS._override == {}

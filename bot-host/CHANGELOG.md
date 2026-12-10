@@ -1,3 +1,7 @@
+## bot-host-v0.22.2: TIER_ITEMS accepts assignment (2026-12-10)
+
+`brain_setup.catalog.TIER_ITEMS` is a mutable mapping again: `monkeypatch.setitem` works as it did when it was a dict, and a module-level replacement of an Item (`monkeypatch.setattr`) still reaches `plan`.
+
 ## bot-host-v0.22.1: TIER_ITEMS is a real mapping (2026-12-10)
 
 `brain_setup.catalog.TIER_ITEMS` (added as a lookup in 0.21.1) now supports `get`, `items`, `values` and `len` like the dict it replaced; the bots' install tests call `.get`.

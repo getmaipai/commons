@@ -10,7 +10,7 @@ import json
 import platform
 import subprocess
 import sys
-from collections.abc import Mapping
+from collections.abc import MutableMapping
 from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
@@ -297,17 +297,34 @@ _ITEM_NAMES = {  # item id in tiers.json -> the module name that holds the Item 
 }
 
 
-class _TierItems(Mapping):
-    """Read-only mapping of tier item id -> Item; each read returns the Item the module name holds right now."""
+class _TierItems(MutableMapping):
+    """Tier item id -> Item. A read returns the Item the module name holds right now (so ``monkeypatch.setattr(catalog, "SPEECH_TO_TEXT_BASE", ...)``
+    works) unless an item was assigned here (``monkeypatch.setitem(catalog.TIER_ITEMS, id, item)``); assigning the module's own Item back clears the override."""
+
+    def __init__(self) -> None:
+        self._override: dict[str, Item] = {}
 
     def __getitem__(self, item_id: str) -> Item:
+        if item_id in self._override:
+            return self._override[item_id]
         return globals()[_ITEM_NAMES[item_id]]
 
+    def __setitem__(self, item_id: str, item: Item) -> None:
+        if item_id in _ITEM_NAMES and item is globals()[_ITEM_NAMES[item_id]]:
+            self._override.pop(item_id, None)
+        else:
+            self._override[item_id] = item
+
+    def __delitem__(self, item_id: str) -> None:
+        if item_id not in self._override:
+            raise KeyError(item_id)
+        del self._override[item_id]
+
     def __iter__(self):
-        return iter(_ITEM_NAMES)
+        return iter({**_ITEM_NAMES, **dict.fromkeys(self._override)})
 
     def __len__(self) -> int:
-        return len(_ITEM_NAMES)
+        return len({**_ITEM_NAMES, **dict.fromkeys(self._override)})
 
 
 TIER_ITEMS = _TierItems()
