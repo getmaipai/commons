@@ -1,26 +1,64 @@
-bot-host 0.21.0: the saved route word is "stock". Renamed public names (old -> new), no aliases kept:
+bot-host 0.22.0: the settings page engine. StackChan's Mac/iOS-style settings shell becomes bot-neutral code in maipai_bot_host/settings_ui/. Both bots follow the same design and machinery; only the ingredients (the page table, the rows, the unit pages) differ. StackChan's copy is the source of truth; Reachy adopts the engine in a later slice.
 
-brain_route.leave_hosted(units, has_tool, send)  ->  brain_route.leave_stock(units, has_tool, send)
-BrainSetup.on_leave_hosted                       ->  BrainSetup.on_leave_stock
-BrainSetup.apply("hosted", body)                 ->  BrainSetup.apply("stock", body)   (the mode word "hosted" now returns the "Pick stock, home, own or local" error)
-brain_route.ROUTES ("hosted", "custom")          ->  ("stock", "custom")
-brain_route.VOICE_LINE["hosted"]                 ->  VOICE_LINE["stock"]
-BrainSetup.current()["route"] == "hosted"        ->  == "stock"
-BrainSetup.current()["hosted_proven"]            ->  still there, same value; read the new ["stock_proven"] in new code
-brain_route.read() returns "hosted"              ->  returns "stock"
-robot.toml  brain_route = "hosted"               ->  brain_route = "stock"
+MAPPING (old name in a bot repo -> new name in commons)
+stackchan settings_ui_shell.py: CSS rows/groups/search, row kit (rowEl swRow slRow sgEl sgRow vrow grp moreFold), SET registry, search scoring and hits, shell() chrome, nav/loc/resolveRoute, frontPage/grpsFor, DETAIL, render, main, resolve_route   -> settings_ui/shell.py
+stackchan settings_ui_p_leftcol.py: the search field, hits panel and Cmd+K (not the robot selector)   -> settings_ui/shell.py (findBlock, hitsOpen, hitsClose, hitsKey, focusSearch; the selector goes in HOOKS.leftTop)
+stackchan settings_ui.py: the frame (PAGE, base CSS, h, api, save, toast, T, $, uid, ask, setTheme)   -> settings_ui/kit.py
+stackchan settings_page.render_page   -> settings_ui.render_page(lang) (the legal footer comes from seams.set_footer)
+stackchan settings_ui_wizard.py: wizard, sheet, sheet.field, confirmBox, lockedRow, lockFor, gate, DEPS (neutral needs only), dlgTrap   -> settings_ui/wizard.py
+reachy settings_ui_wizard.py (sheet, confirm, lockedRow)   -> replaced by settings_ui/wizard.py
+settings_ui_p_dashlang.py (both bots)   -> settings_ui/p_dashlang.py (its relang() moved into the shell)
+settings_ui_p_web_search.py, settings_ui_p_interpreter.py, settings_ui_p_language_coach.py (both bots)   -> settings_ui/p_web_search.py, p_interpreter.py, p_language_coach.py (each registers its own XLOAD read and SET row)
+stackchan settings_ui_p_brainwiz.py, settings_ui_p_aipaths.py   -> settings_ui/p_brainwiz.py, p_aipaths.py (p_aipaths also holds the AI rows brain, model, speech and XLOAD.b from the old shell SET)
+stackchan settings_ui_p_system.py: pkgHow, pkgLock, brainGo only   -> settings_ui/p_system.py
+settings_ui_p_qr.py   -> stays maipai_bot_host/settings_ui_p_qr.py (already shared); settings_ui.shared("qr") returns it
+stackchan scripts/dashboard-words-check.py: the checking logic   -> settings_ui/budget.py check_budget(table, js, english=None); the script becomes a one-line caller
+New in commons: settings_ui/table.py (SettingsTable), seams.set_settings_table / seams.settings_table_source, dashboard_shell.wrapped_active (reads SettingsTable.wrapped before its own ACTIVE map).
 
-Kept on purpose:
-brain_route.HOSTED_PROVEN keeps its name (a bot may set or read it); it means "the stock route is proven".
-brain_route.TOOL ("self.brain.set_route") and the event name "brain_route" are unchanged.
-The firmware wire word stays "hosted": brain_route.WIRE = {"stock": "hosted", "custom": "custom"} and brain_route.FROM_WIRE are the only place it is written. The unit speaks "hosted"; on_event translates incoming "hosted" to the saved "stock", and set_route payloads use WIRE.
+SEAMS
+Register once, when the bot package is imported:
+  seams.set_settings_table(table)            table is a settings_ui.table.SettingsTable, or a function returning one (read on every render)
+  seams.set_footer(css, html_fn)             the legal notice, added at the end of the page and of every wrapped page (already existed)
+Serve GET /settings with settings_ui.render_page(lang) (bytes). The navigation, brand mark ("{theme}" allowed), brand title, api_prefix and stock_brain come from BotIdentity; the table never repeats them.
 
-New: brain_route.migrate_saved_route(config_path) -> bool. config.load_config calls it before it validates the file, so an old brain_route = "hosted" or "cloud" is rewritten to "stock" once, on load. Nothing else in the file changes.
+SettingsTable (frozen dataclass), field by field:
+  front         page id -> {"title", "help" (one sentence, 12 words at most), "rows" (SET ids in order, 7 at most), "controls" (one 1-3 word label per row), "groups" [[title, [ids]]], "grouped" (a page made only of titled groups: 3 groups of 7 rows at most), "text" (other words on the page)}.
+                A navigation item with no entry here is skipped (it leaves the menu). An entry for a page the navigation lacks makes a hidden page (reachable by address, not in the menu or the search). A missing title is the navigation label.
+  routes        old route ("page" or "page/detail") -> new place: "page", "page/detail", "page/detail:tab" or "/server-page". An exact route wins, then a page of the menu or a hidden page, then the old page's own route, then Home (the first page when the menu has no home).
+  hidden_pages  extra ids reachable by address that the bot draws itself (PAGE2[id] or DETAIL).
+  wrapped       "/brain" -> "ai": a server page that keeps its URL and lights that menu item (dashboard_shell reads it).
+  page_modules  ordered tuple of objects with CSS and JS strings (or a js() function): the bot's own page modules, then settings_ui.shared(name, ...) for the shared ones. Order: "system" before pages that call pkgLock; "brainwiz" before "aipaths".
+  extra_css, extra_js   the bot's own style and script, after the modules (a quick place for SET.push rows, DETAIL pages, HOOKS and XLOAD while a bot ports its pages).
+  paths         row or page id -> names joined with " > ", gray under a search result.
+  get_started   the Get started steps ({id, label, to, optional}); the script holds them as GSTART for the bot's Home page.
+How a page script talks to the engine: SET.push({id, page, at?, label, words, x?, row:c=>Node|null}); DETAIL['page/name']=async v=>{...}; PAGE2[id]=v=>... (a page the bot draws itself, for example home); XLOAD[key]=async id=>... (an extra read a row names in x); CTX.base (the base read every row shares, merged into c) and CTX.key (what a new read depends on, for example the open robot); HOOKS.boot, locked(page,detail), lockText, lockOf(entry), gate(page), context(want), leftTop(), closeMenus(), tab(name), after(v,page), relang(); OWNASK.add('page/name') for a detail page that draws its own loading line. Tokens filled by render_page: __LANG__ __API__ __NAV__ __HIDDEN__ __FRONT__ __ROUTES__ __WRAPPED__ __GSTART__ __PATHS__ __BRAND__ __SPONSOR__ __HOME__ __STOCK__ __RESOLVE__ (modules write /api paths as __API__/name).
 
-What each bot (StackChan, Reachy Mini) must change:
-1. Search the bot for HOSTED, hosted, "hosted" and leave_hosted. Use "stock" for the saved word, the mode word sent to BrainSetup.apply and your own state keys; keep "hosted" only where you speak to the firmware, through brain_route.WIRE.
-2. Rename calls to leave_hosted -> leave_stock and the on_leave_hosted hook -> on_leave_stock.
-3. Settings pages: post {mode: "stock"} (not "hosted"); read view["route"] == "stock"; prefer view["stock_proven"] over view["hosted_proven"].
-4. Delete the bot's own cloud -> hosted route migration; bot-host now rewrites an old "hosted" or "cloud" to "stock" in load_config. A bot's config model must accept "stock" for brain_route (it is read after the rewrite).
-5. Update docs, robot.example.toml, config examples and tests that show brain_route = "hosted" or "cloud".
-6. If the bot does not go through config.load_config, call brain_route.migrate_saved_route(path) once where it first reads robot.toml.
+How each bot fills it
+  StackChan:  front = FRONT of settings_ui_shell.py (six pages; groups and "grouped" for Personalize); routes = ROUTES; hidden_pages = ("recovery",); wrapped = WRAPPED; paths = PATHS; get_started = GET_STARTED. page_modules = its own settings_ui_p_* modules (home, addrobot, usb, wifi, leftcol, voice, behavior, packs, remote, network, lock, ...) plus settings_ui.shared("qr", "system", "dashlang", "web_search", "interpreter", "language_coach", "brainwiz", "aipaths"). Its SET rows that are not in a shared module move into its page modules as SET.push. HOOKS: boot (read /api/stackchan/settings into UNITS/UNIT), locked (the locked menu items while no robot is added), lockOf, gate (the "add your first robot" row), context and CTX.base/CTX.key (overview and face view per unit), leftTop (the robot selector), closeMenus, tab (the Network tab), after (the offline dimming), relang. BotIdentity: api_prefix "/api/stackchan", nav (the six), stock_brain (its label and sentence replace the "StackChan as shipped" text), brand_icon, brand_title.
+  Reachy:     front with four pages; routes with whatever old addresses it must keep; wrapped = {"/brain": "ai", "/health": "system"}; page_modules = its voice, home, system pages ported to SET.push/DETAIL plus settings_ui.shared("qr", "system", "dashlang", "web_search", "interpreter", "language_coach", "brainwiz", "aipaths"). BotIdentity: api_prefix "/api/reachy-mini", nav (the four), stock_brain if it has one.
+
+WHAT STACKCHAN KEEPS
+The old settings_ui.py panels (live face drawing, clock, unit pages, picture faces), settings_ui_nav.py and the legacy panel layout (GROUPS, BUILDERS, legacyView, foldCards, layoutPanel: the engine has none of it), the unit data layer (unitPath, faceView, the XLOAD reads other than the ones the shared modules register), pairing (pairNowBox, pairStep, pairWizard, the pair page), settings_page.py (the backend), settings_sim.py, settings_hooks.py, its Home, voice, behavior and unit pages, the left-column robot selector, and the CSS for Home and face pages (get-started steps, profile ring, face columns, tiles, face-send dialog) that was in settings_ui_shell.py. It deletes the code listed in MAPPING once it calls settings_ui.render_page.
+
+WHAT REACHY MUST PORT
+1. A SettingsTable (front pages and rows) and its SET rows: its pages are already PAGE2/DETAIL functions, but its front rows are not a registry. Each row becomes SET.push with vrow (a value and a fallback) so search finds it.
+2. wsRow(), interpRow() and coachRow() (and their pages) are replaced by settings_ui.shared("web_search", "interpreter", "language_coach"); keep only the data it feeds them through the same /api/reachy-mini routes.
+3. Its own settings_ui_wizard.py, settings_ui_shell.py, settings_ui_nav.py (card_map) and the frame in settings_page.render_page go; the page is settings_ui.render_page(lang). The four nav items stay in BotIdentity.nav.
+4. Its voice, home and system pages port to the registry style (SET.push, DETAIL, HOOKS.boot for its own data); the shared locks come from the "system" module.
+5. Add "stock_brain" to its identity if it offers Stock, so the AI pages show its name and sentence.
+
+LEFT (not moved, with reasons)
+voice (both bots): reads and writes the open unit (UNIT.speech_voice, volume, the wake word and voice test routes); nothing neutral is left once the unit and the routes are taken out.
+home (both bots): the dashboard of robots, Get started, the pairing box and the face thumbnail all read UNITS and the unit calls.
+system (all but pkgHow, pkgLock, brainGo): updates, reset, details, clock, Encrypted link and Advanced read the unit.
+pairing: pairNowBox, pairStep, pairWizard call the unit's pairing routes; the bot keeps them and registers its own DEPS (Object.assign(DEPS, {...})).
+leftcol robot selector, addrobot, usb, wifi, packs, behavior, remote, network, lock, family, link, characters, games, personalize, polish, wakemaker: unit pages.
+legacy panels: the engine draws no old card panels; StackChan keeps legacyView until its pages are ported.
+Still bot words in the shared modules: none by name; the AI pages say "this computer", "the robot" and "robot.toml", which both bots share. The interpreter and language coach pages need the bot's own routes under api_prefix (/interpreter, /language-coach, /web-search, /brain and its sub-routes, /smarter-understanding, /recent-chats, /chat-memory).
+Tests that drive a real browser against a bot's fake backend (test_wizard_component, test_dashboard_language, test_left_column, test_nav_locks, test_dashboard_webkit, test_away_wizard and the pair, brainwiz and ai tests) were not moved: they need each bot's settings_sim and tests/chrome_cdp.py, which are not in commons. The engine tests use a fake table and a headless Chrome when one is installed.
+scripts/dashboard-words-check.py was not in the copies: budget.py is rebuilt from the rules in its tests and the header of settings_ui_shell.py. Its limits are the constants at the top of budget.py; compare them with the script before a bot deletes it. One known difference: the 30-word web-search privacy notice is flagged by the detail check (help over 14 words); a bot may shorten it or exempt that page.
+
+TESTS
+New in commons: tests/test_settings_ui_engine.py (a fake table renders, nav of four and six from the identity, skipped and hidden pages, routes and fallbacks in Python and in node, hidden page by address, node --check of the assembled script and of every shared module, API prefix and brand from the identity, no bot name in the new files, wrapped pages, a headless Chrome draw of front, detail, old route, hidden and unknown addresses) and tests/test_settings_ui_budget.py.
+Redundant in a bot once it renders through the engine (the commons test replaces them): stackchan tests/test_dashboard_routes.py (route resolution, the six-item nav, resolveRoute parity; keep its fixture of old routes as the bot's own check that every old route resolves through its table), tests/test_settings_p_words.py and the words-check cases of tests/test_ai_section.py (budget); reachy tests/test_dashboard_routes.py and test_settings_p_system.py (its checks of the shared locks only).
+Stay in the bots: every test that needs the bot's backend, unit data or sim (see LEFT). StackChan's versions are the supersets of Reachy's for test_dashboard_language.py (21 against 6 tests), test_wizard_component.py (20 against 9) and test_dashboard_routes.py (22 against 6); when the browser driver moves to commons, move those three from StackChan and delete Reachy's.

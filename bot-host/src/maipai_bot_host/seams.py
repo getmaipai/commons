@@ -27,6 +27,7 @@ data_dir_fn: Callable[[], Path] | None = None  # () -> the data folder; None: MA
 sensor_settle_s: float = 30.0  # seconds light and camera readings are ignored after a set down (run_loop)
 service_env_extra: dict[str, str] = {}  # fixed environment variables the managed service always sets (name -> value)
 service_env_pass: tuple[str, ...] = ()  # more variables a hand-started host hands to the service (the settings port variable always is)
+settings_table_source: Any = None  # a SettingsTable, or a callable returning one: the page table of the settings engine
 health_pair_wording: bool = False  # True: an empty robot list says "paired" and names `<command> pair`; False: "connected"
 
 
@@ -106,3 +107,9 @@ def set_service_env(extra: dict[str, str] | None = None, pass_through: Iterable[
 def set_health_pair_wording(paired: bool) -> None:
     global health_pair_wording
     health_pair_wording = bool(paired)
+
+
+def set_settings_table(source: Any) -> None:
+    """The bot's page table for the shared settings page engine (``settings_ui``): a ``SettingsTable`` or a callable that returns one."""
+    global settings_table_source
+    settings_table_source = source

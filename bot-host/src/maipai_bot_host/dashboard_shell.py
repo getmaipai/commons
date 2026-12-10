@@ -33,11 +33,22 @@ def __getattr__(name: str):  # ``TABS`` and ``labels`` stay readable as attribut
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
+def wrapped_active() -> dict[str, str]:
+    """page key -> nav id from the bot's settings table (its ``wrapped`` entry "/brain" -> "ai" gives "brain" -> "ai")."""
+    source = seams.settings_table_source
+    try:
+        table = source() if callable(source) else source
+    except Exception:  # a table that cannot be built yet must not break a wrapped page
+        return {}
+    wrapped = getattr(table, "wrapped", None) or {}
+    return {str(url).lstrip("/"): ident for url, ident in wrapped.items()}
+
+
 def resolve_active(key: str) -> str:
-    """The nav id a page key lights up. The mapped id wins when this bot's nav has it; else the first item whose id equals the key;
-    else "home". Never raises (a nav without "home" still returns "home", which then marks no item)."""
+    """The nav id a page key lights up. The mapped id wins when this bot's nav has it (the bot's table first, then ``ACTIVE``); else the
+    first item whose id equals the key; else "home". Never raises (a nav without "home" still returns "home", which then marks no item)."""
     ids = [item[0] for item in shell_style.nav()]
-    mapped = ACTIVE.get(key, key)
+    mapped = wrapped_active().get(key) or ACTIVE.get(key, key)
     if mapped in ids:
         return mapped
     return key if key in ids else "home"

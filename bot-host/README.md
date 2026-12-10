@@ -37,6 +37,10 @@ When the bot's `StockBrain.uses_cloud_service` is true, choosing Stock needs a r
 - A bot registers `services.configure({"load_config": ...})`; the update command reads `update.host_key` from it.
 - `MOVED.txt` lists the exact values each bot declares.
 
+## Settings page engine
+
+`settings_ui` builds the whole `/settings` page for every bot: `kit` (the page frame, style tokens, `h`, `api`, `save`, `toast`), `wizard` (sheet, confirm, wizard, locked row), `shell` (left navigation, search, front pages, detail pages, old routes) and `budget` (the word budget check). A bot fills one frozen `settings_ui.table.SettingsTable` (`front`, `routes`, `hidden_pages`, `wrapped`, `page_modules`, `extra_css`, `extra_js`, `paths`, `get_started`), registers it with `seams.set_settings_table(table)` and serves `settings_ui.render_page(lang)`. The navigation, brand mark, title and API prefix come from the identity. A page module adds rows with `SET.push({...})` and detail pages with `DETAIL['page/name']=...`; `settings_ui.shared("dashlang", "web_search", ...)` returns the shared modules a bot opts into. `budget.check_budget(table, js)` returns the problems a bot's words check prints. `MOVED.txt` lists the exact fields and what each bot keeps.
+
 ## Pin a tag
 
 In a bot repo's `pyproject.toml`:
