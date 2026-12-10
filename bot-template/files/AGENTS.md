@@ -7,7 +7,7 @@ Org standards (writing style, privacy, PII) apply; see `getmaipai/.github`. This
 - No dependency on any other MaiPai repo except the pinned `maipai-bot-host` package: no submodule, no runtime call, no import. Never import Home. `scripts/boundary-check.sh` enforces it.
 - Shared host code (server page, brain setup, settings, pairing, updates) lives in commons `bot-host` and arrives only through the pin. Fix it there once; never copy it here.
 - Vendored snapshots from commons `spec` are definitions and fixtures, never host code, and carry a drift check.
-- Pin `maipai-bot-host` to a tag in `host/pyproject.toml`: `maipai-bot-host @ git+https://github.com/getmaipai/commons@bot-host-vX.Y.Z#subdirectory=bot-host`.
+- Pin `maipai-bot-host` in `host/pyproject.toml` to the 40-character commit of a tag, and name the tag in a comment on the same line (a tag can move, a commit cannot): `"maipai-bot-host @ git+https://github.com/getmaipai/commons@<commit>#subdirectory=bot-host",  # pinned to the commit of tag bot-host-vX.Y.Z`. A bare tag URL fails `boundary-check.sh`.
 - No em dashes, no filler vocabulary. American spelling. Every error message says what went wrong and what to do.
 - Every feature has a body half (the robot and the host, always here) and a brain half (own model or a Home adapter). A missing brain half hides the feature.
 - An optional feature that is off costs no memory and is not imported.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Intent: keep this repo inside its boundary (AGENTS.md hard rules). Zero model tokens.
 # Fails when (1) a Python file under host/ imports a MaiPai module other than @@MODULE@@ and maipai_bot_host (never Home, never another bot),
-# (2) host/pyproject.toml depends on a MaiPai package other than the pinned maipai-bot-host (and not pinned to a bot-host tag),
+# (2) host/pyproject.toml depends on a MaiPai package other than the pinned maipai-bot-host (and not pinned to the commit of a bot-host tag, with the tag named in a comment on the same line; a bare tag URL is refused),
 # (3) a tracked file under host/@@MODULE@@ looks like Home feature logic (household, identity, other devices) and is not on the debt list.
 # (4) duplication: a tracked file under host/@@MODULE@@ whose path is a commons bot-host module (scripts/shared-modules.txt), or a docs page that is a
 # commons bot-host docs page (scripts/shared-docs.txt), is a copy of shared work and must go (use the pinned package; its pages come from bot-host/docs).
@@ -27,7 +27,7 @@ done < <(git ls-files -co --exclude-standard host 2>/dev/null | grep '\.py$' || 
 if [ -f host/pyproject.toml ]; then
   while IFS= read -r line; do
     case "$line" in
-      *maipai-bot-host*) case "$line" in *@bot-host-v*) ;; *) if printf '%s' "$line" | grep -qE '@[0-9a-f]{40}.*bot-host-v[0-9]'; then :; else say "boundary: host/pyproject.toml uses maipai-bot-host without a tag pin ($line). Pin it as maipai-bot-host @ git+https://github.com/getmaipai/commons@bot-host-vX.Y.Z#subdirectory=bot-host, or at the 40-character commit of that tag with the tag named in a comment on the same line"; fi;; esac ;;
+      *maipai-bot-host*) if ! printf '%s' "$line" | grep -qE '@[0-9a-f]{40}[^#]*#.*bot-host-v[0-9]'; then say "boundary: host/pyproject.toml pins maipai-bot-host in a form that is not allowed ($line). Pin the 40-character commit of the tag and name the tag in a comment on the same line: maipai-bot-host @ git+https://github.com/getmaipai/commons@<40-character commit>#subdirectory=bot-host,  # pinned to the commit of tag bot-host-vX.Y.Z (a tag can move, a commit cannot)"; fi ;;
       *@@PACKAGE@@*) ;;
       *) say "boundary: host/pyproject.toml depends on another MaiPai package ($line). Only the pinned maipai-bot-host is allowed.";;
     esac
