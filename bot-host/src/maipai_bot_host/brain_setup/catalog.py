@@ -285,15 +285,34 @@ TTS_FOLDER = "vits-piper-en_US-ljspeech-medium-int8"
 # The four Mini tiers (Tiny, Small, Medium, Large) live in tiers.json beside this file: which model and speech parts, their sizes, memory and
 # labels. The file names each download by an id in TIER_ITEMS; the URL, SHA-256 and size of the download stay on its Item above.
 TIERS_FILE = "tiers.json"
-TIER_ITEMS: dict[str, Item] = {
-    "qwen2.5-0.5b-instruct-q4_k_m": _TINY_MODEL,
-    "qwen3-1.7b-q4_k_m": _SMALL_MODEL,
-    "qwen3-4b-instruct-2507-q4_k_m": _MEDIUM_MODEL,
-    "qwen3-8b-q4_k_m": _LARGE_MODEL,
-    "moonshine-tiny-en-int8": SPEECH_TO_TEXT_TINY,
-    "moonshine-base-en-int8": SPEECH_TO_TEXT_BASE,
-    "piper-ljspeech-medium-int8": TEXT_TO_SPEECH,
+_ITEM_NAMES = {  # item id in tiers.json -> the module name that holds the Item (looked up when used, so a test may replace the Item)
+    "qwen2.5-0.5b-instruct-q4_k_m": "_TINY_MODEL",
+    "qwen3-1.7b-q4_k_m": "_SMALL_MODEL",
+    "qwen3-4b-instruct-2507-q4_k_m": "_MEDIUM_MODEL",
+    "qwen3-8b-q4_k_m": "_LARGE_MODEL",
+    "moonshine-tiny-en-int8": "SPEECH_TO_TEXT_TINY",
+    "moonshine-base-en-int8": "SPEECH_TO_TEXT_BASE",
+    "piper-ljspeech-medium-int8": "TEXT_TO_SPEECH",
 }
+
+
+class _TierItems:
+    """Read-only view of the tier items by id; each read returns the Item the module name holds right now."""
+
+    def __getitem__(self, item_id: str) -> Item:
+        return globals()[_ITEM_NAMES[item_id]]
+
+    def __contains__(self, item_id: object) -> bool:
+        return item_id in _ITEM_NAMES
+
+    def __iter__(self):
+        return iter(_ITEM_NAMES)
+
+    def keys(self):
+        return _ITEM_NAMES.keys()
+
+
+TIER_ITEMS = _TierItems()
 TIER_IDS = ("tiny", "small", "medium", "large")
 _TIER_SIZES = {"model_bytes": 0, "stt_bytes": 1, "tts_bytes": 2}  # size key -> position among the item ids (model, then speech items)
 

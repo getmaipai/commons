@@ -107,3 +107,12 @@ def test_python_carries_no_tier_table():
     source = Path(catalog.__file__).read_text(encoding="utf-8")
     for value in ("qwen3-1.7b-instruct", '"tiny": 800', "2700", "5500", "9500", "16000", "32000"):
         assert value not in source, value
+
+
+def test_a_replaced_speech_item_reaches_the_plan(monkeypatch):
+    """Tests and bots swap an Item on the module (monkeypatch.setattr(catalog, "SPEECH_TO_TEXT_BASE", fake)); the plan must use it."""
+    import dataclasses
+
+    fake = dataclasses.replace(catalog.SPEECH_TO_TEXT_BASE, url="https://example.test/stt.tar.bz2")
+    monkeypatch.setattr(catalog, "SPEECH_TO_TEXT_BASE", fake)
+    assert fake in catalog.plan("macos-arm64", "small")
