@@ -18,7 +18,7 @@ Every MaiPai bot follows one design, one set of standards and one machinery; eac
 - Checklist before writing code here: (1) does the pinned `maipai_bot_host` already have it? (2) is it bot-neutral and reusable by another bot? If yes to 2: commons worktree, tests, `bot-host-vX.Y.Z` tag, bump the pin here. A body-specific part stays here as a seam the shared code calls.
 - Declare capabilities in `BotIdentity(capabilities=frozenset({...}))`; shared code asks `capabilities.supports(name)`, and a shared page hides a feature with `capabilities.when_supported(name, html)`. The names are the registry `capabilities.KNOWN`: camera, canned_clips, child_gate, egress_guard, health_panel, motion, own_brain, persistent_journal, resource_guard, speaker_id, wake_word. A capability need not be built yet to be declared or opted out of; a new name goes into the registry in commons first.
 - Docs: shared user and dev pages live in commons `bot-host/docs` with `@@bot@@` and `@@command@@` tokens; this repo keeps only pages true for this robot, under other names. The README keeps the shared skeleton (what it is, install, start, where things are).
-- Packages follow the shared package contract (`check_package`, registry) from `bot-host` once the pinned tag has it.
+- Packages follow the shared contract in `bot-host` (0.15.0 and later): describe each as a `maipai_bot_host.packages.PackageSpec`, and a test calls `packages_contract.assert_contract(specs, source_root)` (it runs `check_package` on each).
 - `scripts/boundary-check.sh` fails only on a file whose path matches a shared module (`scripts/shared-modules.txt`) or page (`scripts/shared-docs.txt`). Old copies wait in `docs/design/boundary-debt.txt`; it only shrinks.
 
 ## Who does the work
