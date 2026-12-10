@@ -56,6 +56,7 @@ class BrainSetup:
             "voice_line": brain_route.VOICE_LINE,
             "kinds": brain_kinds.kinds(),
             "stock_selected": brain_kinds.stock_brain() is not None and brain_route.read(self.config_path) == "hosted",
+            "stock_consent": brain_kinds.consent_state(self.config_path),
             "home_url": raw.get("home", {}).get("url", ""),
             "llm_url": llm.get("url", ""),
             "model": llm.get("model", ""),
@@ -120,6 +121,15 @@ class BrainSetup:
                         "ok": False,
                         "error": "The hosted route is planned, not ready: it needs a test build that shows M5Stack/Xiaozhi's server accepts this firmware. Pick Custom for now.",
                     }
+                if brain_kinds.needs_consent(self.config_path):
+                    if body.get("confirm_notice") is not True:
+                        return {
+                            "ok": False,
+                            "needs_consent": True,
+                            "notice": brain_kinds.CLOUD_NOTICE,
+                            "notice_version": brain_kinds.NOTICE_VERSION,
+                        }
+                    brain_kinds.record_consent(self.config_path)
                 modes.set_values(self.config_path, "", {"brain_route": "hosted"})
                 removed = self._drop_local_stack(was_local)
                 return {"ok": True, "message": "Saved. Your voice now goes to M5Stack/Xiaozhi's servers, outside your home." + removed}

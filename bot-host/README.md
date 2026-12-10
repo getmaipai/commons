@@ -21,6 +21,14 @@ A bot keeps its optional feature packages in its own source (`maipai_packages/<n
 - Its source imports nothing from the bot's `maipai_body*` package or a Home package, and no bot name appears in code identifiers.
 - A bot test calls `packages_contract.assert_contract(specs, source_root)`; it lists every problem.
 
+## Consent for a stock brain that uses a cloud service
+
+When the bot's `StockBrain.uses_cloud_service` is true, choosing Stock needs a recorded yes. The shared package holds no settings page, so the bot's page does the asking:
+- `BrainSetup.current()["stock_consent"]` is `{required, given, notice, notice_version}`; show `notice` and a Confirm button when `required` is true.
+- `apply("stock", {})` without consent returns `{"ok": false, "needs_consent": true, "notice": ..., "notice_version": N}` and changes nothing. Send `apply("stock", {"confirm_notice": true})` after the person confirms: the host writes `[stock]` `consent_at` (ISO 8601 UTC) and `notice_version` to the bot's `robot.toml`, then switches.
+- Changing the notice text means raising `brain_kinds.NOTICE_VERSION`; everyone is asked again.
+- With the flag false nothing is asked and no `[stock]` table is written.
+
 ## Pin a tag
 
 In a bot repo's `pyproject.toml`:
