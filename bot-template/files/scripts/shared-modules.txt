@@ -57,6 +57,8 @@ i18n_wizard.py
 identity.py
 local_guard.py
 model_assets.py
+packages.py
+packages_contract.py
 part_labels.py
 reply_tags.py
 reply_variants.py

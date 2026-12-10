@@ -1,10 +1,15 @@
+## bot-host-v0.15.0: the package contract (2026-12-10)
+
+`maipai_bot_host.packages` (`PackageSpec`, `PackageRegistry`, the module-level `registry`, `reset_for_tests()`) gives each bot one way to register and load its optional feature packages: a package is imported only when the bot's config switches it on (`load` returns `None` and imports nothing when off), and a failed import raises an error naming the package. `maipai_bot_host.packages_contract` (`check_package`, `assert_contract`) lets a bot check its packages from one test: name and module path, docstring, `__all__`, no thread or socket at import, no import of the bot's body package or a Home package, no bot name in code identifiers, and not imported by `import maipai_bot_host`. The packages stay in each bot repo; only the contract is shared.
+
 ## bot-host-v0.14.0: more capability names (2026-12-10)
 
-`capabilities.KNOWN` adds `canned_clips`, `egress_guard`, `health_panel`, `persistent_journal` and `resource_guard`. A bot may declare any of them (or leave them out to opt out) before it implements them, and shared pages hide the feature with `when_supported`. Version 0.12.0 stays with the package contract work.
+`capabilities.KNOWN` adds `canned_clips`, `egress_guard`, `health_panel`, `persistent_journal` and `resource_guard`. A bot may declare any of them (or leave them out to opt out) before it implements them, and shared pages hide the feature with `when_supported`. The package contract is 0.15.0.
 
 ## bot-host-v0.13.0: capabilities (2026-12-10)
 
 New `maipai_bot_host.capabilities` and optional `BotIdentity.capabilities` (a frozenset of names in `capabilities.KNOWN`: camera, child_gate, motion, own_brain, speaker_id, wake_word). `supports(name)` answers for the configured bot (none declared: false; an unknown name raises), `when_supported(name, html, otherwise="")` lets a shared page hide a feature a bot lacks, and `identity.configure` refuses a misspelled declaration. A bot adds a name when it gains the skill; a new name is added to `KNOWN` here first. Version 0.13.0 skips 0.11.0 and 0.12.0, which belong to the settings server and package contract work. With it, bot-template gains the "Commons first" rule and the duplication check.
+
 ## bot-host-v0.11.0: settings server, keys, local guard, QR helper (2026-12-10)
 
 `maipai_bot_host.settings_server` (`SettingsServer`, `make_server`, the `SettingsBackendLike` protocol), `local_guard` (loopback and Host checks, `SettingsAuth`, `MAX_JSON_BODY`, `limit_for`), `settings_keys` and `settings_ui_p_qr` (`js()`, with `__API__` filled from `BotIdentity.api_prefix` on every call) move into the shared host. Three new seams: `settings_backend_factory` (the bot's page logic; or pass a backend to `SettingsServer` directly), `settings_body_limit(path) -> int | None` (a larger POST cap for a path; `None` keeps 1 MB) and `settings_prepare_body(path, body, client_ip)` (the bot adds server-made fields after any client `_source` is dropped). The token command in error text is `<command> settings-token` from the identity. A token login passes `SettingsServer.token_access` (argument, else the backend's `token_access`, else `True`) to the backend as `admin`. No bot name appears in these modules. Each bot keeps `settings_ui_nav.py` and its page modules.
