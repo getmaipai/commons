@@ -20,6 +20,7 @@ Every MaiPai bot follows one design, one set of standards and one machinery; eac
 - Docs: shared user and dev pages live in commons `bot-host/docs` with `@@bot@@` and `@@command@@` tokens; this repo keeps only pages true for this robot, under other names. The README keeps the shared skeleton (what it is, install, start, where things are).
 - Packages follow the shared contract in `bot-host` (0.15.0 and later): describe each as a `maipai_bot_host.packages.PackageSpec`, and a test calls `packages_contract.assert_contract(specs, source_root)` (it runs `check_package` on each).
 - `scripts/boundary-check.sh` fails only on a file whose path matches a shared module (`scripts/shared-modules.txt`) or page (`scripts/shared-docs.txt`). Old copies wait in `docs/design/boundary-debt.txt`; it only shrinks.
+- `scripts/cloud-label-check.sh` fails when "Cloud" is a brain-option label here; only the `uses_cloud_service` flag and its notices may say it (leftovers: `docs/design/cloud-label-allow.txt`).
 
 ## Who does the work
 Owner routing: edits go to API workers and Codex first, then the local coder, then a Claude subscription session. A Claude agent is never the first choice for edits, test fixing or builds. A decided change of at most three files with a test that can fail is edited by the session that holds the context.

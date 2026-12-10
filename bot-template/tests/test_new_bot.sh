@@ -123,6 +123,13 @@ rm -f "$BOT/host/maipai_sample/shell_style.py" "$BOT/docs/design/boundary-debt.t
 mkdir -p "$BOT/docs/user"; printf '# Faq\n' > "$BOT/docs/user/faq.md"
 check_fails "boundary-check.sh refuses a copy of a shared docs page" bash "$BOT/scripts/boundary-check.sh"
 rm -f "$BOT/docs/user/faq.md"
+printf 'LABEL = "Cloud"\n' > "$BOT/host/maipai_sample/label.py"
+check_fails "cloud-label-check.sh refuses Cloud as a label" bash "$BOT/scripts/cloud-label-check.sh"
+printf 'host/maipai_sample/label.py\n' > "$BOT/docs/design/cloud-label-allow.txt"
+check "cloud-label-check.sh accepts a file on its allow list" bash -c "cd '$BOT' && bash scripts/cloud-label-check.sh | grep -q 'cloud-label: ok'"
+printf 'x = "Cloud notice"  # uses_cloud_service\n' > "$BOT/host/maipai_sample/label.py"; rm -f "$BOT/docs/design/cloud-label-allow.txt"
+check "cloud-label-check.sh accepts the uses_cloud_service flag line" bash -c "cd '$BOT' && bash scripts/cloud-label-check.sh | grep -q 'cloud-label: ok'"
+rm -f "$BOT/host/maipai_sample/label.py"
 check "AGENTS.md carries the Commons first section" grep -qx '## Commons first' "$BOT/AGENTS.md"
 echo
 if [ "$fails" -eq 0 ]; then echo "PASS ($checks checks)"; exit 0; fi

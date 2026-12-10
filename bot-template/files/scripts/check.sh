@@ -9,6 +9,7 @@ bash scripts/fresh-check.sh || exit 1  # a stale checkout fails first
 bash scripts/hygiene-check.sh $(git ls-files -co --exclude-standard)
 
 bash scripts/boundary-check.sh
+bash scripts/cloud-label-check.sh
 python3 scripts/lint-check.py || exit 1  # ruff correctness rules on host/ (unused imports and variables, undefined names), baseline in scripts/lint-baseline.json
 # Secret scan: tracked files by the file-level scanner, tracked files and history by gitleaks when it is installed.
 git ls-files -z | xargs -0 python3 scripts/check-no-keys.py >/dev/null || { echo "secrets: FAIL (check-no-keys.py found a key-shaped value)"; exit 1; }
