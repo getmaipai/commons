@@ -39,7 +39,7 @@ The docs site is separate. Run `scripts/new-site.sh` from commons; see [the docs
 
 ## Commons first
 
-Every bot follows the same design; shared work goes to commons `bot-host`, and a bot declares the capabilities (`BotIdentity.capabilities`) its body implements. `boundary-check.sh` fails on a bot file that copies a shared module or docs page; the lists come from `python3 bot-template/make-shared-lists.py` (a commons test fails when they are stale). Rule text: "Commons first" in `files/AGENTS.md`.
+Every bot follows the same design; shared work goes to commons `bot-host`, and a bot declares the capabilities (`BotIdentity.capabilities`) its body implements. `boundary-check.sh` fails on a bot file that copies a shared module or docs page; the lists come from `python3 bot-template/make-shared-lists.py` (a commons test fails when they are stale). The deciding question is "is it bot-neutral and reusable by another bot?". Rule text: "Commons first" in `files/AGENTS.md`.
 
 `AGENTS.md` is synced only above its `## This robot` heading; the bot's own text below it is never touched. Add `scripts/check-extra.sh` for gates only your bot has, `scripts/verify-<mode>.sh` for extra verify modes, `scripts/test-giants.json` for the test map, and `scripts/typecheck-files.txt` for the type-checked files. Sync never overwrites these.
 
