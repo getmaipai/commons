@@ -2,7 +2,7 @@
 
 Three kinds are always there: ``home``, ``own`` and ``local`` (MaiPai Mini AI). A fourth, ``stock``, is listed only when the bot's
 identity declares ``BotIdentity.stock_brain``: the label and description come from it, so no bot name appears here. The kind ``stock``
-is the route the host saves as ``brain_route = "hosted"`` (see ``brain_route``); this module only describes it.
+is the route the host saves as ``brain_route = "stock"`` (see ``brain_route``); this module only describes it.
 
 When ``StockBrain.uses_cloud_service`` is true, choosing ``stock`` needs the person's consent to the notice. The record lives in the bot's
 config file under ``[stock]``: ``consent_at`` (ISO 8601 UTC) and ``notice_version`` (the ``NOTICE_VERSION`` then).

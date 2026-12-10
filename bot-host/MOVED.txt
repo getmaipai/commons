@@ -1,67 +1,26 @@
-maipai_body.brain_page -> maipai_bot_host.brain_page
-maipai_body.health -> maipai_bot_host.health
-maipai_body.host_release -> maipai_bot_host.host_release
-maipai_body.host_update -> maipai_bot_host.host_update
-maipai_body.logging_setup -> maipai_bot_host.logging_setup
-maipai_body.measure.budget -> maipai_bot_host.measure.budget
-maipai_body.measure.stats -> maipai_bot_host.measure.stats
-maipai_body.presence.thermal -> maipai_bot_host.presence.thermal
-maipai_body.qr -> maipai_bot_host.qr
-maipai_body.run_loop -> maipai_bot_host.run_loop
-maipai_body.service_cmd -> maipai_bot_host.service_cmd
-maipai_body.service_handover -> maipai_bot_host.service_handover
-maipai_body.voice_picker -> maipai_bot_host.voice_picker
-(new, light, shared) maipai_bot_host.measure  # the bot keeps its own maipai_body.measure/__init__.py
+bot-host 0.21.0: the saved route word is "stock". Renamed public names (old -> new), no aliases kept:
 
-SEAMS:
-BotIdentity (all new fields optional; an empty value takes the default shown, filled in when the identity is built, so identity.current().<field> is always the final text):
-  repo: str = ""                  GitHub "owner/name" releases come from. Empty: the update command refuses in plain words.
-  service_label: str = ""         launchd label. Default "com.maipai.<command>". MAIPAI_SERVICE_LABEL still overrides it (tests).
-  service_unit: str = ""          systemd user unit. Default "<command>.service".
-  service_task: str = ""          Windows task name and the service description ("<task> host"). Default "MaiPai <display_name>".
-  dist_name: str = ""             installed distribution name for version lookups. Default "maipai-<command>".
-  package: str = "maipai_body"    the bot's importable package: `python -m <package>.cli ...` and the import check after an update.
-  Exact values each bot declares:
-    StackChan: repo="getmaipai/stackchan", dist_name="maipai-bot". (label "com.maipai.stackchan", unit "stackchan.service" and task "MaiPai StackChan" come out of the defaults with command="stackchan", product_name="StackChan"; package stays "maipai_body".)
-    Reachy Mini: repo="getmaipai/reachy-mini", service_task="MaiPai Reachy Mini". (label "com.maipai.reachy-mini", unit "reachy-mini.service" and dist_name "maipai-reachy-mini" come out of the defaults with command="reachy-mini"; its product_name is "Reachy", so the task must be declared; package stays "maipai_body".)
-seams.data_dir_fn: Callable[[], Path] | None, set with seams.set_data_dir(fn). The data folder of service, update and handover files and of the service log. None means MAIPAI_BOT_DATA_DIR, else ~/.local/share/maipai-bot.
-  StackChan: seams.set_data_dir(lambda: Path(os.environ.get("MAIPAI_BOT_DATA_DIR") or Path.home() / ".local/share/maipai-bot")) (or leave it None, which gives the same folder).
-  Reachy Mini: seams.set_data_dir(<its paths.data_dir>), imported late inside the lambda.
-seams.sensor_settle_s: float = 30.0, set with seams.set_sensor_settle_s(seconds). Seconds light and camera readings are ignored after a set down (run_loop.note_set_down reads it on each call).
-  StackChan: seams.set_sensor_settle_s(<maipai_body.bodies.stackchan.orientation.SENSOR_SETTLE_S>). Reachy Mini: leave the default 30.0.
-seams.service_env_extra: dict[str, str] = {} and seams.service_env_pass: tuple[str, ...] = (), set together with seams.set_service_env(extra, pass_through). extra: fixed variables the managed service always sets (also written into the Windows task file after MAIPAI_LOG_FILE). pass_through: variables copied from the starting environment when set; HOME, MAIPAI_BODY and identity.settings_port_env are always copied.
-  StackChan: seams.set_service_env({"MAIPAI_HUB_HOST": "1"}, ["MAIPAI_XIAOZHI_PORT", "MAIPAI_STACKCHAN_AVATAR_PORT", "MAIPAI_STACKCHAN_SETTINGS_PORT", "MAIPAI_VISION_PORT"]).
-  Reachy Mini: nothing (both empty).
-seams.health_pair_wording: bool = False, set with seams.set_health_pair_wording(paired). True: an empty robot list in the health text and page says "No robot is paired yet. Run `<command> pair`, or open the settings page." / "No robot is paired yet."; False: "No robot is connected yet. Check that it is on, or open the settings page." / "No robot is connected yet."
-  StackChan: seams.set_health_pair_wording(True). Reachy Mini: default False.
-services (existing, maipai_bot_host.services): host_update.configured_host_key() calls services.get("load_config")().update.host_key. Both bots already register "load_config"; a bot without it gets a plain error.
-health.build_health(..., away=None): the per-robot "away_message" key and the "lost the host for N minutes" line exist only when away is not None. StackChan passes a dict always (`getattr(behavior, "away_notices", None) or {}`); Reachy Mini passes nothing, so its document and text are unchanged.
-logging_setup.configure_logging(hosted: bool | None = None, *, root=None): hosted None reads MAIPAI_HUB_HOST=1. A hosted host raises "maipai_bot_host", the identity's package and "maipai_packages" to INFO. Reachy Mini's configure_logging(True/False) calls keep working (the argument is the same first positional one, formerly named verbose). The "no robot is connected" filter accepts "No robot is connected" and "No <display_name> is connected" (logging_setup.no_robot_texts()).
-run_loop.ConversationLoop(expression_engine: Any, face_detector: FaceDetectorLike | None): the bot's ExpressionEngine and FiveLandmarkDetector are passed in as before; the shared module only types them loosely (vision.recognize.FaceDetectorLike) and imports no bot module.
-Module names kept readable: service_cmd.LABEL, UNIT, TASK and host_release.REPO, RELEASE_BASE still work (computed from the identity on each read); the code uses service_cmd.label(), unit(), task() and host_release.repo(), release_base().
+brain_route.leave_hosted(units, has_tool, send)  ->  brain_route.leave_stock(units, has_tool, send)
+BrainSetup.on_leave_hosted                       ->  BrainSetup.on_leave_stock
+BrainSetup.apply("hosted", body)                 ->  BrainSetup.apply("stock", body)   (the mode word "hosted" now returns the "Pick stock, home, own or local" error)
+brain_route.ROUTES ("hosted", "custom")          ->  ("stock", "custom")
+brain_route.VOICE_LINE["hosted"]                 ->  VOICE_LINE["stock"]
+BrainSetup.current()["route"] == "hosted"        ->  == "stock"
+BrainSetup.current()["hosted_proven"]            ->  still there, same value; read the new ["stock_proven"] in new code
+brain_route.read() returns "hosted"              ->  returns "stock"
+robot.toml  brain_route = "hosted"               ->  brain_route = "stock"
 
-NOTES (code changes beyond the import rewrite; each message is what the bot printed before, with the command written from the identity):
-Every `stackchan ...` / `reachy-mini ...` in a message is identity.current().command; the user agent is "<command>-host-update"; health reads its port variable, default port and route from settings_port_env, settings_port_default and api_prefix; the log file is <data dir>/logs/<command>.log; the update key reader, the installed-version lookup (dist_name) and the import check (package) come from the identity.
-Logger names are now maipai_bot_host.run_loop and maipai_bot_host.presence.thermal (they were maipai_body.*).
-measure.stats moved with measure.budget (budget imports it; the two bots' copies were identical). budget.psutil_lister imports psutil when called; bot-host does not depend on it (the bot does).
-New dependency: segno (qr.py). psutil is a dev dependency only (one test).
-Where the two bots differed by one line the StackChan copy was taken (qr, voice_picker, brain_page: docstrings only).
+Kept on purpose:
+brain_route.HOSTED_PROVEN keeps its name (a bot may set or read it); it means "the stock route is proven".
+brain_route.TOOL ("self.brain.set_route") and the event name "brain_route" are unchanged.
+The firmware wire word stays "hosted": brain_route.WIRE = {"stock": "hosted", "custom": "custom"} and brain_route.FROM_WIRE are the only place it is written. The unit speaks "hosted"; on_event translates incoming "hosted" to the saved "stock", and set_route payloads use WIRE.
 
-LEFT:
-measure (everything except stats and budget: bench, battery, stamps, report, stand_in_hub, loop_bench, ...): not asked in this slice; they name the daemon and the unit's own processes. measure/__init__ stays in each bot, a light shared one now exists.
-service_cmd on Windows: written, not tested on a Windows machine (as before).
-dashboard server, cli.py, app.py, expression engine: unchanged, still in the bots.
-Each bot still passes its own ExpressionEngine and FiveLandmarkDetector to ConversationLoop.
+New: brain_route.migrate_saved_route(config_path) -> bool. config.load_config calls it before it validates the file, so an old brain_route = "hosted" or "cloud" is rewritten to "stock" once, on load. Nothing else in the file changes.
 
-TESTS (moved to bot-host/tests with identity fixtures: conftest `bot` runs a test once as StackChan and once as Reachy Mini; the exact per-bot text is in test_host_services_bots.py):
-test_measure_budget.py: the bots delete theirs (sc_ and rm_ copies were identical).
-test_thermal.py: the bots delete theirs (identical).
-test_logging_no_robot.py: the bots delete theirs.
-test_host_update.py: the bots delete theirs.
-test_host_update_channel.py: the bots delete theirs, except these four, which stay (they need the bot's config, example file or cli): test_update_host_key_is_one_setting_in_the_one_update_section, test_the_example_config_documents_host_key, test_the_cli_passes_from_and_check_to_the_service_update, test_the_cli_passes_allow_older_to_the_service_update. The key is now signed in pure Python, so the StackChan copy's openssl_cli import is not needed.
-test_service_and_health.py: the bots delete theirs, except test_the_settings_routes_serve_the_health_document_to_this_computer_only (both) and test_a_units_away_notice_shows_on_the_health_page_in_plain_words (StackChan only; they need the bot's backend and app).
-test_service_handover.py: the bots delete theirs, except test_the_button_route_needs_the_host_computer_a_confirm_and_a_service_that_is_not_installed (needs the bot's settings backend).
-test_qr.py: the bots delete the svg and route-body tests; they keep the backend route, real server and dashboard helper tests (those using settings_sim, settings_ui and SettingsServer).
-test_voice_picker.py: the bots delete the list-row, test-sentence and kokoro/kitten tests and the translation test of the picker's messages; they keep the bridge tests (reaction_state, voice_sample_wav), the route tests, the page tests, the page-sentence translation test and the docs test.
-test_host_services_bots.py (new, shared): identity defaults and the exact StackChan and Reachy Mini names, messages, user agent, port, health text, windows file, seam setters, the settle seam, and the rule that the moved files name no bot and import no maipai_body.
-Stay in the bots (they need a body, the expression engine, fake clients or tests.test_run_loop._make_loop): every run_loop test (test_run_loop, test_run_loop_live, test_run_loop_settle, test_bargein_run_loop, test_link_ladder_run_loop, test_link_loss_run_loop, test_offer_run_loop, test_watch_run_loop, test_motor_run_loop), test_motor_health, test_plain_health (scans the bot's source and degraded_banner), test_speech_health_push, test_games_budget_revisions (StackChan firmware patches). A bot that patched run_loop.SENSOR_SETTLE_S patches seams.sensor_settle_s instead.
+What each bot (StackChan, Reachy Mini) must change:
+1. Search the bot for HOSTED, hosted, "hosted" and leave_hosted. Use "stock" for the saved word, the mode word sent to BrainSetup.apply and your own state keys; keep "hosted" only where you speak to the firmware, through brain_route.WIRE.
+2. Rename calls to leave_hosted -> leave_stock and the on_leave_hosted hook -> on_leave_stock.
+3. Settings pages: post {mode: "stock"} (not "hosted"); read view["route"] == "stock"; prefer view["stock_proven"] over view["hosted_proven"].
+4. Delete the bot's own cloud -> hosted route migration; bot-host now rewrites an old "hosted" or "cloud" to "stock" in load_config. A bot's config model must accept "stock" for brain_route (it is read after the rewrite).
+5. Update docs, robot.example.toml, config examples and tests that show brain_route = "hosted" or "cloud".
+6. If the bot does not go through config.load_config, call brain_route.migrate_saved_route(path) once where it first reads robot.toml.

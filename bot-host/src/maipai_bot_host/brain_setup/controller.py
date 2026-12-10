@@ -24,7 +24,7 @@ class BrainSetup:
         timer: Callable[[str, str], dict[str, Any]] | None = None,
     ) -> None:
         self.config_path = Path(config_path)
-        self.on_leave_hosted: Callable[[], object] | None = None  # the host asks each unit to erase its vendor link
+        self.on_leave_stock: Callable[[], object] | None = None  # the host asks each unit to erase its vendor link
         self.llama = llama or runner.LlamaServer()
         self._session = session
         self._timer = timer or self._measure
@@ -52,10 +52,11 @@ class BrainSetup:
         return {
             "mode": mode,
             "route": brain_route.read(self.config_path),
-            "hosted_proven": brain_route.HOSTED_PROVEN,
+            "hosted_proven": brain_route.HOSTED_PROVEN,  # kept for current pages; same value as stock_proven
+            "stock_proven": brain_route.HOSTED_PROVEN,
             "voice_line": brain_route.VOICE_LINE,
             "kinds": brain_kinds.kinds(),
-            "stock_selected": brain_kinds.stock_brain() is not None and brain_route.read(self.config_path) == "hosted",
+            "stock_selected": brain_kinds.stock_brain() is not None and brain_route.read(self.config_path) == "stock",
             "stock_consent": brain_kinds.consent_state(self.config_path),
             "home_url": raw.get("home", {}).get("url", ""),
             "llm_url": llm.get("url", ""),
@@ -107,19 +108,18 @@ class BrainSetup:
 
     # -- applying a mode ---------------------------------------------------------------------------------------------------
     def apply(self, mode: str, body: dict[str, Any]) -> dict[str, Any]:
-        was_hosted = brain_route.read(self.config_path) == "hosted"
+        was_stock = brain_route.read(self.config_path) == "stock"
         was_local = self.current()["mode"] == "local"
-        leave = {"note": brain_route.LEAVE_NOTE} if was_hosted else {}
+        leave = {"note": brain_route.LEAVE_NOTE} if was_stock else {}
         if mode == brain_kinds.STOCK:
             if brain_kinds.stock_brain() is None:
                 return {"ok": False, "error": "This robot has no stock brain. Pick home, own or local."}
-            mode = "hosted"  # the stock kind is the hosted route; its logic is unchanged
         try:
-            if mode == "hosted":
+            if mode == brain_kinds.STOCK:
                 if not brain_route.HOSTED_PROVEN:
                     return {
                         "ok": False,
-                        "error": "The hosted route is planned, not ready: it needs a test build that shows M5Stack/Xiaozhi's server accepts this firmware. Pick Custom for now.",
+                        "error": "The stock route is planned, not ready: it needs a test build that shows M5Stack/Xiaozhi's server accepts this firmware. Pick Custom for now.",
                     }
                 if brain_kinds.needs_consent(self.config_path):
                     if body.get("confirm_notice") is not True:
@@ -130,13 +130,13 @@ class BrainSetup:
                             "notice_version": brain_kinds.NOTICE_VERSION,
                         }
                     brain_kinds.record_consent(self.config_path)
-                modes.set_values(self.config_path, "", {"brain_route": "hosted"})
+                modes.set_values(self.config_path, "", {"brain_route": "stock"})
                 removed = self._drop_local_stack(was_local)
                 return {"ok": True, "message": "Saved. Your voice now goes to M5Stack/Xiaozhi's servers, outside your home." + removed}
             if mode == "home":
                 modes.apply_home(self.config_path, str(body.get("url", "")))
                 modes.set_values(self.config_path, "", {"brain_route": "custom"})
-                self._leave_hosted_units(was_hosted)
+                self._leave_stock_units(was_stock)
                 removed = self._drop_local_stack(was_local)
                 return {
                     "ok": True,
@@ -149,7 +149,7 @@ class BrainSetup:
                     return {"ok": False, "error": "MaiPai Mini AI is not installed yet. Press Download first, then choose it."}
                 self._installed(choice)
                 modes.set_values(self.config_path, "", {"brain_route": "custom"})
-                self._leave_hosted_units(was_hosted)
+                self._leave_stock_units(was_stock)
                 self.start_if_enabled()
                 return {"ok": True, "message": "Saved. The host now uses MaiPai Mini AI.", **leave}
             if mode == "own":
@@ -162,12 +162,12 @@ class BrainSetup:
                     str(body.get("api_key_env", "")),
                 )
                 modes.set_values(self.config_path, "", {"brain_route": "custom"})
-                self._leave_hosted_units(was_hosted)
+                self._leave_stock_units(was_stock)
                 removed = self._drop_local_stack(was_local)
                 return {"ok": True, "message": "Saved. The host now uses your own stack. Restart the host to use it." + removed, **leave}
         except ValueError as error:
             return {"ok": False, "error": str(error)}
-        return {"ok": False, "error": "Pick hosted, home, own or local. The local stack is installed with the Install button."}
+        return {"ok": False, "error": "Pick stock, home, own or local. The local stack is installed with the Install button."}
 
     def _drop_local_stack(self, was_local: bool) -> str:
         """Leaving the small stack on this computer uninstalls it: the server stops, its downloaded files go and its config lines clear."""
@@ -178,11 +178,11 @@ class BrainSetup:
             return " The small stack could not be fully removed. Press Remove it on the Brain page to finish."
         return " The small stack on this computer was removed to free its disk space."
 
-    def _leave_hosted_units(self, was_hosted: bool) -> None:
+    def _leave_stock_units(self, was_stock: bool) -> None:
         """Only after the new setting is saved: each unit erases its vendor link and restarts."""
-        if was_hosted and self.on_leave_hosted is not None:
+        if was_stock and self.on_leave_stock is not None:
             try:
-                self.on_leave_hosted()
+                self.on_leave_stock()
             except Exception:
                 pass  # the saved route already changed; the unit keeps its link until asked again
 

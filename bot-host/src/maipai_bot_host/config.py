@@ -92,6 +92,9 @@ def load_config[ConfigT: BaseModel](
             raise FileNotFoundError("robot.example.toml is missing; reinstall the host")
         config_path.write_text(Path(template_path).read_text(encoding="utf-8"), encoding="utf-8")
         print(f"Created {config_path}. Edit this file to choose your brain and settings.")
+    from maipai_bot_host import brain_route
+
+    brain_route.migrate_saved_route(config_path)  # an old route word becomes stock once, before the bot's model reads the file
     try:
         return config_type.model_validate(tomllib.loads(config_path.read_text(encoding="utf-8")))
     except Exception as exc:

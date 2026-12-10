@@ -75,15 +75,16 @@ def test_identity_refuses_an_empty_stock_label():
         StockBrain(label=" ", description="d", uses_cloud_service=False)
 
 
-def test_controller_exposes_stock_and_keeps_the_hosted_route(configure, tmp_path):
+def test_controller_exposes_stock_and_keeps_the_stock_route(configure, tmp_path):
     configure(StockBrain(label="Cloud", description="d", uses_cloud_service=True))
     setup = BrainSetup(tmp_path / "robot.toml", tmp_path / "stack")
     view = setup.current()
     assert [k["id"] for k in view["kinds"]] == ["home", "own", "local", "stock"]
     assert view["stock_selected"] is False
-    # the route logic is the old hosted route: refused while it is unproven
-    assert setup.apply("stock", {}) == setup.apply("hosted", {})
+    # refused while the route is unproven; the old mode word "hosted" is no longer a mode
     assert setup.apply("stock", {})["ok"] is False
+    assert "planned" in setup.apply("stock", {})["error"]
+    assert setup.apply("hosted", {})["error"].startswith("Pick stock, home, own or local")
     configure(None)
     assert setup.apply("stock", {})["error"].startswith("This robot has no stock brain")
     assert "stock" not in [k["id"] for k in setup.current()["kinds"]]
@@ -124,7 +125,7 @@ def test_flag_true_asks_first_and_changes_nothing_until_confirmed(configure, pro
     result = setup.apply("stock", {"confirm_notice": True})
     assert result["ok"] is True
     raw = _toml(config)
-    assert raw["brain_route"] == "hosted"
+    assert raw["brain_route"] == "stock"
     assert raw["stock"]["notice_version"] == brain_kinds.NOTICE_VERSION
     assert datetime.fromisoformat(raw["stock"]["consent_at"]).utcoffset().total_seconds() == 0
     assert "# mine" in config.read_text(encoding="utf-8")
@@ -133,10 +134,10 @@ def test_flag_true_asks_first_and_changes_nothing_until_confirmed(configure, pro
     assert setup.apply("stock", {})["ok"] is True  # already given: no second ask
 
 
-def test_hosted_alias_is_asked_too(configure, proven, tmp_path):
+def test_the_old_hosted_word_is_not_a_mode(configure, proven, tmp_path):
     configure(StockBrain(label="Maker app", description="d", uses_cloud_service=True))
     setup = BrainSetup(tmp_path / "robot.toml", tmp_path / "stack")
-    assert setup.apply("hosted", {})["needs_consent"] is True
+    assert setup.apply("hosted", {})["ok"] is False
     assert not (tmp_path / "robot.toml").exists()
 
 
@@ -153,7 +154,7 @@ def test_flag_false_never_asks_and_writes_no_stock_table(configure, proven, tmp_
     }
     assert setup.apply("stock", {})["ok"] is True
     assert "stock" not in _toml(config)
-    assert _toml(config)["brain_route"] == "hosted"
+    assert _toml(config)["brain_route"] == "stock"
 
 
 def test_a_bumped_notice_version_asks_again(configure, proven, tmp_path, monkeypatch):
@@ -195,7 +196,6 @@ def test_no_stock_brain_is_unaffected_by_consent(configure, proven, tmp_path):
     assert brain_kinds.needs_consent(config) is False
     assert setup.current()["stock_consent"]["required"] is False
     assert setup.apply("stock", {"confirm_notice": True})["error"].startswith("This robot has no stock brain")
-    assert setup.apply("hosted", {})["ok"] is True  # the old route, no consent record
     assert "stock" not in _toml(config)
 
 
