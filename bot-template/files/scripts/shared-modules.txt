@@ -55,12 +55,16 @@ i18n_wakemaker.py
 i18n_welcome.py
 i18n_wizard.py
 identity.py
+local_guard.py
 model_assets.py
 part_labels.py
 reply_tags.py
 reply_variants.py
 seams.py
 services.py
+settings_keys.py
+settings_server.py
+settings_ui_p_qr.py
 shell_style.py
 speaker_evidence.py
 spec_pin.py
