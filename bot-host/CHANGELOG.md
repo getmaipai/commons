@@ -1,3 +1,7 @@
+## bot-host-v0.14.0: more capability names (2026-12-10)
+
+`capabilities.KNOWN` adds `canned_clips`, `egress_guard`, `health_panel`, `persistent_journal` and `resource_guard`. A bot may declare any of them (or leave them out to opt out) before it implements them, and shared pages hide the feature with `when_supported`. Version 0.12.0 stays with the package contract work.
+
 ## bot-host-v0.13.0: capabilities (2026-12-10)
 
 New `maipai_bot_host.capabilities` and optional `BotIdentity.capabilities` (a frozenset of names in `capabilities.KNOWN`: camera, child_gate, motion, own_brain, speaker_id, wake_word). `supports(name)` answers for the configured bot (none declared: false; an unknown name raises), `when_supported(name, html, otherwise="")` lets a shared page hide a feature a bot lacks, and `identity.configure` refuses a misspelled declaration. A bot adds a name when it gains the skill; a new name is added to `KNOWN` here first. Version 0.13.0 skips 0.11.0 and 0.12.0, which belong to the settings server and package contract work. With it, bot-template gains the "Commons first" rule and the duplication check.

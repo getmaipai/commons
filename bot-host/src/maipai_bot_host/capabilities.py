@@ -15,9 +15,14 @@ from collections.abc import Iterable
 
 KNOWN: dict[str, str] = {
     "camera": "The bot has a camera and can look at its surroundings.",
+    "canned_clips": "The bot plays the shared canned clips (speech/offline_clips.py) when no voice engine is ready.",
     "child_gate": "The bot applies the shared child and teen reply gate before it speaks.",
+    "egress_guard": "The bot proves and enforces that nothing leaves the home network except what the owner allowed.",
+    "health_panel": "The bot reports its health and battery on the shared health panel.",
     "motion": "The bot can move its body (head, arms, wheels) on a cue.",
     "own_brain": "The bot can run its own small model without the Home hub.",
+    "persistent_journal": "The bot keeps a crash-safe journal of what it did, readable after a restart.",
+    "resource_guard": "The bot watches memory, CPU and temperature and sheds optional work before it fails.",
     "speaker_id": "The bot can tell who is speaking from their voice.",
     "wake_word": "The bot listens for a wake word on its own microphone.",
 }
