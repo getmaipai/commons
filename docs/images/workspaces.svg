@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="Diagram: the ui, core and spec libraries and the docs-kit site kit in commons, and the products that pin each by tag.">
+<style>text{font:14px sans-serif;fill:#1a1a1a}.b{fill:#f3f0ff;stroke:#6b4fd8;stroke-width:1.5}.p{fill:#eef6f0;stroke:#2f7d4f;stroke-width:1.5}.t{font-weight:bold}.s{font-size:12px;fill:#555}line{stroke:#888;stroke-width:1.5}@media(prefers-color-scheme:dark){text{fill:#eee}.s{fill:#aaa}.b{fill:#2a2450}.p{fill:#1d3326}}</style>
+<rect width="640" height="300" fill="none"/>
+<text x="20" y="26" class="t">commons (tagged per workspace)</text>
+<text x="400" y="26" class="t">products (pin a tag)</text>
+<rect class="b" x="20" y="40" width="190" height="48" rx="8"/><text x="32" y="62" class="t">spec</text><text x="32" y="80" class="s">records and settings shapes</text>
+<rect class="b" x="20" y="100" width="190" height="48" rx="8"/><text x="32" y="122" class="t">core</text><text x="32" y="140" class="s">shared helpers</text>
+<rect class="b" x="20" y="160" width="190" height="48" rx="8"/><text x="32" y="182" class="t">ui</text><text x="32" y="200" class="s">interface kit</text>
+<rect class="b" x="20" y="220" width="190" height="48" rx="8"/><text x="32" y="242" class="t">docs-kit</text><text x="32" y="260" class="s">product site kit</text>
+<rect class="p" x="400" y="40" width="200" height="48" rx="8"/><text x="412" y="70">Home, Stack, Catalog</text>
+<rect class="p" x="400" y="100" width="200" height="48" rx="8"/><text x="412" y="130">Home, Stack</text>
+<rect class="p" x="400" y="160" width="200" height="48" rx="8"/><text x="412" y="190">Home</text>
+<rect class="p" x="400" y="220" width="200" height="48" rx="8"/><text x="412" y="250">Every product site</text>
+<line x1="210" y1="64" x2="400" y2="64"/><line x1="210" y1="124" x2="400" y2="124"/><line x1="210" y1="184" x2="400" y2="184"/><line x1="210" y1="244" x2="400" y2="244"/>
+</svg>

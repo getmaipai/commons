@@ -15,6 +15,8 @@
 
 Code every MaiPai product imports, published once and pinned by tag rather than copied. Nothing here phones home, and nothing here imports a product. Decided 2026-09-20 (see [the design record](docs/dev.md)) when the Stack became Home's engine layer.
 
+![Diagram: the ui, core and spec libraries and the docs-kit site kit in commons, and the products that pin each by tag.](docs/images/workspaces.svg)
+
 Status: pre-1.0. Home and the Stack run these libraries daily; expect rough edges.
 
 ## Workspaces and their tags
