@@ -53,7 +53,7 @@ Org standards apply and are auto-loaded from the parent directory
 
 `bash scripts/check.sh` from the repo root is the pre-commit gate: each
 workspace's own lint and tests, then the pinned `@maipai/standards` core
-(std-v0.4.2, resolved through a per-tag worktree beside this checkout).
+(std-v0.4.3, resolved through a per-tag worktree beside this checkout).
 
 ## Documentation
 
