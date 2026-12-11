@@ -85,6 +85,13 @@ mkdir -p "$work/kit"
 rsync -a --exclude node_modules "$here/docs-kit/" "$work/kit/"
 bash "$here/scripts/new-site.sh" "$work/docs/site" --name "MaiPai Sample" --repo getmaipai/sample --kit "$work/kit" >/dev/null
 cd "$work/docs/site"
+# A real product picture (a diagram) so the landing check passes. NO_PICTURE=1 leaves the placeholder: the build must fail.
+if [ -z "${NO_PICTURE:-}" ]; then
+  mkdir -p public/screens
+  printf '%s' '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#eee"/><text x="20" y="95" font-size="16">Sample overview</text></svg>' > public/screens/overview.svg
+  sed -i.bak 's#/screens/TODO-screenshot.png#/screens/overview.svg#; s#TODO one sentence on what the picture shows#The sample overview screen with one panel#' features.json
+  rm -f features.json.bak
+fi
 mv "$work/docs-sources.json.tmp" docs-sources.json
 bun install --silent
 bun run build

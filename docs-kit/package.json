@@ -1,6 +1,6 @@
 {
   "name": "@maipai/docs-kit",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": true,
   "description": "MaiPai's shared site kit: tokens, nav, footer, landing blocks, sponsors, plus the site scaffold. See ../docs/dev.md.",
   "license": "AGPL-3.0",

@@ -96,16 +96,26 @@ export function Footer({ site }: { site: SiteConfig }) {
 export type Switch = { name: string; note: string; on: boolean };
 
 /** Split hero: text left, an illustrated switch panel right. */
+/** A real picture of the product (screenshot, device photo, GIF or diagram) in the kit's frame. Never a logo. */
+export function ProductImage({ image }: { image: { src: string; alt: string; caption?: string } }) {
+  return (
+    <figure className="shot" style={{ margin: 0 }}>
+      <img src={withBase(image.src)} alt={image.alt} style={{ display: 'block', width: '100%', height: 'auto' }} />
+      {image.caption && <figcaption className="small" style={{ padding: '10px 14px' }}>{image.caption}</figcaption>}
+    </figure>
+  );
+}
+
 /** Secondary hero button for the site's demo. Renders nothing when no demo is set. */
 export function DemoCta({ site }: { site: SiteConfig }) {
   return site.demo ? <SiteLink className="btn" href={site.demo.href}>{site.demo.label}</SiteLink> : null;
 }
 
 export function Hero({
-  site, eyebrow, title, lead, small, command, ctas, badges, switches, caption,
+  site, image, eyebrow, title, lead, small, command, ctas, badges, switches, caption,
 }: {
-  site?: SiteConfig; eyebrow: string; title: ReactNode; lead: string; small: string; command: string;
-  ctas: ReactNode; badges: ReactNode; switches: Switch[]; caption: string;
+  site?: SiteConfig; image?: { src: string; alt: string; caption?: string }; eyebrow: string; title: ReactNode; lead: string; small: string; command: string;
+  ctas: ReactNode; badges: ReactNode; switches?: Switch[]; caption?: string;
 }) {
   return (
     <div className="herobg">
@@ -119,19 +129,21 @@ export function Hero({
           <CopyCommand command={command} />
           <div className="dl">{badges}</div>
         </div>
+        {image ? <ProductImage image={image} /> : (
         <figure className="shot" style={{ margin: 0 }}>
           <div className="bar" aria-hidden><i /><i /><i /></div>
           <div className="tg">
             <h4>Turn on what you use</h4>
-            {switches.map((s) => (
+            {(switches ?? []).map((s) => (
               <div className="tgr" key={s.name}>
                 <div>{s.name}<small>{s.note}</small></div>
                 <span className={`sw${s.on ? ' on' : ''}`} role="img" aria-label={s.on ? 'On' : 'Off'} />
               </div>
             ))}
           </div>
-          <figcaption className="cap">{caption}</figcaption>
+          <figcaption className="cap">{caption ?? ''}</figcaption>
         </figure>
+        )}
       </div>
     </div>
   );

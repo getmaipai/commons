@@ -13,4 +13,5 @@ rmSync('.kit', { recursive: true, force: true });
 mkdirSync('.kit/scripts', { recursive: true });
 cpSync(join(pkg, 'src'), '.kit/src', { recursive: true, dereference: true });
 cpSync(join(pkg, 'scripts', 'check-no-stars.ts'), '.kit/scripts/check-no-stars.ts', { dereference: true });
+cpSync(join(pkg, 'scripts', 'check-landing.ts'), '.kit/scripts/check-landing.ts', { dereference: true });
 console.log('Synced @maipai/docs-kit into .kit/');

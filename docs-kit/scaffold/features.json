@@ -6,6 +6,8 @@
     "lead": "TODO two sentences a non-technical person can read.",
     "small": "Open source, AGPL-3.0. TODO the platforms it runs on."
   },
+  "heroImage": { "src": "/screens/TODO-screenshot.png", "alt": "TODO one sentence on what the picture shows" },
+  "screens": [],
   "cta": { "label": "Get started", "href": "/docs" },
   "areas": [
     { "slug": "one", "name": "TODO first feature", "card": "TODO one sentence.", "icon": "<path d=\"M5 19c0-4 3-6 3-6l3 3s-2 3-6 3zM9 13c0-5 5-9 11-9 0 6-4 11-9 11\"/>" },

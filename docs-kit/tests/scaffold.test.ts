@@ -58,6 +58,16 @@ describe.skipIf(!!process.env.SKIP_SCAFFOLD_BUILD)('scaffold build', () => {
     expect(log).toContain('docs/user/bad.md');
     expect(existsSync(join(bad, 'docs/site/out/index.html'))).toBe(false);
   }, 300_000);
+  test('a landing with no real product picture fails the build with a plain message', () => {
+    const np = mkdtempSync(join(tmpdir(), 'sbnp-'));
+    const rb = Bun.spawnSync(['bash', join(root, 'scripts/build-scaffold.sh'), np], { env: { ...process.env, NO_PICTURE: '1' }, timeout: 280_000 });
+    expect(rb.exitCode).not.toBe(0);
+    expect(rb.stdout.toString() + rb.stderr.toString()).toContain('needs at least one real picture of the product');
+    expect(existsSync(join(np, 'docs/site/out/index.html'))).toBe(false);
+  }, 300_000);
+  test('landing shows the product picture', () => {
+    expect(read(join(out, 'index.html'))).toContain('overview.svg');
+  });
   test('has About, Legal and a docs page; an unfronted plan is not published', () => {
     expect(existsSync(join(out, 'about.html')) || existsSync(join(out, 'about/index.html'))).toBe(true);
     expect(read(join(out, existsSync(join(out, 'legal.html')) ? 'legal.html' : 'legal/index.html'))).toContain('not affiliated with');

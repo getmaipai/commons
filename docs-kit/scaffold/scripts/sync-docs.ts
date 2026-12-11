@@ -4,21 +4,21 @@
 // 0. Extra page roots (docs-sources.json) are included and gated the same way as the repo's own pages.
 // 1. Publish rule: a file under <repo>/docs is a page only if its front matter has `type:` and `audience:`.
 //    No front matter means a log, plan or note: skipped, never published. Half a front matter fails the sync.
-// 2. Docs gate: runs the org standards core's docs gate (std-v0.4.1) on this repo and on each repo that owns a shared
+// 2. Docs gate: runs the org standards core's docs gate (std-v0.4.2) on this repo and on each repo that owns a shared
 //    source folder, then its publish check on every file copied. Missing core: a warning, or a stop with --require-gate.
 // 3. Release highlights: the newest released CHANGELOG.md section becomes content/release.json for the landing page.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 
-const STD_TAG = 'std-v0.4.1';
+const STD_TAG = 'std-v0.4.2';
 const repoRoot = resolve('../..'); // <repo>/docs/site -> <repo>
 const docsRoot = join(repoRoot, 'docs');
 const out = resolve('content');
 const requireGate = process.argv.includes('--require-gate');
 
 // --- docs gate -------------------------------------------------------------------------------
-// The org standards core's docs gate (std-v0.4.1): `bun <core>/standards/bin/docs-gate.ts <repo-root>` checks every
+// The org standards core's docs gate (std-v0.4.2): `bun <core>/standards/bin/docs-gate.ts <repo-root>` checks every
 // page of one repo against docs/.docs-gate-baseline.json; `--publishable <file>...` refuses a file with no front matter.
 // A shared source folder belongs to another repo, so that repo is gated too (its own baseline applies).
 // Adopting an existing repo: write the baseline once with `bun <core>/standards/bin/docs-gate.ts . --write-baseline`.
@@ -162,6 +162,11 @@ for (const [dir, entries] of pagesIn) {
 }
 mkdirSync(join(out, 'docs'), { recursive: true });
 writeFileSync(join(out, 'docs', 'meta.json'), JSON.stringify({ pages: ['index', ...[...(pagesIn.get('') ?? [])]] }, null, 2) + '\n');
+// Landing picture check: the build fails when features.json has no real product picture (screenshot, photo, GIF or diagram).
+{
+  const r = spawnSync('bun', ['.kit/scripts/check-landing.ts', 'features.json', 'public'], { stdio: 'inherit' });
+  if (r.status !== 0) process.exit(1);
+}
 const feat = JSON.parse(readFileSync(resolve('features.json'), 'utf8')) as { hero: { lead: string } };
 writeFileSync(join(out, 'docs', 'index.md'), `---\ntitle: Documentation\ndescription: ${JSON.stringify(feat.hero.lead)}\n---\n\nStart with the user guide. The developer guide is for people who build on or work on the project.\n`);
 

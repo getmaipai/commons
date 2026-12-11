@@ -4,6 +4,14 @@ Versions follow semver, tagged `docs-kit-vX.Y.Z`. Everything stays `0.x` until S
 
 ## [Unreleased]
 
+## [docs-kit-v0.2.4] - 2026-12-10
+
+### Added
+- The landing config must carry a real picture of the product: `heroImage` or a `screens` entry in `features.json`, with alt text, not a logo. `scripts/check-landing.ts` fails `bun run sync` and the build with a plain message otherwise. `ProductImage` renders it; `Hero` takes an optional `image` (and `switches` and `caption` are now optional).
+
+### Changed
+- Scaffold pins the org standards core to `std-v0.4.2` (std-v0.4.3 was not tagged yet).
+
 ## [docs-kit-v0.2.3] - 2026-12-09
 
 ### Added

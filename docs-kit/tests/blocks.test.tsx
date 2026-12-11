@@ -21,6 +21,14 @@ const site: SiteConfig = {
 };
 const html = (el: React.ReactElement) => renderToStaticMarkup(el);
 
+describe('hero picture', () => {
+  test('Hero renders a product image instead of the switch panel', () => {
+    const out = html(<Hero image={{ src: '/screens/o.png', alt: 'The overview screen', caption: 'Overview' }} eyebrow="e" title="T" lead="l" small="s" command="c" ctas={null} badges={null} />);
+    expect(out).toContain('alt="The overview screen"');
+    expect(out).not.toContain('Turn on what you use');
+  });
+});
+
 describe('demo link', () => {
   const demo = { label: 'Try it', href: '/play' };
   test('nothing renders without a demo', () => {
