@@ -9,7 +9,7 @@
 
 <p align="center">
 
-[Documentation](docs/dev.md) · [Releases](https://github.com/getmaipai/commons/tags) · [Sponsor](https://github.com/sponsors/getmaipai)
+[Documentation](docs/dev.md) · [Releases](https://github.com/getmaipai/commons/tags) · [Sponsor](https://github.com/sponsors/JesseWebDotCom)
 
 </p>
 
@@ -67,7 +67,7 @@ MaiPai Commons was built with the help of AI. All code is tested and scanned bef
 
 ## Sponsor
 
-MaiPai is free and open source. Sponsorships pay for the hardware and time it takes to build and test it. [Sponsor on GitHub](https://github.com/sponsors/getmaipai).
+MaiPai is free and open source. Sponsorships pay for the hardware and time it takes to build and test it. [Sponsor on GitHub](https://github.com/sponsors/JesseWebDotCom).
 
 <details>
 <summary>Legal notice</summary>

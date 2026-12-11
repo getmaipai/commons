@@ -14,7 +14,7 @@ const site: SiteConfig = {
   docsHref: '/docs',
   featuresHref: '/features',
   getStartedHref: '/docs/user/install',
-  sponsorHref: 'https://github.com/sponsors/getmaipai',
+  sponsorHref: 'https://github.com/sponsors/JesseWebDotCom',
   legalHref: '/legal',
   privacyHref: '/docs/user/privacy',
   aboutHref: '/about',
@@ -52,7 +52,7 @@ describe('nav', () => {
   const out = html(<Nav site={site} />);
   test('has one Docs link, a Sponsor link and View on GitHub', () => {
     expect(out.match(/>Docs</g)?.length).toBe(1);
-    expect(out).toContain('href="https://github.com/sponsors/getmaipai"');
+    expect(out).toContain('href="https://github.com/sponsors/JesseWebDotCom"');
     expect(out).toContain('View on GitHub');
     expect(out).toContain('href="https://github.com/getmaipai/stack"');
   });

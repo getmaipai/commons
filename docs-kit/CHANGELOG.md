@@ -4,6 +4,10 @@ Versions follow semver, tagged `docs-kit-vX.Y.Z`. Everything stays `0.x` until S
 
 ## [Unreleased]
 
+## [docs-kit-v0.2.6] - 2026-12-11
+
+- Sponsor links point to https://github.com/sponsors/JesseWebDotCom until the org Sponsors profile is approved (scaffold default, sponsors.json).
+
 ## [docs-kit-v0.2.5] - 2026-12-10
 
 ### Changed

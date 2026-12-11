@@ -7,7 +7,7 @@ export type SiteConfig = {
   docsHref: string; // the one Docs link
   featuresHref?: string; // omit when the site has no features index
   getStartedHref: string;
-  sponsorHref: string; // https://github.com/sponsors/getmaipai for org repos
+  sponsorHref: string; // https://github.com/sponsors/JesseWebDotCom until the org profile is approved
   legalHref: string; // the Legal notice page
   privacyHref?: string;
   aboutHref?: string; // the AI transparency About page

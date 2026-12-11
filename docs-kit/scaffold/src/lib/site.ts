@@ -9,7 +9,7 @@ export const site: SiteConfig = {
   logo: { light: '/brand/logo-light.svg', dark: '/brand/logo-dark.svg' },
   docsHref: '/docs',
   getStartedHref: '/docs',
-  sponsorHref: 'https://github.com/sponsors/__USER__',
+  sponsorHref: 'https://github.com/sponsors/JesseWebDotCom',
   legalHref: '/legal',
   aboutHref: '/about',
   // Try-it demo (playground, simulator, live demo): uncomment to show a link beside Docs and a hero button.
