@@ -27,10 +27,10 @@ You know it worked when `out/index.html` exists and the build prints no star-che
 
 `bun run sync` copies pages from the repo's `docs/` folder. A file is a page only when its front matter has `type:` and `audience:`. A file with no front matter (a log, plan or bench note) is never published. A file with only one of the two fails the sync.
 
-Before it copies anything the sync runs the docs gate from the org standards core, `std-v0.4.2`: the gate on this repo, the gate on each repo that owns a shared source folder, then the publish check on every file copied. A new violation stops the build and prints the page and the rule.
+Before it copies anything the sync runs the docs gate from the org standards core, `std-v0.4.3`: the gate on this repo, the gate on each repo that owns a shared source folder, then the publish check on every file copied. A new violation stops the build and prints the page and the rule.
 
 - The core is found through `MAIPAI_STANDARDS_DIR` (default: the `.github` checkout next to this repo). Without it the sync warns and continues for a local preview; add `--require-gate` (`bun scripts/sync-docs.ts --require-gate`) before publishing.
-- A repo that already has old pages writes its baseline once: `bun "$STANDARDS_DIR/standards/bin/docs-gate.ts" . --write-baseline`, where `STANDARDS_DIR` comes from `bash ../.github/standards/bin/ensure-tag.sh std-v0.4.2`. Commit `docs/.docs-gate-baseline.json`. A new site has none.
+- A repo that already has old pages writes its baseline once: `bun "$STANDARDS_DIR/standards/bin/docs-gate.ts" . --write-baseline`, where `STANDARDS_DIR` comes from `bash ../.github/standards/bin/ensure-tag.sh std-v0.4.3`. Commit `docs/.docs-gate-baseline.json`. A new site has none.
 - Fix a page, then run the gate with `--shrink` to drop its baseline entry. The baseline only shrinks.
 
 ## Include pages shared from another repo
@@ -50,7 +50,7 @@ Pages that several repos need live once, in one repo, and each site includes the
 
 ## Keep the chrome standard
 
-The nav has one Docs link, a Sponsor link and a "View on GitHub" link. The footer has the legal notice link and the licence line. The build fails if any source here contains a star count, a star button or code that reads star data from GitHub. The landing page must show a real picture of the product: a screenshot, device photo, GIF or diagram, never a logo. Put the file in `public/screens/` and set `heroImage` (`{ "src": "/screens/overview.png", "alt": "one sentence on what it shows" }`) or add entries to `screens` in `features.json`. The hero shows it. If none is set, or the only images are logos or have no alt text, `bun run sync` and `bun run build` stop with a plain message (`scripts/check-landing.ts`).
+The nav has one Docs link, a Sponsor link and a "View on GitHub" link. The footer has the legal notice link and the licence line. The build fails if any source here contains a star count, a star button or code that reads star data from GitHub. The landing page must show a real picture of the product: a screenshot, device photo, GIF or diagram, never a logo. Put the file in `public/screens/` and set `heroImage` (`{ "src": "/screens/overview.png", "alt": "one sentence on what it shows" }`) or add entries to `screens` in `features.json`. The hero shows it through a plain `<img>` with alt text in `src/app/page.tsx`, which is also what the docs gate (`site-home-image`) looks for; keep it a literal image tag. If none is set, or the only images are logos or have no alt text, `bun run sync` and `bun run build` stop with a plain message (`scripts/check-landing.ts`).
 
 If the product has a try-it demo, set `demo: { label: 'Try it', href: '...' }` in `src/lib/site.ts`: the nav gets a link beside Docs and the landing hero gets a secondary button (an internal path gets the base path; a full web address is used as is). Without `demo` nothing renders; the README link row of the repo carries the same link second, after Docs. Do not add other per-site nav links; put extra links in `footerLinks` in `src/lib/site.ts`.
 

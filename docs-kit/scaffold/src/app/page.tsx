@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { DemoCta, Footer, InfoCards, Kit, Nav, ProductImage, Section, Sponsors } from '@maipai/docs-kit';
+import { DemoCta, Footer, InfoCards, Kit, Nav, Section, Sponsors, withBase } from '@maipai/docs-kit';
 import { features, release, site } from '@/lib/site';
 
 export const metadata = { title: site.name, description: features.hero.lead };
@@ -26,7 +26,10 @@ export default function Page() {
               <DemoCta site={site} />
             </div>
           </div>
-          <ProductImage image={shot} />
+          {/* A literal <img> with alt text: the docs gate (site-home-image) reads this file for a real product picture. */}
+          <figure className="shot" style={{ margin: 0 }}>
+            <img src={withBase(shot.src)} alt={shot.alt} style={{ display: 'block', width: '100%', height: 'auto' }} />
+          </figure>
         </div>
       </div>
       <Section alt eyebrow="What it does" title={`What ${site.name} takes care of.`}>

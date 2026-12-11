@@ -4,6 +4,11 @@ Versions follow semver, tagged `docs-kit-vX.Y.Z`. Everything stays `0.x` until S
 
 ## [Unreleased]
 
+## [docs-kit-v0.2.5] - 2026-12-10
+
+### Changed
+- Scaffold pins the org standards core to `std-v0.4.3` (was `std-v0.4.2`), whose `site-home-image` rule reads the landing source for a literal `<img>` with alt text. The scaffold landing now uses one instead of `ProductImage`.
+
 ## [docs-kit-v0.2.4] - 2026-12-10
 
 ### Added
