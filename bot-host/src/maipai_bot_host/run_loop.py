@@ -53,8 +53,8 @@ from maipai_bot_host.presence.carry_reaction import (
     line_allowed,
 )
 from maipai_bot_host.presence.funnel import FunnelState, FunnelView, SettleGate
-from maipai_bot_host.presence.knock import KnockDetector
 from maipai_bot_host.presence.handling import HandlingMonitor, HandlingReport
+from maipai_bot_host.presence.knock import KnockDetector
 from maipai_bot_host.presence.motion_state import MotionState
 from maipai_bot_host.presence.observations import PresenceObservation, read_presence
 from maipai_bot_host.presence.power import HeatLadder, PowerLadder, PowerLevel, child_pool, line_id
