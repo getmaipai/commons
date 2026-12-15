@@ -55,6 +55,19 @@ def assemble(table: SettingsTable, lang: str | None = None) -> tuple[str, str]:
     return shell.fill(css, values), shell.fill(js, values).replace("</script", "<\\/script")
 
 
+def _boot() -> str:
+    """The chrome as plain markup, so the sidebar and the search box are in the first HTML; the script replaces it with the live one."""
+    return (
+        '<div id="boot"><div class="app">'
+        + shell_style.sidebar_html("")
+        + '<div class="pane"><div class="col"><div class="bar">'
+        + shell_style.search_html()
+        + "</div></div></div></div>"
+        + shell_style.bottom_html("")
+        + "</div>"
+    )
+
+
 def render_page(lang: str | None = None) -> bytes:
     """The whole page for one language: one HTML document with its own style and script, no outside file."""
     table = current()
@@ -67,6 +80,7 @@ def render_page(lang: str | None = None) -> bytes:
             "CODE": code,
             "ICON": html.escape(shell_style.brand_icon().replace("{theme}", "light"), quote=True),
             "TITLE": html.escape(strings.get("settings.title") or identity.current().display_name),
+            "BOOT": _boot(),
             "CSS": css,
             "JS": js,
             "STRINGS": json.dumps(strings).replace("</", "<\\/"),

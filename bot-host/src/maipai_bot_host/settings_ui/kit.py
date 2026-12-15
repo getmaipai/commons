@@ -92,7 +92,8 @@ PAGE = r"""<!doctype html><html lang='__CODE__'><head><meta charset='utf-8'>
 <link rel='icon' href='__ICON__'>
 <title>__TITLE__</title>
 <style>__CSS__</style>
-</head><body>
+</head><body class="a2">
+__BOOT__
 <noscript>__TITLE__</noscript>
 <script>
 let S=__STRINGS__;

@@ -104,7 +104,7 @@ input.tx{border:0;background:none;color:var(--fg);font:400 17px/1.2 var(--font);
 JS = r"""
 /* ---- the settings engine (settings_ui/shell.py) ---- */
 const NAV2=__NAV__,HIDDEN=__HIDDEN__,FRONT=__FRONT__,ROUTES=__ROUTES__,WRAPPED=__WRAPPED__,GSTART=__GSTART__,PATHS=__PATHS__,BRAND=__BRAND__,SPONSOR='__SPONSOR__';
-const HOME=__HOME__,NAVIDS=new Set(NAV2.map(n=>n[0]));
+const SECT='/settings/',HOME=__HOME__,NAVIDS=new Set(NAV2.map(n=>n[0]));
 const STOCK=__STOCK__;const STOCKNAME=()=>T(STOCK&&STOCK.label?STOCK.label:'Stock'); /* the bot's stock brain from its identity (null: it has none), shared by the AI pages */
 __RESOLVE__
 /* what a bot overrides; every hook has a plain default, so a bot sets only the ones it needs (in one of its page modules) */
@@ -127,10 +127,12 @@ const IC={brain:'M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 003 3h1V4zM15 
  mic:'M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3',cam:'M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 100-8 4 4 0 000 8z',lock:'M7 11V8a5 5 0 0110 0v3M6 11h12v9H6z',key:'M15 7a4 4 0 11-3.5 6L4 20.5V17h3v-3h3l1.5-1.5A4 4 0 0115 7z',
  talk:'M4 5h16v11H9l-5 4z',box:'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10',game:'M6 9h12a3 3 0 013 3v3a3 3 0 01-5 2l-1-1H9l-1 1a3 3 0 01-5-2v-3a3 3 0 013-3zM8 11v3M6.5 12.5h3',info:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v5M12 8h.01',gear:'M12 8a4 4 0 100 8 4 4 0 000-8zM3 12h2M19 12h2M12 3v2M12 19v2',plus:'M12 5v14M5 12h14',check:'M5 12l5 5 9-10',people:'M9 11a3 3 0 100-6 3 3 0 000 6zM3 19a6 6 0 0112 0M17 11a3 3 0 100-6M21 19a5 5 0 00-4-5'};
 /* the address bar: #page or #page/detail. An old address lands on its new place and the bar is rewritten to it */
-function nav(page,detail){const t='#'+page+(detail?'/'+detail:'');if(location.hash!==t)location.hash=t;else render()}
-function loc(){const raw=(location.hash||'#'+HOME).slice(1),[a,b]=raw.split('/'),r=resolveRoute(a,b||'');
+function setUrl(t,replace){try{if(replace)history.replaceState(null,'',t);else history.pushState(null,'',t);return true}catch(e){return false}}  /* a file:// preview cannot change its path */
+function nav(page,detail,replace){const t=SECT+page+(detail?'/'+detail:'');if(location.pathname===t){render();return}
+ if(setUrl(t,replace))render();else{const h2='#'+page+(detail?'/'+detail:'');if(location.hash!==h2)location.hash=h2;else render()}}
+function loc(){let raw=location.pathname.startsWith(SECT)?decodeURIComponent(location.pathname.slice(SECT.length)):(location.hash||'').slice(1);const [a,b]=(raw||HOME).split('/'),r=resolveRoute(a,b||'');
  if(r.url){location.replace(r.url);return{page:HOME,detail:''}}
- const t=r.page+(r.detail?'/'+r.detail:'');if(location.hash&&raw!==t){if(r.tab)HOOKS.tab(r.tab);history.replaceState(null,'','#'+t)}
+ const t=r.page+(r.detail?'/'+r.detail:'');if(raw!==t||location.hash){if(r.tab)HOOKS.tab(r.tab);setUrl(SECT+t+location.search,true)}
  return{page:r.page,detail:r.detail}}
 /* rows */
 function chev(){return SVG(IC.chev,'chev')}
@@ -213,9 +215,9 @@ if(!window.__findInit){window.__findInit=1;
  const mq=matchMedia('(max-width:760px)');if(mq.addEventListener)mq.addEventListener('change',findPlace)}
 /* chrome: the left column (brand, search, navigation, language, sponsors) and the main pane */
 const sponsorLine=()=>[T('Support this project: '),h('a',{href:SPONSOR,target:'_blank',rel:'noopener noreferrer'},'GitHub Sponsors'),'.'];
-function navClick(n){return e=>{if(n[2].startsWith('/settings#')){e.preventDefault();if(HOOKS.locked(n[0],'')){toast(HOOKS.lockText());return}nav(n[0],'')}}}
-function shell(){document.body.classList.add('a2');
- const side=h('nav',{class:'side','aria-label':T('Sections')},h('a',{class:'brand',href:'#'+HOME},h('img',{class:'lt',src:BRAND.icon.replace('{theme}','light'),alt:'',width:30,height:30}),h('img',{class:'dk',src:BRAND.icon.replace('{theme}','dark'),alt:'',width:30,height:30}),BRAND.title),
+function navClick(n){return e=>{if(n[2].startsWith(SECT)&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();if(HOOKS.locked(n[0],'')){toast(HOOKS.lockText());return}nav(n[0],'')}}}
+function shell(){document.body.classList.add('a2');const bt=document.getElementById('boot');if(bt)bt.remove();
+ const side=h('nav',{class:'side','aria-label':T('Sections')},h('a',{class:'brand',href:'/'},h('img',{class:'lt',src:BRAND.icon.replace('{theme}','light'),alt:'',width:30,height:30}),h('img',{class:'dk',src:BRAND.icon.replace('{theme}','dark'),alt:'',width:30,height:30}),BRAND.title),
   findBlock(),
   h('div',{class:'nv'},NAV2.map(n=>h('a',{href:n[2],'data-nav':n[0],onclick:navClick(n)},SVG(n[3]),T(n[1])))),
   h('div',{class:'foot'},typeof dashLangPicker==='function'?dashLangPicker('side'):null,...sponsorLine()));
@@ -249,14 +251,14 @@ const OWNASK=new Set();
 const DETAIL={};
 let RG=0;
 async function render(){RG++;const{page,detail}=loc();applyLocks();
- if(HOOKS.locked(page,detail)){toast(HOOKS.lockText());location.replace('#'+HOME);return}
+ if(HOOKS.locked(page,detail)){toast(HOOKS.lockText());location.replace(SECT+HOME);return}
  setNav(page);const v=$('#view');if(!v)return;
  v.replaceChildren();document.body.classList.toggle('detail',!!detail);
  const def=detail?DETAIL[page+'/'+detail]:(PAGE2[page]||(FRONT[page]?(w=>frontPage(w,page)):null));(()=>{const m=document.getElementById('main');if(m)m.scrollTo({top:0})})();
  try{if(!def){if(detail)nav(page,'');else if(page!==HOME)nav(HOME,'');else add(v,h('p',{class:'empty2'},T('net_error')))}
   else{const ld=detail&&!OWNASK.has(page+'/'+detail)?askLine(T('Asking your robot...')):null,run=def(v);if(ld)v.append(ld);try{await run}finally{if(ld)ld.remove()}HOOKS.after(v,page)}}
  catch(e){console.error(e);add(v,h('p',{class:'empty2'},T('net_error')))}}
-async function main(){if(typeof dashInit==='function')await dashInit();shell();await HOOKS.boot();addEventListener('hashchange',render);render()}
+async function main(){if(typeof dashInit==='function')await dashInit();shell();await HOOKS.boot();addEventListener('popstate',render);render()}
 """
 
 

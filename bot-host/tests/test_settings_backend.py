@@ -207,7 +207,7 @@ def test_brain_reads_and_buttons(backend):
     assert body_of(backend.route_get(api("/brain"), "en", True)) == {"mode": "none"}
     assert body_of(backend.route_get(api("/brain/mini-ai"), "en", True)) == {"chip": "ok"}
     page = backend.route_get("/brain", "en", True)
-    assert page[0] == 200 and b"/settings#ai" in page[2]
+    assert page[0] == 200 and b"/settings/ai" in page[2]
     assert backend.route_get("/brain", "en", False)[0] == 403
     assert backend.route_post(api("/brain/test"), {"kind": "model", "url": "u", "model": "m", "api_key": "k"}, True) == (
         200,
@@ -612,3 +612,11 @@ def test_importing_the_module_loads_nothing_heavy():
     )
     done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=SRC.parents[2])
     assert done.returncode == 0, done.stdout + done.stderr
+
+
+def test_a_settings_section_address_serves_the_settings_page(backend, monkeypatch):
+    monkeypatch.setattr(backend, "render_page", lambda lang: b"<page>")
+    for path in ("/settings/ai", "/settings/system", "/settings/ai/mini"):
+        status, ctype, body = backend.route_get(path, "en", True)
+        assert (status, ctype) == (200, "text/html; charset=utf-8"), path
+    assert backend.route_get("/settings/ai", "en", False)[0] == 403

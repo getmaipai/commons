@@ -108,7 +108,8 @@ class _Handler(BaseHTTPRequestHandler):
         hooks = self.server.hooks
         if hooks.get_route is not None and hooks.get_route(self, path):
             return
-        if path == "/settings" or path.startswith((f"{identity.current().api_prefix}/settings", *hooks.settings_prefixes)):
+        settings_prefixes = ("/settings/", f"{identity.current().api_prefix}/settings", *hooks.settings_prefixes)
+        if path == "/settings" or path.startswith(settings_prefixes):
             return self._get_settings(path)
         if path in ASSETS:
             if hooks.static_dir is None:

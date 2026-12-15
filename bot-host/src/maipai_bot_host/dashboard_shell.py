@@ -7,6 +7,8 @@ call. This module never imports a bot package.
 
 from __future__ import annotations
 
+import html
+
 from maipai_bot_host import seams, shell_style
 
 # The tabs are the sidebar items of the settings page (``shell_style.nav()``: six by default, or the bot's own); a wrapped page names the
@@ -48,10 +50,32 @@ def resolve_active(key: str) -> str:
     """The nav id a page key lights up. The mapped id wins when this bot's nav has it (the bot's table first, then ``ACTIVE``); else the
     first item whose id equals the key; else "home". Never raises (a nav without "home" still returns "home", which then marks no item)."""
     ids = [item[0] for item in shell_style.nav()]
+    if key in ids:  # a page that is a nav item lights itself, whatever the tables say
+        return key
     mapped = wrapped_active().get(key) or ACTIVE.get(key, key)
     if mapped in ids:
         return mapped
     return key if key in ids else "home"
+
+
+def parent_of(key: str) -> str | None:
+    """The nav id a page with no item of its own sits under (the bot's table, then ``ACTIVE``), or None when the page is an item."""
+    ids = [item[0] for item in shell_style.nav()]
+    if key in ids:
+        return None
+    parent = wrapped_active().get(key) or ACTIVE.get(key)
+    return parent if parent in ids and parent != key else None
+
+
+def crumb_html(key: str) -> str:
+    """The one way back from a page that has no sidebar item: a link to the item it sits under. Empty for a page that is an item."""
+    parent = parent_of(key)
+    if parent is None:
+        return ""
+    for ident, label, path, _icon in shell_style.nav():
+        if ident == parent:
+            return f'<a class="crumb" href="{path}">\u2039 {html.escape(label)}</a>'
+    return ""
 
 
 def apply(page: str, active: str) -> str:
@@ -67,7 +91,7 @@ def apply(page: str, active: str) -> str:
         + shell_style.search_html()
         + "</div>"
     )
-    page = page.replace("<body><main>", head + "<main>", 1)
+    page = page.replace("<body><main>", head + "<main>" + crumb_html(active), 1)
     footer = seams.footer_html_fn() if seams.footer_html_fn else ""
     page = page.replace("</style>", seams.footer_css + "</style>", 1)
     page = page.replace(

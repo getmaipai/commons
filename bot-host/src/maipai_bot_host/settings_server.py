@@ -71,7 +71,7 @@ class _Handler(BaseHTTPRequestHandler):
         """An address nothing answers: a browser gets a plain page with a way back, a program gets one plain sentence in JSON."""
         if path == "/":
             self.send_response(HTTPStatus.FOUND)
-            self.send_header("Location", "/settings")
+            self.send_header("Location", "/settings/home")
             self.send_header("Content-Length", "0")
             self.end_headers()
             return

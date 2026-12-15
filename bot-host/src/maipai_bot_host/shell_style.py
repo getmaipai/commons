@@ -19,31 +19,40 @@ PERSONALIZE_LABEL = "Personalize"
 HOME_LABEL = "Home"
 # The label of the third item (AI is its own section, away from System and Control). The same rule: one constant, one i18n key.
 AI_LABEL = "AI"
-# (id, label, path, icon path). The path of a settings page item opens the settings page on that item.
+# (id, label, path, icon path). Every item is its own address: Home is "/", a settings section is "/settings/<id>", a bot page keeps its own path.
 NAV: tuple[tuple[str, str, str, str], ...] = (
-    ("home", HOME_LABEL, "/settings#home", "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"),
+    ("home", HOME_LABEL, "/", "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"),
     (
         "personalize",
         PERSONALIZE_LABEL,
-        "/settings#personalize",
+        "/settings/personalize",
         "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2 2.2.8-2.2.8L19 22l-.8-2.2-2.2-.8 2.2-.8z",
     ),
     (
         "ai",
         AI_LABEL,
-        "/settings#ai",
+        "/settings/ai",
         "M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 003 3h1V4zM15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-3 3h-1V4z",
     ),
-    ("network", "Network", "/settings#network", "M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0M12 20h.01"),
-    ("control", "Control", "/settings#control", "M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"),
+    ("network", "Network", "/settings/network", "M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0M12 20h.01"),
+    ("control", "Control", "/settings/control", "M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"),
     (
         "system",
         "System",
-        "/settings#system",
+        "/settings/system",
         "M12 8a4 4 0 100 8 4 4 0 000-8zM3 12h2M19 12h2M12 3v2M12 19v2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4",
     ),
 )
 SEARCH_PLACEHOLDER = "Search settings"
+
+
+def _address(item: tuple) -> tuple[str, str, str, str]:
+    """One nav item with a real address: an older ``/settings#<id>`` path becomes ``/settings/<id>``, and ``/settings#home`` becomes ``/`` (Home)."""
+    ident, label, path, icon = item
+    if path.startswith("/settings#"):
+        section = path.split("#", 1)[1]
+        path = "/" if section == "home" else f"/settings/{section}"
+    return ident, label, path, icon
 
 
 def nav() -> tuple[tuple[str, str, str, str], ...]:
@@ -52,7 +61,7 @@ def nav() -> tuple[tuple[str, str, str, str], ...]:
         custom = identity.current().nav
     except RuntimeError:
         return NAV
-    return tuple(tuple(item) for item in custom) if custom else NAV  # type: ignore[misc]
+    return tuple(_address(tuple(item)) for item in custom) if custom else NAV  # type: ignore[arg-type]
 
 
 SPONSOR_LINE = 'Support this project: <a href="https://github.com/sponsors/JesseWebDotCom">GitHub Sponsors</a>.'
@@ -93,6 +102,7 @@ body.a2{margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--bg)
 .bottom a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bottom a[aria-current=page]{color:var(--ac)}
 .side .nv a.nl,.bottom a.nl{color:var(--mut);opacity:.55;cursor:not-allowed}.side .nv a.nl:hover{background:none}.nlk{margin-left:auto;display:inline-flex}.nlk svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bottom a.nl .nlk{position:absolute;margin:0;transform:translate(14px,-12px)}.bottom a{position:relative}
+.a2 .crumb{display:inline-flex;align-items:center;gap:4px;margin:14px 0 0 2px;color:var(--ac);font:500 15px/1 var(--font);text-decoration:none}.a2 .crumb:hover{text-decoration:underline}
 .a2 .foot2{margin:40px 0 0;color:var(--mut);font-size:13px;text-align:center}.a2 .foot2 a{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:760px){
@@ -130,7 +140,7 @@ def sidebar_html(active: str, *, buttons: bool = False) -> str:
         svg = f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>'
         items.append(f'<a href="{path}" data-nav="{ident}"{cur}>{svg}{label}</a>')
     return (
-        f'<nav class="side" aria-label="Sections"><a class="brand" href="/settings#home"><img class="lt" src="{icon_url.replace("{theme}", "light")}" alt="" width="30" height="30"><img class="dk" src="{icon_url.replace("{theme}", "dark")}" alt="" width="30" height="30">{title}</a>'
+        f'<nav class="side" aria-label="Sections"><a class="brand" href="/"><img class="lt" src="{icon_url.replace("{theme}", "light")}" alt="" width="30" height="30"><img class="dk" src="{icon_url.replace("{theme}", "dark")}" alt="" width="30" height="30">{title}</a>'
         f'<div class="nv">{"".join(items)}</div><div class="foot">{SPONSOR_LINE}</div></nav>'
     )
 
@@ -156,7 +166,7 @@ def bottom_html(active: str) -> str:
 WRAPPED_CSS = """
 :root:root:root{--card:var(--grp);--card2:var(--grp2);--line:var(--sep);--muted:var(--mut);--accent:var(--ac);--on-accent:var(--on-ac);--good:var(--ok);--surface:var(--grp)}
 .a2 main{max-width:none;margin:0;padding:0 0 24px;font:400 17px/1.45 var(--font)}
-.a2 main>h1:first-child{font:700 34px/1.1 var(--font);letter-spacing:-.025em;margin:18px 0 12px}
+.a2 main>h1:first-of-type{font:700 34px/1.1 var(--font);letter-spacing:-.025em;margin:18px 0 12px}
 .a2 main h2{font:600 13px/1.2 var(--font);color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:24px 0 8px 4px}
 .a2 .card{background:var(--grp);border-radius:14px;border:0;padding:16px}
 .a2 button{background:var(--ac);color:var(--on-ac);border-radius:10px;font:600 16px/1 var(--font)}

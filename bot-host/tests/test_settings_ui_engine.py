@@ -130,7 +130,7 @@ def test_the_navigation_comes_from_the_identity(nav):
     assert [i[0] for i in items] == [i[0] for i in ids if i[0] in front]
     assert [i[1] for i in items] == [i[1] for i in ids]
     assert len(items) == (6 if nav is None or nav is SIX else 4)
-    assert all(i[2] == f"/settings#{i[0]}" for i in items)
+    assert all(i[2] == ("/" if i[0] == "home" else f"/settings/{i[0]}") for i in items)
     assert shell.nav_ids() == [i[0] for i in ids]
 
 

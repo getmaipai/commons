@@ -158,6 +158,7 @@ class SettingsBackendBase:
         "/brain/mini-ai": "_mini_ai_get",
         "/phone-link": "_phone_link_get",
         "/settings": "_settings_get",
+        "~/settings/": "_settings_get",
         "~/settings": "_settings_get",
     }
     routes_post: dict[str, Any] = {
@@ -484,7 +485,7 @@ class SettingsBackendBase:
         """The page itself (/settings) and its state (<api_prefix>/settings); the host computer or a token login."""
         if not admin:
             return self._local_only(lang)
-        if path == "/settings":
+        if path == "/settings" or path.startswith("/settings/"):
             return 200, HTML, self.render_page(lang)
         return self._json(200, self.state(lang))
 
