@@ -54,7 +54,8 @@ from maipai_bot_host.presence.carry_reaction import (
 )
 from maipai_bot_host.presence.funnel import FunnelState, FunnelView, SettleGate
 from maipai_bot_host.presence.knock import KnockDetector
-from maipai_bot_host.presence.motion_state import MotionState, MotionStateMachine
+from maipai_bot_host.presence.handling import HandlingMonitor, HandlingReport
+from maipai_bot_host.presence.motion_state import MotionState
 from maipai_bot_host.presence.observations import PresenceObservation, read_presence
 from maipai_bot_host.presence.power import HeatLadder, PowerLadder, PowerLevel, child_pool, line_id
 from maipai_bot_host.presence.sleep_auto import SleepAutoPolicy
@@ -76,6 +77,7 @@ from maipai_bot_host.speech.engines import StopDetector
 from maipai_bot_host.speech.follow_up import FollowUpPolicy
 from maipai_bot_host.speech.kws import KeywordEngine, UnmuteListener
 from maipai_bot_host.speech.offline_clips import FREEFALL as FREEFALL_CLIP
+from maipai_bot_host.speech.offline_clips import HELP as HELP_CLIP
 from maipai_bot_host.speech.offline_clips import RECONNECT as RECONNECT_CLIP
 from maipai_bot_host.speech.offline_clips import THERMAL as THERMAL_CLIP
 from maipai_bot_host.speech.playback import AudioPlayback
@@ -111,6 +113,9 @@ _WAKE_ACK_PRIMITIVE = "perk"
 # the unit row decides whether the IMU read is fast enough or the mic onset is needed).
 _KNOCK_INTERVAL_S = 0.02
 _POWER_INTERVAL_S = 5.0  # SELF-SCENE-02: how often the battery is read
+
+# MOVE-HANDLE-01: the one line said when the body is down and cannot get up (text is the clip's own).
+HELP_TEXT = "I have fallen and I cannot get up. Please help me."
 
 
 class _LatestRead:
@@ -264,6 +269,7 @@ class ConversationLoop:
         band_of: Callable[[str], AgeBand | None] | None = None,
         motion_clock: Callable[[], float] = time.monotonic,
         carry_gravity_compensation: bool = False,
+        head_rpy: Callable[[], tuple[float, float, float] | None] | None = None,
         teach_active: Callable[[], bool] | None = None,
         carry_reaction: Callable[[], CarryReaction] | None = None,
         presence_entries: Callable[[], Sequence[PresenceEntry] | None] | None = None,
@@ -394,7 +400,13 @@ class ConversationLoop:
         self._band_of = band_of or (lambda _person: None)
         # MOVE-CARRY-01: lifted, carried and put down. `holding` is the motion
         # floor: no tracking, cue, breathe or move is commanded while it is true.
-        self._motion = MotionStateMachine()
+        # MOVE-HANDLE-01: the one handling monitor (motion, posture, fast, fallen, motors). A robot whose
+        # IMU sits in a moving head gives `head_rpy` (roll, pitch, yaw in radians, or None).
+        self._handling = HandlingMonitor()
+        self._report = HandlingReport()
+        self._head_rpy = head_rpy
+        self._limp = False
+        self._helped = False
         self._motion_state = MotionState.RESTING
         self._motion_clock = motion_clock
         # UNVERIFIED and off by default (the profile's carry_gravity_compensation);
@@ -471,7 +483,7 @@ class ConversationLoop:
             gates=OfferGates(
                 busy=lambda: self._current_funnel() is not FunnelState.IDLE,
                 muted=self._is_muted,
-                held=lambda: self._motion.holding,
+                held=lambda: self._report.holding,
                 asleep=lambda: bool(self._is_asleep is not None and self._is_asleep()),
                 outage=self._in_outage,
                 guest_app=lambda: self._guest_app_active(),
@@ -504,7 +516,7 @@ class ConversationLoop:
 
     def live_view_refusal(self) -> str | None:
         """LIVE-VIEW-01: why the camera may not stream right now, or None."""
-        if self._motion.holding:
+        if self._report.holding:
             return "held"
         with self._lock:
             if self._state.alarm:
@@ -553,7 +565,7 @@ class ConversationLoop:
     def _suppression_context(self) -> SuppressionContext:
         return SuppressionContext(
             muted=self._is_muted(),
-            held=self._motion.holding,
+            held=self._report.holding,
             thermal_pressure=self._thermal_state.idle_still,
             thermal_gestures=self._thermal_state.gestures_suspended,
             alarm=self._safety_alarm,
@@ -1025,7 +1037,7 @@ class ConversationLoop:
             logger.warning("knock IMU read failed", exc_info=True)
             return
         suppressed = (
-            self._motion.holding
+            self._report.holding
             or self._motion_state in (MotionState.TIPPED, MotionState.FREEFALL)
             or self._current_funnel() != FunnelState.IDLE
         )
@@ -1060,7 +1072,7 @@ class ConversationLoop:
         if event is None:
             return
         if (
-            self._motion.holding
+            self._report.holding
             or self._motion_state in (MotionState.TIPPED, MotionState.FREEFALL)
             or self._current_funnel() != FunnelState.IDLE
         ):
@@ -1230,7 +1242,7 @@ class ConversationLoop:
         speaker. Never after a barge-in, a lost link, a mute, a hold or a stop."""
         if self._follow_up is None or lost or self._speak_cut or stop_event.is_set():
             return None
-        if self._is_muted() or self._motion.holding or self._in_outage():
+        if self._is_muted() or self._report.holding or self._in_outage():
             return None
         if self._is_asleep is not None and self._is_asleep():
             return None
@@ -1352,7 +1364,7 @@ class ConversationLoop:
 
     def _play_react(self, move: str, react_allowed: bool) -> None:
         """After the reply; move failure is logged and never loses the turn."""
-        if self._motion.holding:
+        if self._report.holding:
             logger.info("react move %r skipped: the body is held", move)
             return
         if self._thermal_state.gestures_suspended:
@@ -1551,18 +1563,25 @@ class ConversationLoop:
             return
         # Update the carry state first, so the tip/freefall override and the
         # latched held state describe the same IMU sample before any reaction.
-        was_held = self._motion.holding
-        self._motion_state = self._motion.update(observation.imu, self._motion_clock())
-        held = self._motion.holding
+        was_held = self._report.holding
+        self._report = self._handling.update(
+            observation.imu, self._motion_clock(), self._head_rpy() if self._head_rpy is not None else None
+        )
+        self._motion_state = self._report.motion
+        held = self._report.holding
+        # MOVE-HANDLE-01: fallen, upside down, on its side or moving fast also switch the motors off.
+        # `held` keeps its carry meaning (the look and the line); `still` is the floor for any motion.
+        still = held or not self._report.motors_on
+        self._handle_down(self._report)
         self._publish_motion_facts(held, self._motion_state in (MotionState.TIPPED, MotionState.FREEFALL))
         self._on_freefall(observation.freefall_detected)
         arbitration = ArbitrationState(tracking_active=observation.face_detected)
         not_speaking = self._current_funnel() != FunnelState.SPEAKING
-        should_track = tracking_may_drive(arbitration) and not_speaking and self._tracking_allowed() and not held
+        should_track = tracking_may_drive(arbitration) and not_speaking and self._tracking_allowed() and not still
         with self._lock:
             already_tracking = self._state.tracking
         if self._attention is not None:
-            self._drive_attention(observation, held)
+            self._drive_attention(observation, still)
         elif should_track and not already_tracking:
             self._client.enable_tracking()
             with self._lock:
@@ -1586,9 +1605,9 @@ class ConversationLoop:
 
         if observation.face_detected and self._vision_watch is None:
             self._maybe_check_face(stop_event)
-        self._safety_ticks(held)
-        self._power_tick(held)
-        self._sleep_tick(observation, held)
+        self._safety_ticks(still)
+        self._power_tick(still)
+        self._sleep_tick(observation, still)
 
     def _sleep_tick(self, observation: PresenceObservation, held: bool) -> None:
         """SLEEP-AUTO-01: one presence tick into the policy, its edges into the engine.
@@ -1780,6 +1799,29 @@ class ConversationLoop:
                 return
             self._state.held, self._state.alarm = held, alarm
         self._emit_view()
+
+    def _handle_down(self, report: HandlingReport) -> None:
+        """MOVE-HANDLE-01: a fallen body goes limp (torque off) and calls for help once per fall.
+
+        Limp is the HeadActuator's own `disable`; it comes back on with `enable` when the body is
+        upright again. A carried body is not made limp: the lift hold and, when the profile
+        asks for it, gravity compensation already keep the head still in the hand."""
+        try:
+            if report.fallen and not self._limp:
+                self._limp = True
+                self._expression.render_primitive("stop", self._suppression_context())
+                self._client.disable()
+            elif not report.fallen and self._limp:
+                self._limp = False
+                self._client.enable()
+        except Exception:
+            logger.warning("fallen motors handling failed", exc_info=True)
+        if not report.fallen:
+            self._helped = False
+        elif report.ask_for_help and not self._helped:
+            self._helped = True  # one line per fall; the monitor's own repeat is not spoken
+            if not self._say_clip(HELP_CLIP, HELP_TEXT):
+                self._speak_offer_line(HELP_TEXT)
 
     def _on_lifted(self) -> None:
         """Attempt each lift action independently; one failure must not skip the look."""

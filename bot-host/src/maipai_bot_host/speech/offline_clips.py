@@ -49,6 +49,9 @@ PAIRING_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 CODE_PROMPT = "code.prompt"
 UNREACHABLE = "line.unreachable"
 FREEFALL = "line.freefall"
+# MOVE-HANDLE-01: said once per fall when the body cannot get up. Not a bundled clip yet (it needs the hub voice
+# at release time); until it is rendered the run loop says the same text through the hub voice.
+HELP = "line.help"
 RECONNECT = "line.reconnect"
 # THERMAL-01: said once per warm episode when the Compute Module starts to slow the body.
 THERMAL = "line.thermal"
