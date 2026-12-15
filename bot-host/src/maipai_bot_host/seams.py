@@ -18,6 +18,7 @@ setting_keys_source: Callable[[], Any] | None = None  # the bot's setting-key mo
 repo_root: Path | None = None  # the bot's repository folder (audio captures are refused inside it)
 packaged_robot_assets: Path | None = None  # the robot-assets.json a bot's wheel carries; used when the shared spec directory has none
 footer_css: str = ""  # the bot's page footer style (for example its legal notice), added to every wrapped dashboard page
+left_top_html: Callable[[], str] | None = None  # markup above the search field in the one left column of every page (a robot picker); None or "" draws nothing
 footer_html_fn: Callable[[], str] | None = None  # returns the bot's page footer markup; None means no footer
 
 settings_backend_factory: Callable[[], Any] | None = None  # () -> the bot's settings page backend (route_get, route_post, language)
@@ -32,6 +33,12 @@ expression_hooks: dict[str, Any] = {}  # profile id -> expression.hooks.Expressi
 dashboard_hooks: Any = None  # a dashboard.hooks.DashboardHooks: the bot's routes, links, extras and body factory for the dashboard server
 selftest_checks_source: Callable[[], Iterable[Any]] | None = None  # () -> the bot's list of selftest.core.Check; None means no checks
 health_pair_wording: bool = False  # True: an empty robot list says "paired" and names `<command> pair`; False: "connected"
+
+
+def set_left_top(fn: Callable[[], str] | None) -> None:
+    """The bot's block above the search field, drawn by the dashboard shell and the settings page on every page. Read at render time."""
+    global left_top_html
+    left_top_html = fn
 
 
 def set_pin_source(source: Callable[[str, str], Any] | None) -> None:

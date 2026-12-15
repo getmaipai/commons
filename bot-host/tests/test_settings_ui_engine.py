@@ -345,3 +345,15 @@ def test_a_browser_draws_the_front_pages_rows_details_and_fallbacks(tmp_path):
     for lost in ("#nothing/at/all", "#tools/missing"):
         assert ('<h1 class="lt">Home</h1>' in _draw(tmp_path, lost)) or ('<h1 class="lt">Tools</h1>' in _draw(tmp_path, lost))
     assert '<h1 class="lt">Home</h1>' in _draw(tmp_path, "#nothing/at/all")
+
+
+def test_left_top_slot_reaches_the_settings_boot_and_hook():
+    old = seams.left_top_html
+    seams.left_top_html = lambda: '<div class="picker">Robots</div>'
+    try:
+        page = _page()
+    finally:
+        seams.left_top_html = old
+    boot = page[page.index('<div id="boot">') :]
+    assert boot.index("data-left-top") < boot.index('<form class="find"')
+    assert "leftTop:()=>LT0?LT0.cloneNode(true):null" in page

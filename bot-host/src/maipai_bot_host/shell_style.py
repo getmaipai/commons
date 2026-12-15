@@ -191,7 +191,9 @@ def sidebar_html(active: str, *, buttons: bool = False) -> str:
 
 def _left_search() -> str:
     """The search field of the left column, under the brand: the same on every page, with the Cmd-K hint."""
-    return f'<div class="lc">{search_html(hint=True)}</div>'
+    top = seams.left_top_html() if seams.left_top_html else ""
+    top = f'<div class="lct" data-left-top>{top}</div>' if top else ""
+    return f'<div class="lc">{top}{search_html(hint=True)}</div>'
 
 
 def search_html(*, hint: bool = False) -> str:

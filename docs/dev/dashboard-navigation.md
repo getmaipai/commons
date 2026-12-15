@@ -25,6 +25,8 @@ Five faults on the Reachy dashboard, all in shared code, so every bot had them:
 - **One left column.** `shell_style.sidebar_html` is the only definition: brand, search with the Cmd-K hint, the items, then the language picker (when the bot opts into `dashlang`) and the sponsor line. A wrapped page and the settings page render it alike; the `.bar` copy of the search shows only on a phone. A wrapped page carries one small script for the shortcut and the picker.
 - **No circles in shared pages.** Shared pages link only through the sidebar and the back link. `test_nav_model.py` checks this. A bot's own Home data (`/api/home` actions and steps) and its settings rows that jump to another section are the bot's to keep or remove; the rule for them is the same.
 
+- The left column has one slot above the search field, `seams.left_top_html`, drawn on every page by the wrapped shell and the settings boot. A bot with several robots puts its robot picker there; a bot with one robot leaves it empty.
+
 ## Not chosen
 
 - Keeping `#` sections and only fixing Home: leaves finding 2 and 4.

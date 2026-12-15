@@ -11,9 +11,9 @@ PAGE = "<html><head><style>body{}</style></head><body><main><h1>Status</h1></mai
 
 @pytest.fixture(autouse=True)
 def _restore():
-    old_identity, old_css, old_fn = identity._current, seams.footer_css, seams.footer_html_fn
+    old_identity, old_css, old_fn, old_lt = identity._current, seams.footer_css, seams.footer_html_fn, seams.left_top_html
     yield
-    identity._current, seams.footer_css, seams.footer_html_fn = old_identity, old_css, old_fn
+    identity._current, seams.footer_css, seams.footer_html_fn, seams.left_top_html = old_identity, old_css, old_fn, old_lt
 
 
 def _configure(**kw) -> None:
@@ -154,3 +154,17 @@ def test_active_falls_back_when_item_missing_from_nav():
     _configure(nav=(("voice", "Voice", "/settings#voice", "M0 0"),))
     assert dashboard_shell.resolve_active("health") == "home"  # no "home" in the nav: still no error
     dashboard_shell.apply(PAGE, "health")
+
+
+def test_left_top_slot_sits_above_search_on_wrapped_pages():
+    seams.left_top_html = lambda: '<div class="picker">Robots</div>'
+    out = dashboard_shell.apply(PAGE, "health")
+    side = out[out.index('<nav class="side"') : out.index("</nav>")]
+    assert side.index('data-left-top') < side.index('<form class="find"')
+    assert '<div class="picker">Robots</div>' in side
+
+
+def test_left_top_slot_absent_without_seam_or_when_empty():
+    assert "data-left-top" not in dashboard_shell.apply(PAGE, "health")
+    seams.left_top_html = lambda: ""
+    assert "data-left-top" not in dashboard_shell.apply(PAGE, "health")

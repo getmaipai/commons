@@ -104,6 +104,7 @@ const SECT='/settings/',HOME=__HOME__,NAVIDS=new Set(NAV2.map(n=>n[0]));
 const STOCK=__STOCK__;const STOCKNAME=()=>T(STOCK&&STOCK.label?STOCK.label:'Stock'); /* the bot's stock brain from its identity (null: it has none), shared by the AI pages */
 __RESOLVE__
 /* what a bot overrides; every hook has a plain default, so a bot sets only the ones it needs (in one of its page modules) */
+const LT0=document.querySelector('[data-left-top]');   /* the server-drawn block above the search field (seams.left_top_html), taken before the first draw */
 const HOOKS={
  boot:async()=>{},                         /* load the bot's own data before the first draw */
  locked:(page,detail)=>false,              /* true: this page is locked now (a dimmed item with a lock; the address bounces to Home) */
@@ -111,7 +112,7 @@ const HOOKS={
  lockOf:e=>lockFor('robot',()=>nav(HOME,''),{label:e.label}),   /* the locked row a search hit shows for a locked page */
  gate:(page)=>null,                        /* a node that replaces a front page (for example "add your first robot"), or null */
  context:want=>cx(false,want),             /* the row context of a front page or a search */
- leftTop:()=>null,                         /* a node above the search field in the left column (a robot picker) */
+ leftTop:()=>LT0?LT0.cloneNode(true):null,                         /* a node above the search field in the left column (a robot picker) */
  closeMenus:()=>{},                        /* close the bot's own menus when the search opens */
  tab:t=>{},                                /* an old route that names a tab ("page/name:tab") */
  after:(v,page)=>{},                       /* after a page is drawn */

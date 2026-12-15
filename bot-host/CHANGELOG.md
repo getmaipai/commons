@@ -1,3 +1,7 @@
+## bot-host-v0.30.0: a bot block above the search field on every page (2026-12-15)
+
+New seam `seams.left_top_html` (set with `seams.set_left_top(fn)`): a function returning markup, drawn at the top of the one left column above the search field by `dashboard_shell.apply` and by the settings page boot (the settings engine's `HOOKS.leftTop` default clones it). A bot with several robots puts its robot picker there; a bot with one robot returns an empty string and nothing is drawn.
+
 ## bot-host-v0.29.1: the language picker keeps its own look on wrapped pages (2026-12-15)
 
 The wrapped-page button rule no longer restyles the picker as an accent button, and the left-column search says "Search" on every page.
