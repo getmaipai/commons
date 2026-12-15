@@ -268,8 +268,9 @@ def nav_ids() -> list[str]:
 
 
 def nav_items(table: SettingsTable) -> list[list[str]]:
-    """The navigation items that have a front page in the table: [id, label, path, icon path]. A navigation item the table has no page for is skipped."""
-    return [list(item) for item in shell_style.nav() if item[0] in table.front]
+    """The navigation items the sidebar shows: [id, label, path, icon path]. A settings section (``/settings/<id>``) needs a front page in the table
+    and is skipped without one; an item that is a page of the bot (``/health``, ``/control``) is always shown."""
+    return [list(item) for item in shell_style.nav() if item[0] in table.front or not (item[2] == "/" or item[2].startswith("/settings/"))]
 
 
 def hidden_pages(table: SettingsTable) -> list[str]:

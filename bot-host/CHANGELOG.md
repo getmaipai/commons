@@ -1,3 +1,7 @@
+## bot-host-v0.28.1: bot pages stay in the settings sidebar (2026-12-15)
+
+The settings page sidebar now keeps every nav item that is a bot page (`/health`, `/control`), not only settings sections that have a front page, so the sidebar is the same on every page.
+
 ## bot-host-v0.28.0: one address per navigation item (2026-12-15)
 
 Every sidebar item is its own address: Home is `/`, a settings section is `/settings/<id>` (the settings page now routes by path, not `#`; an old `#id` address is rewritten once). The brand mark goes to `/`. A page that is a nav item lights itself; a page with no item (Health, Brain) lights the item it sits under and shows one back link to it (`dashboard_shell.crumb_html`). The settings page has the sidebar and the search box in its first HTML. A bot nav written as `/settings#<id>` is read as the real address, so no bot has to change. `/` on a bot with no Home page now redirects to `/settings/home`. Decision note: `docs/dev/dashboard-navigation.md`.

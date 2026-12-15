@@ -102,3 +102,21 @@ def test_the_shared_pages_link_only_through_the_sidebar():
     in_main = out[out.index("<main>") : out.index("</main>")]
     assert not HREF.findall(in_main.replace(shell_style.SPONSOR_LINE, ""))  # a bare page body links nowhere
     assert {h for h in HREF.findall(out) if h.startswith("/")} <= sidebar
+
+
+def test_the_settings_sidebar_keeps_the_bot_pages_that_are_not_settings_sections():
+    nav = (
+        ("home", "Home", "/", "M0 0"),
+        ("health", "Health", "/health", "M0 0"),
+        ("ai", "AI", "/settings/ai", "M0 0"),
+        ("gone", "Gone", "/settings/gone", "M0 0"),
+    )
+    _configure(nav)
+    table = SettingsTable(front={"home": {"title": "Home"}, "ai": {"title": "AI"}})
+    from maipai_bot_host.settings_ui import shell
+
+    assert [item[0] for item in shell.nav_items(table)] == [
+        "home",
+        "health",
+        "ai",
+    ]  # a section with no front page is skipped, a bot page is not
