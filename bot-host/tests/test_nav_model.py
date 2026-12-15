@@ -165,3 +165,9 @@ def test_a_bot_without_the_language_module_shows_no_picker_on_any_page():
     _configure()
     assert 'class="dlw"' not in dashboard_shell.apply(PAGE, "health")
     assert 'class="dlw"' not in _left_column(settings_ui.render_page("en").decode())
+
+
+def test_the_language_button_is_not_restyled_as_a_page_button():
+    out = dashboard_shell.apply(PAGE, "health")
+    assert ".a2 button:not(.dl):not([role=option])" in out  # the page-button rule must not turn the picker into an accent button
+    assert 'placeholder="Search"' in _left_column(out)  # the same word as the settings page's left column

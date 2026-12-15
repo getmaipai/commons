@@ -198,7 +198,7 @@ def search_html(*, hint: bool = False) -> str:
     """The wide search field. On a page that is not the settings page it sends the question to the settings page, which shows the answers."""
     return (
         '<form class="find" role="search" action="/settings" method="get"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg>'
-        f'<input type="search" name="q" aria-label="{SEARCH_PLACEHOLDER}" placeholder="{SEARCH_PLACEHOLDER}" autocomplete="off">{'<span class="kbd" aria-hidden="true">\u2318K</span>' if hint else ""}</form>'
+        f'<input type="search" name="q" aria-label="{SEARCH_PLACEHOLDER}" placeholder="{"Search" if hint else SEARCH_PLACEHOLDER}" autocomplete="off">{'<span class="kbd" aria-hidden="true">\u2318K</span>' if hint else ""}</form>'
     )
 
 
@@ -252,7 +252,7 @@ WRAPPED_CSS = """
 .a2 main>h1:first-of-type{font:700 34px/1.1 var(--font);letter-spacing:-.025em;margin:18px 0 12px}
 .a2 main h2{font:600 13px/1.2 var(--font);color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:24px 0 8px 4px}
 .a2 .card{background:var(--grp);border-radius:14px;border:0;padding:16px}
-.a2 button{background:var(--ac);color:var(--on-ac);border-radius:10px;font:600 16px/1 var(--font)}
-.a2 button.plain{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.a2 button:not(.dl):not([role=option]){background:var(--ac);color:var(--on-ac);border-radius:10px;font:600 16px/1 var(--font)}
+.a2 button.plain:not(.dl){background:transparent;color:var(--ac);border:1px solid var(--ac)}
 .a2 input,.a2 select{background:var(--grp2);color:var(--fg);border:0;border-radius:10px;min-height:44px;padding:0 12px;font:400 17px/1.2 var(--font)}
 """

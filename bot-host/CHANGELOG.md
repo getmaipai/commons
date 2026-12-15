@@ -1,3 +1,7 @@
+## bot-host-v0.29.1: the language picker keeps its own look on wrapped pages (2026-12-15)
+
+The wrapped-page button rule no longer restyles the picker as an accent button, and the left-column search says "Search" on every page.
+
 ## bot-host-v0.29.0: one left column on every page (2026-12-15)
 
 The left column is the same markup on a wrapped page (`dashboard_shell.apply`) as on the settings page: brand, the search field with the Cmd-K hint under it, the items, then the language picker and the sponsor line at the foot (`shell_style.sidebar_html`). The picker shows on a wrapped page when the bot's settings table lists the `dashlang` module, as it does on the settings page; its styles moved to `shell_style.LANG_CSS`. On a phone the search sits above the content as before and the left column stays hidden. A wrapped page now carries one small script (`shell_style.CHROME_JS`: the Cmd-K shortcut and the picker).
