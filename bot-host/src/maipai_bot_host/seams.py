@@ -18,7 +18,7 @@ setting_keys_source: Callable[[], Any] | None = None  # the bot's setting-key mo
 repo_root: Path | None = None  # the bot's repository folder (audio captures are refused inside it)
 packaged_robot_assets: Path | None = None  # the robot-assets.json a bot's wheel carries; used when the shared spec directory has none
 footer_css: str = ""  # the bot's page footer style (for example its legal notice), added to every wrapped dashboard page
-left_top_html: Callable[[], str] | None = None  # markup above the search field in the one left column of every page (a robot picker); None or "" draws nothing
+left_top_html: Callable[[], str] | None = None  # markup above the search field on every page (a robot picker); None or "" draws none
 footer_html_fn: Callable[[], str] | None = None  # returns the bot's page footer markup; None means no footer
 
 settings_backend_factory: Callable[[], Any] | None = None  # () -> the bot's settings page backend (route_get, route_post, language)
