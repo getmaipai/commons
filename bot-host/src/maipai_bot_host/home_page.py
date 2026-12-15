@@ -41,11 +41,11 @@ h1 {{ font-size: 28px; font-weight: bold; margin: 0 0 6px; }}
 <div class="hero">
 <div class="pic">{picture_html}</div>
 <div class="col">
-<h1 id="name"></h1>
-<span id="state"></span>
+<h1 id="name">Looking for your robot…</h1>
+<span id="state" hidden></span>
 <div id="lines"></div>
 <p id="help" hidden></p>
-<span id="count"></span>
+<span id="count" hidden></span>
 <div id="actions"></div>
 </div>
 </div>
@@ -95,11 +95,13 @@ h1 {{ font-size: 28px; font-weight: bold; margin: 0 0 6px; }}
       var err = el("error");
       err.textContent = data.error || "The dashboard did not answer. Reload the page.";
       err.hidden = false;
+      el("name").textContent = "Robot";
       return;
     }}
     el("error").hidden = true;
     el("name").textContent = data.name;
     var state = el("state");
+    state.hidden = false;
     state.className = data.online ? "on" : "";
     state.textContent = data.online ? "Online" : "Offline";
     var lines = el("lines");
@@ -145,6 +147,7 @@ h1 {{ font-size: 28px; font-weight: bold; margin: 0 0 6px; }}
       var err = el("error");
       err.textContent = "The dashboard did not answer. Check that it is running, then reload the page.";
       err.hidden = false;
+      el("name").textContent = "Robot";
     }});
   }}
 

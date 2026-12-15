@@ -120,3 +120,9 @@ def test_the_shell_can_close_the_page_and_hidden_things_stay_hidden():
 def test_a_done_step_shows_a_check_mark():
     done_and_open = [dict(DATA["steps"][0]), dict(DATA["steps"][1])]
     assert "\u2713" in render(dict(DATA, steps=done_and_open))["text"]
+
+
+def test_the_card_says_it_is_looking_until_the_first_answer():
+    page = home_page.page(PICTURE)
+    assert '<h1 id="name">Looking for your robot…</h1>' in page
+    assert '<span id="state" hidden></span>' in page and '<span id="count" hidden></span>' in page

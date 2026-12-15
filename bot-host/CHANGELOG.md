@@ -1,3 +1,7 @@
+## bot-host-v0.25.2: the Home card while it loads (2026-12-14)
+
+Until `/api/home` first answers, the card says "Looking for your robot…" and shows no status dot or step count. It was blank before.
+
 ## bot-host-v0.25.1: the Home page check mark (2026-12-14)
 
 A done step on the shared Home page drew a garbled character (a JavaScript octal escape). It now draws a check mark.
