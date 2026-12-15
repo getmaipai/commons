@@ -99,7 +99,9 @@ def test_two_bots_get_the_same_left_column_search_and_phone_bar():
     stack = _skeleton(_render("stackchan", "MaiPai for StackChan", _STACK_NAV))
     reachy = _skeleton(_render("reachy-mini", "MaiPai for Reachy Mini", _REACHY_NAV))
     assert stack == reachy
-    assert 'class="find"' in stack and 'class="nv"' in stack and "<ITEMS/>" in stack, "the skeleton must hold the real markup, not an empty string"
+    assert 'class="find"' in stack and 'class="nv"' in stack and "<ITEMS/>" in stack, (
+        "the skeleton must hold the real markup, not an empty string"
+    )
 
 
 def test_one_robot_bot_without_a_picker_draws_no_left_top_block():

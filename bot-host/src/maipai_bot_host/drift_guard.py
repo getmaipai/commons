@@ -1,10 +1,12 @@
 """The drift guard: a bot may not carry its own copy of a shared module.
 
-Run ``python -m maipai_bot_host.drift_guard <bot package dir> [--allow <file>]`` from a bot's ``check.sh``. It fails when the bot defines a
-module whose path inside its package equals the path of a module in this package, or whose name has the role of a shared dashboard or settings
-module (``dashboard*``, ``settings_ui*``, ``shell_style*``, ``home_page*``, ``brain_page*``, ``settings_server*``). A bot module that has a real reason to stay
-goes in the allow file, one line each: ``<path inside the package>  # <why it stays>``. A line without a reason is refused, and a line naming a
-module the bot no longer has is refused too, so the list can only shrink.
+Run ``python -m maipai_bot_host.drift_guard <bot package dir> [--allow <file>]`` from a bot's ``check.sh``.
+It fails when the bot defines a module whose path inside its package equals the path of a module in this
+package, or whose name has the role of a shared dashboard or settings module (``dashboard*``,
+``settings_ui*``, ``shell_style*``, ``home_page*``, ``brain_page*``, ``settings_server*``).
+A bot module that has a real reason to stay goes in the allow file, one line each:
+``<path inside the package>  # <why it stays>``. A line without a reason is refused, and so is a line
+naming a module the bot no longer has, so the list can only shrink.
 """
 
 from __future__ import annotations
@@ -21,18 +23,12 @@ _SKIP = {"__init__.py", "__main__.py"}
 def shared_paths() -> set[str]:
     """Every ``.py`` path (relative, with forward slashes) of this package, minus the package markers."""
     root = Path(__file__).resolve().parent
-    return {
-        p.relative_to(root).as_posix()
-        for p in root.rglob("*.py")
-        if p.name not in _SKIP and "__pycache__" not in p.parts
-    }
+    return {p.relative_to(root).as_posix() for p in root.rglob("*.py") if p.name not in _SKIP and "__pycache__" not in p.parts}
 
 
 def bot_paths(package_dir: Path) -> set[str]:
     return {
-        p.relative_to(package_dir).as_posix()
-        for p in package_dir.rglob("*.py")
-        if p.name not in _SKIP and "__pycache__" not in p.parts
+        p.relative_to(package_dir).as_posix() for p in package_dir.rglob("*.py") if p.name not in _SKIP and "__pycache__" not in p.parts
     }
 
 
