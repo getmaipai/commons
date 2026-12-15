@@ -159,6 +159,34 @@ def lang_picker_html() -> str:
     )
 
 
+UNIT_JS = r"""<script>(function(){
+function sync(){var s=document.querySelectorAll('select[data-unit-picker]'),u='';try{u=sessionStorage.getItem('unit')||''}catch(e){}
+s.forEach(function(x){if(u&&Array.prototype.some.call(x.options,function(o){return o.value===u}))x.value=u})}
+window.maipaiUnitSync=sync;sync();
+document.addEventListener('change',function(e){var t=e.target;if(!t||!t.matches||!t.matches('select[data-unit-picker]'))return;
+try{sessionStorage.setItem('unit',t.value)}catch(x){}
+document.querySelectorAll('select[data-unit-picker]').forEach(function(o){o.value=t.value});
+var ev=new CustomEvent('unitchange',{detail:{unit:t.value},cancelable:true});if(dispatchEvent(ev)&&!window.maipaiUnitHandled)location.reload()})})()</script>"""
+
+
+def unit_picker_html(units, *, label: str = "Robot") -> str:
+    """A robot picker for the block above the search field (``seams.set_left_top``). ``units`` is a list of ``(id, name)`` pairs or dicts with
+    ``id`` and ``name`` (and an optional ``online`` flag). One robot or none draws nothing, so a one-robot bot never shows it. The choice is
+    kept in ``sessionStorage['unit']`` and announced as a ``unitchange`` event; a wrapped page reloads, the settings page draws again."""
+    rows = []
+    for u in units or ():
+        uid, name, online = (u["id"], u.get("name") or u["id"], u.get("online", True)) if isinstance(u, dict) else (u[0], u[1], True)
+        rows.append(
+            f'<option value="{html.escape(str(uid), quote=True)}">{html.escape(str(name))}{"" if online else " (offline)"}</option>'
+        )
+    if len(rows) < 2:
+        return ""
+    return (
+        f'<label class="unitpick"><span class="sub">{html.escape(label)}</span>'
+        f'<select data-unit-picker aria-label="{html.escape(label, quote=True)}">{"".join(rows)}</select></label>{UNIT_JS}'
+    )
+
+
 # What a wrapped page needs from script: the Cmd-K hint and shortcut, and the language picker (the choice is kept in this browser, as on the settings page).
 CHROME_JS = r"""<script>(function(){
 var q=document.querySelector('.side .find input'),k=document.querySelector('.side .kbd');
@@ -235,6 +263,7 @@ CSS = (
     CSS
     + LANG_CSS
     + """
+.unitpick{display:flex;flex-direction:column;gap:4px}.unitpick select{min-height:44px;border-radius:12px;border:0;background:var(--grp);color:var(--fg);font:400 17px/1.2 var(--font);padding:0 12px;box-shadow:0 0 0 1px var(--sep) inset}
 .lc{display:flex;flex-direction:column;gap:10px;min-width:0;font-family:var(--font)}
 .lc .find{flex:none;max-width:none}
 .a2 .lc .find input{min-height:36px;border-radius:10px;font:400 15px/1.2 var(--font);padding:0 40px 0 32px}

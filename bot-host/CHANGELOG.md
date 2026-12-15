@@ -1,3 +1,7 @@
+## bot-host-v0.32.0: a robot picker for bots with several robots (2026-12-15)
+
+`shell_style.unit_picker_html(units)` is the block a bot with several robots passes to `seams.set_left_top`: a select above the search field on every page. One robot or none draws nothing, so a one-robot bot never shows it. The choice is kept in `sessionStorage['unit']` and announced as a `unitchange` event; a wrapped page reloads, the settings page draws again, and a bot's settings script reads the robot with `UNIT()`. The bot-template carries the drift guard line in `check.sh` and the rule line in `AGENTS.md`.
+
 ## bot-host-v0.31.0: the drift guard (2026-12-15)
 
 `python -m maipai_bot_host.drift_guard <bot package dir> [--allow file]` fails when a bot module has the path of a shared module or the role of a shared dashboard or settings module (`dashboard*`, `settings_ui*`, `shell_style*`, `home_page*`, `brain_page*`, `settings_server*`) and is not on the bot's allow file with a written reason. `tests/test_drift_guard.py` also renders one page for two bot identities and compares the left column, nav and search markup. Rule: `docs/dev/shared-dashboard-code.md`.

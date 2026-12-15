@@ -9,6 +9,7 @@ bash scripts/fresh-check.sh || exit 1  # a stale checkout fails first
 bash scripts/hygiene-check.sh $(git ls-files -co --exclude-standard)
 
 bash scripts/boundary-check.sh
+[ -d host/maipai_body ] && { (cd host && uv run python -m maipai_bot_host.drift_guard maipai_body --allow ../docs/design/shared-code-allow.txt) || exit 1; }  # no copy of a shared dashboard or settings module (commons docs/dev/shared-dashboard-code.md)
 bash scripts/cloud-label-check.sh
 python3 scripts/lint-check.py || exit 1  # ruff correctness rules on host/ (unused imports and variables, undefined names), baseline in scripts/lint-baseline.json
 # Secret scan: tracked files by the file-level scanner, tracked files and history by gitleaks when it is installed.

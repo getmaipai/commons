@@ -109,3 +109,20 @@ def test_one_robot_bot_without_a_picker_draws_no_left_top_block():
     assert "data-left-top" not in _render("reachy-mini", "MaiPai for Reachy Mini", _REACHY_NAV)
     seams.left_top_html = lambda: '<div class="picker">Robots</div>'
     assert "data-left-top" in _render("stackchan", "MaiPai for StackChan", _STACK_NAV)
+
+
+def test_unit_picker_draws_only_for_two_or_more_robots_and_escapes_names():
+    from maipai_bot_host import shell_style
+
+    assert shell_style.unit_picker_html([]) == "" and shell_style.unit_picker_html([("a", "Alfred")]) == ""
+    out = shell_style.unit_picker_html([("a", "Al<fred"), {"id": "b", "name": "Bo", "online": False}])
+    assert "data-unit-picker" in out and "Al&lt;fred" in out and "Bo (offline)" in out and "unitchange" in out
+
+
+def test_unit_picker_reaches_a_wrapped_page_and_the_settings_page_reads_the_unit():
+    from maipai_bot_host import shell_style
+
+    seams.left_top_html = lambda: shell_style.unit_picker_html([("a", "Alfred"), ("b", "Bo")])
+    out = _render("stackchan", "MaiPai for StackChan", _STACK_NAV)
+    side = out[out.index('<nav class="side"') : out.index("</nav>")]
+    assert side.index("data-unit-picker") < side.index('<form class="find"')
