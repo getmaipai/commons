@@ -1,3 +1,7 @@
+## bot-host-v0.31.0: the drift guard (2026-12-15)
+
+`python -m maipai_bot_host.drift_guard <bot package dir> [--allow file]` fails when a bot module has the path of a shared module or the role of a shared dashboard or settings module (`dashboard*`, `settings_ui*`, `shell_style*`, `home_page*`, `brain_page*`, `settings_server*`) and is not on the bot's allow file with a written reason. `tests/test_drift_guard.py` also renders one page for two bot identities and compares the left column, nav and search markup. Rule: `docs/dev/shared-dashboard-code.md`.
+
 ## bot-host-v0.30.0: a bot block above the search field on every page (2026-12-15)
 
 New seam `seams.left_top_html` (set with `seams.set_left_top(fn)`): a function returning markup, drawn at the top of the one left column above the search field by `dashboard_shell.apply` and by the settings page boot (the settings engine's `HOOKS.leftTop` default clones it). A bot with several robots puts its robot picker there; a bot with one robot returns an empty string and nothing is drawn.
