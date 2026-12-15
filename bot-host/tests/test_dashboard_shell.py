@@ -160,7 +160,7 @@ def test_left_top_slot_sits_above_search_on_wrapped_pages():
     seams.left_top_html = lambda: '<div class="picker">Robots</div>'
     out = dashboard_shell.apply(PAGE, "health")
     side = out[out.index('<nav class="side"') : out.index("</nav>")]
-    assert side.index('data-left-top') < side.index('<form class="find"')
+    assert side.index("data-left-top") < side.index('<form class="find"')
     assert '<div class="picker">Robots</div>' in side
 
 
