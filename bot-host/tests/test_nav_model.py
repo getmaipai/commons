@@ -120,3 +120,7 @@ def test_the_settings_sidebar_keeps_the_bot_pages_that_are_not_settings_sections
         "health",
         "ai",
     ]  # a section with no front page is skipped, a bot page is not
+
+
+def test_seven_items_fit_the_phone_bar():
+    assert "min-width:46px" in shell_style.CSS and 7 * 46 + 8 <= 375

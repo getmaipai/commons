@@ -1,3 +1,7 @@
+## bot-host-v0.28.2: seven items fit the phone bar (2026-12-15)
+
+A phone nav item is at least 46 px wide (was 56), so a bot with seven sidebar items fits a 375 px screen.
+
 ## bot-host-v0.28.1: bot pages stay in the settings sidebar (2026-12-15)
 
 The settings page sidebar now keeps every nav item that is a bot page (`/health`, `/control`), not only settings sections that have a front page, so the sidebar is the same on every page.
