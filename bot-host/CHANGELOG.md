@@ -1,3 +1,7 @@
+## bot-host-v0.32.2: one left column in every dashboard language (2026-12-15)
+
+In a dashboard language other than English the settings page drew its left column, search field and phone bar twice (the language pack redraws the chrome, then the first draw ran again). `shell()` now removes an earlier chrome first. A test checks it.
+
 ## bot-host-v0.32.1: the settings engine no longer declares `UNIT` (2026-12-15)
 
 0.32.0 declared a top-level `UNIT` in the settings script, which stopped a bot page that has its own `UNIT` (StackChan) with "Identifier 'UNIT' has already been declared". The helper is now `pickedUnit()`. A test fails if the engine script declares `UNIT` again.

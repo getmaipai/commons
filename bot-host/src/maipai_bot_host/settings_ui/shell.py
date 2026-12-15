@@ -215,6 +215,7 @@ if(!window.__findInit){window.__findInit=1;
 const sponsorLine=()=>[T('Support this project: '),h('a',{href:SPONSOR,target:'_blank',rel:'noopener noreferrer'},'GitHub Sponsors'),'.'];
 function navClick(n){return e=>{if(n[2].startsWith(SECT)&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();if(HOOKS.locked(n[0],'')){toast(HOOKS.lockText());return}nav(n[0],'')}}}
 function shell(){document.body.classList.add('a2');const bt=document.getElementById('boot');if(bt)bt.remove();
+ document.querySelectorAll('body>.app,body>.bottom,body>.skip').forEach(n=>n.remove());   /* a language other than English draws the chrome from dashInit first; never leave two left columns */
  const side=h('nav',{class:'side','aria-label':T('Sections')},h('a',{class:'brand',href:'/'},h('img',{class:'lt',src:BRAND.icon.replace('{theme}','light'),alt:'',width:30,height:30}),h('img',{class:'dk',src:BRAND.icon.replace('{theme}','dark'),alt:'',width:30,height:30}),BRAND.title),
   findBlock(),
   h('div',{class:'nv'},NAV2.map(n=>h('a',{href:n[2],'data-nav':n[0],onclick:navClick(n)},SVG(n[3]),T(n[1])))),

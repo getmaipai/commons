@@ -364,3 +364,11 @@ def test_the_engine_script_leaves_the_bot_names_UNIT_and_UNITS_alone():
     page = _page()
     assert not re.search(r"\b(?:const|let|var|function)\s+(?:UNIT|UNITS)\b", page), "a top-level UNIT or UNITS clashes with a bot page"
     assert "const pickedUnit=" in page
+
+
+def test_shell_clears_an_earlier_chrome_so_a_second_draw_never_leaves_two_left_columns():
+    """In a dashboard language other than English the first draw comes from relang(); main() then calls shell() again."""
+    page = _page()
+    body = page[page.index("function shell(){") :]
+    body = body[: body.index("const side=")]
+    assert "querySelectorAll('body>.app,body>.bottom,body>.skip').forEach(n=>n.remove())" in body
