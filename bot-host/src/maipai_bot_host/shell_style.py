@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import html
 
-from maipai_bot_host import identity
+from maipai_bot_host import identity, seams
 
 # The label of the second item. The one place to change it: the nav, the page title and the search path read this constant, and it is also the i18n key of
 # ``i18n_dash.py`` (one entry per language).
@@ -131,6 +131,50 @@ def _brand() -> tuple[str, str]:
     return ident.brand_icon or identity.DEFAULT_BRAND_ICON, ident.brand_title or identity.DEFAULT_BRAND_TITLE
 
 
+def lang_picker_on() -> bool:
+    """Whether this bot's settings page carries the dashboard language picker (its table lists the ``dashlang`` module). The wrapped pages follow it."""
+    try:
+        table = seams.settings_table_source() if callable(seams.settings_table_source) else seams.settings_table_source
+    except Exception:
+        return False
+    return any(getattr(m, "__name__", "").endswith("p_dashlang") for m in getattr(table, "page_modules", ()) or ())
+
+
+def lang_picker_html() -> str:
+    """The language picker as markup (the settings page replaces it with its live one, the wrapped pages run ``CHROME_JS``)."""
+    from maipai_bot_host.dashboard_languages import entries
+
+    langs = entries()
+    first = langs[0]
+    menu = "".join(
+        f'<button type="button" role="option" lang="{html.escape(d["code"])}" data-code="{html.escape(d["code"])}" aria-selected="{"true" if d is first else "false"}">'
+        f'<span class="fl" aria-hidden="true">{d["flag"]}</span><span>{html.escape(d["native"])}</span></button>'
+        for d in langs
+    )
+    return (
+        '<div class="dlw"><button type="button" class="dl" aria-haspopup="listbox" aria-expanded="false" aria-label="Dashboard language">'
+        f'<span class="fl" aria-hidden="true">{first["flag"]}</span><span class="nm">{html.escape(first["native"])}</span>'
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'
+        f'<div class="dlm" role="listbox" aria-label="Dashboard language" hidden>{menu}</div></div>'
+    )
+
+
+# What a wrapped page needs from script: the Cmd-K hint and shortcut, and the language picker (the choice is kept in this browser, as on the settings page).
+CHROME_JS = r"""<script>(function(){
+var q=document.querySelector('.side .find input'),k=document.querySelector('.side .kbd');
+if(k&&!/Mac|iPhone|iPad/.test(navigator.platform||''))k.textContent='Ctrl K';
+document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&!e.altKey&&String(e.key).toLowerCase()==='k'&&q){e.preventDefault();q.focus();q.select()}});
+var w=document.querySelector('.side .dlw');if(!w)return;
+var b=w.querySelector('.dl'),m=w.querySelector('.dlm'),o=m.querySelectorAll('button'),c=null;
+try{c=localStorage.getItem('dashlang')}catch(e){}
+o.forEach(function(x){if(x.dataset.code===c){o.forEach(function(y){y.setAttribute('aria-selected','false')});x.setAttribute('aria-selected','true');b.querySelector('.fl').textContent=x.querySelector('.fl').textContent;b.querySelector('.nm').textContent=x.children[1].textContent}
+ x.addEventListener('click',function(){try{localStorage.setItem('dashlang',x.dataset.code)}catch(e){}location.reload()})});
+b.addEventListener('click',function(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open))});
+document.addEventListener('click',function(e){if(!e.target.closest('.dlw')){m.hidden=true;b.setAttribute('aria-expanded','false')}});
+m.addEventListener('keydown',function(e){if(e.key==='Escape'){m.hidden=true;b.focus()}});
+})()</script>"""
+
+
 def sidebar_html(active: str, *, buttons: bool = False) -> str:
     """The sidebar. ``buttons`` makes the items buttons (the settings page switches pages without a reload); otherwise they are links."""
     icon_url, title = brand_icon(), html.escape(brand_title())
@@ -141,15 +185,20 @@ def sidebar_html(active: str, *, buttons: bool = False) -> str:
         items.append(f'<a href="{path}" data-nav="{ident}"{cur}>{svg}{label}</a>')
     return (
         f'<nav class="side" aria-label="Sections"><a class="brand" href="/"><img class="lt" src="{icon_url.replace("{theme}", "light")}" alt="" width="30" height="30"><img class="dk" src="{icon_url.replace("{theme}", "dark")}" alt="" width="30" height="30">{title}</a>'
-        f'<div class="nv">{"".join(items)}</div><div class="foot">{SPONSOR_LINE}</div></nav>'
+        f'{_left_search()}<div class="nv">{"".join(items)}</div><div class="foot">{lang_picker_html() if lang_picker_on() else ""}{SPONSOR_LINE}</div></nav>'
     )
 
 
-def search_html() -> str:
+def _left_search() -> str:
+    """The search field of the left column, under the brand: the same on every page, with the Cmd-K hint."""
+    return f'<div class="lc">{search_html(hint=True)}</div>'
+
+
+def search_html(*, hint: bool = False) -> str:
     """The wide search field. On a page that is not the settings page it sends the question to the settings page, which shows the answers."""
     return (
         '<form class="find" role="search" action="/settings" method="get"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5"/></svg>'
-        f'<input type="search" name="q" aria-label="{SEARCH_PLACEHOLDER}" placeholder="{SEARCH_PLACEHOLDER}" autocomplete="off"></form>'
+        f'<input type="search" name="q" aria-label="{SEARCH_PLACEHOLDER}" placeholder="{SEARCH_PLACEHOLDER}" autocomplete="off">{'<span class="kbd" aria-hidden="true">\u2318K</span>' if hint else ""}</form>'
     )
 
 
@@ -160,6 +209,40 @@ def bottom_html(active: str) -> str:
         for ident, label, path, icon in nav()
     )
     return f'<nav class="bottom" aria-label="Sections">{links}</nav>'
+
+
+LANG_CSS = """
+.dlw{position:relative;margin:0 0 10px}
+.dl{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:var(--grp);color:var(--fg);font:500 14px/1 var(--font);text-align:left;cursor:pointer;box-shadow:0 0 0 1px var(--sep) inset}
+.dl:hover{background:var(--hover)}.dl:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.dl .fl,.dlm .fl{font-size:18px;line-height:1;flex:none}
+.dl .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl svg{width:16px;height:16px;flex:none;stroke:var(--mut);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dlm{position:absolute;left:0;right:0;bottom:50px;max-height:min(60vh,520px);overflow:auto;background:var(--grp);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28),0 0 0 1px var(--sep);padding:6px;z-index:60;min-width:200px}
+.dlm[hidden]{display:none}
+.dlm button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--fg);font:500 15px/1 var(--font);text-align:left;cursor:pointer}
+.dlm button:hover{background:var(--hover)}.dlm button[aria-selected=true]{background:var(--ac);color:var(--on-ac)}
+.dlm .dr{margin-left:auto;font:600 11px/1 var(--font);text-transform:uppercase;letter-spacing:.04em;padding:3px 6px;border-radius:6px;background:var(--hover);color:var(--mut)}
+.dlm button[aria-selected=true] .dr{background:rgba(255,255,255,.22);color:inherit}
+.dltop{display:none;margin:14px 0 0}.dltop .dlw{margin:0;max-width:240px}.dltop .dlm{top:50px;bottom:auto}
+.side .foot .dlw{margin:0 0 12px}
+@media(max-width:760px){.dltop{display:block}}
+"""
+
+CSS = (
+    CSS
+    + LANG_CSS
+    + """
+.lc{display:flex;flex-direction:column;gap:10px;min-width:0;font-family:var(--font)}
+.lc .find{flex:none;max-width:none}
+.a2 .lc .find input{min-height:36px;border-radius:10px;font:400 15px/1.2 var(--font);padding:0 40px 0 32px}
+.lc .find svg{left:10px;top:9px;width:18px;height:18px}
+.lc .find .kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:3px 5px;border-radius:5px;background:var(--hover);color:var(--mut);font:500 11px/1 var(--font);pointer-events:none}
+.lc .find input:focus~.kbd,.lc .find input:not(:placeholder-shown)~.kbd{display:none}
+.a2 .bar{display:none}
+@media (max-width:760px){.a2 .bar{display:flex}.side .lc{display:none}}
+"""
+)
 
 
 # The pages wrapped by dashboard_shell keep their own colors under these names; the new tokens replace them.

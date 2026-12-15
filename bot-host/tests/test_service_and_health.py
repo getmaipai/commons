@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from maipai_bot_host import health, identity, service_cmd
+from maipai_bot_host import health, identity, service_cmd, shell_style
 from maipai_bot_host.supervisor import Supervisor, Worker
 
 pytestmark = pytest.mark.usefixtures("bot")  # each test runs once with StackChan's identity and once with Reachy's
@@ -125,7 +125,8 @@ def test_the_health_document_says_what_runs_and_what_does_not_in_plain_words():
 
 def test_the_health_page_escapes_and_names_the_state():
     page = health.render_page(_doc(failing=True)).decode()
-    assert "Health" in page and "Something needs you" in page and "<script" not in page
+    # the page itself needs no script; the shared left column adds one small script (search shortcut, language picker)
+    assert "Health" in page and "Something needs you" in page and "<script" not in page.replace(shell_style.CHROME_JS, "")
 
 
 def test_a_host_that_is_not_running_gives_no_document(monkeypatch):

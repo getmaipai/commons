@@ -1,3 +1,7 @@
+## bot-host-v0.29.0: one left column on every page (2026-12-15)
+
+The left column is the same markup on a wrapped page (`dashboard_shell.apply`) as on the settings page: brand, the search field with the Cmd-K hint under it, the items, then the language picker and the sponsor line at the foot (`shell_style.sidebar_html`). The picker shows on a wrapped page when the bot's settings table lists the `dashlang` module, as it does on the settings page; its styles moved to `shell_style.LANG_CSS`. On a phone the search sits above the content as before and the left column stays hidden. A wrapped page now carries one small script (`shell_style.CHROME_JS`: the Cmd-K shortcut and the picker).
+
 ## bot-host-v0.28.2: seven items fit the phone bar (2026-12-15)
 
 A phone nav item is at least 46 px wide (was 56), so a bot with seven sidebar items fits a 375 px screen.

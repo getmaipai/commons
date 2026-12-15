@@ -124,3 +124,44 @@ def test_the_settings_sidebar_keeps_the_bot_pages_that_are_not_settings_sections
 
 def test_seven_items_fit_the_phone_bar():
     assert "min-width:46px" in shell_style.CSS and 7 * 46 + 8 <= 375
+
+
+def _left_column(out: str) -> str:
+    start = out.index('<nav class="side"')
+    return out[start : out.index("</nav>", out.index('class="foot"', start))]
+
+
+def _plain(column: str) -> str:
+    return column.replace(' aria-current="page"', "")
+
+
+def _with_language_picker() -> None:
+    seams.set_settings_table(
+        SettingsTable(front={"home": {"title": "Home", "rows": [], "controls": []}}, page_modules=settings_ui.shared("dashlang"))
+    )
+    _configure()
+
+
+@pytest.mark.parametrize("ident", ["home", "health", "ai"])
+def test_a_wrapped_page_and_the_settings_page_have_the_same_left_column(ident):
+    _with_language_picker()
+    wrapped = _left_column(dashboard_shell.apply(PAGE, ident))
+    settings = _left_column(settings_ui.render_page("en").decode())
+    assert _plain(wrapped) == _plain(settings)
+    for part in ('class="brand"', 'class="lc"', 'type="search"', 'class="kbd"', 'class="nv"', 'class="dlw"', 'class="foot"'):
+        assert part in wrapped, part
+
+
+def test_the_search_sits_in_the_left_column_on_a_wrapped_page_and_above_the_content_only_on_a_phone():
+    _with_language_picker()
+    out = dashboard_shell.apply(PAGE, "health")
+    assert 'type="search"' in _left_column(out)
+    assert ".bar{display:none}" in out.replace(" ", "")  # the copy above the content is for the phone bar only
+    assert ".side.lc{display:none}" in out.replace(" ", "")
+
+
+def test_a_bot_without_the_language_module_shows_no_picker_on_any_page():
+    seams.set_settings_table(SettingsTable(front={"home": {"title": "Home", "rows": [], "controls": []}}))
+    _configure()
+    assert 'class="dlw"' not in dashboard_shell.apply(PAGE, "health")
+    assert 'class="dlw"' not in _left_column(settings_ui.render_page("en").decode())

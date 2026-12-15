@@ -22,6 +22,7 @@ Five faults on the Reachy dashboard, all in shared code, so every bot had them:
 - **A page lights its own item.** `dashboard_shell.resolve_active` returns the page key when the nav has it. A bot that wants Health lit adds a Health item to its nav.
 - **A page without an item has one way back.** `ACTIVE` and the bot's `wrapped` table still name the parent item; the parent lights and the page shows one `‹ Parent` link above its title. This is the only link a shared page adds besides the sidebar.
 - **Search is markup.** `dashboard_shell.apply` already wrote the search form; the settings page now writes the sidebar and the search form into its first HTML (`#boot`) and the script swaps in the live one.
+- **One left column.** `shell_style.sidebar_html` is the only definition: brand, search with the Cmd-K hint, the items, then the language picker (when the bot opts into `dashlang`) and the sponsor line. A wrapped page and the settings page render it alike; the `.bar` copy of the search shows only on a phone. A wrapped page carries one small script for the shortcut and the picker.
 - **No circles in shared pages.** Shared pages link only through the sidebar and the back link. `test_nav_model.py` checks this. A bot's own Home data (`/api/home` actions and steps) and its settings rows that jump to another section are the bot's to keep or remove; the rule for them is the same.
 
 ## Not chosen

@@ -11,23 +11,8 @@ import json
 
 from maipai_bot_host.dashboard_languages import entries
 
-CSS = """
-.dlw{position:relative;margin:0 0 10px}
-.dl{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:var(--grp);color:var(--fg);font:500 14px/1 var(--font);text-align:left;cursor:pointer;box-shadow:0 0 0 1px var(--sep) inset}
-.dl:hover{background:var(--hover)}.dl:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.dl .fl,.dlm .fl{font-size:18px;line-height:1;flex:none}
-.dl .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dl svg{width:16px;height:16px;flex:none;stroke:var(--mut);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.dlm{position:absolute;left:0;right:0;bottom:50px;max-height:min(60vh,520px);overflow:auto;background:var(--grp);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28),0 0 0 1px var(--sep);padding:6px;z-index:60;min-width:200px}
-.dlm[hidden]{display:none}
-.dlm button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--fg);font:500 15px/1 var(--font);text-align:left;cursor:pointer}
-.dlm button:hover{background:var(--hover)}.dlm button[aria-selected=true]{background:var(--ac);color:var(--on-ac)}
-.dlm .dr{margin-left:auto;font:600 11px/1 var(--font);text-transform:uppercase;letter-spacing:.04em;padding:3px 6px;border-radius:6px;background:var(--hover);color:var(--mut)}
-.dlm button[aria-selected=true] .dr{background:rgba(255,255,255,.22);color:inherit}
-.dltop{display:none;margin:14px 0 0}.dltop .dlw{margin:0;max-width:240px}.dltop .dlm{top:50px;bottom:auto}
-.side .foot .dlw{margin:0 0 12px}
-@media(max-width:760px){.dltop{display:block}}
-"""
+# The styles are the shared left column's (``shell_style.LANG_CSS``), so a wrapped page and the settings page draw the picker alike.
+CSS = ""
 
 _JS = r"""
 /* ---- the dashboard language (settings_ui/p_dashlang.py) ---- */

@@ -96,7 +96,10 @@ def apply(page: str, active: str) -> str:
     page = page.replace("</style>", seams.footer_css + "</style>", 1)
     page = page.replace(
         "</main>",
-        footer + f'<p class="foot2">{shell_style.SPONSOR_LINE}</p></main></div></div></div>' + shell_style.bottom_html(item),
+        footer
+        + f'<p class="foot2">{shell_style.SPONSOR_LINE}</p></main></div></div></div>'
+        + shell_style.bottom_html(item)
+        + shell_style.CHROME_JS,
         1,
     )
     return page

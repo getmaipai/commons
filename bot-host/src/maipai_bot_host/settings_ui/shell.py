@@ -87,10 +87,6 @@ a.r{text-decoration:none;color:var(--fg)}
 #hits .grp:first-child{margin-top:14px}
 input.tx{border:0;background:none;color:var(--fg);font:400 17px/1.2 var(--font);text-align:right;min-width:0;flex:1 1 auto;outline:0}
 .wraprows .r .rl{white-space:normal;overflow-wrap:anywhere}
-.lc{display:flex;flex-direction:column;gap:10px;min-width:0;font-family:var(--font)}
-.lc .find{flex:none;max-width:none}
-.a2 .lc .find input{min-height:36px;border-radius:10px;font:400 15px/1.2 var(--font);padding:0 40px 0 32px}
-.lc .find svg{left:10px;top:9px;width:18px;height:18px}
 .lc .find .kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:3px 5px;border-radius:5px;background:var(--hover);color:var(--mut);font:500 11px/1 var(--font);pointer-events:none}
 .lc .find input:focus~.kbd,.lc .find input:not(:placeholder-shown)~.kbd{display:none}
 .hits{position:fixed;z-index:70;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;max-height:calc(100vh - var(--hy,64px) - 16px);max-height:calc(100dvh - var(--hy,64px) - 16px);padding:6px 12px;background:var(--bg);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.3),0 0 0 1px var(--sep);font-family:var(--font)}
