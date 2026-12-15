@@ -1,3 +1,7 @@
+## bot-host-v0.26.0: fallen, upside down, moving fast and the motors (2026-12-14)
+
+New `maipai_bot_host.presence.handling`: `HandlingMonitor().update(reading, now_s, head_rpy=None)` returns the motion state (resting, lifted, carried, put down, tipped, freefall), the posture (upright, either side, face down, on its back, upside down), whether it is moving fast, whether it fell, whether the motors should be on, and when to ask for help. It builds on `presence.motion_state`, unchanged. A robot whose sensor is in a moving head passes its head roll, pitch and yaw, so its own head moves do not read as a lift. Thresholds are design defaults, not yet measured on a robot. No new dependency.
+
 ## bot-host-v0.25.2: the Home card while it loads (2026-12-14)
 
 Until `/api/home` first answers, the card says "Looking for your robot…" and shows no status dot or step count. It was blank before.

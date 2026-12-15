@@ -45,6 +45,7 @@ hal/envelope.py
 hal/errors.py
 hal/seam.py
 health.py
+home_page.py
 host_release.py
 host_update.py
 i18n.py
@@ -111,6 +112,7 @@ presence/carry_reaction.py
 presence/doa.py
 presence/entries.py
 presence/funnel.py
+presence/handling.py
 presence/knock.py
 presence/motion_state.py
 presence/motor_health.py
