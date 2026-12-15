@@ -1,3 +1,7 @@
+## bot-host-v0.25.1: the Home page check mark (2026-12-14)
+
+A done step on the shared Home page drew a garbled character (a JavaScript octal escape). It now draws a check mark.
+
 ## bot-host-v0.25.0: a shared Home page (2026-12-14)
 
 New `maipai_bot_host.home_page.page(picture_html)`: a robot card (the bot's picture, name, online state, status lines, shortcut buttons) over a "Get started" list that goes away when every step is done. The bot serves the data at `GET /api/home` as `{name, online, status, actions: [{label, href}], steps: [{label, href, done}], help?}`; only links inside the dashboard are drawn. It wraps with `dashboard_shell.apply` like any other page. StackChan's own Home page is unchanged. No new dependency.

@@ -72,7 +72,7 @@ h1 {{ font-size: 28px; font-weight: bold; margin: 0 0 6px; }}
     if (step.done) {{
       var mark = document.createElement("span");
       mark.className = "check";
-      mark.textContent = "\\2713";
+      mark.textContent = "\\u2713";
       var label = document.createElement("span");
       label.textContent = step.label;
       div.append(mark);

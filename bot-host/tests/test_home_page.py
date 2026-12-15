@@ -115,3 +115,8 @@ def test_the_shell_can_close_the_page_and_hidden_things_stay_hidden():
     assert "[hidden]" in page
     wrapped = dashboard_shell.apply(page, "settings")
     assert 'class="foot2"' in wrapped
+
+
+def test_a_done_step_shows_a_check_mark():
+    done_and_open = [dict(DATA["steps"][0]), dict(DATA["steps"][1])]
+    assert "\u2713" in render(dict(DATA, steps=done_and_open))["text"]
