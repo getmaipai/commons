@@ -1,6 +1,10 @@
+## bot-host-v0.32.1: the settings engine no longer declares `UNIT` (2026-12-15)
+
+0.32.0 declared a top-level `UNIT` in the settings script, which stopped a bot page that has its own `UNIT` (StackChan) with "Identifier 'UNIT' has already been declared". The helper is now `pickedUnit()`. A test fails if the engine script declares `UNIT` again.
+
 ## bot-host-v0.32.0: a robot picker for bots with several robots (2026-12-15)
 
-`shell_style.unit_picker_html(units)` is the block a bot with several robots passes to `seams.set_left_top`: a select above the search field on every page. One robot or none draws nothing, so a one-robot bot never shows it. The choice is kept in `sessionStorage['unit']` and announced as a `unitchange` event; a wrapped page reloads, the settings page draws again, and a bot's settings script reads the robot with `UNIT()`. The bot-template carries the drift guard line in `check.sh` and the rule line in `AGENTS.md`.
+`shell_style.unit_picker_html(units)` is the block a bot with several robots passes to `seams.set_left_top`: a select above the search field on every page. One robot or none draws nothing, so a one-robot bot never shows it. The choice is kept in `sessionStorage['unit']` and announced as a `unitchange` event; a wrapped page reloads, the settings page draws again, and a bot's settings script reads the robot with `pickedUnit()`. The bot-template carries the drift guard line in `check.sh` and the rule line in `AGENTS.md`.
 
 ## bot-host-v0.31.0: the drift guard (2026-12-15)
 

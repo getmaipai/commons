@@ -357,3 +357,10 @@ def test_left_top_slot_reaches_the_settings_boot_and_hook():
     boot = page[page.index('<div id="boot">') :]
     assert boot.index("data-left-top") < boot.index('<form class="find"')
     assert "leftTop:()=>LT0?LT0.cloneNode(true):null" in page
+
+
+def test_the_engine_script_leaves_the_bot_names_UNIT_and_UNITS_alone():
+    """A bot page with its own per-robot variables (StackChan declares UNIT and UNITS) must still load."""
+    page = _page()
+    assert not re.search(r"\b(?:const|let|var|function)\s+(?:UNIT|UNITS)\b", page), "a top-level UNIT or UNITS clashes with a bot page"
+    assert "const pickedUnit=" in page

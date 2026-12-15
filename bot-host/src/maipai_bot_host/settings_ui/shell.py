@@ -104,7 +104,7 @@ const SECT='/settings/',HOME=__HOME__,NAVIDS=new Set(NAV2.map(n=>n[0]));
 const STOCK=__STOCK__;const STOCKNAME=()=>T(STOCK&&STOCK.label?STOCK.label:'Stock'); /* the bot's stock brain from its identity (null: it has none), shared by the AI pages */
 __RESOLVE__
 /* what a bot overrides; every hook has a plain default, so a bot sets only the ones it needs (in one of its page modules) */
-const UNIT=()=>{try{return sessionStorage.getItem('unit')||''}catch(e){return ''}};   /* the robot picked in the left column (seams.set_left_top with shell_style.unit_picker_html); a bot page reads it to name the robot of its api calls */
+const pickedUnit=()=>{try{return sessionStorage.getItem('unit')||''}catch(e){return ''}};   /* the robot picked in the left column (seams.set_left_top with shell_style.unit_picker_html); a bot page reads it to name the robot of its api calls */
 const LT0=document.querySelector('[data-left-top]');   /* the server-drawn block above the search field (seams.left_top_html), taken before the first draw */
 const HOOKS={
  boot:async()=>{},                         /* load the bot's own data before the first draw */
