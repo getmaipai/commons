@@ -311,6 +311,8 @@ export type ThreadComponents = {
   ComposerExtraEnd?: ComponentType | undefined;
   /** With `composerModes.placement: "footer"`: drawn at the end of the footer row below the composer (a context ring, a count). */
   ComposerFooterEnd?: ComponentType | undefined;
+  /** With `composerModes.placement: "footer"`: drawn first in the footer row, before the mode pill (where the work runs: a folder chip that opens its own popover). */
+  ComposerFooterStart?: ComponentType | undefined;
   /** Composer density. Omitted keeps the default composer; "compact" is the
    * slim single-row composer (thread-composer.css), tuned only through the
    * `--composer-compact-*` custom properties. */
@@ -489,6 +491,9 @@ export interface ThreadComposerModes {
   onTool?: ((tool: ComposerTool, modeId: string) => void) | undefined;
   /** Small muted facts drawn after the footer chips, separated by " · ". Nothing when empty. */
   facts?: readonly string[] | undefined;
+  /** With placement "footer": "end" (default) right-aligns the row with the notice at its left; "center" centres the row as one quiet line
+   *  of pieces joined by " · " under the composer, and draws the notice on its own full-width line above it, never truncated. */
+  footerAlign?: "end" | "center" | undefined;
 }
 
 export const Thread: FC<ThreadProps> = ({
@@ -1209,7 +1214,7 @@ export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Inpu
 };
 
 const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
-  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, sendHeld: sendHeldProp, composerDensity, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes } = useContext(ThreadComponentsContext);
+  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, sendHeld: sendHeldProp, composerDensity, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes } = useContext(ThreadComponentsContext);
   const aui = useAui();
   const text = useAuiState((st) => st.composer.text);
   const currentMode = composerModes ? (composerModes.modes.find((m) => m.id === composerModes.mode) ?? composerModes.modes[0]) : undefined;
@@ -1291,9 +1296,19 @@ const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
           </div>
         </DraftRestoreRegionContext.Provider>
       </ComposerPrimitive.AttachmentDropzone>
-      {composerModes?.placement === "footer" ? (
+      {composerModes?.placement === "footer" && composerModes.footerAlign === "center" ? (
+        <>
+          {ComposerNotice ? <div data-slot="aui_composer-notice" className="text-muted-foreground w-full whitespace-normal px-2.5 text-center text-xs leading-5"><ComposerNotice /></div> : null}
+          <div data-slot="aui_composer-footer" data-align="center" className="text-muted-foreground flex w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-0 px-2.5 text-xs leading-6">
+            {ComposerFooterStart ? <><ComposerFooterStart /><FooterDot /></> : null}
+            <ComposerFooterControls composerModes={composerModes} dots />
+            {ComposerFooterEnd ? <><FooterDot /><ComposerFooterEnd /></> : null}
+          </div>
+        </>
+      ) : composerModes?.placement === "footer" ? (
         <div data-slot="aui_composer-footer" className="text-muted-foreground flex w-full flex-wrap items-center justify-end gap-x-3 gap-y-0 px-2.5 text-xs leading-6">
           {ComposerNotice ? <span data-slot="aui_composer-notice" className="min-w-0 flex-1 basis-0 truncate"><ComposerNotice /></span> : null}
+          {ComposerFooterStart ? <ComposerFooterStart /> : null}
           <ComposerFooterControls composerModes={composerModes} />
           {ComposerFooterEnd ? <ComposerFooterEnd /> : null}
         </div>
@@ -1315,20 +1330,28 @@ const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
 };
 
 /** The quiet footer form of the mode pill and the Quality chip (`composerModes.placement: "footer"`). */
-const ComposerFooterControls: FC<{ composerModes: ThreadComposerModes }> = ({ composerModes }) => {
+const ComposerFooterControls: FC<{ composerModes: ThreadComposerModes; dots?: boolean }> = ({ composerModes, dots = false }) => {
   const mode = composerModes.modes.find((m) => m.id === composerModes.mode) ?? composerModes.modes[0];
+  const pill = composerModes.modes.length > 1;
+  const chips = (mode?.chips?.length ?? 0) > 0 || composerModes.quality !== undefined;
+  const facts = composerModes.facts && composerModes.facts.length > 0;
   return (
     <>
-      {composerModes.modes.length > 1 ? <ComposerModePill quiet modes={composerModes.modes} mode={composerModes.mode} onModeChange={composerModes.onModeChange} /> : null}
+      {pill ? <ComposerModePill quiet modes={composerModes.modes} mode={composerModes.mode} onModeChange={composerModes.onModeChange} /> : null}
+      {dots && pill && chips ? <FooterDot /> : null}
       <ComposerChips quiet chips={mode?.chips ?? []} quality={qualityChipFor(composerModes.quality)} />
-      {composerModes.facts && composerModes.facts.length > 0 ? (
+      {dots && facts && (pill || chips) ? <FooterDot /> : null}
+      {facts ? (
         <span data-slot="composer-facts" className="text-supporting text-muted-foreground">
-          {composerModes.facts.join(" \u00b7 ")}
+          {composerModes.facts!.join(" \u00b7 ")}
         </span>
       ) : null}
     </>
   );
 };
+
+/** The quiet separator between the pieces of a centred footer line. */
+const FooterDot: FC = () => <span aria-hidden="true" data-slot="aui_composer-footer-dot" className="text-muted-foreground">{"\u00b7"}</span>;
 
 /** The mode pill and the mode's chips, in the leading group after "+": one bottom row, the chips scrolling sideways on a phone. */
 const ComposerModeLeading: FC<{ composerModes: ThreadComposerModes }> = ({ composerModes }) => {

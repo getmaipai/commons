@@ -119,3 +119,22 @@ describe("FolderPicker", () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("FolderPicker compact density", () => {
+  test("compact marks the section, uses small buttons and a scrolling list", () => {
+    const { container, getByRole } = setup({ density: "compact" });
+    expect(container.querySelector("section")!.getAttribute("data-density")).toBe("compact");
+    expect(getByRole("button", { name: "Choose this folder" }).getAttribute("data-size")).toBe("sm");
+    expect(container.querySelector("ul")!.className).toContain("overflow-y-auto");
+  });
+  test("without onCreate there is no New folder button", () => {
+    const { queryByRole } = setup({ onCreate: undefined });
+    expect(queryByRole("button", { name: "New folder" })).toBeNull();
+  });
+  test("the default density is unchanged", () => {
+    const { container, getByRole } = setup();
+    expect(container.querySelector("section")!.getAttribute("data-density")).toBe("default");
+    expect(getByRole("button", { name: "New folder" })).toBeTruthy();
+    expect(container.querySelector("ul")!.className).not.toContain("overflow-y-auto");
+  });
+});

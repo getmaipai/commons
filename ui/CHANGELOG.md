@@ -1,3 +1,7 @@
+## [ui-v0.5.956] - 2026-12-16
+
+- Additive: the Thread takes `ComposerFooterStart` (first in the footer row) and `composerModes.footerAlign: "center"`, which draws the footer as one centred quiet line joined by dots and puts the notice whole on its own line above it. `FolderPicker` takes `density="compact"` for a popover, and `onCreate` is optional (no New folder button without it).
+
 ## [ui-v0.5.955] - 2026-12-16
 
 - `TerminalView`: a live terminal element over a `TerminalLink`. Replaces `ui-v0.5.954`, which was tagged without a version bump (its package.json still said 0.5.953, so pin checks refused it).
