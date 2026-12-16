@@ -1,3 +1,7 @@
+## [ui-v0.5.955] - 2026-12-16
+
+- `TerminalView`: a live terminal element over a `TerminalLink`. Replaces `ui-v0.5.954`, which was tagged without a version bump (its package.json still said 0.5.953, so pin checks refused it).
+
 ## [ui-v0.5.953] - 2026-12-16
 
 - Kit batch 3, additive: `ReadAloud` gains `variant="sentences"` with previous, next, pause, stop and a counter; the Thread takes a `find` box that counts and marks every hit and an `earlier` "Show earlier messages" control.
