@@ -2,7 +2,7 @@
 
 A bot sets `BRAIN_NOW=async()=>({path, label})` in its settings script. The AI page then marks `path` (`setup`, `home`, `own` or `stock`) "In use now", or no path when it is empty, and shows `label` (for example "Now running: MaiPai Spark") above the list. Without it nothing changes. Additive; StackChan needs no change.
 
-## 0.33.0
+## bot-host-v0.33.1: robot health on the shared panel (2026-12-16)
 
 - Health shows robot checks (temperature, power, disk, memory, services) and recent errors and warnings from logs, when a bot registers a reader with `seams.set_robot_health`. New `linux_health` module for Linux robots. With nothing watched it no longer says everything is running.
 
