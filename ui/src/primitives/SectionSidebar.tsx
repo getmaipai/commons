@@ -140,6 +140,9 @@ export interface SectionSidebarProps {
    * kit's `lg` breakpoint (a phone lists the same entries in the shell's drawer), and takes the settings column's width, border and
    * surface. The settings shell leaves this off because it supplies its own provider and layout. */
   standalone?: boolean;
+  /** With `standalone`: "viewport" (default) sticks the column at one viewport tall; "fill" makes it as tall as its row, for a page that
+   *  already fills a fixed-height frame (Code), so the column never pushes the page taller than the frame. */
+  height?: "viewport" | "fill";
   /** Forwarded to the kit sidebar that holds the column: its id, `data-*`, `inert`, pointer handlers and layout classes. */
   sidebarProps?: Omit<ComponentProps<typeof Sidebar>, "collapsible" | "children"> & { [attribute: `data-${string}`]: string | undefined };
 }
@@ -181,6 +184,7 @@ export function SectionSidebar({
   wrapLabels = false,
   contentClassName,
   standalone,
+  height = "viewport",
   sidebarProps,
 }: SectionSidebarProps) {
   const labels: SectionSidebarCollapseLabels = { hide: i18n._({ id: "ui.Hide sidebar", message: "Hide sidebar" }), show: i18n._({ id: "ui.Show sidebar", message: "Show sidebar" }), pin: i18n._({ id: "ui.Keep sidebar open", message: "Keep sidebar open" }), ...collapseLabels };
@@ -503,7 +507,7 @@ export function SectionSidebar({
   // the screen at one viewport tall, with its own scroll. The page scrolls beside it, never with it.
   const provider = (inner: ReactNode, layer = "") => (
     <SidebarProvider keyboardShortcut={false} data-slot="section-sidebar" className="relative hidden min-h-0 w-auto shrink-0 self-stretch lg:block">
-      <div data-slot="section-sidebar-pin" className={cn("sticky top-0 flex h-svh max-h-svh min-h-0", layer)}>
+      <div data-slot="section-sidebar-pin" data-height={height} className={cn("sticky top-0 flex min-h-0", height === "fill" ? "h-full max-h-full" : "h-svh max-h-svh", layer)}>
         {inner}
       </div>
     </SidebarProvider>

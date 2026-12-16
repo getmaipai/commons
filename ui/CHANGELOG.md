@@ -1,3 +1,7 @@
+## [ui-v0.5.961] - 2026-12-16
+
+- Additive: the `git-branch` icon. `SectionSidebar` takes `height="fill"` with `standalone`, so a column inside a fixed-height page frame is as tall as its row instead of one viewport (the page no longer scrolls under the header).
+
 ## [ui-v0.5.960] - 2026-12-16
 
 - Additive: `composerModes.footerAlign: "split"` draws one row across the composer's width under it (`ComposerFooterStart` at the left; the new `ComposerFooterLead`, the level, the mode and `ComposerFooterEnd` at the right) and moves the notice above the composer. A single level or mode shows as plain words. `ComposerModeData.tone: "risky"` draws the quiet mode pill in the attention colour.

@@ -272,6 +272,13 @@ describe("SectionSidebar", () => {
       try { run(); } finally { jest.useRealTimers(); }
     };
 
+    test("height fill makes the standalone column as tall as its row instead of one viewport", () => {
+      const view = render(<SectionSidebar standalone height="fill" groups={groups} />);
+      const pin = view.container.querySelector('[data-slot="section-sidebar-pin"]') as HTMLElement;
+      expect(pin.getAttribute("data-height")).toBe("fill");
+      expect(pin.className).toContain("h-full");
+      expect(pin.className).not.toContain("h-svh");
+    });
     test("the standalone column is pinned to the viewport with or without collapse, with its own scroll", () => {
       for (const view of [render(<SectionSidebar standalone groups={groups} />), render(<SectionSidebar standalone groups={groups} onPinnedChange={() => {}} />)]) {
         const pin = view.container.querySelector('[data-slot="section-sidebar-pin"]') as HTMLElement;
