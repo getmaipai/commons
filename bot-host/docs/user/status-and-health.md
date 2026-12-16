@@ -6,7 +6,7 @@ Open the status or health page from the host dashboard. Its path and the details
 
 ## Robot checks and recent errors
 
-If your robot supports it, the Health page also shows checks such as temperature, power, disk space, memory and whether the robot's programs are running. Below them it lists recent errors and warnings from the robot's logs. Some log lines have no date, so an old problem can stay on the list after it is fixed.
+If your robot supports it, the Health page also shows checks such as temperature, power, disk space, memory and whether the robot's programs are running. Below them it lists recent errors and warnings from the robot's logs. Only lines written since the robot last restarted are listed.
 
 Some releases also provide a terminal command for status. Use the command listed by your robot repo's install guide.
 

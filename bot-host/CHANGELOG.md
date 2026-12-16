@@ -2,6 +2,10 @@
 
 A bot sets `BRAIN_NOW=async()=>({path, label})` in its settings script. The AI page then marks `path` (`setup`, `home`, `own` or `stock`) "In use now", or no path when it is empty, and shows `label` (for example "Now running: MaiPai Spark") above the list. Without it nothing changes. Additive; StackChan needs no change.
 
+## bot-host-v0.33.3: Health shows only errors since the last restart (2026-12-16)
+
+Log lines from before the robot's last restart are left out.
+
 ## bot-host-v0.33.2: log errors change the Health headline (2026-12-16)
 
 With errors or warnings in the logs, Health no longer says everything is running.

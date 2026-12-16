@@ -98,3 +98,22 @@ def test_log_errors_keep_the_headline_from_saying_everything_runs():
     finally:
         seams.set_robot_health(None)
     assert doc["state"] == "degraded" and "errors" in doc["summary"]
+
+
+def _log(body, mtime="2026-12-16 15:15:00"):
+    out = f"::boot\n2026-12-16 14:43:55\n::log kit /x\n@mtime {mtime}\n{body}"
+    return [e["text"] for e in linux_health.parse(out)[1]]
+
+
+def test_only_lines_since_the_last_restart_count():
+    body = "old error\n2026-12-16 14:20:06 listening\nboot error before the first stamp\n2026-12-16 14:44:37 link ok\nnew error\n"
+    assert _log(body) == ["boot error before the first stamp", "new error"]
+
+
+def test_time_only_stamps_are_dated_backwards_from_the_last_write():
+    body = "20:57:42 error yesterday\nstale error\n14:05:53 cue\n14:50:00 ok\n15:14:00 new error\n"
+    assert _log(body) == ["new error"]
+
+
+def test_a_log_not_written_since_the_restart_shows_nothing():
+    assert _log("an error\n", mtime="2026-12-16 02:43:00") == []

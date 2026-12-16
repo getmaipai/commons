@@ -4,18 +4,51 @@ output into checks and events for the shared health document. Standard library o
 from __future__ import annotations
 
 import re
+from datetime import datetime, timedelta
 from typing import Any
 
 _TS = re.compile(r"^\s*(?:\d{4}-\d{2}-\d{2}[ T])?\d{1,2}:\d{2}:\d{2}(?:[.,]\d+)?\s*")
+_STAMP = re.compile(r"^\s*(?:(\d{4}-\d{2}-\d{2})[ T])?(\d{1,2}:\d{2}:\d{2})")
 _REDACT = [
     (re.compile(r"(?i)\b(token|key|password)=(\S+)"), r"\1=***"),
     (re.compile(r"(?i)\b(Authorization)([:=]\s*)(\S+)"), r"\1\2***"),
 ]
 
 
+def _when(text: str) -> datetime | None:
+    try:
+        return datetime.strptime(text.strip(), "%Y-%m-%d %H:%M:%S")
+    except ValueError:
+        return None
+
+
+def _since(lines: list[str], mtime: datetime, boot: datetime) -> list[str]:
+    """The lines written since ``boot``: everything after the newest line stamped before it. A stamp without a date is dated
+    backwards from the file's last write, so a time later than the line after it belongs to the day before."""
+    if mtime < boot:
+        return []
+    later = mtime
+    for index in range(len(lines) - 1, -1, -1):
+        match = _STAMP.match(lines[index])
+        if not match:
+            continue
+        date, clock = match.groups()
+        stamp = _when(f"{date or later.date()} {clock.zfill(8)}")
+        if stamp is None:
+            continue
+        if not date and stamp > later + timedelta(minutes=1):
+            stamp -= timedelta(days=1)
+        if stamp < boot:
+            return lines[index + 1 :]
+        later = stamp
+    return lines
+
+
 def script(services: list[str], processes: dict[str, str], logs: dict[str, str]) -> str:
     """A read-only POSIX sh script: sections start with a ``::`` header, every command sends its errors to /dev/null."""
     lines = ["#!/bin/sh"]
+    lines.append("echo ::boot")
+    lines.append("uptime -s 2>/dev/null")
     lines.append("echo ::temp")
     lines.append("vcgencmd measure_temp 2>/dev/null")
     lines.append("echo ::throttled")
@@ -32,6 +65,7 @@ def script(services: list[str], processes: dict[str, str], logs: dict[str, str])
         lines.append(f"pgrep -f '{pattern}' 2>/dev/null")
     for label, path in logs.items():
         lines.append(f"echo ::log {label} {path}")
+        lines.append(f"date -r {path} '+@mtime %F %T' 2>/dev/null")
         lines.append(f"tail -n 300 {path} 2>/dev/null")
     return "\n".join(lines) + "\n"
 
@@ -55,11 +89,14 @@ def parse(output: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     checks: list[dict[str, Any]] = []
     events: list[dict[str, Any]] = []
     seen: dict[str, set[str]] = {}
+    boot: datetime | None = None
     for words, body in sections:
         kind = words[0] if words else ""
         rest = words[1:]
         text = "\n".join(body).strip()
-        if kind == "temp":
+        if kind == "boot":
+            boot = _when(text)
+        elif kind == "temp":
             match = re.search(r"temp=(-?\d+(?:\.\d+)?)", text)
             if match:
                 value = float(match.group(1))
@@ -137,6 +174,11 @@ def parse(output: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         elif kind == "log" and rest:
             source = " ".join(rest[:-1]) or rest[0]
             kept = seen.setdefault(source, set())
+            mtime = _when(body[0][len("@mtime ") :]) if body and body[0].startswith("@mtime ") else None
+            if mtime:
+                body = body[1:]
+                if boot:
+                    body = _since(body, mtime, boot)
             for raw in body:
                 line = _TS.sub("", raw).strip()
                 if not line or "pcm_read" in line:
