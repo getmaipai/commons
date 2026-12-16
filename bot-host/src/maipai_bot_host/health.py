@@ -150,11 +150,11 @@ def render_text(doc: dict[str, Any]) -> str:
         )
     if doc.get("checks") or doc.get("events"):
         lines += ["", "Checks:"]
-        lines += [
-            f'  [{c["state"]}] {c["message"]}' + (f" {c['advice']}" if c.get("advice") else "") for c in doc.get("checks", [])
-        ] or ["  (none)"]
+        lines += [f"  [{c['state']}] {c['message']}" + (f" {c['advice']}" if c.get("advice") else "") for c in doc.get("checks", [])] or [
+            "  (none)"
+        ]
         lines += ["", "Recent errors and warnings:"]
-        lines += [f'  {e["source"]}: {e["text"]}' for e in doc.get("events", [])] or ["  None found in the logs."]
+        lines += [f"  {e['source']}: {e['text']}" for e in doc.get("events", [])] or ["  None found in the logs."]
     if doc["advice"]:
         lines += ["", "What to do:"] + [f"  {a}" for a in doc["advice"]]
     return "\n".join(lines)
@@ -184,11 +184,11 @@ def render_page(doc: dict[str, Any]) -> bytes:
     advice = "".join(li(a) for a in doc["advice"])
     robot_sections = ""
     if doc.get("checks") or doc.get("events"):
-        check_items = "".join(li(f'{c["message"]} {c.get("advice", "")}'.strip(), c["state"]) for c in doc.get("checks", [])) or (
+        check_items = "".join(li(f"{c['message']} {c.get('advice', '')}".strip(), c["state"]) for c in doc.get("checks", [])) or (
             "<li>No checks are run yet.</li>"
         )
-        event_items = "".join(li(f'{e["source"]}: {e["text"]}') for e in doc.get("events", [])) or "<li>None found in the logs.</li>"
-        robot_sections = f'<h2>Checks</h2><ul>{check_items}</ul><h2>Recent errors and warnings</h2><ul>{event_items}</ul>'
+        event_items = "".join(li(f"{e['source']}: {e['text']}") for e in doc.get("events", [])) or "<li>None found in the logs.</li>"
+        robot_sections = f"<h2>Checks</h2><ul>{check_items}</ul><h2>Recent errors and warnings</h2><ul>{event_items}</ul>"
     keep = ""
     if (doc.get("service") or {}).get("can_install"):
         keep = (

@@ -46,7 +46,6 @@ hal/envelope.py
 hal/errors.py
 hal/seam.py
 health.py
-linux_health.py
 home_page.py
 host_release.py
 host_update.py
@@ -100,6 +99,7 @@ link/status.py
 link/store.py
 link/supervisor.py
 link/timesync.py
+linux_health.py
 local_guard.py
 logging_setup.py
 measure/budget.py

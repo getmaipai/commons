@@ -46,8 +46,12 @@ def test_script_reads_what_it_is_told_and_writes_nothing():
 
 
 def test_health_merges_the_seam_into_state_summary_and_page():
-    seams.set_robot_health(lambda: ([{"name": "Disk space", "state": "failed", "message": "Disk is 97% full.", "advice": "Free some space."}],
-                                    [{"source": "kit", "level": "warn", "text": "could not reach <Home>"}]))
+    seams.set_robot_health(
+        lambda: (
+            [{"name": "Disk space", "state": "failed", "message": "Disk is 97% full.", "advice": "Free some space."}],
+            [{"source": "kit", "level": "warn", "text": "could not reach <Home>"}],
+        )
+    )
     try:
         doc = _doc()
     finally:
@@ -79,7 +83,9 @@ def test_a_reader_that_raises_is_a_failed_check_not_a_broken_page():
 
 
 def test_inactive_is_not_running_and_names_keep_their_spaces():
-    checks, events = linux_health.parse("::service a.service\ninactive\n::process MaiPai Spark kit\n\n::log MaiPai Spark kit /x/kit.log\nan error\n")
+    checks, events = linux_health.parse(
+        "::service a.service\ninactive\n::process MaiPai Spark kit\n\n::log MaiPai Spark kit /x/kit.log\nan error\n"
+    )
     by = {c["name"]: c["state"] for c in checks}
     assert by == {"a": "failed", "MaiPai Spark kit": "failed"}
     assert events[0]["source"] == "MaiPai Spark kit"
