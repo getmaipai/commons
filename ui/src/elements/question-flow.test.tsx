@@ -10,6 +10,13 @@ const steps = [
 ];
 
 describe("QuestionFlow", () => {
+  test("width fill spans the column; the default stays the small card", () => {
+    const small = render(<QuestionFlow steps={steps} />);
+    expect((small.container.firstElementChild as HTMLElement).className).toContain("max-w-sm");
+    cleanup();
+    const wide = render(<QuestionFlow steps={steps} width="fill" />);
+    expect((wide.container.firstElementChild as HTMLElement).className).toContain("max-w-none");
+  });
   test("without onComplete every question is shown at once, read only", () => {
     const view = render(<QuestionFlow steps={steps} />);
     expect(view.getByText("How big?")).toBeTruthy();

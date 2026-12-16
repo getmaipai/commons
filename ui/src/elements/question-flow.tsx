@@ -45,6 +45,8 @@ export interface QuestionFlowProps extends Omit<
   onExpand?: (() => void) | undefined;
   /** The name above the question: "<name> asks". Absent keeps the plain frame. */
   askedBy?: string | undefined;
+  /** "card" keeps the small card; "fill" spans its column, for a question pinned above a composer. */
+  width?: "card" | "fill" | undefined;
 }
 
 export function QuestionFlow({
@@ -60,6 +62,7 @@ export function QuestionFlow({
   collapsed,
   onExpand,
   askedBy,
+  width = "card",
   className,
   ...props
 }: QuestionFlowProps) {
@@ -93,7 +96,8 @@ export function QuestionFlow({
 
   const root = cn(
     paper,
-    "flex w-full max-w-sm flex-col rounded-2xl p-2",
+    "flex w-full flex-col rounded-2xl p-2",
+    width === "fill" ? "max-w-none" : "max-w-sm",
     className,
   );
 

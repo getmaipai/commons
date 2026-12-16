@@ -5,6 +5,15 @@ import { ApprovalCard } from "./approval-card";
 afterEach(cleanup);
 
 describe("ApprovalCard", () => {
+  test("width fill spans the column; the default stays the small card", () => {
+    const small = render(<ApprovalCard state="request" title="Run a command" subtitle="x" />);
+    expect(small.container.querySelector('[data-slot="approval-card"]')!.className).toContain("max-w-sm");
+    cleanup();
+    const wide = render(<ApprovalCard state="request" title="Run a command" subtitle="x" width="fill" />);
+    const card = wide.container.querySelector('[data-slot="approval-card"]')!;
+    expect(card.className).toContain("max-w-none");
+    expect(card.className).not.toContain("max-w-sm");
+  });
   test("unset optional props keep today's card: terminal glyph, command box, the card's own words", () => {
     const view = render(
       <ApprovalCard

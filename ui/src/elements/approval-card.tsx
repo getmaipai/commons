@@ -51,6 +51,7 @@ export function ApprovalCard({
   onAlwaysAllow,
   onDeny,
   onDecide,
+  width = "card",
   className,
   ...props
 }: Omit<
@@ -70,6 +71,7 @@ export function ApprovalCard({
   | "onAlwaysAllow"
   | "onDeny"
   | "onDecide"
+  | "width"
 > & {
   state: ApprovalState;
   command?: string | undefined;
@@ -88,6 +90,8 @@ export function ApprovalCard({
   onAlwaysAllow?: () => void;
   onDeny?: () => void;
   onDecide?: ((decision: ApprovalDecision, scope: ApprovalScope) => void) | undefined;
+  /** "card" keeps the small card; "fill" spans its column, for a request pinned above a composer. */
+  width?: "card" | "fill" | undefined;
 }) {
   const hasActions = Boolean(onDeny || onAlwaysAllow || onAllowOnce || onDecide);
   const showSession = scopes?.includes("session") ?? false;
@@ -130,9 +134,11 @@ export function ApprovalCard({
       data-slot="approval-card"
       className={cn(
         paper,
-        "flex w-full max-w-sm flex-col gap-3.5 rounded-[20px] p-4",
+        "flex w-full flex-col gap-3.5 rounded-[20px] p-4",
+        width === "fill" ? "max-w-none" : "max-w-sm",
         className,
       )}
+      data-width={width}
 
       {...props}
     >

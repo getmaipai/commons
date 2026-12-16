@@ -1,3 +1,7 @@
+## [ui-v0.5.958] - 2026-12-16
+
+- Additive: `ApprovalCard` and `QuestionFlow` take `width="fill"`, which spans the column (for a request pinned above a composer); the default `"card"` keeps today's small card.
+
 ## [ui-v0.5.957] - 2026-12-16
 
 - `FolderPicker` compact: only a list longer than six rows scrolls, so a short one shows no stray scrollbar.
