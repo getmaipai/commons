@@ -1,3 +1,7 @@
+## [ui-v0.5.951] - 2026-12-16
+
+- Version bump only, replacing `ui-v0.5.950`, which was tagged without one (its package.json still said 0.5.949, so pin checks refused it). Carries kit batch 1: `toolGroupLabel(group, parts)`, named tools kept outside the group, composer mode help and footer facts, and `ChangedFiles`.
+
 ## [ui-v0.5.949] - 2026-12-06
 
 - Player `loading` (mini): the title block is the expand button again, disabled but not dimmed (`disabled:opacity-100`), so the loading bar has exactly the playing bar's height and the art and title keep full strength. Replaces the plain title block of 0.5.948.
