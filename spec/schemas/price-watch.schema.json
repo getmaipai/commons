@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/price-watch.schema.json",
+  "title": "PriceWatch",
+  "description": "PRICEWATCH-01 (Home). A page one person asked the hub to check for a price at or below their number. Person scope. The price is what the page states in its machine-readable marks; comparing it is arithmetic. Nothing is ever bought.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "person_id",
+    "url",
+    "below",
+    "status",
+    "failures",
+    "observations",
+    "created_at",
+    "provenance",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^pwatch-[a-z0-9]{6,}$"
+    },
+    "person_id": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "below": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Tell the person when the stated price is this or less."
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "description": "What the page stated at the first check; a later different currency is a failed check, never a match."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "confirming",
+        "watching",
+        "reached",
+        "stuck"
+      ],
+      "description": "confirming: the person has not yet accepted the first price read. stuck: three checks in a row failed."
+    },
+    "failures": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "observations": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "error": {
+            "type": "string",
+            "maxLength": 120
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$",
+      "description": "Hybrid logical clock: wall_ms:counter:node."
+    }
+  }
+}

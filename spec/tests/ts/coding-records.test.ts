@@ -10,6 +10,7 @@ import { CodingSession } from "../../gen/ts/coding-session.js";
 import { CodingEnvironment } from "../../gen/ts/coding-environment.js";
 import { CodingEvent } from "../../gen/ts/coding-event.js";
 import { CodingProjectNote } from "../../gen/ts/coding-project-note.js";
+import { PriceWatch } from "../../gen/ts/price-watch.js";
 import { GitConnection } from "../../gen/ts/git-connection.js";
 
 const root = join(import.meta.dir, "../..");
@@ -23,6 +24,7 @@ const cases = [
   ["coding-event", CodingEvent, ["coding-event", "coding-event.secret-found"], ["coding-event.invalid-kind.invalid"]],
   ["git-connection", GitConnection, ["git-connection"], ["git-connection.invalid-token.invalid"]],
   ["coding-project-note", CodingProjectNote, ["coding-project-note"], ["coding-project-note.invalid-too-long.invalid"]],
+  ["price-watch", PriceWatch, ["price-watch"], ["price-watch.invalid-zero-threshold.invalid"]],
 ] as const;
 
 describe("coding records", () => {

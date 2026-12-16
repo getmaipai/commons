@@ -1,0 +1,19 @@
+{
+  "id": "pwatch-abc123",
+  "person_id": "person-abc123",
+  "url": "https://example.com/kettle",
+  "label": "Kettle",
+  "below": 30,
+  "currency": "USD",
+  "status": "watching",
+  "failures": 0,
+  "observations": [
+    {
+      "at": "2026-12-16T09:00:00Z",
+      "price": 39.5
+    }
+  ],
+  "created_at": "2026-12-16T09:00:00Z",
+  "provenance": "home",
+  "hlc": "1:0:abcdef"
+}
