@@ -1,3 +1,7 @@
+## [spec-v0.1.561] - 2026-12-16
+
+- `settings/keys.json`: Home's `notifications.call.enabled` and `notifications.telegram.inbound` switches.
+
 ## [spec-v0.1.560] - 2026-12-16
 
 - New `PriceWatch` record (`price-watch.schema.json`): one page one person watches for a price.
