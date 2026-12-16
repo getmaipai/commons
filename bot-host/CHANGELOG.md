@@ -2,6 +2,10 @@
 
 A bot sets `BRAIN_NOW=async()=>({path, label})` in its settings script. The AI page then marks `path` (`setup`, `home`, `own` or `stock`) "In use now", or no path when it is empty, and shows `label` (for example "Now running: MaiPai Spark") above the list. Without it nothing changes. Additive; StackChan needs no change.
 
+## 0.33.0
+
+- Health shows robot checks (temperature, power, disk, memory, services) and recent errors and warnings from logs, when a bot registers a reader with `seams.set_robot_health`. New `linux_health` module for Linux robots. With nothing watched it no longer says everything is running.
+
 ## bot-host-v0.32.2: one left column in every dashboard language (2026-12-15)
 
 In a dashboard language other than English the settings page drew its left column, search field and phone bar twice (the language pack redraws the chrome, then the first draw ran again). `shell()` now removes an earlier chrome first. A test checks it.
