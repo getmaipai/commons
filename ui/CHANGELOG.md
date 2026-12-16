@@ -1,3 +1,7 @@
+## [ui-v0.5.966] - 2026-12-16
+
+- Fix: the trigger popover `heading` draws only while the list is open (0.5.965 showed it under a closed composer).
+
 ## [ui-v0.5.965] - 2026-12-16
 
 - Additive: `ComposerMentions` passes `iconMap` and `fallbackIcon` to its list, and both it and `ComposerTriggerPopover` take `heading` (a small label above the list) and `width: "fill"` (spans the composer).

@@ -128,6 +128,7 @@ type ItemsProps = {
   emptyLabel: string;
   loadingLabel: string;
   isLoading: boolean;
+  heading?: string | undefined;
 };
 
 const Items: FC<ItemsProps> = ({
@@ -137,6 +138,7 @@ const Items: FC<ItemsProps> = ({
   emptyLabel,
   loadingLabel,
   isLoading,
+  heading,
 }) => {
   return (
     <ComposerPrimitive.Unstable_TriggerPopoverItems>
@@ -145,6 +147,8 @@ const Items: FC<ItemsProps> = ({
           data-slot="composer-trigger-popover-items"
           className="flex flex-col"
         >
+          {/* Inside the items view, so it draws only while the list is open. */}
+          {heading ? <div data-slot="composer-trigger-popover-heading" className="text-muted-foreground px-3 pt-2 text-xs font-medium">{heading}</div> : null}
           <ComposerPrimitive.Unstable_TriggerPopoverBack className="text-muted-foreground hover:bg-accent flex cursor-pointer items-center gap-1.5 border-b px-3 py-2 text-xs tracking-wide uppercase transition-colors">
             <ChevronLeftIcon className="size-3.5" />
             {backLabel}
@@ -244,7 +248,6 @@ const ComposerTriggerPopoverImpl: FC<ComposerTriggerPopoverProps> = ({
           removeOnExecute={action.removeOnExecute}
         />
       ) : null}
-      {heading ? <div data-slot="composer-trigger-popover-heading" className="text-muted-foreground px-3 pt-2 text-xs font-medium">{heading}</div> : null}
       <Categories
         iconMap={iconMap}
         fallbackIcon={fallbackIcon}
@@ -257,6 +260,7 @@ const ComposerTriggerPopoverImpl: FC<ComposerTriggerPopoverProps> = ({
         emptyLabel={emptyItemsLabel}
         loadingLabel={loadingLabel}
         isLoading={isLoading}
+        heading={heading}
       />
     </ComposerPrimitive.Unstable_TriggerPopover>
   );

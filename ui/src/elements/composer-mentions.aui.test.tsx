@@ -23,6 +23,11 @@ function Harness() {
 }
 
 describe("ComposerMentions", () => {
+  test("draws no heading while the list is closed", () => {
+    const view = render(<Harness />);
+    expect(view.container.querySelector("[data-slot='composer-trigger-popover-heading']")).toBeNull();
+  });
+
   test("passes the heading, the width and the item icon through to the list", async () => {
     const view = render(<Harness />);
     const box = view.getByLabelText("box") as HTMLTextAreaElement;
@@ -33,7 +38,7 @@ describe("ComposerMentions", () => {
       return el as HTMLElement;
     });
     expect(popover.getAttribute("data-width")).toBe("fill");
-    expect(popover.querySelector("[data-slot='composer-trigger-popover-heading']")?.textContent).toBe("Files in garden");
+    await waitFor(() => expect(popover.querySelector("[data-slot='composer-trigger-popover-heading']")?.textContent).toBe("Files in garden"));
     await waitFor(() => expect(view.getAllByTestId("file-glyph").length).toBeGreaterThan(0));
   });
 });
