@@ -1,3 +1,7 @@
+## [ui-v0.5.959] - 2026-12-16
+
+- Additive: `MessageQueue` takes `cancelLabel` (words on the cancel button, such as "Take back") and `width="fill"` (spans the column above a composer). Without them it is unchanged.
+
 ## [ui-v0.5.958] - 2026-12-16
 
 - Additive: `ApprovalCard` and `QuestionFlow` take `width="fill"`, which spans the column (for a request pinned above a composer); the default `"card"` keeps today's small card.

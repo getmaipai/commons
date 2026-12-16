@@ -10,6 +10,18 @@ const queued = [
 ];
 
 describe("MessageQueue", () => {
+  test("cancelLabel puts words on the cancel button and width fill spans the column", () => {
+    const cancelled: string[] = [];
+    const view = render(<MessageQueue running="Working" queued={[{ id: "q1", text: "Also this" }]} onCancel={(id) => cancelled.push(id)} cancelLabel="Take back" width="fill" />);
+    fireEvent.click(view.getByRole("button", { name: "Take back" }));
+    expect(cancelled).toEqual(["q1"]);
+    expect(view.container.querySelector('[data-slot="message-queue"]')!.className).toContain("max-w-none");
+  });
+  test("without the new props the queue keeps the small card and the X", () => {
+    const view = render(<MessageQueue running="Working" queued={[{ id: "q1", text: "Also this" }]} onCancel={() => undefined} />);
+    expect(view.getByRole("button", { name: 'Remove "Also this" from the queue' })).toBeTruthy();
+    expect(view.container.querySelector('[data-slot="message-queue"]')!.className).toContain("max-w-sm");
+  });
   test("without onSendNow the waiting rows carry only the remove button", () => {
     const view = render(<MessageQueue running="Working" queued={queued} onCancel={() => {}} />);
     expect(view.getByText("2 queued")).toBeTruthy();

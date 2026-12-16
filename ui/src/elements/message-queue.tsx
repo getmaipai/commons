@@ -16,22 +16,29 @@ export function MessageQueue({
   queued,
   onCancel,
   onSendNow,
+  cancelLabel,
+  width = "card",
   className,
   ...props
 }: Omit<
   ComponentProps<"div">,
-  "children" | "running" | "queued" | "onCancel"
+  "children" | "running" | "queued" | "onCancel" | "width"
 > & {
   running: string;
   queued: readonly QueuedMessage[];
   onCancel?: (id: string) => void;
   /** Sends one waiting message ahead of the run in flight. */
   onSendNow?: (id: string) => void;
+  /** Words on the cancel button ("Take back"); absent keeps the small X. */
+  cancelLabel?: string | undefined;
+  /** "card" keeps the small card; "fill" spans its column, for a queue pinned above a composer. */
+  width?: "card" | "fill" | undefined;
 }) {
   return (
     <div
       data-slot="message-queue"
-      className={cn("flex w-full max-w-sm flex-col gap-2", className)}
+      className={cn("flex w-full flex-col gap-2", width === "fill" ? "max-w-none" : "max-w-sm", className)}
+      data-width={width}
 
       {...props}
     >
@@ -93,11 +100,11 @@ export function MessageQueue({
             {onCancel && (
               <button
                 type="button"
-                aria-label={i18n._({ id: "ui.Remove \"{text}\" from the queue", message: "Remove \"{text}\" from the queue", values: { text: message.text } })}
+                {...(cancelLabel ? {} : { "aria-label": i18n._({ id: "ui.Remove \"{text}\" from the queue", message: "Remove \"{text}\" from the queue", values: { text: message.text } }) })}
                 onClick={() => onCancel(message.id)}
-                className={cn(ghostButton, "size-6 shrink-0")}
+                className={cn(ghostButton, cancelLabel ? "h-6 shrink-0 px-2.5 text-xs font-medium" : "size-6 shrink-0")}
               >
-                <XIcon className="size-3.5" />
+                {cancelLabel ?? <XIcon className="size-3.5" />}
               </button>
             )}
           </li>
