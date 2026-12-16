@@ -89,3 +89,12 @@ def test_inactive_is_not_running_and_names_keep_their_spaces():
     by = {c["name"]: c["state"] for c in checks}
     assert by == {"a": "failed", "MaiPai Spark kit": "failed"}
     assert events[0]["source"] == "MaiPai Spark kit"
+
+
+def test_log_errors_keep_the_headline_from_saying_everything_runs():
+    seams.set_robot_health(lambda: ([], [{"source": "kit", "level": "error", "text": "eyes not found"}]))
+    try:
+        doc = _doc()
+    finally:
+        seams.set_robot_health(None)
+    assert doc["state"] == "degraded" and "errors" in doc["summary"]

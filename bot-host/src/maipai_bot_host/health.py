@@ -83,6 +83,9 @@ def build_health(
             + "; ".join(soft_messages[:3])
         )
         state = "degraded"
+    elif events:
+        summary = "Running, but the logs show errors or warnings. See the list below."
+        state = "degraded"
     elif not parts and not checks:
         summary = "The host is running, but nothing on the robot is being checked."
         state = "ok"
