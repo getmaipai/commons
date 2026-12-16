@@ -1,4 +1,4 @@
-## [spec-v0.1.561] - 2026-12-16
+## [spec-v0.1.562] - 2026-12-16
 
 - `settings/keys.json`: Home's `notifications.call.enabled` and `notifications.telegram.inbound` switches.
 
