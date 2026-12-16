@@ -2090,15 +2090,15 @@
     "default": false,
     "label": "Ring me for reminders and my morning note",
     "help": "While MaiPai is open, a due reminder or your morning note rings like a call. Answer to talk about it.",
+    "copy": {
+      "does": "Rings for a due reminder or your morning note while MaiPai is open."
+    },
     "level": "basic",
     "secret": false,
     "lives_in": "person.notifications",
     "honoured_by": [
       "home"
-    ],
-    "copy": {
-      "does": "Rings for a due reminder or your morning note while MaiPai is open."
-    }
+    ]
   },
   {
     "key": "notifications.coding.needs_you.telegram",
@@ -2356,15 +2356,15 @@
     "default": false,
     "label": "Answer messages sent to the bot",
     "help": "Adults who link their account can message MaiPai in Telegram and get answers. Home checks Telegram all the time, and Telegram does not encrypt these chats. No tools run and nothing about your household is used in an answer.",
+    "copy": {
+      "does": "Lets a linked account message MaiPai from Telegram and get answers."
+    },
     "level": "advanced",
     "secret": false,
     "lives_in": "household.notifications",
     "honoured_by": [
       "home"
-    ],
-    "copy": {
-      "does": "Lets a linked account message MaiPai from Telegram and get answers."
-    }
+    ]
   },
   {
     "key": "notifications.time_sensitive.robot",

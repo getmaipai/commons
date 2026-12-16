@@ -1,3 +1,7 @@
+## [spec-v0.1.563] - 2026-12-16
+
+- `settings/keys.json`: the two 0.1.562 switches in the generator's field order.
+
 ## [spec-v0.1.562] - 2026-12-16
 
 - `settings/keys.json`: Home's `notifications.call.enabled` and `notifications.telegram.inbound` switches.
