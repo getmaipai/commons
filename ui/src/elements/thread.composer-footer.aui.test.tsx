@@ -61,3 +61,35 @@ test("the end-aligned footer draws the start slot too", () => {
   expect(view.container.querySelector('[data-slot="aui_composer-footer"] [data-slot="start"]')).not.toBeNull();
   expect(view.container.querySelector('[data-slot="aui_composer-footer"]')!.getAttribute("data-align")).toBeNull();
 });
+
+function SplitHarness({ levels, risky }: { levels: number; risky?: boolean }) {
+  const runtime = useLocalRuntime(adapter);
+  const options = [{ value: "standard", label: "Standard" }, { value: "max", label: "Max" }].slice(0, levels);
+  const quality = { value: "standard", band: "adult" as const, onValueChange: () => {}, options, label: "Level" };
+  const splitModes: ComposerModeData[] = [{ id: "ask", label: "Ask first", icon: "shield-check" }, { id: "auto", label: "Edits by itself", icon: "pencil", tone: "risky" }];
+  return <AssistantRuntimeProvider runtime={runtime}><Thread components={{ composerDensity: "compact", ComposerNotice: () => <span>Code is not ready. Fix it in Repairs, then try again.</span>, ComposerFooterStart: () => <span data-slot="folder">folder</span>, ComposerFooterLead: () => <span data-slot="model">model</span>, ComposerFooterEnd: () => <span data-slot="ring">ring</span>, composerModes: { modes: splitModes, mode: risky ? "auto" : "ask", onModeChange: () => {}, placement: "footer", footerAlign: "split", quality } }} /></AssistantRuntimeProvider>;
+}
+
+test("footerAlign split spans the composer: start at the left; model, level, mode and end at the right; the notice above the box", () => {
+  const view = render(<SplitHarness levels={2} />);
+  const footer = view.container.querySelector('[data-slot="aui_composer-footer"]')!;
+  expect(footer.getAttribute("data-align")).toBe("split");
+  expect(footer.querySelector('[data-slot="aui_composer-footer-start"] [data-slot="folder"]')).not.toBeNull();
+  const right = footer.querySelector('[data-slot="aui_composer-footer-end"]')!;
+  const order = Array.from(right.querySelectorAll('[data-slot="model"], [data-slot="composer-quality"], [data-slot="composer-mode-pill"], [data-slot="ring"]')).map((el) => el.getAttribute("data-slot"));
+  expect(order).toEqual(["model", "composer-quality", "composer-mode-pill", "ring"]);
+  const notice = view.container.querySelector('[data-slot="aui_composer-notice"]')!;
+  expect(notice.getAttribute("data-place")).toBe("above");
+  expect(footer.contains(notice)).toBe(false);
+  const shell = view.container.querySelector('[data-slot="aui_composer-shell"]')!;
+  expect(notice.compareDocumentPosition(shell) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+test("split: one level on offer shows as plain words, and a risky mode is drawn in the attention colour", () => {
+  const view = render(<SplitHarness levels={1} risky />);
+  expect(view.container.querySelector('[data-slot="composer-quality-text"]')?.textContent).toBe("Standard");
+  expect(view.container.querySelector('[data-slot="composer-quality"]')).toBeNull();
+  const pill = view.container.querySelector('[data-slot="composer-mode-pill"] button')!;
+  expect(pill.getAttribute("data-tone")).toBe("risky");
+  expect(pill.className).toContain("status-attention-ink");
+});

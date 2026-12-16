@@ -1,3 +1,7 @@
+## [ui-v0.5.960] - 2026-12-16
+
+- Additive: `composerModes.footerAlign: "split"` draws one row across the composer's width under it (`ComposerFooterStart` at the left; the new `ComposerFooterLead`, the level, the mode and `ComposerFooterEnd` at the right) and moves the notice above the composer. A single level or mode shows as plain words. `ComposerModeData.tone: "risky"` draws the quiet mode pill in the attention colour.
+
 ## [ui-v0.5.959] - 2026-12-16
 
 - Additive: `MessageQueue` takes `cancelLabel` (words on the cancel button, such as "Take back") and `width="fill"` (spans the column above a composer). Without them it is unchanged.

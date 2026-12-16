@@ -313,6 +313,8 @@ export type ThreadComponents = {
   ComposerFooterEnd?: ComponentType | undefined;
   /** With `composerModes.placement: "footer"`: drawn first in the footer row, before the mode pill (where the work runs: a folder chip that opens its own popover). */
   ComposerFooterStart?: ComponentType | undefined;
+  /** With `composerModes.footerAlign: "split"`: first in the row's right-hand group, before the Quality chip and the mode pill. */
+  ComposerFooterLead?: ComponentType | undefined;
   /** Composer density. Omitted keeps the default composer; "compact" is the
    * slim single-row composer (thread-composer.css), tuned only through the
    * `--composer-compact-*` custom properties. */
@@ -492,8 +494,10 @@ export interface ThreadComposerModes {
   /** Small muted facts drawn after the footer chips, separated by " · ". Nothing when empty. */
   facts?: readonly string[] | undefined;
   /** With placement "footer": "end" (default) right-aligns the row with the notice at its left; "center" centres the row as one quiet line
-   *  of pieces joined by " · " under the composer, and draws the notice on its own full-width line above it, never truncated. */
-  footerAlign?: "end" | "center" | undefined;
+   *  of pieces joined by " · " under the composer, and draws the notice on its own full-width line above it, never truncated.
+   *  "split" spans the composer's width: `ComposerFooterStart` at the left; `ComposerFooterLead`, the Quality chip (plain words when it offers
+   *  one option), the mode pill and `ComposerFooterEnd` at the right; the notice moves above the composer, whole, so it never splits the row. */
+  footerAlign?: "end" | "center" | "split" | undefined;
 }
 
 export const Thread: FC<ThreadProps> = ({
@@ -1214,7 +1218,7 @@ export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Inpu
 };
 
 const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
-  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, sendHeld: sendHeldProp, composerDensity, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes } = useContext(ThreadComponentsContext);
+  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes } = useContext(ThreadComponentsContext);
   const aui = useAui();
   const text = useAuiState((st) => st.composer.text);
   const currentMode = composerModes ? (composerModes.modes.find((m) => m.id === composerModes.mode) ?? composerModes.modes[0]) : undefined;
@@ -1232,6 +1236,9 @@ const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
   const unified = Boolean(composerModes) && composerVariant !== "pill" && composerDensity !== "compact";
   return (
     <ComposerPrimitive.Root data-tour={composerTourId} className="aui-composer-root relative flex w-full flex-col">
+      {composerModes?.placement === "footer" && composerModes.footerAlign === "split" && ComposerNotice ? (
+        <div data-slot="aui_composer-notice" data-place="above" className="text-muted-foreground w-full whitespace-normal px-2.5 pb-1.5 text-xs leading-5 empty:hidden"><ComposerNotice /></div>
+      ) : null}
       <ComposerPrimitive.AttachmentDropzone asChild>
         <DraftRestoreRegionContext.Provider value={aboveInputRegion}>
           <div
@@ -1296,7 +1303,16 @@ const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
           </div>
         </DraftRestoreRegionContext.Provider>
       </ComposerPrimitive.AttachmentDropzone>
-      {composerModes?.placement === "footer" && composerModes.footerAlign === "center" ? (
+      {composerModes?.placement === "footer" && composerModes.footerAlign === "split" ? (
+        <div data-slot="aui_composer-footer" data-align="split" className="text-muted-foreground flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0 px-1.5 text-xs leading-6">
+          <div data-slot="aui_composer-footer-start" className="flex min-w-0 flex-wrap items-center gap-x-3">{ComposerFooterStart ? <ComposerFooterStart /> : null}</div>
+          <div data-slot="aui_composer-footer-end" className="flex min-w-0 flex-wrap items-center justify-end gap-x-2">
+            {ComposerFooterLead ? <ComposerFooterLead /> : null}
+            <ComposerFooterControls composerModes={composerModes} split />
+            {ComposerFooterEnd ? <ComposerFooterEnd /> : null}
+          </div>
+        </div>
+      ) : composerModes?.placement === "footer" && composerModes.footerAlign === "center" ? (
         <>
           {ComposerNotice ? <div data-slot="aui_composer-notice" className="text-muted-foreground w-full whitespace-normal px-2.5 text-center text-xs leading-5"><ComposerNotice /></div> : null}
           <div data-slot="aui_composer-footer" data-align="center" className="text-muted-foreground flex w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-0 px-2.5 text-xs leading-6">
@@ -1330,9 +1346,20 @@ const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
 };
 
 /** The quiet footer form of the mode pill and the Quality chip (`composerModes.placement: "footer"`). */
-const ComposerFooterControls: FC<{ composerModes: ThreadComposerModes; dots?: boolean }> = ({ composerModes, dots = false }) => {
+const ComposerFooterControls: FC<{ composerModes: ThreadComposerModes; dots?: boolean; split?: boolean }> = ({ composerModes, dots = false, split = false }) => {
   const mode = composerModes.modes.find((m) => m.id === composerModes.mode) ?? composerModes.modes[0];
   const pill = composerModes.modes.length > 1;
+  if (split) {
+    // The split row: the level first, then the mode. One level on offer is no choice, so it shows as plain words; one mode likewise.
+    const quality = composerModes.quality;
+    const single = quality && quality.options.length === 1 ? quality.options[0] : undefined;
+    return (
+      <>
+        {single ? <span data-slot="composer-quality-text" className="px-1.5">{single.label}</span> : quality ? <ComposerChips quiet chips={mode?.chips ?? []} quality={qualityChipFor(quality)} /> : <ComposerChips quiet chips={mode?.chips ?? []} />}
+        {pill ? <ComposerModePill quiet modes={composerModes.modes} mode={composerModes.mode} onModeChange={composerModes.onModeChange} /> : mode ? <span data-slot="composer-mode-text" className="px-1.5">{mode.label}</span> : null}
+      </>
+    );
+  }
   const chips = (mode?.chips?.length ?? 0) > 0 || composerModes.quality !== undefined;
   const facts = composerModes.facts && composerModes.facts.length > 0;
   return (

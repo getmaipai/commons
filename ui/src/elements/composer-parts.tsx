@@ -100,6 +100,8 @@ export interface ComposerModeData {
   /** Why a tool is unavailable right now (a plain line), by tool. */
   toolDisabledReasons?: Partial<Record<ComposerTool, string>>;
   primary?: ComposerPrimaryData;
+  /** "risky": the quiet footer pill shows this mode's name in the attention colour while it is picked (a mode that acts without asking). */
+  tone?: "risky" | undefined;
   /** A mode that can run on its chips alone ("make a sound"): the primary button is on with no words. Default off. */
   allowEmpty?: boolean;
   /** The round "+" at the start of the top row (the attach menu). Drawn only when given. */
@@ -208,7 +210,8 @@ export function ComposerModePill({ modes, mode, onModeChange, onChosen, quiet = 
         aria-label={i18n._({ id: "ui.Mode: {label}", message: "Mode: {label}", values: { label: current.label } })}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openList(); } }}
-        className={quiet ? QUIET : RAISED}
+        className={quiet ? cn(QUIET, current.tone === "risky" && "text-[var(--status-attention-ink)] hover:text-[var(--status-attention-ink)]") : RAISED}
+        data-tone={current.tone}
       >
         {quiet ? null : <Icon className="size-4" aria-hidden="true" />}<span>{current.label}</span><ChevronDown className={quiet ? "size-3.5" : "size-4"} aria-hidden="true" />
       </button>
