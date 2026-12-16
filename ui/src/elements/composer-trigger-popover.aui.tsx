@@ -49,6 +49,10 @@ type ComposerTriggerPopoverBaseProps = Omit<
   emptyItemsLabel?: string;
   /** Label shown while an async adapter is resolving items. @default "Loading…" */
   loadingLabel?: string;
+  /** A small heading above the list, such as "Files in garden". */
+  heading?: string | undefined;
+  /** "fill" spans the composer's width instead of the default 16rem. */
+  width?: "default" | "fill" | undefined;
 };
 
 type ComposerTriggerPopoverProps = ComposerTriggerPopoverBaseProps &
@@ -196,6 +200,8 @@ const ComposerTriggerPopoverImpl: FC<ComposerTriggerPopoverProps> = ({
   emptyItemsLabel = i18n._({ id: "ui.No matching items", message: "No matching items" }),
   loadingLabel = i18n._({ id: "ui.Loading…", message: "Loading…" }),
   isLoading = false,
+  heading,
+  width = "default",
   className,
   directive,
   action,
@@ -216,9 +222,11 @@ const ComposerTriggerPopoverImpl: FC<ComposerTriggerPopoverProps> = ({
   return (
     <ComposerPrimitive.Unstable_TriggerPopover
       data-slot="composer-trigger-popover"
+      data-width={width}
       className={cn(
         floating,
-        "aui-composer-trigger-popover motion-reveal [--reveal-origin:bottom_left] [--reveal-y:var(--motion-reveal-distance)] text-foreground absolute start-0 bottom-full z-50 mb-2 w-64 overflow-hidden rounded-xl",
+        "aui-composer-trigger-popover motion-reveal [--reveal-origin:bottom_left] [--reveal-y:var(--motion-reveal-distance)] text-foreground absolute start-0 bottom-full z-50 mb-2 overflow-hidden rounded-xl",
+        width === "fill" ? "end-0 w-auto" : "w-64",
         className,
       )}
       isLoading={isLoading}
@@ -236,6 +244,7 @@ const ComposerTriggerPopoverImpl: FC<ComposerTriggerPopoverProps> = ({
           removeOnExecute={action.removeOnExecute}
         />
       ) : null}
+      {heading ? <div data-slot="composer-trigger-popover-heading" className="text-muted-foreground px-3 pt-2 text-xs font-medium">{heading}</div> : null}
       <Categories
         iconMap={iconMap}
         fallbackIcon={fallbackIcon}

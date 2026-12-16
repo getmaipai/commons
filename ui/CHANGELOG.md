@@ -1,3 +1,7 @@
+## [ui-v0.5.965] - 2026-12-16
+
+- Additive: `ComposerMentions` passes `iconMap` and `fallbackIcon` to its list, and both it and `ComposerTriggerPopover` take `heading` (a small label above the list) and `width: "fill"` (spans the composer).
+
 ## [ui-v0.5.964] - 2026-12-16
 
 - Additive: the thread find box stays pinned at the top while the transcript scrolls, shows "3 of 12" once there are matches, steps with Enter and Shift Enter, and `find.onClose` adds a Done button that Escape also presses.
