@@ -48,4 +48,43 @@ describe("QuestionFlow", () => {
     expect(view.getByText("Small")).toBeTruthy();
     expect(view.queryByText("Which color?")).toBeNull();
   });
+
+  test("numbered numbers the options and a digit key answers the step", async () => {
+    const done: Record<string, string[]>[] = [];
+    const view = render(
+      <QuestionFlow steps={steps} numbered onComplete={(answers) => void done.push(answers)} />
+    );
+    expect(view.getAllByText(/^\d$/).map((node) => node.textContent)).toEqual(["1", "2"]);
+    fireEvent.keyDown(document.body, { key: "2" });
+    await waitFor(() => expect(view.getByText("Which color?")).toBeTruthy());
+    fireEvent.keyDown(document.body, { key: "1" });
+    await waitFor(() => expect(done).toEqual([{ size: ["l"], color: ["r"] }]));
+  });
+
+  test("collapsed draws one line with the question and an Answer button that calls onExpand", () => {
+    const expanded: number[] = [];
+    const view = render(
+      <QuestionFlow
+        steps={steps}
+        collapsed
+        askedBy="sage"
+        onExpand={() => expanded.push(1)}
+        onComplete={() => {}}
+      />
+    );
+    expect(view.getByText("How big?")).toBeTruthy();
+    expect(view.getByRole("button", { name: "Answer" })).toBeTruthy();
+    expect(view.getByText("sage asks")).toBeTruthy();
+    expect(view.queryByText("Which color?")).toBeNull();
+    fireEvent.click(view.getByRole("button", { name: "Answer" }));
+    expect(expanded).toEqual([1]);
+  });
+
+  test("askedBy names the frame, and without it no asker line is drawn", () => {
+    const named = render(<QuestionFlow steps={steps} askedBy="nova" onComplete={() => {}} />);
+    expect(named.getByText("nova asks")).toBeTruthy();
+    cleanup();
+    const plain = render(<QuestionFlow steps={steps} onComplete={() => {}} />);
+    expect(plain.queryByText(/asks/)).toBeNull();
+  });
 });

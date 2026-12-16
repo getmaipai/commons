@@ -64,4 +64,65 @@ describe("OptionList", () => {
     const view = render(<OptionList options={options} choice={[]} emptyLabel="Skipped" />);
     expect(view.getByText("Skipped")).toBeTruthy();
   });
+
+  test("numbered shows each option's number and a digit key picks that option", async () => {
+    const picked: string[][] = [];
+    const view = render(
+      <OptionList options={options} numbered onConfirm={(ids) => void picked.push(ids)} />
+    );
+    expect(view.getAllByText(/^\d$/).map((node) => node.textContent)).toEqual(["1", "2", "3"]);
+    fireEvent.keyDown(document.body, { key: "2" });
+    await waitFor(() => expect(picked).toEqual([["b"]]));
+  });
+
+  test("a digit key does nothing while focus sits in a text field", async () => {
+    const picked: string[][] = [];
+    const view = render(
+      <div>
+        <input defaultValue="typing" />
+        <OptionList options={options} numbered onConfirm={(ids) => void picked.push(ids)} />
+      </div>
+    );
+    view.getByRole("textbox").focus();
+    fireEvent.keyDown(document.body, { key: "3" });
+    expect(picked).toEqual([]);
+    fireEvent.click(view.getByRole("button", { name: /Charlie/ }));
+    await waitFor(() => expect(picked).toEqual([["c"]]));
+  });
+
+  test("numbered toggles in a multiple selection and skips a disabled option", async () => {
+    const picked: string[][] = [];
+    const view = render(
+      <OptionList
+        options={[
+          { id: "a", label: "Alpha" },
+          { id: "b", label: "Bravo", disabled: true },
+          { id: "c", label: "Charlie" },
+        ]}
+        selectionMode="multiple"
+        numbered
+        onConfirm={(ids) => void picked.push(ids)}
+      />
+    );
+    fireEvent.keyDown(document.body, { key: "1" });
+    fireEvent.keyDown(document.body, { key: "2" });
+    fireEvent.keyDown(document.body, { key: "3" });
+    expect(view.getByRole("checkbox", { name: /Alpha/ }).getAttribute("aria-checked")).toBe("true");
+    expect(view.getByRole("checkbox", { name: /Charlie/ }).getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(view.getByRole("button", { name: "Confirm" }));
+    await waitFor(() => expect(picked).toEqual([["a", "c"]]));
+  });
+
+  test("the suggested option alone wears the tag, named by suggestedBy and MaiPai by default", () => {
+    const tagged = [
+      { id: "a", label: "Alpha", suggested: true },
+      { id: "b", label: "Bravo" },
+    ];
+    const plain = render(<OptionList options={tagged} />);
+    expect(plain.getByText("MaiPai suggests")).toBeTruthy();
+    cleanup();
+    const named = render(<OptionList options={tagged} suggestedBy="sage" />);
+    expect(named.getByText("sage suggests")).toBeTruthy();
+    expect(named.queryByText("MaiPai suggests")).toBeNull();
+  });
 });

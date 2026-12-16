@@ -37,6 +37,14 @@ export interface QuestionFlowProps extends Omit<
   backLabel?: string | undefined;
   progressLabel?: ((current: number, total: number) => string) | undefined;
   choice?: Readonly<Record<string, readonly string[]>> | undefined;
+  /** Each option shows its number, and pressing that key picks it. */
+  numbered?: boolean | undefined;
+  /** One line only: the question and a button that hands back to the caller. */
+  collapsed?: boolean | undefined;
+  /** Called when the collapsed line's button is pressed. */
+  onExpand?: (() => void) | undefined;
+  /** The name above the question: "<name> asks". Absent keeps the plain frame. */
+  askedBy?: string | undefined;
 }
 
 export function QuestionFlow({
@@ -48,6 +56,10 @@ export function QuestionFlow({
   backLabel = i18n._({ id: "ui.Back", message: "Back" }),
   progressLabel = (current, total) => i18n._({ id: "ui.{current} of {total}", message: "{current} of {total}", values: { current, total } }),
   choice,
+  numbered,
+  collapsed,
+  onExpand,
+  askedBy,
   className,
   ...props
 }: QuestionFlowProps) {
@@ -87,6 +99,37 @@ export function QuestionFlow({
 
   const completedChoice = choice ?? confirmedAnswers;
 
+  const askerLine = askedBy ? (
+    <p className={cn(mono, "text-muted-foreground px-2")}>
+      {i18n._({ id: "ui.{name} asks", message: "{name} asks", values: { name: askedBy } })}
+    </p>
+  ) : null;
+
+  if (collapsed && currentStep) {
+    return (
+      <div
+        {...props}
+        data-slot="question-flow"
+        data-state="collapsed"
+        className={cn(root, "gap-2")}
+      >
+        {askerLine}
+        <div className="flex items-center justify-between gap-3 px-2 pt-1 pb-1">
+          <p className="text-[13.5px] leading-5 font-medium">
+            {currentStep.question}
+          </p>
+          <button
+            type="button"
+            onClick={() => onExpand?.()}
+            className={cn(ghostButton, "h-7 shrink-0 px-2.5 text-xs font-medium")}
+          >
+            {i18n._({ id: "ui.Answer", message: "Answer" })}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (completedChoice !== undefined) {
     return (
       <div
@@ -125,6 +168,7 @@ export function QuestionFlow({
         data-state="open"
         className={cn(root, "gap-5")}
       >
+        {askerLine}
         {steps.map((step) => {
           const questionId = `${questionPrefix}-${step.id}`;
           return (
@@ -145,6 +189,7 @@ export function QuestionFlow({
               <OptionList
                 aria-labelledby={questionId}
                 options={step.options}
+                numbered={numbered}
                 className="max-w-none border-0 bg-transparent p-0 dark:bg-transparent"
               />
             </div>
@@ -205,6 +250,7 @@ export function QuestionFlow({
       data-state="open"
       className={cn(root, "gap-3")}
     >
+      {askerLine}
       <div className="flex items-center justify-between gap-3 px-2 pt-1">
         <span className={cn(mono, "text-muted-foreground tabular-nums")}>
           {progressLabel(currentIndex + 1, steps.length)}
@@ -252,6 +298,7 @@ export function QuestionFlow({
           key={currentStep.id}
           aria-labelledby={questionId}
           options={currentStep.options}
+          numbered={numbered}
           selectionMode={currentStep.selectionMode}
           defaultValue={currentAnswer}
           minSelections={currentStep.minSelections}

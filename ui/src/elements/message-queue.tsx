@@ -15,6 +15,7 @@ export function MessageQueue({
   running,
   queued,
   onCancel,
+  onSendNow,
   className,
   ...props
 }: Omit<
@@ -24,6 +25,8 @@ export function MessageQueue({
   running: string;
   queued: readonly QueuedMessage[];
   onCancel?: (id: string) => void;
+  /** Sends one waiting message ahead of the run in flight. */
+  onSendNow?: (id: string) => void;
 }) {
   return (
     <div
@@ -75,6 +78,18 @@ export function MessageQueue({
               {message.text}
             </span>
             <ArrowUpIcon className="text-foreground/25 size-3 shrink-0" />
+            {onSendNow && (
+              <button
+                type="button"
+                onClick={() => onSendNow(message.id)}
+                className={cn(
+                  ghostButton,
+                  "h-6 shrink-0 px-2.5 text-xs font-medium",
+                )}
+              >
+                {i18n._({ id: "ui.Send now", message: "Send now" })}
+              </button>
+            )}
             {onCancel && (
               <button
                 type="button"

@@ -1,7 +1,7 @@
 "use client";
 
 import { i18n } from "@/kit/i18n"
-import { useState, type ComponentProps } from "react";
+import { useState, useEffect, useRef, type ComponentProps } from "react";
 import { CheckIcon, Loader2Icon } from "lucide-react";
 import { cn } from "cn";
 import { inkButton, mono, paper } from "./surfaces";
@@ -12,6 +12,8 @@ export interface OptionListOption {
   label: string;
   description?: string | undefined;
   disabled?: boolean | undefined;
+  /** This option is the one worth picking; it alone wears the suggestion tag. */
+  suggested?: boolean | undefined;
 }
 
 export interface OptionListProps extends Omit<
@@ -48,16 +50,38 @@ export interface OptionListProps extends Omit<
    * options and takes no further input.
    */
   choice?: readonly string[] | undefined;
+  /** Each option shows its number, and pressing that key picks it. */
+  numbered?: boolean | undefined;
+  /** The name on the suggestion tag of a suggested option. */
+  suggestedBy?: string | undefined;
 }
 
 const row =
   "flex w-full items-start gap-2.5 rounded-xl px-2 py-2 text-start transition-colors outline-none focus-visible:ring-1 focus-visible:ring-foreground/20";
 
-function OptionText({ option }: { option: OptionListOption }) {
+const numberSlot = cn(mono, "text-muted-foreground w-3 shrink-0 tabular-nums");
+
+/** True while the person types somewhere else, so a bare digit belongs to them. */
+function typingElsewhere(): boolean {
+  const active = typeof document === "undefined" ? null : document.activeElement;
+  return Boolean(
+    active &&
+      (active instanceof HTMLInputElement ||
+        active instanceof HTMLTextAreaElement ||
+        (active as HTMLElement).isContentEditable),
+  );
+}
+
+function OptionText({ option, tag }: { option: OptionListOption; tag?: string }) {
   return (
     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
       <span className="text-[13.5px] leading-5 break-words">
         {option.label}
+        {tag ? (
+          <span className="text-supporting text-muted-foreground ms-1.5 rounded-full border border-border/60 px-1.5 align-middle">
+            {tag}
+          </span>
+        ) : null}
       </span>
       {option.description ? (
         <span className="text-muted-foreground text-xs leading-4 break-words">
@@ -80,6 +104,8 @@ export function OptionList({
   emptyLabel = i18n._({ id: "ui.Nothing selected", message: "Nothing selected" }),
   selectedLabel = i18n._({ id: "ui.Selected:", message: "Selected:" }),
   choice,
+  numbered,
+  suggestedBy = "MaiPai",
   className,
   ...props
 }: OptionListProps) {
@@ -97,55 +123,8 @@ export function OptionList({
     className,
   );
 
-  const confirmedChoice = choice ?? confirmed;
-
-  if (confirmedChoice !== undefined) {
-    const chosen = options.filter((option) =>
-      confirmedChoice.includes(option.id),
-    );
-    return (
-      <div
-        data-slot="option-list"
-        data-state="receipt"
-        className={root}
-        {...props}
-      >
-        {chosen.length === 0 ? (
-          <span className={cn(mono, "text-muted-foreground px-2 py-2")}>
-            {emptyLabel}
-          </span>
-        ) : (
-          chosen.map((option) => (
-            <div key={option.id} className={cn(row, "text-foreground/70")}>
-              <span className="flex h-5 w-3.5 shrink-0 items-center justify-center">
-                <CheckIcon
-                  aria-hidden
-                  className="text-foreground/45 size-3.5"
-                />
-                <span className="sr-only">{selectedLabel}</span>
-              </span>
-              <OptionText option={option} />
-            </div>
-          ))
-        )}
-      </div>
-    );
-  }
-
-  if (!onConfirm) {
-    return (
-      <div data-slot="option-list" className={root} {...props}>
-        {options.map((option) => (
-          <div
-            key={option.id}
-            className={cn(row, option.disabled && "text-foreground/35")}
-          >
-            <OptionText option={option} />
-          </div>
-        ))}
-      </div>
-    );
-  }
+  const suggestTag = (name: string) =>
+    i18n._({ id: "ui.{name} suggests", message: "{name} suggests", values: { name } });
 
   const locked = pending !== null;
   const max = Math.floor(
@@ -161,7 +140,7 @@ export function OptionList({
     setError(null);
     void (async () => {
       try {
-        await onConfirm(ids);
+        await onConfirm?.(ids);
         setConfirmed(ids);
       } catch (commitError) {
         setPending(null);
@@ -186,6 +165,94 @@ export function OptionList({
     });
   };
 
+  const pick = (index: number) => {
+    const option = options[index];
+    if (!option || option.disabled === true) return;
+    if (multiple) toggle(option.id);
+    else commit([option.id]);
+  };
+
+  // A bare digit belongs to the list only while nobody types elsewhere.
+  const pickRef = useRef(pick);
+  pickRef.current = pick;
+  useEffect(() => {
+    if (!numbered) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (!/^[1-9]$/.test(event.key)) return;
+      if (typingElsewhere()) return;
+      pickRef.current(Number(event.key) - 1);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [numbered]);
+
+  const confirmedChoice = choice ?? confirmed;
+
+  if (confirmedChoice !== undefined) {
+    const chosen = options.filter((option) =>
+      confirmedChoice.includes(option.id),
+    );
+    return (
+      <div
+        data-slot="option-list"
+        data-state="receipt"
+        className={root}
+        {...props}
+      >
+        {chosen.length === 0 ? (
+          <span className={cn(mono, "text-muted-foreground px-2 py-2")}>
+            {emptyLabel}
+          </span>
+        ) : (
+          chosen.map((option) => (
+            <div key={option.id} className={cn(row, "text-foreground/70")}>
+              {numbered ? (
+                <span aria-hidden className={numberSlot}>
+                  {options.indexOf(option) + 1}
+                </span>
+              ) : null}
+              <span className="flex h-5 w-3.5 shrink-0 items-center justify-center">
+                <CheckIcon
+                  aria-hidden
+                  className="text-foreground/45 size-3.5"
+                />
+                <span className="sr-only">{selectedLabel}</span>
+              </span>
+              <OptionText
+                option={option}
+                tag={option.suggested ? suggestTag(suggestedBy) : undefined}
+              />
+            </div>
+          ))
+        )}
+      </div>
+    );
+  }
+
+  if (!onConfirm) {
+    return (
+      <div data-slot="option-list" className={root} {...props}>
+        {options.map((option, index) => (
+          <div
+            key={option.id}
+            className={cn(row, option.disabled && "text-foreground/35")}
+          >
+            {numbered ? (
+              <span aria-hidden className={numberSlot}>
+                {index + 1}
+              </span>
+            ) : null}
+            <OptionText
+              option={option}
+              tag={option.suggested ? suggestTag(suggestedBy) : undefined}
+            />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   const count = selectedIds.length;
   const canConfirm = !locked && count >= min && count <= max;
 
@@ -198,7 +265,7 @@ export function OptionList({
       className={root}
       {...props}
     >
-      {options.map((option) => {
+      {options.map((option, index) => {
         const isSelected = multiple
           ? selectedIds.includes(option.id)
           : (pending ?? selected).includes(option.id);
@@ -253,7 +320,15 @@ export function OptionList({
                 <Loader2Icon className="text-foreground/45 size-3.5 animate-spin motion-reduce:animate-none" />
               </span>
             ) : null}
-            <OptionText option={option} />
+            {numbered ? (
+              <span aria-hidden className={numberSlot}>
+                {index + 1}
+              </span>
+            ) : null}
+            <OptionText
+              option={option}
+              tag={option.suggested ? suggestTag(suggestedBy) : undefined}
+            />
           </button>
         );
       })}

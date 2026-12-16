@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { cleanup, fireEvent, render } from "@testing-library/react";
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { ApprovalCard } from "./approval-card";
 
 afterEach(cleanup);
@@ -98,5 +98,120 @@ describe("ApprovalCard", () => {
       view.getByRole("button", { name: /Allow once/ }).querySelector("kbd")
         ?.textContent,
     ).toBe("Ctrl Enter");
+  });
+
+  test("detail shows the exact path in a wrapped monospace block beside the command", () => {
+    const long = "/srv/projects/example.com/build/output/release/2026/assets/manifest.json";
+    const view = render(
+      <ApprovalCard
+        state="request"
+        command="cat manifest.json"
+        detail={long}
+        title="Read a file"
+        subtitle="In the project folder"
+        onAllowOnce={() => {}}
+      />
+    );
+    const box = view.getByText(long).closest("div");
+    expect(box?.className).toContain("font-mono");
+    expect(box?.className).toContain("whitespace-pre-wrap");
+    expect(box?.className).not.toContain("truncate");
+    expect(view.getByText("cat manifest.json")).toBeTruthy();
+  });
+
+  test("scopes offer Allow once, Allow for this session and Deny, each reporting its scope", () => {
+    const calls: [string, string][] = [];
+    const view = render(
+      <ApprovalCard
+        state="request"
+        title="Go ahead?"
+        subtitle="Nothing happens until you choose."
+        scopes={["once", "session"]}
+        onDecide={(decision, scope) => calls.push([decision, scope])}
+      />
+    );
+    expect(view.getByRole("button", { name: "Allow once" })).toBeTruthy();
+    expect(view.getByRole("button", { name: "Allow for this session" })).toBeTruthy();
+    expect(view.getByRole("button", { name: "Deny" })).toBeTruthy();
+    fireEvent.click(view.getByRole("button", { name: "Allow once" }));
+    fireEvent.click(view.getByRole("button", { name: "Allow for this session" }));
+    fireEvent.click(view.getByRole("button", { name: "Deny" }));
+    expect(calls).toEqual([
+      ["allow", "once"],
+      ["allow", "session"],
+      ["deny", "once"],
+    ]);
+  });
+
+  test("without the session scope there is no session button", () => {
+    const view = render(
+      <ApprovalCard
+        state="request"
+        title="Go ahead?"
+        subtitle="Detail"
+        scopes={["once"]}
+        onDecide={() => {}}
+      />
+    );
+    expect(view.queryByRole("button", { name: "Allow for this session" })).toBeNull();
+    expect(view.getAllByRole("button")).toHaveLength(2);
+  });
+
+  test("numbered picks the buttons with keys 1 to 3, Deny taking the last number", async () => {
+    const calls: [string, string][] = [];
+    render(
+      <ApprovalCard
+        state="request"
+        title="Go ahead?"
+        subtitle="Detail"
+        scopes={["once", "session"]}
+        numbered
+        onDecide={(decision, scope) => calls.push([decision, scope])}
+      />
+    );
+    fireEvent.keyDown(document.body, { key: "1" });
+    fireEvent.keyDown(document.body, { key: "2" });
+    fireEvent.keyDown(document.body, { key: "3" });
+    await waitFor(() =>
+      expect(calls).toEqual([
+        ["allow", "once"],
+        ["allow", "session"],
+        ["deny", "once"],
+      ]),
+    );
+    cleanup();
+
+    const narrow: [string, string][] = [];
+    render(
+      <ApprovalCard
+        state="request"
+        title="Go ahead?"
+        subtitle="Detail"
+        scopes={["once"]}
+        numbered
+        onDecide={(decision, scope) => narrow.push([decision, scope])}
+      />
+    );
+    fireEvent.keyDown(document.body, { key: "2" });
+    await waitFor(() => expect(narrow).toEqual([["deny", "once"]]));
+  });
+
+  test("a digit key leaves a text field alone", () => {
+    const calls: [string, string][] = [];
+    const view = render(
+      <div>
+        <input defaultValue="typing" />
+        <ApprovalCard
+          state="request"
+          title="Go ahead?"
+          subtitle="Detail"
+          numbered
+          onDecide={(decision, scope) => calls.push([decision, scope])}
+        />
+      </div>
+    );
+    view.getByRole("textbox").focus();
+    fireEvent.keyDown(document.body, { key: "1" });
+    expect(calls).toEqual([]);
   });
 });
