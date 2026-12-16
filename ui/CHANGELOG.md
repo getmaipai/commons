@@ -1,3 +1,7 @@
+## [ui-v0.5.962] - 2026-12-16
+
+- `QuestionFlow` with one question no longer shows "1 of 1" or the progress bar. Additive: `layout="inline"` draws the compact ask for above a composer (the asker with a dot, a short title, the options side by side as numbered tiles), and `OptionList` takes `layout="row"` for those tiles.
+
 ## [ui-v0.5.961] - 2026-12-16
 
 - Additive: the `git-branch` icon. `SectionSidebar` takes `height="fill"` with `standalone`, so a column inside a fixed-height page frame is as tall as its row instead of one viewport (the page no longer scrolls under the header).

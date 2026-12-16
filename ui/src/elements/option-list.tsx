@@ -54,6 +54,8 @@ export interface OptionListProps extends Omit<
   numbered?: boolean | undefined;
   /** The name on the suggestion tag of a suggested option. */
   suggestedBy?: string | undefined;
+  /** "list" (default) stacks the options; "row" sets them side by side as compact filled tiles that wrap, for a short single choice. */
+  layout?: "list" | "row" | undefined;
 }
 
 const row =
@@ -106,9 +108,11 @@ export function OptionList({
   choice,
   numbered,
   suggestedBy = "MaiPai",
+  layout = "list",
   className,
   ...props
 }: OptionListProps) {
+  const tiles = layout === "row" && selectionMode !== "multiple";
   const multiple = selectionMode === "multiple";
   const [selected, setSelected] = useState<readonly string[]>(() =>
     (defaultValue ?? []).filter((id) => options.some((o) => o.id === id)),
@@ -121,6 +125,7 @@ export function OptionList({
     paper,
     "flex w-full max-w-sm flex-col gap-1 rounded-2xl p-2",
     className,
+    tiles && "grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2",
   );
 
   const suggestTag = (name: string) =>
@@ -285,11 +290,13 @@ export function OptionList({
               if (multiple) toggle(option.id);
               else commit([option.id]);
             }}
+            data-layout={tiles ? "row" : undefined}
             className={cn(
               row,
+              tiles && "items-center bg-foreground/[0.05] px-2.5",
               isSelected
-                ? "bg-foreground/[0.06]"
-                : !unavailable && !locked && "hover:bg-foreground/[0.035]",
+                ? tiles ? "bg-foreground/[0.1]" : "bg-foreground/[0.06]"
+                : !unavailable && !locked && (tiles ? "hover:bg-foreground/[0.08]" : "hover:bg-foreground/[0.035]"),
               unavailable ? "text-muted-foreground" : "text-foreground/90",
               (unavailable || locked) && "cursor-default",
             )}
@@ -321,7 +328,7 @@ export function OptionList({
               </span>
             ) : null}
             {numbered ? (
-              <span aria-hidden className={numberSlot}>
+              <span aria-hidden className={cn(numberSlot, tiles && "flex size-5 w-5 items-center justify-center rounded-md bg-foreground/[0.08] text-[11px]")}>
                 {index + 1}
               </span>
             ) : null}

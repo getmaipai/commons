@@ -47,6 +47,9 @@ export interface QuestionFlowProps extends Omit<
   askedBy?: string | undefined;
   /** "card" keeps the small card; "fill" spans its column, for a question pinned above a composer. */
   width?: "card" | "fill" | undefined;
+  /** "steps" (default) lists the options under the question; "inline" is the compact ask pinned above a composer: the asker with a
+   *  dot, a short title and the options side by side as numbered tiles (one short single-choice question). */
+  layout?: "steps" | "inline" | undefined;
 }
 
 export function QuestionFlow({
@@ -63,9 +66,11 @@ export function QuestionFlow({
   onExpand,
   askedBy,
   width = "card",
+  layout = "steps",
   className,
   ...props
 }: QuestionFlowProps) {
+  const inline = layout === "inline";
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string[]>>(() => {
     const initial: Record<string, string[]> = {};
@@ -104,9 +109,16 @@ export function QuestionFlow({
   const completedChoice = choice ?? confirmedAnswers;
 
   const askerLine = askedBy ? (
-    <p className={cn(mono, "text-muted-foreground px-2")}>
-      {i18n._({ id: "ui.{name} asks", message: "{name} asks", values: { name: askedBy } })}
-    </p>
+    inline ? (
+      <p data-slot="question-flow-asker" className="flex items-center gap-1.5 px-1 text-xs font-medium text-[var(--status-attention-ink)]">
+        <span aria-hidden className="size-1.5 rounded-full bg-current" />
+        {i18n._({ id: "ui.{name} asks", message: "{name} asks", values: { name: askedBy } })}
+      </p>
+    ) : (
+      <p className={cn(mono, "text-muted-foreground px-2")}>
+        {i18n._({ id: "ui.{name} asks", message: "{name} asks", values: { name: askedBy } })}
+      </p>
+    )
   ) : null;
 
   if (collapsed && currentStep) {
@@ -252,9 +264,12 @@ export function QuestionFlow({
       {...props}
       data-slot="question-flow"
       data-state="open"
-      className={cn(root, "gap-3")}
+      data-layout={layout}
+      className={cn(root, inline ? "gap-2 p-2.5" : "gap-3")}
     >
       {askerLine}
+      {/* One question has no progress to show: no "1 of 1" and no bar. */}
+      {steps.length > 1 ? (<>
       <div className="flex items-center justify-between gap-3 px-2 pt-1">
         <span className={cn(mono, "text-muted-foreground tabular-nums")}>
           {progressLabel(currentIndex + 1, steps.length)}
@@ -287,11 +302,12 @@ export function QuestionFlow({
           className="bg-foreground/80 h-full transition-[width] duration-200 motion-reduce:transition-none"
         />
       </div>
-      <div className="flex flex-col gap-0.5 px-2">
+      </>) : null}
+      <div className={cn("flex flex-col gap-0.5", inline ? "px-1" : "px-2")}>
         <p id={questionId} className="text-[13.5px] leading-5 font-medium">
           {currentStep.question}
         </p>
-        {currentStep.description ? (
+        {currentStep.description && !inline ? (
           <p className="text-muted-foreground text-xs leading-4">
             {currentStep.description}
           </p>
@@ -309,6 +325,7 @@ export function QuestionFlow({
           maxSelections={currentStep.maxSelections}
           onConfirm={confirm}
           confirmLabel={finalStep ? completeLabel : nextLabel}
+          layout={inline ? "row" : "list"}
           className="max-w-none border-0 bg-transparent p-0 dark:bg-transparent"
         />
       </div>

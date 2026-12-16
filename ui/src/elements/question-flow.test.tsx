@@ -95,3 +95,22 @@ describe("QuestionFlow", () => {
     expect(plain.queryByText(/asks/)).toBeNull();
   });
 });
+
+describe("QuestionFlow, one question", () => {
+  const one = [{ id: "when", question: "When should the check run?", description: "Pick one.", options: [{ id: "0", label: "Every night" }, { id: "1", label: "Once a week" }, { id: "2", label: "Only when I ask" }] }];
+  test("a single question shows no progress count and no bar", () => {
+    const view = render(<QuestionFlow steps={one} onComplete={() => undefined} />);
+    expect(view.container.querySelector('[role="progressbar"]')).toBeNull();
+    expect(view.queryByText("1 of 1")).toBeNull();
+  });
+  test("layout inline: the asker with a dot, the title, and the options side by side as numbered tiles that answer", async () => {
+    const answers: Record<string, string[]>[] = [];
+    const view = render(<QuestionFlow steps={one} numbered askedBy="Tessa" layout="inline" onComplete={(a) => { answers.push(a); }} />);
+    expect(view.container.querySelector('[data-slot="question-flow-asker"]')?.textContent).toBe("Tessa asks");
+    expect(view.queryByText("Pick one.")).toBeNull();
+    const tiles = view.container.querySelectorAll('[data-layout="row"]');
+    expect(tiles.length).toBe(3);
+    fireEvent.click(view.getByText("Once a week"));
+    await waitFor(() => expect(answers).toEqual([{ when: ["1"] }]));
+  });
+});
