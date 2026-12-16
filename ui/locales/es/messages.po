@@ -88,8 +88,9 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:863
+#, needs-review
 msgid "ui.{count, plural, one {# match} other {# matches}}"
-msgstr ""
+msgstr "{count, plural, one {# coincidencia} other {# coincidencias}}"
 
 #. js-lingui-explicit-id
 #: src/elements/adult-lock.tsx:218
@@ -6030,8 +6031,9 @@ msgstr "Herramienta de marcas"
 
 #. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:868
+#, needs-review
 msgid "ui.Match {current} of {total}"
-msgstr ""
+msgstr "Coincidencia {current} de {total}"
 
 #. js-lingui-explicit-id
 #: src/elements/proposal-card.tsx:70
@@ -6761,8 +6763,9 @@ msgstr "Página siguiente"
 
 #. js-lingui-explicit-id
 #: src/elements/read-aloud.tsx:227
+#, needs-review
 msgid "ui.Next sentence"
-msgstr ""
+msgstr "Frase siguiente"
 
 #. js-lingui-explicit-id
 #: src/ui/carousel.tsx:279
@@ -6891,8 +6894,9 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:867
+#, needs-review
 msgid "ui.No matches"
-msgstr ""
+msgstr "Sin coincidencias"
 
 #. js-lingui-explicit-id
 #: src/elements/composer-trigger-popover.aui.tsx:196
@@ -8491,8 +8495,9 @@ msgstr "Página anterior"
 
 #. js-lingui-explicit-id
 #: src/elements/read-aloud.tsx:205
+#, needs-review
 msgid "ui.Previous sentence"
-msgstr ""
+msgstr "Frase anterior"
 
 #. js-lingui-explicit-id
 #: src/ui/carousel.tsx:249
@@ -10034,8 +10039,9 @@ msgstr "Enviado a {server}"
 
 #. js-lingui-explicit-id
 #: src/elements/read-aloud.tsx:240
+#, needs-review
 msgid "ui.Sentence {current} of {total}"
-msgstr ""
+msgstr "Frase {current} de {total}"
 
 #. js-lingui-explicit-id
 #: src/elements/music-edit.tsx:59
@@ -10280,8 +10286,9 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:911
+#, needs-review
 msgid "ui.Show earlier messages"
-msgstr ""
+msgstr "Mostrar mensajes anteriores"
 
 #. js-lingui-explicit-id
 #: src/primitives/ArticleView.tsx:272
