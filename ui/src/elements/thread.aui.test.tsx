@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
+import { useState } from "react";
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { AssistantRuntimeProvider, MessagePrimitive, useAuiState, useLocalRuntime, type ChatModelAdapter } from "@assistant-ui/react";
 import { ComposerInputField, TalkPill, Thread, type ThreadViewportOptions } from "./thread.aui";
@@ -624,6 +625,116 @@ describe("compact composer label-only model state (ELT-COMPOSER-KIT-01)", () => 
     const css = await Bun.file(new URL("./thread-composer.css", import.meta.url)).text();
     expect(css).toContain(':has([data-slot="model-selector-trigger"], [data-slot="model-selector-value"])');
     expect(css).toMatch(/\[data-slot="model-selector-value"\]:not\(button \*\) \{[^}]*max-width: 10rem;[^}]*text-overflow: ellipsis/);
+  });
+});
+
+// "backup" four times across two messages: two occurrences in each, so a
+// count of messages and a count of hits cannot be confused.
+const FIND_MESSAGES = [
+  { id: "f1", role: "user" as const, content: [{ type: "text" as const, text: "Please backup the garden photos and backup the soil notes." }], createdAt: new Date("2026-10-05T09:00:00Z") },
+  { id: "f2", role: "assistant" as const, content: [{ type: "text" as const, text: "I will backup that list. Backup is done." }], createdAt: new Date("2026-10-05T09:00:05Z") },
+];
+
+function FindHarness({ initialQuery = "backup" }: { initialQuery?: string }) {
+  const runtime = useLocalRuntime(adapter, { initialMessages: FIND_MESSAGES });
+  function Box() {
+    const [query, setQuery] = useState(initialQuery);
+    return <Thread components={{ find: { query, onQueryChange: setQuery } }} />;
+  }
+  return <AssistantRuntimeProvider runtime={runtime}><Box /></AssistantRuntimeProvider>;
+}
+
+describe("Thread's find slot", () => {
+  test("counts every occurrence, not every message", async () => {
+    const { findByText } = render(<FindHarness />);
+    expect(await findByText("4 matches")).toBeTruthy();
+  });
+
+  test("reports no matches for a word that is not there", async () => {
+    const { findByText } = render(<FindHarness initialQuery="nova" />);
+    expect(await findByText("0 matches")).toBeTruthy();
+  });
+
+  test("steps to the next match and back with previous", async () => {
+    const { findByText, getByRole } = render(<FindHarness />);
+    await findByText("4 matches");
+    expect(document.querySelector('[data-slot="aui_thread-find-status"]')?.textContent).toBe("Match 1 of 4");
+    fireEvent.click(getByRole("button", { name: "Next match" }));
+    expect(document.querySelector('[data-slot="aui_thread-find-status"]')?.textContent).toBe("Match 2 of 4");
+    fireEvent.click(getByRole("button", { name: "Previous match" }));
+    expect(document.querySelector('[data-slot="aui_thread-find-status"]')?.textContent).toBe("Match 1 of 4");
+  });
+
+  test("wraps from the last match back to the first", async () => {
+    const { findByText, getByRole } = render(<FindHarness />);
+    await findByText("4 matches");
+    for (let step = 0; step < 4; step += 1) fireEvent.click(getByRole("button", { name: "Next match" }));
+    expect(document.querySelector('[data-slot="aui_thread-find-status"]')?.textContent).toBe("Match 1 of 4");
+  });
+
+  test("hands the typed text back to the caller", async () => {
+    const seen: string[] = [];
+    function Box() {
+      const runtime = useLocalRuntime(adapter, { initialMessages: FIND_MESSAGES });
+      const [query, setQuery] = useState("");
+      const onChange = (next: string) => {
+        seen.push(next);
+        setQuery(next);
+      };
+      return (
+        <AssistantRuntimeProvider runtime={runtime}>
+          <Thread components={{ find: { query, onQueryChange: onChange } }} />
+        </AssistantRuntimeProvider>
+      );
+    }
+    render(<Box />);
+    const input = await waitFor(() => document.querySelector('[data-slot="aui_thread-find"] input') as HTMLInputElement);
+    fireEvent.change(input, { target: { value: "soil" } });
+    expect(seen).toEqual(["soil"]);
+  });
+
+  test("renders nothing when the slot is unset", async () => {
+    const { findByText } = render(<SeededHarness />);
+    await findByText("second answer");
+    expect(document.querySelector('[data-slot="aui_thread-find"]')).toBeNull();
+  });
+});
+
+describe("Thread's earlier control", () => {
+  test("fires onLoad from the control above the first message", async () => {
+    let loads = 0;
+    const earlier = { hasEarlier: true, loading: false, onLoad: () => {
+      loads += 1;
+    } };
+    const { findByRole } = render(<SeededHarness components={{ earlier }} />);
+    const control = await findByRole("button", { name: "Show earlier messages" });
+    const first = document.querySelector("[data-message-id]")!;
+    expect(control.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.click(control);
+    expect(loads).toBe(1);
+  });
+
+  test("stays put above the first message while older messages load", async () => {
+    const loading = { hasEarlier: true, loading: true, onLoad: () => {} };
+    const { findByRole } = render(<SeededHarness components={{ earlier: loading }} />);
+    const control = await findByRole("button", { name: "Show earlier messages" });
+    expect((control as HTMLButtonElement).disabled).toBe(true);
+    const first = document.querySelector("[data-message-id]")!;
+    expect(control.parentElement!.contains(first)).toBe(false);
+    expect(control.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  test("offers nothing when there are no earlier messages", async () => {
+    const closed = { hasEarlier: false, loading: false, onLoad: () => {} };
+    const { findByText } = render(<SeededHarness components={{ earlier: closed }} />);
+    await findByText("second answer");
+    expect(document.querySelector('[data-slot="aui_thread-earlier"]')).toBeNull();
+  });
+
+  test("renders nothing when the option is unset", async () => {
+    const { findByText } = render(<SeededHarness />);
+    await findByText("second answer");
+    expect(document.querySelector('[data-slot="aui_thread-earlier"]')).toBeNull();
   });
 });
 

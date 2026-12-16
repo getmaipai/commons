@@ -1,23 +1,19 @@
 "use client";
 
-import type { ComponentProps } from "react";
-import { PauseIcon, PlayIcon, Volume2Icon } from "lucide-react";
+import type { ComponentProps, FC } from "react";
+import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon, SquareIcon, Volume2Icon } from "lucide-react";
 import { cn } from "cn";
 import { field, ghostButton, mono, paper } from "./surfaces";
 import { announced, pct } from "./range";
+import { Skeleton } from "./ui/skeleton";
+import { i18n } from "@/kit/i18n";
 
-export function ReadAloud({
-  words,
-  spokenIndex,
-  playing,
-  rate,
-  elapsed,
-  duration,
-  onToggle,
-  onRateChange,
-  className,
-  ...props
-}: Omit<
+/** Where a read-aloud panel sits. `"floating"` lifts it off the page as an overlay (a player over a thread); the default keeps it in flow. */
+export type ReadAloudPlacement = "inline" | "floating";
+/** What the reader is doing with the sentences: waiting for the first one, reading, or held between two. */
+export type ReadAloudPhase = "loading" | "playing" | "paused";
+
+type ReadAloudBase = Omit<
   ComponentProps<"div">,
   | "children"
   | "words"
@@ -28,7 +24,18 @@ export function ReadAloud({
   | "duration"
   | "onToggle"
   | "onRateChange"
-> & {
+  | "variant"
+  | "sentences"
+  | "index"
+  | "phase"
+  | "placement"
+  | "onPrevious"
+  | "onNext"
+  | "onStop"
+>;
+
+type ReadAloudWords = ReadAloudBase & {
+  variant?: "words";
   words: readonly string[];
   spokenIndex: number;
   playing: boolean;
@@ -37,7 +44,27 @@ export function ReadAloud({
   duration: string;
   onToggle?: () => void;
   onRateChange?: () => void;
-}) {
+};
+
+type ReadAloudSentences = ReadAloudBase & {
+  variant: "sentences";
+  /** Every sentence of what is being read, in order. */
+  sentences: readonly string[];
+  /** The sentence being read now. It carries the highlight. */
+  index: number;
+  phase: ReadAloudPhase;
+  placement?: ReadAloudPlacement;
+  onPrevious?: () => void;
+  onNext?: () => void;
+  onToggle?: () => void;
+  onStop?: () => void;
+};
+
+export function ReadAloud(props: ReadAloudWords | ReadAloudSentences) {
+  return props.variant === "sentences" ? <ReadAloudSentencesPanel {...props} /> : <ReadAloudWordPanel {...props} />;
+}
+
+const ReadAloudWordPanel: FC<ReadAloudWords> = ({ words, spokenIndex, playing, rate, elapsed, duration, onToggle, onRateChange, className, ...props }) => {
   const progress = pct(spokenIndex, words.length);
 
   return (
@@ -119,4 +146,112 @@ export function ReadAloud({
       </div>
     </div>
   );
-}
+};
+
+const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, phase, placement = "inline", onPrevious, onNext, onToggle, onStop, className, ...props }) => {
+  const progress = pct(index, sentences.length);
+
+  return (
+    <div
+      data-slot="read-aloud"
+      data-placement={placement}
+      className={cn(
+        paper,
+        "flex w-full max-w-sm flex-col gap-3 rounded-2xl p-3.5",
+        placement === "floating" && "absolute bottom-4 left-1/2 z-10 -translate-x-1/2 shadow-lg",
+        className,
+      )}
+
+      {...props}
+    >
+      <ol data-slot="read-aloud-sentences" className="m-0 flex list-none flex-col gap-1.5 p-0">
+        {sentences.map((sentence, i) => (
+          <li
+            key={`${i}-${sentence}`}
+            data-testid="read-aloud-sentence"
+            data-current={i === index ? "true" : undefined}
+            aria-current={i === index ? "step" : undefined}
+            className={cn(
+              "text-row transition-colors duration-200 motion-reduce:transition-none",
+              i < index
+                ? "text-muted-foreground"
+                : i === index
+                  ? "text-foreground/95 rounded bg-primary/12 px-1"
+                  : "text-foreground/70",
+            )}
+          >
+            {sentence}
+          </li>
+        ))}
+      </ol>
+
+      {phase === "loading" && (
+        <div data-testid="read-aloud-loading" className="flex items-center gap-2.5">
+          <Skeleton className="h-[3px] min-w-0 flex-1" />
+          <button
+            type="button"
+            aria-label={i18n._({ id: "ui.Stop", message: "Stop" })}
+            onClick={onStop}
+            className={cn(ghostButton, "bg-foreground/[0.06] size-8 shrink-0")}
+          >
+            <SquareIcon className="size-3.5" />
+          </button>
+        </div>
+      )}
+
+      <div className="flex items-center gap-2.5">
+        <button
+          type="button"
+          aria-label={i18n._({ id: "ui.Previous sentence", message: "Previous sentence" })}
+          onClick={onPrevious}
+          className={cn(ghostButton, "size-8 shrink-0")}
+        >
+          <ChevronLeftIcon className="size-3.5" />
+        </button>
+
+        <button
+          type="button"
+          aria-label={phase === "playing" ? i18n._({ id: "ui.Pause", message: "Pause" }) : i18n._({ id: "ui.Play", message: "Play" })}
+          onClick={onToggle}
+          className={cn(ghostButton, "bg-foreground/[0.06] size-8 shrink-0")}
+        >
+          {phase === "playing" ? (
+            <PauseIcon className="size-3.5" />
+          ) : (
+            <PlayIcon className="size-3.5 translate-x-px" />
+          )}
+        </button>
+
+        <button
+          type="button"
+          aria-label={i18n._({ id: "ui.Next sentence", message: "Next sentence" })}
+          onClick={onNext}
+          className={cn(ghostButton, "size-8 shrink-0")}
+        >
+          <ChevronRightIcon className="size-3.5" />
+        </button>
+
+        <span
+          role="progressbar"
+          aria-label={i18n._({ id: "ui.Read aloud progress", message: "Read aloud progress" })}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={announced(progress)}
+          aria-valuetext={i18n._({ id: "ui.Sentence {current} of {total}", message: "Sentence {current} of {total}", values: { current: index + 1, total: sentences.length } })}
+          className="bg-foreground/[0.08] h-[3px] min-w-0 flex-1 overflow-hidden rounded-full"
+        >
+          <span
+            className="block h-full rounded-full bg-primary transition-[width] duration-200 ease-linear motion-reduce:transition-none"
+            style={{ width: `${progress}%` }}
+          />
+        </span>
+
+        <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>
+          {index + 1}/{sentences.length}
+        </span>
+
+        <Volume2Icon className="text-foreground/25 size-3.5 shrink-0" />
+      </div>
+    </div>
+  );
+};

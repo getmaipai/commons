@@ -27,6 +27,8 @@ import {
   ToolGroupTrigger,
 } from "./tool-group.aui";
 import { TooltipIconButton } from "./tooltip-icon-button";
+import { collectTextMatches, type TextNodeMatch } from "./conversation-search";
+import { ghostButton, mono } from "./surfaces";
 import { Button } from "./ui/button";
 import { Skeleton } from "./ui/skeleton";
 import { CompanionAvatar } from "./companion-avatar";
@@ -61,6 +63,8 @@ import {
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
   CopyIcon,
   DownloadIcon,
   MicIcon,
@@ -68,6 +72,7 @@ import {
   PencilIcon,
   PhoneIcon,
   RefreshCwIcon,
+  SearchIcon,
   SquareIcon,
   ThumbsDownIcon,
   ThumbsUpIcon,
@@ -207,6 +212,15 @@ export type ThreadViewportOptions = Pick<
  * `autohide`: `"not-last"` (the default, assistant-ui's own choice) shows
  * the row on the last reply and on hover elsewhere; `"never"` keeps the
  * row under every reply, the way the major chat apps draw it.
+ * `find`, when set, draws a find box above the first message: the text being
+ * looked for comes from the caller, the box counts every occurrence across
+ * the whole thread (not every message that holds one), steps through them with
+ * previous and next, and paints each one where it sits in the text through the
+ * CSS Custom Highlight API - a browser without it simply shows no marks.
+ * `earlier`, when set, draws one quiet "Show earlier messages" control above
+ * the first message. Loading older messages leaves the first visible message
+ * where it was: the viewport is shifted back by however far the new rows push
+ * everything down.
  */
 export type ComposerDensity = "compact";
 export type ComposerVariant = "pill";
@@ -224,6 +238,19 @@ export type SpeakerMarkerProps = {
   speaker: SpeakerMarkerAnsweredBy;
   joinedLabel?: string;
   fallbackPoster?: string;
+};
+
+/** The find box's own state: what is being looked for, and who hears about a change to it. */
+export type ThreadFindOptions = {
+  query: string;
+  onQueryChange?: (query: string) => void;
+};
+
+/** Whether older messages exist, whether they are arriving now, and how to ask for them. */
+export type ThreadEarlierOptions = {
+  hasEarlier: boolean;
+  loading: boolean;
+  onLoad: () => void;
 };
 
 export const SpeakerMarker: FC<SpeakerMarkerProps> = ({ speaker, joinedLabel, fallbackPoster }) => {
@@ -274,6 +301,10 @@ export type ThreadComponents = {
   /** Quote preview mount point in the composer, after attachments; unset renders nothing. */
   ComposerQuotePreview?: ComponentType | undefined;
   MessageBefore?: ComponentType | undefined;
+  /** The find box over the thread; unset renders nothing. */
+  find?: ThreadFindOptions | undefined;
+  /** The "Show earlier messages" control above the first message; unset renders nothing. */
+  earlier?: ThreadEarlierOptions | undefined;
   assistantActionBarAutohide?: "not-last" | "never" | undefined;
   ComposerExtra?: ComponentType | undefined;
   ComposerAddAttachmentOverride?: ComponentType | undefined;
@@ -485,9 +516,10 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
   scrollToBottomOffset,
   tourId,
 }) => {
-  const { Welcome = ThreadWelcome, WelcomeContent, viewport = {}, ThreadViewportExtra, ComposerQueue, composerDensity, composerVariant, engineDown, BelowComposer, BelowComposerContent, emptyLayout } = useContext(ThreadComponentsContext);
+  const { Welcome = ThreadWelcome, WelcomeContent, viewport = {}, ThreadViewportExtra, ComposerQueue, composerDensity, composerVariant, engineDown, BelowComposer, BelowComposerContent, emptyLayout, find, earlier } = useContext(ThreadComponentsContext);
   const [viewportElement, setViewportElement] = useState<HTMLElement | null>(null);
   const [footerElement, setFooterElement] = useState<HTMLElement | null>(null);
+  const [messageGroup, setMessageGroup] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!viewportElement || !footerElement || typeof ResizeObserver === "undefined") return;
@@ -550,8 +582,12 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
             <ThreadHistorySkeleton />
           </AuiIf>
 
+          {find ? <ThreadFindBox find={find} target={messageGroup} /> : null}
+          {earlier?.hasEarlier ? <ThreadEarlier earlier={earlier} viewport={viewportElement} /> : null}
+
         <div
           data-slot="aui_message-group"
+          ref={setMessageGroup}
           className="mb-14 flex flex-col gap-y-6 empty:hidden"
           style={{ paddingBottom: "var(--thread-footer-scroll-space, 0px)" }}
         >
@@ -729,6 +765,154 @@ export function messagesForSearch(
         ],
   );
 }
+
+// The find box paints through the CSS Custom Highlight API, so marking a word
+// costs no re-render of the message it sits in. A browser without the API shows
+// the count and the stepping, with no marks.
+const FIND_HIGHLIGHT = "thread-find";
+const FIND_ACTIVE_HIGHLIGHT = "thread-find-active";
+
+const ThreadFindBox: FC<{ find: ThreadFindOptions; target: HTMLElement | null }> = ({ find, target }) => {
+  const [active, setActive] = useState(0);
+  const [repaints, setRepaints] = useState(0);
+
+  // Messages stream in and tool groups open while someone is looking for a word,
+  // so the marks are rebuilt whenever the DOM moves.
+  useEffect(() => {
+    if (!target || typeof MutationObserver === "undefined") return;
+    const observer = new MutationObserver(() => setRepaints((value) => value + 1));
+    observer.observe(target, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  }, [target]);
+
+  const matches: readonly TextNodeMatch[] = useMemo(() => {
+    // `repaints` moves every time the message DOM does, which is what makes this
+    // walk run again over the new text.
+    void repaints;
+    return target ? collectTextMatches(target, find.query) : [];
+  }, [target, find.query, repaints]);
+  const total = matches.length;
+  const current = total === 0 ? 0 : Math.min(active, total - 1);
+
+  useEffect(() => {
+    const registry = (globalThis as { CSS?: { highlights?: Map<string, unknown> } }).CSS?.highlights;
+    const HighlightCtor = (globalThis as { Highlight?: new (...ranges: Range[]) => unknown }).Highlight;
+    const clear = () => {
+      registry?.delete(FIND_HIGHLIGHT);
+      registry?.delete(FIND_ACTIVE_HIGHLIGHT);
+    };
+    if (!registry || !HighlightCtor) {
+      clear();
+      return;
+    }
+    const ranges = matches.map((match) => {
+      const range = new Range();
+      range.setStart(match.node, match.start);
+      range.setEnd(match.node, match.end);
+      return range;
+    });
+    if (ranges.length > 0) registry.set(FIND_HIGHLIGHT, new HighlightCtor(...ranges));
+    else registry.delete(FIND_HIGHLIGHT);
+    const now = ranges[current];
+    if (now) registry.set(FIND_ACTIVE_HIGHLIGHT, new HighlightCtor(now));
+    else registry.delete(FIND_ACTIVE_HIGHLIGHT);
+  }, [matches, current]);
+
+  // Keep the picked match on screen without fighting a person who scrolled away
+  // on purpose: only move when it left the middle band of the viewport.
+  useEffect(() => {
+    const range = new Range();
+    const match = matches[current];
+    if (!match) return;
+    range.setStart(match.node, match.start);
+    range.setEnd(match.node, match.end);
+    const rect = range.getBoundingClientRect();
+    if (rect.height <= 0) return;
+    if (rect.top < 140 || rect.bottom > window.innerHeight - 160) {
+      match.node.parentElement?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }, [matches, current]);
+
+  const step = (delta: number) => {
+    if (total === 0) return;
+    setActive((((current + delta) % total) + total) % total);
+  };
+
+  return (
+    <>
+      {/* The Highlight API paints through these pseudo-elements, and tokens.css owns the
+          article ones, so the find marks carry their own token-based rules. */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+::highlight(${FIND_HIGHLIGHT}) { background-color: color-mix(in oklab, var(--primary) 18%, transparent); color: inherit; }
+::highlight(${FIND_ACTIVE_HIGHLIGHT}) { background-color: color-mix(in oklab, var(--primary) 34%, transparent); color: var(--foreground); }
+`,
+        }}
+      />
+    <div data-slot="aui_thread-find" className="border-border/60 bg-background mb-3 flex items-center gap-2 rounded-full border px-3 py-1.5">
+      <SearchIcon className="text-foreground/30 size-3.5 shrink-0" aria-hidden />
+      <input
+        value={find.query}
+        onChange={(event) => find.onQueryChange?.(event.target.value)}
+        placeholder={i18n._({ id: "ui.Find in conversation", message: "Find in conversation" })}
+        aria-label={i18n._({ id: "ui.Find in conversation", message: "Find in conversation" })}
+        className="text-foreground/85 placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-[13px] outline-none"
+      />
+      <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>
+        {i18n._({ id: "ui.{count, plural, one {# match} other {# matches}}", message: "{count, plural, one {# match} other {# matches}}", values: { count: total } })}
+      </span>
+      <span data-slot="aui_thread-find-status" role="status" className="sr-only">
+        {total === 0
+          ? i18n._({ id: "ui.No matches", message: "No matches" })
+          : i18n._({ id: "ui.Match {current} of {total}", message: "Match {current} of {total}", values: { current: current + 1, total } })}
+      </span>
+      <button type="button" aria-label={i18n._({ id: "ui.Previous match", message: "Previous match" })} onClick={() => step(-1)} className={cn(ghostButton, "size-6 shrink-0")}>
+        <ChevronUpIcon className="size-3.5" />
+      </button>
+      <button type="button" aria-label={i18n._({ id: "ui.Next match", message: "Next match" })} onClick={() => step(1)} className={cn(ghostButton, "size-6 shrink-0")}>
+        <ChevronDownIcon className="size-3.5" />
+      </button>
+    </div>
+    </>
+  );
+};
+
+const ThreadEarlier: FC<{ earlier: ThreadEarlierOptions; viewport: HTMLElement | null }> = ({ earlier, viewport }) => {
+  const anchor = useRef<number | null>(null);
+  const loaded = useAuiState((s) => s.thread.messages.length);
+
+  // Older messages go on top and push everything down by their height. Measure
+  // where the first message sat before the load, then put it back there.
+  useEffect(() => {
+    const first = viewport?.querySelector(MESSAGE_SELECTOR);
+    if (anchor.current == null || !first) return;
+    const shift = first.getBoundingClientRect().top - anchor.current;
+    if (shift !== 0 && viewport) viewport.scrollTop += shift;
+    anchor.current = null;
+  }, [loaded, viewport]);
+
+  return (
+    <div data-slot="aui_thread-earlier" className="mb-3 flex justify-center">
+      <button
+        type="button"
+        disabled={earlier.loading}
+        aria-busy={earlier.loading}
+        onClick={() => {
+          anchor.current = viewport?.querySelector(MESSAGE_SELECTOR)?.getBoundingClientRect().top ?? null;
+          earlier.onLoad();
+        }}
+        className={cn(
+          ghostButton,
+          "text-muted-foreground hover:text-foreground/90 rounded-full px-3 py-1 text-xs transition-colors disabled:opacity-60",
+          earlier.loading && "animate-pulse motion-reduce:animate-none",
+        )}
+      >
+        {i18n._({ id: "ui.Show earlier messages", message: "Show earlier messages" })}
+      </button>
+    </div>
+  );
+};
 
 const ThreadMessage: FC = () => {
   const { MessageBefore } = useContext(ThreadComponentsContext);

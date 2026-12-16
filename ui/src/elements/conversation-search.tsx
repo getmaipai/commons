@@ -14,6 +14,36 @@ export interface SearchHit {
   position: number;
 }
 
+/** One occurrence of a query inside a piece of text, as offsets into it. */
+export type TextMatch = { start: number; end: number };
+
+/** An occurrence with the text node it lives in, so a caller can build a Range over it. */
+export type TextNodeMatch = TextMatch & { node: Text };
+
+/** Every occurrence of `query` in `text`, case-insensitively and in order. An empty query matches nothing. */
+export function findMatches(text: string, query: string): TextMatch[] {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return [];
+  const haystack = text.toLowerCase();
+  const matches: TextMatch[] = [];
+  let at = haystack.indexOf(needle);
+  while (at !== -1) {
+    matches.push({ start: at, end: at + needle.length });
+    at = haystack.indexOf(needle, at + needle.length);
+  }
+  return matches;
+}
+
+/** Every occurrence of `query` across the text nodes under `root`, in document order. This is how a find box counts hits per occurrence rather than per message. */
+export function collectTextMatches(root: HTMLElement, query: string): TextNodeMatch[] {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const matches: TextNodeMatch[] = [];
+  for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+    for (const match of findMatches(node.data, query)) matches.push({ ...match, node });
+  }
+  return matches;
+}
+
 export function ConversationSearch({
   query,
   hits,
