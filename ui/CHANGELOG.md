@@ -1,3 +1,7 @@
+## [ui-v0.5.953] - 2026-12-16
+
+- Kit batch 3, additive: `ReadAloud` gains `variant="sentences"` with previous, next, pause, stop and a counter; the Thread takes a `find` box that counts and marks every hit and an `earlier` "Show earlier messages" control.
+
 ## [ui-v0.5.952] - 2026-12-16
 
 - Kit batch 2, all additive: `QuestionFlow` and `OptionList` take `numbered` (keys 1 to 9), `suggested` options drawn "[name] suggests" and `askedBy`; `QuestionFlow` takes `collapsed`; `ApprovalCard` takes `detail`, `scopes`, `onDecide` and `numbered`; `MessageQueue` takes `onSendNow`.

@@ -1,3 +1,7 @@
+## [spec-v0.1.557] - 2026-12-16
+
+- `splitSentences(text, locale?)` in `voice/ts/sentences.ts`: sentence cuts for read-aloud, skipping fenced code and tables.
+
 ## [spec-v0.1.556] - 2026-12-15
 
 - Records (PLACE-02): `PlaceView` and `PlaceLandmark`, the records behind the robot's place memory (home `docs/design/place-memory-2026-12-15.md`). A view holds one fingerprint (`embedding_b64`, the model id and checksum, `dim`) of one head angle; a landmark holds one thing in a place (class, label, brand, model, text printed on it, bearing, stability, distinctiveness, counts, an optional fingerprint and guesses with confidence, basis and audience). A room is the existing Entity with `kind: place` and `place_kind: area`. Both are hub-local with no tombstone, and neither holds a picture. `validatePlaceView` (TypeScript) and `validate_place_view` (Python) check that `dim` matches the vector's byte length.
