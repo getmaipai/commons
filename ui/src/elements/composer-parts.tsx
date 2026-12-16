@@ -91,6 +91,8 @@ export interface ComposerModeData {
   icon: IconName;
   /** Cross-faded into the field when this mode is picked. */
   placeholder?: string;
+  /** One line of help, shown under the label in the mode menu. */
+  description?: string;
   references?: readonly ComposerSlotData[];
   chips?: readonly ComposerChipData[];
   presets?: ComposerPresetsData;
@@ -226,7 +228,13 @@ export function ComposerModePill({ modes, mode, onModeChange, onChosen, quiet = 
             const ItemIcon = getIcon(item.icon);
             return (
               <button key={item.id} role="option" aria-selected={item.id === current.id} type="button" onMouseEnter={() => setHighlighted(index)} onClick={() => choose(item.id)} className={cn("flex min-h-12 w-full items-center gap-2 rounded-lg px-3 text-left text-sm transition-colors hover:bg-muted", index === highlighted && "bg-muted")}>
-                <ItemIcon className="size-4" aria-hidden="true" /><span>{item.label}</span>
+                <ItemIcon className="size-4 shrink-0" aria-hidden="true" />
+                {item.description ? (
+                  <span className="flex min-w-0 flex-col">
+                    <span>{item.label}</span>
+                    <span className="text-xs text-muted-foreground">{item.description}</span>
+                  </span>
+                ) : <span>{item.label}</span>}
               </button>
             );
           })}

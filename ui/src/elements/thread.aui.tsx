@@ -78,6 +78,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ComponentType,
@@ -243,6 +244,10 @@ export type ThreadComponents = {
   composerTourId?: string | undefined;
   sendButtonTourId?: string | undefined;
   markdown?: Pick<MarkdownTextProps, "components" | "preprocess" | "remend" | "allowedImagePrefixes" | "trustedLinks"> | undefined;
+  /** Tool names that never fold into a tool group; they render outside every group. */
+  ungroupedTools?: readonly string[] | undefined;
+  /** The label a tool group's trigger shows in its place of "N tool call(s)". Unset keeps the default text. */
+  toolGroupLabel?: ((group: ThreadGroupPart) => string | undefined) | undefined;
   /** assistant-ui viewport behavior. Defaults preserve the kit's top anchor. */
   viewport?: ThreadViewportOptions | undefined;
   AssistantMessage?: ComponentType | undefined;
@@ -350,18 +355,23 @@ const TASK_GROUP_PATH: readonly ThreadGroupKey[] = [
   "group-task",
 ];
 
-const taskAwareGroupBy = (
-  part: Parameters<typeof messageGroupBy>[0],
-  context?: Parameters<typeof messageGroupBy>[1],
-): readonly ThreadGroupKey[] => {
-  const path = messageGroupBy(part, context);
-  return part.type === "tool-call" &&
-    part.messages !== undefined &&
-    path.length > 0 &&
-    !context?.toolUIs?.[part.toolName]?.length
-    ? TASK_GROUP_PATH
-    : path;
-};
+/** `messageGroupBy`, but tool calls whose name is in `ungrouped` stay outside every group. With no names it groups exactly as today. */
+export function groupByFor(ungrouped?: readonly string[]) {
+  const base = messageGroupBy;
+  return (part: Parameters<typeof base>[0], context?: Parameters<typeof base>[1]) =>
+    part.type === "tool-call" && ungrouped?.includes(part.toolName)
+      ? []
+      : base(part, context);
+}
+
+// The memo fingerprint symbol `@assistant-ui/core`'s groupParts module attaches to a
+// `groupBy`, so `MessagePrimitive.GroupedParts` can memo its tree on `[parts, memoKey]`.
+const GROUPBY_MEMO_KEY: unique symbol = Symbol.for("@assistant-ui/groupBy.memoKey");
+
+function withMemoKey<T extends (part: Parameters<typeof messageGroupBy>[0], context?: Parameters<typeof messageGroupBy>[1]) => readonly string[]>(fn: T, fingerprint: string): T {
+  (fn as Record<symbol, unknown>)[GROUPBY_MEMO_KEY] = fingerprint;
+  return fn;
+}
 
 export type ThreadProps = {
   /** Optional tour target id applied to the thread root. */
@@ -446,6 +456,8 @@ export interface ThreadComposerModes {
   quality?: ComposerQualityData | undefined;
   /** A field tool was pressed. Without it `clear` empties the composer text. */
   onTool?: ((tool: ComposerTool, modeId: string) => void) | undefined;
+  /** Small muted facts drawn after the footer chips, separated by " · ". Nothing when empty. */
+  facts?: readonly string[] | undefined;
 }
 
 export const Thread: FC<ThreadProps> = ({
@@ -1125,6 +1137,11 @@ const ComposerFooterControls: FC<{ composerModes: ThreadComposerModes }> = ({ co
     <>
       {composerModes.modes.length > 1 ? <ComposerModePill quiet modes={composerModes.modes} mode={composerModes.mode} onModeChange={composerModes.onModeChange} /> : null}
       <ComposerChips quiet chips={mode?.chips ?? []} quality={qualityChipFor(composerModes.quality)} />
+      {composerModes.facts && composerModes.facts.length > 0 ? (
+        <span data-slot="composer-facts" className="text-supporting text-muted-foreground">
+          {composerModes.facts.join(" \u00b7 ")}
+        </span>
+      ) : null}
     </>
   );
 };
@@ -1273,6 +1290,8 @@ const AssistantMessage: FC = () => {
     ToolGroup,
     ReasoningGroup,
     TaskGroup: TaskGroupComponent,
+    ungroupedTools,
+    toolGroupLabel,
     AssistantMessageFooterExtra,
     Indicator,
     speakerMarker,
@@ -1300,7 +1319,20 @@ const AssistantMessage: FC = () => {
     return () => query.removeEventListener?.("change", update);
   }, []);
   const portrait = speaker && replyFace?.portrait(speaker);
-  const groupBy = TaskGroupComponent ? taskAwareGroupBy : messageGroupBy;
+  const plainGroupBy = useMemo(() => withMemoKey(groupByFor(ungroupedTools), `groupByFor:${JSON.stringify(ungroupedTools ?? [])}`), [ungroupedTools]);
+  const taskGroupBy = useMemo(() => {
+    const fn = (part: Parameters<typeof messageGroupBy>[0], context?: Parameters<typeof messageGroupBy>[1]): readonly ThreadGroupKey[] => {
+      const path = plainGroupBy(part, context);
+      return part.type === "tool-call" &&
+        part.messages !== undefined &&
+        path.length > 0 &&
+        !context?.toolUIs?.[part.toolName]?.length
+        ? TASK_GROUP_PATH
+        : path;
+    };
+    return withMemoKey(fn, `taskAwareGroupBy:${JSON.stringify(ungroupedTools ?? [])}`);
+  }, [plainGroupBy, ungroupedTools]);
+  const groupBy = TaskGroupComponent ? taskGroupBy : plainGroupBy;
 
   const ACTION_BAR_PT = "pt-1.5";
   // Keep the action bar inside the contained root's paint box, then cancel its reserved space in flow.
@@ -1345,6 +1377,7 @@ const AssistantMessage: FC = () => {
                     <ToolGroupTrigger
                       count={part.indices.length}
                       active={part.status.type === "running"}
+                      label={toolGroupLabel?.(part)}
                     />
                     <ToolGroupContent>{children}</ToolGroupContent>
                   </ToolGroupRoot>
