@@ -647,7 +647,7 @@ function FindHarness({ initialQuery = "backup" }: { initialQuery?: string }) {
 describe("Thread's find slot", () => {
   test("counts every occurrence, not every message", async () => {
     const { findByText } = render(<FindHarness />);
-    expect(await findByText("4 matches")).toBeTruthy();
+    expect(await findByText("1 of 4")).toBeTruthy();
   });
 
   test("reports no matches for a word that is not there", async () => {
@@ -657,7 +657,7 @@ describe("Thread's find slot", () => {
 
   test("steps to the next match and back with previous", async () => {
     const { findByText, getByRole } = render(<FindHarness />);
-    await findByText("4 matches");
+    await findByText("1 of 4");
     expect(document.querySelector('[data-slot="aui_thread-find-status"]')?.textContent).toBe("Match 1 of 4");
     fireEvent.click(getByRole("button", { name: "Next match" }));
     expect(document.querySelector('[data-slot="aui_thread-find-status"]')?.textContent).toBe("Match 2 of 4");
@@ -667,7 +667,7 @@ describe("Thread's find slot", () => {
 
   test("wraps from the last match back to the first", async () => {
     const { findByText, getByRole } = render(<FindHarness />);
-    await findByText("4 matches");
+    await findByText("1 of 4");
     for (let step = 0; step < 4; step += 1) fireEvent.click(getByRole("button", { name: "Next match" }));
     expect(document.querySelector('[data-slot="aui_thread-find-status"]')?.textContent).toBe("Match 1 of 4");
   });
@@ -691,6 +691,25 @@ describe("Thread's find slot", () => {
     const input = await waitFor(() => document.querySelector('[data-slot="aui_thread-find"] input') as HTMLInputElement);
     fireEvent.change(input, { target: { value: "soil" } });
     expect(seen).toEqual(["soil"]);
+  });
+
+  test("stays pinned, steps with Enter, and Done and Escape call onClose", async () => {
+    let closed = 0;
+    function Box() {
+      const rt = useLocalRuntime(adapter, { initialMessages: FIND_MESSAGES });
+      const [query, setQuery] = useState("backup");
+      return <AssistantRuntimeProvider runtime={rt}><Thread components={{ find: { query, onQueryChange: setQuery, onClose: () => { closed += 1; } } }} /></AssistantRuntimeProvider>;
+    }
+    const { getByRole } = render(<Box />);
+    const box = await waitFor(() => document.querySelector('[data-slot="aui_thread-find"]') as HTMLElement);
+    expect(box.className).toContain("sticky");
+    const input = box.querySelector("input") as HTMLInputElement;
+    await waitFor(() => expect(document.querySelector('[data-slot="aui_thread-find-status"]')?.textContent).toMatch(/^Match 1 of/));
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(document.querySelector('[data-slot="aui_thread-find-status"]')?.textContent).toMatch(/^Match 2 of/);
+    fireEvent.click(getByRole("button", { name: "Done" }));
+    fireEvent.keyDown(input, { key: "Escape" });
+    expect(closed).toBe(2);
   });
 
   test("renders nothing when the slot is unset", async () => {

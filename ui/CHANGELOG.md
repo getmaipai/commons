@@ -1,3 +1,7 @@
+## [ui-v0.5.964] - 2026-12-16
+
+- Additive: the thread find box stays pinned at the top while the transcript scrolls, shows "3 of 12" once there are matches, steps with Enter and Shift Enter, and `find.onClose` adds a Done button that Escape also presses.
+
 ## [ui-v0.5.963] - 2026-12-16
 
 - Additive: `components.viewport.footerSpace: "none"` drops the reserve of the footer's height under the last message, for a bottom-anchored thread whose tall footer (cards pinned above the composer) otherwise showed a blank band above the cards. Default `"measured"` is unchanged.

@@ -248,6 +248,8 @@ export type SpeakerMarkerProps = {
 export type ThreadFindOptions = {
   query: string;
   onQueryChange?: (query: string) => void;
+  /** When given, the box shows a Done button and Escape in the box calls it. */
+  onClose?: () => void;
 };
 
 /** Whether older messages exist, whether they are arriving now, and how to ask for them. */
@@ -865,17 +867,23 @@ const ThreadFindBox: FC<{ find: ThreadFindOptions; target: HTMLElement | null }>
 `,
         }}
       />
-    <div data-slot="aui_thread-find" className="border-border/60 bg-background mb-3 flex items-center gap-2 rounded-full border px-3 py-1.5">
+    <div data-slot="aui_thread-find" className="border-border/60 bg-background sticky top-2 z-10 mb-3 flex items-center gap-2 rounded-full border px-3 py-1.5">
       <SearchIcon className="text-foreground/30 size-3.5 shrink-0" aria-hidden />
       <input
         value={find.query}
         onChange={(event) => find.onQueryChange?.(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") { event.preventDefault(); step(event.shiftKey ? -1 : 1); }
+          else if (event.key === "Escape" && find.onClose) { event.preventDefault(); find.onClose(); }
+        }}
         placeholder={i18n._({ id: "ui.Find in conversation", message: "Find in conversation" })}
         aria-label={i18n._({ id: "ui.Find in conversation", message: "Find in conversation" })}
         className="text-foreground/85 placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-[13px] outline-none"
       />
       <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>
-        {i18n._({ id: "ui.{count, plural, one {# match} other {# matches}}", message: "{count, plural, one {# match} other {# matches}}", values: { count: total } })}
+        {total === 0 || !find.query
+          ? i18n._({ id: "ui.{count, plural, one {# match} other {# matches}}", message: "{count, plural, one {# match} other {# matches}}", values: { count: total } })
+          : i18n._({ id: "ui.{current} of {total}", message: "{current} of {total}", values: { current: current + 1, total } })}
       </span>
       <span data-slot="aui_thread-find-status" role="status" className="sr-only">
         {total === 0
@@ -888,6 +896,11 @@ const ThreadFindBox: FC<{ find: ThreadFindOptions; target: HTMLElement | null }>
       <button type="button" aria-label={i18n._({ id: "ui.Next match", message: "Next match" })} onClick={() => step(1)} className={cn(ghostButton, "size-6 shrink-0")}>
         <ChevronDownIcon className="size-3.5" />
       </button>
+      {find.onClose ? (
+        <button type="button" data-slot="aui_thread-find-done" onClick={find.onClose} className="text-primary shrink-0 px-1 text-[13px] font-medium">
+          {i18n._({ id: "ui.Done", message: "Done" })}
+        </button>
+      ) : null}
     </div>
     </>
   );
