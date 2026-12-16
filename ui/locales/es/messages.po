@@ -556,6 +556,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/question-flow.tsx:104
+#, needs-review
 msgid "ui.{name} asks"
 msgstr "{name} pregunta"
 
@@ -600,6 +601,7 @@ msgstr "Velocidad de {name}"
 
 #. js-lingui-explicit-id
 #: src/elements/option-list.tsx:127
+#, needs-review
 msgid "ui.{name} suggests"
 msgstr "{name} sugiere"
 
@@ -1575,6 +1577,7 @@ msgstr "Permitir"
 
 #. js-lingui-explicit-id
 #: src/elements/approval-card.tsx:195
+#, needs-review
 msgid "ui.Allow for this session"
 msgstr "Permitir en esta sesión"
 
@@ -9948,6 +9951,7 @@ msgstr "Enviar mensaje"
 
 #. js-lingui-explicit-id
 #: src/elements/message-queue.tsx:90
+#, needs-review
 msgid "ui.Send now"
 msgstr "Enviar ahora"
 
