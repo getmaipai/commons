@@ -247,7 +247,7 @@ export type ThreadComponents = {
   /** Tool names that never fold into a tool group; they render outside every group. */
   ungroupedTools?: readonly string[] | undefined;
   /** The label a tool group's trigger shows in its place of "N tool call(s)". Unset keeps the default text. */
-  toolGroupLabel?: ((group: ThreadGroupPart) => string | undefined) | undefined;
+  toolGroupLabel?: ((group: ThreadGroupPart, parts: readonly { type: string; toolName?: string }[]) => string | undefined) | undefined;
   /** assistant-ui viewport behavior. Defaults preserve the kit's top anchor. */
   viewport?: ThreadViewportOptions | undefined;
   AssistantMessage?: ComponentType | undefined;
@@ -1284,6 +1284,7 @@ const MessageError: FC = () => {
 };
 
 const AssistantMessage: FC = () => {
+  const messageParts = useAuiState((s) => s.message.parts) as readonly { type: string; toolName?: string }[];
   const {
     markdown,
     ToolFallback: ToolFallbackComponent = ToolFallback,
@@ -1377,7 +1378,7 @@ const AssistantMessage: FC = () => {
                     <ToolGroupTrigger
                       count={part.indices.length}
                       active={part.status.type === "running"}
-                      label={toolGroupLabel?.(part)}
+                      label={toolGroupLabel?.(part, part.indices.map((i) => messageParts[i]).filter((p): p is { type: string; toolName?: string } => p !== undefined))}
                     />
                     <ToolGroupContent>{children}</ToolGroupContent>
                   </ToolGroupRoot>
