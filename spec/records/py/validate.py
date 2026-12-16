@@ -15,6 +15,7 @@ from gen.py.grant_schema import Grant
 from gen.py.list_schema import List
 from gen.py.memory_record_schema import MemoryRecord
 from gen.py.open_question_schema import OpenQuestion
+from gen.py.place_view_schema import PlaceView
 from gen.py.relationship_schema import Relationship
 from gen.py.reply_constraint_schema import ReplyConstraint
 from gen.py.turn_signal_schema import TurnSignal
@@ -453,6 +454,21 @@ def validate_reply_constraint(constraint: ReplyConstraint) -> Problems:
         )
 
     return problems
+
+
+def validate_place_view(view: PlaceView) -> Problems:
+    """PLACE-02: dim is the vector's length and embedding_b64 is base64 of
+    little-endian float32 numbers, so the decoded bytes must be dim * 4.
+    A schema cannot read another field's length."""
+    text = view.embedding_b64
+    size = len(text) * 3 // 4 - (
+        2 if text.endswith("==") else 1 if text.endswith("=") else 0
+    )
+    if size != view.dim * 4:
+        return [
+            f"embedding_b64 holds {size} bytes but dim says {view.dim} ({view.dim * 4} bytes) - they must agree"
+        ]
+    return []
 
 
 def validate_biometric_print(print_: BiometricPrint) -> Problems:

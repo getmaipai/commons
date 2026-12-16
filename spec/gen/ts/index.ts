@@ -71,6 +71,8 @@ export * from "./offline-manifest.js";
 export * from "./open-question.js";
 export * from "./page-context.js";
 export * from "./person.js";
+export * from "./place-landmark.js";
+export * from "./place-view.js";
 export * from "./presence-state.js";
 export * from "./problem-report.js";
 export * from "./project.js";

@@ -1,0 +1,38 @@
+{
+  "id": "plm-printer1",
+  "place_id": "ent-playrm1",
+  "thing_id": null,
+  "class": "object",
+  "label": "3D printer",
+  "brand": "Bambu Lab",
+  "model": null,
+  "color": "black",
+  "text": null,
+  "bearing_deg": 30.0,
+  "stability": 0.5,
+  "distinctiveness": 0.9,
+  "times_seen": 2,
+  "times_missed": 0,
+  "first_seen_at": "2026-12-15T21:00:00Z",
+  "last_seen_at": "2026-12-15T21:00:00Z",
+  "fingerprint": null,
+  "guesses": [
+    {
+      "statement": "likely a Bambu Lab P1S",
+      "confidence": 0.6,
+      "basis": [
+        "read_text",
+        "shape",
+        "lookup"
+      ],
+      "audience": "household",
+      "source_urls": [
+        "https://bambulab.com/en/p1"
+      ]
+    }
+  ],
+  "source": "survey",
+  "created_at": "2026-12-15T21:00:00Z",
+  "updated_at": "2026-12-15T21:00:00Z",
+  "hlc": "1797380000000:1:hubaaa"
+}

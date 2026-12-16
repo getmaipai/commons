@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/place-view.schema.json",
+  "title": "PlaceView",
+  "description": "One fingerprint of one view of a place, from a robot survey (docs/design/place-memory-2026-12-15.md in home). The vector stands for what the camera saw at one head angle; the picture itself is never kept (Robot vision R1, Place memory P1). Hub-local: it is deleted outright when a place or all places are forgotten, so it has no tombstone.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "place_id",
+    "yaw_deg",
+    "pitch_deg",
+    "light",
+    "model_id",
+    "model_sha256",
+    "dim",
+    "embedding_b64",
+    "source",
+    "created_at",
+    "updated_at",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^pview-[a-z0-9]{6,}$",
+      "description": "Stable id, never reused."
+    },
+    "place_id": {
+      "type": "string",
+      "pattern": "^ent-[a-z0-9]{6,}$",
+      "description": "The place: an Entity with kind `place` and place_kind `area`."
+    },
+    "yaw_deg": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180,
+      "description": "Where the head pointed, relative to the body when the survey started."
+    },
+    "pitch_deg": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "light": {
+      "type": "string",
+      "enum": [
+        "dark",
+        "dim",
+        "bright"
+      ]
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The fingerprint model that made this vector, e.g. 'image-tool-dinov2-base'."
+    },
+    "model_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "The exact model file's checksum. A different file is a different vector space, so vectors are only compared when this matches."
+    },
+    "dim": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The vector's length, checked against embedding_b64 by validatePlaceView (a schema cannot read another field's length)."
+    },
+    "embedding_b64": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+      "minLength": 4,
+      "description": "The vector as base64 of little-endian float32 numbers, the form the Stack's place route returns. Never a picture or a crop."
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "survey",
+        "person",
+        "lookup"
+      ],
+      "description": "Where this came from: a robot survey, a person's word, or a lookup Home made. Provenance, not access control."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$",
+      "description": "Hybrid logical clock: wall_ms:counter:node (7.3)."
+    }
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/place-landmark.schema.json",
+  "title": "PlaceLandmark",
+  "description": "One thing in a place that helps the robot know where it is, and what it has learned about that thing (docs/design/place-memory-2026-12-15.md in home). People and the household's pets are never landmarks. Text is kept only when it is printed on the thing itself (a brand, a model, a sign), never text from a screen, paper or mail. Hub-local: deleted outright when forgotten, so it has no tombstone.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "place_id",
+    "class",
+    "label",
+    "bearing_deg",
+    "stability",
+    "distinctiveness",
+    "times_seen",
+    "times_missed",
+    "first_seen_at",
+    "last_seen_at",
+    "guesses",
+    "source",
+    "created_at",
+    "updated_at",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^plm-[a-z0-9]{6,}$",
+      "description": "Stable id, never reused."
+    },
+    "place_id": {
+      "type": "string",
+      "pattern": "^ent-[a-z0-9]{6,}$"
+    },
+    "thing_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^ent-[a-z0-9]{6,}$",
+      "default": null,
+      "description": "An Entity of kind `thing`, once this landmark has a name or facts a person gave. Null until then."
+    },
+    "class": {
+      "type": "string",
+      "enum": [
+        "object",
+        "text",
+        "screen",
+        "framed_picture",
+        "mirror",
+        "window",
+        "pet"
+      ],
+      "description": "A closed set. A screen is recorded so it is never read or counted as a landmark; a framed picture is a picture, never a person in the room."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "What it is, in plain words ('3D printer', 'hutch')."
+    },
+    "brand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 80,
+      "default": null
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120,
+      "default": null
+    },
+    "color": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 40,
+      "default": null
+    },
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200,
+      "default": null,
+      "description": "Words printed on the thing itself. Never text from a screen, paper, mail or a label that could name a person."
+    },
+    "bearing_deg": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180,
+      "description": "Where it was, as a head angle from the survey start."
+    },
+    "stability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "How often it is there when its bearing is in view. Rises when seen again, falls when missed."
+    },
+    "distinctiveness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "How few other places have a thing like it. A hutch is high, a couch is low."
+    },
+    "times_seen": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "times_missed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "first_seen_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_seen_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fingerprint": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "default": null,
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "model_sha256",
+        "dim",
+        "embedding_b64"
+      ],
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The fingerprint model that made this vector, e.g. 'image-tool-dinov2-base'."
+        },
+        "model_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "The exact model file's checksum. A different file is a different vector space, so vectors are only compared when this matches."
+        },
+        "dim": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The vector's length, checked against embedding_b64 by validatePlaceView (a schema cannot read another field's length)."
+        },
+        "embedding_b64": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "minLength": 4,
+          "description": "The vector as base64 of little-endian float32 numbers, the form the Stack's place route returns. Never a picture or a crop."
+        }
+      },
+      "description": "A fingerprint of this one thing, so 'this hutch' can be told from 'a hutch'. Same rules as PlaceView."
+    },
+    "guesses": {
+      "type": "array",
+      "default": [],
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "statement",
+          "confidence",
+          "basis",
+          "audience"
+        ],
+        "properties": {
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Worded as a guess ('likely a Bambu P1S')."
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "basis": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "read_text",
+                "shape",
+                "lookup",
+                "person",
+                "repeat_sighting"
+              ]
+            },
+            "minItems": 1,
+            "description": "What the guess rests on."
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "household",
+              "admin"
+            ],
+            "description": "Who may hear it. A guest never hears a guess; a child's turn never gets a guess about a person."
+          },
+          "source_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "default": [],
+            "maxItems": 5
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "survey",
+        "person",
+        "lookup"
+      ],
+      "description": "Where this came from: a robot survey, a person's word, or a lookup Home made. Provenance, not access control."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$",
+      "description": "Hybrid logical clock: wall_ms:counter:node (7.3)."
+    }
+  }
+}

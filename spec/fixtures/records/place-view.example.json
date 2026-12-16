@@ -1,0 +1,15 @@
+{
+  "id": "pview-a1b2c3",
+  "place_id": "ent-office1",
+  "yaw_deg": -45.0,
+  "pitch_deg": 0.0,
+  "light": "bright",
+  "model_id": "image-tool-dinov2-base",
+  "model_sha256": "320d1012a6fc65b101fc85ca30ee7a47b2e4f6a2e8bd78fb9d7036def0e30cb0",
+  "dim": 4,
+  "embedding_b64": "AAAAPwAAAD8AAAA/AAAAPw==",
+  "source": "survey",
+  "created_at": "2026-12-15T21:00:00Z",
+  "updated_at": "2026-12-15T21:00:00Z",
+  "hlc": "1797380000000:0:hubaaa"
+}

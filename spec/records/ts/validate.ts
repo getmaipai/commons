@@ -30,6 +30,7 @@ import type { ReplyConstraint } from "../../gen/ts/reply-constraint.js";
 import type { SubjectRef } from "../../gen/ts/subject-ref.js";
 import type { Artifact } from "../../gen/ts/artifact.js";
 import type { BiometricPrint } from "../../gen/ts/biometric-print.js";
+import type { PlaceView } from "../../gen/ts/place-view.js";
 import type { NewsInterest } from "../../gen/ts/news-interest.js";
 import type { NewsSearchRecent } from "../../gen/ts/news-search-recent.js";
 import type { FirmwareFlashManifest } from "../../gen/ts/firmware-flash-manifest.js";
@@ -509,6 +510,18 @@ export function validateBiometricPrint(print: BiometricPrint): Problems {
   const problems: Problems = [];
   if (print.embedding.length !== print.dim) {
     problems.push(`embedding has ${print.embedding.length} values but dim says ${print.dim} - they must agree`);
+  }
+  return problems;
+}
+
+/** PLACE-02: dim is the vector's length and embedding_b64 is base64 of little-endian float32 numbers, so the decoded bytes must be
+ * dim * 4. A schema cannot read another field's length, so this is the one cross-check. */
+export function validatePlaceView(view: PlaceView): Problems {
+  const problems: Problems = [];
+  const text = view.embedding_b64;
+  const bytes = Math.floor((text.length * 3) / 4) - (text.endsWith("==") ? 2 : text.endsWith("=") ? 1 : 0);
+  if (bytes !== view.dim * 4) {
+    problems.push(`embedding_b64 holds ${bytes} bytes but dim says ${view.dim} (${view.dim * 4} bytes) - they must agree`);
   }
   return problems;
 }
