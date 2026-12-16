@@ -76,3 +76,4 @@ Tailwind's `shadow-xs` to `shadow-2xl` now read the elevation tokens too, so a o
 
 `media_stage` needs a bar variant because overlay pills obscure picture content and cannot provide a separate control row. Existing overlay placement remains the default; `bar` reserves the 40 px row below the picture.
 
+| `TerminalView` element with a `TerminalLink` prop (xterm) | W3-F, 2026-12-16 | Code needs a live shell a person types into; `TerminalBlock` only shows finished command output. Presentational only, colors from the surface's tokens; no new variant on an existing element. |
