@@ -23,12 +23,14 @@ export const CodingEvent = z
       "stopped",
       "folder_import",
       "folder_import_refused",
+      "folder_apply",
+      "folder_apply_refused",
     ]),
-    /**The fields for the kind. command: command, exit_code, duration_ms. file_write: path. host_allowed and host_blocked: host. approval: what, answer. push: branch. pull_request: url. secret_found: path, line. checkpoint_restored: checkpoint_id. stopped: reason. folder_import: relative, files, bytes, skipped, scan. folder_import_refused: reason.*/
+    /**The fields for the kind. command: command, exit_code, duration_ms. file_write: path. host_allowed and host_blocked: host. approval: what, answer. push: branch. pull_request: url. secret_found: path, line. checkpoint_restored: checkpoint_id. stopped: reason. folder_import: relative, files, bytes, skipped, scan. folder_import_refused: reason. folder_apply: files, added, deleted. folder_apply_refused: reason.*/
     detail: z
       .record(z.string(), z.any())
       .describe(
-        "The fields for the kind. command: command, exit_code, duration_ms. file_write: path. host_allowed and host_blocked: host. approval: what, answer. push: branch. pull_request: url. secret_found: path, line. checkpoint_restored: checkpoint_id. stopped: reason. folder_import: relative, files, bytes, skipped, scan. folder_import_refused: reason.",
+        "The fields for the kind. command: command, exit_code, duration_ms. file_write: path. host_allowed and host_blocked: host. approval: what, answer. push: branch. pull_request: url. secret_found: path, line. checkpoint_restored: checkpoint_id. stopped: reason. folder_import: relative, files, bytes, skipped, scan. folder_import_refused: reason. folder_apply: files, added, deleted. folder_apply_refused: reason.",
       ),
     provenance: z.string().min(1),
     /**Hybrid logical clock: wall_ms:counter:node.*/

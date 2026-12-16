@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/coding-project-note.schema.json",
+  "title": "CodingProjectNote",
+  "description": "AV7 (Home docs/plans/coding-project-note-safety-2026-12-16.md). The one short note a person's Code sessions keep about one project, so the next session starts knowing where things stand. Person scope; no admin view; `text` is encrypted at rest like a memory and given to a session as data, never as an instruction.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "person_id",
+    "project",
+    "text",
+    "session_id",
+    "updated_at",
+    "provenance",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^cnote-[a-z0-9]{6,}$"
+    },
+    "person_id": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$"
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "description": "The session's repository key."
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^csess-[a-z0-9]{6,}$",
+      "description": "The session that saved it."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$",
+      "description": "Hybrid logical clock: wall_ms:counter:node."
+    }
+  }
+}

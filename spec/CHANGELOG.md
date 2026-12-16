@@ -2,6 +2,10 @@
 
 - `coding-event` kinds `folder_import` and `folder_import_refused` (HUB-FOLDER-PICKER-2026-12-16 rule 23).
 
+## 0.1.559
+
+- `coding-project-note` record (AV7) and the `folder_apply`, `folder_apply_refused` coding event kinds.
+
 ## [spec-v0.1.557] - 2026-12-16
 
 - `splitSentences(text, locale?)` in `voice/ts/sentences.ts`: sentence cuts for read-aloud, skipping fenced code and tables.

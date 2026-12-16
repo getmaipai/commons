@@ -1,0 +1,10 @@
+{
+  "id": "cnote-abc123",
+  "person_id": "person-abc123",
+  "project": "projects/thermostat",
+  "text": "The schedule test fails at midnight; the fix is in schedule.ts.",
+  "session_id": "csess-abc123",
+  "updated_at": "2026-12-16T09:00:00Z",
+  "provenance": "home",
+  "hlc": "1:0:abcdef"
+}

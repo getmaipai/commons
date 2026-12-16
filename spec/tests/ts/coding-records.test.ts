@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { CodingSession } from "../../gen/ts/coding-session.js";
 import { CodingEnvironment } from "../../gen/ts/coding-environment.js";
 import { CodingEvent } from "../../gen/ts/coding-event.js";
+import { CodingProjectNote } from "../../gen/ts/coding-project-note.js";
 import { GitConnection } from "../../gen/ts/git-connection.js";
 
 const root = join(import.meta.dir, "../..");
@@ -21,6 +22,7 @@ const cases = [
   ["coding-environment", CodingEnvironment, ["coding-environment", "coding-environment.household"], ["coding-environment.invalid-secret.invalid"]],
   ["coding-event", CodingEvent, ["coding-event", "coding-event.secret-found"], ["coding-event.invalid-kind.invalid"]],
   ["git-connection", GitConnection, ["git-connection"], ["git-connection.invalid-token.invalid"]],
+  ["coding-project-note", CodingProjectNote, ["coding-project-note"], ["coding-project-note.invalid-too-long.invalid"]],
 ] as const;
 
 describe("coding records", () => {
@@ -59,5 +61,5 @@ describe("coding records", () => {
 
 test("a folder import and its refusal are audit kinds (HUB-FOLDER-PICKER-2026-12-16 rule 23)", () => {
   const base = { id: "cevt-abc123", session_id: "csess-abc123", at: "2026-12-16T00:00:00Z", detail: {}, provenance: "hub", hlc: "1:0:aaaaaa" };
-  for (const kind of ["folder_import", "folder_import_refused"]) expect(CodingEvent.safeParse({ ...base, kind }).success).toBe(true);
+  for (const kind of ["folder_import", "folder_import_refused", "folder_apply", "folder_apply_refused"]) expect(CodingEvent.safeParse({ ...base, kind }).success).toBe(true);
 });
