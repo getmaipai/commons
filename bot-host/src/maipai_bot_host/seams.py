@@ -33,6 +33,13 @@ expression_hooks: dict[str, Any] = {}  # profile id -> expression.hooks.Expressi
 dashboard_hooks: Any = None  # a dashboard.hooks.DashboardHooks: the bot's routes, links, extras and body factory for the dashboard server
 selftest_checks_source: Callable[[], Iterable[Any]] | None = None  # () -> the bot's list of selftest.core.Check; None means no checks
 health_pair_wording: bool = False  # True: an empty robot list says "paired" and names `<command> pair`; False: "connected"
+robot_health: Callable[[], tuple[Any, Any]] | None = None  # () -> (checks, events) for the shared health document; None means nothing extra
+
+
+def set_robot_health(fn: Callable[[], tuple[Any, Any]] | None) -> None:
+    """The bot's robot health reader: a function returning ``(checks, events)`` for the shared health document. Read at build time."""
+    global robot_health
+    robot_health = fn
 
 
 def set_left_top(fn: Callable[[], str] | None) -> None:

@@ -53,24 +53,43 @@ def build_health(
                 **({"away_message": _away(names.get(device_id) or device_id, away.get(device_id), now)} if away is not None else {}),
             }
         )
+    checks: list[dict[str, Any]] = []
+    events: list[dict[str, Any]] = []
+    if seams.robot_health is not None:
+        try:
+            checks, events = seams.robot_health()
+        except Exception:
+            checks = [
+                {
+                    "name": "Robot",
+                    "state": "failed",
+                    "message": "Could not read the robot's health.",
+                    "advice": "Check that the robot is on and can be reached.",
+                }
+            ]
     failed = [p for p in bad if p["state"] == "failed"]
-    if failed:
-        summary = "Something needs you: " + "; ".join(p["message"] for p in failed[:3])
+    fail_messages = [p["message"] for p in failed] + [c["message"] for c in checks if c["state"] == "failed"]
+    soft_messages = [p["message"] for p in bad if p["state"] == "restarting"] + [c["message"] for c in checks if c["state"] == "warn"]
+    if fail_messages:
+        summary = "Something needs you: " + "; ".join(fail_messages[:3])
         state = "failed"
-    elif bad:
+    elif soft_messages:
         summary = (
             "Working, with "
-            + str(len(bad))
-            + " part"
-            + ("s" if len(bad) != 1 else "")
-            + " restarting: "
-            + "; ".join(p["message"] for p in bad[:3])
+            + str(len(soft_messages))
+            + " thing"
+            + ("s" if len(soft_messages) != 1 else "")
+            + " to watch: "
+            + "; ".join(soft_messages[:3])
         )
         state = "degraded"
+    elif not parts and not checks:
+        summary = "The host is running, but nothing on the robot is being checked."
+        state = "ok"
     else:
         summary = "Everything is running."
         state = "ok"
-    advice = [p["advice"] for p in bad if p["advice"]][:3]
+    advice = [p["advice"] for p in bad if p["advice"]][:3] + [c["advice"] for c in checks if c.get("advice")]
     notes_store = sys.modules.get("maipai_packages.memory_notes.store")  # only when the notes package is switched on
     if notes_store is not None:
         advice += notes_store.recent_lockout_notices(now=now)[-3:]
@@ -83,6 +102,8 @@ def build_health(
         "uptime_s": max(0, int(now - started)),
         "parts": [p for p in parts if not p["unit"]],
         "units": units,
+        "checks": checks,
+        "events": events,
         "advice": advice,
     }
 
@@ -127,6 +148,13 @@ def render_text(doc: dict[str, Any]) -> str:
             if seams.health_pair_wording
             else "  No robot is connected yet. Check that it is on, or open the settings page."
         )
+    if doc.get("checks") or doc.get("events"):
+        lines += ["", "Checks:"]
+        lines += [
+            f'  [{c["state"]}] {c["message"]}' + (f" {c['advice']}" if c.get("advice") else "") for c in doc.get("checks", [])
+        ] or ["  (none)"]
+        lines += ["", "Recent errors and warnings:"]
+        lines += [f'  {e["source"]}: {e["text"]}' for e in doc.get("events", [])] or ["  None found in the logs."]
     if doc["advice"]:
         lines += ["", "What to do:"] + [f"  {a}" for a in doc["advice"]]
     return "\n".join(lines)
@@ -154,6 +182,13 @@ def render_page(doc: dict[str, Any]) -> bytes:
         or f"<li>No robot is {'paired' if seams.health_pair_wording else 'connected'} yet.</li>"
     )
     advice = "".join(li(a) for a in doc["advice"])
+    robot_sections = ""
+    if doc.get("checks") or doc.get("events"):
+        check_items = "".join(li(f'{c["message"]} {c.get("advice", "")}'.strip(), c["state"]) for c in doc.get("checks", [])) or (
+            "<li>No checks are run yet.</li>"
+        )
+        event_items = "".join(li(f'{e["source"]}: {e["text"]}') for e in doc.get("events", [])) or "<li>None found in the logs.</li>"
+        robot_sections = f'<h2>Checks</h2><ul>{check_items}</ul><h2>Recent errors and warnings</h2><ul>{event_items}</ul>'
     keep = ""
     if (doc.get("service") or {}).get("can_install"):
         keep = (
@@ -168,9 +203,9 @@ def render_page(doc: dict[str, Any]) -> bytes:
         )
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Health</title>
 <style>:root{{--bg:#fff;--fg:#17202a;--good:#1e7a46;--bad:#b3261e;--warn:#9a6700}}@media (prefers-color-scheme:dark){{:root{{--bg:#101418;--fg:#eaeef2;--good:#5fd08b;--bad:#ff8a80;--warn:#f0c36a}}}}
-body{{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 system-ui,sans-serif}}main{{max-width:44rem;margin:0 auto;padding:1rem 16px 3rem}}li.ok{{color:var(--good)}}li.failed{{color:var(--bad)}}li.restarting{{color:var(--warn)}}</style>
+body{{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 system-ui,sans-serif}}main{{max-width:44rem;margin:0 auto;padding:1rem 16px 3rem}}li.ok{{color:var(--good)}}li.failed{{color:var(--bad)}}li.restarting{{color:var(--warn)}}li.warn{{color:var(--warn)}}</style>
 {"" if keep else '<meta http-equiv="refresh" content="10">'}</head><body><main><h1>Health</h1><p role="status"><b>{html.escape(doc["summary"])}</b></p>
-<h2>Parts</h2><ul>{parts}</ul><h2>Robots</h2><ul>{units}</ul>{("<h2>What to do</h2><ul>" + advice + "</ul>") if advice else ""}{keep}</main></body></html>"""
+<h2>Parts</h2><ul>{parts}</ul><h2>Robots</h2><ul>{units}</ul>{robot_sections}{("<h2>What to do</h2><ul>" + advice + "</ul>") if advice else ""}{keep}</main></body></html>"""
     from maipai_bot_host.dashboard_shell import apply
 
     return apply(page, "health").encode("utf-8")
