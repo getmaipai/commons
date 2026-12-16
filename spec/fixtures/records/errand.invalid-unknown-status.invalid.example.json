@@ -1,0 +1,30 @@
+{
+  "id": "errand-abc123",
+  "person_id": "person-abc123",
+  "goal": "Find three robot vacuums under 300 and ask me which one.",
+  "status": "buying",
+  "step": "ask",
+  "choices": [
+    {
+      "title": "Vacuum A",
+      "detail": "Cheapest of the three.",
+      "url": "https://example.com/a"
+    }
+  ],
+  "question": "Which one should I open?",
+  "link": null,
+  "error": null,
+  "budget": {
+    "steps_max": 4,
+    "model_calls_max": 3,
+    "deadline": "2026-12-23T09:00:00Z"
+  },
+  "used": {
+    "steps": 2,
+    "model_calls": 1
+  },
+  "created_at": "2026-12-16T09:00:00Z",
+  "updated_at": "2026-12-16T09:02:00Z",
+  "provenance": "home",
+  "hlc": "1:0:abcdef"
+}

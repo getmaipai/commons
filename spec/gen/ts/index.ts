@@ -26,6 +26,7 @@ export * from "./data-location.js";
 export * from "./device-command.js";
 export * from "./device.js";
 export * from "./entity.js";
+export * from "./errand.js";
 export * from "./feed-list-package.js";
 export * from "./feed-lists.js";
 export * from "./feed.js";

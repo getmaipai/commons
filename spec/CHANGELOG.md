@@ -1,3 +1,7 @@
+## [spec-v0.1.564] - 2026-12-16
+
+- `errand` record (ERRAND-01): a goal worked on in steps that stops to ask; it never buys.
+
 ## [spec-v0.1.563] - 2026-12-16
 
 - `settings/keys.json`: the two 0.1.562 switches in the generator's field order.
