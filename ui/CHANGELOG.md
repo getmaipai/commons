@@ -1,3 +1,7 @@
+## [ui-v0.5.952] - 2026-12-16
+
+- Kit batch 2, all additive: `QuestionFlow` and `OptionList` take `numbered` (keys 1 to 9), `suggested` options drawn "[name] suggests" and `askedBy`; `QuestionFlow` takes `collapsed`; `ApprovalCard` takes `detail`, `scopes`, `onDecide` and `numbered`; `MessageQueue` takes `onSendNow`.
+
 ## [ui-v0.5.951] - 2026-12-16
 
 - Version bump only, replacing `ui-v0.5.950`, which was tagged without one (its package.json still said 0.5.949, so pin checks refused it). Carries kit batch 1: `toolGroupLabel(group, parts)`, named tools kept outside the group, composer mode help and footer facts, and `ChangedFiles`.
