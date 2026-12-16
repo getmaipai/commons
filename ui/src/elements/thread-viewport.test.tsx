@@ -250,3 +250,17 @@ describe("messagesForSearch", () => {
     ]);
   });
 });
+
+describe("Thread viewport footerSpace", () => {
+  test("measured (default) reserves the footer's height under the last message; none reserves nothing", () => {
+    const first = render(<Harness />);
+    const group = first.container.querySelector('[data-slot="aui_message-group"]') as HTMLElement;
+    expect(group.getAttribute("data-footer-space")).toBe("measured");
+    expect(group.style.paddingBottom).toContain("--thread-footer-scroll-space");
+    cleanup();
+    const second = render(<Harness components={{ viewport: { turnAnchor: "bottom", footerSpace: "none" } }} />);
+    const bare = second.container.querySelector('[data-slot="aui_message-group"]') as HTMLElement;
+    expect(bare.getAttribute("data-footer-space")).toBe("none");
+    expect(bare.style.paddingBottom).toBe("");
+  });
+});

@@ -107,7 +107,11 @@ export type ThreadViewportOptions = Pick<
   | "scrollToBottomOnRunStart"
   | "scrollToBottomOnInitialize"
   | "scrollToBottomOnThreadSwitch"
->;
+> & {
+  /** "measured" (default) reserves the composer footer's height under the last message. "none" reserves nothing extra: for a
+   *  bottom-anchored thread with a tall footer (cards pinned above the composer), where the reserve shows as a blank band. */
+  footerSpace?: "measured" | "none" | undefined;
+};
 
 /**
  * Optional component overrides for the thread. `AssistantMessage` and
@@ -526,6 +530,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
   tourId,
 }) => {
   const { Welcome = ThreadWelcome, WelcomeContent, viewport = {}, ThreadViewportExtra, ComposerQueue, composerDensity, composerVariant, engineDown, BelowComposer, BelowComposerContent, emptyLayout, find, earlier } = useContext(ThreadComponentsContext);
+  const { footerSpace = "measured", ...viewportProps } = viewport;
   const [viewportElement, setViewportElement] = useState<HTMLElement | null>(null);
   const [footerElement, setFooterElement] = useState<HTMLElement | null>(null);
   const [messageGroup, setMessageGroup] = useState<HTMLDivElement | null>(null);
@@ -572,7 +577,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
       }}
     >
       <ThreadPrimitive.Viewport
-        {...viewport}
+        {...viewportProps}
         ref={setViewportElement}
         turnAnchor={viewport.turnAnchor ?? "top"}
         data-slot="aui_thread-viewport"
@@ -598,7 +603,8 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
           data-slot="aui_message-group"
           ref={setMessageGroup}
           className="mb-14 flex flex-col gap-y-6 empty:hidden"
-          style={{ paddingBottom: "var(--thread-footer-scroll-space, 0px)" }}
+          data-footer-space={footerSpace}
+          style={footerSpace === "none" ? undefined : { paddingBottom: "var(--thread-footer-scroll-space, 0px)" }}
         >
             <ThreadPrimitive.Messages>
               {() => <ThreadMessage />}

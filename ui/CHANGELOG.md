@@ -1,3 +1,7 @@
+## [ui-v0.5.963] - 2026-12-16
+
+- Additive: `components.viewport.footerSpace: "none"` drops the reserve of the footer's height under the last message, for a bottom-anchored thread whose tall footer (cards pinned above the composer) otherwise showed a blank band above the cards. Default `"measured"` is unchanged.
+
 ## [ui-v0.5.962] - 2026-12-16
 
 - `QuestionFlow` with one question no longer shows "1 of 1" or the progress bar. Additive: `layout="inline"` draws the compact ask for above a composer (the asker with a dot, a short title, the options side by side as numbered tiles), and `OptionList` takes `layout="row"` for those tiles.
