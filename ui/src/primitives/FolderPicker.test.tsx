@@ -121,10 +121,15 @@ describe("FolderPicker", () => {
 });
 
 describe("FolderPicker compact density", () => {
-  test("compact marks the section, uses small buttons and a scrolling list", () => {
+  test("compact marks the section and uses small buttons; a short list does not scroll", () => {
     const { container, getByRole } = setup({ density: "compact" });
     expect(container.querySelector("section")!.getAttribute("data-density")).toBe("compact");
     expect(getByRole("button", { name: "Choose this folder" }).getAttribute("data-size")).toBe("sm");
+    expect(container.querySelector("ul")!.className).not.toContain("overflow-y-auto");
+  });
+  test("compact scrolls a list longer than six rows", () => {
+    const rows = Array.from({ length: 8 }, (_, i) => ({ name: `f${i}`, path: `/data/maipai/f${i}`, writable: true }));
+    const { container } = setup({ density: "compact", listing: { ...listing, rows } });
     expect(container.querySelector("ul")!.className).toContain("overflow-y-auto");
   });
   test("without onCreate there is no New folder button", () => {

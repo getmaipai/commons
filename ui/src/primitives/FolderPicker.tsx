@@ -236,7 +236,8 @@ export function FolderPicker({
               aria-label={listing.path}
               className={cn(
                 "flex list-none flex-col divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] p-0",
-                compact && "max-h-56 overflow-y-auto",
+                // Only a long list scrolls, so a short one never shows a stray scrollbar from the rows' touch areas.
+                compact && listing.rows.length > 6 && "max-h-56 overflow-y-auto",
                 loading && "opacity-60",
               )}
             >

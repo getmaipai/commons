@@ -1,3 +1,7 @@
+## [ui-v0.5.957] - 2026-12-16
+
+- `FolderPicker` compact: only a list longer than six rows scrolls, so a short one shows no stray scrollbar.
+
 ## [ui-v0.5.956] - 2026-12-16
 
 - Additive: the Thread takes `ComposerFooterStart` (first in the footer row) and `composerModes.footerAlign: "center"`, which draws the footer as one centred quiet line joined by dots and puts the notice whole on its own line above it. `FolderPicker` takes `density="compact"` for a popover, and `onCreate` is optional (no New folder button without it).
