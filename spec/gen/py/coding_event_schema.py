@@ -30,10 +30,12 @@ class CodingEvent(BaseModel):
         'secret_found',
         'checkpoint_restored',
         'stopped',
+        'folder_import',
+        'folder_import_refused',
     ]
     detail: dict[str, Any] = Field(
         ...,
-        description='The fields for the kind. command: command, exit_code, duration_ms. file_write: path. host_allowed and host_blocked: host. approval: what, answer. push: branch. pull_request: url. secret_found: path, line. checkpoint_restored: checkpoint_id. stopped: reason.',
+        description='The fields for the kind. command: command, exit_code, duration_ms. file_write: path. host_allowed and host_blocked: host. approval: what, answer. push: branch. pull_request: url. secret_found: path, line. checkpoint_restored: checkpoint_id. stopped: reason. folder_import: relative, files, bytes, skipped, scan. folder_import_refused: reason.',
     )
     provenance: constr(min_length=1)
     hlc: constr(pattern=r'^[0-9]+:[0-9]+:[a-z0-9]{6,}$') = Field(

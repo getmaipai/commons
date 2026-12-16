@@ -56,3 +56,8 @@ describe("coding records", () => {
     for (const n of ["session_done", "needs_you", "workspace_expiring"]) expect(keys.some((k) => k.key === `notifications.coding.${n}.telegram`)).toBe(true);
   });
 });
+
+test("a folder import and its refusal are audit kinds (HUB-FOLDER-PICKER-2026-12-16 rule 23)", () => {
+  const base = { id: "cevt-abc123", session_id: "csess-abc123", at: "2026-12-16T00:00:00Z", detail: {}, provenance: "hub", hlc: "1:0:aaaaaa" };
+  for (const kind of ["folder_import", "folder_import_refused"]) expect(CodingEvent.safeParse({ ...base, kind }).success).toBe(true);
+});
