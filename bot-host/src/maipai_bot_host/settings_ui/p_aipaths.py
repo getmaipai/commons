@@ -50,16 +50,19 @@ const AIP={sel:null,st:null,size:null};
 /* a switch under MaiPai Mini AI posts to its own address; aiPaths has its own save() for the AI choice, so these switches must not use that name */
 const aipFlip=async(path,body)=>{const r=await api(path,body);if(!r.ok)toast((r.d&&r.d.error)||T('net_error'),'bad');return r};
 const AIP_PATHS=()=>[['setup',T('MaiPai Mini AI'),T('Managed for you on this computer. Choose a bundle and we set it up.')],['home',T('MaiPai Home AI'),T('A Home hub on your network does the thinking.')],['own',T('Your own model'),T('A model server you run, such as Ollama or LM Studio.')],...(STOCK?[['stock',STOCKNAME(),T(STOCK.description)]]:[])];
+let BRAIN_NOW=null; /* the bot's own answer to "what do I run now" (see aiPaths); null keeps the host's own rule */
 const AIP_BUSY=['downloading','unpacking','testing'];
 function aipField(label,name,val,ph,on,mode){const id=uid();return h('div',{class:'aipf'},h('label',{for:id},label),h('input',{type:'text',id,name,value:val||'',placeholder:ph||'',inputmode:mode||'url',autocomplete:'off',spellcheck:'false',autocapitalize:'off',oninput:e=>on(e.target.value)}))}
 async function aiPaths(v){const f=FRONT.ai;add(v,...lt(T(f.title),f.help?T(f.help):''));
  const st=AIP.st=AIP.st||{},B=await brainRead(st);
  if(!B.can){add(v,h('p',{class:'empty2'},BRW_NONE()));return}
- const act=()=>B.was==='stock'?'stock':({home:'home',own:'own',local:'setup'})[B.mode]||null;
+ /* a bot that knows what it really runs sets BRAIN_NOW=async()=>({path:'setup'|'home'|'own'|'stock'|'',label}); its path is the one marked "In use now" (empty: none), its label is shown above the page */
+ const NOW=typeof BRAIN_NOW==='function'?await BRAIN_NOW():null;
+ const act=()=>NOW?(NOW.path||null):B.was==='stock'?'stock':({home:'home',own:'own',local:'setup'})[B.mode]||null;
  if(!AIP.sel)AIP.sel=act()||'setup';
  if(AIP.starting||AIP_BUSY.includes(((B.local||{}).install||{}).state))AIP.sel='setup'; /* an install is running (also one somebody else started): the page opens on it */
  const left=h('div',{class:'aipl',role:'radiogroup','aria-label':T('Choose your AI')}),right=h('div',{class:'aipr','aria-live':'polite'});
- const wrap=h('div',{class:'aip'},left,right);add(v,wrap);
+ const wrap=h('div',{class:'aip'},left,right);if(NOW&&NOW.label)add(v,h('p',{class:'aipnow',role:'status'},NOW.label));add(v,wrap);
  let live=0;
  const localOk=()=>brwLocalOk(B);
  const insNow=()=>(B.local&&B.local.install)||{};

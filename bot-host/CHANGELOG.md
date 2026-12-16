@@ -1,3 +1,7 @@
+## bot-host-v0.32.3: the AI page can show the brain a bot really runs (2026-12-16)
+
+A bot sets `BRAIN_NOW=async()=>({path, label})` in its settings script. The AI page then marks `path` (`setup`, `home`, `own` or `stock`) "In use now", or no path when it is empty, and shows `label` (for example "Now running: MaiPai Spark") above the list. Without it nothing changes. Additive; StackChan needs no change.
+
 ## bot-host-v0.32.2: one left column in every dashboard language (2026-12-15)
 
 In a dashboard language other than English the settings page drew its left column, search field and phone bar twice (the language pack redraws the chrome, then the first draw ran again). `shell()` now removes an earlier chrome first. A test checks it.
