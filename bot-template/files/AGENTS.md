@@ -4,6 +4,7 @@ Host program (`host/`) for the @@BOT_NAME@@ robot, package `@@PACKAGE@@`, comman
 Org standards (writing style, privacy, PII) apply; see `getmaipai/.github`. This file comes from the bot template (commons `bot-template/`): the rules above `## This robot` are synced, so change them in commons, not here.
 
 ## Hard rules
+- The MaiPai software that runs on the robot so MaiPai can control it is the **MaiPai Agent**, on every bot. Use that name in every page, screen and message. It is not a brain and not a separate product.
 - No dependency on any other MaiPai repo except the pinned `maipai-bot-host` package: no submodule, no runtime call, no import. Never import Home. `scripts/boundary-check.sh` enforces it.
 - Shared host code (server page, brain setup, settings, pairing, updates) lives in commons `bot-host` and arrives only through the pin. Fix it there once; never copy it here.
 - Vendored snapshots from commons `spec` are definitions and fixtures, never host code, and carry a drift check.
