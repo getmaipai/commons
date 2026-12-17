@@ -1,3 +1,7 @@
+## bot-host-v0.34.0: one motion governor for every bot (2026-12-16)
+
+New `motion_governor` module (standard library only). A bot sets one maximum speed and acceleration that every actuator gets by itself (arms, legs, hands, mouth, head, body, antennas, wheels, and any unlisted one), overrides single actuators lower or higher in one list, and sends every command through `MotionGovernor.step`. A temporary exception is a named `Profile` with when it applies and the longest it may last; it ends by itself. `Coupled` limits what several actuators do together, such as a head turned by six motors. `take_peaks` reports the top speed commanded, for proof on hardware. Additive; a bot that does not import it is unchanged.
+
 ## bot-host-v0.32.3: the AI page can show the brain a bot really runs (2026-12-16)
 
 A bot sets `BRAIN_NOW=async()=>({path, label})` in its settings script. The AI page then marks `path` (`setup`, `home`, `own` or `stock`) "In use now", or no path when it is empty, and shows `label` (for example "Now running: MaiPai Spark") above the list. Without it nothing changes. Additive; StackChan needs no change.
