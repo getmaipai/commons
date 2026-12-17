@@ -1,3 +1,7 @@
+## bot-host-v0.34.2: the keyword spotter loads again (2026-12-17)
+
+The committed keyword files used tokens the pinned model does not have, so the spotter failed to load at all (seen on a Reachy Mini). The three files are now rendered from the model's own `bpe.model`. No API change.
+
 ## bot-host-v0.34.1: a half-open hub link is noticed (2026-12-16)
 
 `CommandChannel` drops a socket that has said nothing for 45 s (three of the hub's 15 s heartbeats), so the offline ladder starts instead of the robot staying "connected" forever after a Wi-Fi stall. Additive.
