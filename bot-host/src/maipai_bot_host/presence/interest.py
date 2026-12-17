@@ -131,9 +131,7 @@ class InterestScorer:
             elapsed = max(0.0, now - mem.seen_at)
             # "not_for_people": watch holds people as long as they stay in frame.
             # "no": viewing keeps resting on the screen without drifting away from it.
-            held = (self.mode == "watch" and cand.kind in ("person", "pet")) or (
-                self.mode == "viewing" and cand.kind == "screen"
-            )
+            held = (self.mode == "watch" and cand.kind in ("person", "pet")) or (self.mode == "viewing" and cand.kind == "screen")
             if held:
                 score = mem.score
             else:

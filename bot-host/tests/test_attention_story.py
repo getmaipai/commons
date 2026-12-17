@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from maipai_bot_host.presence.interest import Candidate, InterestScorer, MODES
+from maipai_bot_host.presence.interest import MODES, Candidate, InterestScorer
 
 ROOT = Path(__file__).resolve().parents[2]
 
