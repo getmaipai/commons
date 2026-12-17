@@ -1,0 +1,10 @@
+{
+  "id": "source-hallway-ptz",
+  "kind": "ptz_camera",
+  "can": {
+    "see": true,
+    "hear": false,
+    "aim": "pan_tilt_zoom",
+    "over_time": true
+  }
+}

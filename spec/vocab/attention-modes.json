@@ -1,0 +1,40 @@
+{
+  "$comment": "PERCEPT-09: the five attention modes a companion can hold at once, defined once here so a manifest persona block, a robot's runtime and a written-chat surface all read the same words. looks_for names what the mode tracks; fades says how long the mode survives with nobody in front of it ('not_for_people' means it only holds while people are in frame); rests_on is where attention settles when nothing moves; default_for names the moment that turns the mode on.",
+  "modes": {
+    "company": {
+      "looks_for": ["people", "pets", "screens"],
+      "fades": "quickly",
+      "rests_on": "person",
+      "default_for": "robot"
+    },
+    "watch": {
+      "looks_for": ["large_movement", "zones", "people_arriving"],
+      "fades": "not_for_people",
+      "rests_on": "home_view",
+      "default_for": "ptz_camera"
+    },
+    "viewing": {
+      "looks_for": ["screen"],
+      "fades": "no",
+      "rests_on": "screen",
+      "default_for": "ask"
+    },
+    "find": {
+      "looks_for": ["named_thing"],
+      "fades": "not_used",
+      "rests_on": "home",
+      "default_for": "ask"
+    },
+    "quiet": {
+      "looks_for": ["sound_direction"],
+      "fades": "not_used",
+      "rests_on": "center",
+      "default_for": "quiet_hours"
+    }
+  },
+  "default_presence": {
+    "attention": { "mode": "company", "pace": "normal" },
+    "remarks": "rare",
+    "helps": "readily"
+  }
+}

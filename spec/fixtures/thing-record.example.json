@@ -1,0 +1,30 @@
+{
+  "id": "thing-k7f2qa",
+  "kind": "kettle",
+  "brand": "Halden",
+  "model": "HK-220",
+  "provenance": {
+    "source": "source-porch-still",
+    "at": "2026-11-27T18:40:02Z"
+  },
+  "facts": [
+    {
+      "text": "The kettle whistles twice before the switch cuts it.",
+      "learned_at": "2026-11-27T18:41:00Z"
+    },
+    {
+      "text": "Marlow keeps the descaling tablets in the drawer beside it.",
+      "learned_at": "2026-11-28T09:12:00Z"
+    }
+  ],
+  "fingerprint": {
+    "model_id": "siglip-so400m",
+    "model_sha256": "3ba9f2c7d1e84a05bb6c9d41f7e2085a3c6d19b0f4ae7328cd5106e9b8a2f741",
+    "dim": 4,
+    "embedding": [0.121, -0.447, 0.083, 0.612]
+  },
+  "created_at": "2026-11-27T18:40:02Z",
+  "updated_at": "2026-11-28T09:12:00Z",
+  "deleted_at": null,
+  "hlc": "1795881602000:0:node123"
+}

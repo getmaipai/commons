@@ -1,0 +1,10 @@
+{
+  "id": "source-sage-robot",
+  "kind": "robot",
+  "can": {
+    "see": true,
+    "hear": true,
+    "aim": "head_body",
+    "over_time": false
+  }
+}

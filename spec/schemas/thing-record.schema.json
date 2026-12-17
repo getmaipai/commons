@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/thing-record.schema.json",
+  "title": "ThingRecord",
+  "description": "PERCEPT-09: one physical thing the household knows about - an appliance, a tool, a bottle, a bike. A thing record is words and a vector: what it is called, who made it, what the household has learned about it, and the embedding that lets a camera or a voice match a live capture back to it. Rule I2: no picture, image, crop, person or person_id field lives here. The bytes stay with the media file and the faces stay with BiometricPrint; this record points at neither, so a thing can be recognised without dragging a face print or a photo along with it. `provenance` says where the record came from (which source, when), the same shape Transcript's provenance block uses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "provenance",
+    "created_at",
+    "updated_at",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^thing-[a-z0-9]{6,}$",
+      "description": "Stable id, never reused, even after deleted_at is set."
+    },
+    "kind": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "What sort of thing this is, in the household's own words: 'kettle', 'mountain bike', 'router'. A free label, not a closed enum - the household's vocabulary grows with its objects."
+    },
+    "brand": {
+      "type": ["string", "null"],
+      "maxLength": 120,
+      "default": null,
+      "description": "The maker's name as printed on the thing, when it is known. Null until someone reads it off a label."
+    },
+    "model": {
+      "type": ["string", "null"],
+      "maxLength": 120,
+      "default": null,
+      "description": "The model or article number, when it is known. Null until someone reads it off a label."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "at"
+      ],
+      "description": "Where this record came from: the source that produced it and when. The same two-field shape Transcript's provenance block uses.",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Free text naming the origin, e.g. a PerceptionSource id, a chat upload, or an admin's manual entry."
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the record was created from that source."
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "default": [],
+      "description": "What the household has learned about this thing, one plain sentence per fact, each with the moment it was learned. Facts accumulate; none is replaced in place, so a wrong fact can be corrected by adding a right one and the old one stays visible.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "learned_at"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "learned_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "fingerprint": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "default": null,
+      "required": [
+        "model_id",
+        "model_sha256",
+        "dim",
+        "embedding"
+      ],
+      "description": "The reference vector that lets a capture be matched back to this thing, and the model that produced it. Same contract as BiometricPrint's embedding fields: a device running a different model_id or model_sha256 refuses this fingerprint outright rather than comparing across two embedding spaces.",
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The embedding model that produced this vector, e.g. 'siglip-so400m'."
+        },
+        "model_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "The exact model artifact's checksum, not just its name - a re-exported or re-trained model is a new embedding space."
+        },
+        "dim": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The vector's length, checked against embedding's own length at write time; JSON Schema cannot cross-reference another field's array length."
+        },
+        "embedding": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "description": "The raw reference vector. Never raw image or audio bytes - what is stored is the derived embedding, nothing upstream of it."
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deleted_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "default": null,
+      "description": "A tombstone, not a hard delete, so a device that was offline when the thing was forgotten does not resurrect it on the next sync."
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$",
+      "description": "Hybrid logical clock: wall_ms:counter:node (7.3)."
+    }
+  }
+}

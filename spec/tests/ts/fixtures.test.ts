@@ -93,7 +93,7 @@ describe("record fixtures validate against their generated Zod models", () => {
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   addFormats(ajv);
   const manifestSchema = JSON.parse(readFileSync(join(import.meta.dir, "..", "..", "schemas.resolved", "manifest.schema.json"), "utf8"));
-  for (const schemaName of ["answer-block.schema.json", "settings-key.schema.json", "settings-area.schema.json", "tour.schema.json", "privacy-row.schema.json", "synth.schema.json"]) {
+  for (const schemaName of ["answer-block.schema.json", "settings-key.schema.json", "settings-area.schema.json", "companion-presence.schema.json", "tour.schema.json", "privacy-row.schema.json", "synth.schema.json"]) {
     const schema = JSON.parse(readFileSync(join(import.meta.dir, "..", "..", "schemas.resolved", schemaName), "utf8"));
     ajv.addSchema(schema, schemaName === "privacy-row.schema.json" ? "https://getmaipai.github.io/shared/spec/schemas/privacy-row.schema.json" : schema.$id);
   }

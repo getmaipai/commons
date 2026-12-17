@@ -511,6 +511,18 @@ export function validateBiometricPrint(print: BiometricPrint): Problems {
   if (print.embedding.length !== print.dim) {
     problems.push(`embedding has ${print.embedding.length} values but dim says ${print.dim} - they must agree`);
   }
+  // PERCEPT-07: a performer is recognized on a screen or a stage, so the
+  // print has to be a face one and has to carry the name the companion says
+  // out loud. JSON Schema cannot read two fields at once, so this is the
+  // cross-check; subject_kind defaults to household, which needs neither.
+  if (print.subject_kind === "performer") {
+    if (!print.subject_name) {
+      problems.push("a performer print needs a subject_name - the name the companion says when it recognizes them");
+    }
+    if (print.modality !== "face") {
+      problems.push(`a performer print must use modality face, not "${print.modality}" - a performer is recognized on a screen or a stage`);
+    }
+  }
   return problems;
 }
 

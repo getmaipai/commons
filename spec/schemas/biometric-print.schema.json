@@ -30,10 +30,32 @@
       "pattern": "^person-[a-z0-9]{6,}$",
       "description": "Whose print this is - the person being recognized, not necessarily the person who consented (see consented_by_person_id)."
     },
+    "subject_kind": {
+      "type": "string",
+      "enum": ["household", "met_at_home", "performer"],
+      "default": "household",
+      "description": "PERCEPT-07: what this person is to the household, which decides how a match may be used. 'household' is someone who lives here and whose print was enrolled by an adult in it. 'met_at_home' is a guest met on the household's own ground - a neighbour, a sitter, a courier the robot saw twice - enrolled from a capture taken during that visit rather than at an enrollment kiosk. 'performer' is someone known through their work on a stage or a screen, enrolled because the household asked for them by name; a performer print is always face, since a stage voice is not the person's own enrolled voice. Absent means household, so prints written before this field existed keep reading the way they were written."
+    },
+    "subject_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "PERCEPT-08: the name this print answers to when the household does not share a surname with the person - a performer's stage name, or a guest the robot was told to call by. Free text, never a login and never unique: two people may answer to the same name. Required for a performer print (records/validate's own job, since a schema cannot require one field because of another field's value); optional elsewhere, where person_id already carries the identity."
+    },
     "modality": {
       "type": "string",
       "enum": ["face", "voice"],
       "description": "Which recognition pipeline this print belongs to. Face and voice prints for the same person are separate records, never fused into one - fusion happens once, in the household runtime's turn engine, from separate per-modality results."
+    },
+    "subject_kind": {
+      "type": "string",
+      "enum": ["household", "met_at_home", "performer"],
+      "default": "household",
+      "description": "PERCEPT-07: whose world this print lives in. \"household\" is someone who lives here (the default, so a print written before this field existed keeps its meaning). \"met_at_home\" is a guest the household has met in person and enrolled by consent, like a neighbour or a cousin visiting. \"performer\" is a public figure recognized on a screen or a stage - a musician, an actor - enrolled so the companion can name them on sight. A performer print must carry modality face and a subject_name; records/validate checks that cross-field rule because JSON Schema cannot read two fields at once."
+    },
+    "subject_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The name this subject is called by, shown when the companion recognizes them. Required for a performer print (records/validate enforces it), optional otherwise: a household member's name already lives on their person record, so repeating it here would be a second copy that can drift."
     },
     "model_id": {
       "type": "string",

@@ -1,0 +1,18 @@
+{
+  "id": "print-p7rf0rm",
+  "person_id": "person-p7rf0rm",
+  "subject_kind": "performer",
+  "subject_name": "Nova Marsh",
+  "modality": "face",
+  "model_id": "sface-2021dec",
+  "model_sha256": "8ce04b17d9a235f6e70c81b4a92d3f5507cb6e1824fa9d03c5b71e6a48d2097c",
+  "dim": 4,
+  "embedding": [-0.52, 0.09, 0.31, -0.24],
+  "captured_by": "pwa",
+  "consent_at": "2026-10-06T18:40:00Z",
+  "consented_by_person_id": "person-a1b2c3",
+  "created_at": "2026-10-06T18:40:00Z",
+  "updated_at": "2026-10-06T18:40:00Z",
+  "deleted_at": null,
+  "hlc": "1791292800000:0:p7rf0rm"
+}

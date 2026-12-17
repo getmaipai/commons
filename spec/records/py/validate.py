@@ -486,6 +486,22 @@ def validate_biometric_print(print_: BiometricPrint) -> Problems:
             "they must agree"
         )
 
+    # PERCEPT-07: a performer is recognized on a screen or a stage, so the
+    # print has to be a face one and has to carry the name the companion says
+    # out loud. JSON Schema cannot read two fields at once, so this is the
+    # cross-check; subject_kind defaults to household, which needs neither.
+    if getattr(print_, "subject_kind", None) == "performer":
+        if not getattr(print_, "subject_name", None):
+            problems.append(
+                "a performer print needs a subject_name - the name the companion "
+                "says when it recognizes them"
+            )
+        if print_.modality != "face":
+            problems.append(
+                f'a performer print must use modality face, not "{print_.modality}" - '
+                "a performer is recognized on a screen or a stage"
+            )
+
     return problems
 
 

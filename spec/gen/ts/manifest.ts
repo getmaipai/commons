@@ -320,6 +320,54 @@ export const PackageManifest = z
             "The words the image and video tools start from for this character.",
           )
           .optional(),
+        /**PERCEPT-09: how this companion holds attention in a room - which mode it points its eyes at, how fast it moves, how often it remarks on what it sees. Optional: a package with no presence block inherits vocab/attention-modes.json's default_presence.*/
+        presence: z
+          .object({
+            /**The mode held and the speed it is held at. Mode names one of the five keys in vocab/attention-modes.json; pace is how much ground the companion covers inside that mode, independent of which mode it is.*/
+            attention: z
+              .object({
+                /**Which attention mode the companion holds. See vocab/attention-modes.json for what each one looks for and where it rests.*/
+                mode: z
+                  .enum(["company", "watch", "viewing", "find", "quiet"])
+                  .describe(
+                    "Which attention mode the companion holds. See vocab/attention-modes.json for what each one looks for and where it rests.",
+                  ),
+                /**How much ground the companion covers while holding the mode: calm stays put, normal moves between rooms as called, lively patrols on its own.*/
+                pace: z
+                  .enum(["calm", "normal", "lively"])
+                  .describe(
+                    "How much ground the companion covers while holding the mode: calm stays put, normal moves between rooms as called, lively patrols on its own.",
+                  ),
+              })
+              .strict()
+              .describe(
+                "The mode held and the speed it is held at. Mode names one of the five keys in vocab/attention-modes.json; pace is how much ground the companion covers inside that mode, independent of which mode it is.",
+              ),
+            /**How often the companion comments on what it notices without being asked. 'none' is silent unless spoken to, 'rare' is one remark per stretch of attention, 'some' narrates more of what it sees.*/
+            remarks: z
+              .enum(["none", "rare", "some"])
+              .describe(
+                "How often the companion comments on what it notices without being asked. 'none' is silent unless spoken to, 'rare' is one remark per stretch of attention, 'some' narrates more of what it sees.",
+              ),
+            /**How readily the companion offers help while present: quietly waits to be asked, readily steps in with what it noticed.*/
+            helps: z
+              .enum(["quietly", "readily"])
+              .describe(
+                "How readily the companion offers help while present: quietly waits to be asked, readily steps in with what it noticed.",
+              ),
+            /**What the companion pays attention to inside its mode beyond people and movement - a hobby, a kind of object, a corner of the house. Free text, read alongside the persona's own interests rather than replacing them.*/
+            interests: z
+              .array(z.string().min(1))
+              .describe(
+                "What the companion pays attention to inside its mode beyond people and movement - a hobby, a kind of object, a corner of the house. Free text, read alongside the persona's own interests rather than replacing them.",
+              )
+              .optional(),
+          })
+          .strict()
+          .describe(
+            "PERCEPT-09: how this companion holds attention in a room - which mode it points its eyes at, how fast it moves, how often it remarks on what it sees. Optional: a package with no presence block inherits vocab/attention-modes.json's default_presence.",
+          )
+          .optional(),
         /**Absent means ready.*/
         status: z
           .enum(["draft", "rendering", "needs_review", "ready"])

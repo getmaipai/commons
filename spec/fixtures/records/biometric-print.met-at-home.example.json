@@ -1,0 +1,18 @@
+{
+  "id": "print-m3t4h5",
+  "person_id": "person-m3t4h5",
+  "subject_kind": "met_at_home",
+  "subject_name": "Sage Whitfield",
+  "modality": "face",
+  "model_id": "sface-2021dec",
+  "model_sha256": "3f1c9d2a7b4e8056ca19d3f7e0b24c8815ad6e9302fb7c4188de5a09c73b12f6",
+  "dim": 4,
+  "embedding": [0.21, 0.44, -0.17, 0.63],
+  "captured_by": "bot:reachy-mini",
+  "consent_at": "2026-10-04T09:15:00Z",
+  "consented_by_person_id": "person-a1b2c3",
+  "created_at": "2026-10-04T09:15:00Z",
+  "updated_at": "2026-10-04T09:15:00Z",
+  "deleted_at": null,
+  "hlc": "1791105300000:0:m3t4h5"
+}

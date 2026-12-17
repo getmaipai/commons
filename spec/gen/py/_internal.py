@@ -18,7 +18,13 @@ from pydantic import (
     constr,
 )
 
-from . import privacy_row_schema, settings_area_schema, settings_key_schema, tour_schema
+from . import (
+    companion_presence_schema,
+    privacy_row_schema,
+    settings_area_schema,
+    settings_key_schema,
+    tour_schema,
+)
 
 
 class Offer(BaseModel):
@@ -1222,6 +1228,10 @@ class Persona(BaseModel):
     look_prompt: constr(min_length=1, max_length=600) | None = Field(
         None,
         description='The words the image and video tools start from for this character.',
+    )
+    presence: companion_presence_schema.CompanionPresence | None = Field(
+        None,
+        description="PERCEPT-09: how this companion holds attention in a room - which mode it points its eyes at, how fast it moves, how often it remarks on what it sees. Optional: a package with no presence block inherits vocab/attention-modes.json's default_presence.",
     )
     status: Literal['draft', 'rendering', 'needs_review', 'ready'] | None = Field(
         None, description='Absent means ready.'

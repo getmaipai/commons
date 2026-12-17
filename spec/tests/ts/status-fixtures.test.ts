@@ -47,6 +47,7 @@ test("app needs fixtures match JSON Schema and generated manifest model", () => 
   ajv.addSchema(settingsSchema);
   ajv.addSchema(JSON.parse(readFileSync(join(SPEC, "schemas.resolved", "synth.schema.json"), "utf8")));
   ajv.addSchema(settingsAreaSchema);
+  ajv.addSchema(JSON.parse(readFileSync(join(SPEC, "schemas.resolved", "companion-presence.schema.json"), "utf8")));
   ajv.addSchema(JSON.parse(readFileSync(join(SPEC, "schemas.resolved", "answer-block.schema.json"), "utf8")));
   ajv.addSchema(privacySchema, "https://getmaipai.github.io/shared/spec/schemas/privacy-row.schema.json");
   const validate = ajv.compile(schema);

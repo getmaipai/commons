@@ -1478,6 +1478,10 @@
           "maxLength": 600,
           "description": "The words the image and video tools start from for this character."
         },
+        "presence": {
+          "$ref": "companion-presence.schema.json",
+          "description": "PERCEPT-09: how this companion holds attention in a room - which mode it points its eyes at, how fast it moves, how often it remarks on what it sees. Optional: a package with no presence block inherits vocab/attention-modes.json's default_presence."
+        },
         "status": {
           "type": "string",
           "enum": [

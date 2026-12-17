@@ -1,3 +1,7 @@
+## [spec-v0.1.567] - 2026-12-17
+
+- Perception shapes (PERCEPT-07 to 10): `PerceptionSource` and `PerceptionInput`; `ThingRecord` and `LogoRecord` (no picture or person field exists); `BiometricPrint.subject_kind` (household, met_at_home, performer) with `subject_name` for performers; `vocab/attention-modes.json`, `CompanionPresence`, and an optional `presence` block on a companion persona.
+
 ## [spec-v0.1.566] - 2026-12-16
 
 - `settings/keys.json`: `reference.library_dir` removed. A data folder's location is now kept in Home's location record (DATA-LOCATION-01a), not in a setting.

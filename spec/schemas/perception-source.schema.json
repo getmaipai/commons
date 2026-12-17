@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/perception-source.schema.json",
+  "title": "PerceptionSource",
+  "description": "PERCEPT-07: one thing in the household that can perceive - a robot, a pan-tilt-zoom camera, a fixed camera, a still camera, or the chat's own upload box. A source is registered once and then named by every PerceptionInput it produces, so a fact learned from the hallway camera and a fact learned from the robot's eyes stay traceable to different hardware with different limits. `can` is the honest capability list, not a wish: it says whether this source sees, hears, can aim itself, and whether it watches over time or only takes single pictures. Nothing here carries pixels or audio bytes - a source is a description of hardware, the bytes travel with the input.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "can"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^source-[a-z0-9-]+$",
+      "description": "Stable id, never reused, even after the source is unregistered. Every PerceptionInput names one of these."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "robot",
+        "ptz_camera",
+        "fixed_camera",
+        "still",
+        "chat_upload"
+      ],
+      "description": "What kind of hardware this is. `robot` is a body that moves and talks, `ptz_camera` pans, tilts and zooms on command, `fixed_camera` is bolted in one direction, `still` takes one picture at a time, `chat_upload` is a person dropping a file into a conversation."
+    },
+    "can": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "see",
+        "hear",
+        "aim",
+        "over_time"
+      ],
+      "description": "What this source can actually do. A reader branches on these four, never on `kind` alone, because two `fixed_camera` installs in different rooms may not share the same list.",
+      "properties": {
+        "see": {
+          "type": "boolean",
+          "description": "True when this source produces pictures."
+        },
+        "hear": {
+          "type": "boolean",
+          "description": "True when this source produces sound."
+        },
+        "aim": {
+          "type": "string",
+          "enum": [
+            "none",
+            "head_body",
+            "pan_tilt_zoom"
+          ],
+          "description": "How this source points itself. `none` is whatever direction it was installed in, `head_body` is a robot turning its head or body, `pan_tilt_zoom` is a camera that can be aimed and zoomed on command. A robot aims with head_body; a PTZ camera aims with pan_tilt_zoom; a still camera and a chat upload never aim."
+        },
+        "over_time": {
+          "type": "boolean",
+          "description": "True when this source watches a scene continuously rather than taking single pictures. A robot sees one picture at a time, so its over_time is false even though it moves; a fixed camera and a PTZ camera on a live feed are true."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "robot"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "can": {
+            "properties": {
+              "see": {
+                "const": true
+              },
+              "hear": {
+                "const": true
+              },
+              "aim": {
+                "const": "head_body"
+              },
+              "over_time": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "ptz_camera"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "can": {
+            "properties": {
+              "aim": {
+                "const": "pan_tilt_zoom"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "still"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "can": {
+            "properties": {
+              "aim": {
+                "const": "none"
+              },
+              "over_time": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "chat_upload"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "can": {
+            "properties": {
+              "aim": {
+                "const": "none"
+              },
+              "over_time": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "source-chat-upload",
+  "kind": "chat_upload",
+  "can": {
+    "see": true,
+    "hear": true,
+    "aim": "none",
+    "over_time": false
+  }
+}

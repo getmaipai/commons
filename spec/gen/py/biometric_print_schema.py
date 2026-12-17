@@ -23,6 +23,14 @@ class BiometricPrint(BaseModel):
         ...,
         description='Whose print this is - the person being recognized, not necessarily the person who consented (see consented_by_person_id).',
     )
+    subject_kind: Literal['household', 'met_at_home', 'performer'] = Field(
+        'household',
+        description='PERCEPT-07: whose world this print lives in. "household" is someone who lives here (the default, so a print written before this field existed keeps its meaning). "met_at_home" is a guest the household has met in person and enrolled by consent, like a neighbour or a cousin visiting. "performer" is a public figure recognized on a screen or a stage - a musician, an actor - enrolled so the companion can name them on sight. A performer print must carry modality face and a subject_name; records/validate checks that cross-field rule because JSON Schema cannot read two fields at once.',
+    )
+    subject_name: constr(min_length=1) | None = Field(
+        None,
+        description="The name this subject is called by, shown when the companion recognizes them. Required for a performer print (records/validate enforces it), optional otherwise: a household member's name already lives on their person record, so repeating it here would be a second copy that can drift.",
+    )
     modality: Literal['face', 'voice'] = Field(
         ...,
         description="Which recognition pipeline this print belongs to. Face and voice prints for the same person are separate records, never fused into one - fusion happens once, in the household runtime's turn engine, from separate per-modality results.",

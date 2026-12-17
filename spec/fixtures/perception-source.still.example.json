@@ -1,0 +1,10 @@
+{
+  "id": "source-porch-still",
+  "kind": "still",
+  "can": {
+    "see": true,
+    "hear": false,
+    "aim": "none",
+    "over_time": false
+  }
+}
