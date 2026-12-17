@@ -17,6 +17,9 @@ logger = logging.getLogger("maipai_bot_host.link.channel")
 
 Handler = Callable[[dict], dict | None]
 
+# Home sends a heartbeat every 15 s; three missed ones mean the link is dead even though the socket still looks open.
+SILENCE_LIMIT_S = 45.0
+
 
 class CommandChannel:
     """Reconnect, replay and dispatch durable hub commands once per id."""
@@ -34,6 +37,8 @@ class CommandChannel:
         wall_clock: Callable[[], float] = time.time,
         reconnect_delay_s: float = 1.0,
         connector: Callable = connect,
+        clock: Callable[[], float] = time.monotonic,
+        silence_limit_s: float = SILENCE_LIMIT_S,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.session_cookie = session_cookie
@@ -49,6 +54,8 @@ class CommandChannel:
         self._wall_clock = wall_clock
         self._reconnect_delay_s = reconnect_delay_s
         self._connect = connector
+        self._clock = clock
+        self._silence_limit_s = silence_limit_s
         self._processed_ids: set[str] = set()
         self.last_event_id: str | None = None
         self._ws_lock = threading.Lock()
@@ -153,11 +160,15 @@ class CommandChannel:
         self.last_event_id = event_id
 
     def _receive(self, ws: ClientConnection, stop_event: threading.Event) -> None:
+        heard = self._clock()
         while not stop_event.is_set():
             try:
                 message = ws.recv(timeout=0.5)
             except TimeoutError:
+                if self._clock() - heard > self._silence_limit_s:
+                    raise TimeoutError("nothing heard from the hub; the link is half open") from None
                 continue
+            heard = self._clock()
             if not isinstance(message, str):
                 continue
             self._handle_text(message, ws)

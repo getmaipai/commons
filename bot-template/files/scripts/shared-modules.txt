@@ -105,6 +105,7 @@ logging_setup.py
 measure/budget.py
 measure/stats.py
 model_assets.py
+motion_governor.py
 packages.py
 packages_contract.py
 part_labels.py
