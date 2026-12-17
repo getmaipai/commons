@@ -2603,20 +2603,6 @@
     ]
   },
   {
-    "key": "reference.library_dir",
-    "scope": "household",
-    "selector": "text",
-    "default": "",
-    "label": "Reference library location",
-    "help": "Where the household's offline knowledge archives live: a local folder, an external drive, or a NAS mount. Empty uses Home's own data folder. Moving this later moves the files and updates the library records.",
-    "level": "basic",
-    "secret": false,
-    "lives_in": "household.reference",
-    "honoured_by": [
-      "home"
-    ]
-  },
-  {
     "key": "reference.update.max_mbps",
     "scope": "household",
     "selector": "number",

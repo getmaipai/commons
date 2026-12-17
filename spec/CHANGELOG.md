@@ -1,3 +1,7 @@
+## [spec-v0.1.566] - 2026-12-16
+
+- `settings/keys.json`: `reference.library_dir` removed. A data folder's location is now kept in Home's location record (DATA-LOCATION-01a), not in a setting.
+
 ## [spec-v0.1.565] - 2026-12-16
 
 - New `ComputerAccess` record (PC-GRANTS-01): one person, one computer, one level, for coding agents on other computers.
