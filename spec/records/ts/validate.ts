@@ -39,7 +39,6 @@ import type { File as FileRecord } from "../../gen/ts/file.js";
 import type { Transcript } from "../../gen/ts/transcript.js";
 import type { TranscriptRevision } from "../../gen/ts/transcript-revision.js";
 import type { CaptionTrack } from "../../gen/ts/caption-track.js";
-import type { CareConsent } from "../../gen/ts/care-consent.js";
 import type { Integration } from "../../gen/ts/integration.js";
 import type { ScheduledTask } from "../../gen/ts/scheduled-task.js";
 
@@ -750,14 +749,6 @@ export function validateTranscriptRevision(record: TranscriptRevision): Problems
 
 export function validateCaptionTrack(record: CaptionTrack): Problems {
   return record.cues.flatMap((cue, i) => cue.end < cue.start ? [`cues[${i}].end must be >= start`] : []);
-}
-
-/** Cross-field rule for CareConsent: a withdrawal cannot predate the yes it withdraws. */
-export function validateCareConsent(record: CareConsent): Problems {
-  if (record.withdrawn_at !== null && Date.parse(record.withdrawn_at) < Date.parse(record.given_at)) {
-    return ["withdrawn_at is before given_at: a consent cannot be withdrawn before it was given"];
-  }
-  return [];
 }
 
 /** SPEC-INSTANCES-01: the pair (type, instance) is unique across every

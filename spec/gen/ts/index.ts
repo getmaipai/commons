@@ -9,7 +9,6 @@ export * from "./artifact.js";
 export * from "./biometric-print.js";
 export * from "./blocklists.js";
 export * from "./caption-track.js";
-export * from "./care-consent.js";
 export * from "./chat-folder.js";
 export * from "./coding-environment.js";
 export * from "./coding-event.js";
