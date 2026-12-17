@@ -1,4 +1,5 @@
 """The committed keyword lines use tokens the pinned model has. One unknown token stops the whole spotter from loading."""
+
 from __future__ import annotations
 
 from maipai_bot_host.speech.kws import KEYWORDS_FILE, UNMUTE_KEYWORDS_FILE
