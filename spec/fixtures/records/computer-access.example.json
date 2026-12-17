@@ -1,0 +1,17 @@
+{
+  "id": "cacc-abc123",
+  "person_id": "person-sage01",
+  "computer_id": "pcabc123",
+  "level": "folders",
+  "folders": [
+    "notes"
+  ],
+  "approval": "ask_each",
+  "hub_data": false,
+  "granted_by_person_id": "person-alfred",
+  "valid_from": "2026-12-16T12:00:00Z",
+  "valid_to": null,
+  "revoked_at": null,
+  "provenance": "Granted by an admin",
+  "hlc": "1:0:abcdef"
+}

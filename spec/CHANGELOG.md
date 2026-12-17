@@ -1,3 +1,7 @@
+## [spec-v0.1.565] - 2026-12-16
+
+- New `ComputerAccess` record (PC-GRANTS-01): one person, one computer, one level, for coding agents on other computers.
+
 ## [spec-v0.1.564] - 2026-12-16
 
 - `errand` record (ERRAND-01): a goal worked on in steps that stops to ask; it never buys.

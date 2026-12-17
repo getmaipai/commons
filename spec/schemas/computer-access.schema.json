@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/computer-access.schema.json",
+  "title": "ComputerAccess",
+  "description": "An admin grants one person one computer at one level for coding agents. Default none. The computer's own helper enforces the smaller of this and the ceiling and offer list set on the computer. It is not a Grant: `use:code` stays the feature gate and deny wins. Home and the helper refuse `no_ask` with level `machine`, whoever sets it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "person_id",
+    "computer_id",
+    "level",
+    "folders",
+    "approval",
+    "hub_data",
+    "granted_by_person_id",
+    "valid_from",
+    "provenance",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^cacc-[a-z0-9]{6,}$"
+    },
+    "person_id": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$"
+    },
+    "computer_id": {
+      "type": "string",
+      "pattern": "^pc[a-z0-9]{6,}$"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "look",
+        "folders",
+        "machine"
+      ]
+    },
+    "folders": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "pattern": "^[^/\\\\]{1,100}$"
+      },
+      "description": "Folder names from the computer's offer list, never paths. Empty for `machine`."
+    },
+    "approval": {
+      "type": "string",
+      "enum": [
+        "ask_each",
+        "no_ask"
+      ],
+      "description": "`ask_each` shows a card for every command and file change."
+    },
+    "hub_data": {
+      "type": "boolean",
+      "description": "On the hub's own computer, whether its install and data folders may be reached."
+    },
+    "granted_by_person_id": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$"
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "revoked_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hlc": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
