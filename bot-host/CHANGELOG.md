@@ -1,3 +1,7 @@
+## bot-host-v0.35.0: one attention scorer (2026-12-17)
+
+New `presence.interest`: `InterestScorer` picks what a bot looks at from people, pets, screens and sounds, with the five modes of `spec/vocab/attention-modes.json`. Sameness fades, change raises interest, being spoken to wins at once. Additive; a bot that does not import it is unchanged.
+
 ## bot-host-v0.34.2: the keyword spotter loads again (2026-12-17)
 
 The committed keyword files used tokens the pinned model does not have, so the spotter failed to load at all (seen on a Reachy Mini). The three files are now rendered from the model's own `bpe.model`. No API change.
