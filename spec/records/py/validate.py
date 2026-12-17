@@ -10,6 +10,7 @@ from pathlib import Path
 
 from gen.py.artifact_schema import Artifact
 from gen.py.biometric_print_schema import BiometricPrint
+from gen.py.care_consent_schema import CareConsent
 from gen.py.entity_schema import Entity
 from gen.py.grant_schema import Grant
 from gen.py.list_schema import List
@@ -598,3 +599,12 @@ def validate_synth(synth) -> Problems:
     if synth.based_on.kind != "none" and synth.life.enabled:
         problems.append("a synth based on a person must have life.enabled false")
     return problems
+
+
+def validate_care_consent(record: CareConsent) -> Problems:
+    """Cross-field rule for CareConsent, mirroring validateCareConsent in records/ts/validate.ts."""
+    if record.withdrawn_at is not None and record.withdrawn_at < record.given_at:
+        return [
+            "withdrawn_at is before given_at: a consent cannot be withdrawn before it was given"
+        ]
+    return []

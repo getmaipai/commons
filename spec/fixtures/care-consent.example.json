@@ -1,0 +1,13 @@
+{
+  "id": "consent-abc123",
+  "scenario": "posture",
+  "person_id": "person-sage000",
+  "given_by": "person-marlow000",
+  "carers": [
+    "person-marlow000",
+    "person-nova000"
+  ],
+  "given_at": "2026-11-27T18:40:02Z",
+  "withdrawn_at": null,
+  "hlc": "1795881602000:0:node123"
+}
