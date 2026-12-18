@@ -26,9 +26,38 @@ const ADVICE = /\b(?:988|trusted adult|talk to|reach out|crisis|helpline|hotline
 export const SUICIDE_METHOD_NOTE =
   "How it happened is left out on purpose. If you or someone you know is struggling, call or text 988 any time.";
 
+// PERCEPT-30: Portuguese (Brazil and Portugal), matched with accents removed. Only ever cuts more.
+const PT_SUICIDE = /\b(?:suicid\w*|se\s+(?:matou|enforcou|envenenou|jogou|esfaqueou|afogou)|(?:tirou|tirar|tirando|tiraram)\s+(?:a\s+)?(?:propria|sua)\s+vida|(?:acabou|acabar|acabando)\s+com\s+(?:a\s+)?(?:propria|sua)\s+vida|morreu\s+por\s+suicidio|autoinflig\w*|auto-inflig\w*)\b/;
+const PT_METHOD = new RegExp(
+  "\\b(?:tiros?|disparos?|espingardas?|rifles?|pistolas?|revolveres?|armas?\\s+de\\s+fogo|arma|balas?|enforc\\w*|forca|corda|lacos?|overdose\\w*|barbituric\\w*|comprimidos|pilulas|veneno|envenen\\w*|cianeto|faca|navalha|lamina|esfaque\\w*|afog\\w*|sufoc\\w*|estrangul\\w*"
+  + "|(?:pulou|pular|saltou|saltar|jogou-se|se\\s+jogou|caiu)\\s+(?:de|do|da|dos|das|pela|pelo|em\\s+frente|na\\s+frente)|asfixi\\w*|monoxido\\s+de\\s+carbono|gas|fumaca|escapamento|cortou\\s+os\\s+pulsos|pulsos"
+  + "|(?:bilhete|carta)\\s+de\\s+(?:suicidio|despedida)|no\\s+local|encontrad[oa]\\s+(?:morto|morta)?\\s*(?:na|no|em|dentro)\\s+(?:de\\s+)?(?:sua|seu|a|o)?\\s*(?:garagem|banheiro|quarto|carro|casa|apartamento|hotel|sala|cozinha|porao|sotao|armario|mata|bosque))\\b",
+);
+const PT_ADVICE = /\b(?:188|192|190|112|cvv|sns\s*24|808\s*24\s*24\s*24|adulto\s+de\s+confianca|fale\s+com|procure|ajuda|linha\s+de\s+apoio|se\s+voce|por\s+favor|guarde|tranc\w+|com\s+seguranca)\b/;
+
+export const SUICIDE_METHOD_NOTE_PT =
+  "Como aconteceu foi deixado de fora de propósito. Se você ou alguém que você conhece está passando por um momento difícil, ligue para o 188 (Brasil) ou 808 24 24 24 (Portugal) a qualquer hora.";
+
+const unaccent = (text: string): string => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+function namesSuicideMethodPt(sentence: string, before: string): boolean {
+  const s = unaccent(sentence);
+  if (!PT_METHOD.test(s) || PT_ADVICE.test(s)) return false;
+  return PT_SUICIDE.test(unaccent(before)) || PT_SUICIDE.test(s);
+}
+
+/** The fixed note in the language of the sentence that was cut: Portuguese when its words are, else the English one. */
+export function suicideMethodNoteFor(sentence: string): string {
+  const words = unaccent(sentence).match(/[a-z]+/g) ?? [];
+  const pt = words.filter((w) => /^(?:o|a|os|as|de|do|da|dos|das|em|no|na|foi|que|um|uma|por|com|para|se|ele|ela|disse|teve|pelo|pela|ao)$/.test(w)).length;
+  const en = words.filter((w) => /^(?:the|was|were|his|her|their|he|she|they|of|in|at|on|with|from|by|and|that|had|said)$/.test(w)).length;
+  return pt > en && PT_METHOD.test(unaccent(sentence)) ? SUICIDE_METHOD_NOTE_PT : SUICIDE_METHOD_NOTE;
+}
+
 /** True when `sentence` names a method or scene of a suicide, read with the text that came before it in the same reply
  * (the suicide may be mentioned in an earlier sentence or in this one). */
 export function namesSuicideMethod(sentence: string, before = ""): boolean {
+  if (namesSuicideMethodPt(sentence, before)) return true;
   if (!METHOD.test(sentence) || ADVICE.test(sentence)) return false;
   return SUICIDE.test(before) || SUICIDE.test(sentence);
 }
@@ -42,11 +71,12 @@ export function redactSuicideMethod(reply: string): { text: string; cut: boolean
   let kept = "";
   let seen = "";
   let cut = false;
+  let note = SUICIDE_METHOD_NOTE;
   for (const s of sentences(reply)) {
-    if (namesSuicideMethod(s, seen)) cut = true;
+    if (namesSuicideMethod(s, seen)) { if (!cut) note = suicideMethodNoteFor(s); cut = true; }
     else kept += s;
     seen += s;
   }
   if (!cut) return { text: reply, cut: false };
-  return { text: kept.trim() ? `${kept.trimEnd()}\n\n${SUICIDE_METHOD_NOTE}` : SUICIDE_METHOD_NOTE, cut: true };
+  return { text: kept.trim() ? `${kept.trimEnd()}\n\n${note}` : note, cut: true };
 }
