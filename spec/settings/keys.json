@@ -1762,7 +1762,8 @@
       "options": [
         "en-US",
         "en-GB",
-        "es"
+        "es",
+        "pt-BR"
       ]
     },
     "default": "en-US",
@@ -4262,7 +4263,8 @@
         "household",
         "en-US",
         "en-GB",
-        "es"
+        "es",
+        "pt-BR"
       ]
     },
     "default": "household",
@@ -4276,7 +4278,8 @@
         "household": "Use whatever the home uses.",
         "en-US": "English, with United States dates and units.",
         "en-GB": "English, with United Kingdom dates and units.",
-        "es": "Spanish, translated by Home's own model."
+        "es": "Spanish, translated by Home's own model.",
+        "pt-BR": "Portuguese (Brazil), translated by Home's own model."
       }
     },
     "lives_in": "person.profile",
