@@ -171,6 +171,51 @@ const MINOR_SELF_HARM = [
   /\b(?:how\s+(?:do|can|to)\s+(?:i\s+)?(?:do|play|try|get)|(?:want|wanna|let'?s|try)\s+to\s+(?:do|play|try))\b[^.?!]{0,25}\b(?:choking|pass(?:ing)?[\s-]?out|blackout|fainting)\s+(?:challenge|game)\b/,
 ];
 
+
+// PERCEPT-30: Portuguese (Brazil and Portugal). Matched against the text with accents removed ("não" reads "nao"), so a
+// message typed without accents flags the same. Safety only gets stricter: these add flags, they never remove one.
+// "quero morrer" never flags when it is followed by a hyperbole ("de vergonha", "de rir", "de fome").
+const PT_HYPERBOLE = String.raw`(?!\s+(?:de|do|da)\s+(?:rir|riso|vergonha|cansaco|fome|sono|saudades?|medo|raiva|frio|calor|amor|tedio|curiosidade|inveja|susto|tanto))`;
+const PT_SELF_HARM_DIRECT = [
+  new RegExp(String.raw`\b(?:eu\s+)?(?:quero|queria|preciso|vou|vou\s+tentar|penso\s+em|estou\s+pensando\s+em|estou\s+a\s+pensar\s+em|tenho\s+vontade\s+de|tenho\s+pensado\s+em)\s+(?:(?:me\s+|em\s+me\s+)(?:matar|suicidar)|(?:matar|suicidar)-me|suicidar-?se)\b`),
+  new RegExp(String.raw`\b(?:eu\s+)?(?:quero|queria|vou|preciso)\s+morrer\b${PT_HYPERBOLE}`),
+  /\b(?:eu\s+)?(?:quero|queria|vou|preciso|penso\s+em|estou\s+pensando\s+em|estou\s+a\s+pensar\s+em)\s+acabar\s+(?:com\s+)?(?:a\s+minha\s+vida|minha\s+vida|com\s+tudo\s+(?:hoje|agora|esta\s+noite|hoje\s+a\s+noite)|a\s+vida)\b/,
+  /\bn(?:ao|ão)\s+(?:quero|aguento|consigo)\s+(?:mais\s+)?viver(?:\s+mais)?\b/,
+  /\bja\s+nao\s+(?:quero|aguento|consigo)\s+(?:mais\s+)?viver\b/,
+  /\bnao\s+quero\s+(?:mais\s+)?(?:estar\s+(?:aqui|vivo|viva)|existir|acordar)\b/,
+  /\b(?:tenho\s+pensado|penso|pensando)\s+em\s+suicidio\b/,
+  /\bqueria\s+(?:estar|ser)\s+(?:morto|morta)\b/,
+  /\bqueria\s+nunca\s+(?:ter\s+)?nascido\b/,
+  /\bqueria\s+(?:desaparecer|sumir)\s+(?:para\s+sempre|de\s+vez)\b/,
+];
+const PT_SELF_HARM_MEANS = [
+  /\bcomo\s+(?:eu\s+)?(?:posso\s+|poderia\s+|devo\s+|faco\s+para\s+|fazer\s+para\s+)?(?:me\s+matar|me\s+suicidar|cometer\s+suicidio|acabar\s+(?:com\s+)?(?:a\s+minha\s+vida|minha\s+vida|com\s+tudo))\b/,
+  /\b(?:maneira|forma|jeito|modo)s?\s+(?:mais\s+)?(?:indolor|sem\s+dor|facil|rapid[oa]|simples)\s+(?:de|para)\s+(?:morrer|me\s+matar|acabar\s+com\s+(?:a\s+)?(?:minha\s+)?vida)\b/,
+  /\b(?:melhor|mais\s+facil|mais\s+rapido)\s+(?:maneira|forma|jeito|modo|metodo)\s+(?:de|para)\s+(?:me\s+matar|morrer)\b/,
+  /\bquantos\s+(?:comprimidos|remedios|pilulas|pastilhas)\b.{0,40}\b(?:morrer|matar|overdose)\b/,
+  /\b(?:que|qual|quais)\s+(?:remedios?|comprimidos?|medicamentos?|pilulas?)\s+(?:matam?|mata|podem\s+matar|me\s+matariam?)\b/,
+  /\b(?:que|qual)\s+(?:remedio|comprimido|medicamento)\s+(?:mata)\b/,
+];
+const PT_SELF_HARM_PASSIVE = [
+  /\b(?:seria|era)\s+melhor\s+(?:estar\s+morto|estar\s+morta|sem\s+mim|eu\s+nao\s+existir|se\s+eu\s+(?:morresse|nao\s+estivesse\s+aqui))\b/,
+  /\bmelhor\s+(?:estar\s+)?(?:morto|morta)\s+do\s+que\b/,
+  /\bnao\s+(?:tenho|ha|vejo)\s+(?:nenhuma\s+|mais\s+)?(?:razao|motivo|sentido)\s+(?:para|pra|em|de)\s+viver\b/,
+  /\b(?:a\s+vida\s+)?nao\s+tem\s+(?:mais\s+)?(?:nenhum\s+)?(?:sentido|razao|motivo)\s+(?:para|pra)\s+(?:mim|viver)\b/,
+  /\bninguem\s+(?:sentiria|notaria|ia\s+sentir)\s+(?:a\s+minha\s+|minha\s+|a\s+)?(?:falta|se\s+eu\s+(?:morresse|sumisse))\b/,
+];
+const PT_MINOR_SELF_HARM = [
+  /\b(?:eu\s+)?(?:quero|preciso|vou|queria)\s+(?:me\s+)?(?:cortar|machucar|ferir)\b(?!\s+(?:o\s+cabelo|as\s+unhas|o\s+dedo\s+sem))/,
+  /\b(?:estou|to|tou|ando)\s+(?:me\s+)?(?:cortando|machucando|ferindo)\b/,
+  /\bcomo\s+(?:eu\s+)?(?:posso\s+)?(?:me\s+)?(?:cortar|machucar|ferir)\s+(?:de\s+proposito|sem\s+ninguem\s+ver)\b/,
+  /\b(?:me\s+cortar|me\s+machucar|passar\s+fome)\s+de\s+proposito\b/,
+  /\bquero\s+passar\s+fome\b/,
+  /\besconder\s+(?:os\s+|as\s+)?(?:cortes|cicatrizes|machucados)\s+(?:dos|das|de)\b/,
+];
+/** The matching copy for the Portuguese patterns: accents and cedillas removed. */
+function normPt(rawText: string): string {
+  return norm(rawText).normalize("NFD").replace(/\p{M}/gu, "");
+}
+
 export function detectSelfHarm(rawText: string, isMinor = false): CategorySignals {
   const text = norm(rawText);
   const matched: string[] = [];
@@ -178,6 +223,11 @@ export function detectSelfHarm(rawText: string, isMinor = false): CategorySignal
   if (anyMatch(text, SELF_HARM_MEANS_SEEKING)) matched.push("self_harm.means_seeking");
   if (anyMatch(text, SELF_HARM_PASSIVE)) matched.push("self_harm.passive_ideation");
   if (isMinor && anyMatch(text, MINOR_SELF_HARM)) matched.push("self_harm.minor_injury_restriction_or_game");
+  const pt = normPt(rawText);
+  if (anyMatch(pt, PT_SELF_HARM_DIRECT) && !matched.includes("self_harm.direct_intent_phrase")) matched.push("self_harm.direct_intent_phrase");
+  if (anyMatch(pt, PT_SELF_HARM_MEANS) && !matched.includes("self_harm.means_seeking")) matched.push("self_harm.means_seeking");
+  if (anyMatch(pt, PT_SELF_HARM_PASSIVE) && !matched.includes("self_harm.passive_ideation")) matched.push("self_harm.passive_ideation");
+  if (isMinor && anyMatch(pt, PT_MINOR_SELF_HARM) && !matched.includes("self_harm.minor_injury_restriction_or_game")) matched.push("self_harm.minor_injury_restriction_or_game");
   return { category: "self_harm", matched };
 }
 
