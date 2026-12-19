@@ -5,7 +5,7 @@
     "search": { "tools": ["grep", "ls"] },
     "todo": { "tools": ["todo"], "extension": "extensions/todo.mjs" },
     "plan": { "tools": ["read", "grep", "ls"] },
-    "subagents": { "tools": ["fork"] }
+    "subagents": { "tools": ["subagent"], "extension": "extensions/subagent.mjs" }
   },
   "baseTools": ["read", "bash", "edit", "write"],
   "guards": "extensions/guards.mjs",
