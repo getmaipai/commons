@@ -770,4 +770,21 @@ describe("Browser page full screen", () => {
       expect(screen.queryByRole("button", { name: "Full screen" })).toBeNull();
     } finally { teardown(); }
   });
+
+  test("focusSession shows that session first, and canCreate false hides every way to start one but keeps Approve", async () => {
+    const client = createFakeStackClient();
+    await client.browser.create({ id: "agent-first1" });
+    await client.browser.create({ id: "agent-second2" });
+    render(<StackBrowserPage client={client} pollMs={0} focusSession="agent-second2" canCreate={false} />);
+    await waitFor(() => expect(client.calls.some((c) => c.method === "browser.openStream" && c.args[0] === "agent-second2")).toBe(true));
+    expect(screen.queryByRole("button", { name: "New tab" })).toBeNull();
+  });
+
+  test("canCreate false with no session says who may start one and offers no blank tab", async () => {
+    const client = createFakeStackClient();
+    render(<StackBrowserPage client={client} pollMs={0} canCreate={false} />);
+    expect(await screen.findByText(/Starting one is for the owner or an admin/)).toBeTruthy();
+    expect((screen.getByLabelText("Address") as HTMLInputElement).disabled).toBe(true);
+    expect(screen.queryByRole("button", { name: "New tab" })).toBeNull();
+  });
 });

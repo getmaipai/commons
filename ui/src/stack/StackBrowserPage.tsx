@@ -60,6 +60,10 @@ export interface StackBrowserPageProps {
   locked?: string | null;
   /** Where a brand-new session goes first, so the picture is a real page and not a white `about:blank`. Sent once per session, only while the person is in control; with it set, a session this page starts is handed to the person at once (the Stack starts every session with the agent in control). */
   startAddress?: string;
+  /** Show this session first when several are open (an alert that opens the session it is about). */
+  focusSession?: string | null;
+  /** False for a person who may watch and approve the sessions they have but may not start one: every way to start or restart a session is off. Default true. */
+  canCreate?: boolean;
 }
 
 type Live = { controller: "agent" | "person"; address: string; title: string; loading: boolean; canBack: boolean; canForward: boolean; error: string | null };
@@ -69,7 +73,7 @@ const blank = (address: string) => address === "" || address === "about:blank";
 const CLIP_ANSWER_MS = 5000; // how long a copy waits for the hosted page before saying so
 const CLIP_MAX_CHARS = 16_000;
 
-export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAddress }: StackBrowserPageProps) {
+export function StackBrowserPage({ client, pollMs = 2000, locked: lockedProp = null, startAddress, focusSession = null, canCreate = true }: StackBrowserPageProps) {
   const browser = client.browser;
   const [sessions, setSessions] = useState<StackBrowserSession[] | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -147,6 +151,8 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   // A person (or a test) can read what the page saw: `window.__maipaiBrowserStats`, refreshed each second while a session is open.
   useEffect(() => { const timer = window.setInterval(() => { (window as unknown as { __maipaiBrowserStats?: unknown }).__maipaiBrowserStats = stats.current.snapshot(); }, 1000); return () => window.clearInterval(timer); }, []);
   const session = sessions?.[0] ?? null;
+  const noCreate = !canCreate;
+  const locked = lockedProp ?? (noCreate && sessions !== null && sessions.length === 0 ? i18n._({ id: "ui.You can watch and approve the browser sessions your assistant opens for you. Starting one is for the owner or an admin.", message: "You can watch and approve the browser sessions your assistant opens for you. Starting one is for the owner or an admin." }) : null);
   useEffect(() => {
     if (!browser?.report || (session?.id ?? null) === null) return;
     lastReport.current = Date.now();
@@ -195,7 +201,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
   };
   const fail = (cause: unknown) => setNotice({ kind: "error", text: sentenceOf(cause, fallback()) });
 
-  const refresh = useCallback(async () => { if (browser) setSessions((await browser.list()).sessions); }, [browser]);
+  const refresh = useCallback(async () => { if (browser) { const list = (await browser.list()).sessions; setSessions(focusSession === null ? list : [...list].sort((a, b) => Number(b.id === focusSession) - Number(a.id === focusSession))); } }, [browser, focusSession]);
   useEffect(() => { void refresh().catch(fail); }, [refresh]);
   useEffect(() => { void browser?.connections?.().then(setConnections).catch(() => undefined); }, [browser]);
   const sessionKey = sessions?.[0]?.id ?? null;
@@ -429,7 +435,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
             <span className="min-w-0 truncate">{tabTitle}</span>
             {session && <button type="button" aria-label={i18n._({ id: "ui.Close session", message: "Close session" })} disabled={busy !== null || !!locked} onClick={() => void act("close", () => browser.close(session.id))} className="-me-1 grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"><StopIcon aria-hidden="true" className="size-3" /></button>}
           </div>
-          {!session && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create(startBody()); await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
+          {!session && !noCreate && <Button variant="ghost" size="icon-xs" aria-label={i18n._({ id: "ui.New tab", message: "New tab" })} disabled={busy !== null || !!locked} onClick={() => void act("start", async () => { const made = await browser.create(startBody()); await browser.handoff(made.id, "A person started this session."); })} className="mb-1"><PlusIcon /></Button>}
           <div className="ms-auto flex items-center gap-2 pb-1.5 text-xs">
             {session && session.resting_hosts.length > 0 && <Pill tone="warn">{i18n._({ id: "ui.Needs you on {sites}", message: "Needs you on {sites}", values: { sites: session.resting_hosts.join(", ") } })}</Pill>}
           </div>
@@ -488,7 +494,7 @@ export function StackBrowserPage({ client, pollMs = 2000, locked = null, startAd
           {connections && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" aria-label={i18n._({ id: "ui.Connection: {name}", message: "Connection: {name}", values: { name: nameOf(active) } })} disabled={busy !== null || !!locked} className="max-w-40 shrink-0 gap-1.5">
+                <Button variant="ghost" size="sm" aria-label={i18n._({ id: "ui.Connection: {name}", message: "Connection: {name}", values: { name: nameOf(active) } })} disabled={busy !== null || !!locked || noCreate} className="max-w-40 shrink-0 gap-1.5">
                   <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${lit}`} />
                   <ShieldIcon aria-hidden="true" className="max-sm:hidden" />
                   <span className="min-w-0 truncate max-sm:sr-only">{nameOf(active)}</span>
