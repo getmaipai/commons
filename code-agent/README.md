@@ -8,4 +8,4 @@ Developer-tier shared Pi definition for MaiPai coding sessions. It pins Pi and d
 - `extensions/todo.mjs` provides a headless todo tool.
 - `tests/` checks rules, manifest paths, and loading in Pi.
 
-Environment variables: `MAIPAI_GUARD_ALLOW_COMMIT=1` permits `git commit` and `git add`; `MAIPAI_GUARD_MAX_STEPS` sets a hard tool-call limit; `MAIPAI_APPROVAL` accepts the JSON approval configuration documented in the extension.
+Environment variables: `MAIPAI_GUARD_ALLOW_COMMIT=1` permits `git commit` and `git add`; `MAIPAI_GUARD_MAX_STEPS` sets a hard tool-call limit; `MAIPAI_APPROVAL` accepts the JSON approval configuration documented in the extension. With `"interactive": true` it asks on screen before each write or command (the terminal interface), and blocks when there is no screen.

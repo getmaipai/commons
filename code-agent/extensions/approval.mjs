@@ -16,7 +16,7 @@ export default function (pi) {
   const config = parseConfig();
   if (config.disabled) return;
   const grants = [...(config.grants || [])];
-  pi.on("tool_call", (event, ctx) => {
+  pi.on("tool_call", async (event, ctx) => {
     if (!["bash", "write", "edit"].includes(event.toolName)) return undefined;
     const input = event.input || {};
     const action = event.toolName === "bash"
@@ -29,6 +29,11 @@ export default function (pi) {
     if (action.tool !== "bash" && config.allowWrites) return undefined;
     const index = grants.findIndex((grant) => grant.tool === action.tool && grant.key === (action.command ?? action.path));
     if (index >= 0) { grants.splice(index, 1); return undefined; }
+    // A person at the screen (the agent's own terminal interface) answers there; with no screen to ask on, the action stays blocked.
+    if (config.interactive) {
+      if (ctx.hasUI && await ctx.ui.confirm(action.tool === "bash" ? "Run this command?" : "Change this file?", action.command ?? action.path)) return undefined;
+      return { block: true, reason: "The person did not allow that action. Do not try it again." };
+    }
     const payload = action.tool === "bash" ? { tool: action.tool, command: action.command } : { tool: action.tool, path: action.path };
     return block("MAIPAI_NEEDS_APPROVAL " + JSON.stringify(payload));
   });
