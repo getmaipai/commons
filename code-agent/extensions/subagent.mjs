@@ -12,8 +12,7 @@ export default function (pi) {
   pi.registerTool({
     name: "subagent", label: "Subagent", description,
     parameters: { type: "object", properties: { task: { type: "string", description: "Read-only question about the code" } }, required: ["task"] },
-    async execute(_id, params, callCtx, ctx) {
-      const signal = callCtx?.signal || ctx?.signal;
+    async execute(_id, params, signal, _onUpdate, ctx) {
       const task = String(params?.task || "");
       const limit = Number(process.env.MAIPAI_SUBAGENT_MAX ?? 3);
       if (started >= limit) return { content: [{ type: "text", text: `The subagent limit of ${limit} has been reached. Continue without another helper.` }], details: { subagent: { task, ok: false, steps: 0, tokens: { input: 0, output: 0 } } } };
