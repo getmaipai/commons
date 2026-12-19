@@ -1,0 +1,8 @@
+{
+  "name": "@maipai/code-agent",
+  "version": "0.1.0",
+  "license": "AGPL-3.0",
+  "type": "module",
+  "scripts": { "test": "bun test" },
+  "dependencies": { "@earendil-works/pi-coding-agent": "1.6.0" }
+}

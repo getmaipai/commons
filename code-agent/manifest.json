@@ -1,0 +1,13 @@
+{
+  "pi": "1.6.0",
+  "defaults": [],
+  "features": {
+    "search": { "tools": ["grep", "ls"] },
+    "todo": { "tools": ["todo"], "extension": "extensions/todo.mjs" },
+    "plan": { "tools": ["read", "grep", "ls"] },
+    "subagents": { "tools": ["fork"] }
+  },
+  "baseTools": ["read", "bash", "edit", "write"],
+  "guards": "extensions/guards.mjs",
+  "approval": "extensions/approval.mjs"
+}

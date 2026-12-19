@@ -68,6 +68,8 @@ if [ "$DOCS_ONLY" = 0 ]; then
     fi
   done
 
+  if [ -f "code-agent/package.json" ]; then (cd code-agent && bun install --silent && { [ "$PRE_ONLY" = 1 ] || bun test; }); fi
+
   if [ -f "spec/pyproject.toml" ]; then
     echo "== spec: ruff"
     (cd spec && uv run ruff check . && uv run ruff format --check .)
