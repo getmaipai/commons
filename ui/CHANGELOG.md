@@ -1,3 +1,7 @@
+## [ui-v0.5.968] - 2026-12-19
+
+- Additive: `StackBrowserPage` takes `focusSession` (show that session first) and `canCreate` (false hides every way to start a session). Replaces ui-v0.5.967, whose package.json still said 0.5.966.
+
 ## [ui-v0.5.966] - 2026-12-16
 
 - Fix: the trigger popover `heading` draws only while the list is open (0.5.965 showed it under a closed composer).
