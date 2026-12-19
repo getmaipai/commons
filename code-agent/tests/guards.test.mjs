@@ -19,15 +19,6 @@ describe("git write guard", () => {
   }
 });
 
-test("third identical call is terminating", async () => {
-  const { default: setup } = await import("../extensions/guards.mjs");
-  const hooks = {}; setup({ on: (event, fn) => hooks[event] = fn });
-  const event = { toolName: "read", input: { path: "x" } };
-  await hooks.tool_call(event, {}); await hooks.tool_call(event, {});
-  const result = await hooks.tool_call(event, {});
-  expect(result).toMatchObject({ block: true, terminate: true });
-});
-
 test("step budget terminates once exceeded", async () => {
   process.env.MAIPAI_GUARD_MAX_STEPS = "1";
   const { default: setup } = await import(`../extensions/guards.mjs?budget=${Date.now()}`);
@@ -35,4 +26,14 @@ test("step budget terminates once exceeded", async () => {
   await hooks.tool_call({ toolName: "read", input: {} }, {});
   expect(await hooks.tool_call({ toolName: "read", input: {} }, {})).toMatchObject({ block: true, terminate: true });
   delete process.env.MAIPAI_GUARD_MAX_STEPS;
+});
+
+test("an allowed command can repeat; a refused one ends the run on the third try", async () => {
+  const { default: ext } = await import("../extensions/guards.mjs");
+  let handler; ext({ on: (_n, h) => { handler = h; } });
+  const call = (command) => handler({ toolName: "bash", input: { command } });
+  for (let i = 0; i < 5; i++) expect(await call("bun test")).toBeUndefined();
+  expect((await call("git push")).terminate).toBeUndefined();
+  await call("git push");
+  expect((await call("git push")).terminate).toBe(true);
 });

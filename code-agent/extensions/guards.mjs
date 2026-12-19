@@ -52,14 +52,17 @@ export default function (pi) {
   pi.on("tool_call", async (event) => {
     steps++;
     if (Number.isFinite(max) && max > 0 && steps > max) return { block: true, terminate: true, reason: `Step budget of ${max} exceeded.` };
-    const key = `${event.toolName}|${JSON.stringify(event.input || {})}`;
-    const count = (calls.get(key) || 0) + 1;
-    calls.set(key, count);
-    if (count >= 3) return { block: true, terminate: true, reason: `This exact ${event.toolName} call has been made 3 times. Stop the run.` };
+    // Only refused calls count: running the same test command again is normal work.
+    const refuse = (reason) => {
+      const key = `${event.toolName}|${JSON.stringify(event.input || {})}`;
+      const count = (calls.get(key) || 0) + 1;
+      calls.set(key, count);
+      return count >= 3 ? { block: true, terminate: true, reason: `${reason} This same call has now been refused 3 times. Stop and report it.` } : { block: true, reason };
+    };
     if (event.toolName !== "bash") return undefined;
     const cmd = String(event.input?.command || "");
-    if (shellWrites(cmd)) return { block: true, reason: SHELL_WRITE_MSG };
-    if (gitWrite(cmd, process.env.MAIPAI_GUARD_ALLOW_COMMIT === "1")) return { block: true, reason: "Git writes are not allowed in this run. Leave changes in the working tree; the dispatcher commits." };
+    if (shellWrites(cmd)) return refuse(SHELL_WRITE_MSG);
+    if (gitWrite(cmd, process.env.MAIPAI_GUARD_ALLOW_COMMIT === "1")) return refuse("Git writes are not allowed in this run. Leave changes in the working tree; the dispatcher commits.");
     return undefined;
   });
 }
