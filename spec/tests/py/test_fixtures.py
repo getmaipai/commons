@@ -731,6 +731,7 @@ def test_source_archive_fixture():
         "device-id-device",
         "device-id-null",
         "instruction",
+        "commitment",
         "created-by-person",
         "created-by-null",
     ],

@@ -76,9 +76,10 @@ class MemoryRecord(BaseModel):
         'fact',
         'state',
         'instruction',
+        'commitment',
     ] = Field(
         ...,
-        description='What the record is about. instruction: a standing rule the person gave the assistant about how to behave for them (answer in short sentences, check the weather when I say it is cold, do not say X). Durable, person scope.',
+        description='What the record is about. commitment: something the person said they would do, or was asked to do, kept open until it is done or dropped (due_at holds the day when one was named; status archived once closed). instruction: a standing rule the person gave the assistant about how to behave for them (answer in short sentences, check the weather when I say it is cold, do not say X). Durable, person scope.',
     )
     tier: Literal['durable', 'episodic', 'observation']
     status: Literal['active', 'superseded', 'archived']
@@ -162,6 +163,10 @@ class MemoryRecord(BaseModel):
     created_at: AwareDatetime
     last_used_at: AwareDatetime
     valid_from: AwareDatetime | None = None
+    due_at: AwareDatetime | None = Field(
+        None,
+        description="A commitment's own due day, when the person named one. Null for any other category or an undated commitment.",
+    )
     valid_to: AwareDatetime | None = Field(
         None,
         description='When the fact stopped being true, distinct from expired_at (when we retired it).',

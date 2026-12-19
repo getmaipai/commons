@@ -16,7 +16,7 @@ export const MemoryRecord = z
       ),
     record_kind: z.enum(["memory", "entity", "episode"]),
     text: z.string().min(1),
-    /**What the record is about. instruction: a standing rule the person gave the assistant about how to behave for them (answer in short sentences, check the weather when I say it is cold, do not say X). Durable, person scope.*/
+    /**What the record is about. commitment: something the person said they would do, or was asked to do, kept open until it is done or dropped (due_at holds the day when one was named; status archived once closed). instruction: a standing rule the person gave the assistant about how to behave for them (answer in short sentences, check the weather when I say it is cold, do not say X). Durable, person scope.*/
     category: z
       .enum([
         "person",
@@ -31,9 +31,10 @@ export const MemoryRecord = z
         "fact",
         "state",
         "instruction",
+        "commitment",
       ])
       .describe(
-        "What the record is about. instruction: a standing rule the person gave the assistant about how to behave for them (answer in short sentences, check the weather when I say it is cold, do not say X). Durable, person scope.",
+        "What the record is about. commitment: something the person said they would do, or was asked to do, kept open until it is done or dropped (due_at holds the day when one was named; status archived once closed). instruction: a standing rule the person gave the assistant about how to behave for them (answer in short sentences, check the weather when I say it is cold, do not say X). Durable, person scope.",
       ),
     tier: z.enum(["durable", "episodic", "observation"]),
     status: z.enum(["active", "superseded", "archived"]),
@@ -309,6 +310,25 @@ export const MemoryRecord = z
     last_used_at: z.string().datetime({ offset: true }),
     valid_from: z
       .union([z.string().datetime({ offset: true }), z.null()])
+      .default(null),
+    /**A commitment's own due day, when the person named one. Null for any other category or an undated commitment.*/
+    due_at: z
+      .union([
+        z
+          .string()
+          .datetime({ offset: true })
+          .describe(
+            "A commitment's own due day, when the person named one. Null for any other category or an undated commitment.",
+          ),
+        z
+          .null()
+          .describe(
+            "A commitment's own due day, when the person named one. Null for any other category or an undated commitment.",
+          ),
+      ])
+      .describe(
+        "A commitment's own due day, when the person named one. Null for any other category or an undated commitment.",
+      )
       .default(null),
     /**When the fact stopped being true, distinct from expired_at (when we retired it).*/
     valid_to: z

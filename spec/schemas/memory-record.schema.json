@@ -28,9 +28,9 @@
       "type": "string",
       "enum": [
         "person", "place", "thing", "preference", "identity", "event",
-        "project", "goal", "relationship", "fact", "state", "instruction"
+        "project", "goal", "relationship", "fact", "state", "instruction", "commitment"
       ],
-      "description": "What the record is about. instruction: a standing rule the person gave the assistant about how to behave for them (answer in short sentences, check the weather when I say it is cold, do not say X). Durable, person scope."
+      "description": "What the record is about. commitment: something the person said they would do, or was asked to do, kept open until it is done or dropped (due_at holds the day when one was named; status archived once closed). instruction: a standing rule the person gave the assistant about how to behave for them (answer in short sentences, check the weather when I say it is cold, do not say X). Durable, person scope."
     },
     "tier": {
       "type": "string",
@@ -171,6 +171,12 @@
       "type": ["string", "null"],
       "format": "date-time",
       "default": null
+    },
+    "due_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "default": null,
+      "description": "A commitment's own due day, when the person named one. Null for any other category or an undated commitment."
     },
     "valid_to": {
       "type": ["string", "null"],
