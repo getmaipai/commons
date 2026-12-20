@@ -16,7 +16,7 @@ describe("the touch-floor rules sit under Tailwind's utilities", () => {
     expect(block).toContain("{ position: relative; }");
     expect(block).toContain("::after {");
     expect(block).toContain("inset: min(0px, calc((100% - 49px) / 2));");
-    expect(block).toContain("min-height: 48px");
+    expect(css.slice(close)).toContain("min-height: 48px"); // unlayered on purpose: a utility must not shrink a text field
   });
   test("no unlayered rule forces position on a focusable element", () => {
     const lines = css.split("\n");
@@ -37,5 +37,15 @@ describe("the touch floor leaves focusable containers alone", () => {
       expect(l).toContain('[role="region"]');
       expect(l).toContain(':has(button');
     }
+  });
+});
+
+// 2026-12-20: Safari ignored a trailing `:not(exempt)` after the `:has()` list on the ::after rule, so the chat rail's Projects toggle
+// grew an invisible layer over the whole column and New chat toggled Projects instead.
+describe("the touch floor's opt-out holds in WebKit", () => {
+  test("both rules put the exempt :not inside its own :where()", () => {
+    const rules = css.split("\n").filter((l) => l.startsWith("  :where(button, a[href]"));
+    expect(rules.length).toBe(2);
+    for (const l of rules) expect(l).toContain(":where(:not([data-touch-target-exempt], [data-touch-target-exempt] *))");
   });
 });
