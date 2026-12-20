@@ -1,6 +1,7 @@
 {
   "id": "sched-once00001",
   "person": "person-sage0001",
+  "companion_id": "companion-maipai",
   "kind": "remind",
   "executor": "hub",
   "once_at": "2026-11-07T15:00:00.000Z",

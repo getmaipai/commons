@@ -30,6 +30,11 @@
       "pattern": "^person-[a-z0-9]{6,}$",
       "description": "The person who owns this task."
     },
+    "companion_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The companion that started this task. Absent means none."
+    },
     "kind": {
       "type": "string",
       "enum": ["remind", "timer", "turn", "device_action", "scene"],

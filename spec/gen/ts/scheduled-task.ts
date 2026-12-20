@@ -29,6 +29,12 @@ export const ScheduledTask = z
       .string()
       .regex(new RegExp("^person-[a-z0-9]{6,}$"))
       .describe("The person who owns this task."),
+    /**The companion that started this task. Absent means none.*/
+    companion_id: z
+      .string()
+      .min(1)
+      .describe("The companion that started this task. Absent means none.")
+      .optional(),
     /**What the task does when it fires.*/
     kind: z
       .enum(["remind", "timer", "turn", "device_action", "scene"])
