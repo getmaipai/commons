@@ -2731,6 +2731,24 @@
     ]
   },
   {
+    "key": "robot.gaze_interest",
+    "scope": "device",
+    "selector": "boolean",
+    "default": false,
+    "label": "Look only at what interests it",
+    "help": "When on, the robot looks only at things it can see and finds interesting, such as people, pets, a screen or a family photo, and rests calmly when there is nothing. Off when the camera is off.",
+    "copy": {
+      "does": "Keeps the robot's gaze on real things, held about as long as a person would."
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home",
+      "bot"
+    ]
+  },
+  {
     "key": "robot.idle.level",
     "scope": "device",
     "selector": "select",

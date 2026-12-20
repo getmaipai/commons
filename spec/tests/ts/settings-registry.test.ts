@@ -278,7 +278,7 @@ describe("SETTINGS-ROBOT-01 declarations", () => {
       "robot.live_view.enabled", "robot.live_view.who", "robot.offlan.tailnet",
       "robot.camera.watch_level", "robot.follow_up.seconds", "robot.idle.level",
       "robot.barge_in.open_mic", "robot.gestures.enabled", "robot.initiative.allowed_here",
-      "robot.sleep.auto", "robot.follow_gaze",
+      "robot.sleep.auto", "robot.follow_gaze", "robot.gaze_interest",
       "robot.voice.id",
       "robot.face.color", "robot.night.mode", "home.robots.enabled",
     ];
@@ -286,6 +286,7 @@ describe("SETTINGS-ROBOT-01 declarations", () => {
     expect(keys.get("robot.offlan.tailnet")?.default).toBe(false);
     expect(keys.get("robot.gestures.enabled")?.default).toBe(false);
     expect(keys.get("robot.follow_gaze")).toMatchObject({ scope: "device", selector: "boolean", default: false });
+    expect(keys.get("robot.gaze_interest")).toMatchObject({ scope: "device", selector: "boolean", default: false, honoured_by: ["home", "bot"] });
     expect(keys.get("robot.sleep.auto")).toMatchObject({ scope: "device", selector: "boolean", default: true, honoured_by: ["home", "bot"] });
     expect(keys.get("robot.voice.id")).toMatchObject({ scope: "device", selector: "select", default: "default", range: { options_from: "voices.tts" }, lives_in: "robot.hello", honoured_by: ["home"] });
     for (const key of ["household.quiet_hours.from", "household.quiet_hours.to"]) expect(keys.get(key)?.honoured_by).toEqual(["home", "bot"]);
