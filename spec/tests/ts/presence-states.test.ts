@@ -38,7 +38,7 @@ describe("PRESENCE-STATES-01", () => {
     const emotionLabels = new Map(emotions.labels.map((label) => [label.label, label.child_band]));
     const childBands = new Set(emotions.labels.map((label) => label.child_band));
     expect(vocab.states.map((row) => row.state)).toEqual([
-      "idle", "present", "listening", "thinking", "working", "speaking", "asking", "done", "concerned", "sleeping", "offline",
+      "idle", "present", "listening", "listening_open", "thinking", "working", "speaking", "asking", "done", "concerned", "sleeping", "offline",
     ]);
     for (const row of vocab.states) {
       expect(PresenceState.parse(row.state)).toBe(row.state);
@@ -99,5 +99,17 @@ describe("PRESENCE-STATES-01", () => {
     expect(RobotState.parse(robot).presence).toBe("idle");
     const legacy = read<Record<string, unknown>>("fixtures/records/robot-state.idle.example.json");
     expect(RobotState.parse(legacy).presence).toBeUndefined();
+  });
+
+  test("listening_open is the follow-up window: it names the listen primitive and falls back to listening", () => {
+    const open = vocab.states.find((row) => row.state === "listening_open");
+    expect(open).toBeDefined();
+    expect(open?.primitive).toBe("listen");
+    expect(open?.eyes).toBe("listening");
+    expect(open?.web.orb).toBe("listening");
+    expect(open?.web.caption).toBe("Still listening");
+    expect((open as { hold?: string } | undefined)?.hold).toBe("perked");
+    expect((open as { closing?: string } | undefined)?.closing).toBe("ease_down");
+    expect(vocab.states.find((row) => row.state === "listening")?.web.caption).toBe("Listening");
   });
 });

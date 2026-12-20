@@ -170,6 +170,7 @@ class RobotState(BaseModel):
             'idle',
             'present',
             'listening',
+            'listening_open',
             'thinking',
             'working',
             'speaking',

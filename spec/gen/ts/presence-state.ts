@@ -10,6 +10,7 @@ export const PresenceState = z
     "idle",
     "present",
     "listening",
+    "listening_open",
     "thinking",
     "working",
     "speaking",

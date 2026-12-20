@@ -153,6 +153,26 @@
       "alert": 0.1
     },
     {
+      "state": "listening_open",
+      "eyes": "listening",
+      "primitive": "listen",
+      "emotion_overlay": null,
+      "web": {
+        "orb": "listening",
+        "agent_status": null,
+        "caption": "Still listening",
+        "child_caption": null
+      },
+      "child_state": "listening",
+      "child_band": "same",
+      "motion": 0.6,
+      "focus": 0.7,
+      "alert": 0.1,
+      "hold": "perked",
+      "closing": "ease_down",
+      "note": "Listening with no wake word needed (the follow-up window). A reader that does not know this state shows `listening`."
+    },
+    {
       "state": "thinking",
       "eyes": "thinking",
       "primitive": "attend",
