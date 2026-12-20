@@ -75,6 +75,7 @@ def test_stt_stream_calls_optional_hold_callback(monkeypatch):
     class Socket:
         def __init__(self):
             self.messages = iter([json.dumps({"t": "hold"}), json.dumps({"t": "final", "v": "done"})])
+
         def recv(self, timeout=None):
             return next(self.messages)
 

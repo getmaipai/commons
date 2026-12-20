@@ -118,7 +118,9 @@ class SttStreamClient:
         self._wake_patience_s = wake_patience_s
         self._connect = connect_fn
 
-    def run(self, capture: AudioCapture, *, patience_s: float | None = None, on_early=None, on_early_cancel=None, on_hold=None) -> SttStreamResult:
+    def run(
+        self, capture: AudioCapture, *, patience_s: float | None = None, on_early=None, on_early_cancel=None, on_hold=None
+    ) -> SttStreamResult:
         """Blocks until a terminal event, or the wake-patience timeout.
         Raises :class:`SttStreamError` if the connection itself drops
         mid-stream (never for a session-level `{t:"error"}`, which is a
