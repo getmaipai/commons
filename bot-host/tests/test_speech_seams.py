@@ -69,6 +69,7 @@ def test_turn_client_reexports_the_shared_turn_event():
 
 def test_stt_stream_calls_optional_hold_callback(monkeypatch):
     import json
+
     from maipai_bot_host.speech.stt_stream import SttStreamClient
 
     class Socket:
