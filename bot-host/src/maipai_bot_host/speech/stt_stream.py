@@ -118,7 +118,7 @@ class SttStreamClient:
         self._wake_patience_s = wake_patience_s
         self._connect = connect_fn
 
-    def run(self, capture: AudioCapture, *, patience_s: float | None = None, on_early=None, on_early_cancel=None) -> SttStreamResult:
+    def run(self, capture: AudioCapture, *, patience_s: float | None = None, on_early=None, on_early_cancel=None, on_hold=None) -> SttStreamResult:
         """Blocks until a terminal event, or the wake-patience timeout.
         Raises :class:`SttStreamError` if the connection itself drops
         mid-stream (never for a session-level `{t:"error"}`, which is a
@@ -126,13 +126,13 @@ class SttStreamClient:
         overrides the wake patience for this call (FOLLOWUP-01's window)."""
         try:
             with self._connect(self._url, additional_headers={"Cookie": f"session={self._cookie}"}) as ws:
-                return self._run_over(ws, capture, patience_s)
+                return self._run_over(ws, capture, patience_s, on_hold=on_hold)
         except SttStreamError:
             raise
         except Exception as exc:  # noqa: BLE001 - any transport failure is link_lost
             raise SttStreamError(f"hub stt connection failed: {exc}") from exc
 
-    def _run_over(self, ws: ClientConnection, capture: AudioCapture, patience_s: float | None = None) -> SttStreamResult:
+    def _run_over(self, ws: ClientConnection, capture: AudioCapture, patience_s: float | None = None, *, on_hold=None) -> SttStreamResult:
         self._await_ready(ws)
         deadline = time.monotonic() + (self._wake_patience_s if patience_s is None else patience_s)
         speaking_seen = False
@@ -161,6 +161,8 @@ class SttStreamClient:
                     if speech_started is not None:
                         speech_total += time.monotonic() - speech_started
                     return self._with_audio(result, blocks, start_index, speech_total)
+                if message.get("t") == "hold" and on_hold is not None:
+                    on_hold()
                 if message.get("t") == "vad":
                     now = time.monotonic()
                     if message.get("speaking"):

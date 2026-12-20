@@ -65,3 +65,23 @@ def test_turn_client_reexports_the_shared_turn_event():
     from maipai_bot_host.speech import turn_client
 
     assert turn_client.TurnEvent is TurnEvent
+
+
+def test_stt_stream_calls_optional_hold_callback(monkeypatch):
+    import json
+    from maipai_bot_host.speech.stt_stream import SttStreamClient
+
+    class Socket:
+        def __init__(self):
+            self.messages = iter([json.dumps({"t": "hold"}), json.dumps({"t": "final", "v": "done"})])
+        def recv(self, timeout=None):
+            return next(self.messages)
+
+    socket = Socket()
+    seen = []
+    client = SttStreamClient("http://example", "cookie")
+    monkeypatch.setattr(client, "_await_ready", lambda _ws: None)
+    monkeypatch.setattr(client, "_recv_nonblocking", lambda _ws: json.loads(next(socket.messages)))
+    result = client._run_over(socket, type("Capture", (), {"poll_blocks": lambda self: []})(), on_hold=lambda: seen.append("hold"))
+    assert result.text == "done"
+    assert seen == ["hold"]

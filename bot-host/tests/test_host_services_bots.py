@@ -492,6 +492,100 @@ def test_the_seam_setters_hold_what_they_are_given(monkeypatch):
     assert seams.data_dir_fn() == Path("/x")
 
 
+def _hold_loop(monkeypatch, *, enabled=True, funnel="idle", muted=False, held=False):
+    import threading
+
+    from maipai_bot_host import run_loop
+    from maipai_bot_host.presence.funnel import FunnelState
+
+    class Expression:
+        def __init__(self):
+            self.cues = []
+            self.rendered = True
+
+        def handle(self, cue, context):
+            self.cues.append((cue, context))
+            from maipai_bot_host.expression.suppression import suppression_reason
+
+            suppressed = suppression_reason("nod", context)
+            return SimpleNamespace(rendered=self.rendered and suppressed is None)
+
+    loop = object.__new__(run_loop.ConversationLoop)
+    loop._nod_on_hold = enabled
+    loop._hold_nods = 0
+    loop._last_hold_nod_at = float("-inf")
+    loop._lock = threading.Lock()
+    loop._state = run_loop.RunLoopState(funnel=FunnelState(funnel), muted=muted)
+    loop._report = SimpleNamespace(holding=held)
+    loop._thermal_state = SimpleNamespace(idle_still=False, gestures_suspended=False)
+    loop._safety_alarm = False
+    loop._power = SimpleNamespace(low_power=False)
+    loop._heat = SimpleNamespace(motion_stopped=False)
+    loop._cue_seq = 0
+    loop._expression = Expression()
+    clock = [100.0]
+    monkeypatch.setattr(run_loop.time, "monotonic", lambda: clock[0])
+    return loop, clock
+
+
+def test_one_hold_renders_one_nod(monkeypatch):
+    loop, _ = _hold_loop(monkeypatch)
+    loop._on_hold()
+    assert len(loop._expression.cues) == 1
+
+
+def test_two_holds_two_seconds_apart_render_one_nod(monkeypatch):
+    loop, clock = _hold_loop(monkeypatch)
+    loop._on_hold()
+    clock[0] += 2
+    loop._on_hold()
+    assert len(loop._expression.cues) == 1
+
+
+def test_fourth_hold_in_one_utterance_renders_no_nod(monkeypatch):
+    loop, clock = _hold_loop(monkeypatch)
+    for _ in range(3):
+        loop._on_hold()
+        clock[0] += 4
+    loop._on_hold()
+    assert len(loop._expression.cues) == 3
+
+
+def test_hold_one_second_after_heard_cue_still_nods(monkeypatch):
+    loop, clock = _hold_loop(monkeypatch)
+    clock[0] += 1
+    loop._on_hold()
+    assert len(loop._expression.cues) == 1
+
+
+@pytest.mark.parametrize("muted,held", [(True, False), (False, True)])
+def test_suppressed_hold_does_not_nod_or_consume_budget(monkeypatch, muted, held):
+    loop, clock = _hold_loop(monkeypatch, muted=muted, held=held)
+    loop._expression.rendered = False
+    loop._on_hold()
+    assert loop._hold_nods == 0
+    assert loop._expression.cues[-1][1].muted is muted
+    assert loop._expression.cues[-1][1].held is held
+    loop._state.muted = False
+    loop._report.holding = False
+    clock[0] += 4
+    loop._expression.rendered = True
+    loop._on_hold()
+    assert loop._hold_nods == 1
+
+
+def test_hold_nods_are_disabled_by_default(monkeypatch):
+    loop, _ = _hold_loop(monkeypatch, enabled=False)
+    loop._on_hold()
+    assert loop._expression.cues == []
+
+
+def test_hold_does_not_nod_while_speaking(monkeypatch):
+    loop, _ = _hold_loop(monkeypatch, funnel="speaking")
+    loop._on_hold()
+    assert loop._expression.cues == []
+
+
 # ---- the rules for shared code -----------------------------------------------------------------------------------------------------------
 
 

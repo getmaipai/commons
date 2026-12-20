@@ -302,6 +302,7 @@ class ConversationLoop:
         identity_clock: Callable[[], float] = time.monotonic,
         audience_check_interval_s: float = _AUDIENCE_CHECK_INTERVAL_S,
         face_search: Callable[[], object] | None = None,
+        nod_on_hold: bool = False,
     ) -> None:
         # MOVE-SCENE-05: the one face search that runs when the body is set down.
         self._face_search = face_search
@@ -383,6 +384,9 @@ class ConversationLoop:
         # scoring and rung 1 stay outside it.
         self._capture_scope = capture_scope or nullcontext
         self._cue_seq = 0
+        self._nod_on_hold = nod_on_hold
+        self._hold_nods = 0
+        self._last_hold_nod_at = float("-inf")
         # A turn was lost to the link and the line about it is still
         # owed. A plain bool, not a count: several lost turns in one
         # outage are announced once. Only the funnel thread reads or
@@ -817,6 +821,23 @@ class ConversationLoop:
     def _render(self, cue: Cue) -> None:
         self._expression.handle(cue, self._suppression_context())
 
+    def _on_hold(self) -> None:
+        """Render a rate-limited thinking nod, independent of normal cue pacing."""
+        if not self._nod_on_hold or self._current_funnel() is FunnelState.SPEAKING:
+            return
+        now = time.monotonic()
+        if self._hold_nods >= 3 or now - self._last_hold_nod_at < 4.0:
+            return
+        # Suppression applies through the standard cue path. Do not count a nod
+        # that the renderer withheld.
+        rendered = self._expression.handle(
+            Cue(phase=Phase.SIGNAL, cue_seq=self._next_cue_seq(), primary_act="inform"),
+            self._suppression_context(),
+        ).rendered
+        if rendered:
+            self._last_hold_nod_at = now
+            self._hold_nods += 1
+
     def _link_lost(self, reason: str = "the hub stopped answering") -> None:
         """Section 7: loss of the hub mid-turn is `cancel`, `link_lost`.
         Renders it once (the stop primitive holds the pose, so the head
@@ -1150,9 +1171,13 @@ class ConversationLoop:
             try:
                 with self._capture_scope():
                     if follow_up_s is None:
-                        stt_result = self._stt.run(self._capture)
+                        self._hold_nods = 0
+                        self._last_hold_nod_at = float("-inf")
+                        stt_result = self._stt.run(self._capture, on_hold=self._on_hold)
                     else:
-                        stt_result = self._stt.run(self._capture, patience_s=follow_up_s)
+                        self._hold_nods = 0
+                        self._last_hold_nod_at = float("-inf")
+                        stt_result = self._stt.run(self._capture, patience_s=follow_up_s, on_hold=self._on_hold)
             except Exception as exc:
                 logger.warning("stt stream failed; back to idle", exc_info=True)
                 # The listen cue already moved the head; a lost stream is a
