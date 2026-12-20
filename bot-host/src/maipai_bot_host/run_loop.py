@@ -206,6 +206,25 @@ _AUDIENCE_CHECK_INTERVAL_S = 0.25
 # the unreachable line, "I can't reach home right now", not this one).
 LINK_RESTORED_LINE = "Sorry, I lost my connection to home for a moment."
 
+_CLOSING_CHARS = "\"'”’)]"
+_SENTENCE_END_RE = re.compile(r"([.!?？。])(?:\s+|$)")
+
+
+def ends_with_question(reply: str | None) -> bool:
+    """True when the last sentence of ``reply`` is a question."""
+    if not reply or not reply.strip():
+        return False
+    parts = _SENTENCE_END_RE.split(reply)  # sentence, terminator, sentence, ... trailing text
+    sentences = [(parts[i] + parts[i + 1]).strip() for i in range(0, len(parts) - 2, 2)]
+    sentences = [s for s in sentences if s]
+    tail = parts[-1].strip()
+    if not tail and sentences:
+        tail = sentences.pop()
+    if not sentences and not tail:
+        return False
+    tail = tail.rstrip(_CLOSING_CHARS).rstrip()
+    return tail.endswith("?") or tail.endswith("？")
+
 
 @dataclass
 class StateTransition:
@@ -1167,6 +1186,8 @@ class ConversationLoop:
             self._enter(FunnelState.LISTENING)
             if follow_up_s is None:
                 self._render(Cue(phase=Phase.HEARD, cue_seq=self._next_cue_seq()))
+            else:
+                self._render_follow_up_cue()
 
             try:
                 with self._capture_scope():
@@ -1260,9 +1281,20 @@ class ConversationLoop:
         self._enter(FunnelState.IDLE)
         if react_move and self._react_hook is not None and not stop_event.is_set():
             self._play_react(react_move, react_allowed)
-        return self._follow_up_window(evidence, stop_event, lost=link_dropped)
+        return self._follow_up_window(evidence, stop_event, lost=link_dropped, reply_text=reply_text)
 
-    def _follow_up_window(self, evidence: SpeakerEvidence | None, stop_event: threading.Event, *, lost: bool) -> float | None:
+    def _render_follow_up_cue(self) -> None:
+        """Mark the heard cue of a follow-up window (HUM-91)."""
+        self._render(Cue(phase=Phase.HEARD, cue_seq=self._next_cue_seq(), follow_up=True))
+
+    def _follow_up_window(
+        self,
+        evidence: SpeakerEvidence | None,
+        stop_event: threading.Event,
+        *,
+        lost: bool,
+        reply_text: str | None = None,
+    ) -> float | None:
         """FOLLOWUP-01: how long to reopen the stream, after the tail, for this
         speaker. Never after a barge-in, a lost link, a mute, a hold or a stop."""
         if self._follow_up is None or lost or self._speak_cut or stop_event.is_set():
@@ -1271,7 +1303,7 @@ class ConversationLoop:
             return None
         if self._is_asleep is not None and self._is_asleep():
             return None
-        seconds = self._follow_up.window(evidence)
+        seconds = self._follow_up.window(evidence, after_question=ends_with_question(reply_text))
         return seconds if seconds > 0 else None
 
     # -- SPEAK-02 / SPEAK-04: who is speaking, who is present ---------------

@@ -45,6 +45,7 @@ class Cue(BaseModel):
     is_confirmation_ask: bool = False
     outcome_ok: bool | None = None
     replaced: bool = False
+    follow_up: bool = False
 
 
 def map_cue_to_primitive(cue: Cue) -> str | None:
