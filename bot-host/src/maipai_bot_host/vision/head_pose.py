@@ -64,9 +64,7 @@ def _solve_one(
     img: npt.NDArray[np.float64], F: float, w: float, h: float, yaw_start_deg: float
 ) -> tuple[npt.NDArray[np.float64], float] | None:
     a = math.radians(yaw_start_deg)
-    rot0 = np.array(
-        [[math.cos(a), 0.0, -math.sin(a)], [0.0, 1.0, 0.0], [math.sin(a), 0.0, math.cos(a)]]
-    )
+    rot0 = np.array([[math.cos(a), 0.0, -math.sin(a)], [0.0, 1.0, 0.0], [math.sin(a), 0.0, math.cos(a)]])
     eye_px = float(np.linalg.norm(img[1] - img[0]))
     depth = _EYE_SPAN_MM * F / eye_px if eye_px > 1e-9 else 600.0
     center_img = img.mean(axis=0)
