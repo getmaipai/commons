@@ -144,4 +144,5 @@ export * from "./turn-composer.js";
 export * from "./turn-label.js";
 export * from "./turn-signal.js";
 export * from "./voice-library-entry.js";
+export * from "./voice-tone.js";
 export * from "./world-place.js";

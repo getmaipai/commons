@@ -1,0 +1,7 @@
+{
+  "cues": [
+    { "cue": "whisper", "score": 0.82 },
+    { "cue": "laugh", "score": 0.35 }
+  ],
+  "effort": "soft"
+}
