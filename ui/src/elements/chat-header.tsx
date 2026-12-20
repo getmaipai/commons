@@ -24,6 +24,10 @@ export interface ChatHeaderProps {
   reserveEnd?: boolean;
   name: string;
   media: ReactNode;
+  /** Optional muted line beneath the name; omitted without affecting the header height. */
+  activityLine?: string;
+  /** Opens the identity details separately from the companion picker. */
+  onOpenIdentity?: () => void;
   onMenu?: () => void;
   onCall?: () => void;
   /** Rendered immediately left of the Call button (for example a conversation actions menu). */
@@ -49,7 +53,7 @@ export interface ChatHeaderProps {
   identityFooter?: ReactNode;
 }
 
-export function ChatHeader({ reserveEnd, name, media, onMenu, onCall, actions, end, menuExpanded, menuControls, identityMenu, identityChoices, identityValue, onIdentityChange, identityLabel = i18n._({ id: "ui.Change companion", message: "Change companion" }), identityIntro, identitySearchLabel, identityNotice, identityFooter }: ChatHeaderProps) {
+export function ChatHeader({ reserveEnd, name, media, activityLine, onOpenIdentity, onMenu, onCall, actions, end, menuExpanded, menuControls, identityMenu, identityChoices, identityValue, onIdentityChange, identityLabel = i18n._({ id: "ui.Change companion", message: "Change companion" }), identityIntro, identitySearchLabel, identityNotice, identityFooter }: ChatHeaderProps) {
   const [search, setSearch] = useState("");
   const searchable = Boolean(identityChoices && identitySearchLabel && identityChoices.length > 5);
   const filteredChoices = identityChoices?.filter((choice) => `${choice.label} ${choice.description ?? ""}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
@@ -58,8 +62,9 @@ export function ChatHeader({ reserveEnd, name, media, onMenu, onCall, actions, e
   const ChevronDownIcon = icons["chevron-down"];
   const identity = <>
     <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full">{media}</span>
-    <span className="flex min-w-0 flex-col text-left"><span className="truncate text-sm font-medium">{name}</span>{identityNotice ? <span role="status" aria-live="polite" className="truncate text-xs text-muted-foreground">{identityNotice}</span> : null}</span>
+    <span className="flex min-w-0 flex-col text-left"><span className="truncate text-sm font-medium">{name}</span>{activityLine ? <span className="truncate text-xs text-muted-foreground">{activityLine}</span> : null}{identityNotice ? <span role="status" aria-live="polite" className="truncate text-xs text-muted-foreground">{identityNotice}</span> : null}</span>
   </>;
+  const identityControl = onOpenIdentity ? <Button variant="ghost" size="sm" aria-label={`Open ${name}`} onClick={onOpenIdentity} className="min-w-0 justify-center gap-2 px-2">{identity}</Button> : identity;
   const picker = identityChoices ? <>
     {identityIntro ? <p className="px-3 py-2 text-xs text-muted-foreground">{identityIntro}</p> : null}
     {searchable ? <div className="p-2" onKeyDown={(event) => event.stopPropagation()}><Input aria-label={identitySearchLabel} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => event.stopPropagation()} /></div> : null}
@@ -75,13 +80,9 @@ export function ChatHeader({ reserveEnd, name, media, onMenu, onCall, actions, e
   return <header className={cn("grid h-14 w-full min-w-0 grid-cols-[1fr_auto_1fr] items-center gap-2 px-4", reserveEnd && "pe-28")}>
     <div className="flex items-center justify-self-start">{onMenu ? <Button variant="ghost" size="icon" aria-label={i18n._({ id: "ui.Open menu", message: "Open menu" })} aria-expanded={menuExpanded} aria-controls={menuControls} onClick={onMenu}><MenuIcon aria-hidden="true" /></Button> : null}</div>
     {picker ? <DropdownMenu onOpenChange={(open) => { if (open) setSearch(""); }}>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" aria-label={identityLabel} className="min-w-0 justify-center gap-2 px-2">
-          {identity}<ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" />
-        </Button>
-      </DropdownMenuTrigger>
+      {onOpenIdentity ? <div className="flex min-w-0 items-center justify-center gap-1">{identityControl}<DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={identityLabel}><ChevronDownIcon aria-hidden="true" /></Button></DropdownMenuTrigger></div> : <DropdownMenuTrigger asChild><Button variant="ghost" size="sm" aria-label={identityLabel} className="min-w-0 justify-center gap-2 px-2">{identity}<ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" /></Button></DropdownMenuTrigger>}
       <DropdownMenuContent align="center" className="max-h-[min(80vh,36rem)] w-[min(22rem,calc(100vw-2rem))]">{picker}</DropdownMenuContent>
-    </DropdownMenu> : <div className="flex min-w-0 items-center justify-center gap-2">{identity}</div>}
+    </DropdownMenu> : <div className="flex min-w-0 items-center justify-center gap-2">{onOpenIdentity ? identityControl : identity}</div>}
     <div className="flex items-center justify-self-end gap-1">
       {actions}
       {onCall ? <Button variant="ghost" size="icon" aria-label={i18n._({ id: "ui.Call {name}", message: "Call {name}", values: { name } })} onClick={onCall}><CallIcon aria-hidden="true" /></Button> : null}

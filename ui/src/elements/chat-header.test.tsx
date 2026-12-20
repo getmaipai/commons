@@ -38,6 +38,25 @@ describe("ChatHeader", () => {
     expect(getByRole("button", { name: "Change companion" })).toBeTruthy();
   });
 
+  test("separates opening identity from the picker when requested", async () => {
+    let opened = 0;
+    const { getByRole, findByText } = render(<ChatHeader name="Marlow" media={<span>portrait</span>} activityLine="Writing a reply" onOpenIdentity={() => opened++} identityMenu={<span>Choose another</span>} identityLabel="Change companion" />);
+    const identityButton = getByRole("button", { name: "Open Marlow" });
+    expect(identityButton.textContent).toContain("portrait");
+    expect(identityButton.textContent).toContain("Writing a reply");
+    fireEvent.click(identityButton);
+    expect(opened).toBe(1);
+    const pickerButton = getByRole("button", { name: "Change companion" });
+    expect(pickerButton.textContent).not.toContain("Marlow");
+    act(() => { fireEvent.pointerDown(pickerButton, { button: 0, ctrlKey: false, pointerId: 8 }); fireEvent.click(pickerButton); });
+    expect(await findByText("Choose another")).toBeTruthy();
+  });
+
+  test("omits the activity line when absent", () => {
+    const { queryByText } = render(<ChatHeader name="Marlow" media={<span />} />);
+    expect(queryByText("Writing a reply")).toBeNull();
+  });
+
   test("draws each choice with its face and reports a selection", async () => {
     const picked: string[] = [];
     const { getByRole, findByRole } = render(<ChatHeader name="Marlow" media={<span />} identityValue="a" onIdentityChange={(value) => picked.push(value)} identityChoices={[{ value: "a", label: "Sprout" }, { value: "b", label: "Rivet", imageUrl: "/rivet.png" }]} />);
