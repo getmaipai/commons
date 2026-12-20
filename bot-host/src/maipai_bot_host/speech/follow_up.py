@@ -87,7 +87,7 @@ class FollowUpPolicy:
         with self._lock:
             self._seconds = self._clamp(value)
 
-    def window(self, evidence: SpeakerEvidence | None) -> float:
+    def window(self, evidence: SpeakerEvidence | None, after_question: bool = False) -> float:
         """Seconds to reopen the stream for this speaker; 0 means do not."""
         seconds = self.seconds
         if seconds <= 0:
@@ -98,5 +98,9 @@ class FollowUpPolicy:
         person = evidence["person"] if evidence is not None else None
         switch = self._directory.follow_up_switch(person) if person is not None else None
         if band in ("adult", "teen"):
-            return seconds if switch is not False else 0.0
-        return seconds if switch is True else 0.0
+            allowed = switch is not False
+        else:
+            allowed = switch is True
+        if not allowed:
+            return 0.0
+        return min(MAX_SECONDS, seconds + 7.0) if after_question else seconds
