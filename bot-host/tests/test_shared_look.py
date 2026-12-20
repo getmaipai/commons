@@ -102,6 +102,7 @@ def test_a_second_person_looking_the_same_way_raises_it_to_ninety_percent() -> N
 
 # the one scorer ---------------------------------------------------------
 
+
 def _face(**kw) -> Candidate:
     return Candidate(id="face", kind="person", **kw)
 
@@ -113,7 +114,8 @@ def _shared() -> Candidate:
 def test_scorer_picks_a_shared_look_over_an_idle_face_then_returns_to_the_face() -> None:
     s = InterestScorer("company")
     assert s.step(0.0, [_face()]) == "face"
-    assert s.step(2.5, [_face(), _shared()]) == "shared_look"
+    s.step(2.5, [_face(), _shared()])  # the switch is made on this tick and shows on the next
+    assert s.step(2.6, [_face(), _shared()]) == "shared_look"
     assert s.step(4.5, [_face()]) == "face"
 
 

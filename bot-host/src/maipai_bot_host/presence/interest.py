@@ -22,6 +22,7 @@ from typing import Literal
 START_ADDRESSING = 1.0  # someone talking to the robot wins everything
 START_MOVING_MAX = 0.8  # a person or pet at full movement
 START_STILL = 0.4  # a person or pet sitting still
+START_SHARED_LOOK = 0.55  # a look someone holds toward something: above a still face, below a moving one
 START_PLAYING_SCREEN = 0.6  # a screen that is playing something
 START_SOUND = 0.3  # a direction a sound came from
 # Movement scales between these two, so a slow walk reads below a still person.
@@ -43,7 +44,7 @@ GAIN_START_PLAYING = 0.2
 GAIN_ADDRESSED = 0.5
 FORGET_AFTER_S = 60.0  # a candidate gone this long starts fresh
 
-Kind = Literal["person", "pet", "screen", "sound"]
+Kind = Literal["person", "pet", "screen", "sound", "shared_look"]
 
 MODES: dict[str, dict[str, object]] = {
     "company": {"looks_for": ["people", "pets", "screens"], "fades": "quickly", "rests_on": "person"},
@@ -158,6 +159,8 @@ class InterestScorer:
             return START_PLAYING_SCREEN if cand.playing else START_SOUND
         if cand.kind == "sound":
             return START_SOUND
+        if cand.kind == "shared_look":
+            return START_SHARED_LOOK
         if cand.moving > 0.0:
             span = START_MOVING_MAX - MOVING_FLOOR_VALUE
             return MOVING_FLOOR_VALUE + span * min(1.0, max(0.0, cand.moving))
@@ -169,6 +172,8 @@ class InterestScorer:
             return FLOOR_SCREEN
         if cand.kind == "sound":
             return FLOOR_SOUND
+        if cand.kind == "shared_look":
+            return FLOOR_BODY
         return FLOOR_BODY
 
     @staticmethod
@@ -191,9 +196,9 @@ class InterestScorer:
 
     def _follows(self, cand: Candidate) -> bool:
         if self.mode == "company":
-            return cand.kind in ("person", "pet", "screen")
+            return cand.kind in ("person", "pet", "screen", "shared_look")
         if self.mode == "watch":
-            return cand.kind != "screen"
+            return cand.kind in ("person", "pet", "sound", "shared_look")
         if self.mode == "viewing":
             return cand.kind == "screen"
         if self.mode == "quiet":
