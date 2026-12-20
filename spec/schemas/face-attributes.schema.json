@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/face-attributes.schema.json",
+  "title": "FaceAttributes",
+  "description": "HUM-50: what a face detector guesses from appearance alone, per detected face. Every attribute is a guess from how the face looks right now, never an identity, and nothing here is stored: no person id appears in this shape, and the household keeps no history of these guesses. Attributes may be null when the face is too small or too blurry to read them confidently; quality says which case this is. Labels come from vocab/face-attribute-labels.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["faces", "model_ids"],
+  "properties": {
+    "faces": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/face" },
+      "description": "One entry per detected face, in detection order."
+    },
+    "model_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Which models produced this reading, so a host can tell two detectors apart without storing anything else."
+    }
+  },
+  "$defs": {
+    "face": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["box", "face_px", "quality", "age", "gender", "race", "expression"],
+      "properties": {
+        "box": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "number", "minimum": 0 },
+          "description": "[x, y, w, h] of the face in pixels, origin at the top-left of the frame."
+        },
+        "face_px": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Face size in pixels (the shorter box side), the single number every attribute guess hangs on."
+        },
+        "quality": {
+          "type": "string",
+          "enum": ["ok", "small", "blurred"],
+          "description": "'ok' means every attribute was readable; 'small' means the face is too few pixels across for reliable guesses; 'blurred' means motion or focus smear the features. Either weak case may carry null attributes."
+        },
+        "age": {
+          "anyOf": [
+            { "$ref": "#/$defs/age" },
+            { "type": "null" }
+          ],
+          "description": "Guessed age in years with a low/high band. A guess from appearance, never an identity."
+        },
+        "gender": {
+          "anyOf": [
+            { "$ref": "#/$defs/gender" },
+            { "type": "null" }
+          ],
+          "description": "Guessed gender presentation as man or woman. A guess from appearance, never an identity."
+        },
+        "race": {
+          "anyOf": [
+            { "$ref": "#/$defs/race" },
+            { "type": "null" }
+          ],
+          "description": "Guessed skin-tone and feature cluster, one of the seven labels in vocab/face-attribute-labels.json. A guess from appearance, never an identity."
+        },
+        "expression": {
+          "anyOf": [
+            { "$ref": "#/$defs/expression" },
+            { "type": "null" }
+          ],
+          "description": "Guessed facial expression with valence (-1 to 1) and arousal (-1 to 1) dials. A guess from appearance, never an identity."
+        }
+      }
+    },
+    "age": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["years", "low", "high"],
+      "properties": {
+        "years": { "type": "number", "minimum": 0, "description": "Point estimate of age in years." },
+        "low": { "type": "number", "minimum": 0, "description": "Lower edge of the confidence band, in years." },
+        "high": { "type": "number", "minimum": 0, "description": "Upper edge of the confidence band, in years." }
+      }
+    },
+    "gender": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "confidence"],
+      "properties": {
+        "label": { "type": "string", "enum": ["man", "woman"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "race": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "confidence"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": ["white", "black", "east_asian", "southeast_asian", "indian", "middle_eastern", "latino"],
+          "description": "One of the seven labels in vocab/face-attribute-labels.json."
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "confidence", "valence", "arousal"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": ["neutral", "smiling", "surprised", "sad", "angry", "afraid", "disgusted", "contempt"],
+          "description": "One of the eight labels in vocab/face-attribute-labels.json."
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "valence": { "type": "number", "minimum": -1, "maximum": 1, "description": "How positive the expression reads, -1 (most negative) to 1 (most positive)." },
+        "arousal": { "type": "number", "minimum": -1, "maximum": 1, "description": "How energetic the expression reads, -1 (calmest) to 1 (most intense)." }
+      }
+    }
+  }
+}

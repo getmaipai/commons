@@ -1,0 +1,32 @@
+{
+  "faces": [
+    {
+      "box": [120, 80, 220, 220],
+      "face_px": 220,
+      "quality": "ok",
+      "age": { "years": 34, "low": 28, "high": 41 },
+      "gender": { "label": "woman", "confidence": 0.93 },
+      "race": { "label": "east_asian", "confidence": 0.71 },
+      "expression": { "label": "smiling", "confidence": 0.88, "valence": 0.8, "arousal": 0.4 }
+    },
+    {
+      "box": [400, 90, 180, 180],
+      "face_px": 180,
+      "quality": "ok",
+      "age": { "years": 61, "low": 55, "high": 68 },
+      "gender": { "label": "man", "confidence": 0.9 },
+      "race": { "label": "middle_eastern", "confidence": 0.64 },
+      "expression": { "label": "neutral", "confidence": 0.77, "valence": 0, "arousal": 0 }
+    },
+    {
+      "box": [40, 300, 24, 24],
+      "face_px": 24,
+      "quality": "small",
+      "age": null,
+      "gender": null,
+      "race": null,
+      "expression": null
+    }
+  ],
+  "model_ids": ["scrfd-10g", "arcface-age-gender", "emote-8"]
+}

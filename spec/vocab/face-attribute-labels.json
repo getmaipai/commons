@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "description": "HUM-50: the closed label sets a face detector guesses from appearance alone. Every label is a guess about how a face looks right now, never an identity, and nothing here is stored. These are the same words schemas/face-attributes.schema.json enforces.",
+  "gender": [
+    { "label": "man", "meaning": "Reads as a man." },
+    { "label": "woman", "meaning": "Reads as a woman." }
+  ],
+  "race": [
+    { "label": "white", "meaning": "Light skin tone with European-typical feature clustering." },
+    { "label": "black", "meaning": "Dark skin tone with African-typical feature clustering." },
+    { "label": "east_asian", "meaning": "East Asian feature clustering." },
+    { "label": "southeast_asian", "meaning": "Southeast Asian feature clustering." },
+    { "label": "indian", "meaning": "South Asian feature clustering." },
+    { "label": "middle_eastern", "meaning": "Middle Eastern feature clustering." },
+    { "label": "latino", "meaning": "Latino feature clustering." }
+  ],
+  "expression": [
+    { "label": "neutral", "meaning": "No strong expression; the resting face.", "valence": 0, "arousal": 0 },
+    { "label": "smiling", "meaning": "Upturned mouth, raised cheeks.", "valence": 0.8, "arousal": 0.4 },
+    { "label": "surprised", "meaning": "Raised brows, widened eyes.", "valence": 0.2, "arousal": 0.7 },
+    { "label": "sad", "meaning": "Lowered mouth corners, heavy lids.", "valence": -0.7, "arousal": -0.3 },
+    { "label": "angry", "meaning": "Tensed brow, narrowed eyes.", "valence": -0.8, "arousal": 0.8 },
+    { "label": "afraid", "meaning": "Raised inner brows, tense mouth.", "valence": -0.6, "arousal": 0.6 },
+    { "label": "disgusted", "meaning": "Wrinkled nose, lifted upper lip.", "valence": -0.7, "arousal": 0.4 },
+    { "label": "contempt", "meaning": "One-sided mouth raise.", "valence": -0.4, "arousal": 0.2 }
+  ]
+}
