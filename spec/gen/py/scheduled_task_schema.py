@@ -73,6 +73,9 @@ class ScheduledTask(BaseModel):
     person: constr(pattern=r'^person-[a-z0-9]{6,}$') = Field(
         ..., description='The person who owns this task.'
     )
+    companion_id: constr(min_length=1) | None = Field(
+        None, description='The companion that started this task. Absent means none.'
+    )
     kind: Literal['remind', 'timer', 'turn', 'device_action', 'scene'] = Field(
         ..., description='What the task does when it fires.'
     )
