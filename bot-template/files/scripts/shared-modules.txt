@@ -134,6 +134,7 @@ presence/observations.py
 presence/power.py
 presence/safety.py
 presence/shared_look.py
+presence/shared_look_feed.py
 presence/sleep_auto.py
 presence/thermal.py
 presence/touch.py

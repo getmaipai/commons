@@ -101,6 +101,7 @@ class _Track:
     raw: FaceVerdict | None = None
     raw_at: float | None = None
     pose: tuple[float, float] | None = None  # head yaw and pitch, degrees; None: not solved
+    landmarks: FiveLandmarks | None = None  # in-memory only; never serialized or logged
 
 
 @dataclass(frozen=True)
@@ -113,6 +114,7 @@ class WatchSnapshot:
     # the live tracks. Together they let `build_present` count a person whose back is turned.
     person_boxes: tuple[tuple[float, float, float, float], ...] = ()
     face_boxes: tuple[tuple[float, float, float, float], ...] = ()
+    attended_landmarks: FiveLandmarks | None = None
 
 
 class VisionWatch:
@@ -253,6 +255,7 @@ class VisionWatch:
                     best.cx, best.cy, best.size, best.last_seen = cx, cy, size, now
                 solved = head_pose(face, FRAME_SIZE[0], FRAME_SIZE[1], _HFOV_DEG)
                 best.pose = None if solved is None else (solved.yaw_deg, solved.pitch_deg)
+                best.landmarks = face
                 best.box = (
                     x / FRAME_SIZE[0],
                     y / FRAME_SIZE[1],
@@ -289,6 +292,14 @@ class VisionWatch:
                 if t.pose is not None and now - t.last_seen <= _FACING_FRESH_S
             )
 
+    def landmarks(self) -> tuple[FiveLandmarks, ...]:
+        """Fresh tracked landmarks for local pose consumers; never serialized."""
+        now = self._clock()
+        with self._lock:
+            if self._level == "off":
+                return ()
+            return tuple(t.landmarks for t in self._tracks if t.landmarks is not None and now - t.last_seen <= _FACING_FRESH_S)
+
     def current(self) -> WatchSnapshot:
         """The effective answer now: present count plus the verdict of
         the largest (nearest) face, recomputed from the live level and
@@ -300,18 +311,19 @@ class VisionWatch:
                 return WatchSnapshot("off", 0, None)
             live = [t for t in self._tracks if now - t.last_seen <= TRACK_LOSS_GRACE_S]
             faces = tuple(t.box for t in live)
+            attended = max(live, key=lambda t: t.size).landmarks if live else None
         people = self._read_person_boxes()
         if not live:
-            return WatchSnapshot(level, 0, None, people, faces)
+            return WatchSnapshot(level, 0, None, people, faces, None)
         with self._lock:
             nearest = max(live, key=lambda t: t.size)
             raw = nearest.raw
             fresh = nearest.raw_at is not None and now - nearest.raw_at <= self._stale_after
         if level == "presence":
-            return WatchSnapshot(level, len(live), _UNKNOWN, people, faces)
+            return WatchSnapshot(level, len(live), _UNKNOWN, people, faces, attended)
         if raw is None or not fresh:
-            return WatchSnapshot(level, len(live), None, people, faces)
-        return WatchSnapshot(level, len(live), self._effective(raw, level), people, faces)
+            return WatchSnapshot(level, len(live), None, people, faces, attended)
+        return WatchSnapshot(level, len(live), self._effective(raw, level), people, faces, attended)
 
     def _read_person_boxes(self) -> tuple[tuple[float, float, float, float], ...]:
         """The fast detector's newest person boxes (cached by it; no frame is read here)."""

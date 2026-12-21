@@ -33,5 +33,7 @@ def test_a_tracked_face_is_reported_with_its_head_direction():
     watch.step()
     (face,) = watch.facing()
     assert face.x > 0.3 and abs(face.yaw_deg) < 25 and face.size > 0
+    snapshot = watch.current()
+    assert snapshot.attended_landmarks == frontal(dx=60.0)
     now[0] += 5.0
     assert watch.facing() == ()

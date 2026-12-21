@@ -58,6 +58,8 @@ from maipai_bot_host.presence.knock import KnockDetector
 from maipai_bot_host.presence.motion_state import MotionState
 from maipai_bot_host.presence.observations import PresenceObservation, read_presence
 from maipai_bot_host.presence.power import HeatLadder, PowerLadder, PowerLevel, child_pool, line_id
+from maipai_bot_host.presence.shared_look import SharedLook
+from maipai_bot_host.presence.shared_look_feed import look_sample_and_company
 from maipai_bot_host.presence.sleep_auto import SleepAutoPolicy
 from maipai_bot_host.presence.thermal import ThermalState
 from maipai_bot_host.presence.touch import AntennaTouchDetector
@@ -88,6 +90,7 @@ from maipai_bot_host.speech.voiceprint import VoiceIdentifier
 from maipai_bot_host.speech.wake import WakeScorer
 from maipai_bot_host.vision.embed import SFaceEmbedder
 from maipai_bot_host.vision.gallery import FaceGallery, FaceVerdict
+from maipai_bot_host.vision.head_pose import head_pose
 from maipai_bot_host.vision.recognize import FaceDetectorLike, recognize_face
 from maipai_bot_host.vision.watch import VisionWatch
 
@@ -322,6 +325,7 @@ class ConversationLoop:
         audience_check_interval_s: float = _AUDIENCE_CHECK_INTERVAL_S,
         face_search: Callable[[], object] | None = None,
         nod_on_hold: bool = False,
+        follow_gaze: Callable[[], bool] | None = None,
     ) -> None:
         # MOVE-SCENE-05: the one face search that runs when the body is set down.
         self._face_search = face_search
@@ -329,6 +333,9 @@ class ConversationLoop:
         self._sensors_settle_until = float("-inf")
         # S-EXPR-04: when given, gaze and idle replace the daemon's own tracker.
         self._attention = attention
+        self._follow_gaze = follow_gaze or (lambda: False)
+        self._shared_look = SharedLook()
+        self._shared_look_next_at = float("-inf")
         self._client = client
         # MOTOR-RECOVER-01 / THERMAL-01: optional, ticked from the presence tick,
         # and neither may ever break it.
@@ -1627,6 +1634,33 @@ class ConversationLoop:
             return
         try:
             facing = self._vision_watch.facing() if self._vision_watch is not None else ()
+            now = self._funnel_clock()
+            shared = None
+            allowed = (
+                self._vision_watch is not None
+                and self._follow_gaze()
+                and not held
+                and not self._quiet_hours()
+                and not bool(self._is_asleep is not None and self._is_asleep())
+                and self._motion_state is MotionState.RESTING
+                and self._tracking_allowed()
+            )
+            if allowed and now >= self._shared_look_next_at:
+                self._shared_look_next_at = now + 0.25
+                snapshot = self._vision_watch.current()
+                landmarks = snapshot.attended_landmarks
+                pose = head_pose(landmarks, 320, 240, 68.75) if landmarks is not None else None
+                others = tuple(face for face in self._vision_watch.landmarks() if face is not landmarks)
+                sample, company = look_sample_and_company(
+                    landmarks,
+                    pose,
+                    others,
+                    lambda face: head_pose(face, 320, 240, 68.75),
+                )
+                busy = self._current_funnel() in (FunnelState.SPEAKING, FunnelState.LISTENING) and observation.speech_detected
+                shared = self._shared_look.step(now, sample, busy, company)
+                if shared is not None and self._attention.interest is not None:
+                    self._attention.interest.note_shared_look(now, bearing_rad=shared.bearing_rad, lifetime_s=shared.lifetime_s)
             # HUM-96: someone facing the robot gets one small acknowledgment; never while it
             # speaks, sleeps, is in quiet hours or runs hot.
             blocked = (

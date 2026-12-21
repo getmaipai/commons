@@ -83,6 +83,11 @@ class Attention:
         self._idle_active = False
 
     @property
+    def interest(self) -> GazeInterest | None:
+        """The optional gaze-interest feed used by local candidate producers."""
+        return self._interest
+
+    @property
     def gaze(self) -> GazeController:
         return self._gaze
 
