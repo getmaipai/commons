@@ -224,3 +224,41 @@ describe("ApprovalCard", () => {
     expect(calls).toEqual([]);
   });
 });
+
+describe("ApprovalCard editable fields", () => {
+  test("renders labelled string and number inputs and reports edits", () => {
+    const changes: [string, string | number][] = [];
+    const view = render(
+      <ApprovalCard
+        state="request"
+        title="Review details"
+        subtitle="Adjust before approving"
+        fields={[
+          { key: "name", label: "Name", type: "string", value: "Mina" },
+          { key: "count", label: "Count", type: "number", value: 3 },
+        ]}
+        onFieldChange={(key, value) => changes.push([key, value])}
+      />,
+    );
+    const name = view.getByRole("textbox", { name: "Name" }) as HTMLInputElement;
+    const count = view.getByRole("spinbutton", { name: "Count" }) as HTMLInputElement;
+    expect(name.value).toBe("Mina");
+    expect(count.value).toBe("3");
+    fireEvent.change(name, { target: { value: "Mina R" } });
+    fireEvent.change(count, { target: { value: "4" } });
+    expect(changes).toEqual([["name", "Mina R"], ["count", 4]]);
+  });
+
+  test("disables editable fields once the request is answered", () => {
+    const view = render(
+      <ApprovalCard
+        state="done"
+        title="Review details"
+        subtitle="Finished"
+        fields={[{ key: "name", label: "Name", type: "string", value: "Mina" }]}
+        onFieldChange={() => {}}
+      />,
+    );
+    expect(view.getByRole("textbox", { name: "Name" }).hasAttribute("disabled")).toBe(true);
+  });
+});

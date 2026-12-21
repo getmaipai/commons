@@ -22,6 +22,13 @@ export type ApprovalScope = "once" | "session";
 /** What the person chose: let it run, or not. */
 export type ApprovalDecision = "allow" | "deny";
 
+export type ApprovalField = {
+  key: string;
+  label: string;
+  type: "string" | "number";
+  value: string | number;
+};
+
 /**
  * Optional, additive props (unset keeps the card exactly as before):
  * `icon` replaces the terminal glyph in the leading tile; `command` may be
@@ -47,6 +54,8 @@ export function ApprovalCard({
   detail,
   scopes,
   numbered,
+  fields,
+  onFieldChange,
   onAllowOnce,
   onAlwaysAllow,
   onDeny,
@@ -67,6 +76,8 @@ export function ApprovalCard({
   | "detail"
   | "scopes"
   | "numbered"
+  | "fields"
+  | "onFieldChange"
   | "onAllowOnce"
   | "onAlwaysAllow"
   | "onDeny"
@@ -86,6 +97,8 @@ export function ApprovalCard({
   scopes?: readonly ApprovalScope[] | undefined;
   /** Keys 1 to 3 pick the request's buttons in order. */
   numbered?: boolean | undefined;
+  fields?: readonly ApprovalField[] | undefined;
+  onFieldChange?: ((key: string, value: string | number) => void) | undefined;
   onAllowOnce?: () => void;
   onAlwaysAllow?: () => void;
   onDeny?: () => void;
@@ -172,6 +185,30 @@ export function ApprovalCard({
           )}
         >
           {detail}
+        </div>
+      )}
+
+      {fields && fields.length > 0 && (
+        <div className="flex flex-col gap-2">
+          {fields.map((item) => (
+            <label key={item.key} className="text-muted-foreground flex flex-col gap-1 text-xs">
+              {item.label}
+              <input
+                type={item.type === "number" ? "number" : "text"}
+                value={item.value}
+                disabled={state !== "request"}
+                onChange={(event) => {
+                  if (item.type === "number") {
+                    const value = event.currentTarget.value;
+                    onFieldChange?.(item.key, value === "" ? "" : Number(value));
+                  } else {
+                    onFieldChange?.(item.key, event.currentTarget.value);
+                  }
+                }}
+                className={cn(field, "text-foreground rounded-xl px-3.5 py-2 text-sm disabled:opacity-60")}
+              />
+            </label>
+          ))}
         </div>
       )}
 

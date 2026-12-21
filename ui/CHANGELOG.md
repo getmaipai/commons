@@ -1,3 +1,7 @@
+## [ui-v0.5.980] - 2026-12-21
+
+- Additive: `ApprovalCard` accepts labelled string and number `fields` with `onFieldChange`, allowing people to edit values before approving. Fields are disabled after the request is answered.
+
 ## [ui-v0.5.979] - 2026-12-21
 
 - Additive: `ToolTimeline` accepts an optional `plan` with steps and progress, rendering the existing `StepList` above tool calls.
