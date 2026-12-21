@@ -1,3 +1,7 @@
+## bot-host-v0.41.0: shared robot health record and estimated battery time (2026-12-20)
+
+Adds `health_record`, health source and voltage curve seams, `/api/resources`, and a capability-gated Home health panel. Voltage-only battery readings can show rough marked estimates. Temperature thresholds are shared with Linux health checks.
+
 ## bot-host-v0.40.0: someone facing the robot gets a turn of the head and one small nod or tilt (HUM-96, 2026-12-20)
 
 With `robot.gaze_interest` on, a face held toward the robot for 0.7 s (head direction from `head_pose`, not eye tracking) outranks every other gaze target. It earns one nod or tilt per look, at most one per 90 s, never while speaking, asleep, in quiet hours, held or fallen. The robot glances away and returns. Numbers are unmeasured.

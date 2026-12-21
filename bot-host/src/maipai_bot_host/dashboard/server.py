@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
-from maipai_bot_host import capabilities, identity, power_panel, seams
+from maipai_bot_host import capabilities, health_record, identity, power_panel, seams
 from maipai_bot_host.cue import Cue, Phase
 from maipai_bot_host.dashboard.hooks import DashboardHooks
 from maipai_bot_host.dashboard.telemetry import TelemetryPump
@@ -132,6 +132,8 @@ class _Handler(BaseHTTPRequestHandler):
             self._json(HTTPStatus.OK, self.server.pump.snapshot())
         elif path == power_panel.ROUTE and capabilities.supports(power_panel.CAPABILITY):
             self._json(HTTPStatus.OK, power_panel.reading())
+        elif path == "/api/resources" and capabilities.supports("health_panel"):
+            self._json(HTTPStatus.OK, health_record.record())
         elif path == "/api/primitives":
             self._json(
                 HTTPStatus.OK,

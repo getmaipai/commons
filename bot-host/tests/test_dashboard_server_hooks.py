@@ -130,6 +130,17 @@ def test_the_server_reports_the_body_and_the_primitives_it_can_render(serve) -> 
     assert status == 200 and snapshot["body"] == "arm" and snapshot["connected"] is True and snapshot["muted"] is False
 
 
+def test_resources_route_needs_health_panel_capability(serve) -> None:
+    identity.configure(
+        identity.BotIdentity(command="demo", api_prefix="/api/demo", settings_port_env="MAIPAI_DEMO_PORT", capabilities=frozenset())
+    )
+    app = serve(settings=_Backend())
+    assert app.json("GET", "/api/resources") == (404, {"error": "not found"})
+    identity.configure(dataclasses.replace(identity.current(), capabilities=frozenset({"health_panel"})))
+    status, record = app.json("GET", "/api/resources")
+    assert status == 200 and record["state"] == "unknown"
+
+
 def test_an_unknown_path_is_a_plain_404_and_the_favicon_is_empty(serve) -> None:
     app = serve(settings=_Backend())
     assert app.json("GET", "/nothing") == (404, {"error": "not found"})

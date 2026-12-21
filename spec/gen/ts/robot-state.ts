@@ -55,13 +55,33 @@ export const RobotState = z
           .gte(0)
           .describe("The measured supply voltage. Omitted when not measured.")
           .optional(),
-        /**The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure it; never estimated for display.*/
+        /**The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure or estimate it.*/
         battery_level: z
           .number()
           .gte(0)
           .lte(1)
           .describe(
-            "The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure it; never estimated for display.",
+            "The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure or estimate it.",
+          )
+          .optional(),
+        /**Measured or estimated whole minutes remaining.*/
+        minutes_left: z
+          .number()
+          .gte(0)
+          .describe("Measured or estimated whole minutes remaining.")
+          .optional(),
+        /**True when minutes_left is a lower bound because the voltage is above the highest curve point.*/
+        minutes_left_is_floor: z
+          .boolean()
+          .describe(
+            "True when minutes_left is a lower bound because the voltage is above the highest curve point.",
+          )
+          .optional(),
+        /**True when battery level and minutes are estimated from voltage.*/
+        estimated: z
+          .boolean()
+          .describe(
+            "True when battery level and minutes are estimated from voltage.",
           )
           .optional(),
         /**When the body last measured this. Omitted when it has never measured.*/
@@ -77,6 +97,102 @@ export const RobotState = z
       .describe(
         "The one power record of every bot: what its own body measured. A producer that sends it derives on_battery (battery or low: true; plugged: false; unknown: null) and battery_level from it.",
       )
+      .optional(),
+    health: z
+      .object({
+        state: z.enum(["ok", "warn", "failed", "unknown"]),
+        /**The one power record of every bot: what its own body measured. A producer that sends it derives on_battery (battery or low: true; plugged: false; unknown: null) and battery_level from it.*/
+        power: z
+          .object({
+            /**plugged in, running on battery, running low, or not known (nothing measured, or the last reading is too old).*/
+            state: z
+              .enum(["plugged", "battery", "low", "unknown"])
+              .describe(
+                "plugged in, running on battery, running low, or not known (nothing measured, or the last reading is too old).",
+              ),
+            /**The measured supply voltage. Omitted when not measured.*/
+            volts: z
+              .number()
+              .gte(0)
+              .describe(
+                "The measured supply voltage. Omitted when not measured.",
+              )
+              .optional(),
+            /**The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure or estimate it.*/
+            battery_level: z
+              .number()
+              .gte(0)
+              .lte(1)
+              .describe(
+                "The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure or estimate it.",
+              )
+              .optional(),
+            /**Measured or estimated whole minutes remaining.*/
+            minutes_left: z
+              .number()
+              .gte(0)
+              .describe("Measured or estimated whole minutes remaining.")
+              .optional(),
+            /**True when minutes_left is a lower bound because the voltage is above the highest curve point.*/
+            minutes_left_is_floor: z
+              .boolean()
+              .describe(
+                "True when minutes_left is a lower bound because the voltage is above the highest curve point.",
+              )
+              .optional(),
+            /**True when battery level and minutes are estimated from voltage.*/
+            estimated: z
+              .boolean()
+              .describe(
+                "True when battery level and minutes are estimated from voltage.",
+              )
+              .optional(),
+            /**When the body last measured this. Omitted when it has never measured.*/
+            updated_at: z
+              .string()
+              .datetime({ offset: true })
+              .describe(
+                "When the body last measured this. Omitted when it has never measured.",
+              )
+              .optional(),
+          })
+          .strict()
+          .describe(
+            "The one power record of every bot: what its own body measured. A producer that sends it derives on_battery (battery or low: true; plugged: false; unknown: null) and battery_level from it.",
+          ),
+        temperatures: z.array(
+          z
+            .object({
+              name: z.string(),
+              celsius: z.number(),
+              state: z.enum(["ok", "warn", "failed", "unknown"]),
+            })
+            .strict(),
+        ),
+        fan: z
+          .object({
+            state: z.enum(["ok", "warn", "failed", "unknown"]),
+            rpm: z.number().gte(0).optional(),
+            percent: z.number().gte(0).lte(100).optional(),
+          })
+          .strict()
+          .optional(),
+        cpu_percent: z.number().gte(0).lte(100).optional(),
+        memory_percent: z.number().gte(0).lte(100).optional(),
+        disk_percent: z.number().gte(0).lte(100).optional(),
+        checks: z.array(
+          z
+            .object({
+              name: z.string(),
+              state: z.enum(["ok", "warn", "failed", "unknown"]),
+              message: z.string(),
+              advice: z.string(),
+            })
+            .strict(),
+        ),
+        updated_at: z.string().datetime({ offset: true }).optional(),
+      })
+      .strict()
       .optional(),
     /**Whether the robot is running on battery power. Null means its body cannot tell; Reachy Mini always sends null per section 7 of the design record. Omission means the producer does not yet report this field.*/
     on_battery: z

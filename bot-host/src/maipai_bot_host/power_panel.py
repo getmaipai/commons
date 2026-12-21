@@ -61,6 +61,33 @@ def reading(now: float | None = None) -> dict[str, Any]:
         value = _number(raw.get(name), top)
         if value is not None:
             record[name] = value
+    minutes = _number(raw.get("minutes_left"), 1e9)
+    if minutes is not None:
+        record["minutes_left"] = minutes
+    if record["state"] in ("battery", "low") and "volts" in record and "battery_level" not in record and seams.power_curve:
+        points = seams.power_curve
+        try:
+            points = tuple((float(v), float(m), float(level)) for v, m, level in points)
+            volts = record["volts"]
+            floor = volts > points[0][0]
+            if volts >= points[0][0]:
+                minutes, level = points[0][1:]
+            elif volts <= points[-1][0]:
+                minutes, level = points[-1][1:]
+            else:
+                for upper, lower in zip(points, points[1:]):
+                    if upper[0] >= volts >= lower[0]:
+                        ratio = (volts - lower[0]) / (upper[0] - lower[0])
+                        minutes = lower[1] + ratio * (upper[1] - lower[1])
+                        level = lower[2] + ratio * (upper[2] - lower[2])
+                        break
+            record["minutes_left"] = round(minutes)
+            record["battery_level"] = level
+            record["estimated"] = True
+            if floor:
+                record["minutes_left_is_floor"] = True
+        except (TypeError, ValueError, IndexError, ZeroDivisionError):
+            pass
     return record
 
 
@@ -85,6 +112,11 @@ _PANEL = """<section id="power" hidden>
     el("power-state").className = state;
     var level = record.battery_level;
     el("power-level").textContent = typeof level === "number" ? Math.round(level * 100) + "%" : "";
+    if (record.estimated && typeof level === "number") el("power-level").textContent = "about " + el("power-level").textContent;
+    if (typeof record.minutes_left === "number") {
+      el("power-level").textContent += (el("power-level").textContent ? " · " : "") + (record.minutes_left_is_floor ? "over " : "about ") +
+        Math.round(record.minutes_left) + " min left" + (record.estimated ? " (estimate)" : "");
+    }
     el("power").hidden = false;
   }
 

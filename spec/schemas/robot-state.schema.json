@@ -25,6 +25,7 @@
       "description": "Whether the robot's clock was last corrected against the hub's. Omission means the producer does not yet report this field."
     },
     "power": { "$ref": "#/$defs/power" },
+    "health": { "$ref": "#/$defs/health" },
     "on_battery": {
       "type": ["boolean", "null"],
       "description": "Whether the robot is running on battery power. Null means its body cannot tell; Reachy Mini always sends null per section 7 of the design record. Omission means the producer does not yet report this field."
@@ -143,13 +144,33 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1,
-          "description": "The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure it; never estimated for display."
+          "description": "The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure or estimate it."
         },
+        "minutes_left": { "type": "number", "minimum": 0, "description": "Measured or estimated whole minutes remaining." },
+        "minutes_left_is_floor": { "type": "boolean", "description": "True when minutes_left is a lower bound because the voltage is above the highest curve point." },
+        "estimated": { "type": "boolean", "description": "True when battery level and minutes are estimated from voltage." },
         "updated_at": {
           "type": "string",
           "format": "date-time",
           "description": "When the body last measured this. Omitted when it has never measured."
         }
+      }
+    },
+    "health": {
+      "title": "RobotHealth",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "power", "temperatures", "checks"],
+      "properties": {
+        "state": { "type": "string", "enum": ["ok", "warn", "failed", "unknown"] },
+        "power": { "$ref": "#/$defs/power" },
+        "temperatures": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "celsius", "state"], "properties": { "name": { "type": "string" }, "celsius": { "type": "number" }, "state": { "type": "string", "enum": ["ok", "warn", "failed", "unknown"] } } } },
+        "fan": { "type": "object", "additionalProperties": false, "required": ["state"], "properties": { "state": { "type": "string", "enum": ["ok", "warn", "failed", "unknown"] }, "rpm": { "type": "number", "minimum": 0 }, "percent": { "type": "number", "minimum": 0, "maximum": 100 } } },
+        "cpu_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "memory_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "disk_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "checks": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "state", "message", "advice"], "properties": { "name": { "type": "string" }, "state": { "type": "string", "enum": ["ok", "warn", "failed", "unknown"] }, "message": { "type": "string" }, "advice": { "type": "string" } } } },
+        "updated_at": { "type": "string", "format": "date-time" }
       }
     }
   }

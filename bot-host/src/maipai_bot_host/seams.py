@@ -21,6 +21,8 @@ footer_css: str = ""  # the bot's page footer style (for example its legal notic
 left_top_html: Callable[[], str] | None = None  # markup above the search field on every page (a robot picker); None or "" draws none
 footer_html_fn: Callable[[], str] | None = None  # returns the bot's page footer markup; None means no footer
 power_source: Callable[[], Mapping[str, Any] | None] | None = None  # () -> the bot's power reading (power_panel); None: unknown
+health_source: Callable[[], Mapping[str, Any] | None] | None = None  # () -> measured health fields
+power_curve: tuple[tuple[float, float, float], ...] | None = None  # (volts, minutes_left, battery_level), highest volts first
 
 settings_backend_factory: Callable[[], Any] | None = None  # () -> the bot's settings page backend (route_get, route_post, language)
 settings_body_limit: Callable[[str], int | None] | None = None  # (path) -> largest POST body in bytes, None = local_guard.MAX_JSON_BODY
@@ -54,6 +56,18 @@ def set_power_source(fn: Callable[[], Mapping[str, Any] | None] | None) -> None:
     0.0 to 1.0, "updated_at": epoch seconds or ISO 8601}``. Only ``state`` is needed; leave out what is not measured, or return None."""
     global power_source
     power_source = fn
+
+
+def set_health_source(fn: Callable[[], Mapping[str, Any] | None] | None) -> None:
+    """Set the bot's measured health reader. Return only available health fields."""
+    global health_source
+    health_source = fn
+
+
+def set_power_curve(curve: Iterable[tuple[float, float, float]] | None) -> None:
+    """Set voltage points ``(volts, minutes_left, battery_level)`` in highest-voltage-first order."""
+    global power_curve
+    power_curve = tuple(curve) if curve is not None else None
 
 
 def set_pin_source(source: Callable[[str, str], Any] | None) -> None:

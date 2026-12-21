@@ -2,6 +2,7 @@
 user/choose-a-brain.md
 user/faq.md
 user/glossary.md
+user/health.md
 user/install-the-host.md
 user/languages.md
 user/local-stack.md

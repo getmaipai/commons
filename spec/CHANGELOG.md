@@ -1,3 +1,7 @@
+## [spec-v0.1.579] - 2026-12-20
+
+- `RobotState` gains optional health (`$defs.health`) with normalized measurements, checks and overall state. Power can include estimated minutes remaining and marks voltage estimates. Additive.
+
 ## [spec-v0.1.578] - 2026-12-20
 
 - `RobotState` gains optional `power` (`$defs.power`): `state` (plugged, battery, low, unknown), optional `volts`, `battery_level` and `updated_at`. The one power record of every bot; the flat `on_battery` and `battery_level` follow from it. Additive; a consumer must be on this version before a producer sends it.
@@ -2517,4 +2521,3 @@ Additive throughout; every existing fixture still validates unchanged.
 ## [spec-v0.1.574] - 2026-12-20
 
 - `scheduled_task` records: optional `companion_id` records which companion started the task; absent means none. Additive.
-

@@ -13,6 +13,8 @@ _REDACT = [
     (re.compile(r"(?i)\b(token|key|password)=(\S+)"), r"\1=***"),
     (re.compile(r"(?i)\b(Authorization)([:=]\s*)(\S+)"), r"\1\2***"),
 ]
+TEMP_WARN_C = 70.0
+TEMP_FAILED_C = 80.0
 
 
 def _when(text: str) -> datetime | None:
@@ -100,7 +102,7 @@ def parse(output: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
             match = re.search(r"temp=(-?\d+(?:\.\d+)?)", text)
             if match:
                 value = float(match.group(1))
-                state = "failed" if value >= 80 else "warn" if value >= 70 else "ok"
+                state = "failed" if value >= TEMP_FAILED_C else "warn" if value >= TEMP_WARN_C else "ok"
                 checks.append(
                     {
                         "name": "Temperature",

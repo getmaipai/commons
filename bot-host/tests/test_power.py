@@ -94,7 +94,8 @@ def test_the_record_matches_the_spec_shape(source):
     assert schema["properties"]["power"] == {"$ref": "#/$defs/power"}
     source({"state": "low", "volts": 6.1, "battery_level": 0.05, "updated_at": NOW})
     record = power_panel.reading(now=NOW)
-    assert set(record) == set(shape["properties"])
+    assert set(record) == {"state", "volts", "battery_level", "updated_at"}
+    assert set(record) <= set(shape["properties"])
     assert set(shape["required"]) == {"state"}
     assert tuple(shape["properties"]["state"]["enum"]) == power_panel.STATES
 

@@ -79,12 +79,66 @@ class Power(BaseModel):
     )
     battery_level: confloat(ge=0.0, le=1.0) | None = Field(
         None,
-        description='The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure it; never estimated for display.',
+        description='The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure or estimate it.',
+    )
+    minutes_left: confloat(ge=0.0) | None = Field(
+        None, description='Measured or estimated whole minutes remaining.'
+    )
+    minutes_left_is_floor: bool | None = Field(
+        None,
+        description='True when minutes_left is a lower bound because the voltage is above the highest curve point.',
+    )
+    estimated: bool | None = Field(
+        None,
+        description='True when battery level and minutes are estimated from voltage.',
     )
     updated_at: AwareDatetime | None = Field(
         None,
         description='When the body last measured this. Omitted when it has never measured.',
     )
+
+
+class Temperature(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    name: str
+    celsius: float
+    state: Literal['ok', 'warn', 'failed', 'unknown']
+
+
+class Fan(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    state: Literal['ok', 'warn', 'failed', 'unknown']
+    rpm: confloat(ge=0.0) | None = None
+    percent: confloat(ge=0.0, le=100.0) | None = None
+
+
+class Check(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    name: str
+    state: Literal['ok', 'warn', 'failed', 'unknown']
+    message: str
+    advice: str
+
+
+class Health(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    state: Literal['ok', 'warn', 'failed', 'unknown']
+    power: Power
+    temperatures: list[Temperature]
+    fan: Fan | None = None
+    cpu_percent: confloat(ge=0.0, le=100.0) | None = None
+    memory_percent: confloat(ge=0.0, le=100.0) | None = None
+    disk_percent: confloat(ge=0.0, le=100.0) | None = None
+    checks: list[Check]
+    updated_at: AwareDatetime | None = None
 
 
 class RobotState(BaseModel):
@@ -120,6 +174,7 @@ class RobotState(BaseModel):
         description="Whether the robot's clock was last corrected against the hub's. Omission means the producer does not yet report this field.",
     )
     power: Power | None = None
+    health: Health | None = None
     on_battery: bool | None = Field(
         None,
         description='Whether the robot is running on battery power. Null means its body cannot tell; Reachy Mini always sends null per section 7 of the design record. Omission means the producer does not yet report this field.',

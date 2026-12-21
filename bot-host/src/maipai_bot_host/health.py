@@ -83,6 +83,9 @@ def build_health(
             + "; ".join(soft_messages[:3])
         )
         state = "degraded"
+    elif any(c["state"] == "unknown" for c in checks):
+        summary = "Some health checks are not known. Check the robot's health reader and try again."
+        state = "degraded"
     elif events:
         summary = "Running, but the logs show errors or warnings. See the list below."
         state = "degraded"

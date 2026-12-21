@@ -46,6 +46,7 @@ hal/envelope.py
 hal/errors.py
 hal/seam.py
 health.py
+health_record.py
 home_page.py
 host_release.py
 host_update.py
