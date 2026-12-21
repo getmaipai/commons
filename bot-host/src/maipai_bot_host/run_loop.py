@@ -1207,13 +1207,13 @@ class ConversationLoop:
                 # The listen cue already moved the head; a lost stream is a
                 # lost turn, so it settles and is announced like any other.
                 self._link_lost(f"speech stream lost: {exc}")
+                self._enter(FunnelState.IDLE)
+                return None
             else:
                 if follow_up_s is not None and stt_result.kind != "final":
                     self._render(Cue(phase=Phase.DONE, cue_seq=self._next_cue_seq(), follow_up=True))
             finally:
                 self._stt.on_ease_down = None
-                self._enter(FunnelState.IDLE)
-                return None
 
             if stt_result.kind != "final" or not stt_result.text:
                 self._enter(FunnelState.IDLE)
