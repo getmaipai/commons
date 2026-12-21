@@ -20,6 +20,7 @@ from maipai_bot_host.expression.gaze import FaceSample, GazeController, GazeOutp
 from maipai_bot_host.expression.idle import IdleLevel, IdlePolicy
 from maipai_bot_host.hal.seam import AntennaPositions, HeadPose
 from maipai_bot_host.presence.doa import DoaAction, DoaResolver, sdk_angle_to_bearing
+from maipai_bot_host.presence.gaze_attend import GazeInterest
 from maipai_bot_host.presence.observations import PresenceObservation
 
 # A face counts as "present" for idle micro-poses this long after it was last seen.
@@ -60,8 +61,11 @@ class Attention:
         clock: Callable[[], float],
         level_provider: Callable[[], IdleLevel] = lambda: "calm",
         rng: random.Random | None = None,
+        interest: GazeInterest | None = None,
     ) -> None:
         now = clock()
+        self._interest = interest
+        self._looked: tuple[str, float] | None = None
         self._engine = engine
         self._clock = clock
         self._gaze = GazeController(now=now)
@@ -100,7 +104,18 @@ class Attention:
             face = FaceSample(x, y, stamp)
             self._followed = (x, y)
             self._last_face_seen = stamp
-        if face is None:
+        interest_on = self._interest is not None and self._interest.on
+        self._gaze.look_around_allowed = True
+        if interest_on:
+            assert self._interest is not None
+            faces = observation.faces or (((observation.face_x, observation.face_y or 0.0),) if face is not None else ())
+            decision = self._interest.decide(now, faces, self._gaze.head_yaw)
+            self._gaze.look_around_allowed = decision.kind == "scan"
+            if face is None:
+                self._perform(now, decision)
+                if observation.speech_detected:
+                    self._point_at_sound(now, observation)
+        elif face is None:
             self._point_at_sound(now, observation)
 
         out = self._gaze.update(now, face)
@@ -125,6 +140,18 @@ class Attention:
             AntennaPositions(left=idle.antenna_left, right=idle.antenna_right),
         )
         self._idle_active = True
+
+    def _perform(self, now: float, decision) -> None:
+        """Hold a look at a detected thing; with nothing to look at, do nothing (the ladder eases home)."""
+        if decision.kind != "look" or decision.bearing_rad is None or decision.target_id is None:
+            self._looked = None
+            return
+        same = self._looked is not None and self._looked[0] == decision.target_id and abs(self._looked[1] - decision.bearing_rad) < 0.05
+        if same:
+            self._gaze.hold(now)
+        else:
+            self._gaze.look_at(now, head_yaw=decision.bearing_rad)
+            self._looked = (decision.target_id, decision.bearing_rad)
 
     def _point_at_sound(self, now: float, observation: PresenceObservation) -> None:
         if observation.doa_angle_rad is None:

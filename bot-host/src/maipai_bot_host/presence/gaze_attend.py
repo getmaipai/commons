@@ -1,0 +1,66 @@
+"""HUM-95b: the glue that lets ``Attention`` use ``GazeChooser`` (off unless the setting is on).
+
+The chooser needs objects the vision part detected. Faces come for free from the
+presence observation; anything else (a pet, a screen, a family photo) is handed in
+by the host through ``note_object`` when a look result arrives. Bearings are
+world-frame head yaw in radians, the frame ``GazeController`` uses. A body never
+decides where to look: it feeds this and performs what ``Attention`` does with it.
+"""
+
+from __future__ import annotations
+
+import random
+from collections.abc import Callable
+
+from maipai_bot_host.presence.gaze_interest import GazeChooser, GazeDecision, SceneObject
+
+CAMERA_HFOV_RAD = 1.2  # horizontal field of view; UNMEASURED
+MOVING_FULL_RAD_S = 0.5  # a face drifting this fast reads as fully moving
+FORGET_STATIC_S = 300.0
+
+
+class GazeInterest:
+    """Scene memory plus the chooser, behind one ``enabled`` setting provider."""
+
+    def __init__(
+        self,
+        *,
+        enabled: Callable[[], bool] = lambda: False,
+        rng: random.Random | None = None,
+        hfov_rad: float = CAMERA_HFOV_RAD,
+    ) -> None:
+        self._enabled = enabled
+        self._hfov = hfov_rad
+        self.chooser = GazeChooser(rng=rng or random.Random(), enabled=enabled)
+        self._stored: dict[str, SceneObject] = {}
+        self._last_person: dict[str, tuple[float, float]] = {}
+
+    @property
+    def on(self) -> bool:
+        return bool(self._enabled())
+
+    def note_object(self, obj: SceneObject) -> None:
+        """A detection from the host's vision feed (anything but the faces Attention already sees)."""
+        self._stored[obj.id] = obj
+
+    def note_shared_look(self, now: float, *, bearing_rad: float, lifetime_s: float) -> None:
+        self.chooser.note_shared_look(now, bearing_rad=bearing_rad, lifetime_s=lifetime_s)
+
+    def decide(self, now: float, faces, head_yaw: float, *, busy: bool = False) -> GazeDecision:
+        objects = [o for o in self._stored.values() if now - o.seen_at <= FORGET_STATIC_S]
+        self._stored = {o.id: o for o in objects}
+        seen_now = set()
+        for i, (x, _y) in enumerate(faces):
+            ident = f"person:{i}"
+            bearing = head_yaw - x * self._hfov / 2.0
+            moving = 0.0
+            prev = self._last_person.get(ident)
+            if prev is not None and now > prev[1]:
+                moving = min(1.0, abs(bearing - prev[0]) / (now - prev[1]) / MOVING_FULL_RAD_S)
+            self._last_person[ident] = (bearing, now)
+            seen_now.add(ident)
+            objects.append(SceneObject(id=ident, kind="person", bearing_rad=bearing, seen_at=now, moving=moving))
+        for ident in list(self._last_person):
+            if ident not in seen_now:
+                del self._last_person[ident]
+        return self.chooser.step(now, objects, busy=busy)

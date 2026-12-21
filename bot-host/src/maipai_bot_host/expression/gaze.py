@@ -99,6 +99,7 @@ class GazeController:
         self._drop_pose: tuple[float, float, float] | None = None
         self._look_started: float | None = None
         self._released = True
+        self.look_around_allowed = True  # False: the loss ladder never sweeps an empty room
 
     @property
     def tracking(self) -> bool:
@@ -137,6 +138,12 @@ class GazeController:
         if lost_for < DROP_S:
             return self._emit(force=False)
         return self._ladder(now, lost_for)
+
+    def hold(self, now: float) -> None:
+        """Keep a look made with ``look_at`` alive: the loss ladder does not start while this is called."""
+        if self._last_seen is not None:
+            self._last_seen = now
+            self._drop_pose = None
 
     def look_at(self, now: float, *, head_yaw: float, body_yaw: float | None = None) -> None:
         """Point the gaze somewhere without a face (a DoA turn); the loss ladder then runs."""
@@ -200,6 +207,11 @@ class GazeController:
         self._head_yaw = self._head_pitch = self._body_yaw = 0.0
         if lost_for < LOOK_AROUND_AFTER_S:
             return self._emit()
+        if not self.look_around_allowed and self._look_started is None:
+            self._last_seen = None
+            self._drop_pose = None
+            self._sent = None
+            return None
         if self._look_started is None:
             self._look_started = now
         elapsed = now - self._look_started
