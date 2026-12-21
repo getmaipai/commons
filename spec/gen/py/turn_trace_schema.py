@@ -46,7 +46,7 @@ class Stage(BaseModel):
 
 class TurnTrace(BaseModel):
     """
-    One robot turn, stage by stage, kept only while an admin has turn tracing on. It holds no words, names or record ids: a stage is a name from a closed list, a time offset, and short machine tokens.
+    One robot turn, stage by stage, kept only while an admin has turn tracing on. It holds no names or record ids, and no words except the optional heard and reply lines (Home rule 6a's turn record exception, adult turns only): a stage is a name from a closed list, a time offset, and short machine tokens.
     """
 
     model_config = ConfigDict(
@@ -55,6 +55,13 @@ class TurnTrace(BaseModel):
     id: constr(pattern=r'^tr-[a-z0-9]{6,32}$')
     surface: Literal['robot']
     started_at: AwareDatetime
+    heard: constr(max_length=2000) | None = Field(
+        None,
+        description='What was heard in this turn, only while the turn trace is on, and never for a child or teen.',
+    )
+    reply: constr(max_length=2000) | None = Field(
+        None, description='The words said back, under the same limits as heard.'
+    )
     stages: list[Stage] = Field(..., max_length=64)
     provenance: constr(min_length=1, max_length=300)
     hlc: constr(pattern=r'^[0-9]+:[0-9]+:[a-z0-9]{6,}$')

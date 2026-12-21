@@ -4,12 +4,26 @@
 
 import { z } from "zod";
 
-/**One robot turn, stage by stage, kept only while an admin has turn tracing on. It holds no words, names or record ids: a stage is a name from a closed list, a time offset, and short machine tokens.*/
+/**One robot turn, stage by stage, kept only while an admin has turn tracing on. It holds no names or record ids, and no words except the optional heard and reply lines (Home rule 6a's turn record exception, adult turns only): a stage is a name from a closed list, a time offset, and short machine tokens.*/
 export const TurnTrace = z
   .object({
     id: z.string().regex(new RegExp("^tr-[a-z0-9]{6,32}$")),
     surface: z.literal("robot"),
     started_at: z.string().datetime({ offset: true }),
+    /**What was heard in this turn, only while the turn trace is on, and never for a child or teen.*/
+    heard: z
+      .string()
+      .max(2000)
+      .describe(
+        "What was heard in this turn, only while the turn trace is on, and never for a child or teen.",
+      )
+      .optional(),
+    /**The words said back, under the same limits as heard.*/
+    reply: z
+      .string()
+      .max(2000)
+      .describe("The words said back, under the same limits as heard.")
+      .optional(),
     stages: z
       .array(
         z
@@ -64,6 +78,6 @@ export const TurnTrace = z
   })
   .strict()
   .describe(
-    "One robot turn, stage by stage, kept only while an admin has turn tracing on. It holds no words, names or record ids: a stage is a name from a closed list, a time offset, and short machine tokens.",
+    "One robot turn, stage by stage, kept only while an admin has turn tracing on. It holds no names or record ids, and no words except the optional heard and reply lines (Home rule 6a's turn record exception, adult turns only): a stage is a name from a closed list, a time offset, and short machine tokens.",
   );
 export type TurnTrace = z.infer<typeof TurnTrace>;

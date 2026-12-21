@@ -1,3 +1,7 @@
+## [spec-v0.1.583] - 2026-12-21
+
+- `TurnTrace` gains optional `heard` and `reply` (the words of an adult robot turn, kept only while turn tracing is on). Additive.
+
 ## [spec-v0.1.582] - 2026-12-21
 
 - Adds `TurnTrace`: one robot turn stage by stage (closed stage list, offsets and machine tokens, no words), kept only while an admin has turn tracing on. Additive.
