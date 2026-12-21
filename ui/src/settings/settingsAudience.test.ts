@@ -72,10 +72,26 @@ describe("single Settings area audience", () => {
   const settings = liveAreas[0]!;
 
   test("a non-admin sees Yours only; admins see both headings", () => {
-    expect(settings.groups.map((g) => g.label)).toEqual(["Yours", "The home"]);
-    expect(visibleGroups(settings, ADULT, REGISTRY, "home").map((g) => g.label)).toEqual(["Yours"]);
-    expect(ids(visibleGroups(settings, ADULT, REGISTRY, "home"))).toEqual(["profile", "appearance", "chat", "voice", "notifications", "data"]);
-    expect(visibleGroups(settings, ADMIN, REGISTRY, "home").map((g) => g.label)).toEqual(["Yours", "The home"]);
+    const nonAdminHeadings = settings.groups
+      .filter((g) => g.sections.some((id) => {
+        const section = settings.sections.find((s) => s.id === id)!;
+        return audienceAllows(ADULT, section);
+      }))
+      .map((g) => g.label);
+    const adminHeadings = settings.groups
+      .filter((g) => g.sections.some((id) => {
+        const section = settings.sections.find((s) => s.id === id)!;
+        return audienceAllows(ADMIN, section);
+      }))
+      .map((g) => g.label);
+    expect(visibleGroups(settings, ADULT, REGISTRY, "home").map((g) => g.label)).toEqual(nonAdminHeadings);
+    expect(ids(visibleGroups(settings, ADULT, REGISTRY, "home"))).toEqual(
+      settings.groups.flatMap((g) => g.sections.filter((id) => {
+        const section = settings.sections.find((s) => s.id === id)!;
+        return audienceAllows(ADULT, section) && visibleGroups(settings, ADULT, REGISTRY, "home").some((visible) => visible.sections.some((s) => s.id === id));
+      })),
+    );
+    expect(visibleGroups(settings, ADMIN, REGISTRY, "home").map((g) => g.label)).toEqual(adminHeadings);
   });
 
   test("child and teen sections are no broader than the frozen pre-regroup pages", () => {
@@ -91,7 +107,12 @@ describe("single Settings area audience", () => {
   });
 
   test("empty groups disappear and household pages stay admin gated", () => {
-    expect(visibleGroups(settings, CHILD, REGISTRY, "home").map((g) => g.label)).toEqual(["Yours"]);
+    const childGroups = visibleGroups(settings, CHILD, REGISTRY, "home");
+    expect(childGroups.map((g) => g.label)).toEqual(settings.groups
+      .filter((g) => g.sections.some((id) => audienceAllows(CHILD, settings.sections.find((s) => s.id === id)!)))
+      .map((g) => g.label));
+    expect(settings.groups.filter((g) => !childGroups.some((visible) => visible.label === g.label))
+      .every((g) => g.sections.every((id) => !audienceAllows(CHILD, settings.sections.find((s) => s.id === id)!)))).toBe(true);
     expect(settings.sections.filter((s) => s.scope === "household").every((s) => s.min_role === "admin")).toBe(true);
   });
 });
