@@ -1,4 +1,4 @@
-## Unreleased: interest-driven gaze (HUM-95, 2026-12-20)
+## bot-host-v0.37.0: interest-driven gaze (HUM-95, 2026-12-20)
 
 New `presence.gaze_interest`: `GazeChooser` picks what a bot looks at from things the vision part detected and recently saw (people, pets, moving things, screens, lights, sounds, family photos and paintings), holds each for a human dwell, tires of it and comes back later. A bearing with nothing detected is never a target; with nothing worth a look it answers `rest` or, rarely, `scan`. Off unless the `robot.gaze_interest` setting is on. Additive.
 
