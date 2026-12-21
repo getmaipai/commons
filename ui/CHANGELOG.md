@@ -1,3 +1,7 @@
+## [ui-v0.5.983] - 2026-12-21
+
+- Added: `QuickConfirm` Element (`src/elements/quick-confirm.tsx`), a two-button quick answer under a message: primary "Yes" and secondary "Cancel" with overridable `confirmLabel` and `cancelLabel`, plus `onConfirm`, `onCancel`, `disabled` and `busy`. One tap calls the handler once, then both buttons disable so a double tap cannot send twice. Buttons use the kit Button primitive at the 44px touch size; the pair sits in a `role="group"` named by the `label` prop (default "Quick answer").
+
 ## [ui-v0.5.982] - 2026-12-21
 
 - Additive: code blocks over 20 lines fold to 12 with a "Show all N lines" toggle; on touch devices Return in the composer inserts a newline; the thread follows new output only while the reader is near the bottom. (ui-v0.5.981 was tagged before this version bump; use 0.5.982.)
