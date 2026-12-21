@@ -1,3 +1,7 @@
+## bot-host-v0.38.0: Look objects, sound and shared look feed the interest gaze (HUM-95d, 2026-12-20)
+
+New `presence.look_feed.LookFeed` and `GazeInterest.note_look`, `note_sound`: the Stack's `LookResult.objects` (label, box) become pets, screens, lights, paintings, family photos and moving things at a world bearing; objects with no box are dropped. A sound bearing or a shared look counts only when something detected is within 20 degrees, and then points at that thing, never at the empty direction. Whether a screen is playing is not in the Look result: the caller passes it. Additive.
+
 ## bot-host-v0.37.0: interest-driven gaze (HUM-95, 2026-12-20)
 
 New `presence.gaze_interest`: `GazeChooser` picks what a bot looks at from things the vision part detected and recently saw (people, pets, moving things, screens, lights, sounds, family photos and paintings), holds each for a human dwell, tires of it and comes back later. A bearing with nothing detected is never a target; with nothing worth a look it answers `rest` or, rarely, `scan`. Off unless the `robot.gaze_interest` setting is on. Additive.

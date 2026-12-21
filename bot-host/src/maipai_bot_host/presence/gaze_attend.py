@@ -13,8 +13,8 @@ import random
 from collections.abc import Callable
 
 from maipai_bot_host.presence.gaze_interest import GazeChooser, GazeDecision, SceneObject
+from maipai_bot_host.presence.look_feed import CAMERA_HFOV_RAD, LookFeed
 
-CAMERA_HFOV_RAD = 1.2  # horizontal field of view; UNMEASURED
 MOVING_FULL_RAD_S = 0.5  # a face drifting this fast reads as fully moving
 FORGET_STATIC_S = 300.0
 
@@ -34,6 +34,7 @@ class GazeInterest:
         self._hfov = hfov_rad
         self.chooser = GazeChooser(rng=rng or random.Random(), enabled=self._enabled)
         self._stored: dict[str, SceneObject] = {}
+        self._feed = LookFeed(hfov_rad=hfov_rad)
         self._last_person: dict[str, tuple[float, float]] = {}
 
     @property
@@ -46,12 +47,26 @@ class GazeInterest:
         if isinstance(value, bool):
             self._flag = value
 
+    def note_look(self, now: float, *, head_yaw: float, objects, playing: dict[str, float] | None = None) -> None:
+        """A Look result (``LookResult.objects``) taken with the head at ``head_yaw``: its detected things become candidates."""
+        for obj in self._feed.from_look(now, head_yaw=head_yaw, objects=objects, playing=playing):
+            self.note_object(obj)
+
+    def note_sound(self, now: float, *, bearing_rad: float) -> None:
+        """A non-speech sound direction: a candidate only when it points at something detected."""
+        obj = self._feed.sound(now, bearing_rad=bearing_rad)
+        if obj is not None:
+            self.note_object(obj)
+
     def note_object(self, obj: SceneObject) -> None:
         """A detection from the host's vision feed (anything but the faces Attention already sees)."""
         self._stored[obj.id] = obj
 
     def note_shared_look(self, now: float, *, bearing_rad: float, lifetime_s: float) -> None:
-        self.chooser.note_shared_look(now, bearing_rad=bearing_rad, lifetime_s=lifetime_s)
+        """A person's held look (HUM-82): a glance, but only at a detected thing near that bearing."""
+        snapped = self._feed.shared_bearing(now, bearing_rad)
+        if snapped is not None:
+            self.chooser.note_shared_look(now, bearing_rad=snapped, lifetime_s=lifetime_s)
 
     def decide(self, now: float, faces, head_yaw: float, *, busy: bool = False) -> GazeDecision:
         objects = [o for o in self._stored.values() if now - o.seen_at <= FORGET_STATIC_S]
