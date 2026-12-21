@@ -27,7 +27,7 @@ function tempKeystore() {
 describe("getOrCreateHexKey (file backend)", () => {
   test("imports a backup key, returns it from getOrCreate, and is idempotent", () => {
     const { keysDir, keystore } = tempKeystore();
-    const key = "0123456789abcdef".repeat(4);
+    const key = "0123456789abcdef".repeat(4); // gitleaks:allow (test fixture, not a secret)
     try {
       expect(keystore.importHexKey("restored", key)).toBe("imported");
       expect(keystore.getOrCreateHexKey("restored")).toBe(key);
@@ -39,7 +39,7 @@ describe("getOrCreateHexKey (file backend)", () => {
 
   test("refuses a different key without changing the stored key", () => {
     const { keysDir, keystore } = tempKeystore();
-    const key = "0123456789abcdef".repeat(4);
+    const key = "0123456789abcdef".repeat(4); // gitleaks:allow (test fixture, not a secret)
     try {
       keystore.importHexKey("restored", key);
       expect(() => keystore.importHexKey("restored", "abcdef0123456789".repeat(4))).toThrow(/different key is already stored.*nothing was changed/i);
@@ -51,7 +51,7 @@ describe("getOrCreateHexKey (file backend)", () => {
 
   test("validates length and hex characters, and normalizes whitespace, prefix, and case", () => {
     const { keysDir, keystore } = tempKeystore();
-    const key = "abcdef0123456789".repeat(4);
+    const key = "abcdef0123456789".repeat(4); // gitleaks:allow (test fixture, not a secret)
     try {
       expect(() => keystore.importHexKey("short", "a".repeat(63))).toThrow(/64 letters and numbers/);
       expect(() => keystore.importHexKey("invalid", "g" + key.slice(1))).toThrow(/only letters and numbers/);
