@@ -307,3 +307,11 @@ describe("PackageManifest.companion register dials (NAT-06)", () => {
     expect(() => PackageManifest.parse({ ...COMPANION_BASE, companion: { ...COMPANION_BASE.companion, social: { warmth: 70 } } })).toThrow();
   });
 });
+
+describe("PackageManifest read_only", () => {
+  test("is optional, boolean, and absent means not read-only", () => {
+    expect(PackageManifest.parse(BASE).read_only).toBeUndefined();
+    expect(PackageManifest.parse({ ...BASE, read_only: true }).read_only).toBe(true);
+    expect(PackageManifest.safeParse({ ...BASE, read_only: "yes" }).success).toBe(false);
+  });
+});

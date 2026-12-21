@@ -1,3 +1,7 @@
+## [spec-v0.1.585] - 2026-12-21
+
+- `PackageManifest` gains optional `read_only` (every call only reads, so a host may run calls in parallel). Additive.
+
 ## [spec-v0.1.584] - 2026-12-21
 
 - `robot.wake.stare` (look to wake) is on by default.
