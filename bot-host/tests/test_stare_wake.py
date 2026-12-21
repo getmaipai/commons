@@ -28,7 +28,7 @@ def test_facing_past_it_far_away_faces_and_shut_eyes_do_not_count():
 def test_it_takes_a_look_away_and_the_cooldown_to_wake_again():
     gate = StareWake()
     assert fired(gate, [AT_ME] * 20) == [1.0]
-    assert fired(gate, [None] * 20 + [AT_ME] * 30, start=2.0) == []          # still cooling down
+    assert fired(gate, [None] * 20 + [AT_ME] * 30, start=2.0) == []  # still cooling down
     assert fired(gate, [None] * 20 + [AT_ME] * 30, start=20.0) == [23.0]
 
 
