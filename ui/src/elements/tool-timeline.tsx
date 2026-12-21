@@ -10,6 +10,12 @@ import { cn } from "cn";
 import { collapsePanel, ShimmerLabel, SwapLabel } from "./surfaces";
 import { take } from "./range";
 import { Source, SourceIcon, SourceTitle } from "./sources.aui";
+import { StepList, type StepListStep } from "./step-list";
+
+export interface ToolTimelinePlan {
+  steps: readonly StepListStep[];
+  progress: string;
+}
 
 export interface TimelineSite {
   host: string;
@@ -46,6 +52,8 @@ export interface ToolTimelineProps {
    * kit never hardcodes a home route, the same seam `SourcesFooterContent`
    * (NextChatPage.tsx) already passes into `SourceIcon` directly. */
   faviconUrl?: (domain: string) => string;
+  /** Optional long-running work plan shown above the tool-call timeline. */
+  plan?: ToolTimelinePlan;
 }
 
 export function ToolTimeline({
@@ -59,8 +67,16 @@ export function ToolTimeline({
   stats,
   className,
   faviconUrl,
+  plan,
 }: ToolTimelineProps) {
   return (
+    <div className="flex w-full flex-col gap-2.5">
+    {plan && (
+      <div data-slot="tool-timeline-plan" className="flex flex-col gap-1">
+        <StepList steps={plan.steps} />
+        <p className="text-muted-foreground text-xs">{plan.progress}</p>
+      </div>
+    )}
     <Collapsible
       data-slot="tool-timeline"
       open={open}
@@ -157,5 +173,6 @@ export function ToolTimeline({
         </div>
       </CollapsibleContent>
     </Collapsible>
+    </div>
   );
 }

@@ -1,3 +1,7 @@
+## [ui-v0.5.979] - 2026-12-21
+
+- Additive: `ToolTimeline` accepts an optional `plan` with steps and progress, rendering the existing `StepList` above tool calls.
+
 ## [ui-v0.5.978] - 2026-12-21
 
 - Additive: `StepList` supports a failed state with an attention token icon and accessible status text. Existing states are unchanged.
