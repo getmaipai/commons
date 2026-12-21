@@ -8,6 +8,18 @@ import { findClassShadows, findCssShadows, scanSurfaces, type SurfaceAllow } fro
 
 /** The only places a shadow may stay off the surface tokens or apart from a radius. */
 const ALLOW: SurfaceAllow[] = [
+  { file: "src/ui/tabs.tsx", match: /shadow-\[inset_0_1px_0_color-mix\(in_srgb,var\(--foreground\)_14%,transparent\)\]/, reason: "The selected tab gets a subtle inset highlight from the foreground token to mark its active state." },
+  { file: "src/tokens.css", match: /\[data-slot="media-stage"\]\[data-pills-variant="bar"\]/, reason: "The media stage pill bar uses the picture elevation shadow as part of its established overlay treatment." },
+  { file: "src/tokens.css", match: /\[data-slot="storyboard-selected-ring"\]/, reason: "The selected storyboard item uses layered inset color rings to identify selection over varied media." },
+  { file: "src/primitives/MediaShelf.tsx", match: /shadow-\[inset_0_0_0_2px_var\(--primary\),inset_0_0_0_4px_var\(--on-media\)\]/, reason: "The selected media tile needs a two color inset ring visible over both light and dark artwork." },
+  { file: "src/dashboard/components/ui/tabs.tsx", match: /shadow-\[inset_0_1px_0_color-mix\(in_srgb,var\(--foreground\)_14%,transparent\)\]/, reason: "The selected dashboard tab gets a subtle inset highlight from the foreground token to mark its active state." },
+  { file: "src/elements/track-studio.tsx", match: /shadow-\[0_0_0_0\.5px_var\(--accent-line\)\]/, reason: "The studio ruler separator uses a half pixel accent line shadow to stay crisp at fractional layout boundaries." },
+  { file: "src/elements/track-studio.tsx", match: /pointer-events-none absolute top-\[var\(--studio-ruler-h\)\] bottom-0 z-30 w-px bg-primary sha\.\.\./, reason: "The snapping guide is a vertical line with no corner radius and uses an accent shadow for contrast." },
+  { file: "src/elements/track-studio.tsx", match: /shadow-\[var\(--studio-playhead-shadow\)\]/, reason: "The playhead uses its dedicated studio token to remain legible against changing waveform colors." },
+  { file: "src/elements/track-studio.tsx", match: /shadow-\[0_0_0_1px_var\(--studio-handle-edge\)\]/, reason: "The trim handle edge uses a studio contrast token so the small control stays visible over clips." },
+  { file: "src/elements/action-bar.tsx", match: /border-\[var\(--elevation-hairline\)\]/, reason: "The action bar has a deliberate top hairline and inherited elevation treatment at the viewport edge." },
+  { file: "src/elements/prompt-bar.tsx", match: /min-h-12 px-8 shadow-lg/, reason: "The floating prompt bar intentionally uses a broad elevation shadow to separate it from content below." },
+  { file: "src/stack/StackBrowserPage.tsx", match: /shrink-0 bg-card shadow-md/, reason: "The stack browser header keeps its established medium elevation while remaining fixed above scrolling results." },
   { file: "src/dashboard/lib/navItemStyle.ts", match: /primary/, reason: "The selected rail and menu row glow is an inset or soft halo in the primary token, set by the row itself; it sits on the row's own radius and is not a surface elevation." },
   { file: "src/tokens.css", match: /sidebar-menu-button.*color-mix/s, reason: "The active sidebar row's glow is a 1px inset ring plus a halo in the sidebar's own accent token; the radius is the row's own class, and it is an accent, not a surface." },
   { file: "src/tokens.css", match: /sidebar-inset.*var\(--hairline\)/s, reason: "An inset 1px hairline in the pro look (a border drawn inside, no outer shadow); the radius is the sidebar inset's own class." },

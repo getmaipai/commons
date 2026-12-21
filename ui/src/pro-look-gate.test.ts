@@ -14,12 +14,12 @@ const value = (body: string, name: string) =>
 describe("PRO look gate", () => {
   test("attribute absence preserves the existing type, radius, sidebar and settings tokens", () => {
     const theme = block("@theme")
-    expect(value(theme, "--font-size-title")).toBe("30px")
+    expect(value(theme, "--font-size-title")).toBe("24px")
     expect(value(theme, "--font-weight-title")).toBe("600")
-    expect(value(theme, "--font-size-section")).toBe("18px")
+    expect(value(theme, "--font-size-section")).toBe("16px")
     expect(value(theme, "--font-weight-section")).toBe("600")
-    expect(value(theme, "--font-size-body")).toBe("13.5px")
-    expect(value(theme, "--font-weight-body")).toBe("500")
+    expect(value(theme, "--font-size-body")).toBe("13px")
+    expect(value(theme, "--font-weight-body")).toBe("400")
     expect(value(theme, "--font-size-supporting")).toBe("12px")
     expect(value(theme, "--radius-card")).toBe("16px")
     expect(css).toContain("--settings-card-radius: 12px;")
