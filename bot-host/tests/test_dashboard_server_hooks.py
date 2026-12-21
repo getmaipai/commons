@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import http.client
 import json
 import types
@@ -457,3 +458,16 @@ def test_the_launcher_is_named_after_the_bots_package(table, bot, capsys) -> Non
     with pytest.raises(SystemExit):
         dashboard_main.main(["--help"])
     assert f"usage: {identity.current().package}.dashboard" in capsys.readouterr().out
+
+
+def test_the_power_record_is_served_only_to_a_bot_with_power(serve, bot) -> None:
+    app = serve(settings=_Backend())
+    assert app.call("GET", "/api/power")[0] == 404
+    before = identity.current()
+    identity.configure(dataclasses.replace(before, capabilities=frozenset({"power"})))
+    seams.set_power_source(lambda: {"state": "plugged", "volts": 7.3})
+    try:
+        assert app.json("GET", "/api/power") == (200, {"state": "plugged", "volts": 7.3})
+    finally:
+        seams.set_power_source(None)
+        identity.configure(before)

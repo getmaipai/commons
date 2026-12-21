@@ -1,3 +1,7 @@
+## bot-host-v0.39.0: one power section for every bot (2026-12-20)
+
+New capability `power`, `seams.set_power_source`, `power_panel` and `GET /api/power`: plugged in, on battery, low or unknown, and a percentage only when the bot measures one. The Home page draws the panel for a bot that declares `power`. `health_panel` now means health only. Additive.
+
 ## bot-host-v0.38.1: Look boxes read as [x, y, width, height]; the Stack's playing and engagement are used (HUM-95, 2026-12-20)
 
 `LookFeed` had read boxes as corners; the Stack sends `[x, y, width, height]`, so bearings were off for wide objects. Fixed with a test. A screen object with `playing` and `engagement` (spec 0.1.577) is held by that reading. Additive.

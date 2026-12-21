@@ -3,6 +3,8 @@ picture and serves the data at ``/api/home``."""
 
 from __future__ import annotations
 
+from maipai_bot_host import power_panel
+
 
 def page(picture_html: str) -> str:
     """The whole Home document. ``picture_html`` is trusted markup from the bot and goes into the card as is."""
@@ -49,7 +51,7 @@ h1 {{ font-size: 28px; font-weight: bold; margin: 0 0 6px; }}
 <div id="actions"></div>
 </div>
 </div>
-<section id="get-started" hidden>
+{power_panel.panel()}<section id="get-started" hidden>
 <h2>Get started</h2>
 <div id="steps"></div>
 </section>

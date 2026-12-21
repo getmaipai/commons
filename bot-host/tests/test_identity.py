@@ -52,6 +52,7 @@ def test_capability_registry_has_the_agreed_names():
         "motion",
         "own_brain",
         "persistent_journal",
+        "power",
         "resource_guard",
         "speaker_id",
         "wake_word",

@@ -6,6 +6,7 @@ user/install-the-host.md
 user/languages.md
 user/local-stack.md
 user/mini-ai-updates.md
+user/power.md
 user/privacy.md
 user/run-as-a-service.md
 user/security.md

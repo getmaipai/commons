@@ -7,7 +7,7 @@ import its own heavy modules late.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +20,7 @@ packaged_robot_assets: Path | None = None  # the robot-assets.json a bot's wheel
 footer_css: str = ""  # the bot's page footer style (for example its legal notice), added to every wrapped dashboard page
 left_top_html: Callable[[], str] | None = None  # markup above the search field on every page (a robot picker); None or "" draws none
 footer_html_fn: Callable[[], str] | None = None  # returns the bot's page footer markup; None means no footer
+power_source: Callable[[], Mapping[str, Any] | None] | None = None  # () -> the bot's power reading (power_panel); None: unknown
 
 settings_backend_factory: Callable[[], Any] | None = None  # () -> the bot's settings page backend (route_get, route_post, language)
 settings_body_limit: Callable[[str], int | None] | None = None  # (path) -> largest POST body in bytes, None = local_guard.MAX_JSON_BODY
@@ -46,6 +47,13 @@ def set_left_top(fn: Callable[[], str] | None) -> None:
     """The bot's block above the search field, drawn by the dashboard shell and the settings page on every page. Read at render time."""
     global left_top_html
     left_top_html = fn
+
+
+def set_power_source(fn: Callable[[], Mapping[str, Any] | None] | None) -> None:
+    """The bot's power reading for the shared power panel: ``{"state": "plugged" | "battery" | "low", "volts": float, "battery_level":
+    0.0 to 1.0, "updated_at": epoch seconds or ISO 8601}``. Only ``state`` is needed; leave out what is not measured, or return None."""
+    global power_source
+    power_source = fn
 
 
 def set_pin_source(source: Callable[[str, str], Any] | None) -> None:

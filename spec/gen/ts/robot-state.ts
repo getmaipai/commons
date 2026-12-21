@@ -40,6 +40,44 @@ export const RobotState = z
         "Whether the robot's clock was last corrected against the hub's. Omission means the producer does not yet report this field.",
       )
       .optional(),
+    /**The one power record of every bot: what its own body measured. A producer that sends it derives on_battery (battery or low: true; plugged: false; unknown: null) and battery_level from it.*/
+    power: z
+      .object({
+        /**plugged in, running on battery, running low, or not known (nothing measured, or the last reading is too old).*/
+        state: z
+          .enum(["plugged", "battery", "low", "unknown"])
+          .describe(
+            "plugged in, running on battery, running low, or not known (nothing measured, or the last reading is too old).",
+          ),
+        /**The measured supply voltage. Omitted when not measured.*/
+        volts: z
+          .number()
+          .gte(0)
+          .describe("The measured supply voltage. Omitted when not measured.")
+          .optional(),
+        /**The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure it; never estimated for display.*/
+        battery_level: z
+          .number()
+          .gte(0)
+          .lte(1)
+          .describe(
+            "The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure it; never estimated for display.",
+          )
+          .optional(),
+        /**When the body last measured this. Omitted when it has never measured.*/
+        updated_at: z
+          .string()
+          .datetime({ offset: true })
+          .describe(
+            "When the body last measured this. Omitted when it has never measured.",
+          )
+          .optional(),
+      })
+      .strict()
+      .describe(
+        "The one power record of every bot: what its own body measured. A producer that sends it derives on_battery (battery or low: true; plugged: false; unknown: null) and battery_level from it.",
+      )
+      .optional(),
     /**Whether the robot is running on battery power. Null means its body cannot tell; Reachy Mini always sends null per section 7 of the design record. Omission means the producer does not yet report this field.*/
     on_battery: z
       .union([

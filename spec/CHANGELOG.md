@@ -1,3 +1,7 @@
+## [spec-v0.1.578] - 2026-12-20
+
+- `RobotState` gains optional `power` (`$defs.power`): `state` (plugged, battery, low, unknown), optional `volts`, `battery_level` and `updated_at`. The one power record of every bot; the flat `on_battery` and `battery_level` follow from it. Additive; a consumer must be on this version before a producer sends it.
+
 ## [spec-v0.1.577] - 2026-12-20
 
 - `LookResult` objects gain optional `playing` (a screen whose picture changed between recent looks) and `engagement` (0 to 1, how much it moves), for the interest-driven gaze (HUM-95). Additive.

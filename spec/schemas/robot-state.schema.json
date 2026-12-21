@@ -24,6 +24,7 @@
       "type": "boolean",
       "description": "Whether the robot's clock was last corrected against the hub's. Omission means the producer does not yet report this field."
     },
+    "power": { "$ref": "#/$defs/power" },
     "on_battery": {
       "type": ["boolean", "null"],
       "description": "Whether the robot is running on battery power. Null means its body cannot tell; Reachy Mini always sends null per section 7 of the design record. Omission means the producer does not yet report this field."
@@ -111,6 +112,45 @@
     "presence": {
       "$ref": "presence-state.schema.json",
       "description": "Optional shared activity state for the web character and robot body. It contains no person identity, turn outcome, or reason."
+    }
+  },
+  "$defs": {
+    "power": {
+      "title": "RobotPower",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "description": "The one power record of every bot: what its own body measured. A producer that sends it derives on_battery (battery or low: true; plugged: false; unknown: null) and battery_level from it.",
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "plugged",
+            "battery",
+            "low",
+            "unknown"
+          ],
+          "description": "plugged in, running on battery, running low, or not known (nothing measured, or the last reading is too old)."
+        },
+        "volts": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The measured supply voltage. Omitted when not measured."
+        },
+        "battery_level": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure it; never estimated for display."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the body last measured this. Omitted when it has never measured."
+        }
+      }
     }
   }
 }

@@ -11,6 +11,7 @@ from gen.py._validators import (
     require_boolean,
 )
 from pydantic import (
+    AwareDatetime,
     BaseModel,
     ConfigDict,
     Field,
@@ -61,6 +62,31 @@ class Thermal(BaseModel):
     )
 
 
+class Power(BaseModel):
+    """
+    The one power record of every bot: what its own body measured. A producer that sends it derives on_battery (battery or low: true; plugged: false; unknown: null) and battery_level from it.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    state: Literal['plugged', 'battery', 'low', 'unknown'] = Field(
+        ...,
+        description='plugged in, running on battery, running low, or not known (nothing measured, or the last reading is too old).',
+    )
+    volts: confloat(ge=0.0) | None = Field(
+        None, description='The measured supply voltage. Omitted when not measured.'
+    )
+    battery_level: confloat(ge=0.0, le=1.0) | None = Field(
+        None,
+        description='The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure it; never estimated for display.',
+    )
+    updated_at: AwareDatetime | None = Field(
+        None,
+        description='When the body last measured this. Omitted when it has never measured.',
+    )
+
+
 class RobotState(BaseModel):
     """
     A hub-local projection of a paired robot's current state, keyed externally by device_id and never synced or given its own record identity (home docs/dev.md, ‘Robot device state’; bot docs/dev.md, ‘Robot device state’ pointer). It deliberately has no id, timestamps, or hlc. Battery, daemon and app version fields may be omitted by producers that do not report them yet; explicit null means the body cannot tell or has no version to report. Reachy Mini always sends null for on_battery per section 7 of the design record.
@@ -93,6 +119,7 @@ class RobotState(BaseModel):
         None,
         description="Whether the robot's clock was last corrected against the hub's. Omission means the producer does not yet report this field.",
     )
+    power: Power | None = None
     on_battery: bool | None = Field(
         None,
         description='Whether the robot is running on battery power. Null means its body cannot tell; Reachy Mini always sends null per section 7 of the design record. Omission means the producer does not yet report this field.',
