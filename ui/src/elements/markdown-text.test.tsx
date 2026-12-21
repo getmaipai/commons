@@ -233,6 +233,22 @@ describe("markdown-text.tsx: rich content wiring (CHAT-RICH-01)", () => {
     expect(container.querySelector(".aui-code-header-root button")).toBeTruthy();
   });
 
+  test("CHAT-14: a long code fence folds to 12 lines and copies the full code", async () => {
+    const lines = Array.from({ length: 30 }, (_, i) => `line-${i + 1}`);
+    const { container, getByRole } = render(<Harness reply={`\`\`\`text\n${lines.join("\n")}\n\`\`\``} />);
+    await sendAndSettle(container, getByRole);
+    const code = await waitFor(() => { const el = container.querySelector(".aui-shiki-base pre code, pre code"); expect(el).toBeTruthy(); return el!; });
+    expect(code.textContent?.split("\n")).toHaveLength(12);
+    fireEvent.click(getByRole("button", { name: "Show all 30 lines" }));
+    await waitFor(() => expect(container.querySelector("pre code")?.textContent?.split("\n")).toHaveLength(30));
+    expect(getByRole("button", { name: "Show less" })).toBeTruthy();
+    const copied: string[] = [];
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (s: string) => { copied.push(s); } } });
+    fireEvent.click(container.querySelector(".aui-code-header-root button")!);
+    await waitFor(() => expect(copied[0]).toContain("line-30"));
+    expect(copied[0]?.split("\n")).toHaveLength(31);
+  });
+
   test("a fenced mermaid block renders as a diagram, not a code block", async () => {
     const reply = "```mermaid\ngraph TD\nA-->B\n```";
     const { container, getByRole } = render(<Harness reply={reply} />);

@@ -12,6 +12,7 @@ import {
   Thread,
   useScrollToMessage,
   useVisibleMessageIds,
+  shouldFollowThread,
   type ThreadComponents,
 } from "./thread.aui";
 
@@ -145,6 +146,38 @@ describe("Thread's ThreadViewportExtra slot", () => {
 });
 
 describe("useVisibleMessageIds", () => {
+  test("CHAT-10: follow hysteresis transitions at 80, 48, and 12 pixels", () => {
+    expect(shouldFollowThread(80, true)).toBe(true);
+    expect(shouldFollowThread(49, true)).toBe(true);
+    expect(shouldFollowThread(48, true)).toBe(false);
+    expect(shouldFollowThread(13, false)).toBe(false);
+    expect(shouldFollowThread(12, false)).toBe(true);
+  });
+  test("CHAT-10: the rendered Thread does not jump while reading, then follows after returning to bottom", async () => {
+    const { container } = render(<Harness />);
+    await seed();
+    const viewport = container.querySelector<HTMLElement>('[data-slot="aui_thread-viewport"]')!;
+    let height = 1200;
+    Object.defineProperties(viewport, {
+      scrollHeight: { configurable: true, get: () => height },
+      clientHeight: { configurable: true, value: 400 },
+      scrollTop: { configurable: true, writable: true, value: 500 },
+    });
+    runtime.thread.append({ content: [{ type: "text", text: "streamed reply" }] });
+    await waitFor(() => expect(container.textContent).toContain("streamed reply"));
+    viewport.scrollTop = 740;
+    await import("@testing-library/react").then(({ fireEvent }) => fireEvent.scroll(viewport));
+    height = 1500;
+    runtime.thread.append({ content: [{ type: "text", text: " more text" }] });
+    await waitFor(() => expect(container.textContent).toContain("more text"));
+    expect(viewport.scrollTop).toBe(740);
+    viewport.scrollTop = height - viewport.clientHeight;
+    await import("@testing-library/react").then(({ fireEvent }) => fireEvent.scroll(viewport));
+    height = 1800;
+    runtime.thread.append({ content: [{ type: "text", text: " followed" }] });
+    await waitFor(() => expect(container.textContent).toContain("followed"));
+    expect(viewport.scrollTop).toBe(1100);
+  });
   test("is empty before any message reports", async () => {
     const { getByTestId } = render(<Harness components={{ ThreadViewportExtra: RailWithProbe }} />);
     await seed();

@@ -97,6 +97,15 @@ import {
 import { formatRelative } from "../relativeTime";
 import { DraftRestoreRegionContext } from "./draft-restore-context";
 import { i18n } from "@/kit/i18n"
+import { useMediaQuery } from "usehooks-ts";
+
+export const THREAD_FOLLOW_THRESHOLD_PX = 80;
+export const THREAD_STOP_FOLLOWING_UP_PX = 48;
+export const THREAD_RESUME_FOLLOWING_PX = 12;
+export function shouldFollowThread(distanceFromBottom: number, wasFollowing: boolean): boolean {
+  if (wasFollowing) return distanceFromBottom > THREAD_STOP_FOLLOWING_UP_PX;
+  return distanceFromBottom <= THREAD_RESUME_FOLLOWING_PX;
+}
 
 export type ThreadGroupPart = MessagePrimitive.GroupedParts.GroupPart;
 
@@ -536,6 +545,19 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
   const [viewportElement, setViewportElement] = useState<HTMLElement | null>(null);
   const [footerElement, setFooterElement] = useState<HTMLElement | null>(null);
   const [messageGroup, setMessageGroup] = useState<HTMLDivElement | null>(null);
+  const [followThread, setFollowThread] = useState(true);
+
+  useEffect(() => {
+    if (!viewportElement) return;
+    const onScroll = () => {
+      const distance = viewportElement.scrollHeight - viewportElement.clientHeight - viewportElement.scrollTop;
+      if (distance <= THREAD_FOLLOW_THRESHOLD_PX || followThread) {
+        setFollowThread(shouldFollowThread(distance, followThread));
+      }
+    };
+    viewportElement.addEventListener("scroll", onScroll, { passive: true });
+    return () => viewportElement.removeEventListener("scroll", onScroll);
+  }, [viewportElement, followThread]);
 
   useEffect(() => {
     if (!viewportElement || !footerElement || typeof ResizeObserver === "undefined") return;
@@ -583,6 +605,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
         ref={setViewportElement}
         turnAnchor={viewport.turnAnchor ?? "top"}
         data-slot="aui_thread-viewport"
+        autoScroll={followThread}
         className="relative flex flex-1 flex-col overflow-x-auto overflow-y-scroll scroll-smooth"
       >
         <div
@@ -1211,7 +1234,7 @@ function useMultiline(shell: RefObject<HTMLElement | null>, enabled: boolean): b
 /** The kit's own text field, for a caller whose `ComposerInputOverride` has to
  * render the real input (a draft restore, a waveform beside it) and keeps its
  * look: it carries the kit's classes, and the compact density sizes it. */
-export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Input>> = ({ className, placeholder, ...props }) => {
+export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Input>> = ({ className, placeholder, submitOnEnter: _submitOnEnter, ...props }) => {
   // ONE-COMPOSER: with `composerModes` the field is the unified panel's large borderless field, and the picked mode's placeholder wins
   // (also for a host `ComposerInputOverride` that renders this field, so the host never has to know the mode).
   const { composerModes, composerVariant, composerDensity } = useContext(ThreadComponentsContext);
@@ -1219,10 +1242,12 @@ export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Inpu
   const mode = composerModes && composerVariant !== "pill" ? (composerModes.modes.find((m) => m.id === composerModes.mode) ?? composerModes.modes[0]) : undefined;
   const shown = mode?.placeholder ?? placeholder;
   const fade = usePlaceholderFade(shown);
+  const coarsePointer = useMediaQuery("(pointer: coarse)");
   return (
     <ComposerPrimitive.Input
       rows={1}
       enterKeyHint="send"
+      submitMode={coarsePointer ? "none" : "enter"}
       aria-label={i18n._({ id: "ui.Message input", message: "Message input" })}
       {...props}
       placeholder={shown}

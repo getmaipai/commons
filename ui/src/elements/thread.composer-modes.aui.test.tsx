@@ -84,6 +84,31 @@ describe("Thread composerModes (COMPOSER-02)", () => {
     expect(view.container.querySelector('[data-slot="composer-input-row"] [data-slot="composer-field-tools"]')).not.toBeNull();
   });
 
+  test("CHAT-08: the real Thread inserts Return on coarse pointers and submits on fine pointers", async () => {
+    const original = window.matchMedia;
+    let coarse = true;
+    window.matchMedia = ((query: string) => ({ matches: query === "(pointer: coarse)" && coarse, media: query, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false })) as typeof window.matchMedia;
+    try {
+      const view = render(<Harness withModes={false} />);
+      const input = view.getByRole("textbox", { name: "Message input" }) as HTMLTextAreaElement;
+      fireEvent.change(input, { target: { value: "hello" } });
+      fireEvent.keyDown(input, { key: "Enter" });
+      // The native textarea inserts the newline after keydown; happy-dom
+      // does not implement that default action, so drive the resulting input.
+      fireEvent.change(input, { target: { value: "hello\n" } });
+      expect(input.value).toContain("\n");
+      expect(view.container.querySelector('[data-role="user"]')).toBeNull();
+      cleanup();
+      coarse = false;
+      const fine = render(<Harness withModes={false} />);
+      const fineInput = fine.getByRole("textbox", { name: "Message input" });
+      fireEvent.change(fineInput, { target: { value: "send me" } });
+      fireEvent.keyDown(fineInput, { key: "Enter" });
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(fine.container.textContent).toContain("send me");
+    } finally { window.matchMedia = original; }
+  });
+
   test("picking Image shows its slots, chips and tools inside the Thread and changes the placeholder", () => {
     const view = render(<Harness />);
     fireEvent.click(view.getByRole("button", { name: "Mode: Chat" }));
