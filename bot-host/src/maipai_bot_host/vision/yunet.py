@@ -52,6 +52,8 @@ class Face:
     left_eye: tuple[float, float]
     nose: tuple[float, float]
     score: float = 0.0
+    right_mouth: tuple[float, float] | None = None
+    left_mouth: tuple[float, float] | None = None
 
 
 def _nms(boxes: list[tuple[float, float, float, float]], scores: list[float], iou_threshold: float) -> list[int]:
@@ -164,6 +166,8 @@ class YuNetDetector:
                             float((row[k] + kps[k, 5]) * stride),
                         ),
                         score=float(score[idx[k]]),
+                        right_mouth=(float((col[k] + kps[k, 6]) * stride), float((row[k] + kps[k, 7]) * stride)),
+                        left_mouth=(float((col[k] + kps[k, 8]) * stride), float((row[k] + kps[k, 9]) * stride)),
                     )
                 )
         self.last_best_score = best
@@ -181,6 +185,8 @@ def _scaled(face: Face, factor: int) -> Face:
         left_eye=point(face.left_eye),
         nose=point(face.nose),
         score=face.score,
+        right_mouth=None if face.right_mouth is None else point(face.right_mouth),
+        left_mouth=None if face.left_mouth is None else point(face.left_mouth),
     )
 
 

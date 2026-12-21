@@ -1,3 +1,7 @@
+## bot-host-v0.44.0: the face detector keeps the two mouth corners (HUM-96, 2026-12-20)
+
+`Face` gains optional `right_mouth` and `left_mouth`, so a host using this detector can run `head_pose`. Additive.
+
 ## bot-host-v0.43.0: shared wake methods (2026-12-20)
 
 Adds the shared wake method list, capability-gated settings, `seams.set_wake_store`, `<api prefix>/wake` and an opt-in settings module.
