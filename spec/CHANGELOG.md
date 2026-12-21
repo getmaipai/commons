@@ -1,3 +1,7 @@
+## [spec-v0.1.584] - 2026-12-21
+
+- `robot.wake.stare` (look to wake) is on by default.
+
 ## [spec-v0.1.583] - 2026-12-21
 
 - `TurnTrace` gains optional `heard` and `reply` (the words of an adult robot turn, kept only while turn tracing is on). Additive.

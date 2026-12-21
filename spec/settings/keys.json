@@ -2911,7 +2911,7 @@
     "key": "robot.wake.stare",
     "selector": "boolean",
     "scope": "device",
-    "default": false,
+    "default": true,
     "label": "Look to wake",
     "help": "Lets the robot wake quietly when someone looks at it. The camera keeps no picture.",
     "copy": {

@@ -1,3 +1,7 @@
+## 0.50.0
+
+Look to wake (`stare`) is on by default.
+
 ## bot-host-v0.48.0: the look-to-wake gate (2026-12-21)
 
 `presence.stare_wake.StareWake` turns one `Look` per frame (head yaw and pitch, face size, eyes open) into a single wake after a held look. Additive; a body supplies the camera.

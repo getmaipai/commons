@@ -36,7 +36,7 @@ METHODS = (
         "Look to wake",
         "Look at it for a moment and it wakes quietly. It uses the camera and keeps no picture.",
         "wake_stare",
-        False,
+        True,
     ),
 )
 OPTIONS = ("low", "medium", "high")
@@ -72,8 +72,8 @@ def current() -> dict[str, WakeSetting]:
     try:
         values = seams.wake_store_reader() if seams.wake_store_reader else None
     except Exception:
-        log.warning("Could not read wake settings; using defaults.", exc_info=True)
-        values = None
+        log.warning("Could not read wake settings; using defaults, with look to wake off.", exc_info=True)
+        values = {"robot.wake.stare": False}  # an unreadable store may hold an off switch: never turn the camera wake on
     return read(values)
 
 

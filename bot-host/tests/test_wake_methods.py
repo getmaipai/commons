@@ -41,7 +41,7 @@ def test_one_list_in_spec_with_a_label_description_capability_and_setting():
         assert method["capability"] in capabilities.KNOWN
         assert method["setting"] == f"robot.wake.{method['id']}"
         assert keys[method["setting"]]["selector"] == "boolean"
-        assert keys[method["setting"]]["default"] is (method["id"] in ("voice_word", "physical"))
+        assert keys[method["setting"]]["default"] is (method["id"] in ("voice_word", "physical", "stare"))
         assert method["sensitivity_setting"] == f"robot.wake.{method['id']}_sensitivity"
         assert keys[method["sensitivity_setting"]]["default"] == "medium"
         assert keys[method["sensitivity_setting"]]["range"]["options"] == ["low", "medium", "high"]
@@ -56,16 +56,16 @@ def test_the_bot_host_list_matches_spec():
             theirs["label"],
             theirs["description"],
             theirs["capability"],
-            theirs["id"] in ("voice_word", "physical"),
+            theirs["id"] in ("voice_word", "physical", "stare"),
         )
 
 
-def test_only_declared_methods_are_read_with_their_defaults_and_stare_is_off(bot):
+def test_only_declared_methods_are_read_with_their_defaults_and_stare_is_on(bot):
     bot("wake_word", "wake_stare")
     now = wake_methods.current()
     assert list(now) == ["voice_word", "stare"]
     assert (now["voice_word"].enabled, now["voice_word"].sensitivity) == (True, "medium")
-    assert now["stare"].enabled is False
+    assert now["stare"].enabled is True
 
 
 def test_stored_values_are_used_and_odd_ones_fall_back(bot):
