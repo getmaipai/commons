@@ -92,6 +92,9 @@ def _ws_url(base_url: str) -> str:
     return f"{scheme}://{rest}/api/stt/stream"
 
 
+EASE_DOWN_S = 2.0
+
+
 class SttStreamClient:
     """One call to :meth:`run` is one wake's worth of listening: open
     the stream, forward audio from the moment it's called, and return
@@ -118,6 +121,9 @@ class SttStreamClient:
         self._wake_patience_s = wake_patience_s
         self._connect = connect_fn
 
+    #: Set by the loop for a follow-up window only; called once, ``EASE_DOWN_S`` before it closes.
+    on_ease_down = None
+
     def run(
         self, capture: AudioCapture, *, patience_s: float | None = None, on_early=None, on_early_cancel=None, on_hold=None
     ) -> SttStreamResult:
@@ -138,6 +144,7 @@ class SttStreamClient:
         self._await_ready(ws)
         deadline = time.monotonic() + (self._wake_patience_s if patience_s is None else patience_s)
         speaking_seen = False
+        ease_down = self.on_ease_down
         blocks: list[Any] = []
         start_index: int | None = None
         speech_started: float | None = None
@@ -180,6 +187,11 @@ class SttStreamClient:
             now = time.monotonic()
             follow_up_deadline = getattr(capture, "follow_up_deadline", None)
             capture_deadline = follow_up_deadline(now) if callable(follow_up_deadline) else None
+            # HUM-91: tell the body the open window is about to close, once, and never once a person has started.
+            ends_at = capture_deadline if capture_deadline is not None else deadline
+            if ease_down is not None and not speaking_seen and now >= ends_at - EASE_DOWN_S:
+                ease_down()
+                ease_down = None
             if capture_deadline is not None:
                 if now >= capture_deadline:
                     return self._give_up(ws)

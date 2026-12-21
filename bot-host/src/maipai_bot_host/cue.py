@@ -46,6 +46,7 @@ class Cue(BaseModel):
     outcome_ok: bool | None = None
     replaced: bool = False
     follow_up: bool = False
+    follow_up_phase: str | None = None
 
 
 def map_cue_to_primitive(cue: Cue) -> str | None:

@@ -1188,7 +1188,10 @@ class ConversationLoop:
                 self._render(Cue(phase=Phase.HEARD, cue_seq=self._next_cue_seq()))
             else:
                 self._render_follow_up_cue()
+                # Before the capture opens, so the microphone never takes the tone in.
+                self._play_follow_up_open_tone(stop_event)
 
+            self._stt.on_ease_down = self._render_ease_down if follow_up_s is not None else None
             try:
                 with self._capture_scope():
                     if follow_up_s is None:
@@ -1204,6 +1207,11 @@ class ConversationLoop:
                 # The listen cue already moved the head; a lost stream is a
                 # lost turn, so it settles and is announced like any other.
                 self._link_lost(f"speech stream lost: {exc}")
+            else:
+                if follow_up_s is not None and stt_result.kind != "final":
+                    self._render(Cue(phase=Phase.DONE, cue_seq=self._next_cue_seq(), follow_up=True))
+            finally:
+                self._stt.on_ease_down = None
                 self._enter(FunnelState.IDLE)
                 return None
 
@@ -1286,6 +1294,16 @@ class ConversationLoop:
     def _render_follow_up_cue(self) -> None:
         """Mark the heard cue of a follow-up window (HUM-91)."""
         self._render(Cue(phase=Phase.HEARD, cue_seq=self._next_cue_seq(), follow_up=True))
+
+    def _render_ease_down(self) -> None:
+        """The open window is about to close. A body that does not know the phase just keeps listening."""
+        self._render(Cue(phase=Phase.HEARD, cue_seq=self._next_cue_seq(), follow_up=True, follow_up_phase="ease_down"))
+
+    def _play_follow_up_open_tone(self, stop_event: threading.Event) -> None:
+        """One soft tone as the window opens (HUM-91). A bundle without the clip stays silent."""
+        if stop_event.is_set() or self._is_muted() or self._quiet_hours():
+            return
+        self._say_clip("listen.open")
 
     def _follow_up_window(
         self,
