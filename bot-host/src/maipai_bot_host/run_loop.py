@@ -326,6 +326,7 @@ class ConversationLoop:
         face_search: Callable[[], object] | None = None,
         nod_on_hold: bool = False,
         follow_gaze: Callable[[], bool] | None = None,
+        greeting_mode: Callable[[], str] | None = None,
     ) -> None:
         # MOVE-SCENE-05: the one face search that runs when the body is set down.
         self._face_search = face_search
@@ -542,6 +543,10 @@ class ConversationLoop:
                     render=self._render_ambient,
                     may_drive=self._body_is_free,
                     on_reconnect_spoken=self._reconnect_spoken,
+                    speaker=offline.speaker,
+                    # HUM-73: off unless the host passes a mode the household stored.
+                    greeting_mode=greeting_mode or (lambda: "off"),
+                    quiet_hours=lambda: self._quiet_hours(),
                 )
 
     def live_view_refusal(self) -> str | None:
@@ -1692,6 +1697,9 @@ class ConversationLoop:
         # MOVE-HANDLE-01: fallen, upside down, on its side or moving fast also switch the motors off.
         # `held` keeps its carry meaning (the look and the line); `still` is the floor for any motion.
         still = held or not self._report.motors_on
+        if self._offline is not None and self._offline.rung0 is not None:
+            watching = self._vision_watch is not None
+            self._offline.rung0.face_seen(watching and self._vision_watch.current().present > 0, tracking_allowed=watching and not still)
         self._handle_down(self._report)
         self._publish_motion_facts(held, self._motion_state in (MotionState.TIPPED, MotionState.FREEFALL))
         self._on_freefall(observation.freefall_detected)

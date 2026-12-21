@@ -2,6 +2,11 @@
 
 `presence.stare_wake.StareWake` turns one `Look` per frame (head yaw and pitch, face size, eyes open) into a single wake after a held look. Additive; a body supplies the camera.
 
+## 0.49.0
+
+- A greeting with no hub: with the hub unreachable, a face after ten minutes with none gets a look up and one "Hello." Off unless the host passes a stored greeting mode; never in quiet hours.
+- The offline clip bundle is rendered and stamped, in the one clip voice.
+
 ## bot-host-v0.44.0: the face detector keeps the two mouth corners (HUM-96, 2026-12-20)
 
 `Face` gains optional `right_mouth` and `left_mouth`, so a host using this detector can run `head_pose`. Additive.

@@ -1,439 +1,516 @@
 {
   "voice": {
-    "engine": "pocket-tts-english",
-    "name": "",
-    "license": "CC-BY-4.0",
-    "credit": "Voice generated with pocket-tts-english, licensed under CC-BY-4.0.",
-    "license_checked": true
+    "engine": "piper (sherpa-onnx)",
+    "name": "piper:en_US-lessac-medium:sid0:speed1.0",
+    "license": "Blizzard 2013 Lessac voice data; see the model card",
+    "credit": "Voice piper:en_US-lessac-medium:sid0:speed1.0 (en_US-lessac-medium).",
+    "license_checked": false
   },
   "sample_rate": 24000,
   "clips": [
     {
+      "id": "greet.hello",
+      "text": "Hello.",
+      "file": "greet_hello.wav",
+      "sha256": "cd58f31d9a19b5c0d6f8cbfaf387a01a84acb73713fd2750f65f30d211052b60",
+      "duration_s": 0.66175
+    },
+    {
       "id": "code.prompt",
       "text": "My pairing code is",
       "file": "code_prompt.wav",
-      "sha256": ""
+      "sha256": "b9981c92cfba7b8526fd6f4dc6402a0cbe92114103099a71e8dca499179c08eb",
+      "duration_s": 1.253875
     },
     {
       "id": "line.unreachable.1",
       "text": "Sorry, I can't connect to the home hub right now.",
       "file": "line_unreachable_1.wav",
-      "sha256": ""
+      "sha256": "a1e54c0dad13802dfc1f9c946876dcea2865e3eb654354400f465c825cf8ef4b",
+      "duration_s": 2.5352916666666667
     },
     {
       "id": "line.unreachable.2",
       "text": "I can't reach home right now.",
       "file": "line_unreachable_2.wav",
-      "sha256": ""
+      "sha256": "fb9169bfda3275a72b9e900ac955f03cdfa34b7ab8161c3e6fa82d79e198530a",
+      "duration_s": 1.740875
     },
     {
       "id": "line.unreachable.3",
       "text": "I'm having trouble connecting to home.",
       "file": "line_unreachable_3.wav",
-      "sha256": ""
+      "sha256": "0ebbb773a94361bfd280421e35237aa665582659533cacd0165b9f3755741de4",
+      "duration_s": 1.822125
     },
     {
       "id": "line.unreachable.4",
       "text": "I can't get through to home just now.",
       "file": "line_unreachable_4.wav",
-      "sha256": ""
+      "sha256": "68e8e27363817f6f45c862097c60a3b86d4c81522de8d983d3a2c693a3080729",
+      "duration_s": 2.0897916666666667
     },
     {
       "id": "line.unreachable.5",
       "text": "I'm not able to connect to home right now.",
       "file": "line_unreachable_5.wav",
-      "sha256": ""
+      "sha256": "47bd35b4ecb435dfc70a17e3a3df36066ebd711ee6a84c45db6344a69d98ea92",
+      "duration_s": 2.1942916666666665
     },
     {
       "id": "line.freefall.1",
       "text": "Whoa, I tipped over.",
       "file": "line_freefall_1.wav",
-      "sha256": ""
+      "sha256": "1561d2e3560fe13ac5220e564ab952a8184ab867163cb1146e1ccf4fb6eca630",
+      "duration_s": 1.458875
     },
     {
       "id": "line.freefall.2",
       "text": "I tipped over, but I'm okay.",
       "file": "line_freefall_2.wav",
-      "sha256": ""
+      "sha256": "4a257a5bd580ab7c4a51089d5baf10339e0b88d6699624031751801e06784952",
+      "duration_s": 1.738375
     },
     {
       "id": "line.freefall.3",
       "text": "I fell onto my side.",
       "file": "line_freefall_3.wav",
-      "sha256": ""
+      "sha256": "5095db692a29064704db9d30879482a2041f30d1b49f3ff233ba366c8da10371",
+      "duration_s": 1.4280416666666667
     },
     {
       "id": "line.freefall.4",
       "text": "I landed on my side.",
       "file": "line_freefall_4.wav",
-      "sha256": ""
+      "sha256": "9e4d16a9f45e5b7ff2c8e2340e2ab2911375a3f8e3e95abce62a5022737256f5",
+      "duration_s": 1.2535
     },
     {
       "id": "line.freefall.5",
       "text": "I tipped over and stopped moving.",
       "file": "line_freefall_5.wav",
-      "sha256": ""
+      "sha256": "3789b871f3f724c1634ff2cdfad12e0e0cec02d015da9b68200266c372a2f5fa",
+      "duration_s": 1.8924166666666666
     },
     {
       "id": "line.reconnect.1",
       "text": "I'm back in touch with home.",
       "file": "line_reconnect_1.wav",
-      "sha256": ""
+      "sha256": "09a8a8c917243229474945f78e49bc63353899f3bb7a71b44b7b68472be0222b",
+      "duration_s": 1.6602083333333333
     },
     {
       "id": "line.reconnect.2",
       "text": "I can reach home again.",
       "file": "line_reconnect_2.wav",
-      "sha256": ""
+      "sha256": "692b533a943db006bac8777c566949c3b5208344e7aa7feb81faf8f51005aab6",
+      "duration_s": 1.253875
     },
     {
       "id": "line.reconnect.3",
       "text": "I'm connected to home again.",
       "file": "line_reconnect_3.wav",
-      "sha256": ""
+      "sha256": "1424ba2c264b24a2b47f00dfa073cb3d0e12d6ba3c1ea48af25c1f9a6c36ba71",
+      "duration_s": 1.6254166666666667
     },
     {
       "id": "line.reconnect.4",
       "text": "Home and I are talking again.",
       "file": "line_reconnect_4.wav",
-      "sha256": ""
+      "sha256": "989b6107c8dfd0738fc5a41582aaf15d1a4550fe8f0ac9fc53727549eca27a4e",
+      "duration_s": 1.6834583333333333
     },
     {
       "id": "line.reconnect.5",
       "text": "I found my way back to home.",
       "file": "line_reconnect_5.wav",
-      "sha256": ""
+      "sha256": "cc37c9abed9290bafce5828e8fa33e33dc02b3c8ce4922077c3fd7ddf2bf8860",
+      "duration_s": 1.5905833333333332
     },
     {
       "id": "line.reconnect.6",
       "text": "I'm back with the home hub.",
       "file": "line_reconnect_6.wav",
-      "sha256": ""
+      "sha256": "fb58e66a2d2ad6d4b0577a49171b7e3fa13df3b952becc84eeda3af5b56b88df",
+      "duration_s": 1.4280416666666667
     },
     {
       "id": "line.reconnect",
       "text": "I'm back in touch with home.",
       "file": "line_reconnect.wav",
-      "sha256": "",
-      "duration_s": null
+      "sha256": "de2d6b61714f41e7036e359e1bed6f515925e1bdef38d3a4ee3db94978435615",
+      "duration_s": 1.6137916666666667
     },
     {
       "id": "line.carry.1",
       "text": "Oh, hello up there.",
       "file": "line_carry_1.wav",
-      "sha256": ""
+      "sha256": "aab93a923c57b5c4781d84f130eb2ac6f95cd841cec6b4a0b1e6fcd66173ced9",
+      "duration_s": 1.462875
     },
     {
       "id": "line.carry.2",
       "text": "I like the view from here.",
       "file": "line_carry_2.wav",
-      "sha256": ""
+      "sha256": "9d76452de1c7fc3d7931aa546d47922826fd150453a3216347a24b0309386730",
+      "duration_s": 1.3932083333333334
     },
     {
       "id": "line.carry.3",
       "text": "Carry me gently, please.",
       "file": "line_carry_3.wav",
-      "sha256": ""
+      "sha256": "dfad1f1b7c6005f13ce9fd8357bbfafa7d2698ef95a885c1744389671740f2cd",
+      "duration_s": 1.729875
     },
     {
       "id": "line.thermal.1",
       "text": "I'm a little warm, so I'm going to take it easy for a bit.",
       "file": "line_thermal_1.wav",
-      "sha256": ""
+      "sha256": "2a9bcf4dfe3dbd258056c792dc1045505474706f9711d8655c203beb547db59e",
+      "duration_s": 2.8446666666666665
     },
     {
       "id": "line.thermal.2",
       "text": "I'm getting warm. I'll slow down until I cool off.",
       "file": "line_thermal_2.wav",
-      "sha256": ""
+      "sha256": "aa15de6757e077a0414da24b9e579cc6deae9c438aa6bc4aee9c8f9414cad8d2",
+      "duration_s": 3.19275
     },
     {
       "id": "line.power.warn.1",
       "text": "My battery is getting low.",
       "file": "line_power_warn_1.wav",
-      "sha256": ""
+      "sha256": "ac7ffe76708f42c99130dbbf19e1dd5d1f58655b5aaa4cdb3947bec342b78a45",
+      "duration_s": 1.3572083333333333
     },
     {
       "id": "line.power.warn.2",
       "text": "I'm running a little low on power.",
       "file": "line_power_warn_2.wav",
-      "sha256": ""
+      "sha256": "a10270323060ff5f8aacade2ced6cc10a7424d3e38a8b54a6d484fd61c775a68",
+      "duration_s": 1.5784166666666666
     },
     {
       "id": "line.power.warn_child.1",
       "text": "I'm getting a little sleepy.",
       "file": "line_power_warn_child_1.wav",
-      "sha256": ""
+      "sha256": "b2a43c21afd6cdeff6df94e7b8f69b693976d1246356177774a5780a2ed4ccd6",
+      "duration_s": 1.3655
     },
     {
       "id": "line.power.warn_child.2",
       "text": "I'm starting to feel sleepy.",
       "file": "line_power_warn_child_2.wav",
-      "sha256": ""
+      "sha256": "5a846db24a4f74f4d348a928336f65c157695d1c05767c8e4d93d91e51eb4c50",
+      "duration_s": 1.7647083333333333
     },
     {
       "id": "line.power.dock.1",
       "text": "Could someone put me on my charger?",
       "file": "line_power_dock_1.wav",
-      "sha256": ""
+      "sha256": "49b5da6ee9d443e07dded30b477e8d76da31b595d7776dfb0bd51a6b858213fd",
+      "duration_s": 1.8692083333333334
     },
     {
       "id": "line.power.dock.2",
       "text": "I need my charger soon. Could someone put me on it?",
       "file": "line_power_dock_2.wav",
-      "sha256": ""
+      "sha256": "27cf330f580b3bc0e37cfb07bcc698aaf4c0c8abb761d6635792f48f24044f02",
+      "duration_s": 3.1462916666666665
     },
     {
       "id": "line.power.dock_child.1",
       "text": "I'm sleepy, I need my charger.",
       "file": "line_power_dock_child_1.wav",
-      "sha256": ""
+      "sha256": "831dd9d9eb320eef0d0674ec70ed5ccff6bf41c42b16968245f2cb213eb03e41",
+      "duration_s": 2.1478333333333333
     },
     {
       "id": "line.power.dock_child.2",
       "text": "Could you put me on my charger, please? I'm sleepy.",
       "file": "line_power_dock_child_2.wav",
-      "sha256": ""
+      "sha256": "5c445ca32b7832c4f6a0cd5aa98bda0b4f713cdea1b50aacef23c33470f79341",
+      "duration_s": 2.995375
     },
     {
       "id": "line.power.goodbye.1",
       "text": "I'm out of power, so I'm going to sleep. Goodbye for now.",
       "file": "line_power_goodbye_1.wav",
-      "sha256": ""
+      "sha256": "e829a4601a933bc9a0cfa5fcb1ef9e83ad0a3468d4e81b684205c4e2e28eba65",
+      "duration_s": 3.2031666666666667
     },
     {
       "id": "line.power.goodbye.2",
       "text": "Goodbye for now. I'll be back once I'm charged.",
       "file": "line_power_goodbye_2.wav",
-      "sha256": ""
+      "sha256": "23ce6c290d0ebef788cf0c608eac488ea4fe574ebd9596dd8696111f0d8a643b",
+      "duration_s": 2.948916666666667
     },
     {
       "id": "line.power.goodbye_child.1",
       "text": "I'm very sleepy. Goodnight, see you after my charger.",
       "file": "line_power_goodbye_child_1.wav",
-      "sha256": ""
+      "sha256": "37a94ea8c7b8f49c0714f6ad11a2b0d779113ef7c27b15784c30a5916eac55ca",
+      "duration_s": 3.033875
     },
     {
       "id": "line.power.goodbye_child.2",
       "text": "Goodnight. I'm going to sleep now.",
       "file": "line_power_goodbye_child_2.wav",
-      "sha256": ""
+      "sha256": "870ef97ca753410c9b0b872c8eb3cbecd80702b2d560d19bdff452e4eed38d7f",
+      "duration_s": 2.1594583333333333
     },
     {
       "id": "line.power.heat.1",
       "text": "I'm too hot to keep moving, so I'm stopping to cool down.",
       "file": "line_power_heat_1.wav",
-      "sha256": ""
+      "sha256": "02603cd003e5fe212ccf4e962d27920ccb7d051a9911da978e98a68dbb74a969",
+      "duration_s": 3.1281666666666665
     },
     {
       "id": "line.power.heat.2",
       "text": "I need to stop and cool down for a bit.",
       "file": "line_power_heat_2.wav",
-      "sha256": ""
+      "sha256": "6cdf1a1bcfcb0606f885cee21d8d8e2cb5302822634dca10d587b3bb299797a9",
+      "duration_s": 2.0615
     },
     {
       "id": "line.power.heat_child.1",
       "text": "I'm too warm, so I'm taking a rest to cool off.",
       "file": "line_power_heat_child_1.wav",
-      "sha256": ""
+      "sha256": "2eccabf8de874e8f4f49e407bf870626edd07762c42a94215697ab8bc2334c45",
+      "duration_s": 2.50775
     },
     {
       "id": "line.power.heat_child.2",
       "text": "I'm feeling hot, so I'm going to sit still for a bit.",
       "file": "line_power_heat_child_2.wav",
-      "sha256": ""
+      "sha256": "d15bc6ca0181a531d8766502761a0c85784982748aa8783683aa9e236df430c6",
+      "duration_s": 2.8294166666666665
     },
     {
       "id": "char.A",
       "text": "A",
       "file": "char_A.wav",
-      "sha256": ""
+      "sha256": "a218fd868178cc4fd22c01ecdcfdeb9fbaf95543fca27a761879b934d22b0f52",
+      "duration_s": 0.6153333333333333
     },
     {
       "id": "char.B",
       "text": "B",
       "file": "char_B.wav",
-      "sha256": ""
+      "sha256": "a1cd98a1c57e76917a6cb9a9f04c3b453fc4751ca832bc100bc65138810658ff",
+      "duration_s": 0.4063333333333333
     },
     {
       "id": "char.C",
       "text": "C",
       "file": "char_C.wav",
-      "sha256": ""
+      "sha256": "14de66b47f945f4fd88f54697fc76a63ec807ad8bc9a50d4ef2754960f74ea84",
+      "duration_s": 0.45279166666666665
     },
     {
       "id": "char.D",
       "text": "D",
       "file": "char_D.wav",
-      "sha256": ""
+      "sha256": "075b2af6dce50fc9d9cca2f4b1805812829b5408394afa00253494b67e426ebc",
+      "duration_s": 0.46441666666666664
     },
     {
       "id": "char.E",
       "text": "E",
       "file": "char_E.wav",
-      "sha256": ""
+      "sha256": "86d11843e54f64e03e1457838116febfc2b23b5da485fc6725b904b9878d200d",
+      "duration_s": 0.4295833333333333
     },
     {
       "id": "char.F",
       "text": "F",
       "file": "char_F.wav",
-      "sha256": ""
+      "sha256": "9782e20c202a9357611606012958b48066b51dee7cacaae801cd8910cf74996a",
+      "duration_s": 0.45279166666666665
     },
     {
       "id": "char.G",
       "text": "G",
       "file": "char_G.wav",
-      "sha256": ""
+      "sha256": "e676f3ac343998404c3bf23ab349b65c59bf2c5fbfb6876e84d9c9fe3e0336b1",
+      "duration_s": 0.6037083333333333
     },
     {
       "id": "char.H",
       "text": "H",
       "file": "char_H.wav",
-      "sha256": ""
+      "sha256": "1b085e40da7c4f86d01720bdcbe55cfc3945dc815e8e49d393e99a744901abc6",
+      "duration_s": 0.4992083333333333
     },
     {
       "id": "char.J",
       "text": "J",
       "file": "char_J.wav",
-      "sha256": ""
+      "sha256": "1818f8dffed80471056ff3ff50d5e138f285b604188e5dd5d295037a229acf9c",
+      "duration_s": 0.5108333333333334
     },
     {
       "id": "char.K",
       "text": "K",
       "file": "char_K.wav",
-      "sha256": ""
+      "sha256": "90df67beb5eae398165d6bbbac2a2995020dbca4c619e526eaf400a9992f68d8",
+      "duration_s": 0.5456666666666666
     },
     {
       "id": "char.L",
       "text": "L",
       "file": "char_L.wav",
-      "sha256": ""
+      "sha256": "c517c580473c90d66f228f3a555509c915c3c56e2808a8c47d0e0b35a0d17dd6",
+      "duration_s": 0.45279166666666665
     },
     {
       "id": "char.M",
       "text": "M",
       "file": "char_M.wav",
-      "sha256": ""
+      "sha256": "4f749806aef79b57cac3396073a268dcb34f0832b62c9ead5fc5c5b61a342df4",
+      "duration_s": 0.4179583333333333
     },
     {
       "id": "char.N",
       "text": "N",
       "file": "char_N.wav",
-      "sha256": ""
+      "sha256": "0672cd1e2431ff61cfd99c13df3963ae635ed05d2a76e859d850602d5d492e24",
+      "duration_s": 0.5108333333333334
     },
     {
       "id": "char.P",
       "text": "P",
       "file": "char_P.wav",
-      "sha256": ""
+      "sha256": "816bbbcb81d885e79b31c2d82db56b95b958c047c6924f2d6b9af4aaf6bb4009",
+      "duration_s": 0.44116666666666665
     },
     {
       "id": "char.Q",
       "text": "Q",
       "file": "char_Q.wav",
-      "sha256": ""
+      "sha256": "3143cfe5ecd322e9efee81704cda82d849718847f069994c42675aa046ad798a",
+      "duration_s": 0.4179583333333333
     },
     {
       "id": "char.R",
       "text": "R",
       "file": "char_R.wav",
-      "sha256": ""
+      "sha256": "6d3a15cad9788cbf03504796cc03cf93806fc9ec09ec4c8433249d01860bdb65",
+      "duration_s": 0.45279166666666665
     },
     {
       "id": "char.S",
       "text": "S",
       "file": "char_S.wav",
-      "sha256": ""
+      "sha256": "2d8cbd31b276f585be2b5323578b99a28746f98ea37bb827a0545d783b601f38",
+      "duration_s": 0.5070833333333333
     },
     {
       "id": "char.T",
       "text": "T",
       "file": "char_T.wav",
-      "sha256": ""
+      "sha256": "27a302a2459589c104e8ceba7b9ec5a78283ea00dd26f7c7d6061123f26dde40",
+      "duration_s": 0.35991666666666666
     },
     {
       "id": "char.U",
       "text": "U",
       "file": "char_U.wav",
-      "sha256": ""
+      "sha256": "1ad49238a77898f4b87eab2e39610b69b8ff54afc3f2a51ac69c42a753fed522",
+      "duration_s": 0.487625
     },
     {
       "id": "char.V",
       "text": "V",
       "file": "char_V.wav",
-      "sha256": ""
+      "sha256": "337b7e7ce69740bbbb71de7edfe282a333f3a33cc86d2ff7067329c7e54b8d04",
+      "duration_s": 0.5340416666666666
     },
     {
       "id": "char.W",
       "text": "W",
       "file": "char_W.wav",
-      "sha256": ""
+      "sha256": "6794066576526a653ce2843866b9936039be96a64b952b9b03b9e0a61ce34f87",
+      "duration_s": 0.7082083333333333
     },
     {
       "id": "char.X",
       "text": "X",
       "file": "char_X.wav",
-      "sha256": ""
+      "sha256": "d0ed5660948d019b36ecd04b5ebace2a814208ad63e7847a0d264bb21703139f",
+      "duration_s": 0.568875
     },
     {
       "id": "char.Y",
       "text": "Y",
       "file": "char_Y.wav",
-      "sha256": ""
+      "sha256": "8565e1208d262b47bad7dc6bef55ce257522f1ffb324834020715c089a4a9f69",
+      "duration_s": 0.5340416666666666
     },
     {
       "id": "char.Z",
       "text": "Z",
       "file": "char_Z.wav",
-      "sha256": ""
+      "sha256": "867d6fbae0f98caca02c9527446d592e3c74432b492b90e36d10e9f8a5b530e0",
+      "duration_s": 0.592125
     },
     {
       "id": "char.2",
       "text": "two",
       "file": "char_2.wav",
-      "sha256": ""
+      "sha256": "e655e50e29b9c33ad469e05d168f6554f2a300a18f737f0aa539f44df390cce5",
+      "duration_s": 0.4295833333333333
     },
     {
       "id": "char.3",
       "text": "three",
       "file": "char_3.wav",
-      "sha256": ""
+      "sha256": "3c6eec7190f8b6310796b330578c35733577bb0cfaecbb476b9fdd4604c97ad6",
+      "duration_s": 0.476
     },
     {
       "id": "char.4",
       "text": "four",
       "file": "char_4.wav",
-      "sha256": ""
+      "sha256": "b3e4dc76e2a0e5ba84e43888c790409662fb227389ee02b5ba36bbb2d1ff2f8a",
+      "duration_s": 0.46441666666666664
     },
     {
       "id": "char.5",
       "text": "five",
       "file": "char_5.wav",
-      "sha256": ""
+      "sha256": "04eaaed7d33eba56167e0b30168521b077ef9656b1494d41499a39347e07c745",
+      "duration_s": 0.568875
     },
     {
       "id": "char.6",
       "text": "six",
       "file": "char_6.wav",
-      "sha256": ""
+      "sha256": "a67c8d51f29b111be3abc2ce56e16c2945d7120869bbb53925f055286bb4765a",
+      "duration_s": 0.5572916666666666
     },
     {
       "id": "char.7",
       "text": "seven",
       "file": "char_7.wav",
-      "sha256": ""
+      "sha256": "9213be7a0064cdab00160b6b0ad1db65a3d4c18c5fb749e52edc568a9fcdc74a",
+      "duration_s": 0.410875
     },
     {
       "id": "char.8",
       "text": "eight",
       "file": "char_8.wav",
-      "sha256": ""
+      "sha256": "2707d3a7836f5f9061c413a528f2fa4798912ebf7e6d5fbdabe2ceb5c0fa8bc1",
+      "duration_s": 0.44116666666666665
     },
     {
       "id": "char.9",
       "text": "nine",
       "file": "char_9.wav",
-      "sha256": ""
+      "sha256": "dcecbaacb8a8aec0437fab7e59d458bf1a1de83ec19110b237457b7f89ab6eb1",
+      "duration_s": 0.66175
     }
   ]
 }

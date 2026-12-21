@@ -25,6 +25,8 @@ from maipai_bot_host.link.state_machine import LinkPhase, LinkStateMachine
 logger = logging.getLogger("maipai_bot_host.link.rung0")
 
 RECONNECT_CLIP = "line.reconnect"
+GREETING_CLIP = "greet.hello"
+GREETING_AFTER_S = 600.0  # a face counts as new after this long with none
 # The `muted` primitive's pose is antennas folded away with the head level.
 # Used here as the "away" pose; the mute state itself is untouched (the
 # engine's `set_muted` edge is not involved).
@@ -50,6 +52,8 @@ class Rung0Cues:
         speaker=None,
         on_reconnect_spoken: Callable[[], None] | None = None,
         muted: bool = False,
+        greeting_mode: Callable[[], str] = lambda: "off",
+        quiet_hours: Callable[[], bool] = lambda: False,
     ) -> None:
         # `render`, `may_drive` and `on_reconnect_spoken` may be handed over
         # later by the funnel (`attach`), which owns the engine and the head.
@@ -65,9 +69,14 @@ class Rung0Cues:
         self._speaker = speaker
         self._on_reconnect_spoken = on_reconnect_spoken
         self._muted = muted
+        self._greeting_mode = greeting_mode
+        self._quiet_hours = quiet_hours
         self._lock = threading.Lock()
         self._stage = "none"  # none, settled, away
         self._stir_pending = False
+        self._face_present = False
+        self._no_face_since: float | None = None
+        self._greeting_pending = False
         machine.subscribe(self._on_edge)
 
     def attach(
@@ -77,7 +86,13 @@ class Rung0Cues:
         may_drive: Callable[[], bool] | None = None,
         on_reconnect_spoken: Callable[[], None] | None = None,
         speaker=None,
+        greeting_mode: Callable[[], str] | None = None,
+        quiet_hours: Callable[[], bool] | None = None,
     ) -> None:
+        if greeting_mode is not None:
+            self._greeting_mode = greeting_mode
+        if quiet_hours is not None:
+            self._quiet_hours = quiet_hours
         if speaker is not None:
             self._speaker = speaker
         if render is not None:
@@ -119,6 +134,8 @@ class Rung0Cues:
             return
         if not self._may_drive():
             return
+        if self._try_greet(snap):
+            return
         if snap.phase is LinkPhase.RECONNECTING:
             if stage == "none":
                 # A muted state cannot animate; settle is already the
@@ -136,6 +153,45 @@ class Rung0Cues:
         elif stage != "away":
             self._render(AWAY_PRIMITIVE)
             self._set_stage("away")
+
+    def face_seen(self, present: bool, *, tracking_allowed: bool = True) -> None:
+        """Feed face presence from the local vision watch (HUM-73). Where the robot may not look, nothing is counted."""
+        now = self._clock()
+        with self._lock:
+            if not tracking_allowed:
+                self._face_present = False
+                self._no_face_since = None
+                self._greeting_pending = False
+                return
+            if not present:
+                if self._face_present or self._no_face_since is None:
+                    self._no_face_since = now
+                self._face_present = False
+                return
+            if not self._face_present and self._no_face_since is not None and now - self._no_face_since >= GREETING_AFTER_S:
+                self._greeting_pending = True
+            self._face_present = True
+
+    def _try_greet(self, snap) -> bool:
+        with self._lock:
+            if not self._greeting_pending:
+                return False
+            if snap.phase is LinkPhase.CONNECTED:
+                self._greeting_pending = False
+                return False
+            if self._greeting_mode() == "off" or self._quiet_hours():
+                self._greeting_pending = False
+                return False
+            self._greeting_pending = False
+        speaker = self._speaker
+        if speaker is None or not speaker.can_say([GREETING_CLIP]):
+            return False
+        self._render("attend")
+        try:
+            speaker.say([GREETING_CLIP])
+        except Exception:
+            logger.warning("the greeting clip could not be spoken", exc_info=True)
+        return True
 
     def _set_stage(self, stage: str) -> None:
         with self._lock:

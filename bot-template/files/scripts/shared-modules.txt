@@ -136,6 +136,7 @@ presence/safety.py
 presence/shared_look.py
 presence/shared_look_feed.py
 presence/sleep_auto.py
+presence/stare_wake.py
 presence/thermal.py
 presence/touch.py
 qr.py
