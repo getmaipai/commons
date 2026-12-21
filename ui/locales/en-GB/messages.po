@@ -6900,6 +6900,7 @@ msgid "ui.Open"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/chat-header.tsx:70
 #: src/elements/cover-tile.tsx:40
 msgid "ui.Open {name}"
 msgstr ""

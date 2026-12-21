@@ -35,7 +35,7 @@
   "dashboard/views/pages/form/index.tsx": 3,
   "dashboard/views/pages/tables/index.tsx": 3,
   "elements/ActivityCardsShowcase.tsx": 3,
-  "elements/CharacterShowcase.tsx": 29,
+  "elements/CharacterShowcase.tsx": 31,
   "elements/CreationKitShowcase.tsx": 3,
   "elements/DataTableMinWidthShowcase.tsx": 1,
   "elements/DataTableSelectionShowcase.tsx": 3,

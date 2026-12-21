@@ -67,7 +67,7 @@ export function ChatHeader({ reserveEnd, name, media, mediaSize = "sm", activity
     <span className={cn("flex shrink-0 items-center justify-center rounded-full", mediaClass, mediaSize === "sm" ? "overflow-hidden" : "overflow-visible mx-1")}>{media}</span>
     <span className="flex min-w-0 flex-col text-left"><span className="truncate text-sm font-medium">{name}</span>{activityLine ? <span className="truncate text-xs text-muted-foreground">{activityLine}</span> : null}{identityNotice ? <span role="status" aria-live="polite" className="truncate text-xs text-muted-foreground">{identityNotice}</span> : null}</span>
   </>;
-  const identityControl = onOpenIdentity ? <Button variant="ghost" size="sm" aria-label={`Open ${name}`} onClick={onOpenIdentity} className="min-w-0 justify-center gap-2 px-2">{identity}</Button> : identity;
+  const identityControl = onOpenIdentity ? <Button variant="ghost" size="sm" aria-label={i18n._({ id: "ui.Open {name}", message: "Open {name}", values: { name } })} onClick={onOpenIdentity} className="min-w-0 justify-center gap-2 px-2">{identity}</Button> : identity;
   const picker = identityChoices ? <>
     {identityIntro ? <p className="px-3 py-2 text-xs text-muted-foreground">{identityIntro}</p> : null}
     {searchable ? <div className="p-2" onKeyDown={(event) => event.stopPropagation()}><Input aria-label={identitySearchLabel} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => event.stopPropagation()} /></div> : null}

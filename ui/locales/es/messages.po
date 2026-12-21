@@ -7582,6 +7582,7 @@ msgid "ui.Open"
 msgstr "Abrir"
 
 #. js-lingui-explicit-id
+#: src/elements/chat-header.tsx:70
 #: src/elements/cover-tile.tsx:40
 #, needs-review
 msgid "ui.Open {name}"
