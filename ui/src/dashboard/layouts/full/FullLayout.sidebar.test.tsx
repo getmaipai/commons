@@ -55,6 +55,13 @@ describe("SHELL-FOLD-01 menu defaults", () => {
     }
   });
 
+  test("FullLayout forwards sidebar item counts to NavItem", () => {
+    const chat = renderLayout();
+    // The count is part of the caller-owned sidebar data contract.
+    // A count on Chat should become the badge rendered inside its link.
+    expect(chat.getByRole("link", { name: "Chat" }).querySelector('[aria-label="3 conversations waiting"]')?.textContent).toBe("3");
+  });
+
   test("each folded icon tooltip starts with its name, including entries with a status sentence", () => {
     const { getByRole } = render(
       <MemoryRouter initialEntries={["/"]}>

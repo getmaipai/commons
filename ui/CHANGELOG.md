@@ -1,3 +1,7 @@
+## [ui-v0.5.976] - 2026-12-21
+
+- Additive: sidebar item data accepts optional `count` and `countLabel`, forwarded to `NavItem` for direct links, collapsed groups, and nested links.
+
 ## [ui-v0.5.975] - 2026-12-21
 
 - Additive: sidebar `NavItem` accepts an optional string `count` and caller supplied `countLabel` for an accessible token styled badge.

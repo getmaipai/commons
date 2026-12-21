@@ -53,7 +53,7 @@ export default function NavCollapse({ menu, className, itemStatus }: NavCollapse
             // 👉 No children → direct link
             if (!hasChildren)
               return (
-                <NavItem key={index} item={item} hasChildren={false} isActive={active} status={itemStatus?.(item)} render={<Link
+                <NavItem key={index} item={item} hasChildren={false} isActive={active} status={itemStatus?.(item)} count={item.count} countLabel={item.countLabel} render={<Link
                     to={item.url || "#"}
                     target={item.external ? "_blank" : undefined}
                     aria-current={active ? "page" : undefined}
@@ -83,6 +83,8 @@ export default function NavCollapse({ menu, className, itemStatus }: NavCollapse
                     hasChildren={true}
                     className={className}
                     isActive={active}
+                    count={item.count}
+                    countLabel={item.countLabel}
                   />
                 </summary>
 
@@ -105,7 +107,7 @@ export default function NavCollapse({ menu, className, itemStatus }: NavCollapse
                           className,
                         )}
                       >
-                        <NavItem item={sub} hasChildren={false} className={cn("px-2! py-1! my-1!", pathname === sub.url && "bg-primary/5 text-primary")} isActive={pathname === sub.url} />
+                        <NavItem item={sub} hasChildren={false} className={cn("px-2! py-1! my-1!", pathname === sub.url && "bg-primary/5 text-primary")} isActive={pathname === sub.url} count={sub.count} countLabel={sub.countLabel} />
                       </Link>
                     )
                   )}

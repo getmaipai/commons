@@ -13,6 +13,8 @@ export interface ChildItem {
   badgeContent?: string;
   isActive?: boolean;
   external?: boolean;
+  count?: string;
+  countLabel?: string;
 }
 
 export interface MenuItem {
@@ -30,6 +32,8 @@ export interface MenuItem {
   badge?: boolean;
   badgeContent?: string;
   isActive?: boolean;
+  count?: string;
+  countLabel?: string;
 }
 
 import { uniqueId } from "lodash";
@@ -69,6 +73,8 @@ const SidebarContent: MenuItem[] = [
         get name() { return i18n._({ id: "ui.Chat", message: "Chat" }) },
         icon: MessageCircle,
         url: "/chat",
+        count: "3",
+        countLabel: "3 conversations waiting",
       },
       {
         id: uniqueId(),
