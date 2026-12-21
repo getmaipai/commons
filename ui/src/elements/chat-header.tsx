@@ -24,6 +24,8 @@ export interface ChatHeaderProps {
   reserveEnd?: boolean;
   name: string;
   media: ReactNode;
+  /** Picture slot size; defaults to the existing 36px size. */
+  mediaSize?: "sm" | "md" | "lg";
   /** Optional muted line beneath the name; omitted without affecting the header height. */
   activityLine?: string;
   /** Opens the identity details separately from the companion picker. */
@@ -53,15 +55,16 @@ export interface ChatHeaderProps {
   identityFooter?: ReactNode;
 }
 
-export function ChatHeader({ reserveEnd, name, media, activityLine, onOpenIdentity, onMenu, onCall, actions, end, menuExpanded, menuControls, identityMenu, identityChoices, identityValue, onIdentityChange, identityLabel = i18n._({ id: "ui.Change companion", message: "Change companion" }), identityIntro, identitySearchLabel, identityNotice, identityFooter }: ChatHeaderProps) {
+export function ChatHeader({ reserveEnd, name, media, mediaSize = "sm", activityLine, onOpenIdentity, onMenu, onCall, actions, end, menuExpanded, menuControls, identityMenu, identityChoices, identityValue, onIdentityChange, identityLabel = i18n._({ id: "ui.Change companion", message: "Change companion" }), identityIntro, identitySearchLabel, identityNotice, identityFooter }: ChatHeaderProps) {
   const [search, setSearch] = useState("");
   const searchable = Boolean(identityChoices && identitySearchLabel && identityChoices.length > 5);
   const filteredChoices = identityChoices?.filter((choice) => `${choice.label} ${choice.description ?? ""}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
   const MenuIcon = icons.menu;
   const CallIcon = icons.phone;
   const ChevronDownIcon = icons["chevron-down"];
+  const mediaClass = mediaSize === "lg" ? "size-16" : mediaSize === "md" ? "size-12" : "size-9";
   const identity = <>
-    <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full">{media}</span>
+    <span className={cn("flex shrink-0 items-center justify-center rounded-full", mediaClass, mediaSize === "sm" ? "overflow-hidden" : "overflow-visible mx-1")}>{media}</span>
     <span className="flex min-w-0 flex-col text-left"><span className="truncate text-sm font-medium">{name}</span>{activityLine ? <span className="truncate text-xs text-muted-foreground">{activityLine}</span> : null}{identityNotice ? <span role="status" aria-live="polite" className="truncate text-xs text-muted-foreground">{identityNotice}</span> : null}</span>
   </>;
   const identityControl = onOpenIdentity ? <Button variant="ghost" size="sm" aria-label={`Open ${name}`} onClick={onOpenIdentity} className="min-w-0 justify-center gap-2 px-2">{identity}</Button> : identity;
@@ -77,7 +80,7 @@ export function ChatHeader({ reserveEnd, name, media, activityLine, onOpenIdenti
     </DropdownMenuRadioGroup> : searchable && search ? <p className="px-3 py-2 text-sm text-muted-foreground">{i18n._({ id: "ui.No companion matches. Clear the search to see them all.", message: "No companion matches. Clear the search to see them all." })}</p> : null}
     {identityFooter ? <><DropdownMenuSeparator />{identityFooter}</> : null}
   </> : identityMenu;
-  return <header className={cn("grid h-14 w-full min-w-0 grid-cols-[1fr_auto_1fr] items-center gap-2 px-4", reserveEnd && "pe-28")}>
+  return <header className={cn("grid min-h-14 w-full min-w-0 grid-cols-[1fr_auto_1fr] items-center gap-2 px-4", reserveEnd && "pe-28")}>
     <div className="flex items-center justify-self-start">{onMenu ? <Button variant="ghost" size="icon" aria-label={i18n._({ id: "ui.Open menu", message: "Open menu" })} aria-expanded={menuExpanded} aria-controls={menuControls} onClick={onMenu}><MenuIcon aria-hidden="true" /></Button> : null}</div>
     {picker ? <DropdownMenu onOpenChange={(open) => { if (open) setSearch(""); }}>
       {onOpenIdentity ? <div className="flex min-w-0 items-center justify-center gap-1">{identityControl}<DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={identityLabel}><ChevronDownIcon aria-hidden="true" /></Button></DropdownMenuTrigger></div> : <DropdownMenuTrigger asChild><Button variant="ghost" size="sm" aria-label={identityLabel} className="min-w-0 justify-center gap-2 px-2">{identity}<ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" /></Button></DropdownMenuTrigger>}

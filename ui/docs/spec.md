@@ -807,3 +807,7 @@ line is a short question (bold, foreground) and later lines are detail
 ## Named gap: animated companion face (Rive runtime)
 
 Owner approved the animated companion face as a later step on 2026-10-06 (OWNER-ANSWERS 2). CHAR-02 names the gap: a `companion-face` Element may wrap the Rive runtime after `companion-presence` ships. The runtime's WASM must be bundled in the kit, with no CDN request. The face is a later option and the robot never loads it. Art may be AI-generated only with a local or licence-clean tool; keep the generation record and captured tool terms beside the art, and review again before any trademark filing.
+# ChatHeader picture size
+
+`ChatHeader` accepts `mediaSize?: "sm" | "md" | "lg"`. It defaults to `"sm"` (36px, `size-9`); `"md"` uses `size-12` (48px) and `"lg"` uses `size-16` (64px). Larger slots allow an avatar ring to extend beyond the picture edge and grow the header row as needed.
+

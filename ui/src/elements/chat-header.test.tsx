@@ -22,6 +22,22 @@ describe("ChatHeader", () => {
     expect(getByRole("banner").className).toContain("w-full");
   });
 
+  test("supports larger picture slots while keeping identity and activity labels", () => {
+    for (const [mediaSize, sizeClass] of [["md", "size-12"], ["lg", "size-16"]] as const) {
+      const { container, getByRole, getByText, unmount } = render(<ChatHeader name="Marlow" media={<span />} mediaSize={mediaSize} activityLine="Writing a reply" onOpenIdentity={() => {}} />);
+      expect(container.querySelector(".size-9")).toBeNull();
+      expect(container.querySelector(`.${sizeClass}`)).toBeTruthy();
+      expect(getByRole("button", { name: "Open Marlow" })).toBeTruthy();
+      expect(getByText("Writing a reply")).toBeTruthy();
+      unmount();
+    }
+  });
+
+  test("defaults the picture slot to size-9", () => {
+    const { container } = render(<ChatHeader name="Marlow" media={<span />} />);
+    expect(container.querySelector(".size-9")).toBeTruthy();
+  });
+
   test("hides menu and call controls when handlers are absent", () => {
     const { queryByRole } = render(<ChatHeader name="Marlow" media={<span />} />);
     expect(queryByRole("button", { name: "Open menu" })).toBeNull();
