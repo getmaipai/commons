@@ -1,3 +1,7 @@
+## bot-host-v0.48.0: the look-to-wake gate (2026-12-21)
+
+`presence.stare_wake.StareWake` turns one `Look` per frame (head yaw and pitch, face size, eyes open) into a single wake after a held look. Additive; a body supplies the camera.
+
 ## bot-host-v0.44.0: the face detector keeps the two mouth corners (HUM-96, 2026-12-20)
 
 `Face` gains optional `right_mouth` and `left_mouth`, so a host using this detector can run `head_pose`. Additive.
