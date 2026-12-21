@@ -183,6 +183,7 @@ speech/kokoro_tts.py
 speech/kws.py
 speech/local_speech.py
 speech/loudness.py
+speech/media_words.py
 speech/models.py
 speech/music.py
 speech/noise_gate.py
