@@ -146,6 +146,8 @@
           "maximum": 1,
           "description": "The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure or estimate it."
         },
+        "warn_volts": { "type": "number", "minimum": 0, "description": "The body's own measured low-battery voltages: at or below this the battery is low." },
+        "urgent_volts": { "type": "number", "minimum": 0, "description": "The body's own measured low-battery voltages: at or below this it needs power now." },
         "minutes_left": { "type": "number", "minimum": 0, "description": "Measured or estimated whole minutes remaining." },
         "minutes_left_is_floor": { "type": "boolean", "description": "True when minutes_left is a lower bound because the voltage is above the highest curve point." },
         "estimated": { "type": "boolean", "description": "True when battery level and minutes are estimated from voltage." },

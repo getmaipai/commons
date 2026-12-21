@@ -39,7 +39,7 @@ When the bot's `StockBrain.uses_cloud_service` is true, choosing Stock needs a r
 
 ## Power panel
 
-A bot that measures its own power declares `power` in `BotIdentity.capabilities` and hands in its reading once: `seams.set_power_source(fn)`, where `fn() -> Mapping | None` returns `{"state": "plugged" | "battery" | "low", "volts": float, "battery_level": 0.0 to 1.0, "updated_at": epoch seconds or ISO 8601}`. Only `state` is needed. The dashboard serves the record (`spec` `RobotState.$defs.power`) at `/api/power` and `power_panel.panel()` draws it; `home_page` already includes it. A reading older than 120 seconds shows as unknown, and no percentage is shown unless `battery_level` is given.
+A bot that measures its own power declares `power` in `BotIdentity.capabilities` and hands in its reading once: `seams.set_power_source(fn)`, where `fn() -> Mapping | None` returns `{"state": "plugged" | "battery" | "low", "volts": float, "battery_level": 0.0 to 1.0, "updated_at": epoch seconds or ISO 8601}`. A bot may also send `warn_volts` and `urgent_volts`, the body's own measured low-battery voltages; they pass through to the record. Only `state` is needed. The dashboard serves the record (`spec` `RobotState.$defs.power`) at `/api/power` and `power_panel.panel()` draws it; `home_page` already includes it. A reading older than 120 seconds shows as unknown, and no percentage is shown unless `battery_level` is given.
 
 ## Health panel
 

@@ -1,3 +1,7 @@
+## bot-host-v0.42.0: the body's low-battery voltages (2026-12-20)
+
+The power reading passes through optional `warn_volts` and `urgent_volts`, so Home can warn from the body's own curve. Additive.
+
 ## bot-host-v0.41.0: shared robot health record and estimated battery time (2026-12-20)
 
 Adds `health_record`, health source and voltage curve seams, `/api/resources`, and a capability-gated Home health panel. Voltage-only battery readings can show rough marked estimates. Temperature thresholds are shared with Linux health checks.

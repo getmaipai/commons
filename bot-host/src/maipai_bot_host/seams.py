@@ -53,7 +53,8 @@ def set_left_top(fn: Callable[[], str] | None) -> None:
 
 def set_power_source(fn: Callable[[], Mapping[str, Any] | None] | None) -> None:
     """The bot's power reading for the shared power panel: ``{"state": "plugged" | "battery" | "low", "volts": float, "battery_level":
-    0.0 to 1.0, "updated_at": epoch seconds or ISO 8601}``. Only ``state`` is needed; leave out what is not measured, or return None."""
+    0.0 to 1.0, "updated_at": epoch seconds or ISO 8601, "warn_volts": float, "urgent_volts": float}`` (the last two are the body's
+    own measured low-battery voltages). Only ``state`` is needed; leave out what is not measured, or return None."""
     global power_source
     power_source = fn
 

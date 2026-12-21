@@ -64,6 +64,22 @@ export const RobotState = z
             "The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure or estimate it.",
           )
           .optional(),
+        /**The body's own measured low-battery voltages: at or below this the battery is low.*/
+        warn_volts: z
+          .number()
+          .gte(0)
+          .describe(
+            "The body's own measured low-battery voltages: at or below this the battery is low.",
+          )
+          .optional(),
+        /**The body's own measured low-battery voltages: at or below this it needs power now.*/
+        urgent_volts: z
+          .number()
+          .gte(0)
+          .describe(
+            "The body's own measured low-battery voltages: at or below this it needs power now.",
+          )
+          .optional(),
         /**Measured or estimated whole minutes remaining.*/
         minutes_left: z
           .number()
@@ -125,6 +141,22 @@ export const RobotState = z
               .lte(1)
               .describe(
                 "The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure or estimate it.",
+              )
+              .optional(),
+            /**The body's own measured low-battery voltages: at or below this the battery is low.*/
+            warn_volts: z
+              .number()
+              .gte(0)
+              .describe(
+                "The body's own measured low-battery voltages: at or below this the battery is low.",
+              )
+              .optional(),
+            /**The body's own measured low-battery voltages: at or below this it needs power now.*/
+            urgent_volts: z
+              .number()
+              .gte(0)
+              .describe(
+                "The body's own measured low-battery voltages: at or below this it needs power now.",
               )
               .optional(),
             /**Measured or estimated whole minutes remaining.*/

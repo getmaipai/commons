@@ -81,6 +81,14 @@ class Power(BaseModel):
         None,
         description='The battery fraction from 0 to 1, the same value as the flat battery_level. Omitted when the body has no way to measure or estimate it.',
     )
+    warn_volts: confloat(ge=0.0) | None = Field(
+        None,
+        description="The body's own measured low-battery voltages: at or below this the battery is low.",
+    )
+    urgent_volts: confloat(ge=0.0) | None = Field(
+        None,
+        description="The body's own measured low-battery voltages: at or below this it needs power now.",
+    )
     minutes_left: confloat(ge=0.0) | None = Field(
         None, description='Measured or estimated whole minutes remaining.'
     )

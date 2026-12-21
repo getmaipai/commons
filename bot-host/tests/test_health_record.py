@@ -196,3 +196,13 @@ def test_facts_carry_fan_speed_and_usage(bot):
     facts = health_record.facts(health_record.record(now=NOW))
     assert {"topic": "fan", "state": "ok", "rpm": 2400.0} in facts
     assert {"topic": "cpu", "percent": 12.0} in facts and {"topic": "disk", "percent": 80.0} in facts
+
+
+def test_the_bodys_low_battery_voltages_pass_through_power_and_the_record(bot):
+    bot(power={"state": "battery", "volts": 6.3, "warn_volts": 6.1, "urgent_volts": 6.0})
+    for power in (power_panel.reading(now=NOW), health_record.record(now=NOW)["power"]):
+        assert (power["warn_volts"], power["urgent_volts"]) == (6.1, 6.0)
+    bot(power={"state": "battery", "warn_volts": -1, "urgent_volts": "6"})
+    assert not {"warn_volts", "urgent_volts"} & set(power_panel.reading(now=NOW))
+    shape = json.loads(SCHEMA.read_text(encoding="utf-8"))["$defs"]["power"]["properties"]
+    assert shape["warn_volts"]["minimum"] == shape["urgent_volts"]["minimum"] == 0

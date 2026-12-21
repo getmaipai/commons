@@ -57,7 +57,7 @@ def reading(now: float | None = None) -> dict[str, Any]:
         record["updated_at"] = datetime.fromtimestamp(at, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
         if (time.time() if now is None else now) - at > STALE_AFTER_S:
             return {**record, "state": "unknown"}
-    for name, top in (("volts", 1000.0), ("battery_level", 1.0)):
+    for name, top in (("volts", 1000.0), ("battery_level", 1.0), ("warn_volts", 1000.0), ("urgent_volts", 1000.0)):
         value = _number(raw.get(name), top)
         if value is not None:
             record[name] = value

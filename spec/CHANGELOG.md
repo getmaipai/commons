@@ -1,3 +1,7 @@
+## [spec-v0.1.580] - 2026-12-20
+
+- `RobotState.$defs.power` gains optional `warn_volts` and `urgent_volts` (the body's own measured low-battery voltages). Additive.
+
 ## [spec-v0.1.579] - 2026-12-20
 
 - `RobotState` gains optional health (`$defs.health`) with normalized measurements, checks and overall state. Power can include estimated minutes remaining and marks voltage estimates. Additive.
