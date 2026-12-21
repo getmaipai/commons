@@ -1,9 +1,10 @@
 "use client";
 
 import type { ComponentProps } from "react";
+import { useState } from "react";
 import { CheckIcon, ChevronRightIcon, Loader2Icon, XIcon } from "lucide-react";
 import { cn } from "cn";
-import { mono, paper } from "./surfaces";
+import { collapsePanel, mono, paper } from "./surfaces";
 
 export type GroupedToolState = "running" | "done" | "failed";
 
@@ -13,7 +14,25 @@ export interface GroupedTool {
   target: string;
   state: GroupedToolState;
   durationMs?: number;
+  error?: string;
 }
+
+export interface ToolSummaryItem {
+  id: string;
+  name: string;
+  error?: string;
+}
+
+type ToolGroupProps = Omit<
+  ComponentProps<"div">,
+  "children" | "label" | "tools" | "open" | "onOpenChange"
+> & {
+  variant?: "card" | "summary";
+  tools: readonly GroupedTool[];
+  label?: string;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+};
 
 export function ToolGroup({
   label,
@@ -21,16 +40,27 @@ export function ToolGroup({
   open,
   onOpenChange,
   className,
+  variant = "card",
   ...props
-}: Omit<
-  ComponentProps<"div">,
-  "children" | "label" | "tools" | "open" | "onOpenChange"
-> & {
-  label: string;
-  tools: readonly GroupedTool[];
-  open: boolean;
-  onOpenChange?: (open: boolean) => void;
-}) {
+}: ToolGroupProps) {
+  const [openError, setOpenError] = useState<string | null>(null);
+  if (variant === "summary") {
+    if (tools.length === 0) return null;
+    return (
+      <div data-slot="tool-group-summary" className={cn("flex flex-wrap items-center gap-x-1 text-muted-foreground text-xs", className)} {...props}>
+        {tools.map((tool, index) => <span key={tool.id} className="inline-flex items-center gap-1">
+          {index > 0 ? <span aria-hidden="true" className="text-muted-foreground"> · </span> : null}
+          {tool.state === "failed" ? <>
+            <button type="button" aria-expanded={openError === tool.id} onClick={() => setOpenError(openError === tool.id ? null : tool.id)} className="rounded-sm underline decoration-foreground/25 underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">{tool.name}</button>
+            {openError === tool.id ? <span role="status" className={cn(collapsePanel, "text-destructive")}>{tool.error ?? tool.target}</span> : null}
+          </> : <span>{tool.name}</span>}
+        </span>)}
+      </div>
+    );
+  }
+  if (label === undefined || open === undefined) {
+    throw new Error("ToolGroup card variant requires label and open");
+  }
   const running = tools.filter((tool) => tool.state === "running").length;
   const failed = tools.filter((tool) => tool.state === "failed").length;
   const headerClassName = cn(

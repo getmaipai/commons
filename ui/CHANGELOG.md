@@ -1,3 +1,7 @@
+## [ui-v0.5.974] - 2026-12-21
+
+- Additive: `ToolGroup` takes `variant="summary"` to render caller-provided tool names as a quiet one-line summary. Failed tools open their supplied error detail; an empty list renders nothing.
+
 ## [ui-v0.5.968] - 2026-12-19
 
 - Additive: `StackBrowserPage` takes `focusSession` (show that session first) and `canCreate` (false hides every way to start a session). Replaces ui-v0.5.967, whose package.json still said 0.5.966.
