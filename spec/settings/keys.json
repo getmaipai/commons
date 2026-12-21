@@ -2961,6 +2961,24 @@
     "scope": "device"
   },
   {
+    "key": "robot.hand_gestures",
+    "scope": "device",
+    "selector": "boolean",
+    "default": false,
+    "label": "Respond to hand gestures",
+    "help": "When on, a held open palm or wave can greet someone back or stop the robot talking or looking. These gestures never approve purchases, locks, messages, or other consequential actions. Off by default.",
+    "copy": {
+      "does": "Responds to held open palms and waves as social cues."
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home",
+      "bot"
+    ]
+  },
+  {
     "key": "robot.idle.level",
     "scope": "device",
     "selector": "select",
