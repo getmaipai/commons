@@ -1,3 +1,7 @@
+## [spec-v0.1.582] - 2026-12-21
+
+- Adds `TurnTrace`: one robot turn stage by stage (closed stage list, offsets and machine tokens, no words), kept only while an admin has turn tracing on. Additive.
+
 ## [spec-v0.1.581] - 2026-12-20
 
 - Adds shared wake method vocabulary and per-method device enable and sensitivity settings.
