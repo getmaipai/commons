@@ -1,0 +1,9 @@
+{
+  "$comment": "One ordered list of wake methods shared by the bot host and settings. A bot shows only methods whose capability it declares.",
+  "methods": [
+    {"id": "voice_word", "label": "Wake word", "description": "Say its wake word.", "capability": "wake_word", "setting": "robot.wake.voice_word", "sensitivity_setting": "robot.wake.voice_word_sensitivity"},
+    {"id": "physical", "label": "Physical", "description": "Touch it or move it by hand.", "capability": "wake_physical", "setting": "robot.wake.physical", "sensitivity_setting": "robot.wake.physical_sensitivity"},
+    {"id": "soft_word", "label": "Soft wake word", "description": "Say a second, gentler phrase. It wakes quietly, with no greeting.", "capability": "wake_soft_word", "setting": "robot.wake.soft_word", "sensitivity_setting": "robot.wake.soft_word_sensitivity"},
+    {"id": "stare", "label": "Look to wake", "description": "Look at it for a moment and it wakes quietly. It uses the camera and keeps no picture.", "capability": "wake_stare", "setting": "robot.wake.stare", "sensitivity_setting": "robot.wake.stare_sensitivity"}
+  ]
+}

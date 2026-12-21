@@ -482,3 +482,24 @@ def test_the_power_record_is_served_only_to_a_bot_with_power(serve, bot) -> None
     finally:
         seams.set_power_source(None)
         identity.configure(before)
+
+
+def test_wake_route_lists_only_declared_methods_and_requires_local_admin_to_change(serve, bot) -> None:
+    values = {}
+    identity.configure(dataclasses.replace(identity.current(), capabilities=frozenset({"wake_word", "wake_stare"})))
+    seams.set_wake_store(lambda: values, values.__setitem__)
+    app = serve(settings=_Backend())
+    status, data = app.json("GET", f"{identity.current().api_prefix}/wake")
+    assert status == 200 and [m["id"] for m in data["methods"]] == ["voice_word", "stare"]
+    assert app.json("POST", f"{identity.current().api_prefix}/wake", {"method": "stare", "enabled": True}) == (
+        200,
+        {"method": "stare", "enabled": True, "sensitivity": "medium"},
+    )
+    status, data = app.json("POST", f"{identity.current().api_prefix}/wake", {"method": "stare", "sensitivity": "max"})
+    assert status == 400 and "Choose low, medium or high" in data["error"]
+    status, data = app.json(
+        "POST", f"{identity.current().api_prefix}/wake", {"method": "stare", "enabled": False}, headers={"Host": "lan-name.example"}
+    )
+    assert status == 403
+    identity.configure(dataclasses.replace(identity.current(), capabilities=frozenset()))
+    assert app.json("GET", f"{identity.current().api_prefix}/wake")[0] == 404

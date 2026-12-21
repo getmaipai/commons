@@ -26,6 +26,9 @@ KNOWN: dict[str, str] = {
     "resource_guard": "The bot watches memory, CPU and temperature and sheds optional work before it fails.",
     "speaker_id": "The bot can tell who is speaking from their voice.",
     "wake_word": "The bot listens for a wake word on its own microphone.",
+    "wake_physical": "The bot wakes when touched or moved by hand.",
+    "wake_soft_word": "The bot wakes quietly to a gentler phrase.",
+    "wake_stare": "The bot wakes quietly when someone looks at it.",
 }
 
 

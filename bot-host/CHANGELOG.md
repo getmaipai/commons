@@ -1,3 +1,7 @@
+## bot-host-v0.43.0: shared wake methods (2026-12-20)
+
+Adds the shared wake method list, capability-gated settings, `seams.set_wake_store`, `<api prefix>/wake` and an opt-in settings module.
+
 ## bot-host-v0.42.0: the body's low-battery voltages (2026-12-20)
 
 The power reading passes through optional `warn_volts` and `urgent_volts`, so Home can warn from the body's own curve. Additive.

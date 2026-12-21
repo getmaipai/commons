@@ -56,6 +56,9 @@ def test_capability_registry_has_the_agreed_names():
         "resource_guard",
         "speaker_id",
         "wake_word",
+        "wake_physical",
+        "wake_soft_word",
+        "wake_stare",
     }
     assert set(capabilities.KNOWN) == agreed
     assert capabilities.validate(agreed) == frozenset(agreed)

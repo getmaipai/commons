@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
-from maipai_bot_host import capabilities, health_record, identity, power_panel, seams
+from maipai_bot_host import capabilities, health_record, identity, power_panel, seams, wake_methods
 from maipai_bot_host.cue import Cue, Phase
 from maipai_bot_host.dashboard.hooks import DashboardHooks
 from maipai_bot_host.dashboard.telemetry import TelemetryPump
@@ -132,6 +132,26 @@ class _Handler(BaseHTTPRequestHandler):
             self._json(HTTPStatus.OK, self.server.pump.snapshot())
         elif path == power_panel.ROUTE and capabilities.supports(power_panel.CAPABILITY):
             self._json(HTTPStatus.OK, power_panel.reading())
+        elif path == f"{identity.current().api_prefix}/wake":
+            methods = wake_methods.current()
+            if not methods:
+                return self._error(HTTPStatus.NOT_FOUND, "not found")
+            self._json(
+                HTTPStatus.OK,
+                {
+                    "methods": [
+                        dict(
+                            id=m.id,
+                            label=m.label,
+                            description=wake_methods.describe(m),
+                            enabled=methods[m.id].enabled,
+                            sensitivity=methods[m.id].sensitivity,
+                        )
+                        for m in wake_methods.METHODS
+                        if m.id in methods
+                    ]
+                },
+            )
         elif path == "/api/resources" and capabilities.supports("health_panel"):
             self._json(HTTPStatus.OK, health_record.record())
         elif path == "/api/primitives":
@@ -201,6 +221,21 @@ class _Handler(BaseHTTPRequestHandler):
                 if not isinstance(muted, bool):
                     return self._error(HTTPStatus.BAD_REQUEST, "muted must be true or false")
                 return self._json(HTTPStatus.OK, self.server.set_muted(muted))
+            if path == f"{identity.current().api_prefix}/wake":
+                if not self._local_admin():
+                    return self._error(HTTPStatus.FORBIDDEN, "Open the dashboard on the robot host to change wake settings.")
+                method = body.get("method")
+                enabled = body.get("enabled")
+                sensitivity = body.get("sensitivity")
+                if "enabled" not in body:
+                    enabled = None
+                if "sensitivity" not in body:
+                    sensitivity = None
+                try:
+                    setting = wake_methods.change(method, enabled=enabled, sensitivity=sensitivity)
+                except ValueError as error:
+                    return self._error(HTTPStatus.BAD_REQUEST, str(error))
+                return self._json(HTTPStatus.OK, {"method": method, "enabled": setting.enabled, "sensitivity": setting.sensitivity})
             prefix = "/api/primitive/"
             if path.startswith(prefix) and path[len(prefix) :] in PRIMITIVE_NAMES:
                 direction = body.get("direction_rad")

@@ -16,6 +16,7 @@ These pages explain the shared host and its setup; start with [Choose an AI](cho
 - [Keep the host secure](security.md)
 - [Change a setting](settings.md)
 - [Check your robot's power](power.md)
+- [Wake up your robot](wake.md)
 - [Check your robot's health](health.md)
 - [See what is running](status-and-health.md)
 - [Troubleshooting](troubleshooting.md)

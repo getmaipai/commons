@@ -2749,6 +2749,218 @@
     ]
   },
   {
+    "key": "robot.wake.voice_word",
+    "selector": "boolean",
+    "scope": "device",
+    "default": true,
+    "label": "Wake word",
+    "help": "Lets the robot wake when someone says its wake word.",
+    "copy": {
+      "does": "Lets the robot listen for its wake phrase."
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home",
+      "bot"
+    ]
+  },
+  {
+    "key": "robot.wake.voice_word_sensitivity",
+    "selector": "select",
+    "range": {
+      "options": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "default": "medium",
+    "label": "Wake word sensitivity",
+    "help": "Low needs a clear signal; high responds to a softer signal.",
+    "copy": {
+      "does": "Sets how easily this wake method responds.",
+      "options": {
+        "low": "Low, needs a clear signal",
+        "medium": "Medium, fits most rooms",
+        "high": "High, responds to a softer signal"
+      },
+      "option_labels": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      }
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home",
+      "bot"
+    ],
+    "scope": "device"
+  },
+  {
+    "key": "robot.wake.physical",
+    "selector": "boolean",
+    "scope": "device",
+    "default": true,
+    "label": "Touch",
+    "help": "Lets the robot wake when touched or moved by hand.",
+    "copy": {
+      "does": "Lets the robot wake when touched or moved by hand."
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home",
+      "bot"
+    ]
+  },
+  {
+    "key": "robot.wake.physical_sensitivity",
+    "selector": "select",
+    "range": {
+      "options": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "default": "medium",
+    "label": "Touch sensitivity",
+    "help": "Low needs a clear signal; high responds to a softer signal.",
+    "copy": {
+      "does": "Sets how easily this wake method responds.",
+      "options": {
+        "low": "Low, needs a clear signal",
+        "medium": "Medium, fits most rooms",
+        "high": "High, responds to a softer signal"
+      },
+      "option_labels": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      }
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home",
+      "bot"
+    ],
+    "scope": "device"
+  },
+  {
+    "key": "robot.wake.soft_word",
+    "selector": "boolean",
+    "scope": "device",
+    "default": false,
+    "label": "Soft wake word",
+    "help": "Lets the robot wake quietly to a second, gentler phrase.",
+    "copy": {
+      "does": "Lets the robot wake quietly to a second, gentler phrase."
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home",
+      "bot"
+    ]
+  },
+  {
+    "key": "robot.wake.soft_word_sensitivity",
+    "selector": "select",
+    "range": {
+      "options": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "default": "medium",
+    "label": "Soft wake word sensitivity",
+    "help": "Low needs a clear signal; high responds to a softer signal.",
+    "copy": {
+      "does": "Sets how easily this wake method responds.",
+      "options": {
+        "low": "Low, needs a clear signal",
+        "medium": "Medium, fits most rooms",
+        "high": "High, responds to a softer signal"
+      },
+      "option_labels": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      }
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home",
+      "bot"
+    ],
+    "scope": "device"
+  },
+  {
+    "key": "robot.wake.stare",
+    "selector": "boolean",
+    "scope": "device",
+    "default": false,
+    "label": "Look to wake",
+    "help": "Lets the robot wake quietly when someone looks at it. The camera keeps no picture.",
+    "copy": {
+      "does": "Lets the robot wake quietly when someone looks at it."
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home",
+      "bot"
+    ]
+  },
+  {
+    "key": "robot.wake.stare_sensitivity",
+    "selector": "select",
+    "range": {
+      "options": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "default": "medium",
+    "label": "Look to wake sensitivity",
+    "help": "Low needs a clear signal; high responds to a softer signal.",
+    "copy": {
+      "does": "Sets how easily this wake method responds.",
+      "options": {
+        "low": "Low, needs a clear signal",
+        "medium": "Medium, fits most rooms",
+        "high": "High, responds to a softer signal"
+      },
+      "option_labels": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      }
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home",
+      "bot"
+    ],
+    "scope": "device"
+  },
+  {
     "key": "robot.idle.level",
     "scope": "device",
     "selector": "select",

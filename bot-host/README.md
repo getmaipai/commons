@@ -66,3 +66,7 @@ cd bot-host
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
+
+## Wake methods
+
+The shared wake list is `spec/vocab/wake-methods.json`. A bot declares `wake_word`, `wake_physical`, `wake_soft_word` or `wake_stare`, then connects its settings. It uses `seams.set_wake_descriptions({"physical": "..."})` (what a method means on this body), `seams.set_wake_store(read, write)`: `read: () -> Mapping[str, Any] | None` and `write: (key: str, value: Any) -> None`. `wake_methods.current()` reads declared methods, and `<api prefix>/wake` serves them. Settings pages may opt in with `settings_ui.shared("wake")`.

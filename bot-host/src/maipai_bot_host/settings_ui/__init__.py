@@ -30,6 +30,7 @@ SHARED = {
     "language_coach": "maipai_bot_host.settings_ui.p_language_coach",
     "brainwiz": "maipai_bot_host.settings_ui.p_brainwiz",
     "aipaths": "maipai_bot_host.settings_ui.p_aipaths",
+    "wake": "maipai_bot_host.settings_ui.p_wake",
 }
 
 

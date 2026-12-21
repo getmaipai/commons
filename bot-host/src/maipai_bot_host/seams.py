@@ -23,6 +23,10 @@ footer_html_fn: Callable[[], str] | None = None  # returns the bot's page footer
 power_source: Callable[[], Mapping[str, Any] | None] | None = None  # () -> the bot's power reading (power_panel); None: unknown
 health_source: Callable[[], Mapping[str, Any] | None] | None = None  # () -> measured health fields
 power_curve: tuple[tuple[float, float, float], ...] | None = None  # (volts, minutes_left, battery_level), highest volts first
+wake_store_reader: Callable[[], Mapping[str, Any] | None] | None = None  # () -> wake setting values
+wake_store_writer: Callable[[str, Any], None] | None = None  # (key, value) -> None
+
+wake_descriptions: Mapping[str, str] | None = None  # method id -> what it means on this bot's body
 
 settings_backend_factory: Callable[[], Any] | None = None  # () -> the bot's settings page backend (route_get, route_post, language)
 settings_body_limit: Callable[[str], int | None] | None = None  # (path) -> largest POST body in bytes, None = local_guard.MAX_JSON_BODY
@@ -57,6 +61,18 @@ def set_power_source(fn: Callable[[], Mapping[str, Any] | None] | None) -> None:
     own measured low-battery voltages). Only ``state`` is needed; leave out what is not measured, or return None."""
     global power_source
     power_source = fn
+
+
+def set_wake_store(read: Callable[[], Mapping[str, Any] | None] | None, write: Callable[[str, Any], None] | None) -> None:
+    """Set the store accessors for shared wake settings."""
+    global wake_store_reader, wake_store_writer
+    wake_store_reader, wake_store_writer = read, write
+
+
+def set_wake_descriptions(words: Mapping[str, str] | None) -> None:
+    """One plain sentence per wake method id saying what it means on this body, for example what ``physical`` is."""
+    global wake_descriptions
+    wake_descriptions = dict(words) if words else None
 
 
 def set_health_source(fn: Callable[[], Mapping[str, Any] | None] | None) -> None:

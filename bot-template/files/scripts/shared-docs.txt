@@ -16,4 +16,5 @@ user/status-and-health.md
 user/troubleshooting.md
 user/updates.md
 user/use-your-own-stack.md
+user/wake.md
 user/with-maipai-home.md

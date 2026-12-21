@@ -1,3 +1,7 @@
+## [spec-v0.1.581] - 2026-12-20
+
+- Adds shared wake method vocabulary and per-method device enable and sensitivity settings.
+
 ## [spec-v0.1.580] - 2026-12-20
 
 - `RobotState.$defs.power` gains optional `warn_volts` and `urgent_volts` (the body's own measured low-battery voltages). Additive.
