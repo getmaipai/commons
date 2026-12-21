@@ -25,6 +25,43 @@ function tempKeystore() {
 }
 
 describe("getOrCreateHexKey (file backend)", () => {
+  test("imports a backup key, returns it from getOrCreate, and is idempotent", () => {
+    const { keysDir, keystore } = tempKeystore();
+    const key = "0123456789abcdef".repeat(4);
+    try {
+      expect(keystore.importHexKey("restored", key)).toBe("imported");
+      expect(keystore.getOrCreateHexKey("restored")).toBe(key);
+      expect(keystore.importHexKey("restored", key)).toBe("already-present");
+    } finally {
+      rmSync(keysDir, { recursive: true, force: true });
+    }
+  });
+
+  test("refuses a different key without changing the stored key", () => {
+    const { keysDir, keystore } = tempKeystore();
+    const key = "0123456789abcdef".repeat(4);
+    try {
+      keystore.importHexKey("restored", key);
+      expect(() => keystore.importHexKey("restored", "abcdef0123456789".repeat(4))).toThrow(/different key is already stored.*nothing was changed/i);
+      expect(keystore.getOrCreateHexKey("restored")).toBe(key);
+    } finally {
+      rmSync(keysDir, { recursive: true, force: true });
+    }
+  });
+
+  test("validates length and hex characters, and normalizes whitespace, prefix, and case", () => {
+    const { keysDir, keystore } = tempKeystore();
+    const key = "abcdef0123456789".repeat(4);
+    try {
+      expect(() => keystore.importHexKey("short", "a".repeat(63))).toThrow(/64 letters and numbers/);
+      expect(() => keystore.importHexKey("invalid", "g" + key.slice(1))).toThrow(/only letters and numbers/);
+      expect(keystore.importHexKey("normalized", ` \n0x${key.toUpperCase()}\r\n`)).toBe("imported");
+      expect(keystore.getOrCreateHexKey("normalized")).toBe(key);
+    } finally {
+      rmSync(keysDir, { recursive: true, force: true });
+    }
+  });
+
   test("creates a key on first call and returns the same one afterward", () => {
     const { keysDir, keystore } = tempKeystore();
     try {

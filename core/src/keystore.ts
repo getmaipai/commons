@@ -112,6 +112,8 @@ export function keychainWriteCommand(account: string, service: string, hex: stri
 export interface Keystore {
   /** Resolve, or create, a hex key kept outside the database. */
   getOrCreateHexKey(name: string, bytes?: number): string;
+  /** Store a user-provided key without replacing a different existing key. */
+  importHexKey(name: string, hex: string, opts?: { bytes?: number }): "imported" | "already-present";
   /** Exported (not just internal): the actual provisioning-marker
    * decision logic, separate from the real macOS Keychain calls, which
    * a test deliberately never exercises (the file backend below exists
@@ -273,6 +275,28 @@ export function createKeystore(options: KeystoreOptions): Keystore {
       const fresh = randomBytes(bytes).toString("hex");
       writeStored(name, fresh);
       return fresh;
+    },
+    importHexKey(name: string, hex: string, opts = {}): "imported" | "already-present" {
+      const bytes = opts.bytes ?? 32;
+      const normalized = hex.trim().replace(/^0x/i, "");
+      if (!Number.isSafeInteger(bytes) || bytes <= 0) {
+        throw new Error("The backup key length must be a positive whole number of bytes.");
+      }
+      const expected = bytes * 2;
+      if (normalized.length !== expected) {
+        throw new Error(`The backup key must be ${expected} letters and numbers (0 to 9 and a to f). Check for a missing or extra character.`);
+      }
+      if (!/^[0-9a-fA-F]+$/.test(normalized)) {
+        throw new Error("The backup key must contain only letters and numbers (0 to 9 and a to f).");
+      }
+      const key = normalized.toLowerCase();
+      const existing = readStored(name);
+      if (existing) {
+        if (existing.toLowerCase() === key) return "already-present";
+        throw new Error(`A different key is already stored for "${name}"; nothing was changed.`);
+      }
+      writeStored(name, key);
+      return "imported";
     },
     markKeychainProvisioned,
     wasKeychainProvisioned,
