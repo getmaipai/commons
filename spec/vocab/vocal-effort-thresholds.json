@@ -1,0 +1,17 @@
+{
+  "$comment": "The numbers of the vocal effort rule (HUM-41 in the Stack, HUM-71 on a robot). One definition: whoever runs the rule reads them here.",
+  "min_duration_s": 0.5,
+  "frame_s": 0.025,
+  "hop_s": 0.01,
+  "noise_floor_rms": 0.001,
+  "pitch_min_hz": 75,
+  "pitch_max_hz": 400,
+  "voiced_correlation": 0.45,
+  "whisper_voiced_share": 0.2,
+  "tilt_probe_hz": [100, 250, 500, 1000, 2000, 3000, 4000, 5000],
+  "tilt_low_max_hz": 1000,
+  "tilt_high_min_hz": 2000,
+  "raised_tilt_db": -8,
+  "raised_pitch_hz": 220,
+  "soft_level_dbfs": -40
+}
