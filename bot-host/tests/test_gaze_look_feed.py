@@ -12,7 +12,13 @@ B = math.radians
 
 
 def _obj(label, cx, cy=0.5, w=0.2, h=0.2, count=1):
-    return {"label": label, "count": count, "score": 0.8, "uncertain": False, "box": [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2]}
+    return {
+        "label": label,
+        "count": count,
+        "score": 0.8,
+        "uncertain": False,
+        "box": [cx - w / 2, cy - h / 2, w, h],
+    }  # the Stack sends [x, y, width, height]
 
 
 def test_labels_map_to_kinds_and_bearing_comes_from_the_box_and_head_yaw():
@@ -40,6 +46,15 @@ def test_a_box_that_moved_between_looks_is_a_moving_thing():
     feed.from_look(0.0, head_yaw=0.0, objects=[_obj("sports ball", 0.3)])
     out = feed.from_look(1.0, head_yaw=0.0, objects=[_obj("sports ball", 0.6)])
     assert out[0].kind == "moving"
+
+
+def test_the_stacks_own_playing_reading_is_used():
+    feed = LookFeed()
+    tv = dict(_obj("tv", 0.5), playing=True, engagement=0.7)
+    out = feed.from_look(0.0, head_yaw=0.0, objects=[tv])[0]
+    assert out.playing is True and out.content_interest == 0.7
+    still = dict(_obj("tv", 0.5), playing=False)
+    assert feed.from_look(1.0, head_yaw=0.0, objects=[still])[0].playing is False
 
 
 def test_screen_playing_comes_only_from_the_caller():

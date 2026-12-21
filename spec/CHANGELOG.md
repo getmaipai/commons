@@ -1,3 +1,7 @@
+## [spec-v0.1.577] - 2026-12-20
+
+- `LookResult` objects gain optional `playing` (a screen whose picture changed between recent looks) and `engagement` (0 to 1, how much it moves), for the interest-driven gaze (HUM-95). Additive.
+
 ## [spec-v0.1.567] - 2026-12-17
 
 - Perception shapes (PERCEPT-07 to 10): `PerceptionSource` and `PerceptionInput`; `ThingRecord` and `LogoRecord` (no picture or person field exists); `BiometricPrint.subject_kind` (household, met_at_home, performer) with `subject_name` for performers; `vocab/attention-modes.json`, `CompanionPresence`, and an optional `presence` block on a companion persona.

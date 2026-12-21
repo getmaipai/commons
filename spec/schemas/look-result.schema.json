@@ -32,6 +32,8 @@
         "score": { "type": "number", "minimum": 0, "maximum": 1 },
         "uncertain": { "type": "boolean" },
         "box": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+        "playing": { "type": "boolean", "description": "HUM-95: a detected screen whose picture changed between recent looks. Only ever set on a screen; absent when unknown." },
+        "engagement": { "type": "number", "minimum": 0, "maximum": 1, "description": "HUM-95: how much the screen picture moves, smoothed over recent looks (0 still, 1 lively video). Only with playing." },
         "attributes": {
           "type": "object", "additionalProperties": false,
           "properties": {

@@ -16,6 +16,22 @@ export const LookResult = z
             score: z.number().gte(0).lte(1),
             uncertain: z.boolean(),
             box: z.array(z.number().gte(0).lte(1)).min(4).max(4).optional(),
+            /**HUM-95: a detected screen whose picture changed between recent looks. Only ever set on a screen; absent when unknown.*/
+            playing: z
+              .boolean()
+              .describe(
+                "HUM-95: a detected screen whose picture changed between recent looks. Only ever set on a screen; absent when unknown.",
+              )
+              .optional(),
+            /**HUM-95: how much the screen picture moves, smoothed over recent looks (0 still, 1 lively video). Only with playing.*/
+            engagement: z
+              .number()
+              .gte(0)
+              .lte(1)
+              .describe(
+                "HUM-95: how much the screen picture moves, smoothed over recent looks (0 still, 1 lively video). Only with playing.",
+              )
+              .optional(),
             attributes: z
               .object({
                 colour: z.string().min(1).max(64).optional(),

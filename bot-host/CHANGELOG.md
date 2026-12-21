@@ -1,3 +1,7 @@
+## bot-host-v0.38.1: Look boxes read as [x, y, width, height]; the Stack's playing and engagement are used (HUM-95, 2026-12-20)
+
+`LookFeed` had read boxes as corners; the Stack sends `[x, y, width, height]`, so bearings were off for wide objects. Fixed with a test. A screen object with `playing` and `engagement` (spec 0.1.577) is held by that reading. Additive.
+
 ## bot-host-v0.38.0: Look objects, sound and shared look feed the interest gaze (HUM-95d, 2026-12-20)
 
 New `presence.look_feed.LookFeed` and `GazeInterest.note_look`, `note_sound`: the Stack's `LookResult.objects` (label, box) become pets, screens, lights, paintings, family photos and moving things at a world bearing; objects with no box are dropped. A sound bearing or a shared look counts only when something detected is within 20 degrees, and then points at that thing, never at the empty direction. Whether a screen is playing is not in the Look result: the caller passes it. Additive.

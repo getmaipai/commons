@@ -49,20 +49,22 @@ class LookFeed:
             kind = self._kind(label)
             if kind is None or not box or len(box) != 4:
                 continue
-            cx = (box[0] + box[2]) / 2.0
+            cx = box[0] + box[2] / 2.0  # the Stack's box is [x, y, width, height], all 0 to 1
             bearing = head_yaw - (cx - 0.5) * self._hfov
             prev = self._seen.get(label)
             moving = 0.0
             if prev is not None and now - prev.seen_at <= MOVED_WITHIN_S and abs(bearing - prev.bearing_rad) >= MOVED_RAD:
                 moving = min(1.0, abs(bearing - prev.bearing_rad) / (4.0 * MOVED_RAD))
             interest = (playing or {}).get(label)
+            if interest is None and raw.get("playing") is True:
+                interest = float(raw.get("engagement", 0.5))  # the Stack's own reading (spec 0.1.577)
             obj = SceneObject(
                 id=label,
                 kind="moving" if (label in MOVING_LABELS and moving > 0.0) else kind[0],
                 bearing_rad=bearing,
                 seen_at=now,
                 moving=moving,
-                playing=interest is not None and kind[0] == "screen",
+                playing=interest is not None and kind[0] == "screen" and raw.get("playing") is not False,
                 content_interest=float(interest) if interest is not None else 0.0,
                 item=kind[1],
             )

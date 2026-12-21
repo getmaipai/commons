@@ -20,6 +20,15 @@ test("LookResult fixtures validate and round-trip through Zod", () => {
   expect(LookResult.safeParse(invalid).success).toBe(false);
 });
 
+test("a screen object may say it is playing and how engaging it is, and only within 0 to 1", () => {
+  const base = read("fixtures/records/look-result.example.json");
+  const object = { label: "tv", count: 1, score: 0.9, uncertain: false, box: [0.1, 0.1, 0.3, 0.2], playing: true, engagement: 0.8 };
+  expect(validate({ ...base, objects: [object] })).toBe(true);
+  expect(LookResult.parse({ ...base, objects: [object] }).objects[0]?.engagement).toBe(0.8);
+  expect(validate({ ...base, objects: [{ ...object, engagement: 1.5 }] })).toBe(false);
+  expect(validate({ ...base, objects: [{ ...object, playing: "yes" }] })).toBe(false);
+});
+
 test("Look vocabulary has the pinned COCO classes and tidy household lists", () => {
   const vocab = read("vocab/look-vocabulary.json");
   expect(vocab.detector_classes).toEqual("person,chair,couch,potted plant,bed,dining table,tv,laptop,cell phone,book,bottle,cup,clock,vase,cat,dog,backpack,handbag,umbrella,bowl,refrigerator,microwave,oven,sink,toaster,keyboard,mouse,remote,scissors,teddy bear,bench,suitcase,wine glass,fork,knife,spoon,banana,apple,orange,sandwich,pizza,cake".split(","));

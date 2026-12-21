@@ -43,6 +43,14 @@ class Object(BaseModel):
     score: confloat(ge=0.0, le=1.0)
     uncertain: bool
     box: list[confloat(ge=0.0, le=1.0)] | None = Field(None, max_length=4, min_length=4)
+    playing: bool | None = Field(
+        None,
+        description='HUM-95: a detected screen whose picture changed between recent looks. Only ever set on a screen; absent when unknown.',
+    )
+    engagement: confloat(ge=0.0, le=1.0) | None = Field(
+        None,
+        description='HUM-95: how much the screen picture moves, smoothed over recent looks (0 still, 1 lively video). Only with playing.',
+    )
     attributes: Attributes | None = None
 
 
