@@ -1,3 +1,7 @@
+## [ui-v0.5.982] - 2026-12-21
+
+- Additive: code blocks over 20 lines fold to 12 with a "Show all N lines" toggle; on touch devices Return in the composer inserts a newline; the thread follows new output only while the reader is near the bottom. (ui-v0.5.981 was tagged before this version bump; use 0.5.982.)
+
 ## [ui-v0.5.980] - 2026-12-21
 
 - Additive: `ApprovalCard` accepts labelled string and number `fields` with `onFieldChange`, allowing people to edit values before approving. Fields are disabled after the request is answered.
