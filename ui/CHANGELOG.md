@@ -5209,3 +5209,7 @@ the kit" (home/docs/design/home-pages-2026-09-20.md, HOME-UI-01).
 ## [ui-v0.5.891] - 2026-12-03
 
 - UC6: Added the `TabsList` `ink` variant with a measured sliding selection block for compact mode switches and feed section tabs.
+## [ui-v0.5.977] - 2026-12-21
+
+- Additive: grouped rail destinations accept optional `count` and `countLabel`, rendering a token styled Badge on collapsed icons or beside expanded labels; the accessible name includes `countLabel`. Mobile drawer entries use the same rendering.
+

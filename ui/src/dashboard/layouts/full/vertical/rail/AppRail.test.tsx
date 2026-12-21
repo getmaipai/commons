@@ -26,6 +26,18 @@ function rail(pinnedCount: number, onTogglePin: (url: string, pinned: boolean) =
 }
 
 describe("RAIL-01 pinned apps", () => {
+  test("shows optional destination counts in collapsed and expanded rail with an accessible label", () => {
+    const items = [{ id: "inbox", label: "Inbox", icon: "layout-grid", href: "/inbox", count: "4", countLabel: "4 unread" }];
+    const collapsed = render(<MemoryRouter initialEntries={["/"]}><TooltipProvider><AppRail items={items} groups={[{ id: "default" }]} /></TooltipProvider></MemoryRouter>);
+    const iconBadge = collapsed.container.querySelector('[data-slot="app-rail-count"]');
+    expect(iconBadge?.textContent).toBe("4");
+    expect(collapsed.getByRole("link", { name: "Inbox, 4 unread" })).toBeTruthy();
+    cleanup();
+    const expanded = render(<MemoryRouter><TooltipProvider><AppRail items={items} groups={[{ id: "default" }]} expanded /></TooltipProvider></MemoryRouter>);
+    expect(expanded.container.querySelector('[data-slot="app-rail-count"]')?.textContent).toBe("4");
+    expect(expanded.getByRole("link", { name: "Inbox, 4 unread" })).toBeTruthy();
+  });
+
   test("shows all nine pinned apps in the scroll container", () => {
     const view = rail(9);
     expect(view.getAllByRole("link", { name: /^App / })).toHaveLength(9);
@@ -187,7 +199,7 @@ describe("grouped expanding AppRail", () => {
     const chat = view.getByRole("link", { name: "Chat" });
     expect(chat.className).toContain("--rail-row-height");
     expect(chat.querySelector("svg")?.getAttribute("class")).toContain("--rail-icon-size");
-    expect(chat.querySelector("span:not([data-slot])")?.getAttribute("class")).toContain("--rail-label-size");
+    expect(chat.querySelector('[data-slot="app-rail-label"]')?.getAttribute("class")).toContain("--rail-label-size");
     expect(chat.className).not.toContain("text-sm");
     expect(chat.querySelector("svg")?.getAttribute("class")).not.toContain("size-5");
   });

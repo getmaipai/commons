@@ -15,6 +15,7 @@ import SidebarContent, { type ChildItem } from "../sidebar/sidebaritems";
 import { STATUS_LEVEL_TONE, STATUS_TONE_BG } from "../../../../../ui/status-colors";
 import type { RailStatusLevel } from "./RailProfileMenu";
 import HeaderSearch, { type HeaderSearchProps } from "../header/HeaderSearch";
+import { Badge } from "@/kit/ui/badge";
 
 export type RailItemStatus = (item: { name: string; url?: string }) => { title: string; ariaLabel: string; level?: RailStatusLevel } | undefined;
 
@@ -41,6 +42,10 @@ export interface AppRailItem {
   icon: string | React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
   href: string;
   group?: string;
+  /** Optional destination count, shown beside the icon or label. */
+  count?: string;
+  /** Accessible description of the count, for example "4 unread". */
+  countLabel?: string;
 }
 export interface AppRailGroup { id: string; label?: string }
 export interface AppRailContext { title?: string; items: AppRailItem[]; onBack: () => void }
@@ -418,8 +423,11 @@ export default function AppRail(props: AppRailProps) {
           const ItemIcon = Icon(item);
           const active = isRailItemActive(pathname, item.href);
           const status = props.itemStatus?.({ name: item.label, url: item.href });
-          const row = <Link to={railHref(item.href)} aria-label={itemLabel({ name: item.label }, status)} aria-current={active ? "page" : undefined} data-active={active ? "" : undefined} data-slot="app-rail-item" className={cn(groupedRowClass, expanded && "justify-start", !expanded && "justify-center gap-0", active && railSelected, hitArea(2))}>
-            {ItemIcon ? <ItemIcon className={groupedRowIcon} aria-hidden /> : null}<span className={cn("min-w-0 truncate whitespace-nowrap text-[length:var(--rail-label-size,13px)] transition-opacity duration-(--motion-fade-in) ease-(--motion-ease-out)", reducedMotion, expanded ? "opacity-100" : "w-0 overflow-hidden opacity-0")} aria-hidden={!expanded}>{item.label}</span>
+          const name = itemLabel({ name: item.label }, status);
+          const accessibleName = item.countLabel ? `${name}, ${item.countLabel}` : name;
+          const row = <Link to={railHref(item.href)} aria-label={accessibleName} aria-current={active ? "page" : undefined} data-active={active ? "" : undefined} data-slot="app-rail-item" className={cn(groupedRowClass, expanded && "justify-start", !expanded && "justify-center gap-0", active && railSelected, hitArea(2))}>
+            <span className={cn("relative grid shrink-0 place-items-center", item.count && !expanded && "overflow-visible")}>{ItemIcon ? <ItemIcon className={groupedRowIcon} aria-hidden /> : null}{item.count && !expanded ? <Badge data-slot="app-rail-count" variant="secondary" className="absolute -top-2 -right-2 z-10 h-4 min-w-4 justify-center overflow-visible border-0 px-1 py-0 text-[10px] leading-none tabular-nums">{item.count}</Badge> : null}</span><span data-slot="app-rail-label" className={cn("min-w-0 truncate whitespace-nowrap text-[length:var(--rail-label-size,13px)] transition-opacity duration-(--motion-fade-in) ease-(--motion-ease-out)", reducedMotion, expanded ? "opacity-100" : "w-0 overflow-hidden opacity-0")} aria-hidden={!expanded}>{item.label}</span>
+            {item.count && expanded ? <Badge data-slot="app-rail-count" variant="secondary" className="ml-auto h-5 min-w-5 px-1.5 py-0 text-[10px] tabular-nums">{item.count}</Badge> : null}
             <StatusMark status={status} />
           </Link>;
           // Collapsed rows show only an icon, so the name lives in a tooltip (expanded rows already print it).
