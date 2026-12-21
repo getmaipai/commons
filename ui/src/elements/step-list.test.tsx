@@ -11,6 +11,14 @@ const steps: StepListStep[] = [
 ];
 
 describe("StepList", () => {
+  test("failed steps show an error token and are announced", () => {
+    const v = render(<StepList steps={[{ id: "fail", label: "Make the song", state: "failed" }]} />);
+    const row = v.container.querySelector("li")!;
+    expect(row).toHaveAttribute("data-state", "failed");
+    expect(within(row).getByText("failed").className).toContain("sr-only");
+    expect(row.querySelector("svg")?.className.baseVal ?? row.querySelector("svg")?.getAttribute("class")).toContain("status-attention-ink");
+  });
+
   test("active step shows elapsed seconds", () => {
     const v = render(<StepList steps={steps} />);
     const active = v.container.querySelector("[aria-current=step]") as HTMLElement;

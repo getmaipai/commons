@@ -1,3 +1,7 @@
+## [ui-v0.5.978] - 2026-12-21
+
+- Additive: `StepList` supports a failed state with an attention token icon and accessible status text. Existing states are unchanged.
+
 ## [ui-v0.5.976] - 2026-12-21
 
 - Additive: sidebar item data accepts optional `count` and `countLabel`, forwarded to `NavItem` for direct links, collapsed groups, and nested links.

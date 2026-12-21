@@ -1,9 +1,9 @@
 import * as React from "react"
-import { CheckIcon, LoaderCircleIcon } from "lucide-react"
+import { CheckIcon, LoaderCircleIcon, XIcon } from "lucide-react"
 import { cn } from "@/kit/utils"
 import { i18n } from "@/kit/i18n"
 
-export type StepListState = "done" | "active" | "pending"
+export type StepListState = "done" | "active" | "pending" | "failed"
 
 export interface StepListStep {
   id: string
@@ -22,6 +22,7 @@ const stateLabel = (state: StepListState): string => {
     case "done": return i18n._({ id: "ui.done", message: "done" })
     case "active": return i18n._({ id: "ui.active", message: "active" })
     case "pending": return i18n._({ id: "ui.pending", message: "pending" })
+    case "failed": return i18n._({ id: "ui.failed", message: "failed" })
   }
 }
 
@@ -39,6 +40,7 @@ export function StepList({ steps, className, ...props }: StepListProps) {
           <span aria-hidden className="flex h-5 w-4 shrink-0 items-center justify-center">
             {step.state === "done" ? <CheckIcon className="size-3.5 text-[var(--status-done-ink)]" />
               : step.state === "active" ? <LoaderCircleIcon className="size-3.5 animate-spin text-[var(--status-progress-ink)] motion-reduce:animate-none" />
+              : step.state === "failed" ? <XIcon className="size-3.5 text-[var(--status-attention-ink)]" />
               : <span className="size-3 rounded-full border border-[var(--hairline)]" />}
           </span>
           <span className="sr-only">{stateLabel(step.state)}</span>
