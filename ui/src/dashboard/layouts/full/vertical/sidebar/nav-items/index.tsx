@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
 import type React from "react";
 import { SidebarMenuButton } from "../../../../../components/ui/sidebar";
+import { Badge } from "../../../../../components/ui/badge";
 
 interface NavItemProps {
   item: ChildItem;
@@ -12,6 +13,8 @@ interface NavItemProps {
   className?: string;
   isActive?: boolean;
   status?: { title: string; ariaLabel: string };
+  count?: string;
+  countLabel?: string;
   render?: React.ReactElement;
 }
 
@@ -25,6 +28,8 @@ export default function NavItem({
   className,
   isActive,
   status,
+  count,
+  countLabel,
   render,
 }: NavItemProps) {
   const [isHovered, setIsHovered] = useState(false);
@@ -68,6 +73,12 @@ export default function NavItem({
 
         {/* Name */}
         <span className="font-medium hide-menu">{item.name}</span>
+
+        {count !== undefined && (
+          <Badge aria-label={countLabel} className="ms-auto min-w-5 px-1 tabular-nums">
+            {count}
+          </Badge>
+        )}
 
         {/* Badge */}
         {item.badge && (

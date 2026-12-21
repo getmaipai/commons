@@ -1,3 +1,7 @@
+## [ui-v0.5.975] - 2026-12-21
+
+- Additive: sidebar `NavItem` accepts an optional string `count` and caller supplied `countLabel` for an accessible token styled badge.
+
 ## [ui-v0.5.974] - 2026-12-21
 
 - Additive: `ToolGroup` takes `variant="summary"` to render caller-provided tool names as a quiet one-line summary. Failed tools open their supplied error detail; an empty list renders nothing.
