@@ -21,8 +21,11 @@ from maipai_bot_host.expression.idle import IdleLevel, IdlePolicy
 from maipai_bot_host.hal.seam import AntennaPositions, HeadPose
 from maipai_bot_host.presence.doa import DoaAction, DoaResolver, sdk_angle_to_bearing
 from maipai_bot_host.presence.gaze_attend import GazeInterest
+from maipai_bot_host.presence.mutual_gaze import FacingFace, MutualGaze
 from maipai_bot_host.presence.observations import PresenceObservation
 
+# A glance away from someone facing the robot turns this far to the side.
+_AWAY_YAW_RAD = 0.25
 # A face counts as "present" for idle micro-poses this long after it was last seen.
 _PRESENT_GRACE_S = 5.0
 # Several faces: keep following the one nearest the last target while it stays within
@@ -62,9 +65,11 @@ class Attention:
         level_provider: Callable[[], IdleLevel] = lambda: "calm",
         rng: random.Random | None = None,
         interest: GazeInterest | None = None,
+        can_tilt: bool | None = None,
     ) -> None:
         now = clock()
         self._interest = interest
+        self._mutual = MutualGaze(rng=rng, can_tilt=getattr(engine, "can_tilt", True) if can_tilt is None else can_tilt)
         self._looked: tuple[str, float] | None = None
         self._engine = engine
         self._clock = clock
@@ -83,6 +88,7 @@ class Attention:
 
     def release(self) -> None:
         """Drop both layers (stop, service, held, sleep, speaking)."""
+        self._mutual.reset()
         if self._gaze_active:
             self._engine.clear_gaze()
             self._gaze_active = False
@@ -91,7 +97,18 @@ class Attention:
             self._idle_active = False
         self._last_gaze = None
 
-    def step(self, observation: PresenceObservation, *, seen_at: float | None = None) -> None:
+    def step(
+        self,
+        observation: PresenceObservation,
+        *,
+        seen_at: float | None = None,
+        facing: tuple[FacingFace, ...] = (),
+        blocked: bool = False,
+    ) -> str | None:
+        """One presence tick. Returns the primitive to acknowledge with (``nod`` or ``tilt``), or None.
+
+        ``facing`` is the tracked faces with head pose; ``blocked`` (speaking, asleep, quiet
+        hours) holds back the acknowledgment. Both only matter with the gaze setting on."""
         now = self._clock()
         stamp = seen_at if seen_at is not None else observation.t_received_ns / 1e9
         face: FaceSample | None = None
@@ -104,6 +121,7 @@ class Attention:
             face = FaceSample(x, y, stamp)
             self._followed = (x, y)
             self._last_face_seen = stamp
+        ack: str | None = None
         interest_on = self._interest is not None and self._interest.on
         self._gaze.look_around_allowed = True
         if interest_on:
@@ -111,12 +129,27 @@ class Attention:
             faces = observation.faces or (((observation.face_x, observation.face_y or 0.0),) if face is not None else ())
             decision = self._interest.decide(now, faces, self._gaze.head_yaw)
             self._gaze.look_around_allowed = decision.kind == "scan"
-            if face is None:
+            mutual = self._mutual.update(now, facing, blocked=blocked)
+            if mutual.target is not None:
+                # Someone facing the robot outranks every other target.
+                self._last_face_seen = stamp
+                if mutual.away:
+                    face = None
+                    side = -1.0 if mutual.target.x < 0 else 1.0
+                    self._gaze.look_at(now, head_yaw=self._gaze.head_yaw + side * _AWAY_YAW_RAD)
+                else:
+                    face = FaceSample(mutual.target.x, mutual.target.y, stamp)
+                    self._followed = (mutual.target.x, mutual.target.y)
+                self._looked = None
+                ack = mutual.acknowledge
+            elif face is None:
                 self._perform(now, decision)
                 if observation.speech_detected:
                     self._point_at_sound(now, observation)
         elif face is None:
             self._point_at_sound(now, observation)
+        if not interest_on:
+            self._mutual.reset()
 
         out = self._gaze.update(now, face)
         if out is None:
@@ -134,12 +167,13 @@ class Attention:
         present = self._last_face_seen is not None and now - self._last_face_seen <= _PRESENT_GRACE_S
         idle = self._idle.update(now, person_present=present, user_speaking=observation.speech_detected)
         if idle is None:
-            return
+            return ack
         self._engine.set_idle(
             HeadPose(pitch=idle.pitch, roll=idle.roll, yaw=idle.yaw),
             AntennaPositions(left=idle.antenna_left, right=idle.antenna_right),
         )
         self._idle_active = True
+        return ack
 
     def _perform(self, now: float, decision) -> None:
         """Hold a look at a detected thing; with nothing to look at, do nothing (the ladder eases home)."""

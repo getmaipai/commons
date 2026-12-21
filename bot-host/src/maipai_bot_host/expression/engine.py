@@ -361,6 +361,11 @@ class ExpressionEngine:
         self._worker.submit_sequence(motion.layer.EXPRESSION, sequence)
         return True
 
+    @property
+    def can_tilt(self) -> bool:
+        """Whether this body's envelope has a head roll axis to tilt with."""
+        return any(axis.name == "head_roll" for axis in self._profile.axes)
+
     def set_gaze(self, pose: HeadPose, body_yaw: float) -> None:
         """Hold the gaze layer at a head pose (world-frame yaw) and body yaw."""
         self._worker.set_layer(self._motion.layer.GAZE, pose=pose, body_yaw=body_yaw, duration_s=_LAYER_BLEND_S)

@@ -1,3 +1,7 @@
+## bot-host-v0.40.0: someone facing the robot gets a turn of the head and one small nod or tilt (HUM-96, 2026-12-20)
+
+With `robot.gaze_interest` on, a face held toward the robot for 0.7 s (head direction from `head_pose`, not eye tracking) outranks every other gaze target. It earns one nod or tilt per look, at most one per 90 s, never while speaking, asleep, in quiet hours, held or fallen. The robot glances away and returns. Numbers are unmeasured.
+
 ## bot-host-v0.39.0: one power section for every bot (2026-12-20)
 
 New capability `power`, `seams.set_power_source`, `power_panel` and `GET /api/power`: plugged in, on battery, low or unknown, and a percentage only when the bot measures one. The Home page draws the panel for a bot that declares `power`. `health_panel` now means health only. Additive.

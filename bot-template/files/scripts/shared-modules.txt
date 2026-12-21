@@ -127,6 +127,7 @@ presence/look_geometry.py
 presence/motion_state.py
 presence/motor_health.py
 presence/motor_types.py
+presence/mutual_gaze.py
 presence/observations.py
 presence/power.py
 presence/safety.py

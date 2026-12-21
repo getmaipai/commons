@@ -1608,7 +1608,18 @@ class ConversationLoop:
             self._attention.release()
             return
         try:
-            self._attention.step(observation)
+            facing = self._vision_watch.facing() if self._vision_watch is not None else ()
+            # HUM-96: someone facing the robot gets one small acknowledgment; never while it
+            # speaks, sleeps, is in quiet hours or runs hot.
+            blocked = (
+                self._current_funnel() == FunnelState.SPEAKING
+                or bool(self._is_asleep is not None and self._is_asleep())
+                or self._quiet_hours()
+                or self._thermal_state.gestures_suspended
+            )
+            acknowledge = self._attention.step(observation, facing=facing, blocked=blocked)
+            if acknowledge:
+                self._expression.render_primitive(acknowledge, self._suppression_context())
         except Exception:
             logger.warning("attention step failed", exc_info=True)
 

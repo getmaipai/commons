@@ -38,8 +38,10 @@ from typing import Any, Literal, Protocol
 import numpy as np
 import numpy.typing as npt
 
+from maipai_bot_host.presence.mutual_gaze import FacingFace
 from maipai_bot_host.vision.align import align_crop
 from maipai_bot_host.vision.gallery import FaceGallery, FaceVerdict
+from maipai_bot_host.vision.head_pose import head_pose
 from maipai_bot_host.vision.landmarks import FiveLandmarks
 
 logger = logging.getLogger("maipai_bot_host.vision.watch")
@@ -48,6 +50,8 @@ WatchLevel = Literal["off", "presence", "identify"]
 _ORDER: dict[str, int] = {"off": 0, "presence": 1, "identify": 2}
 
 FRAME_SIZE = (320, 240)  # (width, height) the detector sees
+_HFOV_DEG = 68.75  # the gaze feed's camera field of view (1.2 rad); UNMEASURED
+_FACING_FRESH_S = 0.6  # a head direction older than this says nothing about now
 RATE_HZ = 5.0
 HOT_RATE_HZ = 2.0
 HOT_AT_C = 70.0
@@ -96,6 +100,7 @@ class _Track:
     box: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)  # frame shares, geometry only
     raw: FaceVerdict | None = None
     raw_at: float | None = None
+    pose: tuple[float, float] | None = None  # head yaw and pitch, degrees; None: not solved
 
 
 @dataclass(frozen=True)
@@ -246,6 +251,8 @@ class VisionWatch:
                 else:
                     free.remove(best)
                     best.cx, best.cy, best.size, best.last_seen = cx, cy, size, now
+                solved = head_pose(face, FRAME_SIZE[0], FRAME_SIZE[1], _HFOV_DEG)
+                best.pose = None if solved is None else (solved.yaw_deg, solved.pitch_deg)
                 best.box = (
                     x / FRAME_SIZE[0],
                     y / FRAME_SIZE[1],
@@ -263,6 +270,24 @@ class VisionWatch:
             self._tracks = []
 
     # -- reading -----------------------------------------------------
+
+    def facing(self) -> tuple[FacingFace, ...]:
+        """HUM-96: the fresh tracked faces with their head direction, centered coordinates."""
+        now = self._clock()
+        with self._lock:
+            if self._level == "off":
+                return ()
+            return tuple(
+                FacingFace(
+                    x=2.0 * t.box[0] + t.box[2] - 1.0,
+                    y=2.0 * t.box[1] + t.box[3] - 1.0,
+                    yaw_deg=t.pose[0],
+                    pitch_deg=t.pose[1],
+                    size=t.box[2],
+                )
+                for t in self._tracks
+                if t.pose is not None and now - t.last_seen <= _FACING_FRESH_S
+            )
 
     def current(self) -> WatchSnapshot:
         """The effective answer now: present count plus the verdict of
