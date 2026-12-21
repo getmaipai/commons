@@ -120,6 +120,7 @@ presence/entries.py
 presence/funnel.py
 presence/gaze_attend.py
 presence/gaze_interest.py
+presence/hand_gestures.py
 presence/handling.py
 presence/interest.py
 presence/knock.py
@@ -196,6 +197,7 @@ speech/sherpa_engines.py
 speech/stt_stream.py
 speech/tts_playback.py
 speech/turn_client.py
+speech/vocal_effort.py
 speech/voice_list.py
 speech/voice_server.py
 speech/voiceprint.py
