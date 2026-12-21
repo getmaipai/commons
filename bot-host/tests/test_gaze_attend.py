@@ -104,3 +104,16 @@ def test_setting_off_changes_nothing_with_a_chooser_attached():
         _run(c, a, 2.0, face=(0.3, 0.1))
         _run(c, a, 12.0)
     assert e1.gaze == e2.gaze
+
+
+def test_setting_values_turn_it_on_and_off_and_default_is_off():
+    gi = GazeInterest()
+    assert gi.on is False
+    gi.apply_settings({"robot.gaze_interest": True})
+    assert gi.on is True
+    gi.apply_settings({"other": 1})  # an unrelated frame changes nothing
+    assert gi.on is True
+    gi.apply_settings({"robot.gaze_interest": "yes"})  # not a boolean: ignored
+    assert gi.on is True
+    gi.apply_settings({"robot.gaze_interest": False})
+    assert gi.on is False

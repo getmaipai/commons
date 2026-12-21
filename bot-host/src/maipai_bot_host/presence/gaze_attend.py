@@ -25,19 +25,26 @@ class GazeInterest:
     def __init__(
         self,
         *,
-        enabled: Callable[[], bool] = lambda: False,
+        enabled: Callable[[], bool] | None = None,
         rng: random.Random | None = None,
         hfov_rad: float = CAMERA_HFOV_RAD,
     ) -> None:
-        self._enabled = enabled
+        self._flag = False
+        self._enabled = enabled or (lambda: self._flag)
         self._hfov = hfov_rad
-        self.chooser = GazeChooser(rng=rng or random.Random(), enabled=enabled)
+        self.chooser = GazeChooser(rng=rng or random.Random(), enabled=self._enabled)
         self._stored: dict[str, SceneObject] = {}
         self._last_person: dict[str, tuple[float, float]] = {}
 
     @property
     def on(self) -> bool:
         return bool(self._enabled())
+
+    def apply_settings(self, values) -> None:
+        """Read ``robot.gaze_interest`` from a settings frame; anything that is not a boolean is ignored."""
+        value = values.get("robot.gaze_interest")
+        if isinstance(value, bool):
+            self._flag = value
 
     def note_object(self, obj: SceneObject) -> None:
         """A detection from the host's vision feed (anything but the faces Attention already sees)."""

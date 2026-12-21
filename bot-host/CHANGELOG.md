@@ -4,6 +4,8 @@ New `presence.gaze_interest`: `GazeChooser` picks what a bot looks at from thing
 
 `Attention` takes an optional `interest=GazeInterest(...)` (`presence.gaze_attend`): when its setting is on, faces become person candidates, hosts hand in other detected things with `note_object`, a held look is performed with `GazeController.look_at`/`hold`, and the loss ladder's look-around runs only when the chooser says `scan`. With the setting off or no `interest`, nothing changes.
 
+`GazeInterest.apply_settings(values)` reads `robot.gaze_interest` from a `settings_changed` frame, so a host only passes the frame through.
+
 ## bot-host-v0.35.0: one attention scorer (2026-12-17)
 
 New `presence.interest`: `InterestScorer` picks what a bot looks at from people, pets, screens and sounds, with the five modes of `spec/vocab/attention-modes.json`. Sameness fades, change raises interest, being spoken to wins at once. Additive; a bot that does not import it is unchanged.
