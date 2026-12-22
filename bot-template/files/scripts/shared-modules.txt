@@ -123,6 +123,7 @@ presence/entries.py
 presence/funnel.py
 presence/gaze_attend.py
 presence/gaze_interest.py
+presence/hand_feed.py
 presence/hand_gestures.py
 presence/handling.py
 presence/interest.py
@@ -138,6 +139,7 @@ presence/power.py
 presence/safety.py
 presence/shared_look.py
 presence/shared_look_feed.py
+presence/shared_look_runner.py
 presence/sleep_auto.py
 presence/stare_wake.py
 presence/thermal.py

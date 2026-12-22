@@ -1,3 +1,7 @@
+## 0.56.0
+
+Two presence runners move in from the first bot that ran them, so every bot uses one copy. `presence/shared_look_runner.py`: `SharedLookRunner` feeds `SharedLook` from a body's face detector and asks the body for one glance (`cues.start`), `FaceReads` reads faces beside the motion loop on a picture cut to 480 wide, `FollowGazeSettings` remembers `robot.follow_gaze`, `robot.vision` and the quiet hours Home sent. `presence/hand_feed.py`: `HandFeed` sends one frame to Home's `/api/devices/me/hands` four times a second and feeds `HandGestureDetector`; `post_hands` is the call. New capability names `shared_look` and `hand_gestures`. Additive.
+
 ## 0.55.0
 
 The gateway forwards syntactically valid bearer tokens to Home and stamps each upstream HTTP and WebSocket request with its bound device id. Optional deprecated `--device-token` retains exact-match validation when supplied. Home authorization failures count against per-source limits. Additive.
