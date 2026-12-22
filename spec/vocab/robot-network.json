@@ -28,6 +28,7 @@
     {"method":"POST","path":"/api/devices/me/stream/:streamId/?","grant":"camera","pairingGroup":"vision"},
     {"method":"POST","path":"/api/devices/me/vision/?","grant":"camera","pairingGroup":"vision"},
     {"method":"POST","path":"/api/devices/me/hands/?","grant":"camera","pairingGroup":"vision"},
+    {"method":"POST","path":"/api/perception/recognize/?","grant":"camera","pairingGroup":"vision"},
     {"method":"POST","path":"/api/devices/me/survey/[A-Za-z0-9_-]{1,64}/(frame|finish)/?","grant":"camera","pairingGroup":"vision"},
     {"method":"POST","path":"/api/devices/me/attention/?","grant":"mic","pairingGroup":"voice"},
     {"method":"POST","path":"/api/devices/me/notices/?","grant":"control","pairingGroup":"core"},

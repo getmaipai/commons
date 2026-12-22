@@ -1,3 +1,7 @@
+## [spec-v0.1.594] - 2026-12-22
+
+- RECOG-05: a paired robot with the camera grant may call `POST /api/perception/recognize`, Home's one recognition call, so it gets the same answer as chat and the cameras. Additive.
+
 ## [spec-v0.1.593] - 2026-12-22
 
 - RECOG-00: new `RecognitionRequest`, `RecognitionResult` and `CameraAlertRule` records for Home's one recognition call and its camera alert rules (Home design recognition-service-2026-12-22, rules I19 and I20). Additive.

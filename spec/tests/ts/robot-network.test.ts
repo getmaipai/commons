@@ -10,7 +10,7 @@ const homeRoutes: Array<[string, string]> = [
   ["PUT", "/api/devices/me/state"], ["PUT", "/api/devices/me/checkin"], ["POST", "/api/devices/me/handling"],
   ["GET", "/api/devices/me/assets"], ["GET", "/api/devices/me/assets/asset_1"], ["GET", "/api/devices/me/hub-endpoints"],
   ["GET", "/api/devices/me/people"], ["GET", "/api/biometric-prints/sync"], ["POST", "/api/devices/me/stream/stream_1"],
-  ["POST", "/api/devices/me/vision"], ["POST", "/api/devices/me/hands"], ["POST", "/api/devices/me/survey/survey_1/frame"],
+  ["POST", "/api/devices/me/vision"], ["POST", "/api/devices/me/hands"], ["POST", "/api/perception/recognize"], ["POST", "/api/devices/me/survey/survey_1/frame"],
   ["POST", "/api/devices/me/attention"], ["POST", "/api/devices/me/notices"],
   ["POST", "/api/devices/me/notices/resolve"], ["POST", "/api/devices/me/self-test/request_1"],
 ];
@@ -25,7 +25,7 @@ describe("robot network contract", () => {
   });
 
   test("every Home session route is covered and unrelated paths are refused", () => {
-    expect(homeRoutes).toHaveLength(28);
+    expect(homeRoutes).toHaveLength(29);
     for (const [method, path] of homeRoutes) expect(robotSessionMayReach(method, path), `${method} ${path}`).toBe(true);
     expect(robotSessionMayReach("GET", "/api/people")).toBe(false);
     expect(robotSessionMayReach("GET", "/")).toBe(false);
