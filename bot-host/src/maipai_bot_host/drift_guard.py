@@ -2,8 +2,9 @@
 
 Run ``python -m maipai_bot_host.drift_guard <bot package dir> [--allow <file>]`` from a bot's ``check.sh``.
 It fails when the bot defines a module whose path inside its package equals the path of a module in this
-package, or whose name has the role of a shared dashboard or settings module (``dashboard*``,
-``settings_ui*``, ``shell_style*``, ``home_page*``, ``brain_page*``, ``settings_server*``).
+package (each program's own ``cli.py`` at the top of its package aside), or whose name has the role of a
+shared dashboard or settings module (``dashboard*``, ``settings_ui*``, ``shell_style*``, ``home_page*``,
+``brain_page*``, ``settings_server*``).
 A bot module that has a real reason to stay goes in the allow file, one line each:
 ``<path inside the package>  # <why it stays>``. A line without a reason is refused, and so is a line
 naming a module the bot no longer has, so the list can only shrink.
@@ -18,6 +19,9 @@ from pathlib import Path
 
 _ROLE = re.compile(r"^(dashboard|settings_ui|shell_style|home_page|brain_page|settings_server)(_|\.py$|/)")
 _SKIP = {"__init__.py", "__main__.py"}
+# A program's own command line is never a copy of another's: each bot has its command in ``cli.py`` at the top of its
+# package, and this package has its own there too (the shared host modes). Only that one top-level path is exempt.
+_OWN_ENTRY = {"cli.py"}
 
 
 def shared_paths() -> set[str]:
@@ -58,7 +62,7 @@ def check(package_dir: Path, allow_file: Path | None = None) -> list[str]:
     for mod in sorted(mine):
         if mod in allowed:
             continue
-        if mod in shared:
+        if mod in shared and mod not in _OWN_ENTRY:
             problems.append(
                 f"{mod}: the shared package already has maipai_bot_host/{mod}. Delete the bot copy and use the shared one, "
                 "or move the fix into commons bot-host and delete it here."

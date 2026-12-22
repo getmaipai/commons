@@ -27,6 +27,12 @@ def test_a_bot_copy_of_a_shared_path_fails(tmp_path):
     assert not any(p.startswith("face.py") for p in out)
 
 
+def test_a_bots_own_command_line_is_not_a_copy_of_the_shared_one(tmp_path):
+    assert "cli.py" in drift_guard.shared_paths()  # the shared host modes live there
+    pkg = _pkg(tmp_path, "cli.py", "tools/cli.py", "face.py")
+    assert drift_guard.check(pkg) == []
+
+
 def test_a_dashboard_role_name_fails_even_when_the_path_is_new(tmp_path):
     pkg = _pkg(tmp_path, "settings_ui_p_voice.py", "dashboard_extra.py", "motion.py")
     out = drift_guard.check(pkg)

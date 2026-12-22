@@ -1,3 +1,7 @@
+## 0.57.1
+
+The drift guard no longer counts a bot's own `cli.py` at the top of its package as a copy of the shared `cli.py` (the shared host modes, added in 0.54.0). Every bot has its own command line there, so both bots failed their gate on 0.54.0 and later.
+
 ## 0.57.0
 
 The robot gateway accepts Home `session` cookies as well as bearer credentials, forwards only the session cookie pair, enforces same-host Origin when supplied, and uses Home's Host for upstream HTTP and WebSocket requests. Additive.
