@@ -8741,6 +8741,7 @@
   },
   {
     "key": "robot.mood.care",
+    "scope": "device",
     "selector": "boolean",
     "default": true,
     "label": "Mood from care",
@@ -8748,7 +8749,6 @@
     "copy": {
       "does": "Makes this robot look happy when cared for and sad when left alone a long time."
     },
-    "scope": "device",
     "level": "basic",
     "secret": false,
     "lives_in": "robot.hello",
@@ -8759,6 +8759,7 @@
   },
   {
     "key": "robot.mood.sad_after_days",
+    "scope": "device",
     "selector": "number",
     "range": {
       "min": 1,
@@ -8770,7 +8771,6 @@
     "copy": {
       "does": "Sets how many days this robot can go without a pat on the head."
     },
-    "scope": "device",
     "level": "basic",
     "secret": false,
     "lives_in": "robot.hello",
@@ -8781,6 +8781,7 @@
   },
   {
     "key": "robot.mood.neglect_below_plain",
+    "scope": "device",
     "selector": "boolean",
     "default": false,
     "label": "Early sad face",
@@ -8788,7 +8789,6 @@
     "copy": {
       "does": "Lets this robot look unhappy before the full number of days has passed."
     },
-    "scope": "device",
     "level": "basic",
     "secret": false,
     "lives_in": "robot.hello",

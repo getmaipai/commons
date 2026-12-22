@@ -1,3 +1,7 @@
+## [spec-v0.1.592] - 2026-12-22
+
+- MOOD-01: the three `robot.mood.*` settings entries list `scope` right after `key`, the order every other entry uses, so Home's registry check reads them as the same. No value changes.
+
 ## [spec-v0.1.591] - 2026-12-22
 
 - ROBOT-NET-04: `matchRobotRoute(method, path)` returns the spec route a request matches, so Home reads the grant from it and keeps no second copy of the pattern code. Additive.
