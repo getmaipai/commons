@@ -49,13 +49,15 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--roles", default="control")
     run.add_argument("--ports", default=os.environ.get("MAIPAI_GATEWAY_PORTS", "control:62900"))
     run.add_argument("--device-id", default=os.environ.get("MAIPAI_DEVICE_ID", ""))
-    run.add_argument("--device-token", default=os.environ.get("MAIPAI_DEVICE_TOKEN", ""))
+    run.add_argument(
+        "--device-token", default=os.environ.get("MAIPAI_DEVICE_TOKEN", ""), help="deprecated; Home validates the bearer token"
+    )
     run.add_argument("--home-port", type=int, default=3000)
     run.add_argument("--spec-dir", default=os.environ.get("MAIPAI_SPEC_DIR"))
     args = parser.parse_args(argv)
     if args.command == "run" and args.gateway:
-        if not args.device_id or not args.device_token:
-            parser.error("--gateway requires a device id and token")
+        if not args.device_id:
+            parser.error("--gateway requires a device id")
         return _gateway(args)
     parser.error("run requires --gateway in the shared host package")
     return 2

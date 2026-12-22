@@ -19,6 +19,61 @@ def test_wrong_device_token_is_refused():
     assert gateway.authorize("robot-b", "POST", "/api/turn", "Bearer secret") == 403
 
 
+def test_bearer_is_syntax_checked_and_legacy_exact_match_is_optional():
+    gateway = Gateway(
+        routes=load_route_spec(Path(__file__).parents[2] / "spec/vocab/robot-network.json"), roles={"control"}, device_id="robot-a"
+    )
+    assert gateway.authorize("robot-a", "POST", "/api/turn", "Bearer issued-after-start")
+    assert gateway.authorize("robot-a", "POST", "/api/turn", "Bearer bad token") == 401
+    old = Gateway(routes=gateway.routes, roles={"control"}, device_id="robot-a", device_token="static")
+    assert old.authorize("robot-a", "POST", "/api/turn", "Bearer static")
+    assert old.authorize("robot-a", "POST", "/api/turn", "Bearer other") == 401
+
+
+def test_http_forwarding_stamps_device_replaces_client_header_and_counts_home_401():
+    async def run():
+        seen = []
+
+        async def home(reader, writer):
+            request = await reader.readuntil(b"\r\n\r\n")
+            seen.append(request)
+            writer.write(b"HTTP/1.1 401 Unauthorized\r\nContent-Length: 0\r\n\r\n")
+            await writer.drain()
+            writer.close()
+
+        home_server = await asyncio.start_server(home, "127.0.0.1", 0)
+        home_port = home_server.sockets[0].getsockname()[1]
+        gateway = Gateway.from_spec(
+            Path(__file__).parents[2] / "spec/vocab/robot-network.json",
+            roles={"control"},
+            device_id="bound-robot",
+            home_port=home_port,
+            failure_limit=3,
+            enforce_range=False,
+        )
+        async with gateway.serve("127.0.0.1", 0) as listener:
+            port = listener.sockets[0].getsockname()[1]
+            for _ in range(3):
+                reader, writer = await asyncio.open_connection("127.0.0.1", port)
+                writer.write(
+                    b"POST /api/turn HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer issued-token\r\nX-Maipai-Gateway-Device: attacker\r\nContent-Length: 0\r\n\r\n"
+                )
+                await writer.drain()
+                await reader.read()
+                writer.close()
+                await writer.wait_closed()
+            assert gateway.source_rate_limited("127.0.0.1")
+        home_server.close()
+        await home_server.wait_closed()
+        assert len(seen) == 3
+        for request in seen:
+            assert b"Authorization: Bearer issued-token\r\n" in request
+            assert b"X-Maipai-Gateway-Device: bound-robot\r\n" in request
+            assert b"attacker" not in request
+
+    asyncio.run(run())
+
+
 def test_token_for_another_device_is_rejected_even_when_valid():
     gateway = Gateway(
         routes=load_route_spec(Path(__file__).parents[2] / "spec/vocab/robot-network.json"),

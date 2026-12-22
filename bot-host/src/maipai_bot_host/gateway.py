@@ -72,7 +72,7 @@ class Gateway:
         routes: list[Route],
         roles: set[str],
         device_id: str,
-        device_token: str,
+        device_token: str = "",
         token_validator: Callable[[str], bool] | None = None,
         home_host: str = "127.0.0.1",
         home_port: int = 3000,
@@ -139,7 +139,9 @@ class Gateway:
         token = authorization.removeprefix("Bearer ") if authorization else ""
         if route.pairing_group in {"pairing", "enrollment"}:
             return route
-        if not token or not self.token_validator(token):
+        if not re.fullmatch(r"Bearer [\x21-\x7e]{1,512}", authorization or ""):
+            return 401
+        if self.device_token and not self.token_validator(token):
             return 401
         return route
 
@@ -235,7 +237,7 @@ class Gateway:
                 self.record_failure(source)
                 return await self._reply(writer, result, b"refused")
             if upgrade and result.path.startswith("/api/voice/duplex"):
-                return await self._websocket(reader, writer, target, headers)
+                return await self._websocket(reader, writer, target, headers, source)
             length = int(headers.get("content-length", "0"))
             cap = 8 * 1024 * 1024 if result.grant == "camera" else 1024 * 1024
             if length > cap:
@@ -248,6 +250,7 @@ class Gateway:
                 ("Host", headers.get("host", f"{self.home_host}:{self.home_port}")),
                 ("Content-Length", str(len(body))),
                 ("Connection", "close"),
+                ("X-Maipai-Gateway-Device", bound_device),
             ]
             for name in ("authorization", "content-type"):
                 if name in headers:
@@ -259,6 +262,15 @@ class Gateway:
                 + body
             )
             await upstream_writer.drain()
+            status_line = await asyncio.wait_for(upstream_reader.readline(), 60)
+            try:
+                status = int(status_line.split(b" ", 2)[1])
+            except (IndexError, ValueError):
+                status = 0
+            if status in {401, 403}:
+                self.record_failure(source)
+            writer.write(status_line)
+            await writer.drain()
             while chunk := await asyncio.wait_for(upstream_reader.read(65536), 60):
                 writer.write(chunk)
                 await writer.drain()
@@ -280,13 +292,15 @@ class Gateway:
             except OSError:
                 pass
 
-    async def _websocket(self, reader, writer, target, headers) -> None:
+    async def _websocket(self, reader, writer, target, headers, source="") -> None:
         upstream_reader = upstream_writer = None
         try:
             upstream_reader, upstream_writer = await asyncio.open_connection(self.home_host, self.home_port)
             self.home_requests += 1
             upstream_writer.write(f"GET {target} HTTP/1.1\r\nHost: {self.home_host}:{self.home_port}\r\n".encode())
             upstream_writer.write(b"Connection: Upgrade\r\nUpgrade: websocket\r\n")
+            port = writer.get_extra_info("sockname")[1]
+            upstream_writer.write(f"X-Maipai-Gateway-Device: {self._bound_device_ids.get(port, self.device_id)}\r\n".encode())
             for name, value in headers.items():
                 if name.startswith("sec-websocket-") or name in {"authorization", "origin"}:
                     upstream_writer.write(f"{name}: {value}\r\n".encode("latin1"))
@@ -294,6 +308,12 @@ class Gateway:
             await upstream_writer.drain()
             response = await asyncio.wait_for(upstream_reader.readuntil(b"\r\n\r\n"), 5)
             if b" 101 " not in response.split(b"\r\n", 1)[0]:
+                try:
+                    status = int(response.split(b" ", 2)[1])
+                except (IndexError, ValueError):
+                    status = 0
+                if status in {401, 403}:
+                    self.record_failure(source)
                 writer.write(response)
                 await writer.drain()
                 return

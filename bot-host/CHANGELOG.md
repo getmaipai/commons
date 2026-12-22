@@ -1,3 +1,7 @@
+## 0.55.0
+
+The gateway forwards syntactically valid bearer tokens to Home and stamps each upstream HTTP and WebSocket request with its bound device id. Optional deprecated `--device-token` retains exact-match validation when supplied. Home authorization failures count against per-source limits. Additive.
+
 ## 0.54.0
 
 Adds `maipai-bot-host run --gateway` for leased role ports. The gateway loads the shared robot route vocabulary from spec, limits each listener to its roles and device, accepts only private, tailnet and loopback sources, and forwards authenticated HTTP and WebSocket traffic to Home on loopback.
