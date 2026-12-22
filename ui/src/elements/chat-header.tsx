@@ -30,6 +30,10 @@ export interface ChatHeaderProps {
   activityLine?: string;
   /** Opens the identity details separately from the companion picker. */
   onOpenIdentity?: () => void;
+  /** Opens the companion pane; when supplied, the identity is rendered as a single pane button. */
+  onOpenCompanionPane?: () => void;
+  /** Whether the companion pane is open, forwarded to the pill button as aria-expanded. */
+  companionPane?: "closed" | "open";
   onMenu?: () => void;
   onCall?: () => void;
   /** Rendered immediately left of the Call button (for example a conversation actions menu). */
@@ -55,7 +59,7 @@ export interface ChatHeaderProps {
   identityFooter?: ReactNode;
 }
 
-export function ChatHeader({ reserveEnd, name, media, mediaSize = "sm", activityLine, onOpenIdentity, onMenu, onCall, actions, end, menuExpanded, menuControls, identityMenu, identityChoices, identityValue, onIdentityChange, identityLabel = i18n._({ id: "ui.Change companion", message: "Change companion" }), identityIntro, identitySearchLabel, identityNotice, identityFooter }: ChatHeaderProps) {
+export function ChatHeader({ reserveEnd, name, media, mediaSize = "sm", activityLine, onOpenIdentity, onOpenCompanionPane, companionPane, onMenu, onCall, actions, end, menuExpanded, menuControls, identityMenu, identityChoices, identityValue, onIdentityChange, identityLabel = i18n._({ id: "ui.Change companion", message: "Change companion" }), identityIntro, identitySearchLabel, identityNotice, identityFooter }: ChatHeaderProps) {
   const [search, setSearch] = useState("");
   const searchable = Boolean(identityChoices && identitySearchLabel && identityChoices.length > 5);
   const filteredChoices = identityChoices?.filter((choice) => `${choice.label} ${choice.description ?? ""}`.toLocaleLowerCase().includes(search.toLocaleLowerCase()));
@@ -68,6 +72,8 @@ export function ChatHeader({ reserveEnd, name, media, mediaSize = "sm", activity
     <span className="flex min-w-0 flex-col text-left"><span className="truncate text-sm font-medium">{name}</span>{activityLine ? <span className="truncate text-xs text-muted-foreground">{activityLine}</span> : null}{identityNotice ? <span role="status" aria-live="polite" className="truncate text-xs text-muted-foreground">{identityNotice}</span> : null}</span>
   </>;
   const identityControl = onOpenIdentity ? <Button variant="ghost" size="sm" aria-label={i18n._({ id: "ui.Open {name}", message: "Open {name}", values: { name } })} onClick={onOpenIdentity} className="min-w-0 justify-center gap-2 px-2">{identity}</Button> : identity;
+  const CompanionChevron = icons["chevron-right"] ?? icons["chevron-down"];
+  const companionPanePill = onOpenCompanionPane ? <Button variant="ghost" size="sm" aria-label={i18n._({ id: "ui.Companion settings", message: "Companion settings" })} aria-expanded={companionPane === "open"} onClick={onOpenCompanionPane} className="h-10 min-w-0 justify-center gap-2 rounded-full px-3">{identity}<CompanionChevron aria-hidden="true" className="size-4 shrink-0" /></Button> : null;
   const picker = identityChoices ? <>
     {identityIntro ? <p className="px-3 py-2 text-xs text-muted-foreground">{identityIntro}</p> : null}
     {searchable ? <div className="p-2" onKeyDown={(event) => event.stopPropagation()}><Input aria-label={identitySearchLabel} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => event.stopPropagation()} /></div> : null}
@@ -82,7 +88,7 @@ export function ChatHeader({ reserveEnd, name, media, mediaSize = "sm", activity
   </> : identityMenu;
   return <header className={cn("grid min-h-14 w-full min-w-0 grid-cols-[1fr_auto_1fr] items-center gap-2 px-4", reserveEnd && "pe-28")}>
     <div className="flex items-center justify-self-start">{onMenu ? <Button variant="ghost" size="icon" aria-label={i18n._({ id: "ui.Open menu", message: "Open menu" })} aria-expanded={menuExpanded} aria-controls={menuControls} onClick={onMenu}><MenuIcon aria-hidden="true" /></Button> : null}</div>
-    {picker ? <DropdownMenu onOpenChange={(open) => { if (open) setSearch(""); }}>
+    {onOpenCompanionPane ? <div className="flex min-w-0 items-center justify-center">{companionPanePill}</div> : picker ? <DropdownMenu onOpenChange={(open) => { if (open) setSearch(""); }}>
       {onOpenIdentity ? <div className="flex min-w-0 items-center justify-center gap-1">{identityControl}<DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={identityLabel}><ChevronDownIcon aria-hidden="true" /></Button></DropdownMenuTrigger></div> : <DropdownMenuTrigger asChild><Button variant="ghost" size="sm" aria-label={identityLabel} className="min-w-0 justify-center gap-2 px-2">{identity}<ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" /></Button></DropdownMenuTrigger>}
       <DropdownMenuContent align="center" className="max-h-[min(80vh,36rem)] w-[min(22rem,calc(100vw-2rem))]">{picker}</DropdownMenuContent>
     </DropdownMenu> : <div className="flex min-w-0 items-center justify-center gap-2">{onOpenIdentity ? identityControl : identity}</div>}
