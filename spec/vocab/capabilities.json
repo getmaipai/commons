@@ -68,6 +68,7 @@
     "dock",
     "health",
     "pose",
+    "care_mood",
     "network",
     "system",
     "log",

@@ -1,3 +1,7 @@
+## [spec-v0.1.590] - 2026-12-22
+
+- MOOD-01: `care_mood` joins the device capability vocabulary, so a robot can say it has a care mood and Home shows the mood setting only for that robot. Additive.
+
 ## [spec-v0.1.589] - 2026-12-22
 
 - MOOD-01: the care mood is a Home-owned rule. New device settings `robot.mood.care` (on), `robot.mood.sad_after_days` (7, from 1 to 60) and `robot.mood.neglect_below_plain` (off). `RobotState` gains optional `mood` (`$defs.mood`): `level` (happy, plain, sad), `days_since_care`, `reason` from a closed list and the `sad_after_days` the bot applied. Additive.
