@@ -31,3 +31,12 @@ describe("robot network contract", () => {
     expect(robotSessionMayReach("GET", "/")).toBe(false);
   });
 });
+
+import { matchRobotRoute } from "../../records/robot";
+describe("matchRobotRoute", () => {
+  test("returns the route and its grant, including the firmware download", () => {
+    expect(matchRobotRoute("GET", "/api/devices/me/firmware-update/app.bin")?.grant).toBe("control");
+    expect(matchRobotRoute("GET", "/api/voice/duplex")?.grant).toBe("mic");
+    expect(matchRobotRoute("GET", "/api/people")).toBeUndefined();
+  });
+});

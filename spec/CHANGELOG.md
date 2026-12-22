@@ -1,3 +1,7 @@
+## [spec-v0.1.591] - 2026-12-22
+
+- ROBOT-NET-04: `matchRobotRoute(method, path)` returns the spec route a request matches, so Home reads the grant from it and keeps no second copy of the pattern code. Additive.
+
 ## [spec-v0.1.590] - 2026-12-22
 
 - MOOD-01: `care_mood` joins the device capability vocabulary, so a robot can say it has a care mood and Home shows the mood setting only for that robot. Additive.

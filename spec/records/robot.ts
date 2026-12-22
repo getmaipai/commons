@@ -17,8 +17,12 @@ function routePattern(path: string): RegExp {
   return new RegExp(`^${source}$`);
 }
 
+export function matchRobotRoute(method: string, path: string): (typeof ROBOT_ROUTES)[number] | undefined {
+  return ROBOT_ROUTES.find((route) => route.method === method && routePattern(route.path).test(path));
+}
+
 export function robotSessionMayReach(method: string, path: string): boolean {
-  return ROBOT_ROUTES.some((route) => route.method === method && routePattern(route.path).test(path));
+  return matchRobotRoute(method, path) !== undefined;
 }
 
 export function hostedRobotHasRequiredPorts(record: {
