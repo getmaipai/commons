@@ -1,3 +1,7 @@
+## [ui-v0.5.984] - 2026-12-21
+
+- Fixed: `RightPane` keeps the active tab visible. The tab row scrolls horizontally at large text sizes, so the selected trigger now calls `scrollIntoView({ inline: "nearest", block: "nearest" })` on first render and whenever the selection changes. The row's horizontal overflow is unchanged.
+
 ## [ui-v0.5.983] - 2026-12-21
 
 - Added: `QuickConfirm` Element (`src/elements/quick-confirm.tsx`), a two-button quick answer under a message: primary "Yes" and secondary "Cancel" with overridable `confirmLabel` and `cancelLabel`, plus `onConfirm`, `onCancel`, `disabled` and `busy`. One tap calls the handler once, then both buttons disable so a double tap cannot send twice. Buttons use the kit Button primitive at the 44px touch size; the pair sits in a `role="group"` named by the `label` prop (default "Quick answer").

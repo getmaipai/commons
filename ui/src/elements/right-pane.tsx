@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useBreakpoint } from "@/kit/hooks/useBreakpoint";
 import { Pin, X } from "lucide-react";
 import { Button } from "@/kit/ui/button";
@@ -31,6 +31,13 @@ export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companio
   useEffect(() => {
     if (selected !== activeTab) onActiveTabChange(companionTab.id);
   }, [activeTab, companionTab.id, onActiveTabChange, selected]);
+  // At large text sizes the tab row overflows and the active tab can sit past
+  // the edge. Keep it in view on first render and whenever the selection moves.
+  const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const trigger = listRef.current?.querySelector<HTMLElement>(`[role="tab"][data-state="active"]`) ?? listRef.current?.querySelector<HTMLElement>(`[aria-selected="true"]`);
+    if (trigger && typeof trigger.scrollIntoView === "function") trigger.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }, [selected]);
   const panel = <>
     <header className="flex h-14 shrink-0 items-center gap-2 border-b border-sidebar-border ps-4 pe-3">
       <div className="min-w-0 flex-1 truncate font-medium">{title ?? allTabs.find((tab) => tab.id === selected)?.label}</div>
@@ -40,7 +47,7 @@ export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companio
       <div className="shrink-0">{avatar}</div>
     </header>
     <Tabs value={selected} onValueChange={onActiveTabChange} className="min-h-0 flex-1 gap-0">
-      <TabsList aria-label={i18n._({ id: "ui.{label} tabs", message: "{label} tabs", values: { label } })} variant="line" className="w-full justify-start overflow-x-auto overflow-y-hidden rounded-none border-b border-sidebar-border px-2">
+      <TabsList ref={listRef} aria-label={i18n._({ id: "ui.{label} tabs", message: "{label} tabs", values: { label } })} variant="line" className="w-full justify-start overflow-x-auto overflow-y-hidden rounded-none border-b border-sidebar-border px-2">
         {allTabs.map((tab) => <TabsTrigger key={tab.id} value={tab.id}>{tab.label}</TabsTrigger>)}
       </TabsList>
       {allTabs.map((tab) => <TabsContent key={tab.id} value={tab.id} className="min-h-0 flex-1 overflow-y-auto p-3">{tab.content}</TabsContent>)}
