@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/plate-record.schema.json",
+  "title": "PlateRecord",
+  "description": "RECOG-06: one license plate the household's cameras have read, with its label and visit count (Home rule I20). The text is stored encrypted by the hub and never logged; an admin can see and forget every record; a child or teen never sees one. A plate with no label is kept at most 30 days after it was last seen. No picture, crop or face field lives on this record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "text", "kind", "first_seen", "last_seen", "visits", "provenance", "created_at", "updated_at", "hlc"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^plate-[a-z0-9]{6,}$", "description": "Stable id, never reused, even after deleted_at is set." },
+    "text": { "type": "string", "pattern": "^[A-Z0-9]{2,10}$", "description": "The plate as read, normalized: capital letters and digits only, no spaces or dashes." },
+    "label": { "type": ["string", "null"], "minLength": 1, "maxLength": 60, "description": "What an admin calls this vehicle, such as Grandpa's truck. Null until someone labels it." },
+    "owner_id": { "type": ["string", "null"], "pattern": "^person-[a-z0-9-]+$", "description": "The household person this vehicle belongs to, when an admin says so." },
+    "kind": { "type": "string", "enum": ["household", "visitor", "service", "unknown"], "description": "household: one of the household's own vehicles. visitor: a known guest. service: a delivery or trade vehicle. unknown: not yet labeled." },
+    "first_seen": { "type": "string", "format": "date-time" },
+    "last_seen": { "type": "string", "format": "date-time" },
+    "visits": { "type": "integer", "minimum": 1, "description": "Separate arrivals counted, not frames: one camera event is one visit." },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "at"],
+      "description": "Where this record came from: the source that first read it and when.",
+      "properties": {
+        "source": { "type": "string", "minLength": 1, "description": "A PerceptionSource id, such as a Frigate camera's source, or an admin's manual entry." },
+        "at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "deleted_at": { "type": ["string", "null"], "format": "date-time" },
+    "hlc": { "type": "string", "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$" }
+  }
+}

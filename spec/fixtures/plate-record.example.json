@@ -1,0 +1,15 @@
+{
+  "id": "plate-q7c2nd",
+  "text": "ABC1234",
+  "label": "Willow's hatchback",
+  "owner_id": null,
+  "kind": "visitor",
+  "first_seen": "2026-12-20T16:02:00Z",
+  "last_seen": "2026-12-22T09:41:00Z",
+  "visits": 3,
+  "provenance": { "source": "source-frigate-driveway", "at": "2026-12-20T16:02:00Z" },
+  "created_at": "2026-12-20T16:02:00Z",
+  "updated_at": "2026-12-22T09:41:00Z",
+  "deleted_at": null,
+  "hlc": "1797944460000:1:node123"
+}

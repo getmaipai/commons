@@ -84,6 +84,7 @@ export * from "./perception-source.js";
 export * from "./person.js";
 export * from "./place-landmark.js";
 export * from "./place-view.js";
+export * from "./plate-record.js";
 export * from "./presence-state.js";
 export * from "./price-watch.js";
 export * from "./problem-report.js";

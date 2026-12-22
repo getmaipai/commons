@@ -1,3 +1,7 @@
+## [spec-v0.1.595] - 2026-12-22
+
+- RECOG-06: new `PlateRecord`, one license plate the household's cameras read, with its label, kind and visit count (Home rule I20). Additive.
+
 ## [spec-v0.1.594] - 2026-12-22
 
 - RECOG-05: a paired robot with the camera grant may call `POST /api/perception/recognize`, Home's one recognition call, so it gets the same answer as chat and the cameras. Additive.
