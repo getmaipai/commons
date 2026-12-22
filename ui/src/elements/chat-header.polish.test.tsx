@@ -39,8 +39,20 @@ describe("ChatHeader polish props", () => {
     expect(await findByRole("menu")).toBeTruthy();
   });
 
-  test("gives the companion pill end spacing", () => {
-    const { getByRole } = render(<ChatHeader name="Marlow" media={<span />} onOpenCompanionPane={() => {}} onMenu={() => {}} end={<button type="button">Overflow</button>} />);
-    expect(getByRole("button", { name: "Companion settings" }).className).toContain("me-2");
+  test("bounds the companion pill, truncates its status, and reserves the end actions", () => {
+    const { getByRole } = render(<ChatHeader name="Tessa" media={<span />} activityLine="Working on: Compare two dishwashers with a very long activity description" onOpenCompanionPane={() => {}} onMenu={() => {}} end={<button type="button">Overflow</button>} />);
+    const pill = getByRole("button", { name: "Companion settings" });
+    const status = pill.querySelector(".text-xs");
+    const chevron = pill.querySelector("svg");
+    const endActions = getByRole("button", { name: "Overflow" }).parentElement;
+    const pillSlot = pill.parentElement;
+    expect(pillSlot?.className).toContain("min-w-0");
+    expect(pillSlot?.className).toContain("flex-1");
+    expect(pill.className).toContain("min-w-0");
+    expect(status?.className).toContain("truncate");
+    expect(status?.className).toContain("min-w-0");
+    expect(chevron?.getAttribute("class")).toContain("shrink-0");
+    expect(endActions?.className).toContain("shrink-0");
+    expect(endActions?.className).toContain("gap-2");
   });
 });
