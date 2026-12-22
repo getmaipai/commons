@@ -86,3 +86,21 @@ test("the header row ends with pin, close, then the avatar, and shares the page 
   expect(order.indexOf("Pin pane")).toBeLessThan(order.indexOf("Close pane"));
   expect(order.indexOf("Close pane")).toBeLessThan(order.indexOf("Avatar slot"));
 });
+
+test("the active tab is scrolled into view on first render and whenever it changes, so large text never hides it", () => {
+  const spy: { el: Element | null }[] = [];
+  const original = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function scroll(this: Element) { spy.push({ el: this }); };
+  try {
+    const tabs = [{ id: "a", label: "Activity", content: <p>A</p> }, { id: "f", label: "Files", content: <p>F</p> }, { id: "c", label: "Customize", content: <p>C</p> }];
+    const view = render(<RightPane {...props({ tabs, activeTab: "companion" })} />);
+    expect(spy.length).toBeGreaterThan(0);
+    expect(spy[spy.length - 1]!.el!.getAttribute("aria-selected")).toBe("true");
+    expect(spy[spy.length - 1]!.el!.textContent).toBe("Chat");
+    spy.length = 0;
+    view.rerender(<RightPane {...props({ tabs, activeTab: "c" })} />);
+    expect(spy.length).toBeGreaterThan(0);
+    expect(spy[spy.length - 1]!.el!.textContent).toBe("Customize");
+    expect(spy[spy.length - 1]!.el!.getAttribute("aria-selected")).toBe("true");
+  } finally { Element.prototype.scrollIntoView = original; }
+});
