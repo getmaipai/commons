@@ -24,6 +24,7 @@ brain_setup/tester.py
 brain_setup/updates.py
 brain_setup/voice_install.py
 capabilities.py
+care_mood.py
 chaos.py
 child_gate.py
 config.py
