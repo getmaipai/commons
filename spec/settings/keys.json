@@ -7726,6 +7726,34 @@
     }
   },
   {
+    "key": "access.notes",
+    "scope": "person",
+    "selector": "boolean",
+    "layers": [
+      "band",
+      "household",
+      "person"
+    ],
+    "merge": "override",
+    "default": true,
+    "label": "Notes access",
+    "help": "Lets this person use personal and household notes.",
+    "copy": {
+      "does": "Lets this person use personal and household notes."
+    },
+    "band_default": {
+      "child": false,
+      "teen": false,
+      "adult": true
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.allowance",
+    "honoured_by": [
+      "home"
+    ]
+  },
+  {
     "key": "access.thinking",
     "scope": "person",
     "selector": "boolean",

@@ -1,6 +1,10 @@
+## [spec-v0.1.596] - 2026-12-22
+
+- HOME-08: new `access.notes` person allowance, on for adults and off for teens and children by default, so a person may use personal and household notes. Additive.
+
 ## [spec-v0.1.595] - 2026-12-22
 
-- RECOG-06: new `PlateRecord`, one license plate the household's cameras read, with its label, kind and visit count (Home rule I20). Additive.
+- RECOG-06: new `PlateRecord`, one license plate the household's cameras read, with its label, kind and visit count. Additive.
 
 ## [spec-v0.1.594] - 2026-12-22
 
