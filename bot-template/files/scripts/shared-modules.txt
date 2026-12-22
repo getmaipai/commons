@@ -137,11 +137,13 @@ presence/motor_types.py
 presence/mutual_gaze.py
 presence/observations.py
 presence/power.py
+presence/room_survey.py
 presence/safety.py
 presence/shared_look.py
 presence/shared_look_feed.py
 presence/shared_look_runner.py
 presence/sleep_auto.py
+presence/smile_reflex.py
 presence/stare_wake.py
 presence/thermal.py
 presence/touch.py

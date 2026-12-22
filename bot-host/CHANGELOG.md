@@ -1,3 +1,7 @@
+## 0.60.0
+
+Two more presence pieces move in from the first bot that ran them. `presence/room_survey.py`: the room survey for Home's place memory (`glance_plan`, now with a `limit_deg` for a body with a narrow neck, `run_survey`, `Trigger` for "after a carry that settled" and "now and then while idle", and `post_frame` / `finish_survey` for Home's two survey routes). `presence/smile_reflex.py`: `SmileReflex` (a held smile, at most once a minute) and `SmileSettings` (`robot.perception.attributes` with the camera setting continual). A body supplies its own moves, camera and expression model; no expression model is pinned yet.
+
 ## 0.59.0
 
 The lines Home records for a robot in its companion's voice move in from the first bot that fetched them. New `speech/recorded_set.py`: `sync(get, home_dir, wanted=None)` fetches Home's list (`/api/devices/me/assets/clip-bundle`) and each changed sound, checks every size and checksum, and swaps the folder in whole (`updated`, `same`, `none` or `failed: why`); `fetcher(base_url, cookie)` signs in as the robot; `RecordedSet(home_dir)` picks a line of a class (`unreachable`, `reconnect`, ...), never the same one twice running, and plays it through a bot's playback. The older zip bundle path in `link/assets.py` is unchanged.
