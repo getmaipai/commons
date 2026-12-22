@@ -1,3 +1,7 @@
+## 0.51.0
+
+`turn_clock.TurnClock`: what every bot does while it waits for Home's first words. A thinking motion at 2 s and 8 s (sooner when Home reports busy or overloaded), a quiet end at 25 s, and a record of each wait with no words. Additive; a body supplies the motion.
+
 ## 0.50.0
 
 Look to wake (`stare`) is on by default.
