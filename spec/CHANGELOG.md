@@ -1,3 +1,7 @@
+## [spec-v0.1.586] - 2026-12-21
+
+- MEM-01: optional nullable `evidence` (at most 300 characters) on MemoryRecord holds the person's own words a learned fact rests on. Additive.
+
 ## [spec-v0.1.585] - 2026-12-21
 
 - `PackageManifest` gains optional `read_only` (every call only reads, so a host may run calls in parallel). Additive.

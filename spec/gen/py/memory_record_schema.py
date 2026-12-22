@@ -99,6 +99,10 @@ class MemoryRecord(BaseModel):
         None,
         description='The household member whose action wrote this record (their own typed or spoken words, or the turn the memory judge read). Null for pure maintenance and for records written before authors were kept. Not who the record is about: that is person.',
     )
+    evidence: constr(max_length=300) | None = Field(
+        None,
+        description="MEM-01: the person's own words, quoted verbatim, that this learned fact rests on. Null for records that were typed or said directly by a person, and for records written before evidence was kept. Never a paraphrase: the writer drops a learned fact whose quote is not found in the turn.",
+    )
     companion_id: str | None = Field(
         None,
         description="Required when scope is companion; null otherwise. Matches conversation.schema.json's own companion_id field's convention (a free string, package-declared - COMP-03 hasn't shipped an id format yet).",

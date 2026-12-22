@@ -734,6 +734,7 @@ def test_source_archive_fixture():
         "commitment",
         "created-by-person",
         "created-by-null",
+        "evidence-present",
     ],
 )
 def test_memory_record_fixtures(kind):
@@ -744,6 +745,13 @@ def test_memory_record_rejects_invalid_device_id():
     with pytest.raises(ValidationError):
         MemoryRecord.model_validate(
             load_fixture("memory-record.device-id-invalid.invalid.example.json")
+        )
+
+
+def test_memory_record_rejects_invalid_evidence():
+    with pytest.raises(ValidationError):
+        MemoryRecord.model_validate(
+            load_fixture("memory-record.evidence-invalid.invalid.example.json")
         )
 
 

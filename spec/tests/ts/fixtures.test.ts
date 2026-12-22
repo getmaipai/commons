@@ -141,13 +141,17 @@ describe("record fixtures validate against their generated Zod models", () => {
     ).not.toThrow();
   });
 
-  for (const kind of ["memory", "memory-legacy", "entity", "episode", "in-project", "device-id-device", "device-id-null", "instruction", "commitment", "created-by-person", "created-by-null"]) {
+  for (const kind of ["memory", "memory-legacy", "entity", "episode", "in-project", "device-id-device", "device-id-null", "instruction", "commitment", "created-by-person", "created-by-null", "evidence-present"]) {
     test(`memory-record.${kind}.example.json`, () => {
       expect(() =>
         MemoryRecord.parse(loadFixture(`memory-record.${kind}.example.json`)),
       ).not.toThrow();
     });
   }
+
+  test("evidence fixtures reject a non-string", () => {
+    expect(() => MemoryRecord.parse(loadFixture("memory-record.evidence-invalid.invalid.example.json"))).toThrow();
+  });
 
   test("created_by fixtures reject a bad pattern", () => {
     expect(() => MemoryRecord.parse(loadFixture("memory-record.created-by-invalid.invalid.example.json"))).toThrow();
