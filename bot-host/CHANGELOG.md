@@ -1,3 +1,7 @@
+## 0.54.0
+
+Adds `maipai-bot-host run --gateway` for leased role ports. The gateway loads the shared robot route vocabulary from spec, limits each listener to its roles and device, accepts only private, tailnet and loopback sources, and forwards authenticated HTTP and WebSocket traffic to Home on loopback.
+
 ## 0.53.0
 
 `care_mood`: the care mood rule, the same on every bot. `Rule.from_settings` reads the three `robot.mood.*` settings Home pushes (default: sad after 7 days with no care, never below the plain face before that); `state` returns the `RobotState` mood record with its reason, which Home hands to the companion to explain. New capability `care_mood`. Additive; a body counts its own care and shows the face.

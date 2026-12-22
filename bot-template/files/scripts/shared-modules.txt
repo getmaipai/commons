@@ -27,6 +27,7 @@ capabilities.py
 care_mood.py
 chaos.py
 child_gate.py
+cli.py
 config.py
 cue.py
 dashboard/hooks.py
@@ -43,6 +44,7 @@ expression/primitives.py
 expression/renderers.py
 expression/scripted_source.py
 expression/suppression.py
+gateway.py
 hal/envelope.py
 hal/errors.py
 hal/seam.py
