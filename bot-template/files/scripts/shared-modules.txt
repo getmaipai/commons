@@ -117,6 +117,7 @@ part_labels.py
 power_panel.py
 presence/arbitration.py
 presence/attention.py
+presence/body_cues.py
 presence/carry_reaction.py
 presence/doa.py
 presence/entries.py

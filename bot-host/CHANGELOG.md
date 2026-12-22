@@ -1,3 +1,7 @@
+## 0.58.0
+
+Home's silent body cues reach every bot the same way. New `presence/body_cues.py`: the three cue words (`notice`, `offer`, `relax`), `parse(message)` for Home's `{"type": "cue"}` message with its optional `bearing_rad`, and `CueGate` (never two cues inside 3 s; `relax` only ends a held offer). `speech/turn_client.py` now hands a cue on the turn stream to the body as `TurnEvent.body_cue`; before, the line was dropped, so a bot that talks to Home over the turn stream never saw a cue. A screen-only word such as `thinking` is still dropped. Each body makes the move its own way.
+
 ## 0.57.1
 
 The drift guard no longer counts a bot's own `cli.py` at the top of its package as a copy of the shared `cli.py` (the shared host modes, added in 0.54.0). Every bot has its own command line there, so both bots failed their gate on 0.54.0 and later.

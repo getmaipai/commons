@@ -18,6 +18,7 @@ import requests
 
 from maipai_bot_host.brain.events import TurnEvent  # noqa: F401  (re-exported: the run loop imports it from here)
 from maipai_bot_host.cue import Cue, Phase
+from maipai_bot_host.presence import body_cues
 
 
 class TurnLinkLost(RuntimeError):
@@ -220,4 +221,10 @@ class TurnClient:
             # any of them.
             cue = Cue(phase=Phase.CANCEL, cue_seq=state.next_cue_seq())
             return TurnEvent(cue=cue, conversation_id=state.conversation_id, turn_id=state.turn_id)
+        if kind == "cue":
+            # Home's silent body cue (notice, offer, relax). "thinking" and any other word is for a screen, not a body.
+            body_cue = body_cues.parse(message)
+            if body_cue is not None:
+                return TurnEvent(body_cue=body_cue, conversation_id=state.conversation_id, turn_id=state.turn_id)
+            return None
         return None  # status/reasoning/spoken_cue: no cue mapping at the floor

@@ -16,3 +16,4 @@ class TurnEvent:
     delta_whole: bool = False
     react_move: str | None = None
     generation: int | None = None
+    body_cue: Any = None  # a presence.body_cues.HomeCue when Home raised a silent body cue in this turn
