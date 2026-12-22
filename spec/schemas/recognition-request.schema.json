@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/recognition-request.schema.json",
+  "title": "RecognitionRequest",
+  "description": "One ask to the recognition service: which picture, from which source, for whom and how much to check. Design: home docs/design/recognition-service-2026-12-22.md. The shape never carries pixels: inline bytes travel beside it (a multipart part or the in-process call's buffer), or Home fetches the picture from a frame or a Frigate event reference.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "media",
+    "context"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^source-[a-z0-9-]+$",
+      "description": "The PerceptionSource the picture came from."
+    },
+    "media": {
+      "description": "Where the picture is.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "inline",
+              "description": "The JPEG travels beside this record."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "at"
+          ],
+          "properties": {
+            "kind": {
+              "const": "frame"
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Home takes one picture from the source at or after this time."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "event_id"
+          ],
+          "properties": {
+            "kind": {
+              "const": "frigate_event"
+            },
+            "event_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9._-]{1,80}$",
+              "description": "The Frigate event id; Home fetches one picture for it."
+            }
+          }
+        }
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface",
+        "learn"
+      ],
+      "properties": {
+        "surface": {
+          "type": "string",
+          "enum": [
+            "chat",
+            "robot",
+            "camera",
+            "agent"
+          ],
+          "description": "Who is asking: a chat turn, a robot, the camera ingest or an outside agent."
+        },
+        "asker_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "The person asking, when one is. Their band gates what the result may name."
+        },
+        "want": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "objects",
+              "people",
+              "faces",
+              "vehicles",
+              "plates",
+              "carriers",
+              "packages",
+              "narration"
+            ]
+          },
+          "description": "Which checks to run. Empty or missing means all the source may run."
+        },
+        "deadline_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 60000,
+          "default": 2500,
+          "description": "Stop climbing the ladder after this long and answer with what is known."
+        },
+        "learn": {
+          "type": "boolean",
+          "description": "True only when a person said to remember something from this picture (rule I8). False for every unasked picture."
+        }
+      }
+    },
+    "hints": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the source already knows. Home trusts a hint as tier 0 and does not run that check again.",
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "The source's own object label (Frigate's `person`, `car`)."
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "description": "The source's zone names the object is in."
+        },
+        "sub_label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80,
+          "default": null,
+          "description": "The source's own sub label, if any."
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "plate": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "score"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16,
+              "description": "The plate as read, upper case, no spaces."
+            },
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "known": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null,
+              "description": "The plate memory label (rule I20), or null when the plate is not remembered or the asker may not see it."
+            }
+          }
+        }
+      }
+    }
+  }
+}

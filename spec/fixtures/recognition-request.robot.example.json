@@ -1,0 +1,11 @@
+{
+  "source_id": "source-robot-rover",
+  "media": {
+    "kind": "inline"
+  },
+  "context": {
+    "surface": "robot",
+    "asker_id": null,
+    "learn": false
+  }
+}

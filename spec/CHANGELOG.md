@@ -1,3 +1,7 @@
+## [spec-v0.1.593] - 2026-12-22
+
+- RECOG-00: new `RecognitionRequest`, `RecognitionResult` and `CameraAlertRule` records for Home's one recognition call and its camera alert rules (Home design recognition-service-2026-12-22, rules I19 and I20). Additive.
+
 ## [spec-v0.1.592] - 2026-12-22
 
 - MOOD-01: the three `robot.mood.*` settings entries list `scope` right after `key`, the order every other entry uses, so Home's registry check reads them as the same. No value changes.

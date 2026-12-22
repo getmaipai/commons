@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/recognition-result.schema.json",
+  "title": "RecognitionResult",
+  "description": "What the recognition service found in one picture. Every field is filled by a check; `narration` is built from the fields by a fixed template, never written by a model, so it cannot name a person the face check did not name. Nothing here holds pixels or crops.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "at",
+    "objects",
+    "people",
+    "vehicles",
+    "packages",
+    "carriers",
+    "narration",
+    "confidence",
+    "tiers",
+    "withheld"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^source-[a-z0-9-]+$",
+      "description": "The PerceptionSource the picture came from."
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the result was made."
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "box",
+          "score"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "box": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "x1, y1, x2, y2 as fractions of the picture's width and height."
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "box",
+          "score"
+        ],
+        "properties": {
+          "box": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "x1, y1, x2, y2 as fractions of the picture's width and height."
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "uniform": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null,
+            "description": "A carrier id when the person wears its uniform."
+          },
+          "known": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "default": null,
+            "additionalProperties": false,
+            "required": [
+              "person_id",
+              "name"
+            ],
+            "properties": {
+              "person_id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "description": "The household person or person met at home the face check matched. Null when unknown or when the asker may not hear a name."
+          },
+          "seen_before": {
+            "type": "boolean",
+            "default": false,
+            "description": "True when an unnamed face print matched (rule I13)."
+          }
+        }
+      }
+    },
+    "vehicles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "score"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "car",
+              "van",
+              "truck",
+              "motorcycle",
+              "bicycle",
+              "other"
+            ]
+          },
+          "box": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "x1, y1, x2, y2 as fractions of the picture's width and height."
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "carrier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "plate": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "score"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16,
+                    "description": "The plate as read, upper case, no spaces."
+                  },
+                  "score": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "known": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "default": null,
+                    "description": "The plate memory label (rule I20), or null when the plate is not remembered or the asker may not see it."
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        }
+      }
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "score"
+        ],
+        "properties": {
+          "box": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "x1, y1, x2, y2 as fractions of the picture's width and height."
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "carried",
+              "left",
+              "taken",
+              "seen"
+            ]
+          }
+        }
+      }
+    },
+    "carriers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "brand",
+          "on",
+          "score",
+          "via"
+        ],
+        "properties": {
+          "brand": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]{2,40}$",
+            "description": "A carrier or brand id: amazon, ups, fedex, usps, dhl, or a brand an admin taught (lower case, underscores)."
+          },
+          "on": {
+            "type": "string",
+            "enum": [
+              "uniform",
+              "vehicle",
+              "package"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "via": {
+            "type": "string",
+            "enum": [
+              "hint",
+              "vision_question",
+              "logo_memory"
+            ]
+          }
+        }
+      }
+    },
+    "narration": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "One line from the template, for example \"An Amazon driver is at the front door with a package.\" Empty when nothing worth saying was found."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "tiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tier",
+          "check",
+          "model",
+          "ms"
+        ],
+        "properties": {
+          "tier": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "check": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "ms": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "description": "Each check that ran, in order: its tier, what it checked, the model and how long it took."
+    },
+    "withheld": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "description": "What a gate removed and why, in words (\"names withheld for a child's band\")."
+    }
+  }
+}

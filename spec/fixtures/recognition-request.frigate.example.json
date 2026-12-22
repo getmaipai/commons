@@ -1,0 +1,24 @@
+{
+  "source_id": "source-front-door",
+  "media": {
+    "kind": "frigate_event",
+    "event_id": "1734880000.123456-abc123"
+  },
+  "context": {
+    "surface": "camera",
+    "learn": false,
+    "deadline_ms": 2500
+  },
+  "hints": {
+    "label": "car",
+    "zones": [
+      "driveway"
+    ],
+    "sub_label": null,
+    "score": 0.91,
+    "plate": {
+      "text": "ABC1234",
+      "score": 0.88
+    }
+  }
+}

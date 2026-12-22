@@ -1,0 +1,16 @@
+{
+  "source_id": "source-chat-upload",
+  "media": {
+    "kind": "inline"
+  },
+  "context": {
+    "surface": "chat",
+    "asker_id": "person-sage",
+    "want": [
+      "objects",
+      "carriers",
+      "narration"
+    ],
+    "learn": false
+  }
+}
