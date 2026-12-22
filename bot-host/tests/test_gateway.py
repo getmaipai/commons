@@ -96,14 +96,21 @@ def test_cookie_and_origin_gateway_behavior():
             writer.close()
 
         server = await asyncio.start_server(home, "127.0.0.1", 0)
-        gateway = Gateway.from_spec(Path(__file__).parents[2] / "spec/vocab/robot-network.json", roles={"control"},
-                                    device_id="robot-a", home_port=server.sockets[0].getsockname()[1], enforce_range=False)
+        gateway = Gateway.from_spec(
+            Path(__file__).parents[2] / "spec/vocab/robot-network.json",
+            roles={"control"},
+            device_id="robot-a",
+            home_port=server.sockets[0].getsockname()[1],
+            enforce_range=False,
+        )
         async with gateway.serve("127.0.0.1", 0) as listener:
             port = listener.sockets[0].getsockname()[1]
 
             async def request(extra):
                 reader, writer = await asyncio.open_connection("127.0.0.1", port)
-                writer.write(b"POST /api/turn HTTP/1.1\r\nHost: robot.local:" + str(port).encode() + b"\r\n" + extra + b"Content-Length: 0\r\n\r\n")
+                writer.write(
+                    b"POST /api/turn HTTP/1.1\r\nHost: robot.local:" + str(port).encode() + b"\r\n" + extra + b"Content-Length: 0\r\n\r\n"
+                )
                 await writer.drain()
                 response = await reader.read()
                 writer.close()
@@ -182,13 +189,19 @@ def test_duplex_websocket_forwards_session_cookie():
             await ws.send("home:" + await ws.recv())
 
         async with websockets.serve(home_handler, "127.0.0.1", 0) as server:
-            gateway = Gateway.from_spec(Path(__file__).parents[2] / "spec/vocab/robot-network.json", roles={"voice"},
-                                        device_id="robot-a", home_port=server.sockets[0].getsockname()[1], enforce_range=False)
+            gateway = Gateway.from_spec(
+                Path(__file__).parents[2] / "spec/vocab/robot-network.json",
+                roles={"voice"},
+                device_id="robot-a",
+                home_port=server.sockets[0].getsockname()[1],
+                enforce_range=False,
+            )
             async with gateway.serve("127.0.0.1", 0) as listener:
                 port = listener.sockets[0].getsockname()[1]
-                async with websockets.connect(f"ws://127.0.0.1:{port}/api/voice/duplex", additional_headers={
-                    "Cookie": "other=x; session=robot-session; theme=dark", "Origin": f"http://127.0.0.1:{port}"
-                }) as ws:
+                async with websockets.connect(
+                    f"ws://127.0.0.1:{port}/api/voice/duplex",
+                    additional_headers={"Cookie": "other=x; session=robot-session; theme=dark", "Origin": f"http://127.0.0.1:{port}"},
+                ) as ws:
                     await ws.send("robot")
                     assert await ws.recv() == "home:robot"
             assert seen == ["session=robot-session"]

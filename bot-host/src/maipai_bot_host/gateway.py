@@ -14,7 +14,6 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-
 # Home sets this in backend/src/lib/session.ts with setCookie(c, "session", ...).
 SESSION_COOKIE_NAME = "session"
 
@@ -131,8 +130,15 @@ class Gateway:
             events.popleft()
         return len(events) >= self.failure_limit
 
-    def authorize(self, device_id: str, method: str, path: str, authorization: str | None, roles: set[str] | None = None,
-                  session_cookie: str | None = None) -> int | Route:
+    def authorize(
+        self,
+        device_id: str,
+        method: str,
+        path: str,
+        authorization: str | None,
+        roles: set[str] | None = None,
+        session_cookie: str | None = None,
+    ) -> int | Route:
         if device_id != self.device_id:
             return 403
         route = next((r for r in self.routes if r.method == method.upper() and r.pattern.fullmatch(path)), None)
@@ -218,8 +224,14 @@ class Gateway:
             for k, _ in headers_list:
                 counts[k] += 1
             headers = dict(headers_list)
-            if (counts["transfer-encoding"] or counts["content-length"] > 1 or counts["host"] > 1
-                    or counts["authorization"] > 1 or counts["cookie"] > 1 or counts["origin"] > 1):
+            if (
+                counts["transfer-encoding"]
+                or counts["content-length"] > 1
+                or counts["host"] > 1
+                or counts["authorization"] > 1
+                or counts["cookie"] > 1
+                or counts["origin"] > 1
+            ):
                 self.record_failure(source)
                 return await self._reply(writer, 400, b"ambiguous headers")
             if counts["host"] != 1:
@@ -228,6 +240,7 @@ class Gateway:
             origin = headers.get("origin")
             if origin:
                 from urllib.parse import urlsplit
+
                 origin_parts = urlsplit(origin)
                 if not origin_parts.netloc or origin_parts.netloc != headers["host"] or origin_parts.scheme not in {"http", "https"}:
                     self.record_failure(source)
