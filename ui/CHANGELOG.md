@@ -1,3 +1,7 @@
+## [ui-v0.5.985] - 2026-12-22
+
+- Added: rail profile notifications can hide the avatar count while keeping the menu count; thread lists can fold date groups behind Show more.
+
 ## [ui-v0.5.984] - 2026-12-21
 
 - Fixed: `RightPane` keeps the active tab visible. The tab row scrolls horizontally at large text sizes, so the selected trigger now calls `scrollIntoView({ inline: "nearest", block: "nearest" })` on first render and whenever the selection changes. The row's horizontal overflow is unchanged.

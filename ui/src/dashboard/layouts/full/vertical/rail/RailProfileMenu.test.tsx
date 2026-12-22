@@ -113,6 +113,19 @@ describe("rail profile avatar geometry", () => {
   });
 });
 
+describe("rail profile notification count visibility", () => {
+  test("showCount false hides the avatar badge while the menu keeps its count and default shows it", async () => {
+    const quiet = await openMenu({ notifications: { count: 120, showCount: false, onOpen: () => {} } });
+    expect(quiet.container.querySelector('[data-slot="rail-profile-badge"]')).toBeNull();
+    expect(quiet.getByRole("button", { name: /120 notifications/ })).toBeTruthy();
+    expect(quiet.getByRole("menuitem", { name: /Notifications/ }).textContent).toContain("120");
+
+    cleanup();
+    const standard = render(<MemoryRouter><TooltipProvider><RailProfileMenu displayName="Sage Willow" notifications={{ count: 120, onOpen: () => {} }} /></TooltipProvider></MemoryRouter>);
+    expect(standard.container.querySelector('[data-slot="rail-profile-badge"]')?.textContent).toBe("99+");
+  });
+});
+
 describe("rail profile name row", () => {
   const profile = (props: Partial<RailProfileMenuProps> = {}) => render(<MemoryRouter><TooltipProvider><RailProfileMenu displayName="Sage Willow" subtitle="Owner" notifications={{ count: 3, onOpen: () => {} }} {...props} /></TooltipProvider></MemoryRouter>);
 

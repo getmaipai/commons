@@ -30,6 +30,7 @@ export type ThreadListSidebarProps = Omit<ComponentProps<typeof Sidebar>, "child
   children?: ReactNode;
   projects?: ThreadListProjects;
   pinnable?: boolean;
+  groupLimit?: number;
   /** Temporary chats such as Incognito never expose projects or pinning. */
   temporary?: boolean;
   labels?: ThreadListLabels;
@@ -58,6 +59,7 @@ export function ThreadListSidebar({
   footer,
   projects,
   pinnable,
+  groupLimit,
   temporary = false,
   labels,
   newChatDisabled,
@@ -150,6 +152,7 @@ export function ThreadListSidebar({
               searchQuery={hasThreads ? search : ""}
               pinnable={effectivePinnable}
               labels={labels}
+              groupLimit={groupLimit}
               projects={effectiveProjects}
             />
             {!hasThreads && emptyState ? <div data-slot="aui_thread-list-sidebar-empty">{emptyState}</div> : null}

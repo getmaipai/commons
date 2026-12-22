@@ -61,6 +61,8 @@ export type ThreadListLabels = {
   unpin?: string;
   /** Group header above the day groups (only when `pinnable`). Default "Pinned". */
   pinned?: string;
+  showMore?: string;
+  showLess?: string;
 };
 
 type ThreadListPinConfig = {
@@ -244,9 +246,10 @@ export const isThreadPinned = (
   custom: Record<string, unknown> | undefined,
 ): boolean => custom?.pinned === true;
 
-export const ThreadList: FC<{ labels?: ThreadListLabels; pinnable?: boolean }> = ({
+export const ThreadList: FC<{ labels?: ThreadListLabels; pinnable?: boolean; groupLimit?: number }> = ({
   labels,
   pinnable,
+  groupLimit,
 }) => {
   const [search, setSearch] = useState("");
   const hasThreads = useAuiState((s) => s.threads.threadIds.length > 0);
@@ -263,6 +266,7 @@ export const ThreadList: FC<{ labels?: ThreadListLabels; pinnable?: boolean }> =
         searchQuery={hasThreads ? search : ""}
         pinnable={pinnable}
         labels={labels}
+        groupLimit={groupLimit}
       />
     </ThreadListRoot>
   );
@@ -323,8 +327,10 @@ export const ThreadListItems: FC<
     projects?: ThreadListProjects;
     /** Compact chat-column density. Unset preserves the standard list. */
     density?: ThreadListDensity;
+    /** Maximum rows per date group before an expandable Show more row. */
+    groupLimit?: number;
   }
-> = ({ className, searchQuery = "", pinnable, labels, projects, density = "default", ...props }) => {
+> = ({ className, searchQuery = "", pinnable, labels, projects, density = "default", groupLimit, ...props }) => {
   const { pin: pinLabel, unpin: unpinLabel, pinned: pinnedLabel } = labels ?? {};
   const lang = kitLocaleTag();
   const pin = useMemo(
@@ -362,7 +368,7 @@ export const ThreadListItems: FC<
           <ThreadListSkeleton />
         </AuiIf>
         <AuiIf condition={(s) => !s.threads.isLoading}>
-          <ThreadListItemGroups searchQuery={searchQuery} />
+              <ThreadListItemGroups searchQuery={searchQuery} groupLimit={groupLimit} labels={labels} />
         </AuiIf>
       </div>
       </ThreadListProjectsContext.Provider>
@@ -477,8 +483,10 @@ export const useThreadListGroups = (
   }, [threadIds, threadItems, query, pinnable, pinnedLabel, folderIds, lang]);
 };
 
-const ThreadListItemGroups: FC<{ searchQuery?: string }> = ({
+const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labels?: ThreadListLabels }> = ({
   searchQuery = "",
+  groupLimit,
+  labels,
 }) => {
   const pin = useContext(ThreadListPinContext) ?? defaultPinConfig();
   const projects = useContext(ThreadListProjectsContext);
@@ -492,6 +500,9 @@ const ThreadListItemGroups: FC<{ searchQuery?: string }> = ({
     { pinnable: pin.pinnable, pinnedLabel: pin.pinned, folderIds },
   );
   const query = searchQuery.trim();
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(() => new Set());
+  const moreLabel = labels?.showMore ?? i18n._({ id: "ui.Show more", message: "Show more" });
+  const lessLabel = labels?.showLess ?? i18n._({ id: "ui.Show less", message: "Show less" });
 
   if (query && filteredIndices.length === 0) {
     return (
@@ -549,7 +560,11 @@ const ThreadListItemGroups: FC<{ searchQuery?: string }> = ({
   // Pinned (when present) leads, then Projects, then the day groups.
   const pinnedFirst = pin.pinnable && groups[0]?.label === pin.pinned ? groups[0] : null;
   const rest = pinnedFirst ? groups.slice(1) : groups;
-  const renderGroup = (group: ThreadListGroup, leading?: React.ReactNode) => (
+  const renderGroup = (group: ThreadListGroup, leading?: React.ReactNode) => {
+    const foldable = groupLimit !== undefined && groupLimit > 0 && group.label !== pin.pinned;
+    const expanded = expandedGroups.has(group.label);
+    const shown = foldable && !expanded ? group.indices.slice(0, groupLimit) : group.indices;
+    return (
     <Fragment key={group.label}>
       <div
         data-slot="aui_thread-list-group-label"
@@ -558,9 +573,17 @@ const ThreadListItemGroups: FC<{ searchQuery?: string }> = ({
         {group.label}
       </div>
       {leading}
-      {group.indices.map(row)}
+      {shown.map(row)}
+      {foldable && group.indices.length > groupLimit! ? (
+        <Button variant="ghost" data-slot="aui_thread-list-group-show-more" className={cn("text-muted-foreground justify-start px-2.5 text-sm font-normal", density === "compact" ? "h-9 rounded-lg" : "h-8 rounded-md")} onClick={() => setExpandedGroups((current) => {
+          const next = new Set(current);
+          if (expanded) next.delete(group.label); else next.add(group.label);
+          return next;
+        })}>{expanded ? lessLabel : moreLabel}</Button>
+      ) : null}
     </Fragment>
-  );
+    );
+  };
   return (
     <>
       {pinnedFirst ? renderGroup(pinnedFirst, pinnedProjectRows) : pinnedProjectRows.length > 0 ? (

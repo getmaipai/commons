@@ -25,7 +25,7 @@ export interface RailProfileMenuProps {
   subtitle?: string;
   /** Pending notifications. A count shows on the menu row and on the
    * avatar's badge. Undefined hides the row. */
-  notifications?: { count: number; urgent?: boolean; onOpen: () => void };
+  notifications?: { count: number; urgent?: boolean; showCount?: boolean; onOpen: () => void };
   /** System status for the menu row, the avatar's tooltip and its
    * accessible name. Degraded puts an amber dot on the avatar's lower
    * right, offline a red one; online and maintenance show none. Undefined
@@ -131,7 +131,7 @@ export default function RailProfileMenu({
               <Avatar className={cn("size-8", incognito?.on && "ring-2 ring-hue-violet")}>
                 <AvatarFallback className="text-xs font-medium">{initials(displayName)}</AvatarFallback>
               </Avatar>
-              {count > 0 ? (
+              {count > 0 && notifications?.showCount !== false ? (
                 <span
                   data-slot="rail-profile-badge"
                   aria-hidden
