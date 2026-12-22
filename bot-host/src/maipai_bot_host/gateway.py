@@ -15,6 +15,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+# Home sets this in backend/src/lib/session.ts with setCookie(c, "session", ...).
+SESSION_COOKIE_NAME = "session"
+
+
 @dataclass(frozen=True)
 class Route:
     method: str
@@ -127,7 +131,8 @@ class Gateway:
             events.popleft()
         return len(events) >= self.failure_limit
 
-    def authorize(self, device_id: str, method: str, path: str, authorization: str | None, roles: set[str] | None = None) -> int | Route:
+    def authorize(self, device_id: str, method: str, path: str, authorization: str | None, roles: set[str] | None = None,
+                  session_cookie: str | None = None) -> int | Route:
         if device_id != self.device_id:
             return 403
         route = next((r for r in self.routes if r.method == method.upper() and r.pattern.fullmatch(path)), None)
@@ -139,9 +144,12 @@ class Gateway:
         token = authorization.removeprefix("Bearer ") if authorization else ""
         if route.pairing_group in {"pairing", "enrollment"}:
             return route
-        if not re.fullmatch(r"Bearer [\x21-\x7e]{1,512}", authorization or ""):
+        bearer_valid = bool(re.fullmatch(r"Bearer [\x21-\x7e]{1,512}", authorization or ""))
+        if authorization and not bearer_valid:
             return 401
-        if self.device_token and not self.token_validator(token):
+        if not bearer_valid and session_cookie is None:
+            return 401
+        if bearer_valid and self.device_token and not self.token_validator(token):
             return 401
         return route
 
@@ -210,12 +218,20 @@ class Gateway:
             for k, _ in headers_list:
                 counts[k] += 1
             headers = dict(headers_list)
-            if counts["transfer-encoding"] or counts["content-length"] > 1 or counts["host"] > 1 or counts["authorization"] > 1:
+            if (counts["transfer-encoding"] or counts["content-length"] > 1 or counts["host"] > 1
+                    or counts["authorization"] > 1 or counts["cookie"] > 1 or counts["origin"] > 1):
                 self.record_failure(source)
                 return await self._reply(writer, 400, b"ambiguous headers")
             if counts["host"] != 1:
                 self.record_failure(source)
                 return await self._reply(writer, 400, b"host required")
+            origin = headers.get("origin")
+            if origin:
+                from urllib.parse import urlsplit
+                origin_parts = urlsplit(origin)
+                if not origin_parts.netloc or origin_parts.netloc != headers["host"] or origin_parts.scheme not in {"http", "https"}:
+                    self.record_failure(source)
+                    return await self._reply(writer, 403, b"origin refused")
             if "content-length" in headers and (not headers["content-length"].isdigit()):
                 self.record_failure(source)
                 return await self._reply(writer, 400, b"bad content length")
@@ -229,14 +245,23 @@ class Gateway:
             if upgrade and not duplex_path:
                 return await self._reply(writer, 400, b"upgrade refused")
             auth = headers.get("authorization")
+            session_cookie = None
+            if "cookie" in headers:
+                for pair in headers["cookie"].split(";"):
+                    name, sep, value = pair.strip().partition("=")
+                    if name == SESSION_COOKIE_NAME and sep and re.fullmatch(r"[\x21-\x7e]{1,512}", value):
+                        session_cookie = f"{name}={value}"
+                        break
             port = port or writer.get_extra_info("sockname")[1]
             bound_device = self._bound_device_ids.get(port, self.device_id)
             role_set = self._port_roles.get(port, self.roles)
-            result = self.authorize(bound_device, method, path, auth, role_set)
+            result = self.authorize(bound_device, method, path, auth, role_set, session_cookie)
             if isinstance(result, int):
                 self.record_failure(source)
                 return await self._reply(writer, result, b"refused")
             if upgrade and result.path.startswith("/api/voice/duplex"):
+                headers["_session_cookie"] = session_cookie or ""
+                headers["_bound_device"] = bound_device
                 return await self._websocket(reader, writer, target, headers, source)
             length = int(headers.get("content-length", "0"))
             cap = 8 * 1024 * 1024 if result.grant == "camera" else 1024 * 1024
@@ -247,7 +272,7 @@ class Gateway:
             upstream_reader, upstream_writer = await asyncio.open_connection(self.home_host, self.home_port)
             upstream_target = path + (("?" + query) if "?" in target else "")
             safe_headers = [
-                ("Host", headers.get("host", f"{self.home_host}:{self.home_port}")),
+                ("Host", f"{self.home_host}:{self.home_port}"),
                 ("Content-Length", str(len(body))),
                 ("Connection", "close"),
                 ("X-Maipai-Gateway-Device", bound_device),
@@ -255,6 +280,8 @@ class Gateway:
             for name in ("authorization", "content-type"):
                 if name in headers:
                     safe_headers.append((name.title(), headers[name]))
+            if session_cookie:
+                safe_headers.append(("Cookie", session_cookie))
             upstream_writer.write(
                 f"{method} {upstream_target} HTTP/1.1\r\n".encode()
                 + b"".join(f"{k}: {v}\r\n".encode("latin1") for k, v in safe_headers)
@@ -299,11 +326,13 @@ class Gateway:
             self.home_requests += 1
             upstream_writer.write(f"GET {target} HTTP/1.1\r\nHost: {self.home_host}:{self.home_port}\r\n".encode())
             upstream_writer.write(b"Connection: Upgrade\r\nUpgrade: websocket\r\n")
-            port = writer.get_extra_info("sockname")[1]
-            upstream_writer.write(f"X-Maipai-Gateway-Device: {self._bound_device_ids.get(port, self.device_id)}\r\n".encode())
+            upstream_writer.write(f"X-Maipai-Gateway-Device: {headers.get('_bound_device', self.device_id)}\r\n".encode())
             for name, value in headers.items():
-                if name.startswith("sec-websocket-") or name in {"authorization", "origin"}:
+                if name.startswith("sec-websocket-") or name == "authorization":
                     upstream_writer.write(f"{name}: {value}\r\n".encode("latin1"))
+            cookie = headers.get("_session_cookie")
+            if cookie:
+                upstream_writer.write(f"Cookie: {cookie}\r\n".encode("latin1"))
             upstream_writer.write(b"\r\n")
             await upstream_writer.drain()
             response = await asyncio.wait_for(upstream_reader.readuntil(b"\r\n\r\n"), 5)

@@ -1,0 +1,15 @@
+# ROBOT-NET-02e result
+- Added Home's `session` cookie as an alternative credential for non-pairing routes.
+- Forwarded only the printable ASCII session cookie pair, capped at 512 characters.
+- Dropped unrelated cookies and refused duplicate Cookie headers.
+- Enforced Origin host and port equality with request Host when present.
+- Rejected cross-origin requests with 403 before contacting Home and counted failures.
+- Omitted Origin upstream and set upstream Host from Home configuration.
+- Applied cookie, Origin and Home Host rules to WebSocket upgrades.
+- Preserved Bearer authorization, device stamping and upstream failure counts.
+- Updated gateway docs and added the 0.56.0 changelog entry.
+- Focused gateway tests: passed.
+- Full bot-host suite: incomplete, stalled; no pass recorded.
+- Required pre-check: incomplete, stalled; no pass recorded.
+- `git diff --check`: passed.
+- Commit: 2e3a8b09e237bb26f492889965528a419e7be1ba
