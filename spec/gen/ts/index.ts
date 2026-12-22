@@ -15,6 +15,7 @@ export * from "./coding-event.js";
 export * from "./coding-mode-readiness.js";
 export * from "./coding-project-note.js";
 export * from "./coding-session.js";
+export * from "./companion-link.js";
 export * from "./companion-pack.js";
 export * from "./companion-presence.js";
 export * from "./computer-access.js";

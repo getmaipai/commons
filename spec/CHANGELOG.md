@@ -1,3 +1,7 @@
+## [spec-v0.1.588] - 2026-12-22
+
+- LINK-01: new `CompanionLink` record (`companion-link`): a person's companion as a link to one shared synth with sparse overrides, never a copy. Additive.
+
 ## [spec-v0.1.587] - 2026-12-22
 
 - ROBOT-NET-01: adds hosted robot capability roles, role-keyed leased ports, the shared robot route list and port range constants. Additive.

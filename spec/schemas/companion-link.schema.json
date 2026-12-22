@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/companion-link.schema.json",
+  "title": "CompanionLink",
+  "description": "A person's companion: a customizable link to one shared synth, never a copy (LINK-01, owner decision 2026-12-22). The link holds that person's own overrides and keys that person's own memories, conversations, tasks and per-companion settings by its id. Whatever it does not override follows the synth live. A link never changes the synth and is never listed as a synth. One link per person per synth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "person_id",
+    "synth_id",
+    "overrides",
+    "provenance",
+    "created_at",
+    "updated_at",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^hc-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 40,
+      "description": "The companion id every store keys on; unique across synths and links."
+    },
+    "person_id": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$",
+      "description": "The owner. Only this person (and a manager of a minor owner) may see the link."
+    },
+    "synth_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+      "description": "The base synth: a bundled companion or a household synth that is not itself a link."
+    },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Sparse. A key that is absent follows the synth live; removing a key resets it.",
+      "properties": {
+        "persona": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Companion fields this person changed.",
+          "properties": {
+            "display_name": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "pronouns": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "tagline": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "backstory": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "interests": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "formality": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "complexity": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "engagement": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "filler_density": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "clock_style": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "hedging": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "social": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "behavior": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "examples": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "examples_child": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "examples_teen": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "examples_adult": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            },
+            "look_prompt": {
+              "description": "Same type as the field of the same name on the package manifest's companion block; the resolved companion is validated against that schema."
+            }
+          }
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "voice_id": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        },
+        "look": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "own": {
+              "type": "boolean",
+              "description": "True when this person made their own look; its files live in the link folder. Absent or false means the synth's look."
+            }
+          }
+        },
+        "speech": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "speech_style": {
+              "type": "object",
+              "description": "Same shape as companion.speech_style in the package manifest; checked against the output floor on save."
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "hlc": {
+      "type": "string"
+    }
+  }
+}
