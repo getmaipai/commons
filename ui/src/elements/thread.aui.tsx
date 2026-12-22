@@ -98,6 +98,8 @@ import { formatRelative } from "../relativeTime";
 import { DraftRestoreRegionContext } from "./draft-restore-context";
 import { i18n } from "@/kit/i18n"
 import { useMediaQuery } from "usehooks-ts";
+import { ComposerSlashCommands } from "./composer-slash-commands.aui";
+import type { Unstable_SlashCommand } from "@assistant-ui/react";
 
 export const THREAD_FOLLOW_THRESHOLD_PX = 80;
 export const THREAD_STOP_FOLLOWING_UP_PX = 48;
@@ -424,6 +426,8 @@ function withMemoKey<T extends (part: Parameters<typeof messageGroupBy>[0], cont
 }
 
 export type ThreadProps = {
+  /** Slash commands available in the composer. */
+  slashCommands?: readonly (Unstable_SlashCommand & { label: string; description: string })[];
   /** Optional tour target id applied to the thread root. */
   tourId?: string;
   composerTourId?: string;
@@ -439,6 +443,9 @@ export type ThreadProps = {
   /** Extra distance for Thread's scroll-to-bottom control when host extras overlay the thread. */
   scrollToBottomOffset?: number | undefined;
 };
+
+/** A slash command accepted by Thread's composer. */
+export type ThreadSlashCommand = Unstable_SlashCommand & { label: string; description: string };
 
 const EMPTY_COMPONENTS: ThreadComponents = {};
 
@@ -516,6 +523,7 @@ export interface ThreadComposerModes {
 }
 
 export const Thread: FC<ThreadProps> = ({
+  slashCommands,
   tourId,
   composerTourId,
   sendButtonTourId,
@@ -528,17 +536,18 @@ export const Thread: FC<ThreadProps> = ({
 
   return (
     <ThreadComponentsContext.Provider value={{ ...components, composerTourId, sendButtonTourId }}>
-      <ThreadRoot isEmpty={isEmpty} autoFocus={autoFocus} temporary={temporary} scrollToBottomOffset={scrollToBottomOffset} tourId={tourId} />
+      <ThreadRoot isEmpty={isEmpty} autoFocus={autoFocus} temporary={temporary} scrollToBottomOffset={scrollToBottomOffset} tourId={tourId} slashCommands={slashCommands} />
     </ThreadComponentsContext.Provider>
   );
 };
 
-const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean; scrollToBottomOffset: number; tourId?: string }> = ({
+const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean; scrollToBottomOffset: number; tourId?: string; slashCommands?: readonly ThreadSlashCommand[] }> = ({
   isEmpty,
   autoFocus,
   temporary,
   scrollToBottomOffset,
   tourId,
+  slashCommands,
 }) => {
   const { Welcome = ThreadWelcome, WelcomeContent, viewport = {}, ThreadViewportExtra, ComposerQueue, composerDensity, composerVariant, engineDown, BelowComposer, BelowComposerContent, emptyLayout, find, earlier } = useContext(ThreadComponentsContext);
   const { footerSpace = "measured", ...viewportProps } = viewport;
@@ -651,7 +660,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
                 <ComposerQueue />
               </div>
             )}
-            <Composer autoFocus={autoFocus} />
+            <Composer autoFocus={autoFocus} slashCommands={slashCommands} />
             <AuiIf condition={isNewChatView}>
               {BelowComposerContent ?? (BelowComposer ? <BelowComposer /> : <ThreadSuggestions />)}
             </AuiIf>
@@ -1261,7 +1270,7 @@ export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Inpu
   );
 };
 
-const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
+const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCommand[] }> = ({ autoFocus, slashCommands }) => {
   const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes } = useContext(ThreadComponentsContext);
   const aui = useAui();
   const text = useAuiState((st) => st.composer.text);
@@ -1279,7 +1288,9 @@ const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
   // The unified panel (large field, 30px radius) is the default look with modes; compact density wins over it and keeps the modes' chips in the one slim row.
   const unified = Boolean(composerModes) && composerVariant !== "pill" && composerDensity !== "compact";
   return (
+    <ComposerPrimitive.Unstable_TriggerPopoverRoot>
     <ComposerPrimitive.Root data-tour={composerTourId} className="aui-composer-root relative flex w-full flex-col">
+      {slashCommands?.length ? <ComposerSlashCommands commands={slashCommands} removeOnExecute /> : null}
       {composerModes?.placement === "footer" && composerModes.footerAlign === "split" && ComposerNotice ? (
         <div data-slot="aui_composer-notice" data-place="above" className="text-muted-foreground w-full whitespace-normal px-2.5 pb-1.5 text-xs leading-5 empty:hidden"><ComposerNotice /></div>
       ) : null}
@@ -1386,6 +1397,7 @@ const Composer: FC<{ autoFocus: boolean }> = ({ autoFocus }) => {
         </div>
       )}
     </ComposerPrimitive.Root>
+    </ComposerPrimitive.Unstable_TriggerPopoverRoot>
   );
 };
 
