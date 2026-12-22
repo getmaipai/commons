@@ -1,3 +1,7 @@
+## [spec-v0.1.587] - 2026-12-22
+
+- ROBOT-NET-01: adds hosted robot capability roles, role-keyed leased ports, the shared robot route list and port range constants. Additive.
+
 ## [spec-v0.1.586] - 2026-12-21
 
 - MEM-01: optional nullable `evidence` (at most 300 characters) on MemoryRecord holds the person's own words a learned fact rests on. Additive.

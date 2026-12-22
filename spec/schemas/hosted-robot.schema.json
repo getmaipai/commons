@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/hosted-robot.schema.json",
+  "title": "HostedRobot",
+  "description": "Home-owned hosted robot credentials and leased ports, keyed by role. Voice, avatar and vision roles are derived from capabilities; control is required only for gateway-served robots.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "deviceId",
+    "label",
+    "personId",
+    "secretHash",
+    "enrollCodeId",
+    "createdAt",
+    "capabilities",
+    "ports"
+  ],
+  "properties": {
+    "deviceId": {
+      "type": "string",
+      "pattern": "^device-[a-z0-9]{6,}$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "personId": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$"
+    },
+    "secretHash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "enrollCodeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "mic",
+          "speaker",
+          "screen",
+          "camera"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "ports": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "voice",
+          "avatar",
+          "vision",
+          "control"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 62900,
+        "maximum": 62999
+      },
+      "minProperties": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "capabilities": {
+            "contains": {
+              "const": "mic"
+            }
+          }
+        },
+        "required": [
+          "capabilities"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ports": {
+            "required": [
+              "voice"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capabilities": {
+            "contains": {
+              "const": "speaker"
+            }
+          }
+        },
+        "required": [
+          "capabilities"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ports": {
+            "required": [
+              "voice"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capabilities": {
+            "contains": {
+              "const": "screen"
+            }
+          }
+        },
+        "required": [
+          "capabilities"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ports": {
+            "required": [
+              "avatar"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capabilities": {
+            "contains": {
+              "const": "camera"
+            }
+          }
+        },
+        "required": [
+          "capabilities"
+        ]
+      },
+      "then": {
+        "properties": {
+          "ports": {
+            "required": [
+              "vision"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

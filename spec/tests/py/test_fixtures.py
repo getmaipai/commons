@@ -23,6 +23,7 @@ from gen.py.entity_schema import Entity
 from gen.py.feed_schema import Feed
 from gen.py.file_schema import File
 from gen.py.grant_schema import Grant
+from gen.py.hosted_robot_schema import HostedRobot
 from gen.py.issue_schema import Issue
 from gen.py.list_schema import List
 from gen.py.made_album_schema import MadeAlbum
@@ -1258,3 +1259,17 @@ def test_quick_action_enum():
         QuickAction.model_validate(action)
     with pytest.raises(ValidationError):
         QuickAction.model_validate("unknown")
+
+
+def test_hosted_robot_fixtures():
+    valid = load_fixture("hosted-robot.example.json")
+    assert (
+        HostedRobot.model_validate(valid).model_dump(mode="json", exclude_unset=True)
+        == valid
+    )
+    for name in [
+        "hosted-robot.invalid-missing-voice.example.json",
+        "hosted-robot.invalid-port.example.json",
+    ]:
+        with pytest.raises(ValidationError):
+            HostedRobot.model_validate(load_fixture(name))

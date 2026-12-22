@@ -20,6 +20,8 @@ import { Issue } from "../../gen/ts/issue.js";
 import { Conversation } from "../../gen/ts/conversation.js";
 import { ChatFolder } from "../../gen/ts/chat-folder.js";
 import { Device } from "../../gen/ts/device.js";
+import { HostedRobot } from "../../gen/ts/hosted-robot.js";
+import { ROBOT_CAPABILITIES, ROBOT_CAPABILITY_ROLES, ROBOT_PORT_MIN, ROBOT_PORT_MAX, ROBOT_ROUTES } from "../../records/robot.js";
 import { RobotState } from "../../gen/ts/robot-state.js";
 import { DeviceCommand } from "../../gen/ts/device-command.js";
 import { RobotSelfTestResult } from "../../gen/ts/robot-self-test-result.js";
@@ -934,5 +936,19 @@ describe("settings-change (SETTINGS-AUDIT-01: one record of an admin changing a 
     expect(SettingsChange.safeParse({ ...example, actor_role: "teen" }).success).toBe(false);
     expect(SettingsChange.safeParse({ ...example, person_id: "person-abc123" }).success).toBe(false);
     expect(SettingsChange.safeParse({ ...example, scope: "device" }).success).toBe(false);
+  });
+});
+
+describe("ROBOT-NET-01", () => {
+  test("exports capability roles, routes and lease range", () => {
+    expect(ROBOT_CAPABILITIES).toEqual(["mic", "speaker", "screen", "camera"]);
+    expect(ROBOT_CAPABILITY_ROLES).toEqual({ mic: ["voice"], speaker: ["voice"], screen: ["avatar"], camera: ["vision"] });
+    expect([ROBOT_PORT_MIN, ROBOT_PORT_MAX]).toEqual([62900, 62999]);
+    expect(ROBOT_ROUTES).toHaveLength(20);
+    expect(ROBOT_ROUTES.some((route) => route.path === "/api/devices/me/vision/?")).toBe(true);
+  });
+  test("hosted robot fixtures validate or reject", () => {
+    expect(HostedRobot.safeParse(loadFixture("hosted-robot.example.json")).success).toBe(true);
+    for (const file of ["hosted-robot.invalid-missing-voice.example.json", "hosted-robot.invalid-port.example.json"]) expect(HostedRobot.safeParse(loadFixture(file)).success).toBe(false);
   });
 });

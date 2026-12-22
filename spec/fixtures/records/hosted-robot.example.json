@@ -1,0 +1,1 @@
+{"deviceId":"device-s7c4h2","label":"StackChan","personId":"person-d4e5f6","secretHash":"sha256:abc123","enrollCodeId":"enroll-abc123","createdAt":"2026-10-01T09:00:00Z","capabilities":["mic","speaker","screen","camera"],"ports":{"voice":62923,"avatar":62924,"vision":62925}}

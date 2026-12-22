@@ -174,6 +174,26 @@ async function main() {
       );
     }
 
+    if (fileBase === "hosted-robot") {
+      const anchor = ".strict()";
+      if (!code.includes(anchor)) throw new Error("hosted-robot object shape changed; update gen-ts.ts");
+      code = code.replace(anchor, `.strict()
+  .superRefine((value, ctx) => {
+    const allowedRoles = ["voice", "avatar", "vision", "control"];
+    for (const role of Object.keys(value.ports)) {
+      if (!allowedRoles.includes(role)) ctx.addIssue({ code: "custom", message: "unknown robot port role", path: ["ports", role] });
+    }
+    const needed = new Set<string>();
+    if (value.capabilities.includes("mic") || value.capabilities.includes("speaker")) needed.add("voice");
+    if (value.capabilities.includes("screen")) needed.add("avatar");
+    if (value.capabilities.includes("camera")) needed.add("vision");
+    for (const role of needed) if (value.ports[role as keyof typeof value.ports] === undefined) {
+      ctx.addIssue({ code: "custom", message: \`capabilities require the \${role} port\`, path: ["ports", role] });
+    }
+  })
+`);
+    }
+
     const header = `// GENERATED FILE. Do not edit by hand.\n// Source: spec/schemas/${file}\n// Regenerate with: cd spec && bun run gen:ts\n\n`;
     const formatted = await prettier.format(header + code + "\n", { parser: "typescript" });
     const fileName = `${fileBase}.ts`;
@@ -187,6 +207,7 @@ async function main() {
     "// Regenerate with: cd spec && bun run gen:ts",
     "",
     ...generated.map((g) => `export * from "./${g.fileBase}.js";`),
+    'export * from "../../records/robot.js";',
     "",
   ];
   await writeFileAtomic(join(OUT_DIR, "index.ts"), indexLines.join("\n"));

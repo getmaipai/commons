@@ -134,6 +134,31 @@ PY
 
 echo "Generated Pydantic v2 models into spec/gen/py/."
 
+# HostedRobot's capability-to-port requirement is cross-field semantics.
+python3 - <<'PY'
+from pathlib import Path
+path = Path("gen/py/hosted_robot_schema.py")
+text = path.read_text()
+text = text.replace("conint, constr", "conint, constr, model_validator")
+text += '''
+
+    @model_validator(mode="after")
+    def capabilities_have_ports(self):
+        required = set()
+        if "mic" in self.capabilities or "speaker" in self.capabilities:
+            required.add("voice")
+        if "screen" in self.capabilities:
+            required.add("avatar")
+        if "camera" in self.capabilities:
+            required.add("vision")
+        missing = required.difference(self.ports)
+        if missing:
+            raise ValueError(f"capabilities require ports: {', '.join(sorted(missing))}")
+        return self
+'''
+path.write_text(text)
+PY
+
 # The companion pack schema uses look-around path patterns, which pydantic's
 # default Rust regex engine rejects at import. Give every model in that module
 # the Python regex engine (the generator only does it for root models).
