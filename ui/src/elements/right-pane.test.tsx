@@ -4,6 +4,19 @@ import { RightPane } from "./right-pane";
 
 afterEach(cleanup);
 
+test("overflow tabs move into More while the selected tab remains visible", () => {
+  const view = render(<RightPane {...props({ tabs: [{ id: "tasks", label: "Tasks", content: "Tasks body" }, { id: "history", label: "History", content: "History body" }], activeTab: "history", overflowTabs: ["tasks", "history"] })} />);
+  expect(view.getByRole("tab", { name: "Chat" })).toBeTruthy();
+  expect(view.getByRole("tab", { name: "History" })).toBeTruthy();
+  expect(view.getByRole("button", { name: "More" })).toBeTruthy();
+});
+
+test("tabs remain inline by default", () => {
+  const view = render(<RightPane {...props({ tabs: [{ id: "tasks", label: "Tasks", content: "Tasks body" }] })} />);
+  expect(view.getByRole("tab", { name: "Tasks" })).toBeTruthy();
+  expect(view.queryByRole("button", { name: "More" })).toBeNull();
+});
+
 const props = (overrides: Partial<React.ComponentProps<typeof RightPane>> = {}) => ({
   open: true,
   onOpenChange: () => {},

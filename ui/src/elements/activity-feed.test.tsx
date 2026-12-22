@@ -1,10 +1,28 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import { ActivityFeed } from "./activity-feed";
 
 afterEach(cleanup);
 
 describe("ActivityFeed", () => {
+  test("compact rows are one line and memory notes collapse and expand", () => {
+    const { getByText, getAllByText, queryByText } = render(<ActivityFeed label="Activity" density="compact" groups={[{ id: "today", label: "Today", items: [
+      { id: "m1", title: "I remembered: buy apples", kind: "memory", tone: "done", time: "2m ago" },
+      { id: "m2", title: "I remembered: call Sam", kind: "memory", tone: "done", time: "5m ago" },
+      { id: "x", title: "A regular task", tone: "needs_you", time: "now" },
+    ]}]} collapseKinds={[{ kind: "memory", label: (n) => `Remembered ${n} things` }]} />);
+    expect(getByText("Remembered 2 things")).toBeTruthy();
+    expect(queryByText("I remembered: buy apples")).toBeNull();
+    fireEvent.click(document.querySelector("button")!);
+    expect(getByText("I remembered: buy apples")).toBeTruthy();
+    expect(getAllByText("Needs you").length).toBeGreaterThan(0);
+  });
+
+  test("defaults preserve the existing grouped rendering", () => {
+    const { getByText } = render(<ActivityFeed label="Activity" groups={[{ id: "g", label: "Today", items: [{ id: "x", title: "Task", line: "Details", meta: "Meta", tone: "done" }] }]} />);
+    expect(getByText("Details")).toBeTruthy();
+    expect(getByText("Meta")).toBeTruthy();
+  });
   test("keeps groups and items in the supplied order, names its region, and renders its aside", () => {
     const { getByRole, getByText } = render(<ActivityFeed label="Activity" aside={<div>Summary aside</div>} groups={[
       { id: "later", label: "Yesterday", items: [{ id: "b", title: "Second", tone: "done" }] },

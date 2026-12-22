@@ -24,6 +24,28 @@ test("opens on trigger focus and renders optional content only when supplied", a
   expect(minimal.queryByText("Listening for a wake word")).toBeNull();
 });
 
+test("intent waits 300ms, ignores press and keyboard focus; off never opens", async () => {
+  const view = render(<CompanionPreview name="Mimi" trigger={<button type="button">Open Mimi</button>} askPlaceholder="Ask Mimi..." onAsk={() => {}} hoverCard="intent" />);
+  const trigger = view.getByRole("button", { name: "Open Mimi" });
+  fireEvent.pointerDown(trigger);
+  fireEvent.pointerEnter(trigger);
+  await new Promise((resolve) => setTimeout(resolve, 350));
+  expect(view.queryByRole("textbox", { name: "Ask Mimi" })).toBeNull();
+  fireEvent.pointerUp(trigger);
+  fireEvent.focus(trigger);
+  await new Promise((resolve) => setTimeout(resolve, 350));
+  expect(view.queryByRole("textbox", { name: "Ask Mimi" })).toBeNull();
+  fireEvent.pointerLeave(trigger);
+  fireEvent.pointerEnter(trigger);
+  await new Promise((resolve) => setTimeout(resolve, 350));
+  await waitFor(() => expect(view.getByRole("textbox", { name: "Ask Mimi" })).toBeTruthy());
+  view.unmount();
+  const off = render(<CompanionPreview name="Mimi" trigger={<button type="button">Open Mimi</button>} askPlaceholder="Ask Mimi..." onAsk={() => {}} hoverCard="off" />);
+  fireEvent.pointerEnter(off.getByRole("button", { name: "Open Mimi" }));
+  await new Promise((resolve) => setTimeout(resolve, 350));
+  expect(off.queryByRole("textbox", { name: "Ask Mimi" })).toBeNull();
+});
+
 test("Ask submits text and clears the field", async () => {
   const sent: string[] = [];
   const view = render(<CompanionPreview name="Mimi" trigger={<button type="button">Open Mimi</button>} askPlaceholder="Ask Mimi..." onAsk={(text) => sent.push(text)} open />);
