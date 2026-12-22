@@ -1,3 +1,7 @@
+## 0.52.0
+
+`motion_governor`: standing motion conditions. `MotionGovernor.set_condition(name, scale=None)` turns a named condition on until `clear_condition(name)`; `conditions()` lists what is on. Each one multiplies every actuator and `Coupled` speed limit by its scale, the lowest of several wins, and a scale of 0 makes `step()` hold every actuator where it is. The names are one shared list, `motion_governor.CONDITIONS`, with a default scale each: `low_battery` 0.5, `critical_battery` 0, `held` 0, `fallen` 0, `leaning` 0.4, `hot` 0.5, `quiet_hours` 0.6. A bot may pass its own scale; a name outside the list is refused. Additive.
+
 ## 0.51.0
 
 `turn_clock.TurnClock`: what every bot does while it waits for Home's first words. A thinking motion at 2 s and 8 s (sooner when Home reports busy or overloaded), a quiet end at 25 s, and a record of each wait with no words. Additive; a body supplies the motion.

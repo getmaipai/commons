@@ -3,7 +3,9 @@
 Every command for every actuator (arms, legs, hands, mouth, head, body, antennas, wheels) goes through step(). A bot sets one maximum
 speed and acceleration that every actuator gets by itself, a new or unlisted one included, and overrides single actuators, lower or
 higher, in its one list of Actuator. A temporary exception is a named Profile, declared with when it applies and how long it may
-last; it is entered by name and ends by itself. Nothing else changes a limit. Units are whatever the actuator uses, per second.
+last; it is entered by name and ends by itself. A standing condition (low battery, held, fallen) is one of the shared CONDITIONS names:
+it stays on until cleared and scales every speed limit, down to a full hold at 0. Nothing else changes a limit. Units are whatever the
+actuator uses, per second.
 """
 
 from __future__ import annotations
@@ -14,6 +16,24 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 TINY = 1e-9
+
+# The one vocabulary of standing conditions for every bot, with the speed scale each gets unless the bot passes its own.
+# 0 holds every actuator where it is. A bot that limits motion in firmware reports its limiter states under these names.
+CONDITIONS: dict[str, float] = {
+    "low_battery": 0.5,
+    "critical_battery": 0.0,
+    "held": 0.0,
+    "fallen": 0.0,
+    "leaning": 0.4,
+    "hot": 0.5,
+    "quiet_hours": 0.6,
+}
+
+
+def _condition(name: str) -> float:
+    if name not in CONDITIONS:
+        raise ValueError(f"There is no motion condition called '{name}'; use one of: {', '.join(sorted(CONDITIONS))}.")
+    return CONDITIONS[name]
 
 
 @dataclass(frozen=True)
@@ -88,6 +108,7 @@ class MotionGovernor:
                 _positive(f"Profile '{p.name}' limit for '{target}'", limit)
             self._profiles[p.name] = p
         self._until: dict[str, float] = {}
+        self._conditions: dict[str, float] = {}
         self._state: dict[str, _State] = {}
         self._clock = clock
         self._max_tick = max_tick
@@ -110,8 +131,32 @@ class MotionGovernor:
         self._until = {name: until for name, until in self._until.items() if now < until}
         return sorted(self._until)
 
+    def set_condition(self, name: str, scale: float | None = None) -> None:
+        """Turn a standing condition on until clear_condition(). Every speed limit is multiplied by its scale, 0 (hold) to 1."""
+        default = _condition(name)
+        if scale is None:
+            scale = default
+        if not math.isfinite(scale) or not 0.0 <= scale <= 1.0:
+            raise ValueError(f"Motion condition '{name}' needs a scale from 0 to 1, got {scale!r}; 0 holds still, 1 changes nothing.")
+        self._conditions[name] = float(scale)
+
+    def clear_condition(self, name: str) -> None:
+        _condition(name)
+        self._conditions.pop(name, None)
+
+    def conditions(self) -> dict[str, float]:
+        """The standing conditions that are on now, each with its scale."""
+        return dict(sorted(self._conditions.items()))
+
+    def _scale(self) -> float:
+        return min(self._conditions.values(), default=1.0)
+
     def speed(self, name: str) -> float:
-        """The speed limit of an actuator or a Coupled set right now. Of several exceptions on it the lowest wins."""
+        """The speed limit of an actuator or a Coupled set right now. Of several exceptions on it the lowest wins, and of
+        several standing conditions the lowest scale multiplies it."""
+        return self._base_speed(name) * self._scale()
+
+    def _base_speed(self, name: str) -> float:
         overrides = [self._profiles[p].limits[name] for p in self.active() if name in self._profiles[p].limits]
         if overrides:
             return min(overrides)
@@ -156,6 +201,12 @@ class MotionGovernor:
 
         now = self._clock()
         before = {name: self._state[name].position for name in targets}
+        if self._scale() <= 0.0:  # a condition that holds: nothing moves, and motion restarts from rest when it clears
+            for name in targets:
+                state = self._state[name]
+                state.velocity, state.stamp, state.dt = 0.0, now, 0.0
+            self._settled = all(abs(target - before[name]) <= 0.01 for name, target in targets.items())
+            return before
         groups: dict[str | None, list[str]] = {}
         for name in targets:
             groups.setdefault(self._limits(name).group or f"\0{name}", []).append(name)

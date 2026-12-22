@@ -5,7 +5,7 @@ import random
 
 import pytest
 
-from maipai_bot_host.motion_governor import Actuator, Coupled, MotionGovernor, Profile
+from maipai_bot_host.motion_governor import CONDITIONS, Actuator, Coupled, MotionGovernor, Profile
 
 ACTUATORS = (Actuator("neck", 60.0, 300.0, group="head"), Actuator("tilt", 30.0, 150.0, group="head"), Actuator("arm", 90.0, 200.0))
 
@@ -197,3 +197,80 @@ def test_the_top_speed_seen_is_reported_and_cleared():
         clock.now += 0.02
     assert gov.take_peaks()["arm"] == pytest.approx(90.0)
     assert gov.take_peaks() == {}
+
+
+def test_a_standing_condition_halves_every_speed_until_it_is_cleared():
+    gov, clock = make()
+    assert gov.conditions() == {}
+    gov.set_condition("low_battery")
+    assert gov.conditions() == {"low_battery": 0.5}
+    speed, at = drive(gov, clock, "neck")
+    assert speed == pytest.approx(30.0)
+    assert drive(gov, clock, "tail")[0] == pytest.approx(22.5)
+    clock.now += 1e6
+    assert gov.conditions() == {"low_battery": 0.5}
+    gov.clear_condition("low_battery")
+    gov.clear_condition("low_battery")
+    assert gov.conditions() == {}
+    assert drive(gov, clock, "neck", at=at)[0] == pytest.approx(60.0)
+
+
+def test_a_condition_with_scale_zero_holds_every_actuator_where_it_is():
+    gov, clock = make()
+    _, at = drive(gov, clock, "arm", ticks=20)
+    gov.set_condition("held")
+    assert gov.speed("arm") == 0.0
+    for _ in range(20):
+        assert gov.step({"arm": 1000.0, "tail": 50.0}, {"arm": at, "tail": 3.0}) == {"arm": at, "tail": 3.0}
+        clock.now += 0.02
+    assert not gov.settled
+    gov.clear_condition("held")
+    assert drive(gov, clock, "arm", at=at)[1] > at
+
+
+def test_only_the_shared_condition_names_exist_and_a_scale_is_zero_to_one():
+    gov, _ = make()
+    assert CONDITIONS == {
+        "low_battery": 0.5,
+        "critical_battery": 0.0,
+        "held": 0.0,
+        "fallen": 0.0,
+        "leaning": 0.4,
+        "hot": 0.5,
+        "quiet_hours": 0.6,
+    }
+    with pytest.raises(ValueError, match="sleepy"):
+        gov.set_condition("sleepy")
+    with pytest.raises(ValueError, match="sleepy"):
+        gov.clear_condition("sleepy")
+    for bad in (-0.1, 1.1, math.nan, math.inf):
+        with pytest.raises(ValueError):
+            gov.set_condition("hot", bad)
+    gov.set_condition("hot", 0.25)
+    assert gov.conditions() == {"hot": 0.25}
+
+
+def test_of_several_conditions_and_a_timed_exception_the_lowest_wins():
+    gov, clock = make(profiles=(LOOK,))
+    gov.enter("riding")
+    gov.set_condition("quiet_hours")
+    assert gov.speed("neck") == pytest.approx(72.0)
+    gov.set_condition("leaning")
+    assert gov.speed("neck") == pytest.approx(48.0)
+    assert drive(gov, clock, "neck")[0] == pytest.approx(48.0)
+    gov.leave("riding")
+    assert gov.speed("neck") == pytest.approx(24.0)
+
+
+def test_a_condition_slows_a_coupled_limit_too():
+    together = Coupled("head", ("neck", "tilt"), measure=lambda a, b: 3.0 * abs(b["neck"] - a["neck"]), max_speed=60.0)
+    gov, clock = make(coupled=(together,))
+    gov.set_condition("low_battery")
+    assert gov.speed("head") == 30.0
+    out = {"neck": 0.0, "tilt": 0.0}
+    for _ in range(200):
+        new = gov.step({"neck": 100.0, "tilt": 50.0}, out)
+        assert together.measure(out, new) <= 30.0 * 0.02 + 1e-9
+        out = new
+        clock.now += 0.02
+    assert out["neck"] > 0.0
