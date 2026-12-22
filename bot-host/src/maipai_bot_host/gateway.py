@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hmac
 import ipaddress
 import json
 import re
@@ -12,7 +13,6 @@ from collections.abc import Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import urlsplit
 
 
 @dataclass(frozen=True)
@@ -21,6 +21,7 @@ class Route:
     pattern: re.Pattern[str]
     grant: str
     pairing_group: str
+    path: str = ""
 
 
 def _path_regex(pattern: str) -> re.Pattern[str]:
@@ -56,7 +57,7 @@ def _path_regex(pattern: str) -> re.Pattern[str]:
 
 def load_route_spec(path: str | Path) -> list[Route]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    return [Route(row["method"], _path_regex(row["path"]), row["grant"], row["pairingGroup"]) for row in data["routes"]]
+    return [Route(row["method"], _path_regex(row["path"]), row["grant"], row["pairingGroup"], row["path"]) for row in data["routes"]]
 
 
 def load_port_range(path: str | Path) -> tuple[int, int]:
@@ -80,9 +81,11 @@ class Gateway:
         port_roles: dict[int, set[str]] | None = None,
         port_range: tuple[int, int] = (62900, 62999),
         enforce_range: bool = True,
+        max_source_connections: int = 16,
+        max_connections: int = 64,
     ):
         self.routes, self.roles, self.device_id, self.device_token = routes, set(roles), device_id, device_token
-        self.token_validator = token_validator or (lambda token: token == self.device_token)
+        self.token_validator = token_validator or (lambda token: hmac.compare_digest(token, self.device_token))
         self.home_host, self.home_port = home_host, home_port
         self.failure_limit, self.failure_window_s = failure_limit, failure_window_s
         self._failures: dict[str, deque[float]] = defaultdict(deque)
@@ -91,6 +94,9 @@ class Gateway:
         self._port_roles = port_roles or {}
         self.port_min, self.port_max = port_range
         self.enforce_range = enforce_range
+        self.max_source_connections, self.max_connections = max_source_connections, max_connections
+        self._active_total = 0
+        self._active_sources: dict[str, int] = defaultdict(int)
 
     @classmethod
     def from_spec(cls, path: str | Path, **kwargs) -> Gateway:
@@ -142,50 +148,132 @@ class Gateway:
         if self.enforce_range and not self.port_min <= port <= self.port_max:
             raise ValueError(f"gateway port must be within {self.port_min}-{self.port_max}")
         self._bound_device_ids[port] = self.device_id
-        server = await asyncio.start_server(lambda r, w: self._handle(r, w, port), host, port)
+        server = await asyncio.start_server(lambda r, w: self._accept(r, w, port), host, port)
         try:
             yield server
         finally:
             server.close()
             await server.wait_closed()
 
-    async def _handle(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter, port: int | None = None) -> None:
+    def _accept(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter, port: int) -> None:
         peer = writer.get_extra_info("peername")
         source = str(peer[0]) if peer else ""
+        if self._active_total >= self.max_connections or self._active_sources[source] >= self.max_source_connections:
+
+            async def reject():
+                try:
+                    await self._reply(writer, 503, b"busy")
+                finally:
+                    writer.close()
+
+            asyncio.create_task(reject())
+            return
+        self._active_total += 1
+        self._active_sources[source] += 1
+        asyncio.create_task(self._handle(reader, writer, port, reserved=True, reserved_source=source))
+
+    async def _handle(
+        self,
+        reader: asyncio.StreamReader,
+        writer: asyncio.StreamWriter,
+        port: int | None = None,
+        *,
+        reserved: bool = False,
+        reserved_source: str = "",
+    ) -> None:
+        peer = writer.get_extra_info("peername")
+        source = str(peer[0]) if peer else ""
+        acquired = reserved
+        if reserved:
+            source = reserved_source
         try:
             if not self.source_allowed(source) or self.source_rate_limited(source):
                 return await self._reply(writer, 403, b"refused")
+            if not reserved:
+                if self._active_total >= self.max_connections or self._active_sources[source] >= self.max_source_connections:
+                    return await self._reply(writer, 503, b"busy")
+                self._active_total += 1
+                self._active_sources[source] += 1
+                acquired = True
             head = await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), 5)
-            lines = head.decode("latin1").split("\r\n")
-            method, target, _ = lines[0].split(" ", 2)
-            headers = {k.strip().lower(): v.strip() for line in lines[1:] if ":" in line for k, v in [line.split(":", 1)]}
-            path = urlsplit(target).path
+            if len(head) > 16384:
+                return await self._reply(writer, 431, b"head too large")
+            lines = head[:-4].decode("latin1").split("\r\n")
+            first = lines[0].split(" ")
+            if len(first) != 3:
+                return await self._reply(writer, 400, b"bad request")
+            method, target, _ = first
+            headers_list = [(k.strip().lower(), v.strip()) for line in lines[1:] if ":" in line for k, v in [line.split(":", 1)]]
+            counts = defaultdict(int)
+            for k, _ in headers_list:
+                counts[k] += 1
+            headers = dict(headers_list)
+            if counts["transfer-encoding"] or counts["content-length"] > 1 or counts["host"] > 1 or counts["authorization"] > 1:
+                self.record_failure(source)
+                return await self._reply(writer, 400, b"ambiguous headers")
+            if counts["host"] != 1:
+                self.record_failure(source)
+                return await self._reply(writer, 400, b"host required")
+            if "content-length" in headers and (not headers["content-length"].isdigit()):
+                self.record_failure(source)
+                return await self._reply(writer, 400, b"bad content length")
+            if not target.startswith("/") or target.startswith("//"):
+                return await self._reply(writer, 404, b"refused")
+            path, _, query = target.partition("?")
+            if any(c in target for c in ("%", "\\", "..", "//", "\x00", " ")) or not target.isascii():
+                return await self._reply(writer, 404, b"refused")
+            upgrade = headers.get("upgrade", "").lower() == "websocket"
+            duplex_path = path in {"/api/voice/duplex", "/api/voice/duplex/"}
+            if upgrade and not duplex_path:
+                return await self._reply(writer, 400, b"upgrade refused")
             auth = headers.get("authorization")
             port = port or writer.get_extra_info("sockname")[1]
             bound_device = self._bound_device_ids.get(port, self.device_id)
             role_set = self._port_roles.get(port, self.roles)
-            result = self.authorize(headers.get("x-device-id", bound_device), method, path, auth, role_set)
+            result = self.authorize(bound_device, method, path, auth, role_set)
             if isinstance(result, int):
                 self.record_failure(source)
-                if len(self._failures[source]) >= self.failure_limit:
-                    return
                 return await self._reply(writer, result, b"refused")
-            if headers.get("upgrade", "").lower() == "websocket":
+            if upgrade and result.path.startswith("/api/voice/duplex"):
                 return await self._websocket(reader, writer, target, headers)
             length = int(headers.get("content-length", "0"))
-            body = await reader.readexactly(length) if length else b""
+            cap = 8 * 1024 * 1024 if result.grant == "camera" else 1024 * 1024
+            if length > cap:
+                return await self._reply(writer, 413, b"body too large")
+            body = await asyncio.wait_for(reader.readexactly(length), 10) if length else b""
             self.home_requests += 1
             upstream_reader, upstream_writer = await asyncio.open_connection(self.home_host, self.home_port)
-            upstream_writer.write(head + body)
+            upstream_target = path + (("?" + query) if "?" in target else "")
+            safe_headers = [
+                ("Host", headers.get("host", f"{self.home_host}:{self.home_port}")),
+                ("Content-Length", str(len(body))),
+                ("Connection", "close"),
+            ]
+            for name in ("authorization", "content-type"):
+                if name in headers:
+                    safe_headers.append((name.title(), headers[name]))
+            upstream_writer.write(
+                f"{method} {upstream_target} HTTP/1.1\r\n".encode()
+                + b"".join(f"{k}: {v}\r\n".encode("latin1") for k, v in safe_headers)
+                + b"\r\n"
+                + body
+            )
             await upstream_writer.drain()
-            while chunk := await upstream_reader.read(65536):
+            while chunk := await asyncio.wait_for(upstream_reader.read(65536), 60):
                 writer.write(chunk)
                 await writer.drain()
             upstream_writer.close()
             await upstream_writer.wait_closed()
         except (asyncio.IncompleteReadError, asyncio.LimitOverrunError, TimeoutError, OSError, ValueError):
-            pass
+            if not writer.is_closing():
+                try:
+                    await self._reply(writer, 502, b"upstream unavailable")
+                except OSError:
+                    pass
         finally:
+            if acquired:
+                self._active_total -= 1
+                self._active_sources[source] -= 1
             writer.close()
             try:
                 await writer.wait_closed()
@@ -198,8 +286,9 @@ class Gateway:
             upstream_reader, upstream_writer = await asyncio.open_connection(self.home_host, self.home_port)
             self.home_requests += 1
             upstream_writer.write(f"GET {target} HTTP/1.1\r\nHost: {self.home_host}:{self.home_port}\r\n".encode())
+            upstream_writer.write(b"Connection: Upgrade\r\nUpgrade: websocket\r\n")
             for name, value in headers.items():
-                if name != "host":
+                if name.startswith("sec-websocket-") or name in {"authorization", "origin"}:
                     upstream_writer.write(f"{name}: {value}\r\n".encode("latin1"))
             upstream_writer.write(b"\r\n")
             await upstream_writer.drain()
@@ -212,7 +301,7 @@ class Gateway:
             await writer.drain()
 
             async def copy(source, destination):
-                while chunk := await source.read(65536):
+                while chunk := await asyncio.wait_for(source.read(65536), 300):
                     destination.write(chunk)
                     await destination.drain()
 
