@@ -1,14 +1,61 @@
 "use client";
 
 import type { ComponentProps } from "react";
+import {
+  BanknoteIcon,
+  CalendarDaysIcon,
+  Code2Icon,
+  CreditCardIcon,
+  FileTextIcon,
+  HeartPulseIcon,
+  LightbulbIcon,
+  MailIcon,
+  MapPinIcon,
+  Music2Icon,
+  PersonStandingIcon,
+  SearchIcon,
+  ShoppingBagIcon,
+  SmartphoneIcon,
+  PlaneIcon,
+  VideoIcon,
+  ImageIcon,
+  CloudIcon,
+} from "lucide-react";
 import { cn } from "cn";
 import { paper } from "./surfaces";
 
 const DOT_DELAYS = ["-0.32s", "-0.16s", "0s"];
 
+export const TYPING_INDICATOR_ICONS = [
+  "payment", "calendar", "weather", "place", "music", "photo", "video", "document", "mail", "search", "shopping", "travel", "health", "code", "money", "device", "person", "idea",
+] as const;
+export type TypingIndicatorIcon = (typeof TYPING_INDICATOR_ICONS)[number];
+
+const ICONS = {
+  payment: CreditCardIcon,
+  calendar: CalendarDaysIcon,
+  weather: CloudIcon,
+  place: MapPinIcon,
+  music: Music2Icon,
+  photo: ImageIcon,
+  video: VideoIcon,
+  document: FileTextIcon,
+  mail: MailIcon,
+  search: SearchIcon,
+  shopping: ShoppingBagIcon,
+  travel: PlaneIcon,
+  health: HeartPulseIcon,
+  code: Code2Icon,
+  money: BanknoteIcon,
+  device: SmartphoneIcon,
+  person: PersonStandingIcon,
+  idea: LightbulbIcon,
+} satisfies Record<TypingIndicatorIcon, typeof CreditCardIcon>;
+
 export function TypingIndicator({
   variant = "bubble",
   label = "Assistant is typing",
+  icon,
   className,
   ...props
 }: Omit<
@@ -18,7 +65,20 @@ export function TypingIndicator({
   variant?: "bubble" | "bare";
   /** The accessible name announced for the dots (translate it). */
   label?: string;
+  icon?: TypingIndicatorIcon;
 }) {
+  const Icon = TYPING_INDICATOR_ICONS.includes(icon as TypingIndicatorIcon)
+    ? ICONS[icon as TypingIndicatorIcon]
+    : undefined;
+  const topicIcon = Icon ? (
+    <Icon
+      data-slot="typing-indicator-icon"
+      data-icon={icon}
+      aria-hidden
+      size={16}
+      className="text-foreground/60 size-4 animate-in fade-in motion-reduce:animate-none"
+    />
+  ) : null;
   const dots = DOT_DELAYS.map((delay) => (
     <span
       key={delay}
@@ -38,7 +98,7 @@ export function TypingIndicator({
         className={cn("flex gap-1", className)}
         {...props}
       >
-        {dots}
+        {topicIcon}{dots}
       </div>
     );
   }
@@ -55,7 +115,7 @@ export function TypingIndicator({
         aria-label={label}
         className="flex gap-1"
       >
-        {dots}
+        {topicIcon}{dots}
       </div>
     </div>
   );

@@ -222,6 +222,33 @@ describe("TypingIndicator", () => {
     cleanup();
     expect(render(<TypingIndicator />).getByRole("status").getAttribute("aria-label")).toBe("Assistant is typing");
   });
+  test("renders every closed-set topic icon with the accessible label unchanged", () => {
+    const icons = ["payment", "calendar", "weather", "place", "music", "photo", "video", "document", "mail", "search", "shopping", "travel", "health", "code", "money", "device", "person", "idea"];
+    for (const icon of icons) {
+      const { container, getByRole } = render(<TypingIndicator icon={icon as never} label="Waiting" />);
+      const el = container.querySelector('[data-slot="typing-indicator-icon"]');
+      expect(el?.getAttribute("data-icon")).toBe(icon);
+      expect(el?.getAttribute("aria-hidden")).toBe("true");
+      expect(getByRole("status").getAttribute("aria-label")).toBe("Waiting");
+      expect(el?.className).toContain("motion-reduce:animate-none");
+      cleanup();
+    }
+  });
+  test("shows the icon before the dots in bubble and bare variants", () => {
+    for (const variant of ["bubble", "bare"] as const) {
+      const { container } = render(<TypingIndicator variant={variant} icon="payment" />);
+      const parent = container.querySelector('[role="status"]')!;
+      expect(parent.firstElementChild?.getAttribute("data-slot")).toBe("typing-indicator-icon");
+      expect(parent.children.length).toBe(4);
+      cleanup();
+    }
+  });
+  test("absent and unknown icons preserve the original markup", () => {
+    const { container } = render(<TypingIndicator />);
+    const original = container.innerHTML;
+    cleanup();
+    expect(render(<TypingIndicator icon={"unknown" as never} />).container.innerHTML).toBe(original);
+  });
 });
 
 describe("ArtifactCard", () => {
