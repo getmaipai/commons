@@ -226,6 +226,48 @@ export const RobotState = z
       })
       .strict()
       .optional(),
+    /**The care mood a bot reports: how it feels from how it has been cared for, and why. Sent only by a bot that declares the care_mood capability. Home stores it and gives it to the companion, which explains it in its own words.*/
+    mood: z
+      .object({
+        /**The resting mood the bot shows.*/
+        level: z
+          .enum(["happy", "plain", "sad"])
+          .describe("The resting mood the bot shows."),
+        /**Whole days since someone last cared for the bot (a pat on the head). Omitted when the bot does not know.*/
+        days_since_care: z
+          .number()
+          .int()
+          .gte(0)
+          .describe(
+            "Whole days since someone last cared for the bot (a pat on the head). Omitted when the bot does not know.",
+          )
+          .optional(),
+        /**Why the level is what it is, from a closed list: cared_for (cared for lately), no_care_days (the days with no care reached the rule's limit), care_low (care ran low before the limit, only when the rule allows it), rule_off (the mood rule is off), unknown.*/
+        reason: z
+          .enum([
+            "cared_for",
+            "no_care_days",
+            "care_low",
+            "rule_off",
+            "unknown",
+          ])
+          .describe(
+            "Why the level is what it is, from a closed list: cared_for (cared for lately), no_care_days (the days with no care reached the rule's limit), care_low (care ran low before the limit, only when the rule allows it), rule_off (the mood rule is off), unknown.",
+          )
+          .optional(),
+        /**The limit the bot applied: days with no care before sad.*/
+        sad_after_days: z
+          .number()
+          .int()
+          .gte(1)
+          .describe("The limit the bot applied: days with no care before sad.")
+          .optional(),
+      })
+      .strict()
+      .describe(
+        "The care mood a bot reports: how it feels from how it has been cared for, and why. Sent only by a bot that declares the care_mood capability. Home stores it and gives it to the companion, which explains it in its own words.",
+      )
+      .optional(),
     /**Whether the robot is running on battery power. Null means its body cannot tell; Reachy Mini always sends null per section 7 of the design record. Omission means the producer does not yet report this field.*/
     on_battery: z
       .union([

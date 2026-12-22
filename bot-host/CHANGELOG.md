@@ -1,3 +1,7 @@
+## 0.53.0
+
+`care_mood`: the care mood rule, the same on every bot. `Rule.from_settings` reads the three `robot.mood.*` settings Home pushes (default: sad after 7 days with no care, never below the plain face before that); `state` returns the `RobotState` mood record with its reason, which Home hands to the companion to explain. New capability `care_mood`. Additive; a body counts its own care and shows the face.
+
 ## 0.52.0
 
 `motion_governor`: standing motion conditions. `MotionGovernor.set_condition(name, scale=None)` turns a named condition on until `clear_condition(name)`; `conditions()` lists what is on. Each one multiplies every actuator and `Coupled` speed limit by its scale, the lowest of several wins, and a scale of 0 makes `step()` hold every actuator where it is. The names are one shared list, `motion_governor.CONDITIONS`, with a default scale each: `low_battery` 0.5, `critical_battery` 0, `held` 0, `fallen` 0, `leaning` 0.4, `hot` 0.5, `quiet_hours` 0.6. A bot may pass its own scale; a name outside the list is refused. Additive.

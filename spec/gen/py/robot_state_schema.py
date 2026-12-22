@@ -62,6 +62,32 @@ class Thermal(BaseModel):
     )
 
 
+class Mood(BaseModel):
+    """
+    The care mood a bot reports: how it feels from how it has been cared for, and why. Sent only by a bot that declares the care_mood capability. Home stores it and gives it to the companion, which explains it in its own words.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    level: Literal['happy', 'plain', 'sad'] = Field(
+        ..., description='The resting mood the bot shows.'
+    )
+    days_since_care: conint(ge=0) | None = Field(
+        None,
+        description='Whole days since someone last cared for the bot (a pat on the head). Omitted when the bot does not know.',
+    )
+    reason: (
+        Literal['cared_for', 'no_care_days', 'care_low', 'rule_off', 'unknown'] | None
+    ) = Field(
+        None,
+        description="Why the level is what it is, from a closed list: cared_for (cared for lately), no_care_days (the days with no care reached the rule's limit), care_low (care ran low before the limit, only when the rule allows it), rule_off (the mood rule is off), unknown.",
+    )
+    sad_after_days: conint(ge=1) | None = Field(
+        None, description='The limit the bot applied: days with no care before sad.'
+    )
+
+
 class Power(BaseModel):
     """
     The one power record of every bot: what its own body measured. A producer that sends it derives on_battery (battery or low: true; plugged: false; unknown: null) and battery_level from it.
@@ -183,6 +209,7 @@ class RobotState(BaseModel):
     )
     power: Power | None = None
     health: Health | None = None
+    mood: Mood | None = None
     on_battery: bool | None = Field(
         None,
         description='Whether the robot is running on battery power. Null means its body cannot tell; Reachy Mini always sends null per section 7 of the design record. Omission means the producer does not yet report this field.',
