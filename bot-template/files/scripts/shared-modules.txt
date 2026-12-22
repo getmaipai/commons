@@ -201,6 +201,7 @@ speech/piper_voices.py
 speech/pitch.py
 speech/playback.py
 speech/process.py
+speech/recorded_set.py
 speech/reply_stream.py
 speech/sherpa_engines.py
 speech/stt_stream.py

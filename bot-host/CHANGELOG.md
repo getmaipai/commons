@@ -1,3 +1,7 @@
+## 0.59.0
+
+The lines Home records for a robot in its companion's voice move in from the first bot that fetched them. New `speech/recorded_set.py`: `sync(get, home_dir, wanted=None)` fetches Home's list (`/api/devices/me/assets/clip-bundle`) and each changed sound, checks every size and checksum, and swaps the folder in whole (`updated`, `same`, `none` or `failed: why`); `fetcher(base_url, cookie)` signs in as the robot; `RecordedSet(home_dir)` picks a line of a class (`unreachable`, `reconnect`, ...), never the same one twice running, and plays it through a bot's playback. The older zip bundle path in `link/assets.py` is unchanged.
+
 ## 0.58.0
 
 Home's silent body cues reach every bot the same way. New `presence/body_cues.py`: the three cue words (`notice`, `offer`, `relax`), `parse(message)` for Home's `{"type": "cue"}` message with its optional `bearing_rad`, and `CueGate` (never two cues inside 3 s; `relax` only ends a held offer). `speech/turn_client.py` now hands a cue on the turn stream to the body as `TurnEvent.body_cue`; before, the line was dropped, so a bot that talks to Home over the turn stream never saw a cue. A screen-only word such as `thinking` is still dropped. Each body makes the move its own way.
