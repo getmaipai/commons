@@ -211,6 +211,8 @@ type ResolvedProjects = Omit<ThreadListProjects, "labels"> & {
 const ThreadListProjectsContext = createContext<ResolvedProjects | null>(null);
 export type ThreadListDensity = "default" | "compact";
 const ThreadListDensityContext = createContext<ThreadListDensity>("default");
+export type ThreadListItemStatus = { label: string; tone?: "neutral" | "working" | "needs_you" | "done" | "failed" };
+const ThreadListItemStatusContext = createContext<Readonly<Record<string, ThreadListItemStatus>> | undefined>(undefined);
 
 /** Reads the project id a host keeps in a thread's custom metadata. */
 export const threadFolderId = (custom: Record<string, unknown> | undefined): string | null =>
@@ -329,8 +331,10 @@ export const ThreadListItems: FC<
     density?: ThreadListDensity;
     /** Maximum rows per date group before an expandable Show more row. */
     groupLimit?: number;
+    /** Optional workspace status labels keyed by thread id. */
+    statuses?: Readonly<Record<string, ThreadListItemStatus>>;
   }
-> = ({ className, searchQuery = "", pinnable, labels, projects, density = "default", groupLimit, ...props }) => {
+> = ({ className, searchQuery = "", pinnable, labels, projects, density = "default", groupLimit, statuses, ...props }) => {
   const { pin: pinLabel, unpin: unpinLabel, pinned: pinnedLabel } = labels ?? {};
   const lang = kitLocaleTag();
   const pin = useMemo(
@@ -356,6 +360,7 @@ export const ThreadListItems: FC<
   );
   return (
     <ThreadListDensityContext.Provider value={density}>
+    <ThreadListItemStatusContext.Provider value={statuses}>
     <ThreadListPinContext.Provider value={pin}>
       <ThreadListProjectsContext.Provider value={resolvedProjects}>
       <div
@@ -373,6 +378,7 @@ export const ThreadListItems: FC<
       </div>
       </ThreadListProjectsContext.Provider>
     </ThreadListPinContext.Provider>
+    </ThreadListItemStatusContext.Provider>
     </ThreadListDensityContext.Provider>
   );
 };
@@ -1127,6 +1133,7 @@ export const ThreadListItem: FC = () => {
   const isRunning = useAuiState((s) => s.threadListItem.isRunning);
   const projects = useContext(ThreadListProjectsContext);
   const threadId = useAuiState((s) => s.threadListItem.id);
+  const status = useContext(ThreadListItemStatusContext)?.[threadId];
   const pageRow = projects?.rowVariant === "page" ? projects.pageRows?.[threadId] : undefined;
   const draggable = Boolean(projects?.canMove && projects.folders.length > 0);
   const { pinnable } = useContext(ThreadListPinContext) ?? defaultPinConfig();
@@ -1206,6 +1213,7 @@ export const ThreadListItem: FC = () => {
             </span>
           )}
           {pageRow?.date ? <time data-slot="aui_thread-list-item-date" dateTime={pageRow.date} className="text-muted-foreground shrink-0 text-sm">{formatRelative(pageRow.date)}</time> : null}
+          {status ? <span data-slot="aui_thread-list-item-status" data-tone={status.tone ?? "neutral"} className={cn("min-w-0 max-w-[40%] truncate rounded-full bg-muted px-2 py-0.5 text-xs leading-4", status.tone === "working" && "text-muted-foreground", status.tone === "needs_you" && "bg-primary/12 text-primary", status.tone === "done" && "bg-status-ok/12 text-status-ok-ink", status.tone === "failed" && "bg-status-error/12 text-status-error-ink")}>{status.label}</span> : null}
           {isRunning && <span className="sr-only">{i18n._({ id: "ui.Running", message: "Running" })}</span>}
         </ThreadListItemPrimitive.Trigger>
       )}
