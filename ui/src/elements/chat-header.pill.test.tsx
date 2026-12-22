@@ -31,6 +31,18 @@ describe("ChatHeader companion pane pill", () => {
     expect(getByRole("button", { name: "Companion settings" }).tagName).toBe("BUTTON");
   });
 
+  test("lets the pill button and status text shrink inside the slot", () => {
+    const { getByRole } = render(<ChatHeader name="Marlow" media={<span />} activityLine="A very long status that should truncate inside the companion pill" onOpenCompanionPane={() => {}} />);
+    const pill = getByRole("button", { name: "Companion settings" });
+    const buttonClasses = pill.className.split(/\s+/);
+    expect(buttonClasses).not.toContain("shrink-0");
+    expect(buttonClasses).toContain("min-w-0");
+    expect(buttonClasses).toContain("overflow-hidden");
+    expect(buttonClasses).toContain("max-w-full");
+    expect(pill.querySelector("span.truncate.text-xs")).not.toBeNull();
+    expect(pill.querySelector("svg.shrink-0")).not.toBeNull();
+  });
+
   test("keeps the legacy switcher when no pane handler is supplied", async () => {
     const { getByRole, findByText } = render(<ChatHeader name="Marlow" media={<span />} identityMenu={<span>Choose another</span>} />);
     const trigger = getByRole("button", { name: "Change companion" });
