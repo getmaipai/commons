@@ -95,7 +95,6 @@ link/hello.py
 link/lifecycle.py
 link/offline.py
 link/prints.py
-link/pulse.py
 link/replay.py
 link/roster.py
 link/rung0.py
@@ -149,6 +148,7 @@ presence/smile_reflex.py
 presence/stare_wake.py
 presence/thermal.py
 presence/touch.py
+pulse.py
 qr.py
 reply_tags.py
 reply_variants.py

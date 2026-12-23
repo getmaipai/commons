@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from maipai_bot_host.link import pulse as p
+from maipai_bot_host import pulse as p
 
 
 class Clock:

@@ -18,7 +18,7 @@ from typing import Any
 
 import requests
 
-logger = logging.getLogger("maipai_bot_host.link.pulse")
+logger = logging.getLogger("maipai_bot_host.pulse")
 
 PULSE_PATH = "/api/devices/me/pulse"
 KEEPALIVE_S = 30.0
