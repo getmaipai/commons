@@ -75,7 +75,11 @@ class Mood(BaseModel):
     )
     days_since_care: conint(ge=0) | None = Field(
         None,
-        description='Whole days since someone last cared for the bot (a pat on the head). Omitted when the bot does not know.',
+        description='Whole days since someone last cared for the bot (a pat on the head, or a conversation when the rule counts one). Omitted when the bot does not know.',
+    )
+    last_care: Literal['pet', 'talk', 'none'] | None = Field(
+        None,
+        description='Which care the bot counted last: pet (a pat on the head), talk (a conversation), none (nothing counted yet). Omitted when the bot does not know. It lets the companion say why the mood is what it is.',
     )
     reason: (
         Literal['cared_for', 'no_care_days', 'care_low', 'rule_off', 'unknown'] | None

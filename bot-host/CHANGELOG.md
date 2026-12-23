@@ -1,3 +1,7 @@
+## 0.62.0
+
+- `care_mood`: a conversation counts as care. `Rule.care_from_talk` (setting `robot.mood.care_from_talk`, on by default) and `state(last_care=)` puts `pet`, `talk` or `none` into the mood record. Needs spec 0.1.600.
+
 ## 0.61.4
 
 The pulse thread has a plain name on the health page: `robot-pulse` is "the robot pulse to Home" in `part_labels.PARTS`.

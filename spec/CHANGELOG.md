@@ -1,3 +1,7 @@
+## [spec-v0.1.600] - 2026-12-23
+
+- Care mood: a conversation counts as care. New device setting `robot.mood.care_from_talk` (on by default) and a `last_care` field (`pet`, `talk`, `none`) in `RobotState.mood`, so the companion can say which care was counted last. Additive.
+
 ## [spec-v0.1.599] - 2026-12-23
 
 - ROBOT-PULSE-01: a robot's session may reach `PUT /api/devices/me/pulse` (robot network vocabulary, control grant, core pairing group). Additive.

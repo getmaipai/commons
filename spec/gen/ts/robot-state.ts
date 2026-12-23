@@ -233,13 +233,20 @@ export const RobotState = z
         level: z
           .enum(["happy", "plain", "sad"])
           .describe("The resting mood the bot shows."),
-        /**Whole days since someone last cared for the bot (a pat on the head). Omitted when the bot does not know.*/
+        /**Whole days since someone last cared for the bot (a pat on the head, or a conversation when the rule counts one). Omitted when the bot does not know.*/
         days_since_care: z
           .number()
           .int()
           .gte(0)
           .describe(
-            "Whole days since someone last cared for the bot (a pat on the head). Omitted when the bot does not know.",
+            "Whole days since someone last cared for the bot (a pat on the head, or a conversation when the rule counts one). Omitted when the bot does not know.",
+          )
+          .optional(),
+        /**Which care the bot counted last: pet (a pat on the head), talk (a conversation), none (nothing counted yet). Omitted when the bot does not know. It lets the companion say why the mood is what it is.*/
+        last_care: z
+          .enum(["pet", "talk", "none"])
+          .describe(
+            "Which care the bot counted last: pet (a pat on the head), talk (a conversation), none (nothing counted yet). Omitted when the bot does not know. It lets the companion say why the mood is what it is.",
           )
           .optional(),
         /**Why the level is what it is, from a closed list: cared_for (cared for lately), no_care_days (the days with no care reached the rule's limit), care_low (care ran low before the limit, only when the rule allows it), rule_off (the mood rule is off), unknown.*/
