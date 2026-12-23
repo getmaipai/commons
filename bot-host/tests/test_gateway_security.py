@@ -32,9 +32,7 @@ async def _exchange(roles, raw, *, bound="robot-a", home_seen=None):
         writer.close()
 
     server = await asyncio.start_server(home, "127.0.0.1", 0)
-    gateway = Gateway.from_spec(
-        SPEC, roles=roles, device_id=bound, home_port=server.sockets[0].getsockname()[1], enforce_range=False
-    )
+    gateway = Gateway.from_spec(SPEC, roles=roles, device_id=bound, home_port=server.sockets[0].getsockname()[1], enforce_range=False)
     async with gateway.serve("127.0.0.1", 0) as listener:
         port = listener.sockets[0].getsockname()[1]
         reader, writer = await asyncio.open_connection("127.0.0.1", port)
@@ -55,12 +53,16 @@ def _sample(grant, method=None):
     return next(r for r in ROUTES if r["grant"] == grant and (method is None or r["method"] == method))
 
 
-@pytest.mark.parametrize("role,other_grant", [("voice", "control"), ("voice", "camera"), ("avatar", "mic"), ("vision", "mic"), ("vision", "control")])
+@pytest.mark.parametrize(
+    "role,other_grant", [("voice", "control"), ("voice", "camera"), ("avatar", "mic"), ("vision", "mic"), ("vision", "control")]
+)
 def test_a_role_port_refuses_routes_of_another_role(role, other_grant):
     route = _sample(other_grant)
     path = route["path"].replace(":turnId", "t1").replace("/?", "")
     seen = []
-    raw = f"{route['method']} {path} HTTP/1.1\r\nHost: 127.0.0.1:{{port}}\r\nAuthorization: Bearer tok\r\nContent-Length: 0\r\n\r\n".encode()
+    raw = (
+        f"{route['method']} {path} HTTP/1.1\r\nHost: 127.0.0.1:{{port}}\r\nAuthorization: Bearer tok\r\nContent-Length: 0\r\n\r\n".encode()
+    )
     reply, gateway = _run({role}, raw, home_seen=seen)
     assert b" 404" in reply.split(b"\r\n")[0]
     assert seen == [] and gateway.home_requests == 0
