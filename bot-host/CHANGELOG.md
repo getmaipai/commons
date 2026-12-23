@@ -1,3 +1,7 @@
+## 0.63.0
+
+- `presence.stare_wake_runner`: look to wake for a body whose face detector gives eyes and a nose. `look_of` turns a face into the gate's look, `StareSettings` remembers `robot.wake.stare` (off unless Home says on), and `StareWakeRunner` wakes the body once per held look.
+
 ## 0.62.0
 
 - `care_mood`: a conversation counts as care. `Rule.care_from_talk` (setting `robot.mood.care_from_talk`, on by default) and `state(last_care=)` puts `pet`, `talk` or `none` into the mood record. Needs spec 0.1.600.
