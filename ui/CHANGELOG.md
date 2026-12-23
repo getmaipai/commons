@@ -1,3 +1,7 @@
+## [ui-v0.5.1000] - 2026-12-23
+
+- Changed: a fenced code block over 20 lines or 1200 characters folds to its first 12 lines behind a keyboard-operable "Show all N lines" / "Show less" control (`aria-expanded`). The fold is a clip, so the block is highlighted whole, Copy still copies the full code, and nothing folds while streaming. `SyntaxHighlighter` takes `fold` (off by default; markdown code blocks turn it on). Folded state is per block and not kept.
+
 ## [ui-v0.5.999] - 2026-12-23
 
 - Added: `SettingRow` takes optional `error` and `onEdit`; a rejected save now shows its plain-words message under that row (`role="alert"`, linked to the control by `aria-describedby`), the control reverts, and the message clears on the next edit or a successful save. `SettingsRenderer` tracks the error per key; the banner above the cards stays only for errors with no row (the option grid).

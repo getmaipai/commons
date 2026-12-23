@@ -191,7 +191,6 @@ function hubOrigin(): string {
 // markdown-text.css draws the fade, tint and settle from those stamps (see
 // its header for why that is transitions, not a keyframe).
 export const STREAMING_TEXT_ANIMATION = { animation: "streamingText", duration: 500 } as const;
-const CODE_FOLD_LINE_COUNT = 12;
 
 export type MarkdownPreprocessContext = { streaming: boolean };
 
@@ -236,16 +235,10 @@ const MarkdownSyntaxHighlighter: FC<AuiSyntaxHighlighterProps> = ({
   language,
   code,
 }) => {
-  const lineCount = code.replace(/\n$/, "").split("\n").length;
-  const [expanded, setExpanded] = useState(false);
-  const renderedCode = lineCount > 20 && !expanded ? code.split("\n").slice(0, CODE_FOLD_LINE_COUNT).join("\n") : code;
   const streaming = useAuiState((s) => s.message.status?.type === "running");
   return (
     <Suspense fallback={<PendingCodeBlock code={code} />}>
-      <div className="aui-code-fold">
-        <LazySyntaxHighlighter code={renderedCode} language={language} streaming={streaming} />
-        {lineCount > 20 && <button type="button" className="ml-auto block rounded px-2 py-1 text-xs" onClick={() => setExpanded((value) => !value)}>{expanded ? i18n._({ id: "ui.Show less", message: "Show less" }) : i18n._({ id: "ui.Show all {count} lines", message: "Show all {count} lines", values: { count: lineCount } })}</button>}
-      </div>
+      <LazySyntaxHighlighter code={code} language={language} streaming={streaming} fold />
     </Suspense>
   );
 };

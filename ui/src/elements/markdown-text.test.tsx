@@ -233,22 +233,6 @@ describe("markdown-text.tsx: rich content wiring (CHAT-RICH-01)", () => {
     expect(container.querySelector(".aui-code-header-root button")).toBeTruthy();
   });
 
-  test("CHAT-14: a long code fence folds to 12 lines and copies the full code", async () => {
-    const lines = Array.from({ length: 30 }, (_, i) => `line-${i + 1}`);
-    const { container, getByRole } = render(<Harness reply={`\`\`\`text\n${lines.join("\n")}\n\`\`\``} />);
-    await sendAndSettle(container, getByRole);
-    const code = await waitFor(() => { const el = container.querySelector(".aui-shiki-base pre code, pre code"); expect(el).toBeTruthy(); return el!; });
-    expect(code.textContent?.split("\n")).toHaveLength(12);
-    fireEvent.click(getByRole("button", { name: "Show all 30 lines" }));
-    await waitFor(() => expect(container.querySelector("pre code")?.textContent?.split("\n")).toHaveLength(30));
-    expect(getByRole("button", { name: "Show less" })).toBeTruthy();
-    const copied: string[] = [];
-    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (s: string) => { copied.push(s); } } });
-    fireEvent.click(container.querySelector(".aui-code-header-root button")!);
-    await waitFor(() => expect(copied[0]).toContain("line-30"));
-    expect(copied[0]?.split("\n")).toHaveLength(31);
-  });
-
   test("a fenced mermaid block renders as a diagram, not a code block", async () => {
     const reply = "```mermaid\ngraph TD\nA-->B\n```";
     const { container, getByRole } = render(<Harness reply={reply} />);
@@ -386,5 +370,25 @@ describe("markdown-text.tsx: rich content wiring (CHAT-RICH-01)", () => {
     expect(link).not.toBeNull();
     expect(link.getAttribute("title")).toBe("https://example.com/page?q=1");
     expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+  });
+});
+
+describe("markdown-text.tsx: long code fold (CHAT-14)", () => {
+  test("a long fenced block folds, and Copy copies the full code", async () => {
+    const code = Array.from({ length: 30 }, (_, i) => `const v${i} = ${i};`).join("\n");
+    const written: string[] = [];
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (t: string) => { written.push(t); } } });
+    const { container, getByRole } = render(<Harness reply={"```typescript\n" + code + "\n```"} />);
+    await sendAndSettle(container, getByRole);
+    const toggle = await waitFor(() => {
+      const el = container.querySelector('button[aria-expanded="false"]');
+      expect(el).toBeTruthy();
+      return el as HTMLElement;
+    });
+    expect(toggle.textContent).toBe("Show all 30 lines");
+    fireEvent.click(container.querySelector(".aui-code-header-root button") as HTMLElement);
+    await waitFor(() => expect(written.length).toBe(1));
+    expect(written[0]).toContain("const v29 = 29;");
+    expect(written[0]!.trim().split("\n").length).toBe(30);
   });
 });
