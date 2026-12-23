@@ -73,4 +73,38 @@ describe("Thread follow rules", () => {
     await act(async () => { first.parentElement!.insertBefore(older, first); await Promise.resolve(); });
     expect(g.top).toBe(before + 300);
   });
+
+  test("Jump to latest ends within 12 px of the bottom when the height grows between click and the frame", async () => {
+    render(<Harness />);
+    const el = document.querySelector('[data-slot="aui_thread-viewport"]') as HTMLElement;
+    const g = geometry(el);
+    el.scrollTo = ((o: ScrollToOptions) => { g.top = Math.min(o.top ?? 0, g.height - 600); }) as typeof el.scrollTo;
+    act(() => scrollTo(el, g, 300));
+    expect(jumpButton().hidden).toBe(false);
+    expect(jumpButton().textContent).toContain("Jump to latest");
+    act(() => { fireEvent.click(jumpButton()); });
+    g.height += 250; // content grows after the click, before the frame
+    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    expect(g.height - 600 - g.top).toBeLessThanOrEqual(12);
+  });
+  test("Jump to latest never calls scrollIntoView", async () => {
+    render(<Harness />);
+    const el = document.querySelector('[data-slot="aui_thread-viewport"]') as HTMLElement;
+    const g = geometry(el);
+    let into = 0;
+    const proto = Element.prototype as { scrollIntoView?: () => void };
+    const original = proto.scrollIntoView;
+    proto.scrollIntoView = () => { into++; };
+    act(() => scrollTo(el, g, 300));
+    act(() => { fireEvent.click(jumpButton()); });
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    proto.scrollIntoView = original;
+    expect(into).toBe(0);
+  });
+  test("the Jump button is a solid pill with a border", () => {
+    render(<Harness />);
+    expect(jumpButton().className).toMatch(/rounded-full/);
+    expect(jumpButton().className).toMatch(/bg-background/);
+    expect(jumpButton().className).toMatch(/\bborder\b/);
+  });
 });

@@ -87,7 +87,7 @@ const itemVariants = cva(
         // may shrink (see ItemContent) and the title runs to three lines.
         story: "flex-nowrap items-start gap-3 px-3 py-2.5",
         setting:
-          "min-h-[60px] flex-nowrap gap-4 rounded-none px-4 py-3 [a]:hover:bg-settings-fill/50",
+          "min-h-[60px] flex-wrap gap-4 rounded-none px-4 py-3 [a]:hover:bg-settings-fill/50",
       },
     },
     defaultVariants: {

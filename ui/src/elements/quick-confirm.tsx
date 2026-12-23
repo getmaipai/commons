@@ -14,6 +14,7 @@ import { Button } from "./ui/button";
  */
 export function QuickConfirm({
   message,
+  hideMessage = false,
   label = "Quick answer",
   confirmLabel,
   cancelLabel,
@@ -26,6 +27,8 @@ export function QuickConfirm({
 }: Omit<ComponentProps<"div">, "children"> & {
   /** The question or statement the person answers. */
   message: string;
+  /** Show only the buttons; the question stays as the group's accessible description. Default false. */
+  hideMessage?: boolean | undefined;
   /** Accessible name for the button group. */
   label?: string | undefined;
   confirmLabel?: string | undefined;
@@ -46,7 +49,7 @@ export function QuickConfirm({
       className={cn("flex w-full flex-col gap-3", className)}
       {...props}
     >
-      <p className="text-sm">{message}</p>
+      {hideMessage ? <span className="sr-only">{message}</span> : <p className="text-sm">{message}</p>}
       <div className="flex items-center gap-2">
         <Button
           type="button"

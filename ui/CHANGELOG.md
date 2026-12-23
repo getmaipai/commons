@@ -1,3 +1,9 @@
+## [ui-v0.5.1002] - 2026-12-23
+
+- Fixed: the Thread "Jump to latest" button is now a solid, bordered pill with the words "Jump to latest" beside the arrow, above the composer and inside a 375 px width. Clicking it scrolls the viewport element only (never an ancestor or the page), after layout in a frame, and checks again 100 ms later so content that grows during the scroll still ends at the bottom.
+- Added: `QuickConfirm` takes `hideMessage` (default false) to show only the buttons; the question stays as screen-reader text.
+- Fixed: `PhoneNav` uses a minimum height instead of a fixed 68 px (and drops the 64 px cap on the plain floating bar), and its labels wrap to at most two lines with an ellipsis. `Item size="setting"` rows wrap, so a control moves under its label at narrow widths instead of passing the card edge.
+
 ## [ui-v0.5.1001] - 2026-12-23
 
 - Added: Thread follow rules (CHAT-10). While a reply streams the view follows the end only when the person is within 80 px of it; scrolling up more than 48 px stops following and shows the "Jump to latest" button; scrolling back within 12 px resumes and hides it. Sending, pressing the button and opening a thread always go to the bottom. Prepending older messages keeps the scroll anchor. The decision is the pure `nextFollow` in `scroll-follow.ts`.

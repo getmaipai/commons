@@ -126,7 +126,8 @@ describe("PhoneNav", () => {
     const { getByRole, queryByText, rerender } = render(<MemoryRouter initialEntries={["/apps"]}><PhoneNav entries={SIX_ENTRIES} variant="floating" surface="glass" inset="pro" activePill="wide" labels="primary" /></MemoryRouter>);
     const nav = getByRole("navigation");
     expect(nav).toHaveAttribute("data-glass");
-    expect(nav).toHaveClass("bg-[var(--surface-1)]", "data-[glass]:backdrop-blur-[var(--glass-blur)]", "inset-x-4", "h-[68px]");
+    expect(nav).toHaveClass("bg-[var(--surface-1)]", "data-[glass]:backdrop-blur-[var(--glass-blur)]", "inset-x-4", "min-h-[68px]");
+    expect(nav.className).not.toMatch(/(^|\s)h-\[68px\]/);
     expect(nav.style.getPropertyValue("--phone-nav-height")).toBe("68px");
     expect(queryByText("Gallery")).not.toBeInTheDocument();
     expect(nav.querySelector('a[href="/apps"]')).toHaveClass("bg-[var(--surface-2)]", "ring-[var(--hairline)]", "text-foreground");
@@ -139,7 +140,7 @@ describe("PhoneNav", () => {
   test("default classes and computed nav height remain the old values", () => {
     const { getByRole } = render(<MemoryRouter><PhoneNav entries={FIVE_ENTRIES} variant="floating" /></MemoryRouter>);
     const nav = getByRole("navigation");
-    expect(nav).toHaveClass("inset-x-3", "max-h-16", "bg-[var(--surface-1)]", "shadow-[var(--elevation-2)]");
+    expect(nav).toHaveClass("inset-x-3", "bg-[var(--surface-1)]", "shadow-[var(--elevation-2)]");
     expect(nav.style.getPropertyValue("--phone-nav-height")).toBe("5rem");
     expect(getByRole("link", { name: "Home" })).toHaveClass("bg-muted");
   });
@@ -290,5 +291,15 @@ describe("PhoneNav", () => {
       const labels = Array.from(container.querySelectorAll("nav a, nav button")).map((el) => el.textContent);
       expect(labels).toEqual(["Home", "Apps", "Chat", "People", "Settings"]);
     });
+  });
+
+  test("the bar grows with large text: no fixed pixel height, labels clamp to two lines", () => {
+    const { getByRole, container } = render(<MemoryRouter initialEntries={["/apps"]}><PhoneNav entries={SIX_ENTRIES.slice(0, 3)} variant="floating" inset="pro" /></MemoryRouter>);
+    const nav = getByRole("navigation");
+    expect(nav.className).not.toMatch(/(^|\s)(max-)?h-\[?\d/);
+    const floatingPlain = render(<MemoryRouter><PhoneNav entries={SIX_ENTRIES.slice(0, 3)} variant="floating" /></MemoryRouter>);
+    expect(floatingPlain.getAllByRole("navigation")[1]?.className ?? "").not.toMatch(/max-h-/);
+    const label = container.querySelector("a span");
+    expect(label?.className).toContain("line-clamp-2");
   });
 });

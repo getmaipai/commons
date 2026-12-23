@@ -1097,20 +1097,19 @@ const SpokenActionBar: FC = () => {
 };
 
 const ThreadScrollToBottom: FC<{ visible: boolean; onJump: () => void }> = ({ visible, onJump }) => {
+  // Not ThreadPrimitive.ScrollToBottom: its own scroll can move an ancestor. The jump scrolls the viewport element only.
   return (
-    <ThreadPrimitive.ScrollToBottom asChild>
-      <TooltipIconButton
-        tooltip={i18n._({ id: "ui.Jump to latest", message: "Jump to latest" })}
-        data-slot="aui_jump-to-latest"
-        hidden={!visible}
-        onClick={onJump}
-        variant="outline"
-        className="aui-thread-scroll-to-bottom dark:border-border dark:bg-background dark:hover:bg-accent absolute z-10 self-center rounded-full p-4 disabled:invisible"
-        style={{ top: `calc(-3rem - var(--thread-scroll-to-bottom-offset, 0px))` }}
-      >
-        <ArrowDownIcon />
-      </TooltipIconButton>
-    </ThreadPrimitive.ScrollToBottom>
+    <button
+      type="button"
+      data-slot="aui_jump-to-latest"
+      hidden={!visible}
+      onClick={onJump}
+      className="aui-thread-scroll-to-bottom border-border bg-background text-foreground hover:bg-accent absolute z-10 inline-flex min-h-11 max-w-[calc(100%-1.5rem)] items-center gap-2 self-center rounded-full border px-4 text-sm font-medium shadow-md"
+      style={{ top: `calc(-3.5rem - var(--thread-scroll-to-bottom-offset, 0px))` }}
+    >
+      <ArrowDownIcon className="size-4 shrink-0" aria-hidden />
+      <span className="truncate">{i18n._({ id: "ui.Jump to latest", message: "Jump to latest" })}</span>
+    </button>
   );
 };
 

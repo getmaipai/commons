@@ -57,16 +57,17 @@ describe("new Item variants", () => {
     expect(el.getAttribute("data-variant")).toBe("card")
   })
 
-  test("Item size=setting is a 60 px row with 12 x 16 padding and no wrap", () => {
+  test("Item size=setting is a 60 px minimum row with 12 x 16 padding that wraps a control under its label", () => {
     const el = render(<Item size="setting" />).container.firstElementChild!
     expect(el.getAttribute("data-size")).toBe("setting")
     expect(el.className).toContain("min-h-[60px]")
     expect(el.className).toContain("px-4")
     expect(el.className).toContain("py-3")
     expect(el.className).toContain("gap-4")
-    expect(el.className).toContain("flex-nowrap")
+    expect(el.className).toContain("flex-wrap")
+    expect(el.className).not.toContain("flex-nowrap")
+    expect(el.className).not.toMatch(/(^|\s)h-\[\d+px\]/)
     expect(el.className).toContain("rounded-none")
-    expect(el.className).not.toContain("flex-wrap ")
     expect(el.className).not.toContain("rounded-lg")
   })
 

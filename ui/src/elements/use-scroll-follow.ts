@@ -72,7 +72,30 @@ export function useScrollFollow(viewport: HTMLElement | null): FollowState & { j
     };
   }, [viewport, apply]);
 
-  const jump = useCallback(() => apply({ type: "jump" }), [apply]);
+  const timers = useRef<{ raf: number | null; recheck: ReturnType<typeof setTimeout> | null }>({ raf: null, recheck: null });
+  useEffect(() => () => {
+    if (timers.current.raf !== null && typeof cancelAnimationFrame !== "undefined") cancelAnimationFrame(timers.current.raf);
+    if (timers.current.recheck !== null) clearTimeout(timers.current.recheck);
+  }, []);
+  // Scrolls the viewport element itself (never scrollIntoView, which can move the outer page), after layout, and
+  // checks once more 100 ms later because content can change height while the scroll runs.
+  const jump = useCallback(() => {
+    apply({ type: "jump" });
+    if (!viewport) return;
+    const bottom = () => viewport.scrollTo({ top: viewport.scrollHeight - viewport.clientHeight });
+    const t = timers.current;
+    if (t.raf !== null && typeof cancelAnimationFrame !== "undefined") cancelAnimationFrame(t.raf);
+    if (t.recheck !== null) clearTimeout(t.recheck);
+    const run = () => {
+      bottom();
+      t.recheck = setTimeout(() => {
+        t.recheck = null;
+        if (distanceFromBottom(viewport) > 1) bottom();
+      }, 100);
+    };
+    if (typeof requestAnimationFrame === "undefined") run();
+    else t.raf = requestAnimationFrame(() => { t.raf = null; run(); });
+  }, [apply, viewport]);
   useAuiEvent("thread.runStart", () => apply({ type: "send" }));
   useAuiEvent("threads.selectionChanged", () => apply({ type: "open" }));
   return { ...state, jump };

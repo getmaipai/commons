@@ -92,7 +92,7 @@ export function PhoneNav({
             )}
       >
         <Icon className="h-5 w-5" aria-hidden />
-        {showLabels ? <span>{entry.label}</span> : null}
+        {showLabels ? <span className="line-clamp-2 max-w-full text-center break-words">{entry.label}</span> : null}
       </Link>
     );
   };
@@ -107,7 +107,7 @@ export function PhoneNav({
         aria-label={label}
         style={floating ? { "--phone-nav-height": inset === "pro" ? "68px" : "5rem" } as CSSProperties : undefined}
         className={floating
-          ? cn("fixed z-30 flex rounded-full sm:hidden", inset === "pro" ? "inset-x-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] h-[68px] p-1" : "inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] max-h-16 p-1", "bg-[var(--surface-1)] border-t border-[var(--elevation-hairline)] shadow-[var(--elevation-2)]", surface === "glass" && "data-[glass]:bg-[var(--surface-glass)] data-[glass]:backdrop-blur-[var(--glass-blur)]")
+          ? cn("fixed z-30 flex rounded-full sm:hidden", inset === "pro" ? "inset-x-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] min-h-[68px] p-1" : "inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] p-1", "bg-[var(--surface-1)] border-t border-[var(--elevation-hairline)] shadow-[var(--elevation-2)]", surface === "glass" && "data-[glass]:bg-[var(--surface-glass)] data-[glass]:backdrop-blur-[var(--glass-blur)]")
           : cn("fixed inset-x-0 bottom-0 z-30 flex border-t border-border bg-background pb-[env(safe-area-inset-bottom)] sm:hidden", variant === "docked" && "px-2")}
       >
         {leading ? (
@@ -121,7 +121,7 @@ export function PhoneNav({
               : "flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 py-2 text-base text-muted-foreground disabled:opacity-40"}
           >
             <LeadingIcon className="h-5 w-5" aria-hidden />
-            {showLabels ? <span>{leading.label}</span> : null}
+            {showLabels ? <span className="line-clamp-2 max-w-full text-center break-words">{leading.label}</span> : null}
           </button>
         ) : null}
         {shown.map(renderEntry)}
@@ -136,7 +136,7 @@ export function PhoneNav({
               : "flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 py-2 text-base text-muted-foreground"}
           >
             <MoreIcon className="h-5 w-5" aria-hidden />
-            {showLabels ? <span>{i18n._({ id: "ui.More", message: "More" })}</span> : null}
+            {showLabels ? <span className="line-clamp-2 max-w-full text-center break-words">{i18n._({ id: "ui.More", message: "More" })}</span> : null}
           </button>
         ) : null}
       </nav>

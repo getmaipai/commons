@@ -65,4 +65,18 @@ describe("QuickConfirm", () => {
     expect((view.getByRole("button", { name: "Yes" }) as HTMLButtonElement).disabled).toBe(true);
     expect((view.getByRole("button", { name: "Cancel" }) as HTMLButtonElement).disabled).toBe(true);
   });
+
+  test("hideMessage omits the visible question but keeps it for screen readers", () => {
+    const view = render(<QuickConfirm message="Send it?" hideMessage />);
+    expect(view.container.querySelector("p")).toBeNull();
+    const hidden = view.getByText("Send it?");
+    expect(hidden.className).toContain("sr-only");
+    expect(view.getByRole("button", { name: "Yes" })).toBeTruthy();
+    expect(view.getByRole("button", { name: "Cancel" })).toBeTruthy();
+  });
+
+  test("the question shows by default", () => {
+    const view = render(<QuickConfirm message="Send it?" />);
+    expect(view.container.querySelector("p")?.textContent).toBe("Send it?");
+  });
 });
