@@ -19,6 +19,7 @@
     {"method":"POST","path":"/api/tts/?","grant":"speaker","pairingGroup":"voice"},
     {"method":"PUT","path":"/api/devices/me/state/?","grant":"control","pairingGroup":"core"},
     {"method":"PUT","path":"/api/devices/me/checkin/?","grant":"control","pairingGroup":"core"},
+    {"method":"PUT","path":"/api/devices/me/pulse/?","grant":"control","pairingGroup":"core"},
     {"method":"POST","path":"/api/devices/me/handling/?","grant":"control","pairingGroup":"core"},
     {"method":"GET","path":"/api/devices/me/assets/?","grant":"control","pairingGroup":"core"},
     {"method":"GET","path":"/api/devices/me/assets/:assetId/?","grant":"control","pairingGroup":"core"},

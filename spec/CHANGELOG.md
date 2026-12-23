@@ -1,3 +1,7 @@
+## [spec-v0.1.599] - 2026-12-23
+
+- ROBOT-PULSE-01: a robot's session may reach `PUT /api/devices/me/pulse` (robot network vocabulary, control grant, core pairing group). Additive.
+
 ## [spec-v0.1.598] - 2026-12-23
 
 - ROBOT-PULSE-01: new `RobotPulse`, the one small status record every bot sends its hub (power, posture, activity, place as a room id or dock, link, health, motion conditions, last gasp). A keepalive is `seq` and `ts` only. Additive.
