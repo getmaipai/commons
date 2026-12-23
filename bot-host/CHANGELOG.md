@@ -1,3 +1,7 @@
+## 0.61.0
+
+Every bot tells its hub how it is with one small record. New `link/pulse.py` (spec `RobotPulse`, spec-v0.1.598): a bot fills seams for power, posture, activity, place, link, health and motion conditions, and the module sends a full record on connect and on a change, a keepalive of `seq` and `ts` every 30 seconds (60 while the battery is low), and a last gasp before the bot goes down. A seam that cannot tell leaves its field out. New capability `pulse`.
+
 ## 0.60.0
 
 Two more presence pieces move in from the first bot that ran them. `presence/room_survey.py`: the room survey for Home's place memory (`glance_plan`, now with a `limit_deg` for a body with a narrow neck, `run_survey`, `Trigger` for "after a carry that settled" and "now and then while idle", and `post_frame` / `finish_survey` for Home's two survey routes). `presence/smile_reflex.py`: `SmileReflex` (a held smile, at most once a minute) and `SmileSettings` (`robot.perception.attributes` with the camera setting continual). A body supplies its own moves, camera and expression model; no expression model is pinned yet.

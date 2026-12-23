@@ -55,6 +55,7 @@ def test_capability_registry_has_the_agreed_names():
         "own_brain",
         "persistent_journal",
         "power",
+        "pulse",
         "resource_guard",
         "shared_look",
         "speaker_id",

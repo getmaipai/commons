@@ -95,6 +95,7 @@ link/hello.py
 link/lifecycle.py
 link/offline.py
 link/prints.py
+link/pulse.py
 link/replay.py
 link/roster.py
 link/rung0.py

@@ -27,6 +27,7 @@ import { DeviceCommand } from "../../gen/ts/device-command.js";
 import { RobotSelfTestResult } from "../../gen/ts/robot-self-test-result.js";
 import { RobotChannelFrame } from "../../gen/ts/robot-channel-frame.js";
 import { RobotOffer } from "../../gen/ts/robot-offer.js";
+import { RobotPulse } from "../../gen/ts/robot-pulse.js";
 import { RobotAssetManifest } from "../../gen/ts/robot-asset-manifest.js";
 import { StackFitPlan } from "../../gen/ts/stack-fit-plan.js";
 import { ContentCeiling } from "../../gen/ts/content-ceiling.js";
@@ -418,6 +419,13 @@ describe("record fixtures validate against their generated Zod models", () => {
     for (const frame of frames) expect(() => RobotChannelFrame.parse(frame)).not.toThrow();
     const invalid = JSON.parse(readFileSync(join(fixtures, "robot-channel-frame.gesture-answer.invalid.example.json"), "utf-8"));
     expect(() => RobotChannelFrame.parse(invalid)).toThrow();
+  });
+
+  test("robot pulse fixtures validate: full, keepalive, on its side and last gasp; coordinates as a place are refused", () => {
+    for (const name of ["full", "keepalive", "on-side", "last-gasp"]) expect(() => RobotPulse.parse(loadFixture(`robot-pulse.${name}.example.json`))).not.toThrow();
+    expect(Object.keys(loadFixture("robot-pulse.keepalive.example.json") as object).sort()).toEqual(["seq", "ts"]);
+    expect(() => RobotPulse.parse(loadFixture("robot-pulse.coordinates-invalid.example.json"))).toThrow();
+    expect(() => RobotPulse.parse({ seq: 1, ts: "2026-12-23T12:00:00Z", person_id: "person-abcdef" })).toThrow();
   });
 
   test("robot offer fixture validates", () => {

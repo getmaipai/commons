@@ -1,0 +1,23 @@
+{
+  "seq": 0,
+  "ts": "2026-12-23T12:00:00Z",
+  "uptime_s": 4,
+  "power": {
+    "source": "battery",
+    "decivolts": 71,
+    "flag": "ok"
+  },
+  "posture": "upright",
+  "activity": "awake",
+  "place": "dock",
+  "link": {
+    "signal": "strong",
+    "path": "home"
+  },
+  "health": {
+    "state": "ok"
+  },
+  "conditions": [],
+  "version": "0.61.0",
+  "boot_reason": "power_on"
+}

@@ -1,0 +1,26 @@
+{
+  "seq": 42,
+  "ts": "2026-12-23T12:20:41Z",
+  "uptime_s": 1245,
+  "power": {
+    "source": "battery",
+    "level": 38,
+    "flag": "ok"
+  },
+  "posture": "on_side",
+  "activity": "awake",
+  "place": "room-3",
+  "link": {
+    "signal": "medium",
+    "path": "home"
+  },
+  "health": {
+    "state": "warn",
+    "failing": [
+      "motors"
+    ]
+  },
+  "conditions": [
+    "tipped"
+  ]
+}

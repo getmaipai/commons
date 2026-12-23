@@ -105,6 +105,7 @@ export * from "./result.js";
 export * from "./robot-asset-manifest.js";
 export * from "./robot-channel-frame.js";
 export * from "./robot-offer.js";
+export * from "./robot-pulse.js";
 export * from "./robot-self-test-result.js";
 export * from "./robot-state.js";
 export * from "./safety-result.js";

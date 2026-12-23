@@ -1,3 +1,7 @@
+## [spec-v0.1.598] - 2026-12-23
+
+- ROBOT-PULSE-01: new `RobotPulse`, the one small status record every bot sends its hub (power, posture, activity, place as a room id or dock, link, health, motion conditions, last gasp). A keepalive is `seq` and `ts` only. Additive.
+
 ## [spec-v0.1.597] - 2026-12-22
 
 - `api-key.schema.json`: key scopes also list `perception` (the picture-recognition door, already issued by Home) and `notes` (HOME-08: a read-only notes key for one adult). Existing keys stay valid.

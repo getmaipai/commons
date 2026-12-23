@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/robot-pulse.schema.json",
+  "title": "RobotPulse",
+  "description": "The one small status record every bot sends its hub: in full on connect and whenever a field changes, as a keepalive (seq and ts only) otherwise. Small enums and integers only. A field the body cannot measure is left out, never guessed. It names no person and carries nothing the robot senses about the home.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seq",
+    "ts"
+  ],
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Counts up by one with every pulse since the bot's program started, so the hub can tell a missed pulse from a quiet robot."
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The bot's clock when it built the pulse."
+    },
+    "uptime_s": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Seconds since the bot's program started."
+    },
+    "power": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ],
+      "description": "What the body measured about its own power.",
+      "properties": {
+        "source": {
+          "enum": [
+            "plugged",
+            "battery"
+          ]
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Battery percent, for a body that measures one."
+        },
+        "decivolts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Battery voltage in tenths of a volt, for a body that measures volts and no percent."
+        },
+        "flag": {
+          "enum": [
+            "ok",
+            "low",
+            "critical"
+          ],
+          "description": "The body's own verdict against its own low-battery limits."
+        }
+      }
+    },
+    "posture": {
+      "enum": [
+        "upright",
+        "tilted",
+        "on_side",
+        "held",
+        "falling"
+      ],
+      "description": "How the body sits, from its own motion sensor."
+    },
+    "activity": {
+      "enum": [
+        "asleep",
+        "awake",
+        "talking",
+        "moving"
+      ],
+      "description": "What the bot is doing. A hub keeps talking and moving in memory only and stores asleep or awake."
+    },
+    "place": {
+      "type": "string",
+      "pattern": "^(dock|[a-z0-9][a-z0-9_-]{0,63})$",
+      "description": "The id of the room the bot believes it is in, from its place memory, or dock. Never coordinates, never a label. A hub keeps it in memory only and stores whether the bot is on its dock."
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The bot's network link.",
+      "properties": {
+        "signal": {
+          "enum": [
+            "strong",
+            "medium",
+            "weak"
+          ]
+        },
+        "path": {
+          "enum": [
+            "home",
+            "away",
+            "other"
+          ]
+        }
+      }
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "description": "The verdict of the bot's own health checks.",
+      "properties": {
+        "state": {
+          "enum": [
+            "ok",
+            "warn",
+            "fail"
+          ]
+        },
+        "failing": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]*$",
+            "maxLength": 40,
+            "description": "The name of a check that is not ok, for example motors or power."
+          }
+        }
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "description": "The motion conditions that are on right now, by their shared names.",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_]*$",
+        "maxLength": 40,
+        "description": "A motion condition name, for example low_battery or held."
+      }
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "The bot program's version. Only on the first pulse after connect."
+    },
+    "boot_reason": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]*$",
+      "maxLength": 32,
+      "description": "Why the bot last started, for example power_on, crash or update. Only on the first pulse after connect."
+    },
+    "last_gasp": {
+      "enum": [
+        "critical_battery",
+        "shutting_down",
+        "updating"
+      ],
+      "description": "Set on the last pulse before the bot goes down on purpose or runs out of power, so the hub can say why it went quiet."
+    }
+  }
+}

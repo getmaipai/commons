@@ -52,6 +52,7 @@ from gen.py.result_schema import PluginResult
 from gen.py.robot_asset_manifest_schema import RobotAssetManifest
 from gen.py.robot_channel_frame_schema import RobotChannelFrame
 from gen.py.robot_offer_schema import RobotOffer
+from gen.py.robot_pulse_schema import RobotPulse
 from gen.py.robot_state_schema import RobotState
 from gen.py.safety_result_schema import SafetyResult
 from gen.py.setting_value_schema import SettingValue
@@ -496,6 +497,15 @@ def test_robot_channel_frames_and_voice_only_answers():
     with pytest.raises(ValidationError):
         RobotChannelFrame.model_validate(
             load_fixture("robot-channel-frame.gesture-answer.invalid.example.json")
+        )
+
+
+def test_robot_pulse_fixtures():
+    for name in ("full", "keepalive", "on-side", "last-gasp"):
+        RobotPulse.model_validate(load_fixture(f"robot-pulse.{name}.example.json"))
+    with pytest.raises(ValidationError):
+        RobotPulse.model_validate(
+            load_fixture("robot-pulse.coordinates-invalid.example.json")
         )
 
 

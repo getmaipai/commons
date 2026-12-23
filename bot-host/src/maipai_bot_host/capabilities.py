@@ -25,6 +25,7 @@ KNOWN: dict[str, str] = {
     "own_brain": "The bot can run its own small model without the Home hub.",
     "persistent_journal": "The bot keeps a crash-safe journal of what it did, readable after a restart.",
     "power": "The bot measures its own power and shows plugged in, on battery or low on the shared power panel.",
+    "pulse": "The bot sends the shared pulse record to its hub (link/pulse.py): full on a change, a keepalive otherwise.",
     "resource_guard": "The bot watches memory, CPU and temperature and sheds optional work before it fails.",
     "shared_look": "The bot glances where a person keeps looking (presence/shared_look_runner.py).",
     "speaker_id": "The bot can tell who is speaking from their voice.",
