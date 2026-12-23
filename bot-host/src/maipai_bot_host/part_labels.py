@@ -47,6 +47,7 @@ PARTS: dict[str, Part] = {
     "pantry-sync": Part("the shared pantry sync", "pantry"),
     "robot-checkin": Part("the robot contact with Home", "contact"),
     "robot-state-reporter": Part("the robot status report to Home", "status"),
+    "robot-pulse": Part("the robot pulse to Home", "pulse"),
 }
 
 

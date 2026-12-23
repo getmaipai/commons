@@ -1,3 +1,7 @@
+## 0.61.4
+
+The pulse thread has a plain name on the health page: `robot-pulse` is "the robot pulse to Home" in `part_labels.PARTS`.
+
 ## 0.61.3
 
 The shared pulse sender waits after a send that failed: 30 seconds when the hub is away, ten minutes when the hub has no pulse route yet (an older Home answers 404 or 403). Before, it tried again every two seconds. A last gasp never waits.
