@@ -1,3 +1,7 @@
+## [ui-v0.5.997] - 2026-12-23
+
+- Added: `NoteEditor` Element (`src/elements/note-editor.tsx`), a controlled plain-markdown note editor: title field, markdown source box with a Write/Preview toggle (preview uses the kit `MarkdownText`), a save indicator (saved, saving, unsaved, error with a plain message), Save button and Cmd/Ctrl+S, `readOnly` and `disabled` modes, a `conflict` banner with Reload and Keep mine callbacks, and `[[Title]]` rendered as a link that calls `onOpenLink(title)`. Strings are overridable through `labels`.
+
 ## [ui-v0.5.985] - 2026-12-22
 
 - Added: rail profile notifications can hide the avatar count while keeping the menu count; thread lists can fold date groups behind Show more.
