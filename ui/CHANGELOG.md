@@ -1,3 +1,7 @@
+## [ui-v0.5.998] - 2026-12-23
+
+- Added: `Sources` takes an optional `label`, the word on its built-in trigger (default stays the translated "Sources"), for a list that is not web sources.
+
 ## [ui-v0.5.997] - 2026-12-23
 
 - Added: `NoteEditor` Element (`src/elements/note-editor.tsx`), a controlled plain-markdown note editor: title field, markdown source box with a Write/Preview toggle (preview uses the kit `MarkdownText`), a save indicator (saved, saving, unsaved, error with a plain message), Save button and Cmd/Ctrl+S, `readOnly` and `disabled` modes, a `conflict` banner with Reload and Keep mine callbacks, and `[[Title]]` rendered as a link that calls `onOpenLink(title)`. Strings are overridable through `labels`.

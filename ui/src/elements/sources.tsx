@@ -51,6 +51,9 @@ export interface SourcesProps {
    * `open`/`onOpenChange` state. Default false: unchanged for every
    * existing caller, which gets the trigger bundled as before. */
   hideTrigger?: boolean;
+  /** The built-in trigger's word. Default is the translated "Sources"; a caller whose list is not web sources
+   * (the memories a reply used, say) passes its own already-translated word. */
+  label?: string;
 }
 
 /** Both layouts below use it identically - a single favicon-style
@@ -72,6 +75,7 @@ export function Sources({
   className,
   layout = "grid",
   hideTrigger = false,
+  label,
 }: SourcesProps) {
   return (
     <Collapsible
@@ -87,7 +91,7 @@ export function Sources({
             "group/trigger text-muted-foreground hover:text-foreground/90 inline-flex w-fit items-center gap-1.5 rounded-full px-3.5 py-2 text-xs outline-none",
           )}
         >
-          <span>{i18n._({ id: "ui.Sources", message: "Sources" })}</span>
+          <span>{label ?? i18n._({ id: "ui.Sources", message: "Sources" })}</span>
           <span className={cn(mono, "text-muted-foreground tabular-nums")}>
             {sources.length}
           </span>
