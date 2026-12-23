@@ -308,7 +308,7 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
         items={selectItems}
         disabled={disabled || unavailable}
       >
-        <SelectTrigger size="row" aria-label={def.label}>
+        <SelectTrigger size="row" className="max-w-full min-w-0 *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:truncate" aria-label={def.label}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

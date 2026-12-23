@@ -51,3 +51,20 @@ describe("Textarea showCount", () => {
     expect(view.container.querySelector("[data-slot=textarea-count]")?.textContent).toBe("3/1500");
   });
 });
+
+describe("Thread column gutter with the conversation map", () => {
+  const column = (view: ReturnType<typeof render>) =>
+    view.container.querySelector<HTMLElement>("[data-slot=aui_thread-viewport] > div")!;
+
+  test("without ThreadViewportExtra the column keeps px-4", () => {
+    const view = render(<Harness />);
+    expect(column(view).className).toContain("px-4");
+    expect(column(view).className).not.toContain("px-11");
+  });
+
+  test("with ThreadViewportExtra the column uses px-11 so the tick rail clears Send", () => {
+    const view = render(<Harness components={{ ThreadViewportExtra: () => <div data-testid="rail" /> }} />);
+    expect(column(view).className).toContain("px-11");
+    expect(column(view).className).not.toContain("px-4");
+  });
+});

@@ -115,14 +115,14 @@
 
 [data-slot="aui_composer-shell"][data-density="compact"] .aui-composer-action-wrapper > :first-child {
   grid-area: lead;
-  height: 48px;
+  min-height: 48px;
   align-items: center;
   gap: 2px;
 }
 
 [data-slot="aui_composer-shell"][data-density="compact"] .aui-composer-action-wrapper > :last-child {
   grid-area: trail;
-  height: 48px;
+  min-height: 48px;
   align-items: center;
   gap: 2px;
   min-width: 0;

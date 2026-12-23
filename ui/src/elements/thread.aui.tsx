@@ -608,7 +608,8 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
       >
         <div
           className={cn(
-            "mx-auto flex w-full max-w-(--thread-max-width) flex-1 flex-col px-4 pt-4",
+            "mx-auto flex w-full max-w-(--thread-max-width) flex-1 flex-col pt-4",
+            ThreadViewportExtra ? "px-11" : "px-4",
             isEmpty && emptyLayout !== "top" && "justify-center",
           )}
         >

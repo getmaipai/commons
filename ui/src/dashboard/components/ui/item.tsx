@@ -227,7 +227,7 @@ function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="item-actions"
-      className={cn("flex items-center gap-2", setting && "ml-auto shrink-0", className)}
+      className={cn("flex items-center gap-2", setting && "ml-auto min-w-0 max-w-full shrink", className)}
       {...props}
     />
   )

@@ -1,3 +1,7 @@
+## [ui-v0.5.1003] - 2026-12-23
+
+- Fixed: large-text layout. The compact composer's lead and trail wrappers use `min-height: 48px` (the "Ask" chip no longer overflows). A Thread with a `ThreadViewportExtra` gives its column `px-11` so the conversation-map ticks clear the Send button. `ItemActions` can shrink (`min-w-0 max-w-full shrink`), and a setting select trigger is capped at the row width with its value truncating, so a wide select stays inside a 375 px card. On a phone the dialog footer sticks to the bottom of the scrolling sheet (`bg-popover`), so Cancel stays fully visible.
+
 ## [ui-v0.5.1002] - 2026-12-23
 
 - Fixed: the Thread "Jump to latest" button is now a solid, bordered pill with the words "Jump to latest" beside the arrow, above the composer and inside a 375 px width. Clicking it scrolls the viewport element only (never an ancestor or the page), after layout in a frame, and checks again 100 ms later so content that grows during the scroll still ends at the bottom.
