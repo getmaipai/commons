@@ -2444,6 +2444,11 @@ msgid "ui.Code"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/activity-feed.tsx:88
+msgid "ui.Collapse"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:1212
 msgid "ui.Color"
 msgstr ""
@@ -3795,6 +3800,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackNetworkRoutes.tsx:63
 msgid "ui.Exit hint"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/activity-feed.tsx:88
+msgid "ui.Expand"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -5731,6 +5741,7 @@ msgstr ""
 #: src/elements/image-editor.tsx:307
 #: src/elements/media-stage.tsx:60
 #: src/elements/prompt-bar.tsx:371
+#: src/elements/right-pane.tsx:57
 #: src/elements/thread.aui.tsx:1802
 #: src/elements/video-player-actions.tsx:191
 #: src/elements/video-player.tsx:126
@@ -9415,6 +9426,7 @@ msgid "ui.Show less"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/activity-feed.tsx:89
 #: src/elements/creation-header.tsx:139
 #: src/elements/creation-header.tsx:178
 #: src/elements/thread-list.aui.tsx:193

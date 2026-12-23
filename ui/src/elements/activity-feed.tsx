@@ -85,8 +85,8 @@ export function ActivityFeed({ groups, aside, empty, label, density, collapseKin
                     );
                   })}
                 </ul>
-                {collapse && collapsed.length ? <button type="button" className="w-full py-2 text-left text-sm" aria-expanded={expanded.has(group.id)} onClick={() => setExpanded((value) => { const next = new Set(value); if (next.has(group.id)) next.delete(group.id); else next.add(group.id); return next; })}>{expanded.has(group.id) ? "Collapse" : "Expand"} {collapse.label(collapsed.length)}</button> : null}
-                {maxPerDay && visibleItems.length > maxPerDay && !expanded.has(`more-${group.id}`) ? <button type="button" className="w-full py-2 text-left text-sm" onClick={() => setExpanded((value) => new Set(value).add(`more-${group.id}`))}>Show more</button> : null}
+                {collapse && collapsed.length ? <button type="button" className="w-full py-2 text-left text-sm" aria-expanded={expanded.has(group.id)} onClick={() => setExpanded((value) => { const next = new Set(value); if (next.has(group.id)) next.delete(group.id); else next.add(group.id); return next; })}>{expanded.has(group.id) ? i18n._({ id: "ui.Collapse", message: "Collapse" }) : i18n._({ id: "ui.Expand", message: "Expand" })} {collapse.label(collapsed.length)}</button> : null}
+                {maxPerDay && visibleItems.length > maxPerDay && !expanded.has(`more-${group.id}`) ? <button type="button" className="w-full py-2 text-left text-sm" onClick={() => setExpanded((value) => new Set(value).add(`more-${group.id}`))}>{i18n._({ id: "ui.Show more", message: "Show more" })}</button> : null}
               </section>
             );})}
           </div>
