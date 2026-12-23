@@ -15,7 +15,7 @@ test("access.notes is a person allowance: adults on, teens and children off by d
   expect(keys.filter((k) => k.key === "access.notes")).toHaveLength(1);
 });
 
-test("spec version is bumped for the new key", () => {
+test("spec version is at or past the release that added the key", () => {
   const pkg = JSON.parse(readFileSync(join(import.meta.dir, "../../package.json"), "utf8"));
-  expect(pkg.version).toBe("0.1.596");
+  expect(Number(pkg.version.split(".")[2])).toBeGreaterThanOrEqual(596);
 });

@@ -1,3 +1,7 @@
+## [spec-v0.1.597] - 2026-12-22
+
+- `api-key.schema.json`: key scopes also list `perception` (the picture-recognition door, already issued by Home) and `notes` (HOME-08: a read-only notes key for one adult). Existing keys stay valid.
+
 ## [spec-v0.1.596] - 2026-12-22
 
 - HOME-08: new `access.notes` person allowance, on for adults and off for teens and children by default, so a person may use personal and household notes. Additive.

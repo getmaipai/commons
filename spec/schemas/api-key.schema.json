@@ -43,7 +43,9 @@
           "code",
           "settings",
           "diagnose",
-          "engine"
+          "engine",
+          "perception",
+          "notes"
         ]
       }
     },
