@@ -1,3 +1,7 @@
+## 0.61.1
+
+Speech heard before a look can start the turn. New `presence/overheard.py`: `OverheardRing(capacity_s=12.0)` keeps marks (`push(chunk_id, start_s, end_s, voiced, bearing_rad, media)`, `expire(now_s)`, `clear()`, `dropped()` for the audio a body can free), and `choose(look_started_s, face_bearing_rad, window_s=4.0, max_clip_s=10.0, bearing_tolerance_rad, quiet, speaker_matches_face)` returns `Overheard(chunk_ids, started_ms_ago, ended_ms_ago)` or `None`. Pure policy: the body keeps the audio. Additive.
+
 ## 0.61.0
 
 Every bot tells its hub how it is with one small record. New `link/pulse.py` (spec `RobotPulse`, spec-v0.1.598): a bot fills seams for power, posture, activity, place, link, health and motion conditions, and the module sends a full record on connect and on a change, a keepalive of `seq` and `ts` every 30 seconds (60 while the battery is low), and a last gasp before the bot goes down. A seam that cannot tell leaves its field out. New capability `pulse`.
