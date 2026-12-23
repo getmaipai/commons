@@ -25,6 +25,10 @@ KEEPALIVE_S = 30.0
 LOW_KEEPALIVE_S = 60.0
 """The hub calls a bot offline after this many keepalives in a row went missing."""
 MISSED_KEEPALIVES = 3
+"""After a send that failed, wait this long before the next try, so a hub that is away is not asked every two seconds."""
+RETRY_S = 30.0
+"""A hub that has no pulse route yet (an older Home) is asked again only this often."""
+NO_ROUTE_RETRY_S = 600.0
 LAST_GASPS = ("critical_battery", "shutting_down", "updating")
 POSTURES = ("upright", "tilted", "on_side", "held", "falling")
 ACTIVITIES = ("asleep", "awake", "talking", "moving")
@@ -32,6 +36,10 @@ SIGNALS = ("strong", "medium", "weak")
 PATHS = ("home", "away", "other")
 
 Seam = Callable[[], Any]
+
+
+class NoPulseRoute(Exception):
+    """The hub answered that it has no pulse route (404) or does not let this robot reach it (403): an older Home."""
 
 
 def _nothing() -> None:
@@ -224,6 +232,8 @@ def poster(
     def send(record: dict[str, Any]) -> bool:
         cookie, base_url = hub_credentials()
         response = http.put(f"{base_url.rstrip('/')}{PULSE_PATH}", json=record, headers={"Cookie": f"session={cookie}"}, timeout=timeout)
+        if response.status_code in (403, 404):
+            raise NoPulseRoute(f"the hub answered HTTP {response.status_code} for the pulse route")
         return 200 <= response.status_code < 300
 
     return send
@@ -233,32 +243,56 @@ class PulseSender:
     """Runs a Pulse on a thread: asks it for a record every ``poll_s`` and sends what it answers.
 
     A send that fails (the hub is away, the session is gone) makes the next record a full one, so the hub is never left with a
-    keepalive for a state it has not seen. ``last_gasp`` sends at once from the caller's thread, for a shutdown path.
+    keepalive for a state it has not seen, and the next try waits ``RETRY_S``. A hub with no pulse route (``send`` raises
+    ``NoPulseRoute``) is asked again after ``NO_ROUTE_RETRY_S``. ``last_gasp`` sends at once from the caller's thread, for a
+    shutdown path.
     """
 
-    def __init__(self, pulse: Pulse, send: Callable[[dict[str, Any]], bool], stop_event: threading.Event, *, poll_s: float = 2.0) -> None:
+    def __init__(
+        self,
+        pulse: Pulse,
+        send: Callable[[dict[str, Any]], bool],
+        stop_event: threading.Event,
+        *,
+        poll_s: float = 2.0,
+        monotonic: Callable[[], float] = time.monotonic,
+    ) -> None:
         self._pulse = pulse
         self._send = send
         self._stop_event = stop_event
         self._poll_s = poll_s
+        self._monotonic = monotonic
         self._lock = threading.Lock()
+        self._not_before = 0.0
+        self._said_no_route = False
 
     def tick(self) -> bool | None:
-        """One round: None when nothing was due, else whether the hub took the record."""
+        """One round: None when nothing was due or a failed send is still waiting to be retried, else whether the hub took the record."""
         with self._lock:
+            if self._monotonic() < self._not_before:
+                return None
             record = self._pulse.next()
             if record is None:
                 return None
             return self._deliver(record)
 
     def _deliver(self, record: dict[str, Any]) -> bool:
+        wait = RETRY_S
         try:
             ok = bool(self._send(record))
+        except NoPulseRoute:
+            if not self._said_no_route:
+                logger.info("the hub has no pulse route yet; trying again every ten minutes")
+                self._said_no_route = True
+            ok, wait = False, NO_ROUTE_RETRY_S
         except Exception:
             logger.warning("pulse could not be sent", exc_info=True)
             ok = False
-        if not ok:
+        if ok:
+            self._said_no_route = False
+        else:
             self._pulse.reconnected()
+            self._not_before = self._monotonic() + wait
         return ok
 
     def last_gasp(self, reason: str) -> bool:

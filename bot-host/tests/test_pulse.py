@@ -142,11 +142,13 @@ def test_sender_sends_what_is_due_and_a_failed_send_is_followed_by_a_full_pulse(
         sent.append(record)
         return answers[len(sent) - 1]
 
-    sender = p.PulseSender(pulse, send, threading.Event())
+    sender = p.PulseSender(pulse, send, threading.Event(), monotonic=clock)
     assert sender.tick() is True
     assert sender.tick() is None
     clock.t += p.KEEPALIVE_S
     assert sender.tick() is False  # the keepalive did not arrive
+    assert sender.tick() is None  # a failed send is not tried again at once
+    clock.t += p.RETRY_S
     assert sender.tick() is True
     assert set(sent[1]) == {"seq", "ts"} and "power" in sent[2] and sent[2]["version"] == "0.61.0"
     assert [r["seq"] for r in sent] == [0, 1, 2]
@@ -166,6 +168,29 @@ def test_sender_survives_a_send_that_raises_and_can_send_a_last_gasp():
     assert sender.tick() is False
     assert sender.last_gasp("shutting_down") is True
     assert calls[-1]["last_gasp"] == "shutting_down"
+
+
+def test_a_hub_without_the_pulse_route_is_asked_again_only_every_ten_minutes():
+    _, clock, pulse = make()
+    tries: list[dict] = []
+
+    class Response:
+        status_code = 404
+
+    class Session:
+        def put(self, url, json, headers, timeout):
+            tries.append(json)
+            return Response()
+
+    sender = p.PulseSender(pulse, p.poster(lambda: ("c", "https://hub.example.com"), session=Session()), threading.Event(), monotonic=clock)
+    assert sender.tick() is False
+    for _ in range(100):
+        clock.t += 5
+        assert sender.tick() is None
+    clock.t += p.NO_ROUTE_RETRY_S
+    assert sender.tick() is False
+    assert len(tries) == 2 and "version" in tries[1]
+    assert sender.last_gasp("shutting_down") is False and len(tries) == 3  # a last gasp never waits
 
 
 def test_poster_puts_the_record_on_the_pulse_route_with_the_session_cookie():

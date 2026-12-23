@@ -1,3 +1,7 @@
+## 0.61.3
+
+The shared pulse sender waits after a send that failed: 30 seconds when the hub is away, ten minutes when the hub has no pulse route yet (an older Home answers 404 or 403). Before, it tried again every two seconds. A last gasp never waits.
+
 ## 0.61.2
 
 The shared pulse is `maipai_bot_host.pulse` (it was `link/pulse.py` in 0.61.0 and 0.61.1, which no bot used yet), the name the design note gives it.
