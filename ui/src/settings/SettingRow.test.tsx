@@ -766,3 +766,21 @@ describe("SettingRow - note, lock and action (EASE-OF-USE-01 polish)", () => {
     expect(queryByRole("button")).toBeNull();
   });
 });
+
+describe("SettingRow - error prop", () => {
+  test("draws the error as an alert linked to the control and calls onEdit on typing", () => {
+    const onEdit = mock(() => {});
+    const view = render(<SettingRow setting={numberSetting(90)} onChange={() => Promise.resolve(true)} onReset={() => {}} error="Pick a number from 7 to 365." onEdit={onEdit} />);
+    const alert = view.getByRole("alert");
+    expect(alert.textContent).toBe("Pick a number from 7 to 365.");
+    const input = view.getByRole("spinbutton", { name: "Conversation history retention" }) as HTMLInputElement;
+    expect(input.getAttribute("aria-describedby")).toBe(alert.id);
+    fireEvent.change(input, { target: { value: "5" } });
+    expect(onEdit).toHaveBeenCalled();
+  });
+
+  test("no error prop draws no alert", () => {
+    const view = render(<SettingRow setting={numberSetting(90)} onChange={() => Promise.resolve(true)} onReset={() => {}} />);
+    expect(view.queryByRole("alert")).toBeNull();
+  });
+});

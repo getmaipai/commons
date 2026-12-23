@@ -1,3 +1,7 @@
+## [ui-v0.5.999] - 2026-12-23
+
+- Added: `SettingRow` takes optional `error` and `onEdit`; a rejected save now shows its plain-words message under that row (`role="alert"`, linked to the control by `aria-describedby`), the control reverts, and the message clears on the next edit or a successful save. `SettingsRenderer` tracks the error per key; the banner above the cards stays only for errors with no row (the option grid).
+
 ## [ui-v0.5.998] - 2026-12-23
 
 - Added: `Sources` takes an optional `label`, the word on its built-in trigger (default stays the translated "Sources"), for a list that is not web sources.

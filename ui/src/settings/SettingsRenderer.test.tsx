@@ -286,13 +286,31 @@ describe("SettingsRenderer - writes", () => {
     expect(slot().contains(view.getByRole("status"))).toBe(true);
   });
 
-  test("a rejected write shows the server's sentence in an alert above the cards", async () => {
+  test("a rejected write shows the server's sentence beside that row, linked to its control, and no banner", async () => {
     mockApi(DEFS, {}, 422);
     const view = renderWithQueryClient(<SettingsRenderer {...props} />);
-    await act(async () => {
-      fireEvent.click(await view.findByRole("switch", { name: "Send photos in chat" }));
-    });
-    expect((await view.findByRole("alert")).textContent).toContain("That value is not allowed.");
+    const control = await view.findByRole("switch", { name: "Send photos in chat" });
+    await act(async () => { fireEvent.click(control); });
+    const alert = await view.findByRole("alert");
+    expect(alert.textContent).toContain("That value is not allowed.");
+    expect(view.container.querySelector("[data-setting-key='chat.photo_uploads']")!.contains(alert)).toBe(true);
+    expect(control.getAttribute("aria-describedby")).toBe(alert.id);
+    expect(control.getAttribute("aria-checked")).toBe("false");
+    expect(view.getAllByRole("alert")).toHaveLength(1);
+  });
+
+  test("the row error leaves other rows alone and clears on the next edit or save", async () => {
+    mockApi(DEFS, {}, 422);
+    const view = renderWithQueryClient(<SettingsRenderer {...props} />);
+    const first = await view.findByRole("switch", { name: "Send photos in chat" });
+    await act(async () => { fireEvent.click(first); });
+    await view.findByRole("alert");
+    const other = view.container.querySelector("[data-setting-key='reference.images']")!;
+    expect(other.querySelector("[role=alert]")).toBeNull();
+    mockApi(DEFS);
+    await act(async () => { fireEvent.click(first); });
+    await waitFor(() => expect(view.queryByRole("alert")).toBeNull());
+    expect(first.hasAttribute("aria-describedby")).toBe(false);
   });
 
   test("beforeChange can refuse a write: nothing is sent", async () => {

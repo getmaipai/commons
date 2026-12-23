@@ -63,6 +63,10 @@ export interface SettingRowProps {
   action?: { label: string; onPress: () => void };
   /** Draw "Reset to default" under a changed value. Off by default (owner ruling SETTINGS-LOOK-01: ordinary rows carry no reset, as in ChatGPT's settings); a secret always keeps it, since that is how a stored secret is cleared. The Changed view passes true. */
   showReset?: boolean;
+  /** The plain-words reason this row's last save was rejected. Present: drawn under the row as `role="alert"` and linked to the control by `aria-describedby`. The host clears it by passing nothing. Additive: absent, nothing is drawn. */
+  error?: string;
+  /** Called when the person starts a new edit, so the host can clear `error`. */
+  onEdit?: () => void;
 }
 
 /** One settings row: the title and helper text on the left, the control for
@@ -70,7 +74,7 @@ export interface SettingRowProps {
  * from its default. Drawn as the kit's `Item size="setting"`; it goes
  * inside an `ItemGroup variant="card"` (see SettingsRenderer). A secret
  * never shows its value, only Set or Not set. */
-export function SettingRow({ setting, onChange, onReset, disabled: disabledProp, selfPersonId, people, optionsFrom, places, beforeChange, note: summary, lockedReason, action, showReset = false }: SettingRowProps) {
+export function SettingRow({ setting, onChange, onReset, disabled: disabledProp, selfPersonId, people, optionsFrom, places, beforeChange, note: summary, lockedReason, action, showReset = false, error, onEdit }: SettingRowProps) {
   const disabled = disabledProp || Boolean(lockedReason);
   const { def, resolved } = setting;
   const titleId = useId();
@@ -97,6 +101,7 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
   // per-key hook sees it and a refusal never reaches the server.
   async function write(value: unknown): Promise<boolean> {
     setNote(null);
+    onEdit?.();
     if (beforeChange) {
       const verdict = await beforeChange(def.key, value);
       if (verdict !== true) {
@@ -133,6 +138,19 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
   useEffect(() => {
     if (editing) editorRef.current?.focus();
   }, [editing]);
+
+  // The rejected-save line is linked to the row's control by aria-describedby.
+  const errorId = `${titleId}-error`;
+  useEffect(() => {
+    const control = document.getElementById(`setting-${def.key}`)?.querySelector<HTMLElement>("[data-slot=item-actions] input, [data-slot=item-actions] button, [data-slot=item-actions] [role=switch], [data-slot=item-actions] [role=combobox]");
+    if (!control || !error) return;
+    const before = control.getAttribute("aria-describedby");
+    control.setAttribute("aria-describedby", before ? `${before} ${errorId}` : errorId);
+    return () => {
+      if (before) control.setAttribute("aria-describedby", before);
+      else control.removeAttribute("aria-describedby");
+    };
+  }, [error, errorId, def.key]);
 
   // `draft` re-syncs only when the resolved value itself changes (a reset,
   // a reload, our own commit echoing back), never mid-keystroke.
@@ -314,7 +332,7 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
         max={range?.max}
         value={draft}
         disabled={disabled}
-        onChange={(e) => setDraft(e.target.value)}
+        onChange={(e) => { setDraft(e.target.value); onEdit?.(); }}
         onBlur={() => void commitDraft()}
         aria-label={def.label}
       /></HitField>
@@ -351,7 +369,7 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
           value={draft}
           disabled={disabled}
           ref={editorRef}
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={(e) => { setDraft(e.target.value); onEdit?.(); }}
           onKeyDown={(e) => {
             if (e.key === "Enter") void commitDraft().then((ok) => ok && setEditing(false));
             if (e.key === "Escape") {
@@ -431,6 +449,7 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
           </p>
         ) : null}
         {rowSummary ? <p data-slot="setting-summary" className="text-[13px] leading-4 text-settings-helper">{rowSummary}</p> : null}
+        {error ? <p id={errorId} role="alert" data-slot="setting-error" className="text-[13px] leading-4 text-destructive">{error}</p> : null}
         {lockedReason ? <p data-slot="setting-locked" className="text-[13px] leading-4 text-settings-helper">{lockedReason}</p> : null}
         {action ? (
           <Button type="button" variant="link" size="row" onClick={action.onPress} disabled={disabledProp} className="h-auto w-fit max-w-full justify-start whitespace-normal p-0 text-left text-[13px] leading-4 before:inset-[min(0px,calc((100%-49px)/2))]">

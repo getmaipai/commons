@@ -142,6 +142,18 @@ export function SettingsRenderer({
   });
 
   const [writeError, setWriteError] = useState<string | null>(null);
+  // The rejected-save message per key: drawn beside that row only (CHAT-12).
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const setFieldError = (key: string, message: string | null) =>
+    setFieldErrors((prev) => {
+      if (message === null) {
+        if (!(key in prev)) return prev;
+        const rest = { ...prev };
+        delete rest[key];
+        return rest;
+      }
+      return { ...prev, [key]: message };
+    });
   const [writeSaved, setWriteSaved] = useState(false);
   const [pendingKey, setPendingKey] = useState<string | null>(null);
   const [advancedOpen, setAdvancedOpen] = useState<Record<string, boolean>>({});
@@ -156,9 +168,10 @@ export function SettingsRenderer({
 
   // Returns whether the write actually landed so the row can revert a
   // rejected draft (resolved.value never changes on failure).
-  async function handleChange(key: string, value: unknown): Promise<boolean> {
+  async function handleChange(key: string, value: unknown, inline = false): Promise<boolean> {
     setPendingKey(key);
     setWriteError(null);
+    setFieldError(key, null);
     setWriteSaved(false);
     try {
       const updated = await request<ResolvedSetting>("/api/settings", {
@@ -169,7 +182,9 @@ export function SettingsRenderer({
       setWriteSaved(true);
       return true;
     } catch (e) {
-      setWriteError(e instanceof ApiError ? e.message : saveFailedMessage());
+      const message = e instanceof ApiError ? e.message : saveFailedMessage();
+      if (inline) setFieldError(key, message);
+      else setWriteError(message);
       return false;
     } finally {
       setPendingKey(null);
@@ -179,6 +194,7 @@ export function SettingsRenderer({
   async function handleReset(key: string) {
     setPendingKey(key);
     setWriteError(null);
+    setFieldError(key, null);
     setWriteSaved(false);
     try {
       const restored = await request<ResolvedSetting>("/api/settings/reset", {
@@ -188,7 +204,7 @@ export function SettingsRenderer({
       replaceValue(restored);
       setWriteSaved(true);
     } catch (e) {
-      setWriteError(e instanceof ApiError ? e.message : i18n._({ id: "ui.Could not reset that setting.", message: "Could not reset that setting." }));
+      setFieldError(key, e instanceof ApiError ? e.message : i18n._({ id: "ui.Could not reset that setting.", message: "Could not reset that setting." }));
     } finally {
       setPendingKey(null);
     }
@@ -214,7 +230,9 @@ export function SettingsRenderer({
       <SettingRow
         key={s.def.key}
         setting={s}
-        onChange={(v) => handleChange(s.def.key, v)}
+        onChange={(v) => handleChange(s.def.key, v, true)}
+        error={fieldErrors[s.def.key]}
+        onEdit={() => setFieldError(s.def.key, null)}
         onReset={() => handleReset(s.def.key)}
         disabled={pendingKey === s.def.key}
         selfPersonId={selfPersonId}
