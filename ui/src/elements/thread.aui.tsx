@@ -20,6 +20,8 @@ import {
 } from "./reasoning.aui";
 import { ComposerChips, ComposerFieldTools, ComposerModePill, ComposerModeZone, ComposerPresetsButton, ComposerSlots, qualityChipFor, usePlaceholderFade, type ComposerModeData, type ComposerQualityData, type ComposerTool } from "./composer-parts";
 import { ThinkingIndicator } from "./thinking-indicator";
+import { useScrollFollow } from "./use-scroll-follow";
+import { FOLLOW_WITHIN, LEAVE_BEYOND, RESUME_WITHIN, nextFollow } from "./scroll-follow";
 import { ToolFallback } from "./tool-fallback.aui";
 import {
   ToolGroupContent,
@@ -101,12 +103,11 @@ import { useMediaQuery } from "usehooks-ts";
 import { ComposerSlashCommands } from "./composer-slash-commands.aui";
 import type { Unstable_SlashCommand } from "@assistant-ui/react";
 
-export const THREAD_FOLLOW_THRESHOLD_PX = 80;
-export const THREAD_STOP_FOLLOWING_UP_PX = 48;
-export const THREAD_RESUME_FOLLOWING_PX = 12;
+export const THREAD_FOLLOW_THRESHOLD_PX = FOLLOW_WITHIN;
+export const THREAD_STOP_FOLLOWING_UP_PX = LEAVE_BEYOND;
+export const THREAD_RESUME_FOLLOWING_PX = RESUME_WITHIN;
 export function shouldFollowThread(distanceFromBottom: number, wasFollowing: boolean): boolean {
-  if (wasFollowing) return distanceFromBottom > THREAD_STOP_FOLLOWING_UP_PX;
-  return distanceFromBottom <= THREAD_RESUME_FOLLOWING_PX;
+  return nextFollow({ following: wasFollowing, showJump: !wasFollowing }, { type: "scroll", distance: distanceFromBottom }).following;
 }
 
 export type ThreadGroupPart = MessagePrimitive.GroupedParts.GroupPart;
@@ -553,20 +554,8 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
   const { footerSpace = "measured", ...viewportProps } = viewport;
   const [viewportElement, setViewportElement] = useState<HTMLElement | null>(null);
   const [footerElement, setFooterElement] = useState<HTMLElement | null>(null);
+  const follow = useScrollFollow(viewportElement);
   const [messageGroup, setMessageGroup] = useState<HTMLDivElement | null>(null);
-  const [followThread, setFollowThread] = useState(true);
-
-  useEffect(() => {
-    if (!viewportElement) return;
-    const onScroll = () => {
-      const distance = viewportElement.scrollHeight - viewportElement.clientHeight - viewportElement.scrollTop;
-      if (distance <= THREAD_FOLLOW_THRESHOLD_PX || followThread) {
-        setFollowThread(shouldFollowThread(distance, followThread));
-      }
-    };
-    viewportElement.addEventListener("scroll", onScroll, { passive: true });
-    return () => viewportElement.removeEventListener("scroll", onScroll);
-  }, [viewportElement, followThread]);
 
   useEffect(() => {
     if (!viewportElement || !footerElement || typeof ResizeObserver === "undefined") return;
@@ -614,7 +603,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
         ref={setViewportElement}
         turnAnchor={viewport.turnAnchor ?? "top"}
         data-slot="aui_thread-viewport"
-        autoScroll={followThread}
+        autoScroll={follow.following}
         className="relative flex flex-1 flex-col overflow-x-auto overflow-y-scroll scroll-smooth"
       >
         <div
@@ -653,7 +642,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
                 "sticky bottom-0 mt-auto rounded-t-(--composer-radius)",
             )}
           >
-            <ThreadScrollToBottom />
+            <ThreadScrollToBottom visible={follow.showJump} onJump={follow.jump} />
             <ThreadFollowupSuggestions disabledReason={engineDown} />
             {ComposerQueue && (
               <div data-slot="aui_composer-queue" className="empty:hidden">
@@ -1107,11 +1096,14 @@ const SpokenActionBar: FC = () => {
   );
 };
 
-const ThreadScrollToBottom: FC = () => {
+const ThreadScrollToBottom: FC<{ visible: boolean; onJump: () => void }> = ({ visible, onJump }) => {
   return (
     <ThreadPrimitive.ScrollToBottom asChild>
       <TooltipIconButton
-        tooltip={i18n._({ id: "ui.Scroll to bottom", message: "Scroll to bottom" })}
+        tooltip={i18n._({ id: "ui.Jump to latest", message: "Jump to latest" })}
+        data-slot="aui_jump-to-latest"
+        hidden={!visible}
+        onClick={onJump}
         variant="outline"
         className="aui-thread-scroll-to-bottom dark:border-border dark:bg-background dark:hover:bg-accent absolute z-10 self-center rounded-full p-4 disabled:invisible"
         style={{ top: `calc(-3rem - var(--thread-scroll-to-bottom-offset, 0px))` }}

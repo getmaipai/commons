@@ -1,3 +1,7 @@
+## [ui-v0.5.1001] - 2026-12-23
+
+- Added: Thread follow rules (CHAT-10). While a reply streams the view follows the end only when the person is within 80 px of it; scrolling up more than 48 px stops following and shows the "Jump to latest" button; scrolling back within 12 px resumes and hides it. Sending, pressing the button and opening a thread always go to the bottom. Prepending older messages keeps the scroll anchor. The decision is the pure `nextFollow` in `scroll-follow.ts`.
+
 ## [ui-v0.5.1000] - 2026-12-23
 
 - Changed: a fenced code block over 20 lines or 1200 characters folds to its first 12 lines behind a keyboard-operable "Show all N lines" / "Show less" control (`aria-expanded`). The fold is a clip, so the block is highlighted whole, Copy still copies the full code, and nothing folds while streaming. `SyntaxHighlighter` takes `fold` (off by default; markdown code blocks turn it on). Folded state is per block and not kept.
