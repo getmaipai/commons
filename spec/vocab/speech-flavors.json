@@ -1,0 +1,14 @@
+{
+  "$comment": "COMP-19: the closed list of speech flavors a companion record may hold in persona field speech_flavor (schemas/manifest.schema.json). One plain example word each for the maker's picker. The values are the only thing stored; no free text. 'plain' is the default when the field is absent.",
+  "default": "plain",
+  "flavors": {
+    "plain": { "example": "Sure." },
+    "warm": { "example": "Glad to." },
+    "playful": { "example": "Ooh, fun." },
+    "dry": { "example": "Noted." },
+    "gentle": { "example": "Take your time." },
+    "upbeat": { "example": "Great!" },
+    "calm": { "example": "All good." },
+    "formal": { "example": "Certainly." }
+  }
+}

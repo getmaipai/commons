@@ -1295,6 +1295,11 @@
             "frequent"
           ]
         },
+        "speech_flavor": {
+          "type": "string",
+          "description": "COMP-19: how this companion's written replies sound, one word from a closed list (vocab/speech-flavors.json). Optional: absent means plain. Never free text; the chat voice block maps each value to one fixed short phrase.",
+          "enum": ["plain", "warm", "playful", "dry", "gentle", "upbeat", "calm", "formal"]
+        },
         "speech_style": {
           "type": "object",
           "additionalProperties": false,

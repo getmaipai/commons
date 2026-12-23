@@ -1,3 +1,7 @@
+## [spec-v0.1.601] - 2026-12-23
+
+- COMP-19: new optional companion field `speech_flavor`, one word from a closed list of eight (`plain`, `warm`, `playful`, `dry`, `gentle`, `upbeat`, `calm`, `formal`; `vocab/speech-flavors.json`), so two companions with the same dials can sound different in written chat. Never free text. Additive.
+
 ## [spec-v0.1.600] - 2026-12-23
 
 - Care mood: a conversation counts as care. New device setting `robot.mood.care_from_talk` (on by default) and a `last_care` field (`pet`, `talk`, `none`) in `RobotState.mood`, so the companion can say which care was counted last. Additive.

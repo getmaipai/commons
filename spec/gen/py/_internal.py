@@ -1200,6 +1200,13 @@ class Persona(BaseModel):
     complexity: Literal['simple', 'standard', 'advanced']
     engagement: Literal['brief', 'balanced', 'curious']
     filler_density: Literal['none', 'light', 'frequent']
+    speech_flavor: (
+        Literal['plain', 'warm', 'playful', 'dry', 'gentle', 'upbeat', 'calm', 'formal']
+        | None
+    ) = Field(
+        None,
+        description="COMP-19: how this companion's written replies sound, one word from a closed list (vocab/speech-flavors.json). Optional: absent means plain. Never free text; the chat voice block maps each value to one fixed short phrase.",
+    )
     speech_style: SpeechStyle | None = Field(
         None,
         description='SPEECH-STYLE-01 (home docs/design/companion-speech-style-2026-10-25.md): how often this companion adds spoken-only sounds (fillers, interjections, nonverbal tags) and which ones. Optional: a companion with no style speaks exactly as written. It never changes filler_density, which is the written register. The household setting voice.hesitations stays the master cap, and a child or teen listener never hears any of it.',

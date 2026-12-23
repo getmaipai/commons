@@ -84,6 +84,22 @@ export const Synth = z
         complexity: z.enum(["simple", "standard", "advanced"]),
         engagement: z.enum(["brief", "balanced", "curious"]),
         filler_density: z.enum(["none", "light", "frequent"]),
+        /**COMP-19: how this companion's written replies sound, one word from a closed list (vocab/speech-flavors.json). Optional: absent means plain. Never free text; the chat voice block maps each value to one fixed short phrase.*/
+        speech_flavor: z
+          .enum([
+            "plain",
+            "warm",
+            "playful",
+            "dry",
+            "gentle",
+            "upbeat",
+            "calm",
+            "formal",
+          ])
+          .describe(
+            "COMP-19: how this companion's written replies sound, one word from a closed list (vocab/speech-flavors.json). Optional: absent means plain. Never free text; the chat voice block maps each value to one fixed short phrase.",
+          )
+          .optional(),
         /**SPEECH-STYLE-01 (home docs/design/companion-speech-style-2026-10-25.md): how often this companion adds spoken-only sounds (fillers, interjections, nonverbal tags) and which ones. Optional: a companion with no style speaks exactly as written. It never changes filler_density, which is the written register. The household setting voice.hesitations stays the master cap, and a child or teen listener never hears any of it.*/
         speech_style: z
           .object({
