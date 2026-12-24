@@ -1,3 +1,7 @@
+## [spec-v0.1.604] - 2026-12-24
+
+- `announce` `precursor` values corrected to Home's own kinds: `none`, `breath`, `word`, `name`, `pre_sequence` (0.1.603 listed other names; nothing sent them yet). Additive.
+
 ## [spec-v0.1.603] - 2026-12-24
 
 - `device-command` `announce`: optional payload `precursor` (`none`, `chime`, `glance`, `name`, `question`), `wake` (`none`, `soft`, `now`) and `look_at` (`person`, `speaker`, `none`). The description now fixes the rule that a body never speaks asleep (it wakes first, confirms it is awake, then speaks) and the acknowledgement: the ack frame carries `result` (`said` or `refused:<reason>`; reasons `wake_failed`, `quiet_hours`, `busy`, `muted`, `disabled`, `empty`), `heard_by_someone` where the body can tell, and `self_voice` / `replay_suspect` when the microphone caught the body's own voice. Only `said` is delivered; Home never confirms an item from a self-voice signal. Additive; older bodies omit the fields.

@@ -429,11 +429,11 @@ export const DeviceCommand = z
             .object({
               text: z.string().min(1).max(400),
               urgent: z.boolean().optional(),
-              /**The lead-in the body plays before the words (a chime, a glance toward the person, saying the name, an opening question). Absent or none: no lead-in.*/
+              /**The lead-in before the words (a breath, a short word, the name, a pre-sequence such as a question).  Absent or none: no lead-in.*/
               precursor: z
-                .enum(["none", "chime", "glance", "name", "question"])
+                .enum(["none", "breath", "word", "name", "pre_sequence"])
                 .describe(
-                  "The lead-in the body plays before the words (a chime, a glance toward the person, saying the name, an opening question). Absent or none: no lead-in.",
+                  "The lead-in before the words (a breath, a short word, the name, a pre-sequence such as a question).  Absent or none: no lead-in.",
                 )
                 .optional(),
               /**How hard to wake the body first. A sleeping body ALWAYS wakes before it speaks, whatever this says; it only sets how fast and how gentle the wake is (soft, now). Absent: soft.*/

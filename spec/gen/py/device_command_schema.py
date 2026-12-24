@@ -603,9 +603,9 @@ class Payload23(BaseModel):
     )
     text: constr(min_length=1, max_length=400)
     urgent: bool | None = None
-    precursor: Literal['none', 'chime', 'glance', 'name', 'question'] | None = Field(
+    precursor: Literal['none', 'breath', 'word', 'name', 'pre_sequence'] | None = Field(
         None,
-        description='The lead-in the body plays before the words (a chime, a glance toward the person, saying the name, an opening question). Absent or none: no lead-in.',
+        description='The lead-in before the words (a breath, a short word, the name, a pre-sequence such as a question).  Absent or none: no lead-in.',
     )
     wake: Literal['none', 'soft', 'now'] | None = Field(
         None,

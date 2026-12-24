@@ -208,7 +208,7 @@
     "payload": {
       "text": "Dinner is ready.",
       "urgent": false,
-      "precursor": "chime",
+      "precursor": "breath",
       "wake": "soft",
       "look_at": "person"
     },

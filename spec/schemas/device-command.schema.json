@@ -1262,8 +1262,8 @@
             },
             "precursor": {
               "type": "string",
-              "enum": ["none", "chime", "glance", "name", "question"],
-              "description": "The lead-in the body plays before the words (a chime, a glance toward the person, saying the name, an opening question). Absent or none: no lead-in."
+              "enum": ["none", "breath", "word", "name", "pre_sequence"],
+              "description": "The lead-in before the words (a breath, a short word, the name, a pre-sequence such as a question).  Absent or none: no lead-in."
             },
             "wake": {
               "type": "string",
