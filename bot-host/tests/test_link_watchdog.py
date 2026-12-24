@@ -96,7 +96,6 @@ def test_brain_down_alone_never_triggers_wifi_actions():
 
 
 def test_brain_address_is_read_again_after_repoint(monkeypatch):
-    w = World()
     monkeypatch.setenv("BRAIN_ADDRESS", "192.0.2.9")
     seen = []
     dog = link_watchdog.LinkWatchdog(

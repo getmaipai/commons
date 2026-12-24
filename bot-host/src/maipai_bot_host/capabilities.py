@@ -22,7 +22,7 @@ KNOWN: dict[str, str] = {
     "egress_guard": "The bot proves and enforces that nothing leaves the home network except what the owner allowed.",
     "hand_gestures": "The bot answers a wave and holds still for an open palm (presence/hand_feed.py; Home reads the hand points).",
     "health_panel": "The bot reports its health on the shared health panel.",
-    "link_watchdog": "The bot watches its gateway and brain computer and recovers its network itself (link/watchdog.py; the recovery commands are the bot's).",
+    "link_watchdog": "The bot watches its gateway and brain computer and recovers its own network (link/watchdog.py).",
     "motion": "The bot can move its body (head, arms, wheels) on a cue.",
     "own_brain": "The bot can run its own small model without the Home hub.",
     "persistent_journal": "The bot keeps a crash-safe journal of what it did, readable after a restart.",
