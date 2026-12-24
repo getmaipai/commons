@@ -603,11 +603,23 @@ class Payload23(BaseModel):
     )
     text: constr(min_length=1, max_length=400)
     urgent: bool | None = None
+    precursor: Literal['none', 'chime', 'glance', 'name', 'question'] | None = Field(
+        None,
+        description='The lead-in the body plays before the words (a chime, a glance toward the person, saying the name, an opening question). Absent or none: no lead-in.',
+    )
+    wake: Literal['none', 'soft', 'now'] | None = Field(
+        None,
+        description='How hard to wake the body first. A sleeping body ALWAYS wakes before it speaks, whatever this says; it only sets how fast and how gentle the wake is (soft, now). Absent: soft.',
+    )
+    look_at: Literal['person', 'speaker', 'none'] | None = Field(
+        None,
+        description='Where the head turns once awake, before the words. Absent: person when one is seen, else none.',
+    )
 
 
 class DeviceCommand26(BaseModel):
     """
-    The robot shows a card and says the text aloud. The robot refuses (and says why in its answer) when announcements are off, it is muted, in quiet hours or at night, or the text is empty.
+    The robot shows a card and says the text aloud. A body never speaks asleep: a sleeping body wakes first (wake pose, head up, eyes open), confirms it is awake, then speaks; the wake and the speech are gated in one place in the body. The robot answers in the ack frame with `result`: `said`, or `refused:<reason>` where reason is `wake_failed`, `quiet_hours`, `busy`, `muted`, `disabled` or `empty`; and `heard_by_someone` (boolean) where the body can tell. Only `said` means delivered. The ack may also carry `self_voice` or `replay_suspect` (boolean) when the body judges that what its microphone caught was its own voice; Home never counts such a signal as a person confirming or addressing the item.
     """
 
     model_config = ConfigDict(

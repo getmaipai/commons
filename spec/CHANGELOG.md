@@ -1,3 +1,7 @@
+## [spec-v0.1.603] - 2026-12-24
+
+- `device-command` `announce`: optional payload `precursor` (`none`, `chime`, `glance`, `name`, `question`), `wake` (`none`, `soft`, `now`) and `look_at` (`person`, `speaker`, `none`). The description now fixes the rule that a body never speaks asleep (it wakes first, confirms it is awake, then speaks) and the acknowledgement: the ack frame carries `result` (`said` or `refused:<reason>`; reasons `wake_failed`, `quiet_hours`, `busy`, `muted`, `disabled`, `empty`), `heard_by_someone` where the body can tell, and `self_voice` / `replay_suspect` when the microphone caught the body's own voice. Only `said` is delivered; Home never confirms an item from a self-voice signal. Additive; older bodies omit the fields.
+
 ## [spec-v0.1.602] - 2026-12-24
 
 - `stack-job`: optional `paused_for` (`chat`, `vision` or `voice`) and `paused_since` (ISO timestamp), sent while the Stack has frozen a job for another request. Absent otherwise; every other field stays strict. Additive.
