@@ -52,6 +52,7 @@ def test_capability_registry_has_the_agreed_names():
         "egress_guard",
         "hand_gestures",
         "health_panel",
+        "link_watchdog",
         "motion",
         "own_brain",
         "persistent_journal",

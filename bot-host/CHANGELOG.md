@@ -1,3 +1,7 @@
+## 0.67.0
+
+- `link/watchdog.py`: `LinkWatchdog`, the staged network recovery. It pings the gateway and the brain computer, logs each check, runs the bot's reconnect command when the gateway stays gone for `fail_s`, then its fallback command, with a cooldown and a dry run. The commands are the bot's seam (`reconnect_argv`, `fallback_argv`). New capability `link_watchdog`.
+
 ## 0.66.0
 
 - `speech/duplex.py`: the two-way voice client every bot shares. `DuplexClient` signs in, opens Home's `/api/voice/duplex` socket, says hello, streams the microphone and reports how much of a reply played; the body supplies a `DuplexHandler` (reply audio, flush, state, transcripts, commands, cues). `DuplexPlayer` tracks reply generations and the played position; `DuplexOff` means Home has duplex off (use the turn-by-turn path). New capability `duplex_voice`.

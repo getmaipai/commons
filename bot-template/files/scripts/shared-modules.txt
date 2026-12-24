@@ -104,6 +104,7 @@ link/status.py
 link/store.py
 link/supervisor.py
 link/timesync.py
+link/watchdog.py
 linux_health.py
 local_guard.py
 logging_setup.py
