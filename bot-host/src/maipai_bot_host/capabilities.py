@@ -28,6 +28,7 @@ KNOWN: dict[str, str] = {
     "pulse": "The bot sends the shared pulse record to its hub (pulse.py): full on a change, a keepalive otherwise.",
     "resource_guard": "The bot watches memory, CPU and temperature and sheds optional work before it fails.",
     "shared_look": "The bot glances where a person keeps looking (presence/shared_look_runner.py).",
+    "self_voice_guard": "The bot never takes its own voice, or a replay of it, for a person (speech/self_voice.py).",
     "speaker_id": "The bot can tell who is speaking from their voice.",
     "wake_word": "The bot listens for a wake word on its own microphone.",
     "wake_physical": "The bot wakes when touched or moved by hand.",

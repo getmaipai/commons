@@ -57,6 +57,7 @@ def test_capability_registry_has_the_agreed_names():
         "power",
         "pulse",
         "resource_guard",
+        "self_voice_guard",
         "shared_look",
         "speaker_id",
         "wake_word",

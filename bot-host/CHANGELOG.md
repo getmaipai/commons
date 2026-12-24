@@ -1,3 +1,7 @@
+## 0.65.0
+
+- `speech/self_voice.py`: `SelfVoiceGuard` tells the bot's own voice, or a replay of it, from a person. `played` takes each block sent to the speaker, `heard` each processed microphone block, and `heard` is True while the stretch matches. New capability `self_voice_guard`.
+
 ## 0.64.0
 
 - `speech/offline_rules.py`: canned clips for the moments the brain is down. `ClipRules.observe` answers once per tick with (clip id, eyes look) pairs; `load_pack(directory)` maps the manifest's clip ids to wav paths; `variants` and `pick_line` choose among extra recordings.
