@@ -62,10 +62,21 @@ def installed_sha(home_dir: Path) -> str:
         return ""
 
 
-def sync(get: Callable[[str], bytes], home_dir: Path, *, wanted: Callable[[str], bool] | None = None) -> str:
+def sync(
+    get: Callable[[str], bytes],
+    home_dir: Path,
+    *,
+    wanted: Callable[[str], bool] | None = None,
+    entries: Callable[[list[dict[str, Any]]], list[dict[str, Any]] | str] | None = None,
+    voice: Callable[[list[dict[str, Any]]], dict[str, Any]] | None = None,
+) -> str:
     """Fetch the set Home recorded and swap it in whole. Returns ``updated``, ``same``, ``none`` or ``failed: why``; never raises.
 
     ``wanted(clip_id)`` lets a bot take only the lines it can play; the default takes every line.
+    A bot that keeps its own clip ids and file names passes ``entries(clips)``: it gets Home's checked clip list and returns the
+    lines to install, each ``{"id": the bot's id, "file": the bot's file name, "clip": Home's clip}``, or a string that becomes the
+    result unchanged and installs nothing (for example ``incomplete: Home has not recorded x yet``). ``voice(clips)`` adds a
+    ``voice`` entry to the installed manifest.
     """
     home_dir = Path(home_dir)
     staging, old = home_dir.with_name(home_dir.name + ".new"), home_dir.with_name(home_dir.name + ".old")
@@ -90,22 +101,35 @@ def sync(get: Callable[[str], bytes], home_dir: Path, *, wanted: Callable[[str],
         expected = hashlib.sha256("".join(c["sha256"] for c in sorted(clips, key=lambda c: c["id"])).encode()).hexdigest()
         if bundle.get("bundle_sha256") != expected:
             return fail("Home's list of recorded lines does not match its checksum")
-        take = [c for c in clips if wanted is None or wanted(c["id"])]
+        if entries is not None:
+            planned = entries(clips)
+            if isinstance(planned, str):
+                return planned
+            take = list(planned)
+        else:
+            take = [{"id": c["id"], "file": c["file"], "clip": c} for c in clips if wanted is None or wanted(c["id"])]
         if not take:
             return "none"
-        if installed_sha(home_dir) == expected and all((home_dir / c["file"]).is_file() for c in take):
+        if installed_sha(home_dir) == expected and all((home_dir / t["file"]).is_file() for t in take):
             return "same"
         shutil.rmtree(staging, ignore_errors=True)
         staging.mkdir(parents=True)
-        for clip in take:
-            kept = home_dir / clip["file"]
+        for item in take:
+            clip = item["clip"]
+            kept = home_dir / item["file"]
             data = kept.read_bytes() if kept.is_file() and kept.stat().st_size == clip["bytes"] else b""
             if hashlib.sha256(data).hexdigest() != clip["sha256"]:
                 data = get(CLIP_PATH + clip["id"])  # only a line that changed is fetched again
             if len(data) != clip["bytes"] or hashlib.sha256(data).hexdigest() != clip["sha256"]:
-                return fail(f"{clip['id']} did not match its checksum")
-            (staging / clip["file"]).write_bytes(data)
-        manifest = {"clips": [{"id": c["id"], "text": str(c.get("text", "")), "file": c["file"], "sha256": c["sha256"]} for c in take]}
+                return fail(f"{item['id']} did not match its checksum")
+            (staging / item["file"]).write_bytes(data)
+        manifest: dict[str, Any] = {
+            "clips": [
+                {"id": t["id"], "text": str(t["clip"].get("text", "")), "file": t["file"], "sha256": t["clip"]["sha256"]} for t in take
+            ]
+        }
+        if voice is not None:
+            manifest["voice"] = voice([t["clip"] for t in take])
         (staging / MANIFEST_FILE).write_text(json.dumps(manifest))
         (staging / SHA_FILE).write_text(expected)
         if home_dir.exists():

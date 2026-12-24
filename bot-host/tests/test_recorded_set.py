@@ -145,3 +145,50 @@ def test_the_fetcher_signs_in_as_the_robot_and_a_404_means_not_recorded():
     with pytest.raises(NotRecorded):
         fetch(CLIP_PATH + "missing")
     assert recorded_set.line_class("rung1-stopped-2") == "rung1-stopped" and recorded_set.line_class("tipped") == "tipped"
+
+
+# --- a bot that keeps its own clip ids: the entries and voice hooks -------------------------------------------------------------
+
+
+def _mapped(home: Home, tmp_path):
+    """A bot whose own ids use dots (``brain.lost``) and which also takes Home's ``move-`` clips."""
+
+    def entries(clips):
+        by_id = {c["id"]: c for c in clips}
+        out = [
+            {"id": "brain.lost", "file": "brain_lost.wav", "clip": by_id["brain-lost"]},
+        ]
+        out += [{"id": c["id"], "file": c["file"], "clip": c} for c in clips if c["id"].startswith("move-")]
+        return out
+
+    return entries, tmp_path / "home-clips"
+
+
+def test_entries_hook_maps_ids_files_and_extra_clips(tmp_path):
+    home = Home({"brain-lost": wav(1), "move-wave": wav(2), "other": wav(3)})
+    entries, dest = _mapped(home, tmp_path)
+    voice = lambda clips: {"engine": "home", "name": clips[0]["voice_id"]}  # noqa: E731
+    assert sync(home.get, dest, entries=entries, voice=voice) == "updated"
+    assert sorted(p.name for p in dest.glob("*.wav")) == ["brain_lost.wav", "move-wave.wav"]
+    manifest = json.loads((dest / "manifest.json").read_text())
+    assert [c["id"] for c in manifest["clips"]] == ["brain.lost", "move-wave"]
+    assert manifest["voice"] == {"engine": "home", "name": "v"}
+    assert "other" not in (dest / "manifest.json").read_text()
+
+
+def test_entries_hook_can_refuse_the_set_with_a_message(tmp_path):
+    home = Home({"brain-lost": wav(1)})
+    assert (
+        sync(home.get, tmp_path / "d", entries=lambda clips: "incomplete: Home has not recorded x yet")
+        == "incomplete: Home has not recorded x yet"
+    )
+    assert not (tmp_path / "d").exists() and not (tmp_path / "d.new").exists()
+
+
+def test_mapped_set_is_same_the_second_time_and_reuses_unchanged_files(tmp_path):
+    home = Home({"brain-lost": wav(1), "move-wave": wav(2)})
+    entries, dest = _mapped(home, tmp_path)
+    assert sync(home.get, dest, entries=entries) == "updated"
+    home.asked.clear()
+    assert sync(home.get, dest, entries=entries) == "same"
+    assert [a for a in home.asked if a.startswith(CLIP_PATH)] == []

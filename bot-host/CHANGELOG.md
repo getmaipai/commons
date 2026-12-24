@@ -1,3 +1,7 @@
+## 0.68.0
+
+- `speech/recorded_set.sync` takes two optional hooks so a bot that keeps its own clip ids and file names can use it: `entries(clips)` returns the lines to install as `{id, file, clip}` (or a string that becomes the result and installs nothing, such as an "incomplete" message), and `voice(clips)` adds a `voice` entry to the installed manifest. Unchanged files are reused for such a bot too. Without the hooks nothing changes.
+
 ## 0.67.0
 
 - `link/watchdog.py`: `LinkWatchdog`, the staged network recovery. It pings the gateway and the brain computer, logs each check, runs the bot's reconnect command when the gateway stays gone for `fail_s`, then its fallback command, with a cooldown and a dry run. The commands are the bot's seam (`reconnect_argv`, `fallback_argv`). New capability `link_watchdog`.
