@@ -117,10 +117,12 @@ part_labels.py
 power_panel.py
 presence/arbitration.py
 presence/attention.py
+presence/battery_lines.py
 presence/body_cues.py
 presence/carry_reaction.py
 presence/doa.py
 presence/entries.py
+presence/face_hold.py
 presence/funnel.py
 presence/gaze_attend.py
 presence/gaze_interest.py
@@ -146,6 +148,7 @@ presence/shared_look_runner.py
 presence/sleep_auto.py
 presence/smile_reflex.py
 presence/stare_wake.py
+presence/stare_wake_runner.py
 presence/thermal.py
 presence/touch.py
 pulse.py
@@ -201,6 +204,7 @@ speech/music.py
 speech/noise_gate.py
 speech/normalize.py
 speech/offline_clips.py
+speech/offline_rules.py
 speech/piper_voices.py
 speech/pitch.py
 speech/playback.py
@@ -215,6 +219,7 @@ speech/vocal_effort.py
 speech/voice_list.py
 speech/voice_server.py
 speech/voiceprint.py
+speech/volume_setting.py
 speech/wake.py
 spelling_aliases.py
 supervisor.py

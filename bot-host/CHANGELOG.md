@@ -1,3 +1,10 @@
+## 0.64.0
+
+- `speech/offline_rules.py`: canned clips for the moments the brain is down. `ClipRules.observe` answers once per tick with (clip id, eyes look) pairs; `load_pack(directory)` maps the manifest's clip ids to wav paths; `variants` and `pick_line` choose among extra recordings.
+- `presence/face_hold.py`: a face the robot has found keeps the head. `FaceHold` holds the last real face for `HOLD_LOST_S`, refuses turns over `HOLD_NEAR_DEG` while held, and clears on purpose.
+- `speech/volume_setting.py`: the owner's speaker volume. `clamp_level` snaps to steps of 5 from 20 to 100 (None for non-numbers), `store(path, level, key="AGENT_VOLUME")` writes the key into the settings file keeping every other line.
+- `presence/battery_lines.py`: what the robot says by itself when Home is away: a low battery. `Battery(warn_volts=..., urgent_volts=...)` holds the voltage before saying each level once, and plugging in clears it.
+
 ## 0.63.0
 
 - `presence.stare_wake_runner`: look to wake for a body whose face detector gives eyes and a nose. `look_of` turns a face into the gate's look, `StareSettings` remembers `robot.wake.stare` (off unless Home says on), and `StareWakeRunner` wakes the body once per held look.
