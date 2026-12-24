@@ -1,3 +1,7 @@
+## [spec-v0.1.605] - 2026-12-24
+
+- `announce` description: the wake-first rule has one exception, a carried or fallen-asleep body, which speaks with no wake motion. Text only.
+
 ## [spec-v0.1.604] - 2026-12-24
 
 - `announce` `precursor` values corrected to Home's own kinds: `none`, `breath`, `word`, `name`, `pre_sequence` (0.1.603 listed other names; nothing sent them yet). Additive.
