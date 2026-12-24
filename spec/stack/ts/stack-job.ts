@@ -37,6 +37,8 @@ export const StackJob = z.object({
   tier: z.enum(["reduced", "standard", "boost", "max"]).nullable().optional(),
   window: z.string().nullable().optional(),
   tier_reason: z.string().nullable().optional(),
+  paused_for: z.enum(["chat", "vision", "voice"]).optional(),
+  paused_since: z.string().datetime({ offset: true }).optional(),
   profile: z.object({
     lowered: z.number().int().nonnegative().optional(),
     queued: z.number().int().nonnegative().optional(),

@@ -1,3 +1,7 @@
+## [spec-v0.1.602] - 2026-12-24
+
+- `stack-job`: optional `paused_for` (`chat`, `vision` or `voice`) and `paused_since` (ISO timestamp), sent while the Stack has frozen a job for another request. Absent otherwise; every other field stays strict. Additive.
+
 ## [spec-v0.1.601] - 2026-12-23
 
 - COMP-19: new optional companion field `speech_flavor`, one word from a closed list of eight (`plain`, `warm`, `playful`, `dry`, `gentle`, `upbeat`, `calm`, `formal`; `vocab/speech-flavors.json`), so two companions with the same dials can sound different in written chat. Never free text. Additive.

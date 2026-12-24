@@ -152,6 +152,16 @@
       "default": null,
       "description": "TIER-SPEC-01. A short code for why the job is not at the tier asked for (`tier_reduced`, `profile_lowered`, `max_window`, `quiet_wait`, `fair_share`), or null. A reason code, never a person's words."
     },
+    "paused_for": {
+      "type": "string",
+      "enum": ["chat", "vision", "voice"],
+      "description": "Present only while the Stack has frozen this job for another request: which one (`chat`, `vision` or `voice`). Absent when the job is not frozen."
+    },
+    "paused_since": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the freeze began, an ISO 8601 timestamp. Sent together with `paused_for`."
+    },
     "profile": {
       "type": [
         "object",
