@@ -1,3 +1,7 @@
+## 0.69.0
+
+- `expression/curves.py`: the move curves from the Reachy agent. `min_jerk`, `glide` and `glide_speed` (ramp, cruise, ramp), `glide_seconds(degrees, peak, accel)` (the shortest glide under the bot's limits) and `carried` and `carried_speed` (set off at a given speed). For any bot with the `motion` capability.
+
 ## 0.68.0
 
 - `speech/recorded_set.sync` takes two optional hooks so a bot that keeps its own clip ids and file names can use it: `entries(clips)` returns the lines to install as `{id, file, clip}` (or a string that becomes the result and installs nothing, such as an "incomplete" message), and `voice(clips)` adds a `voice` entry to the installed manifest. Unchanged files are reused for such a bot too. Without the hooks nothing changes.

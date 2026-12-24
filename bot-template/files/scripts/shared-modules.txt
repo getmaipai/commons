@@ -36,6 +36,7 @@ dashboard/telemetry.py
 dashboard_languages.py
 dashboard_shell.py
 drift_guard.py
+expression/curves.py
 expression/engine.py
 expression/gaze.py
 expression/hooks.py
