@@ -18,6 +18,7 @@ KNOWN: dict[str, str] = {
     "canned_clips": "The bot plays the shared canned clips (speech/offline_clips.py) when no voice engine is ready.",
     "care_mood": "The bot has a resting mood that follows how it is cared for, set by the shared mood rule.",
     "child_gate": "The bot applies the shared child and teen reply gate before it speaks.",
+    "duplex_voice": "The bot talks to Home over the two-way voice socket (speech/duplex.py).",
     "egress_guard": "The bot proves and enforces that nothing leaves the home network except what the owner allowed.",
     "hand_gestures": "The bot answers a wave and holds still for an open palm (presence/hand_feed.py; Home reads the hand points).",
     "health_panel": "The bot reports its health on the shared health panel.",

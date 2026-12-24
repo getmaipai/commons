@@ -1,3 +1,7 @@
+## 0.66.0
+
+- `speech/duplex.py`: the two-way voice client every bot shares. `DuplexClient` signs in, opens Home's `/api/voice/duplex` socket, says hello, streams the microphone and reports how much of a reply played; the body supplies a `DuplexHandler` (reply audio, flush, state, transcripts, commands, cues). `DuplexPlayer` tracks reply generations and the played position; `DuplexOff` means Home has duplex off (use the turn-by-turn path). New capability `duplex_voice`.
+
 ## 0.65.0
 
 - `speech/self_voice.py`: `SelfVoiceGuard` tells the bot's own voice, or a replay of it, from a person. `played` takes each block sent to the speaker, `heard` each processed microphone block, and `heard` is True while the stretch matches. New capability `self_voice_guard`.

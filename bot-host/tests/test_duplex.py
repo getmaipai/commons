@@ -1,0 +1,247 @@
+"""The shared duplex voice client against a stand-in Home: a real websocket server, no mock of the client."""
+
+import asyncio
+import json
+
+import numpy as np
+import pytest
+from websockets.asyncio.server import serve
+from websockets.datastructures import Headers
+from websockets.http11 import Response
+
+from maipai_bot_host.speech import duplex
+from maipai_bot_host.speech.duplex import DuplexClient, DuplexFault, DuplexHandler, DuplexOff, DuplexPlayer
+
+
+def block(value=1000):
+    return np.full(duplex.BLOCK_SAMPLES, value, "<i2").tobytes()
+
+
+class Recorder(DuplexHandler):
+    def __init__(self):
+        self.events = []
+        self.playing = False
+
+    def audio_start(self, generation):
+        self.events.append(("start", generation))
+
+    def audio(self, pcm):
+        self.events.append(("audio", len(pcm)))
+
+    def flush(self, fade_ms):
+        self.events.append(("flush", fade_ms))
+
+    def state(self, value):
+        self.events.append(("state", value))
+
+    def transcript(self, role, text):
+        self.events.append((role, text))
+
+    def command(self, payload):
+        self.events.append(("command", payload["name"]))
+
+    def cue(self, payload):
+        self.events.append(("cue", payload["cue"]))
+
+    def look(self):
+        self.events.append(("look",))
+
+    def other(self, kind, payload):
+        self.events.append(("other", kind))
+
+    def drained(self):
+        return not self.playing
+
+
+class StandInHome:
+    """What Home does on the duplex path: checks the cookie, reads hello, mic audio and played reports, then talks."""
+
+    def __init__(self, script=None, status=None, cookies=("good",)):
+        self.script = script or []
+        self.status = status
+        self.cookies = cookies
+        self.seen = []
+        self.mic = 0
+        self.played = []
+        self.hello = None
+        self.attempts = 0
+
+    def gate(self, connection, request):
+        self.attempts += 1
+        if self.status:
+            return Response(self.status, "x", Headers(), b"")
+        cookie = request.headers.get("Cookie", "")
+        if cookie not in self.cookies:
+            return Response(401, "Unauthorized", Headers(), b"")
+        self.seen.append(request.headers.get("Origin"))
+        return None
+
+    async def handler(self, ws):
+        async def talk():
+            await asyncio.sleep(0.05)
+            for item in self.script:
+                await ws.send(item)
+                await asyncio.sleep(0.01)
+
+        task = asyncio.create_task(talk())
+        try:
+            async for message in ws:
+                if isinstance(message, bytes):
+                    self.mic += 1
+                    continue
+                data = json.loads(message)
+                if data["type"] == "hello":
+                    self.hello = data
+                elif data["type"] == "played":
+                    self.played.append(data)
+        finally:
+            task.cancel()
+
+
+async def start(home):
+    server = await serve(home.handler, "127.0.0.1", 0, process_request=home.gate)
+    port = server.sockets[0].getsockname()[1]
+    return server, f"http://127.0.0.1:{port}"
+
+
+def test_ws_url_follows_the_scheme_and_drops_the_path():
+    assert duplex.ws_url("http://192.0.2.20:8787/") == "ws://192.0.2.20:8787/api/voice/duplex"
+    assert duplex.ws_url("https://home.example.com/x") == "wss://home.example.com/api/voice/duplex"
+
+
+def test_pcm_blocks_keep_the_rest_for_the_next_call():
+    blocks, rest = duplex.pcm_blocks(b"\x01\x00" * (duplex.BLOCK_SAMPLES + 5))
+    assert len(blocks) == 1 and len(rest) == 10
+    more, rest = duplex.pcm_blocks(b"\x01\x00" * (duplex.BLOCK_SAMPLES - 5), rest)
+    assert len(more) == 1 and rest == b""
+
+
+def test_hold_keeps_the_newest_blocks():
+    async def go():
+        q = asyncio.Queue()
+        for i in range(5):
+            duplex.hold(q, bytes([i]), limit=3)
+        return [q.get_nowait() for _ in range(3)]
+
+    assert asyncio.run(go()) == [b"\x02", b"\x03", b"\x04"]
+
+
+def test_player_tracks_what_was_heard_and_flush_fades():
+    clock = [0.0]
+    p = DuplexPlayer(clock=lambda: clock[0])
+    p.start(3)
+    p.push(block(8000) * 5)
+    first = p.take()
+    p.wrote(first)
+    clock[0] = 0.01
+    assert p.generation == 3 and 0 < p.position_ms() < 20
+    p.flush(40)
+    assert p.pending.size <= 640 and p.pending[-1] < p.pending[0]
+    p.start(4)
+    assert p.pending.size == 0 and p.position_ms() == 0
+
+
+def test_a_conversation_end_to_end():
+    async def go():
+        script = [
+            json.dumps({"type": "state", "value": "listening"}),
+            json.dumps({"type": "transcript", "role": "user", "text": " what  time ", "final": True}),
+            json.dumps({"type": "transcript", "role": "user", "text": "partial", "final": False}),
+            json.dumps({"type": "audio", "generation": 7}),
+            block(),
+            json.dumps({"type": "cue", "cue": "notice", "bearing_rad": 0.2}),
+            json.dumps({"type": "command", "name": "volume", "level": 40}),
+            json.dumps({"type": "flush", "fade_ms": 90}),
+            json.dumps({"type": "brand_new", "x": 1}),
+            json.dumps({"type": "look"}),
+            json.dumps({"type": "command", "name": "sleep"}),
+        ]
+        home = StandInHome(script)
+        server, base = await start(home)
+        try:
+            client = DuplexClient(base, lambda: "good", endpoint="stackchan", device="unit-1")
+            mic = asyncio.Queue()
+            for _ in range(3):
+                duplex.hold(mic, block())
+            handler, player = Recorder(), DuplexPlayer()
+            reason = await asyncio.wait_for(client.run(mic, handler, player, hello={"woke": "wake_word"}), 5)
+            return reason, handler.events, home
+        finally:
+            server.close()
+
+    reason, events, home = asyncio.run(go())
+    assert reason == "sleep"
+    assert home.hello == {"type": "hello", "endpoint": "stackchan", "device": "unit-1", "woke": "wake_word"}
+    assert home.mic == 3 and home.seen[0].startswith("http://127.0.0.1")
+    assert events == [
+        ("state", "listening"),
+        ("user", "what time"),
+        ("start", 7),
+        ("audio", 640),
+        ("cue", "notice"),
+        ("command", "volume"),
+        ("flush", 90),
+        ("other", "brand_new"),
+        ("look",),
+    ]
+    assert home.played and home.played[0]["type"] == "played"
+
+
+def test_home_closing_the_socket_ends_the_run():
+    async def go():
+        home = StandInHome([])
+        server, base = await start(home)
+        try:
+            client = DuplexClient(base, lambda: "good", endpoint="x")
+            task = asyncio.create_task(client.run(asyncio.Queue(), Recorder(), DuplexPlayer()))
+            await asyncio.sleep(0.2)
+            server.close(close_connections=True)
+            return await asyncio.wait_for(task, 5)
+        finally:
+            server.close()
+
+    assert asyncio.run(go()) == "closed"
+
+
+def test_a_404_says_duplex_is_off():
+    async def go():
+        home = StandInHome(status=404)
+        server, base = await start(home)
+        try:
+            await DuplexClient(base, lambda: "good", endpoint="x").run(asyncio.Queue(), Recorder(), DuplexPlayer())
+        finally:
+            server.close()
+
+    with pytest.raises(DuplexOff, match="turn it on"):
+        asyncio.run(go())
+
+
+def test_an_expired_sign_in_is_redone_once():
+    async def go():
+        home = StandInHome([json.dumps({"type": "command", "name": "sleep"})], cookies=("fresh",))
+        server, base = await start(home)
+        cookies = iter(["stale", "fresh"])
+        try:
+            reason = await asyncio.wait_for(
+                DuplexClient(base, lambda: next(cookies), endpoint="x").run(asyncio.Queue(), Recorder(), DuplexPlayer()), 5
+            )
+            return reason, home.attempts
+        finally:
+            server.close()
+
+    assert asyncio.run(go()) == ("sleep", 2)
+
+
+def test_a_refusal_and_an_unreachable_home_are_faults_with_a_next_step():
+    async def refused():
+        home = StandInHome(cookies=())
+        server, base = await start(home)
+        try:
+            await DuplexClient(base, lambda: "bad", endpoint="x").run(asyncio.Queue(), Recorder(), DuplexPlayer())
+        finally:
+            server.close()
+
+    with pytest.raises(DuplexFault, match="pair this bot"):
+        asyncio.run(refused())
+    with pytest.raises(DuplexFault, match="check that Home is on"):
+        asyncio.run(DuplexClient("http://127.0.0.1:9", lambda: "x", endpoint="x").run(asyncio.Queue(), Recorder(), DuplexPlayer()))

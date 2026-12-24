@@ -1,0 +1,346 @@
+"""Two-way (full duplex) voice with Home: the bot-neutral client.
+
+A bot streams its microphone to Home's ``/api/voice/duplex`` socket and plays what Home sends back. Home owns speech
+recognition, the model, the voice and the talk-over rules; the bot only moves audio and says how much of a reply
+reached its speaker. Everything that depends on the body (how audio is captured and played, what a command does to the
+head or the face) stays in the bot and arrives here as a ``DuplexHandler``.
+
+Wire (Home side: ``backend/src/routes/voiceDuplex.ts``). Bot to Home: binary PCM s16le, 16 kHz, mono; JSON ``hello``,
+``played`` (ten times a second), ``direction``, ``evidence``, ``woke``, ``overheard``, ``trace``. Home to bot: binary PCM
+s16le 16 kHz mono; JSON ``audio`` (a reply generation starts), ``flush`` (cut the reply, fading over ``fade_ms``),
+``state``, ``transcript``, ``command``, ``cue``, ``look``. A message type this file does not know is passed to
+``DuplexHandler.other``, so an older bot keeps working with a newer Home.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import math
+import threading
+import time
+from collections.abc import Callable
+from typing import Any
+
+import numpy as np
+
+DUPLEX_PATH = "/api/voice/duplex"
+RATE = 16000
+BLOCK_MS = 20
+BLOCK_SAMPLES = RATE * BLOCK_MS // 1000
+REPORT_S = 0.1
+HELD_BLOCKS = 250  # microphone blocks kept while Home connects (5 s), so the first words are not lost
+PING_S = 10.0  # a half-open link (no answer to a ping for this long) closes the session within about 20 s
+PLAYOUT_DRAIN_S = 0.12  # after "sleep": let the last block leave the speaker
+
+
+class DuplexFault(Exception):
+    """The session cannot run. The text says what went wrong and what to do."""
+
+
+class DuplexOff(DuplexFault):
+    """Home answered 404: full duplex voice is off there, so the bot should use its turn-by-turn path."""
+
+
+def ws_url(base: str) -> str:
+    """The duplex socket behind Home's address: http becomes ws, https becomes wss."""
+    scheme, _, rest = base.rstrip("/").partition("://")
+    return {"http": "ws", "https": "wss"}.get(scheme.lower(), scheme.lower()) + "://" + rest.split("/", 1)[0] + DUPLEX_PATH
+
+
+def hold(queue: asyncio.Queue, block: bytes, limit: int = HELD_BLOCKS) -> None:
+    """Keep the newest ``limit`` microphone blocks while Home is slow to answer."""
+    if queue.qsize() >= limit:
+        queue.get_nowait()
+    queue.put_nowait(block)
+
+
+def pcm_blocks(data: bytes, leftover: bytes = b"") -> tuple[list[bytes], bytes]:
+    """Cut s16le audio into whole 20 ms blocks; the rest is returned to be joined to the next call."""
+    step = BLOCK_SAMPLES * 2
+    data = leftover + data
+    whole = len(data) // step * step
+    return [data[i : i + step] for i in range(0, whole, step)], data[whole:]
+
+
+class DuplexPlayer:
+    """Reply audio waiting for the speaker, and how much of the reply has been heard.
+
+    Blocks go to the sound device at most a short lead ahead of real time, so the played position is what was written
+    minus what is still ahead. A body with its own pacing (a unit that plays from its own queue) may use any object with
+    ``generation`` and ``position_ms()`` instead.
+    """
+
+    def __init__(self, clock: Callable[[], float] = time.monotonic, rate: int = RATE, block_samples: int = BLOCK_SAMPLES) -> None:
+        self.clock = clock
+        self.rate = rate
+        self.block_samples = block_samples
+        self.lock = threading.Lock()
+        self.generation = 0
+        self._reset()
+
+    def _reset(self) -> None:
+        self.pending = np.zeros(0, dtype="<i2")
+        self.written = 0
+        self.ends_at = 0.0
+        self.taken_from: int | None = None
+
+    def start(self, generation: int) -> None:
+        """A new reply begins: forget the previous one and its clock."""
+        with self.lock:
+            self.generation = generation
+            self._reset()
+
+    def push(self, payload: bytes) -> None:
+        with self.lock:
+            self.pending = np.concatenate([self.pending, np.frombuffer(payload[: len(payload) // 2 * 2], "<i2")])
+
+    def take(self) -> np.ndarray | None:
+        """The next block to play, or None when nothing waits."""
+        with self.lock:
+            if not self.pending.size:
+                return None
+            chunk, self.pending = self.pending[: self.block_samples], self.pending[self.block_samples :]
+            self.taken_from = self.generation
+            return chunk
+
+    def wrote(self, chunk: np.ndarray) -> None:
+        """Note that a block went to the sound device."""
+        with self.lock:
+            if self.taken_from != self.generation:
+                return  # a new reply started meanwhile: this block was the old one
+            self.ends_at = max(self.ends_at, self.clock()) + chunk.size / self.rate
+            self.written += chunk.size
+
+    def ahead_s(self) -> float:
+        with self.lock:
+            return max(0.0, self.ends_at - self.clock())
+
+    def position_ms(self) -> float:
+        with self.lock:
+            ahead = max(0.0, self.ends_at - self.clock())
+            return max(0.0, self.written / self.rate - ahead) * 1000
+
+    def flush(self, fade_ms: int = 120) -> None:
+        """Fade what waits to silence over ``fade_ms`` and drop the rest."""
+        with self.lock:
+            steps = max(1, fade_ms * self.rate // 1000)
+            tail = self.pending[:steps].astype("float32")
+            ramp = 1.0 - np.arange(tail.size, dtype="float32") / steps
+            self.pending = (tail * ramp).astype("<i2")
+
+    def drained(self) -> bool:
+        with self.lock:
+            return not self.pending.size and self.clock() >= self.ends_at
+
+
+class DuplexHandler:
+    """What the body does with what Home sends. Every method is optional; the defaults do nothing."""
+
+    def audio_start(self, generation: int) -> None:
+        """A new reply generation begins; audio that follows belongs to it."""
+
+    def audio(self, pcm: bytes) -> None:
+        """Reply audio: s16le, 16 kHz, mono."""
+
+    def flush(self, fade_ms: int) -> None:
+        """Home cut the reply (a person talked over it): fade out and drop what waits."""
+
+    def state(self, value: str) -> None:
+        """``listening``, ``thinking`` or ``speaking``."""
+
+    def transcript(self, role: str, text: str) -> None:
+        """A final line: ``role`` is ``user`` or ``assistant``."""
+
+    def command(self, payload: dict[str, Any]) -> None:
+        """A spoken command Home understood (volume, turn, look_direction, ...). Every number needs clamping here."""
+
+    def cue(self, payload: dict[str, Any]) -> None:
+        """A body cue (``notice``, ``offer``, ``relax``) with an optional ``bearing_rad``."""
+
+    def look(self) -> None:
+        """Home asks for a fresh picture to go with the question."""
+
+    def other(self, kind: str | None, payload: dict[str, Any]) -> None:
+        """A message type this client does not know."""
+
+    def drained(self) -> bool:
+        """True when nothing is left to play; checked before a ``sleep`` command ends the session."""
+        return True
+
+
+class DuplexClient:
+    """One conversation with Home over the duplex socket.
+
+    ``sign_in`` is called with no arguments in a worker thread and returns Home's session cookie; it is called again once when
+    Home answers 401 or 403. ``player`` is any object with ``generation`` and ``position_ms()``.
+    """
+
+    def __init__(
+        self,
+        base: str,
+        sign_in: Callable[[], str],
+        *,
+        endpoint: str,
+        device: str = "",
+        url: str = "",
+        ssl_context: Any = None,
+        ping_s: float = PING_S,
+    ) -> None:
+        self.base = base.rstrip("/")
+        self.url = url or (ws_url(self.base) if self.base else "")
+        self.endpoint = endpoint
+        self.device = device
+        self.sign_in = sign_in
+        self.ssl_context = ssl_context
+        self.ping_s = ping_s
+        self.cookie: str | None = None
+        self.socket: Any = None
+
+    async def connect(self) -> Any:
+        from websockets.asyncio.client import connect
+        from websockets.exceptions import InvalidStatus
+
+        if not self.base:
+            raise DuplexFault("Home's address is not set; pair this bot with Home, then try again")
+        loop = asyncio.get_running_loop()
+        for attempt in (1, 2):
+            if self.cookie is None:
+                try:
+                    self.cookie = await loop.run_in_executor(None, self.sign_in)
+                except DuplexFault:
+                    raise
+                except Exception as exc:
+                    raise DuplexFault(f"could not sign in to MaiPai Home ({exc}); pair this bot with Home again") from None
+            try:
+                extra = {"ssl": self.ssl_context} if self.ssl_context is not None and self.url.startswith("wss:") else {}
+                return await connect(
+                    self.url,
+                    additional_headers={"Cookie": self.cookie, "Origin": self.base},
+                    compression=None,
+                    open_timeout=6,
+                    ping_interval=self.ping_s,
+                    ping_timeout=self.ping_s,
+                    **extra,
+                )
+            except InvalidStatus as exc:
+                status = exc.response.status_code
+                if status in (401, 403) and attempt == 1:
+                    self.cookie = None  # the sign-in ran out: do it again once
+                    continue
+                if status == 404:
+                    raise DuplexOff("Home answered 404: full duplex voice is off there; turn it on in Home's voice settings") from None
+                raise DuplexFault(f"Home refused the voice connection ({status}); pair this bot with Home again") from None
+            except (TimeoutError, OSError) as exc:
+                raise DuplexFault(f"could not reach MaiPai Home at {self.base} ({exc}); check that Home is on") from None
+        raise DuplexFault("Home refused the voice connection; pair this bot with Home again")
+
+    async def send_json(self, payload: dict[str, Any]) -> None:
+        """One extra message to Home (``direction``, ``evidence``, ``woke``, ``overheard``, ``trace``); dropped when not connected."""
+        if self.socket is not None:
+            await self.socket.send(json.dumps(payload))
+
+    async def run(
+        self,
+        mic: asyncio.Queue,
+        handler: DuplexHandler,
+        player: Any,
+        *,
+        hello: dict[str, Any] | None = None,
+        on_open: Callable[[], None] | None = None,
+    ) -> str:
+        """Connect, say hello and stream until Home closes the socket, asks the bot to sleep, or the task is canceled.
+
+        ``mic`` is filled by the body with 20 ms s16le blocks (see ``hold``); blocks queued while Home connects are sent first.
+        Returns ``"sleep"`` when Home asked the bot to sleep and ``"closed"`` when Home closed the socket. Faults raise
+        ``DuplexFault``.
+        """
+        from websockets.exceptions import ConnectionClosed
+
+        socket = await self.connect()
+        self.socket = socket
+        tasks: list[asyncio.Task] = []
+        try:
+            await socket.send(json.dumps({"type": "hello", "endpoint": self.endpoint, "device": self.device, **(hello or {})}))
+            if on_open is not None:
+                on_open()
+            tasks = [
+                asyncio.create_task(self._send(mic, socket)),
+                asyncio.create_task(self._listen(socket, handler)),
+                asyncio.create_task(self._report(socket, player)),
+            ]
+            done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+            for task in done:
+                try:
+                    outcome = task.result()
+                except ConnectionClosed:
+                    return "closed"
+                if outcome == "sleep":
+                    return "sleep"
+            return "closed"
+        finally:
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            self.socket = None
+            try:
+                await asyncio.wait_for(socket.close(), 2)
+            except Exception:  # the socket is going away either way
+                pass
+
+    @staticmethod
+    async def _send(mic: asyncio.Queue, socket: Any) -> None:
+        while True:
+            await socket.send(await mic.get())
+
+    @staticmethod
+    async def _report(socket: Any, player: Any) -> None:
+        """Tell Home how far the reply got, ten times a second."""
+        while True:
+            await socket.send(json.dumps({"type": "played", "generation": player.generation, "ms": math.ceil(player.position_ms())}))
+            await asyncio.sleep(REPORT_S)
+
+    @staticmethod
+    async def _listen(socket: Any, handler: DuplexHandler) -> str:
+        async for message in socket:
+            if isinstance(message, (bytes, bytearray)):
+                handler.audio(bytes(message))
+                continue
+            try:
+                payload = json.loads(message)
+            except ValueError:
+                continue
+            if not isinstance(payload, dict):
+                continue
+            kind = payload.get("type")
+            if kind == "audio":
+                handler.audio_start(_int(payload.get("generation"), 0))
+            elif kind == "flush":
+                handler.flush(_int(payload.get("fade_ms"), 120))
+            elif kind == "command" and payload.get("name") == "sleep":
+                while not handler.drained():
+                    await asyncio.sleep(0.02)
+                await asyncio.sleep(PLAYOUT_DRAIN_S)
+                return "sleep"
+            elif kind == "command":
+                handler.command(payload)
+            elif kind == "cue":
+                handler.cue(payload)
+            elif kind == "look":
+                handler.look()
+            elif kind == "state":
+                handler.state(str(payload.get("value", "")))
+            elif kind == "transcript":
+                if payload.get("final", True):
+                    handler.transcript(
+                        "user" if payload.get("role") == "user" else "assistant", " ".join(str(payload.get("text", "")).split())
+                    )
+            else:
+                handler.other(kind if isinstance(kind, str) else None, payload)
+        return "closed"
+
+
+def _int(value: Any, default: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return default
+    return int(value)
