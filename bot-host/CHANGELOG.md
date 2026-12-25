@@ -1,3 +1,7 @@
+## 0.112.1
+
+- Behavior rows: nine split from mixed ones so a bot's hardware limit is its own row, each declared for both bots: `idle-antenna-sway`, `idle-head-micro-poses`, `battery-percent-rungs`, `power-panel-percent`, `unit-logs`, `unit-screen-capture`, `unit-camera-capture`, `touch-surface-gestures`, `timer-countdown-display`. A row is implemented only where a named test on the bot's main drives the runtime path. No code change.
+
 ## 0.112.0
 
 - Removed `presence.placement` and the `placement` capability (added in 0.111.0, never used on a robot). A bot does not guess floor or table from face heights: what it says about its surroundings comes from what it perceives (the scene pictures), or it is not said. Hubs ignore the `placement` query on a scene picture.

@@ -690,5 +690,41 @@
  "installed-page": [
   "implemented",
   ""
+ ],
+ "idle-antenna-sway": [
+  "implemented",
+  "agent/tests/test_antennas_steady.py::test_the_idle_sway_is_still_alive_after_it_has_eased_in"
+ ],
+ "idle-head-micro-poses": [
+  "implemented",
+  "agent/tests/test_idle_gaze_live.py::test_idle_and_awake_it_looks_to_one_side_and_comes_back runs the real body loop"
+ ],
+ "battery-percent-rungs": [
+  "not-possible",
+  "no battery gauge or charger API: only the motor supply voltage, which gives plugged in, on battery and low"
+ ],
+ "power-panel-percent": [
+  "not-possible",
+  "no battery gauge: the motor supply voltage gives a class, never a percentage"
+ ],
+ "unit-logs": [
+  "not-yet",
+  "logs are read over SSH with journalctl; no test drives a log read from the dashboard or a tool"
+ ],
+ "unit-screen-capture": [
+  "not-possible",
+  "no screen"
+ ],
+ "unit-camera-capture": [
+  "not-yet",
+  "no capture route or tool that saves one picture; the camera feeds the vision loop only"
+ ],
+ "touch-surface-gestures": [
+  "not-possible",
+  "no touch surface: the antennas are the only touch input"
+ ],
+ "timer-countdown-display": [
+  "not-possible",
+  "no screen"
  ]
 }

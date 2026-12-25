@@ -1382,5 +1382,77 @@
   "module": "dashboard_shell.py",
   "capability": "-",
   "seam": "-"
+ },
+ {
+  "id": "idle-antenna-sway",
+  "title": "Antennas sway while idle",
+  "group": "A",
+  "module": "expression/idle.py",
+  "capability": "motion",
+  "seam": "IdlePolicy"
+ },
+ {
+  "id": "idle-head-micro-poses",
+  "title": "Small head poses while idle",
+  "group": "A",
+  "module": "expression/idle.py",
+  "capability": "motion",
+  "seam": "IdlePolicy"
+ },
+ {
+  "id": "battery-percent-rungs",
+  "title": "Battery percentage drives the rungs: degrade, dock, sleep",
+  "group": "A",
+  "module": "presence/power.py",
+  "capability": "power",
+  "seam": "-"
+ },
+ {
+  "id": "power-panel-percent",
+  "title": "Dashboard shows the battery percentage",
+  "group": "A",
+  "module": "power_panel.py",
+  "capability": "power",
+  "seam": "-"
+ },
+ {
+  "id": "unit-logs",
+  "title": "Dev: read the robot's logs",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "unit-screen-capture",
+  "title": "Dev: capture the robot's screen",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "unit-camera-capture",
+  "title": "Dev: capture a picture from the robot's camera",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "touch-surface-gestures",
+  "title": "Touch-surface gestures: tap, pet, swipe on a screen or head",
+  "group": "E",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "timer-countdown-display",
+  "title": "A running timer counts down on the robot's screen",
+  "group": "E",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
  }
 ]

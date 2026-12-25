@@ -690,5 +690,41 @@
  "installed-page": [
   "implemented",
   ""
+ ],
+ "idle-antenna-sway": [
+  "not-possible",
+  "no antennas"
+ ],
+ "idle-head-micro-poses": [
+  "not-possible",
+  "off by owner request 2026-10-20 (stackchan docs/design/firmware-v1-cut.md line 38, patch 037): the head holds still when idle"
+ ],
+ "battery-percent-rungs": [
+  "not-yet",
+  "the shared PowerLadder is tested alone (host/tests/test_power_ladder.py) but the StackChan body does not import it"
+ ],
+ "power-panel-percent": [
+  "implemented",
+  "host/tests/test_stackchan_power_source.py::test_a_battery_read_becomes_the_shared_power_record"
+ ],
+ "unit-logs": [
+  "implemented",
+  "host/tests/test_dev_logs.py::test_route_returns_lines_and_needs_the_lab_switch_and_local_admin"
+ ],
+ "unit-screen-capture": [
+  "implemented",
+  "host/tests/test_screen_capture.py::test_lab_capture_route_is_gated_admin_only_and_paired"
+ ],
+ "unit-camera-capture": [
+  "not-yet",
+  "no lab route saves one camera picture; the camera streams frames to the vision bridge only"
+ ],
+ "touch-surface-gestures": [
+  "not-yet",
+  "touch rules are proven only as firmware C cores (test_e2e_extra.py, test_dance_touch_stop.py); no test drives the host path for a tap, pet or swipe"
+ ],
+ "timer-countdown-display": [
+  "not-yet",
+  "the countdown ring is firmware (patch F06); host/tests/test_stackchan_timers.py drives the host side with a fake unit, none draws the countdown"
  ]
 }
