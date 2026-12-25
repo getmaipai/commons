@@ -138,6 +138,44 @@ class MemoryRecord(BaseModel):
         None,
         description='NAT-07c: the memory judge\'s one withholding tag at extraction. True means this record must never be offered as an opening thread ("how did the interview go?"), even though it is not `sensitive`; the subject is one a person would rather raise themselves. It can only add withholding on top of the hub\'s deterministic floor, never lift it. Null or absent on records written before it existed, which read as not withheld by the judge. Distinct from `sensitive`, which withholds from shared surfaces and is the person\'s own.',
     )
+    discretion: bool | None = Field(
+        None,
+        description="Discretion design (docs/design/reachy-experience/discretion-design.md): true means a discretion item, held and never said aloud to anyone, the owner alone included; it appears only in the owner's signed-in log. Null or absent reads as not marked yet, which the gate treats as held when source_kind is witnessed, overheard, inferred or screen. A derived record (summary, task, reminder, inference) inherits the flag and the owner.",
+    )
+    discretion_topics: list[constr(min_length=1)] | None = Field(
+        None,
+        description='Topic ids from discretion/topics.json, or free text from the judge for a matter the list does not name.',
+    )
+    source_kind: (
+        Literal['told', 'witnessed', 'overheard', 'inferred', 'screen'] | None
+    ) = Field(
+        None,
+        description='How the hub knows the item. Anything not told is judged, and held while unjudged.',
+    )
+    discretion_owner: constr(pattern=r'^person-[a-z0-9]{6,}$') | None = Field(
+        None,
+        description='The one person who can read a discretion item, signed in: the teller, or the person witnessed. Nobody else reads it, an admin or a parent included.',
+    )
+    audience: Literal['household', 'anyone'] | None = Field(
+        None,
+        description='For an ordinary item, the widest circle that may hear it. household: every listener must be a confirmed household member. Distinct from child_disclosure, and the gate applies the strictest of the old and new fields.',
+    )
+    subjects: list[constr(min_length=1)] | None = Field(
+        None,
+        description='Person or entity ids the item is about, other than its owner.',
+    )
+    release_at: AwareDatetime | None = Field(
+        None,
+        description='When a surprise becomes an ordinary item. Null for everything else.',
+    )
+    fades_at: AwareDatetime | None = Field(
+        None,
+        description="30 days after last seen, for a witnessed, overheard or inferred discretion item; seeing it again moves it. Null for told items and for an owner's Keep.",
+    )
+    label_source: Literal['list', 'judge', 'person'] | None = Field(
+        None,
+        description="Who set the label. A person's mark outranks the judge, and the judge can only add discretion, never remove a list hit or a person's mark.",
+    )
     child_disclosure_set_by: constr(pattern=r'^person-[a-z0-9]{6,}$') | None = Field(
         None,
         description="Who last set child_disclosure, when it was an adult's explicit act rather than the write-time default. Null for a record still at its deterministic default.",
