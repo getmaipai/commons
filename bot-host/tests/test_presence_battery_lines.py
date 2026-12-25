@@ -41,3 +41,17 @@ def test_a_bad_reading_resets_the_hold():
     rule = bat()
     assert rule.update(0.0, None, True, True) is None
     assert rule.update(0.0, {"volts": "x", "state": "battery"}, True, True) is None
+
+
+def test_percent_line_says_how_low_and_what_to_do():
+    from maipai_bot_host.presence.battery_lines import percent_line
+
+    assert percent_line(None, None) == "My battery is low. Please plug in my USB power cable."
+    assert percent_line(12, False) == "My battery is at 12 percent and I am not charging. Please plug in my USB power cable."
+    assert percent_line(12, True) == "My battery is at 12 percent and it is charging."
+    assert percent_line(12, True, dance_floor=20) == (
+        "My battery is at 12 percent and it is charging. I will not dance until it is above 20 percent."
+    )
+    assert percent_line(12, False, dance_floor=20, cable="charger").endswith(
+        "Please plug in my charger. Until then I will not dance, and I will move gently."
+    )

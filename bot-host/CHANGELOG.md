@@ -1,3 +1,7 @@
+## 0.101.0
+
+- Capabilities `voice_volume_commands`, `voice_timers` and `earcons`, moved from the StackChan host so the definition lives once. `speech/volume_command.py`: spoken volume words ("louder", "volume to 60", "mute") into a `VolumeCommand`, and `VolumeControl` over two functions the bot supplies (`read_level`, `set_level`); the size of one step is the bot's `step=`. `initiative/voice_timers.py`: voice alarms and timers with no model (`parse_alarm_command`, `AlarmControl` over the bot's timer service: `set_timer`, `set_alarm`, `list_timers`, `cancel`). `speech/earcon_rules.py`: `EarconRules`, `refusal` (mute, sounds off, night, the urgent cue) and `ChimeGate` (allow list, least gap, daily cap). `presence/battery_lines.percent_line`: the low-battery line for a bot that reads percent, beside the volts rule.
+
 ## 0.100.1
 
 - Behavior row `reconnect-keeps-wake-mic`: a reconnect to Home never takes the microphone before Home has answered, and the wake

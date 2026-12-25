@@ -89,6 +89,7 @@ indicator/looks.py
 indicator/settings.py
 initiative/alarm.py
 initiative/offer.py
+initiative/voice_timers.py
 lan_advert.py
 link/address_walk.py
 link/announce.py
@@ -160,6 +161,7 @@ presence/motor_fault.py
 presence/motor_health.py
 presence/motor_types.py
 presence/mutual_gaze.py
+presence/notify_gesture.py
 presence/observations.py
 presence/overheard.py
 presence/overheard_wire.py
@@ -223,6 +225,7 @@ speech/delivery_mode.py
 speech/duplex.py
 speech/duplex_server.py
 speech/duplex_wire.py
+speech/earcon_rules.py
 speech/engines.py
 speech/fallback_lines.py
 speech/follow_up.py
@@ -255,6 +258,7 @@ speech/vocal_effort.py
 speech/voice_list.py
 speech/voice_server.py
 speech/voiceprint.py
+speech/volume_command.py
 speech/volume_setting.py
 speech/wake.py
 speech/wake_first.py

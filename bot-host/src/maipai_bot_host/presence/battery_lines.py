@@ -47,3 +47,17 @@ class Battery:
             self.told.add(LOW)
             return LOW
         return None
+
+
+def percent_line(percent, charging, *, dance_floor=None, cable="USB power cable"):
+    """What a bot that reads its charge in percent (not volts) says when the battery runs low, in plain words: how low, whether it
+    is charging and what to do. ``dance_floor`` is the percent a bot needs before it dances on battery (None: the bot says nothing
+    about dancing). Without a reading: the generic line. Used by a bot that has a fuel gauge; the volts rule above is for one
+    that has only the motor voltage."""
+    stop = "" if dance_floor is None else " Until then I will not dance, and I will move gently."
+    if percent is None:
+        return f"My battery is low. Please plug in my {cable}.{stop}"
+    if charging:
+        tail = "" if dance_floor is None else f" I will not dance until it is above {dance_floor} percent."
+        return f"My battery is at {percent} percent and it is charging.{tail}"
+    return f"My battery is at {percent} percent and I am not charging. Please plug in my {cable}.{stop}"
