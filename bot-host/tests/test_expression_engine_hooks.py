@@ -452,3 +452,58 @@ def test_the_held_look_is_requested_on_the_expression_layer(worker_engine):
 def test_the_ambient_render_reports_a_suppression(worker_engine):
     assert not worker_engine.engine.render_ambient("listen", SuppressionContext(muted=True)).rendered
     assert worker_engine.engine.render_ambient("settle", SuppressionContext()).rendered
+
+
+# ---- a body with no motion kit ---------------------------------------------------------------------------------------
+
+
+@pytest.fixture
+def kitless_engine(hook_table):
+    """A body that only draws on its own device and moves its head through its own driver: no motion kit, no worker."""
+    calls: list[tuple] = []
+    turn_states: list[tuple] = []
+    device = SimpleNamespace(name="device", holds=0)
+    device.hold = lambda: setattr(device, "holds", device.holds + 1)
+    client = SimpleNamespace(name="client", expression_device=device)
+
+    def renderer(primitive, target, profile, *, doa_angle_rad=0.0, real_time=False):
+        calls.append((primitive, target, profile.id))
+
+    seams.set_expression_hooks(
+        "face_only",
+        ExpressionHooks(
+            renderer_factory=lambda: renderer,
+            renders_on_device=True,
+            expression_device=lambda c: getattr(c, "expression_device", None),
+            render_turn_state=lambda state, target, *, mood=None, firmware_version=None: turn_states.append((state, mood)),
+        ),
+    )
+    engine = ExpressionEngine(client, _profile("face_only"))
+    return SimpleNamespace(engine=engine, device=device, calls=calls, turn_states=turn_states)
+
+
+def test_a_kitless_device_body_renders_ambient_and_turn_state_and_closes_cleanly(kitless_engine):
+    e = kitless_engine
+    assert e.engine._worker is None
+    assert e.engine.render_ambient("settle", SuppressionContext()).primitive == "settle"
+    assert [c[0] for c in e.calls] == ["settle"]
+    e.engine.render_turn_state("listening", mood="happy")
+    assert e.turn_states == [("listening", "happy")]
+    e.engine.close()
+
+
+def test_a_kitless_body_answers_the_worker_only_calls_with_neutral_values(kitless_engine):
+    engine = kitless_engine.engine
+    assert engine.dropped_cues == 0
+    assert engine.antenna_probe() is None
+    engine.set_speech_rms(0.2)
+    engine.set_gaze(HeadPose(yaw=0.1), 0.0)
+    engine.clear_gaze()
+    engine.set_idle(HeadPose(), None)
+    engine.clear_idle()
+    assert engine.sleep_breathe(10_000.0) is False
+
+
+def test_no_motion_kit_without_a_device_renderer_is_refused_with_what_to_do():
+    with pytest.raises(ValueError, match="renders_on_device=True.*MotionKit"):
+        ExpressionHooks()

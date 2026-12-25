@@ -90,13 +90,17 @@ class ExpressionEngine:
         self._profile = profile
         self._hooks = hooks_for(profile.id)
         self._motion = self._hooks.motion
-        self._worker = self._motion.worker_factory(
-            client,
-            profile,
-            threaded=threaded,
-            speech_rms_provider=speech_rms_provider,
-            initial_target=initial_target,
-            state_feed_factory=state_feed_factory,
+        self._worker = (
+            self._motion.worker_factory(
+                client,
+                profile,
+                threaded=threaded,
+                speech_rms_provider=speech_rms_provider,
+                initial_target=initial_target,
+                state_feed_factory=state_feed_factory,
+            )
+            if self._motion is not None
+            else None  # a body that only draws on its own device has no worker
         )
         factory = self._hooks.renderer_factory
         self._renderer = factory() if factory is not None else renderer_for(profile.id)
@@ -111,17 +115,19 @@ class ExpressionEngine:
 
     @property
     def dropped_cues(self) -> int:
-        return self._worker.dropped_cues
+        return self._worker.dropped_cues if self._worker is not None else 0
 
     def close(self) -> None:
-        self._worker.close()
+        if self._worker is not None:
+            self._worker.close()
 
     def antenna_probe(self):
         """TOUCH-01: the worker's commanded and observed antennas, or None."""
-        return self._worker.antenna_probe()
+        return self._worker.antenna_probe() if self._worker is not None else None
 
     def set_speech_rms(self, rms: float) -> None:
-        self._worker.set_speech_rms(rms)
+        if self._worker is not None:
+            self._worker.set_speech_rms(rms)
 
     def handle(self, cue: Cue, context: SuppressionContext, *, doa_angle_rad: float = 0.0) -> ExpressionOutcome:
         """Render the cue's primitive, or report why it did not render.
@@ -133,7 +139,8 @@ class ExpressionEngine:
         own trigger) takes precedence over it.
         """
         if cue.cue_seq <= self._last_cue_seq or (self._turn_terminal and cue.phase is not Phase.HEARD):
-            self._worker.drop_stale_target()
+            if self._worker is not None:
+                self._worker.drop_stale_target()
             return ExpressionOutcome(
                 cue_seq=cue.cue_seq,
                 primitive=None,
@@ -342,7 +349,7 @@ class ExpressionEngine:
 
         Returns True when a breath started. The first one comes a period after
         the sleep edge; waking cancels the schedule."""
-        if not self._asleep or not self._hooks.breathes_asleep:
+        if not self._asleep or not self._hooks.breathes_asleep or self._motion is None:
             return False
         if self._next_breathe is None:
             self._next_breathe = now + SLEEP_BREATHE_PERIOD_S
@@ -368,14 +375,22 @@ class ExpressionEngine:
 
     def set_gaze(self, pose: HeadPose, body_yaw: float) -> None:
         """Hold the gaze layer at a head pose (world-frame yaw) and body yaw."""
+        if self._worker is None:
+            return
         self._worker.set_layer(self._motion.layer.GAZE, pose=pose, body_yaw=body_yaw, duration_s=_LAYER_BLEND_S)
 
     def clear_gaze(self) -> None:
+        if self._worker is None:
+            return
         self._worker.clear_layer(self._motion.layer.GAZE)
 
     def set_idle(self, pose: HeadPose, antennas: AntennaPositions | None) -> None:
         """Hold the idle layer at a pose; idle never owns the body."""
+        if self._worker is None:
+            return
         self._worker.set_layer(self._motion.layer.IDLE, pose=pose, antennas=antennas, duration_s=_LAYER_BLEND_S)
 
     def clear_idle(self) -> None:
+        if self._worker is None:
+            return
         self._worker.clear_layer(self._motion.layer.IDLE)

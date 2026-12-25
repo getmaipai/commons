@@ -31,9 +31,11 @@ class MotionKit:
 
 @dataclass(frozen=True)
 class ExpressionHooks:
-    """One body's rules for ``ExpressionEngine``. Only ``motion`` is required; the rest default to "the generic path"."""
+    """One body's rules for ``ExpressionEngine``. The rest default to "the generic path"."""
 
-    motion: MotionKit
+    # The bot's motion worker and step table. None: the body only draws on its own device (``renders_on_device=True``), moves its
+    # head through its own driver, and the engine builds no worker (an off feature costs no memory).
+    motion: MotionKit | None = None
     # () -> the body's PrimitiveRenderer. None: the one registered with ``renderers.register_renderer(profile.id, ...)``.
     renderer_factory: Callable[[], PrimitiveRenderer] | None = None
     # True: a primitive is drawn by calling the renderer on the expression device (stop holds that device) instead of queuing
@@ -45,6 +47,13 @@ class ExpressionHooks:
     render_turn_state: Callable[..., None] | None = None
     # False: the engine's ``sleep_breathe`` never lifts the head while asleep (a body that has no head to lift).
     breathes_asleep: bool = True
+
+    def __post_init__(self) -> None:
+        if self.motion is None and not self.renders_on_device:
+            raise ValueError(
+                "A body with no motion kit must draw on its own device. Pass renders_on_device=True, or pass a MotionKit "
+                "(worker_factory, layer, target, entry_blend_seconds, build_steps)."
+            )
 
 
 def hooks_for(profile_id: str) -> ExpressionHooks:
