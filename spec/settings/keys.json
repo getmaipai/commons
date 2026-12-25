@@ -2860,9 +2860,9 @@
     "scope": "device",
     "default": false,
     "label": "Soft wake word",
-    "help": "Lets the robot wake quietly to a second, gentler phrase.",
+    "help": "Lets the robot wake quietly when you say its name in a sentence and Home judges you were talking to it.",
     "copy": {
-      "does": "Lets the robot wake quietly to a second, gentler phrase."
+      "does": "Say its name in a sentence. If Home judges you were talking to it, it wakes quietly and answers what you said."
     },
     "level": "basic",
     "secret": false,
