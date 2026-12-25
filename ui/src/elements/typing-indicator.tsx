@@ -76,7 +76,7 @@ export function TypingIndicator({
       data-icon={icon}
       aria-hidden
       size={16}
-      className="text-foreground/60 size-4 animate-in fade-in motion-reduce:animate-none"
+      className="text-muted-foreground size-4 animate-in fade-in motion-reduce:animate-none"
     />
   ) : null;
   const dots = DOT_DELAYS.map((delay) => (

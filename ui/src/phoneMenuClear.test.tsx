@@ -54,13 +54,20 @@ test("immersive phone (menu hidden): no reserved room", () => {
 });
 test("tokens.css: band holds the 48px button and header content starts past its end edge", () => {
   const css = readFileSync(new URL("./tokens.css", import.meta.url), "utf8");
-  const num = (name: string) => Number(new RegExp(`${name}:\\s*(\\d+)px`).exec(css)?.[1]);
+  // The room is `calc(<n>rem + <m>px)`: read at the normal 16px root, and again at a 32px root (200% text), where it must still clear the 3rem button.
+  const px = (name: string, root: number) => {
+    const m = new RegExp(`${name}:\\s*calc\\((\\d+)rem \\+ (\\d+)px\\)`).exec(css);
+    return m ? Number(m[1]) * root + Number(m[2]) : NaN;
+  };
+  const num = (name: string) => px(name, 16);
   const drawer = readFileSync(new URL("./dashboard/layouts/full/vertical/rail/MobileNavDrawer.tsx", import.meta.url), "utf8");
   expect(drawer).toContain("size-12");
   expect(drawer).toContain("+ 8px)\" }}");
   const buttonEnd = 8 + 48;
   expect(num("--phone-menu-clear")).toBeGreaterThanOrEqual(buttonEnd + 8);
   expect(num("--phone-menu-band")).toBeGreaterThanOrEqual(buttonEnd + 8);
+  expect(px("--phone-menu-clear", 32)).toBeGreaterThanOrEqual(8 + 96 + 8);
+  expect(px("--phone-menu-band", 32)).toBeGreaterThanOrEqual(8 + 96 + 8);
   expect(css).toMatch(/\[data-phone-menu\] \[data-slot="rail-page-header"\] \{\s*min-height: var\(--phone-menu-band\);\s*padding-inline-start: var\(--phone-menu-clear\)/);
   // Must stay outside the generated ease block (ease-tokens parity test).
   expect(css.indexOf("--phone-menu-clear")).toBeLessThan(css.indexOf("EASE-GENERATED:BEGIN"));
