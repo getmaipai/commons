@@ -229,6 +229,7 @@ speech/voice_server.py
 speech/voiceprint.py
 speech/volume_setting.py
 speech/wake.py
+speech/wake_first.py
 spelling_aliases.py
 supervisor.py
 tailnet_address.py

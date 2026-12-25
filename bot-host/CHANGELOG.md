@@ -1,3 +1,7 @@
+## 0.75.0
+
+- Capability `wake_first` and `speech/wake_first.py`: the one gate in a bot's speech path (owner rule, 2026-12-24). `speak(say, asleep=, wake=, tucked=)` wakes a sleeping bot and confirms it before any alert or announce, answers `refused:wake_failed` when the wake fails and `refused:busy` when the speaker is taken, and never moves a carried or fallen bot. Moved from the Reachy agent; a bot supplies the three seams.
+
 ## 0.74.0
 
 - `presence/soft_word.py`, the implementation of `wake_soft_word` (and the new spec wording: say its name in a sentence, Home judges whether it was meant for the robot). `SoftWord` (on or off, sensitivity low, medium or high from `robot.wake.soft_word_sensitivity`, a cooldown), the `NameSpotter.feed(block)` seam (on the bot, or on the host computer for a bot whose unit cannot run it), a `SoftWake` that carries the overheard clip and `woke: "soft_word"`, and `Engagement` (Home answering or asking keeps the robot awake; a `relax` cue or six quiet seconds is a drop and the bot goes back to sleep with no sound).
