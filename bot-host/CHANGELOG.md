@@ -1,3 +1,7 @@
+## 0.110.4
+
+- `presence.rest_notice.RestNotice`: a resting body notices a person who comes into view after 60 s of nobody (confirm window 1.5 s, one notice per 5 min, never on someone already there, blind spells forgotten), with the `decide_at_rest` holds. Pure; capabilities `camera` and `motion`. Tests: each hold, flicker, already there, once per five minutes.
+
 ## 0.110.3
 
 - Behavior declarations, StackChan: `expression-suppression`, `battery-lines` and `low-battery-slowdown` are implemented (StackChan main `f8392a6e`). No code change.
