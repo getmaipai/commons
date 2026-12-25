@@ -69,8 +69,9 @@ function DialogContent({
   // The default variant reads "sm" and "xl" (RULE9-COMMONS-VARIANTS-01); its
   // "default" and "lg" stay sm:max-w-lg.
   size?: "sm" | "default" | "lg" | "xl"
-  // "viewport" caps the height at the screen and scrolls the content.
-  scroll?: "none" | "viewport"
+  // "viewport" caps the height at the screen and scrolls the content. "body" caps the dialog at the viewport and pins the
+  // DialogHeader and DialogFooter: only the DialogBody child scrolls.
+  scroll?: "none" | "viewport" | "body"
   showCloseButton?: boolean
 }) {
   return (
@@ -98,6 +99,7 @@ function DialogContent({
           variant === "default" && size === "sm" && "sm:max-w-sm",
           variant === "default" && size === "xl" && "sm:max-w-2xl",
           scroll === "viewport" && "max-h-screen overflow-y-auto",
+          scroll === "body" && "flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden max-sm:max-h-[90dvh] max-sm:overflow-hidden sm:max-h-[calc(100dvh-2rem)] [&>[data-slot=dialog-header]]:shrink-0 [&>[data-slot=dialog-footer]]:shrink-0 [&>[data-slot=dialog-body]]:min-h-0 [&>[data-slot=dialog-body]]:flex-1 [&>[data-slot=dialog-body]]:overflow-y-auto",
           className
         )}
         {...props}

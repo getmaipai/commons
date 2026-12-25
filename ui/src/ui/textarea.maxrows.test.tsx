@@ -26,3 +26,18 @@ test("textarea defaults retain their original classes and surface fill combines 
   expect(surface.className).toContain("rounded-2xl px-4 py-3");
   expect(surface.className).toContain("focus-visible:ring-3");
 });
+
+test("minRows keeps that many lines visible and does not shrink in a flex container", () => {
+  const { container } = render(<Textarea minRows={8} />);
+  const area = container.querySelector<HTMLTextAreaElement>("textarea")!;
+  expect(area.className).toContain("min-h-[calc(var(--textarea-min-rows)*1lh+1.5rem)]");
+  expect(area.className).toContain("shrink-0");
+  expect(area.style.getPropertyValue("--textarea-min-rows")).toBe("8");
+});
+
+test("minRows and maxRows combine", () => {
+  const { container } = render(<Textarea minRows={4} maxRows={10} />);
+  const area = container.querySelector<HTMLTextAreaElement>("textarea")!;
+  expect(area.style.getPropertyValue("--textarea-min-rows")).toBe("4");
+  expect(area.style.getPropertyValue("--textarea-max-rows")).toBe("10");
+});
