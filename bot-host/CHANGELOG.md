@@ -1,3 +1,9 @@
+## 0.85.0
+
+- Three capabilities moved from the Reachy agent, with their tests: `motor_fault` (`presence/motor_fault.py`: `MotorFault`, stop a faulted motor and ask for help once then every half hour; `RestartBackoff` for a motor loop that stopped for good), `sleep_touch` (`presence/sleep_touch.py`: a touch on a sleeping body from polled antenna positions) and `move_plan` (`motion_plan.py`: `plan_duration` to the bot's own limits, `SpeedCeiling`, `MoveSpacing`, `MoveRefused`).
+- Two capabilities moved from the Reachy agent, with their tests: `quiet_sound` (`speech/quiet_action.py`: `quiet_during` plays a sound the body cannot turn down itself at `gain` x the volume and restores it) and `expression_model` (`vision/expression_model.py`: the on-bot smile model's input, score and `load`, the `classify` that `presence/smile_reflex` asks a body for).
+- Two capabilities moved from the Reachy agent, with their tests: `onnx_wake` (`speech/onnx_wake.py`: the openWakeWord frame pipeline, `Detector` and `NameHead`, with the model loader injectable and onnxruntime imported only when used) and `body_cues` (`presence/cue_runner.py`: `CueRunner` plans the notice, offer, relax and glance cues; a body passes `CueLimits`).
+
 ## 0.84.0
 
 - `CommandChannel` optional settings for a bot whose Home link differs a little, all off by default: `default_handler(kind, payload)`, `ack_fields(result)` (extra top-level ack keys instead of `state`), `ack_on_error`, `header_hook`, `ssl_context`, `heartbeat_s` (the bot's own heartbeat) and `on_auth_failure` (Home refused the sign-in with 401 or 403). Lets a bot with its own hand-written channel use this one.

@@ -46,6 +46,13 @@ KNOWN: dict[str, str] = {
     "idle_gaze": "The bot glances about now and then while awake and idle (presence/idle_gaze.py).",
     "speaker_lease": "The bot's sounds share one speaker by priority: safety lines, then Home speech, then cues (speech/speaker_lease.py).",
     "wake_bearing": "The bot faces where the wake word came from, read from its microphone array (presence/wake_bearing.py).",
+    "motor_fault": "The bot stops a faulted motor and asks for help once, then every half hour (presence/motor_fault.py).",
+    "move_plan": "The bot times its moves to its own limits and ramps every target under one speed ceiling (motion_plan.py).",
+    "sleep_touch": "The bot wakes to a touch on a sleeping body, read from its own antenna polling (presence/sleep_touch.py).",
+    "expression_model": "The bot answers whether a face is smiling with the shared on-bot expression model (vision/expression_model.py).",
+    "onnx_wake": "The bot runs the shared openWakeWord pipeline on its own microphone (speech/onnx_wake.py).",
+    "body_cues": "The bot plans silent body cues (notice, offer, relax, glances) with the shared runner (presence/cue_runner.py).",
+    "quiet_sound": "The bot plays a sound it cannot turn down itself at a lower volume, then restores it (speech/quiet_action.py).",
 }
 
 

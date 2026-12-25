@@ -118,6 +118,7 @@ measure/budget.py
 measure/stats.py
 model_assets.py
 motion_governor.py
+motion_plan.py
 packages.py
 packages_contract.py
 part_labels.py
@@ -128,6 +129,7 @@ presence/attention.py
 presence/battery_lines.py
 presence/body_cues.py
 presence/carry_reaction.py
+presence/cue_runner.py
 presence/doa.py
 presence/entries.py
 presence/face_hold.py
@@ -145,6 +147,7 @@ presence/knock.py
 presence/look_feed.py
 presence/look_geometry.py
 presence/motion_state.py
+presence/motor_fault.py
 presence/motor_health.py
 presence/motor_types.py
 presence/mutual_gaze.py
@@ -158,6 +161,7 @@ presence/shared_look.py
 presence/shared_look_feed.py
 presence/shared_look_runner.py
 presence/sleep_auto.py
+presence/sleep_touch.py
 presence/smile_reflex.py
 presence/soft_word.py
 presence/source_feed.py
@@ -224,10 +228,12 @@ speech/noise_gate.py
 speech/normalize.py
 speech/offline_clips.py
 speech/offline_rules.py
+speech/onnx_wake.py
 speech/piper_voices.py
 speech/pitch.py
 speech/playback.py
 speech/process.py
+speech/quiet_action.py
 speech/recorded_set.py
 speech/reply_stream.py
 speech/self_voice.py
@@ -254,6 +260,7 @@ turn_clock.py
 vision/align.py
 vision/capture.py
 vision/embed.py
+vision/expression_model.py
 vision/gallery.py
 vision/head_pose.py
 vision/landmarks.py
