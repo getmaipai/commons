@@ -92,6 +92,7 @@ link/address_walk.py
 link/announce.py
 link/announce_speech.py
 link/assets.py
+link/body_api.py
 link/channel.py
 link/client.py
 link/commands.py
@@ -102,6 +103,7 @@ link/offline.py
 link/prints.py
 link/rediscovery.py
 link/replay.py
+link/role_ports.py
 link/roster.py
 link/rung0.py
 link/state.py

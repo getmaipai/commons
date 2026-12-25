@@ -52,6 +52,8 @@ KNOWN: dict[str, str] = {
     "expression_model": "The bot answers whether a face is smiling with the shared on-bot expression model (vision/expression_model.py).",
     "onnx_wake": "The bot runs the shared openWakeWord pipeline on its own microphone (speech/onnx_wake.py).",
     "body_cues": "The bot plans silent body cues (notice, offer, relax, glances) with the shared runner (presence/cue_runner.py).",
+    "role_ports": "The bot reaches Home on the port leased for each role and refreshes the lease when one is refused (link/role_ports.py).",
+    "body_api": "The bot serves the small body API the brain computer calls: look, clip, wake-events and health (link/body_api.py).",
     "quiet_sound": "The bot plays a sound it cannot turn down itself at a lower volume, then restores it (speech/quiet_action.py).",
 }
 

@@ -1,3 +1,7 @@
+## 0.86.0
+
+- Two more capabilities moved from the Reachy agent, with their tests: `role_ports` (`link/role_ports.py`: `role_for` and `HubPorts` route each call to the port Home leased for its role, from the shared route table the body passes in) and `body_api` (`link/body_api.py`: `BodyApi` and `make_server`, the small look, clip, wake-events and health API the brain computer calls).
+
 ## 0.85.0
 
 - Three capabilities moved from the Reachy agent, with their tests: `motor_fault` (`presence/motor_fault.py`: `MotorFault`, stop a faulted motor and ask for help once then every half hour; `RestartBackoff` for a motor loop that stopped for good), `sleep_touch` (`presence/sleep_touch.py`: a touch on a sleeping body from polled antenna positions) and `move_plan` (`motion_plan.py`: `plan_duration` to the bot's own limits, `SpeedCeiling`, `MoveSpacing`, `MoveRefused`).
