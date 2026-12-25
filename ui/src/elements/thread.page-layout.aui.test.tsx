@@ -60,11 +60,14 @@ describe("Thread column gutter with the conversation map", () => {
     const view = render(<Harness />);
     expect(column(view).className).toContain("px-4");
     expect(column(view).className).not.toContain("px-11");
+    expect(column(view).className).not.toContain("md:px-11");
   });
 
-  test("with ThreadViewportExtra the column uses px-11 so the tick rail clears Send", () => {
+  test("with ThreadViewportExtra the column is px-4 on small widths and md:px-11 from md so the tick rail clears Send", () => {
     const view = render(<Harness components={{ ThreadViewportExtra: () => <div data-testid="rail" /> }} />);
-    expect(column(view).className).toContain("px-11");
-    expect(column(view).className).not.toContain("px-4");
+    const classes = column(view).className.split(/\s+/);
+    expect(classes).toContain("px-4");
+    expect(classes).toContain("md:px-11");
+    expect(classes).not.toContain("px-11");
   });
 });
