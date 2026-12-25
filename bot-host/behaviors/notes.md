@@ -16,7 +16,6 @@ Commons defines none of the rows below yet. Each line gives the id, the proposed
 - `look-around-on-wake` (group D): commons defines it: no. Proposed capability `wake_look_around`, seam `WakeLookPolicy`.
 - `ready-to-talk` (group D): commons defines it: no. Proposed capability `ready_cue`, seam `EarconPlayer`.
 - `low-battery-slowdown` (group D): commons defines it: no. Proposed capability `power_slowdown`, seam `MotionGovernor`.
-- `motors-off-when-held` (group D): commons defines it: no. Proposed capability `motors_off_held`, seam `HandlingHook`.
 - `speaker-owner` (group D): commons defines it: no. Proposed capability `speaker_owner`, seam `SpeakerArbiter`.
 - `turn-trace` (group D): commons defines it: no. Proposed capability `turn_trace`, seam `TraceSink`.
 - `camera-to-home` (group D): commons defines it: no. Proposed capability `camera_to_home`, seam `FrameSource`.

@@ -29,6 +29,7 @@ KNOWN: dict[str, str] = {
     "overheard": "The bot keeps what was said just before its wake and Home gets it with the wake (presence/overheard_wire.py).",
     "speaker_evidence_feed": "The bot tells Home where a voice came from and sends a clip when asked (presence/source_feed.py).",
     "wake_first": "The bot never speaks asleep: it wakes and confirms before any alert or announce (speech/wake_first.py).",
+    "motors_off_held": "The bot rests its motors while held or lying down and says its carry lines (presence/handling_reaction.py).",
     "link_watchdog": "The bot watches its gateway and brain computer and recovers its own network (link/watchdog.py).",
     "motion": "The bot can move its body (head, arms, wheels) on a cue.",
     "own_brain": "The bot can run its own small model without the Home hub.",

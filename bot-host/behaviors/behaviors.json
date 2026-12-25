@@ -938,10 +938,10 @@
  {
   "id": "motors-off-when-held",
   "title": "Motors disable when held or lying down",
-  "group": "D",
-  "module": "-",
-  "capability": "proposed:motors_off_held",
-  "seam": "HandlingHook"
+  "group": "B",
+  "module": "presence/handling_reaction.py",
+  "capability": "motors_off_held",
+  "seam": "motors_off, motors_on, wake, stop_moves, choices, play"
  },
  {
   "id": "speaker-owner",

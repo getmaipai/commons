@@ -53,6 +53,7 @@ def test_capability_registry_has_the_agreed_names():
         "hand_gestures",
         "health_panel",
         "link_watchdog",
+        "motors_off_held",
         "announce_speech",
         "state_report",
         "hub_pairing",

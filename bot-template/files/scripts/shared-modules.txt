@@ -145,6 +145,7 @@ presence/gaze_interest.py
 presence/hand_feed.py
 presence/hand_gestures.py
 presence/handling.py
+presence/handling_reaction.py
 presence/head_owner.py
 presence/idle_gaze.py
 presence/interest.py

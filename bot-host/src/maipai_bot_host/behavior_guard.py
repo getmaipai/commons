@@ -41,6 +41,7 @@ CAPABILITY_MODULES: dict[str, tuple[str, ...]] = {
     "speaker_evidence_feed": ("maipai_bot_host.presence.source_feed",),
     "wake_first": ("maipai_bot_host.speech.wake_first",),
     "link_watchdog": ("maipai_bot_host.link.watchdog",),
+    "motors_off_held": ("maipai_bot_host.presence.handling_reaction",),
     "pulse": ("maipai_bot_host.pulse",),
     "shared_look": ("maipai_bot_host.presence.shared_look_runner",),
     "self_voice_guard": ("maipai_bot_host.speech.self_voice",),
