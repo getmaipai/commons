@@ -1,3 +1,6 @@
+## 0.74.0
+
+- `presence/soft_word.py`, the implementation of `wake_soft_word` (and the new spec wording: say its name in a sentence, Home judges whether it was meant for the robot). `SoftWord` (on or off, sensitivity low, medium or high from `robot.wake.soft_word_sensitivity`, a cooldown), the `NameSpotter.feed(block)` seam (on the bot, or on the host computer for a bot whose unit cannot run it), a `SoftWake` that carries the overheard clip and `woke: "soft_word"`, and `Engagement` (Home answering or asking keeps the robot awake; a `relax` cue or six quiet seconds is a drop and the bot goes back to sleep with no sound).
 ## 0.73.0
 
 - Capability `speaker_evidence_feed` and `presence/source_feed.py`: the one definition of what a bot tells Home about a voice. `direction_message`, `evidence_message` and `source_sample` (the `source_evidence` v1 shape, with the own-voice and replay rules), the `send_clip` and `send_evidence` command names, `ClipCapture` (clip on request, capped at 8 s and 6 a conversation, never written to disk), and the `VoiceBearing` and `FaceBearing` seams a bot implements. Moved from the Reachy agent; the bot-specific geometry (microphone array angle, head yaw, camera field of view) stays the bot's own.
