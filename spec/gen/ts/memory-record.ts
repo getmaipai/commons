@@ -295,8 +295,98 @@ export const MemoryRecord = z
               "contradiction",
               "clarification",
               "legacy_assertion",
+              "observation",
+              "inference",
+              "lookup",
+              "prediction_passed",
+              "prediction_failed",
             ]),
             observed_at: z.string().datetime({ offset: true }),
+            /**The sense or channel the entry came through.*/
+            modality: z
+              .union([
+                z.literal("speech_words"),
+                z.literal("speech_language"),
+                z.literal("vision_object"),
+                z.literal("vision_activity"),
+                z.literal("vision_text"),
+                z.literal("sound_event"),
+                z.literal("web_text"),
+                z.literal("dashboard"),
+                z.literal(null),
+              ])
+              .describe("The sense or channel the entry came through.")
+              .default(null),
+            /**Which sighting. Makes a split or rollback possible.*/
+            encounter_id: z
+              .union([
+                z
+                  .string()
+                  .describe(
+                    "Which sighting. Makes a split or rollback possible.",
+                  ),
+                z
+                  .null()
+                  .describe(
+                    "Which sighting. Makes a split or rollback possible.",
+                  ),
+              ])
+              .describe("Which sighting. Makes a split or rollback possible.")
+              .default(null),
+            /**Which robot or device.*/
+            device_id: z
+              .union([
+                z.string().describe("Which robot or device."),
+                z.null().describe("Which robot or device."),
+              ])
+              .describe("Which robot or device.")
+              .default(null),
+            /**How sure the system was of the person at that moment.*/
+            identity_level: z
+              .union([
+                z.literal("two_signal"),
+                z.literal("single"),
+                z.literal("tentative"),
+                z.literal(null),
+              ])
+              .describe("How sure the system was of the person at that moment.")
+              .default(null),
+            /**Log-odds points this entry carries, before caps and decay.*/
+            weight: z
+              .union([
+                z
+                  .number()
+                  .describe(
+                    "Log-odds points this entry carries, before caps and decay.",
+                  ),
+                z
+                  .null()
+                  .describe(
+                    "Log-odds points this entry carries, before caps and decay.",
+                  ),
+              ])
+              .describe(
+                "Log-odds points this entry carries, before caps and decay.",
+              )
+              .default(null),
+            /**For a lookup the page address; for speech the turn id.*/
+            source_ref: z
+              .union([
+                z
+                  .string()
+                  .describe(
+                    "For a lookup the page address; for speech the turn id.",
+                  ),
+                z
+                  .null()
+                  .describe(
+                    "For a lookup the page address; for speech the turn id.",
+                  ),
+              ])
+              .describe(
+                "For a lookup the page address; for speech the turn id.",
+              )
+              .default(null),
           })
           .strict(),
       )
@@ -311,6 +401,96 @@ export const MemoryRecord = z
         "CRED-01: the ids of unresolved contradicting records. Distinct from superseded_by below: a conflict is unresolved (both records stay provisional and conflicted until a clarification lands), a supersession is settled. No writer until CRED-01.",
       )
       .default([]),
+    /**Continual-learning design section 4: picks the promotion rule. Null on records written before it.*/
+    fact_type: z
+      .union([
+        z.literal("name"),
+        z.literal("language"),
+        z.literal("relationship"),
+        z.literal("residency"),
+        z.literal("device_brand"),
+        z.literal("activity_event"),
+        z.literal("hobby"),
+        z.literal("taste"),
+        z.literal("routine"),
+        z.literal(null),
+      ])
+      .describe(
+        "Continual-learning design section 4: picks the promotion rule. Null on records written before it.",
+      )
+      .default(null),
+    /**The belief's standing, apart from status. seen_once: one evidence group. candidate: two groups or one plus a passed prediction, confidence 0.5 or more. confirmed: confidence 0.9 or more and the type's own rule. Set only by rules in code, never by a model.*/
+    belief_status: z
+      .union([
+        z.literal("seen_once"),
+        z.literal("candidate"),
+        z.literal("confirmed"),
+        z.literal("contradicted"),
+        z.literal("expired"),
+        z.literal(null),
+      ])
+      .describe(
+        "The belief's standing, apart from status. seen_once: one evidence group. candidate: two groups or one plus a passed prediction, confidence 0.5 or more. confirmed: confidence 0.9 or more and the type's own rule. Set only by rules in code, never by a model.",
+      )
+      .default(null),
+    /**The strongest kind of evidence the fact has had. Never upgraded by repetition.*/
+    origin: z
+      .union([
+        z.literal("told_self"),
+        z.literal("told_adult"),
+        z.literal("observed"),
+        z.literal("inferred"),
+        z.literal("looked_up"),
+        z.literal(null),
+      ])
+      .describe(
+        "The strongest kind of evidence the fact has had. Never upgraded by repetition.",
+      )
+      .default(null),
+    /**one: a second value contradicts (a name). many: a second value is a new fact (languages, hobbies).*/
+    cardinality: z
+      .union([z.literal("one"), z.literal("many"), z.literal(null)])
+      .describe(
+        "one: a second value contradicts (a name). many: a second value is a new fact (languages, hobbies).",
+      )
+      .default(null),
+    /**Ids of the facts an inference rests on. When one is contradicted, expired or forgotten, this fact is recomputed without it.*/
+    derived_from: z
+      .union([
+        z
+          .array(z.string().min(1))
+          .describe(
+            "Ids of the facts an inference rests on. When one is contradicted, expired or forgotten, this fact is recomputed without it.",
+          ),
+        z
+          .null()
+          .describe(
+            "Ids of the facts an inference rests on. When one is contradicted, expired or forgotten, this fact is recomputed without it.",
+          ),
+      ])
+      .describe(
+        "Ids of the facts an inference rests on. When one is contradicted, expired or forgotten, this fact is recomputed without it.",
+      )
+      .default(null),
+    /**Set 180 days ahead when a person says the fact is wrong; observation cannot relearn it before then.*/
+    blocked_until: z
+      .union([
+        z
+          .string()
+          .datetime({ offset: true })
+          .describe(
+            "Set 180 days ahead when a person says the fact is wrong; observation cannot relearn it before then.",
+          ),
+        z
+          .null()
+          .describe(
+            "Set 180 days ahead when a person says the fact is wrong; observation cannot relearn it before then.",
+          ),
+      ])
+      .describe(
+        "Set 180 days ahead when a person says the fact is wrong; observation cannot relearn it before then.",
+      )
+      .default(null),
     uses: z.number().int().gte(0),
     /**REVIEW-01 (dev.md 'Coherence review' question 1, 'one memory record, seven bumps'; coordinator ruling, 2026-09-14): how many times this record, once recalled, led to a correction by the person - written only by REVIEW-01, no writer until it lands. Ranking derives any penalty from this deterministically in one engine function; the number itself is never a rank or a score, so it stays auditable rather than an opaque incrementing weight.*/
     retrieval_feedback: z

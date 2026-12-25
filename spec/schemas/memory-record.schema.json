@@ -6,9 +6,21 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "id", "record_kind", "text", "category", "tier", "status", "scope",
-    "source", "importance", "pinned", "sensitive", "uses",
-    "created_at", "last_used_at", "hlc"
+    "id",
+    "record_kind",
+    "text",
+    "category",
+    "tier",
+    "status",
+    "scope",
+    "source",
+    "importance",
+    "pinned",
+    "sensitive",
+    "uses",
+    "created_at",
+    "last_used_at",
+    "hlc"
   ],
   "properties": {
     "id": {
@@ -27,8 +39,19 @@
     "category": {
       "type": "string",
       "enum": [
-        "person", "place", "thing", "preference", "identity", "event",
-        "project", "goal", "relationship", "fact", "state", "instruction", "commitment"
+        "person",
+        "place",
+        "thing",
+        "preference",
+        "identity",
+        "event",
+        "project",
+        "goal",
+        "relationship",
+        "fact",
+        "state",
+        "instruction",
+        "commitment"
       ],
       "description": "What the record is about. commitment: something the person said they would do, or was asked to do, kept open until it is done or dropped (due_at holds the day when one was named; status archived once closed). instruction: a standing rule the person gave the assistant about how to behave for them (answer in short sentences, check the weather when I say it is cold, do not say X). Durable, person scope."
     },
@@ -86,7 +109,9 @@
       "minimum": 0,
       "maximum": 1
     },
-    "pinned": { "type": "boolean" },
+    "pinned": {
+      "type": "boolean"
+    },
     "sensitive": {
       "type": "boolean",
       "description": "Withheld on shared surfaces and, on the robot, unless the person is confirmed present and alone (4.4)."
@@ -99,7 +124,15 @@
     },
     "archived_reason": {
       "type": ["string", "null"],
-      "enum": ["end_date", "decay", "person", "edit", "forgotten", "profile_card_replaced", null],
+      "enum": [
+        "end_date",
+        "decay",
+        "person",
+        "edit",
+        "forgotten",
+        "profile_card_replaced",
+        null
+      ],
       "default": null,
       "description": "NAT-07b: why the record left the active set, written by the archive paths. `end_date`: its own end date passed. `decay`: the hub's age-out. `person`: the person archived it. `edit`: an edit retired it. `forgotten`: the forget tombstone. `profile_card_replaced`: the weekly profile paragraph row was retired when the deterministic profile card replaced it (2026-10-31). Null or absent on records written before it existed and on any other archive path (state expiry, person deletion); a record with a null reason is never offered as an opening thread, so only `end_date` ever qualifies."
     },
@@ -135,13 +168,79 @@
         "additionalProperties": false,
         "required": ["source_id", "source_person_id", "kind", "observed_at"],
         "properties": {
-          "source_id": { "type": "string", "minLength": 1, "description": "A turn, an integration result, or an explicit confirmation - whatever grounds this entry." },
-          "source_person_id": { "type": ["string", "null"], "pattern": "^person-[a-z0-9]{6,}$", "default": null },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A turn, an integration result, or an explicit confirmation - whatever grounds this entry."
+          },
+          "source_person_id": {
+            "type": ["string", "null"],
+            "pattern": "^person-[a-z0-9]{6,}$",
+            "default": null
+          },
           "kind": {
             "type": "string",
-            "enum": ["initial_assertion", "detail", "reassertion", "corroboration", "contradiction", "clarification", "legacy_assertion"]
+            "enum": [
+              "initial_assertion",
+              "detail",
+              "reassertion",
+              "corroboration",
+              "contradiction",
+              "clarification",
+              "legacy_assertion",
+              "observation",
+              "inference",
+              "lookup",
+              "prediction_passed",
+              "prediction_failed"
+            ]
           },
-          "observed_at": { "type": "string", "format": "date-time" }
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "modality": {
+            "type": ["string", "null"],
+            "enum": [
+              "speech_words",
+              "speech_language",
+              "vision_object",
+              "vision_activity",
+              "vision_text",
+              "sound_event",
+              "web_text",
+              "dashboard",
+              null
+            ],
+            "default": null,
+            "description": "The sense or channel the entry came through."
+          },
+          "encounter_id": {
+            "type": ["string", "null"],
+            "default": null,
+            "description": "Which sighting. Makes a split or rollback possible."
+          },
+          "device_id": {
+            "type": ["string", "null"],
+            "default": null,
+            "description": "Which robot or device."
+          },
+          "identity_level": {
+            "type": ["string", "null"],
+            "enum": ["two_signal", "single", "tentative", null],
+            "default": null,
+            "description": "How sure the system was of the person at that moment."
+          },
+          "weight": {
+            "type": ["number", "null"],
+            "default": null,
+            "description": "Log-odds points this entry carries, before caps and decay."
+          },
+          "source_ref": {
+            "type": ["string", "null"],
+            "default": null,
+            "description": "For a lookup the page address; for speech the turn id."
+          }
         }
       },
       "description": "CRED-01: the reason fact_confidence is what it is. Merged on sync as a set union by (source_id, kind) followed by recomputation, so a corroboration seen on the robot is never lost when the hub and the robot reconcile. Empty (not null) on record_kind: entity or episode, matching fact_confidence's own null there. No writer until CRED-01."
@@ -155,6 +254,70 @@
       },
       "description": "CRED-01: the ids of unresolved contradicting records. Distinct from superseded_by below: a conflict is unresolved (both records stay provisional and conflicted until a clarification lands), a supersession is settled. No writer until CRED-01."
     },
+    "fact_type": {
+      "type": ["string", "null"],
+      "enum": [
+        "name",
+        "language",
+        "relationship",
+        "residency",
+        "device_brand",
+        "activity_event",
+        "hobby",
+        "taste",
+        "routine",
+        null
+      ],
+      "default": null,
+      "description": "Continual-learning design section 4: picks the promotion rule. Null on records written before it."
+    },
+    "belief_status": {
+      "type": ["string", "null"],
+      "enum": [
+        "seen_once",
+        "candidate",
+        "confirmed",
+        "contradicted",
+        "expired",
+        null
+      ],
+      "default": null,
+      "description": "The belief's standing, apart from status. seen_once: one evidence group. candidate: two groups or one plus a passed prediction, confidence 0.5 or more. confirmed: confidence 0.9 or more and the type's own rule. Set only by rules in code, never by a model."
+    },
+    "origin": {
+      "type": ["string", "null"],
+      "enum": [
+        "told_self",
+        "told_adult",
+        "observed",
+        "inferred",
+        "looked_up",
+        null
+      ],
+      "default": null,
+      "description": "The strongest kind of evidence the fact has had. Never upgraded by repetition."
+    },
+    "cardinality": {
+      "type": ["string", "null"],
+      "enum": ["one", "many", null],
+      "default": null,
+      "description": "one: a second value contradicts (a name). many: a second value is a new fact (languages, hobbies)."
+    },
+    "derived_from": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": null,
+      "description": "Ids of the facts an inference rests on. When one is contradicted, expired or forgotten, this fact is recomputed without it."
+    },
+    "blocked_until": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "default": null,
+      "description": "Set 180 days ahead when a person says the fact is wrong; observation cannot relearn it before then."
+    },
     "uses": {
       "type": "integer",
       "minimum": 0
@@ -163,15 +326,32 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["corrections", "last_corrected_at"],
-      "default": { "corrections": 0, "last_corrected_at": null },
+      "default": {
+        "corrections": 0,
+        "last_corrected_at": null
+      },
       "description": "REVIEW-01 (dev.md 'Coherence review' question 1, 'one memory record, seven bumps'; coordinator ruling, 2026-09-14): how many times this record, once recalled, led to a correction by the person - written only by REVIEW-01, no writer until it lands. Ranking derives any penalty from this deterministically in one engine function; the number itself is never a rank or a score, so it stays auditable rather than an opaque incrementing weight.",
       "properties": {
-        "corrections": { "type": "integer", "minimum": 0, "default": 0 },
-        "last_corrected_at": { "type": ["string", "null"], "format": "date-time", "default": null }
+        "corrections": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "last_corrected_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "default": null
+        }
       }
     },
-    "created_at": { "type": "string", "format": "date-time" },
-    "last_used_at": { "type": "string", "format": "date-time" },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_used_at": {
+      "type": "string",
+      "format": "date-time"
+    },
     "valid_from": {
       "type": ["string", "null"],
       "format": "date-time",

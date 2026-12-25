@@ -33,8 +33,39 @@ class ConfidenceEvidenceItem(BaseModel):
         'contradiction',
         'clarification',
         'legacy_assertion',
+        'observation',
+        'inference',
+        'lookup',
+        'prediction_passed',
+        'prediction_failed',
     ]
     observed_at: AwareDatetime
+    modality: (
+        Literal[
+            'speech_words',
+            'speech_language',
+            'vision_object',
+            'vision_activity',
+            'vision_text',
+            'sound_event',
+            'web_text',
+            'dashboard',
+        ]
+        | None
+    ) = Field(None, description='The sense or channel the entry came through.')
+    encounter_id: str | None = Field(
+        None, description='Which sighting. Makes a split or rollback possible.'
+    )
+    device_id: str | None = Field(None, description='Which robot or device.')
+    identity_level: Literal['two_signal', 'single', 'tentative'] | None = Field(
+        None, description='How sure the system was of the person at that moment.'
+    )
+    weight: float | None = Field(
+        None, description='Log-odds points this entry carries, before caps and decay.'
+    )
+    source_ref: str | None = Field(
+        None, description='For a lookup the page address; for speech the turn id.'
+    )
 
 
 class RetrievalFeedback(BaseModel):
@@ -157,6 +188,47 @@ class MemoryRecord(BaseModel):
     conflicts_with: list[constr(pattern=r'^(mem|ent|ep)[0-9]+-[a-z0-9]{6}$')] = Field(
         [],
         description='CRED-01: the ids of unresolved contradicting records. Distinct from superseded_by below: a conflict is unresolved (both records stay provisional and conflicted until a clarification lands), a supersession is settled. No writer until CRED-01.',
+    )
+    fact_type: (
+        Literal[
+            'name',
+            'language',
+            'relationship',
+            'residency',
+            'device_brand',
+            'activity_event',
+            'hobby',
+            'taste',
+            'routine',
+        ]
+        | None
+    ) = Field(
+        None,
+        description='Continual-learning design section 4: picks the promotion rule. Null on records written before it.',
+    )
+    belief_status: (
+        Literal['seen_once', 'candidate', 'confirmed', 'contradicted', 'expired'] | None
+    ) = Field(
+        None,
+        description="The belief's standing, apart from status. seen_once: one evidence group. candidate: two groups or one plus a passed prediction, confidence 0.5 or more. confirmed: confidence 0.9 or more and the type's own rule. Set only by rules in code, never by a model.",
+    )
+    origin: (
+        Literal['told_self', 'told_adult', 'observed', 'inferred', 'looked_up'] | None
+    ) = Field(
+        None,
+        description='The strongest kind of evidence the fact has had. Never upgraded by repetition.',
+    )
+    cardinality: Literal['one', 'many'] | None = Field(
+        None,
+        description='one: a second value contradicts (a name). many: a second value is a new fact (languages, hobbies).',
+    )
+    derived_from: list[constr(min_length=1)] | None = Field(
+        None,
+        description='Ids of the facts an inference rests on. When one is contradicted, expired or forgotten, this fact is recomputed without it.',
+    )
+    blocked_until: AwareDatetime | None = Field(
+        None,
+        description='Set 180 days ahead when a person says the fact is wrong; observation cannot relearn it before then.',
     )
     uses: conint(ge=0)
     retrieval_feedback: RetrievalFeedback = Field(
