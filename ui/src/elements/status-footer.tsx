@@ -1,0 +1,42 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { cn } from "@/kit/utils";
+import { i18n } from "@/kit/i18n";
+
+export interface StatusFooterProps {
+  permissionMode?: string;
+  filesChanged?: number;
+  model?: string;
+  /** 0 to 100; values outside are clamped. */
+  contextPercent?: number;
+  repo?: string;
+  branch?: string;
+  className?: string;
+}
+
+function Fact({ id, children }: { id: string; children: ReactNode }) {
+  return <span data-fact={id} className="inline-flex items-center gap-1.5 whitespace-nowrap">{children}</span>;
+}
+
+export function StatusFooter({ permissionMode, filesChanged, model, contextPercent, repo, branch, className }: StatusFooterProps) {
+  const pct = contextPercent === undefined ? undefined : Math.round(Math.max(0, Math.min(100, contextPercent)));
+  const level = pct !== undefined && pct >= 85 ? "high" : pct !== undefined && pct >= 65 ? "mid" : "ok";
+  return (
+    <div data-slot="status-footer" className={cn("flex min-h-6 flex-wrap items-center gap-x-4 gap-y-1 border-t border-[color:var(--pro-hairline,var(--border))] px-3 py-1 text-[11px] text-muted-foreground", className)}>
+      {permissionMode ? <Fact id="permission">{permissionMode}</Fact> : null}
+      {filesChanged !== undefined ? <Fact id="files"><span className="font-mono tabular-nums">{filesChanged}</span>{filesChanged === 1 ? i18n._({ id: "ui.file changed", message: "file changed" }) : i18n._({ id: "ui.files changed", message: "files changed" })}</Fact> : null}
+      {model ? <Fact id="model"><span className="font-mono">{model}</span></Fact> : null}
+      {pct !== undefined ? (
+        <Fact id="context">
+          <span role="progressbar" aria-label={i18n._({ id: "ui.Context used", message: "Context used" })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} data-level={level} className="h-[3px] w-16 overflow-hidden rounded-full bg-[color:var(--pro-hairline,var(--border))]">
+            <span className={cn("block h-full", level === "high" ? "bg-destructive" : level === "mid" ? "bg-[color:var(--pro-warn,currentColor)]" : "bg-muted-foreground")} style={{ width: `${pct}%` }} />
+          </span>
+          <span className="font-mono tabular-nums">{pct}%</span>
+        </Fact>
+      ) : null}
+      {repo ? <Fact id="repo"><span className="font-mono">{repo}</span></Fact> : null}
+      {branch ? <Fact id="branch"><span className="font-mono">{branch}</span></Fact> : null}
+    </div>
+  );
+}

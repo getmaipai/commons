@@ -1,0 +1,27 @@
+import { afterEach, describe, expect, test } from "bun:test"
+import { cleanup, render } from "@testing-library/react"
+import { RunningLine, formatElapsed } from "./running-line"
+
+afterEach(cleanup)
+
+describe("RunningLine", () => {
+  test("formats elapsed seconds as mm:ss and hh:mm:ss", () => {
+    expect(formatElapsed(0)).toBe("0:00")
+    expect(formatElapsed(65)).toBe("1:05")
+    expect(formatElapsed(3725)).toBe("1:02:05")
+  })
+  test("shows glyph, word and a mono timer", () => {
+    const { container } = render(<RunningLine word="Thinking" elapsedSeconds={12} />)
+    const root = container.querySelector('[data-slot="running-line"]') as HTMLElement
+    expect(root.querySelector('[data-slot="activity-glyph"]')).toBeTruthy()
+    expect(root.textContent).toContain("Thinking")
+    const timer = root.querySelector('[data-slot="running-line-timer"]') as HTMLElement
+    expect(timer.textContent).toBe("0:12")
+    expect(timer.className).toContain("tabular-nums")
+    expect(root.getAttribute("role")).toBe("status")
+  })
+  test("startedAt drives the timer from a clock", () => {
+    const { container } = render(<RunningLine word="Running" startedAt={1000} now={() => 66000} />)
+    expect(container.querySelector('[data-slot="running-line-timer"]')!.textContent).toBe("1:05")
+  })
+})

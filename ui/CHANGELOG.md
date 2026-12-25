@@ -1,3 +1,8 @@
+## [ui-v0.5.1012] - 2026-12-25
+
+- Pro skin (PRO-SKIN-01): `data-skin="pro"` on `<html>` turns on the work-surface tokens (`--pro-*`: 4px grid, 11/13/15px text, two weights, one accent per theme, 1px hairlines, 8 and 12px radius, 16px icons at a 1.5 stroke, mono). Absent, nothing changes.
+- New Elements: `ActivityGlyph` (dots, ring, bars; a registry), `RunningLine` (glyph, word, mm:ss timer), `InlineDiff` (compact unified patch), `StatusFooter` (permission mode, files changed, model, context bar, repo, branch). `ToolGroup` gains `variant="burst"`: a collapsed "Read 2 files, ran 2 commands" line that expands to the calls. Story: `ProKitShowcase`.
+
 ## [ui-v0.5.1004] - 2026-12-25
 
 - DropdownMenuContent: optional `width` ("default" | "content"). "content" sizes the menu to its widest row (14rem to 22rem, capped to the viewport) so rows with a description wrap to about two lines. Default is unchanged.

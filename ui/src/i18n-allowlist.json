@@ -88,5 +88,15 @@
     "file": "primitives/PlayerSkipRangesShowcase.tsx",
     "text": "Dark theme episode",
     "reason": "Sample media metadata in the Player showcase, not interface copy."
+  },
+  {
+    "file": "elements/ProKitShowcase.tsx",
+    "text": "bun test",
+    "reason": "A sample shell command in the showcase, not a sentence."
+  },
+  {
+    "file": "elements/ProKitShowcase.tsx",
+    "text": "git status",
+    "reason": "A sample shell command in the showcase, not a sentence."
   }
 ]

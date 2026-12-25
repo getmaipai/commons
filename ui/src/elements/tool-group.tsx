@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 import { useState } from "react";
 import { CheckIcon, ChevronRightIcon, Loader2Icon, XIcon } from "lucide-react";
 import { cn } from "cn";
+import { i18n } from "@/kit/i18n";
 import { collapsePanel, mono, paper } from "./surfaces";
 
 export type GroupedToolState = "running" | "done" | "failed";
@@ -27,20 +28,76 @@ type ToolGroupProps = Omit<
   ComponentProps<"div">,
   "children" | "label" | "tools" | "open" | "onOpenChange"
 > & {
-  variant?: "card" | "summary";
-  tools: readonly GroupedTool[];
+  variant?: "card" | "summary" | "burst";
+  tools?: readonly GroupedTool[];
+  /** Burst variant: the calls of one run of tool use, collapsed under a one-line count. */
+  items?: readonly ToolGroupItem[];
+  defaultOpen?: boolean;
   label?: string;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
 
-export function ToolGroup({
+export type ToolGroupItemKind = "read" | "command" | "edit" | "search" | "other";
+export interface ToolGroupItem { id: string; kind: ToolGroupItemKind; label: string; state?: "running" | "done" | "failed" }
+
+const burstOrder: ToolGroupItemKind[] = ["read", "command", "edit", "search", "other"];
+const burstText = (kind: ToolGroupItemKind, n: number, first: boolean): string => {
+  const one = n === 1;
+  const v = { n };
+  const text = (() => {
+    switch (kind) {
+      case "read": return one ? i18n._({ id: "ui.Read {n} file", message: "Read {n} file", values: v }) : i18n._({ id: "ui.Read {n} files", message: "Read {n} files", values: v });
+      case "command": return one ? i18n._({ id: "ui.Ran {n} command", message: "Ran {n} command", values: v }) : i18n._({ id: "ui.Ran {n} commands", message: "Ran {n} commands", values: v });
+      case "edit": return one ? i18n._({ id: "ui.Edited {n} file", message: "Edited {n} file", values: v }) : i18n._({ id: "ui.Edited {n} files", message: "Edited {n} files", values: v });
+      case "search": return one ? i18n._({ id: "ui.Searched {n} time", message: "Searched {n} time", values: v }) : i18n._({ id: "ui.Searched {n} times", message: "Searched {n} times", values: v });
+      default: return one ? i18n._({ id: "ui.Used {n} tool", message: "Used {n} tool", values: v }) : i18n._({ id: "ui.Used {n} tools", message: "Used {n} tools", values: v });
+    }
+  })();
+  return first ? text : text.charAt(0).toLowerCase() + text.slice(1);
+};
+/** "Read 2 files, ran 2 commands": one count per kind, in a fixed order. */
+export function summarizeTools(items: readonly ToolGroupItem[]): string {
+  const parts = burstOrder.map((kind) => [kind, items.filter((i) => i.kind === kind).length] as const).filter(([, n]) => n > 0);
+  return parts.map(([kind, n], i) => burstText(kind, n, i === 0)).join(", ");
+}
+
+function ToolBurst({ items = [], defaultOpen = false, className, ...props }: Pick<ToolGroupProps, "items" | "defaultOpen" | "className">) {
+  const [open, setOpen] = useState(defaultOpen);
+  if (items.length === 0) return null;
+  const failed = items.some((i) => i.state === "failed");
+  return (
+    <div data-slot="tool-group-burst" data-skin-slot="pro" className={cn("flex flex-col text-[13px] text-muted-foreground", className)} {...props}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex items-center gap-1.5 self-start rounded-[var(--pro-radius,8px)] py-0.5 text-start hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+        <ChevronRightIcon aria-hidden className={cn("size-4 shrink-0 transition-transform duration-150 motion-reduce:transition-none", open && "rotate-90")} />
+        <span>{summarizeTools(items)}</span>
+        {failed ? <XIcon aria-hidden className="size-4 text-destructive" /> : null}
+      </button>
+      {open ? (
+        <ul className="ms-2 mt-1 flex flex-col gap-0.5 border-s border-[color:var(--pro-hairline,var(--border))] ps-3">
+          {items.map((item) => (
+            <li key={item.id} data-slot="tool-group-item" data-kind={item.kind} data-state={item.state ?? "done"} className={cn("truncate font-mono text-[12px] tabular-nums", item.state === "failed" && "text-destructive")}>{item.label}</li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+export function ToolGroup(props: ToolGroupProps) {
+  if (props.variant === "burst") return <ToolBurst items={props.items} defaultOpen={props.defaultOpen} className={props.className} />;
+  return <ToolGroupPanel {...props} />;
+}
+
+function ToolGroupPanel({
   label,
-  tools,
+  tools = [],
   open,
   onOpenChange,
   className,
   variant = "card",
+  items: _items,
+  defaultOpen: _defaultOpen,
   ...props
 }: ToolGroupProps) {
   const [openError, setOpenError] = useState<string | null>(null);
