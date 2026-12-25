@@ -1,3 +1,7 @@
+## 0.109.0
+
+- `Actuator.lead_lag` (added in 0.108.0) now counts only the speed the motor really moves at (measured over 0.1 s, and never more than the command's): a motor that follows its command may trail it by that speed times `lead_lag`, a motor a hand holds moves at none and keeps only `max_lead`. In 0.108.0 the command's own speed counted, so a held actuator under a moving command could run ahead by speed times lag.
+
 ## 0.108.0
 
 - `Actuator.lead_lag` (seconds, default 0): while the command moves, `max_lead` grows by the recent speed times this, so a motor that merely trails its command is not taken for a hand. Without it a 60 deg/s antenna move beat a 4 degree lead every tick, the command was reset to the motor each time, and a 165 degree sleep move took 26 s instead of 3. A joint that stops (hand) still holds the command back to `max_lead`.

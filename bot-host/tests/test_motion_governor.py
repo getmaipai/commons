@@ -390,3 +390,12 @@ def test_a_held_moving_actuator_still_cannot_run_ahead_by_more_than_the_lead_and
 def test_an_invalid_lead_lag_is_refused(bad):
     with pytest.raises(ValueError, match="lead_lag"):
         MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=bad),), default_speed=60.0, default_accel=240.0)
+
+
+def test_a_hand_that_holds_an_actuator_from_the_start_leaves_it_only_the_still_lead():
+    """The allowance for tracking lag counts only the speed the motor really moves at: a held one moves at none."""
+    clock = Clock()
+    gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=0.4),), default_speed=60.0, default_accel=240.0, clock=clock)
+    _, measured, rebased = follow(gov, clock, lag_s=0.25, seconds=3.0, hold_after=0.0)
+    assert rebased and max(rebased.values()) <= 4.0 + 2.0
+    assert abs(gov.step({"a": 165.0}, {"a": measured})["a"] - measured) <= 4.0 + 1.0
