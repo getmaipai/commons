@@ -21,6 +21,10 @@ A model `<name>_name.onnx` (input `[1, 16, 96]`, output `[1, 1]`) and a `recipe.
 6. **Check.** `false_reject_rate` on held-out name clips, including mentions ("I told you about Name"): firing on a mention is fine, because Home judges addressed versus mentioned.
 7. **Export.** `export_onnx(head, path)` (needs the `train` extra: `pip install maipai-bot-host[train]`), then `save_record`.
 
+## One command
+
+`python -m maipai_bot_host.tools.name_head_run --name Name --models DIR --kokoro DIR --out DIR --negatives label=DIR --licence label=LICENCE` runs steps 1 to 7 with a local Kokoro voice (sherpa-onnx package folder). Every `--negatives` folder is split by file, so evaluation never sees a training file. Run it with the `train` extra, `sherpa-onnx` and `ffmpeg` installed.
+
 ## Numbers to report
 
 False accepts per hour at the low, medium and high sensitivity thresholds (0.8, 0.65, 0.5), on speech and on household sound separately; false reject rate on held-out name clips; the listener's CPU with and without the head, measured on the bot itself.

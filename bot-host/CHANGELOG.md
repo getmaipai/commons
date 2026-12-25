@@ -1,3 +1,7 @@
+## 0.80.0
+
+- `tools/name_head_data.py` and `tools/name_head_run.py`: the rest of the name head recipe. Sentences with the name in many kinds of speech, sound-alike and television-like negatives, augmentation (gain, speed, synthetic room, noise), and a runner (`python -m maipai_bot_host.tools.name_head_run --name N ...`) that makes clips with a local Kokoro voice, trains, evaluates on held-out voices, sentences and files (false accepts per hour, false rejects), exports the head and writes `recipe.json` with every source's licence.
+
 ## 0.79.0
 
 - `tools/train_name_head.py` and `docs/name-head.md`: a host-side trainer for a name-only wake head, parameterized by the name (so Reachy and StackChan share it). `Embedder` (the listener's mel and embedding pipeline), `windows`, `label_windows`, a small numpy `train`, `export_onnx` (extra `train`), the evaluation numbers `false_accepts_per_hour`, `detected` and `false_reject_rate`, and `recipe_record` (every source needs a licence). No model is shipped here.
