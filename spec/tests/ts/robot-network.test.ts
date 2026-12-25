@@ -33,6 +33,16 @@ describe("robot network contract", () => {
 });
 
 import { matchRobotRoute } from "../../records/robot";
+describe("pairing routes", () => {
+  test("code, poll and redeem are gateway routes on the control grant but never reachable by a robot session", () => {
+    for (const [method, path, group] of [["POST", "/api/auth/quick-connect/code", "pairing"], ["GET", "/api/auth/quick-connect/poll", "pairing"], ["POST", "/api/auth/devices/redeem", "enrollment"]]) {
+      expect(matchRobotRoute(method, path)?.grant).toBe("control");
+      expect(matchRobotRoute(method, path)?.pairingGroup).toBe(group);
+      expect(robotSessionMayReach(method, path)).toBe(false);
+    }
+    expect(matchRobotRoute("GET", "/api/auth/quick-connect/code")).toBeUndefined();
+  });
+});
 describe("matchRobotRoute", () => {
   test("returns the route and its grant, including the firmware download", () => {
     expect(matchRobotRoute("GET", "/api/devices/me/firmware-update/app.bin")?.grant).toBe("control");

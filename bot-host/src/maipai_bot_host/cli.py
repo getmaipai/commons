@@ -22,6 +22,8 @@ def _gateway(args: argparse.Namespace) -> int:
         home_port=args.home_port,
     )
 
+    pairing_ports = {p for p in (args.pairing_ports or "").split(",") if p}
+
     async def serve() -> None:
         async with asyncio.TaskGroup() as group:
             for item in args.ports.split(","):
@@ -29,6 +31,8 @@ def _gateway(args: argparse.Namespace) -> int:
                 if role not in gateway.roles:
                     raise ValueError(f"port role {role!r} is not in --roles")
                 gateway._port_roles[int(raw_port)] = {role}
+                if role == "control" and raw_port in pairing_ports:
+                    gateway.open_pairing(int(raw_port))
                 group.create_task(_serve_port(gateway, args.bind, int(raw_port)))
 
     asyncio.run(serve())
@@ -47,6 +51,11 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--gateway", action="store_true")
     run.add_argument("--bind", default="0.0.0.0")
     run.add_argument("--roles", default="control")
+    run.add_argument(
+        "--pairing-ports",
+        default=os.environ.get("MAIPAI_GATEWAY_PAIRING_PORTS", ""),
+        help="comma-separated control ports of robots that have no device token yet; only these admit quick-connect pairing",
+    )
     run.add_argument("--ports", default=os.environ.get("MAIPAI_GATEWAY_PORTS", "control:62900"))
     run.add_argument("--device-id", default=os.environ.get("MAIPAI_DEVICE_ID", ""))
     run.add_argument(

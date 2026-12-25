@@ -1,3 +1,7 @@
+## [spec-v0.1.611] - 2026-12-25
+
+- `vocab/robot-network.json` gains the three quick-connect routes a gateway-mode robot needs to pair with its one-time Add a robot code: `POST /api/auth/quick-connect/code` and `GET /api/auth/quick-connect/poll` (pairingGroup `pairing`), `POST /api/auth/devices/redeem` (`enrollment`). `robotSessionMayReach` never admits them, so a robot session cannot use them.
+
 ## [spec-v0.1.609] - 2026-12-25
 
 - New `TrackerTick`, who ticked a tracker row cell and when: `row_id`, `column_id`, `value`, `person_id` (set by the hub from the session, never the request body), with the standard id, provenance and clock stamp. Append-only: an untick is another tick. Additive.

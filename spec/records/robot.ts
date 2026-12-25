@@ -22,7 +22,9 @@ export function matchRobotRoute(method: string, path: string): (typeof ROBOT_ROU
 }
 
 export function robotSessionMayReach(method: string, path: string): boolean {
-  return matchRobotRoute(method, path) !== undefined;
+  const route = matchRobotRoute(method, path);
+  // Pairing and enrollment routes carry no session: the gateway admits them by their own rules, never a robot session.
+  return route !== undefined && route.pairingGroup !== "pairing" && route.pairingGroup !== "enrollment";
 }
 
 export function hostedRobotHasRequiredPorts(record: {

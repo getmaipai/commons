@@ -86,6 +86,8 @@ class Gateway:
         enforce_range: bool = True,
         max_source_connections: int = 16,
         max_connections: int = 64,
+        pairing_limit: int = 20,
+        pairing_window_s: float = 60.0,
     ):
         self.routes, self.roles, self.device_id, self.device_token = routes, set(roles), device_id, device_token
         self.token_validator = token_validator or (lambda token: hmac.compare_digest(token, self.device_token))
@@ -100,6 +102,32 @@ class Gateway:
         self.max_source_connections, self.max_connections = max_source_connections, max_connections
         self._active_total = 0
         self._active_sources: dict[str, int] = defaultdict(int)
+        # Pairing window per port: open only for a robot that has no device token yet, closed for good once Home approves
+        # the pairing. Nothing is open until open_pairing() is called, so a gateway that is never told is closed.
+        self._pairing_open: set[int] = set()
+        self.pairing_limit, self.pairing_window_s = pairing_limit, pairing_window_s
+        self._pairing_hits: dict[int, deque[float]] = defaultdict(deque)
+
+    def open_pairing(self, port: int) -> None:
+        """Let the not-yet-paired robot on this control port reach the quick-connect routes."""
+        self._pairing_open.add(port)
+
+    def close_pairing(self, port: int) -> None:
+        self._pairing_open.discard(port)
+
+    def pairing_is_open(self, port: int) -> bool:
+        return port in self._pairing_open
+
+    def pairing_rate_limited(self, port: int) -> bool:
+        """Count one pairing request against the port; True when it is over the limit."""
+        now = time.monotonic()
+        events = self._pairing_hits[port]
+        while events and now - events[0] > self.pairing_window_s:
+            events.popleft()
+        if len(events) >= self.pairing_limit:
+            return True
+        events.append(now)
+        return False
 
     @classmethod
     def from_spec(cls, path: str | Path, **kwargs) -> Gateway:
@@ -138,6 +166,7 @@ class Gateway:
         authorization: str | None,
         roles: set[str] | None = None,
         session_cookie: str | None = None,
+        port: int | None = None,
     ) -> int | Route:
         if device_id != self.device_id:
             return 403
@@ -148,8 +177,11 @@ class Gateway:
         if not any(route.grant in grants.get(role, set()) for role in (roles or self.roles)):
             return 404
         token = authorization.removeprefix("Bearer ") if authorization else ""
-        if route.pairing_group in {"pairing", "enrollment"}:
-            return route
+        if route.pairing_group == "pairing":
+            # The code is the credential, so nothing else is checked, but only while this robot's window is open.
+            return route if port is not None and self.pairing_is_open(port) else 404
+        if route.pairing_group == "enrollment":
+            return route  # the device token in the body is the credential; Home validates it
         bearer_valid = bool(re.fullmatch(r"Bearer [\x21-\x7e]{1,512}", authorization or ""))
         if authorization and not bearer_valid:
             return 401
@@ -257,6 +289,13 @@ class Gateway:
             duplex_path = path in {"/api/voice/duplex", "/api/voice/duplex/"}
             if upgrade and not duplex_path:
                 return await self._reply(writer, 400, b"upgrade refused")
+            pairing_route = next((r for r in self.routes if r.method == method.upper() and r.pairing_group in {"pairing", "enrollment"} and r.pattern.fullmatch(path)), None)
+            if pairing_route is not None:
+                # Exact path, no smuggled query: only the poll token may ride in a query, and only on the poll route.
+                allowed_query = re.fullmatch(r"poll_token=[A-Za-z0-9_.~-]{1,256}", query) if path.rstrip("/").endswith("/poll") else not query
+                if not allowed_query:
+                    self.record_failure(source)
+                    return await self._reply(writer, 404, b"refused")
             auth = headers.get("authorization")
             session_cookie = None
             if "cookie" in headers:
@@ -268,7 +307,9 @@ class Gateway:
             port = port or writer.get_extra_info("sockname")[1]
             bound_device = self._bound_device_ids.get(port, self.device_id)
             role_set = self._port_roles.get(port, self.roles)
-            result = self.authorize(bound_device, method, path, auth, role_set, session_cookie)
+            result = self.authorize(bound_device, method, path, auth, role_set, session_cookie, port)
+            if not isinstance(result, int) and result.pairing_group in {"pairing", "enrollment"} and self.pairing_rate_limited(port):
+                return await self._reply(writer, 429, b"too many pairing requests")
             if isinstance(result, int):
                 self.record_failure(source)
                 return await self._reply(writer, result, b"refused")
@@ -277,7 +318,7 @@ class Gateway:
                 headers["_bound_device"] = bound_device
                 return await self._websocket(reader, writer, target, headers, source)
             length = int(headers.get("content-length", "0"))
-            cap = 8 * 1024 * 1024 if result.grant == "camera" else 1024 * 1024
+            cap = 4096 if result.pairing_group in {"pairing", "enrollment"} else 8 * 1024 * 1024 if result.grant == "camera" else 1024 * 1024
             if length > cap:
                 return await self._reply(writer, 413, b"body too large")
             body = await asyncio.wait_for(reader.readexactly(length), 10) if length else b""
@@ -311,9 +352,15 @@ class Gateway:
                 self.record_failure(source)
             writer.write(status_line)
             await writer.drain()
+            watch = result.pairing_group == "pairing" and status == 200 and path.rstrip("/").endswith("/poll")
+            tail = b""
             while chunk := await asyncio.wait_for(upstream_reader.read(65536), 60):
+                if watch and len(tail) < 8192:
+                    tail += chunk
                 writer.write(chunk)
                 await writer.drain()
+            if watch and b'"approved"' in tail:
+                self.close_pairing(port)  # the robot has its token: the window never opens again until Home says so
             upstream_writer.close()
             await upstream_writer.wait_closed()
         except (asyncio.IncompleteReadError, asyncio.LimitOverrunError, TimeoutError, OSError, ValueError):
@@ -380,6 +427,6 @@ class Gateway:
 
     @staticmethod
     async def _reply(writer: asyncio.StreamWriter, status: int, body: bytes) -> None:
-        reason = {401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 502: "Bad Gateway"}.get(status, "Error")
+        reason = {401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 413: "Payload Too Large", 429: "Too Many Requests", 502: "Bad Gateway"}.get(status, "Error")
         writer.write(f"HTTP/1.1 {status} {reason}\r\nContent-Length: {len(body)}\r\nConnection: close\r\n\r\n".encode() + body)
         await writer.drain()
