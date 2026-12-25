@@ -1,3 +1,7 @@
+## 0.71.0
+
+- `speech/duplex.DuplexClient` takes hooks for a body with its own leases and watchers: `base_source` (Home's voice address afresh on every connect), `on_unreachable` (refresh the lease), `off_hint` (the bot's own next step when Home has duplex off), `run(..., tasks=[...], on_first_block=...)` (extra watchers beside the session; the first to finish ends the run). `on_open` and every `DuplexHandler` method may now be async. Without the hooks nothing changes.
+
 ## 0.70.0
 
 - `presence/first_sign.py`: `FirstSign`, the first sign of a hand on the body: a few readings in a row that the body's own move cannot make (a steady pull off one g, or a turn with the body still and no sound playing). Moved from the Reachy agent's handling watch; any IMU reading with `accelerometer` and `gyroscope` fits.

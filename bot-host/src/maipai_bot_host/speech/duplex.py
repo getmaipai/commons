@@ -15,11 +15,12 @@ s16le 16 kHz mono; JSON ``audio`` (a reply generation starts), ``flush`` (cut th
 from __future__ import annotations
 
 import asyncio
+import inspect
 import json
 import math
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable, Sequence
 from typing import Any
 
 import numpy as np
@@ -186,9 +187,18 @@ class DuplexClient:
         url: str = "",
         ssl_context: Any = None,
         ping_s: float = PING_S,
+        base_source: Callable[[], str] | None = None,
+        on_unreachable: Callable[[], Any] | None = None,
+        off_hint: str = "turn it on in Home's voice settings",
     ) -> None:
+        """``base_source`` returns Home's voice address afresh on every connect (a leased port); ``on_unreachable`` runs when
+        Home cannot be reached (refresh the lease); ``off_hint`` is the next step shown when Home has full duplex off."""
         self.base = base.rstrip("/")
+        self.fixed_url = url
         self.url = url or (ws_url(self.base) if self.base else "")
+        self.base_source = base_source
+        self.on_unreachable = on_unreachable
+        self.off_hint = off_hint
         self.endpoint = endpoint
         self.device = device
         self.sign_in = sign_in
@@ -201,6 +211,10 @@ class DuplexClient:
         from websockets.asyncio.client import connect
         from websockets.exceptions import InvalidStatus
 
+        if self.base_source is not None:
+            self.base = (self.base_source() or "").rstrip("/")
+            if not self.fixed_url:
+                self.url = ws_url(self.base) if self.base else ""
         if not self.base:
             raise DuplexFault("Home's address is not set; pair this bot with Home, then try again")
         loop = asyncio.get_running_loop()
@@ -229,9 +243,11 @@ class DuplexClient:
                     self.cookie = None  # the sign-in ran out: do it again once
                     continue
                 if status == 404:
-                    raise DuplexOff("Home answered 404: full duplex voice is off there; turn it on in Home's voice settings") from None
+                    raise DuplexOff(f"Home answered 404: full duplex voice is off there; {self.off_hint}") from None
                 raise DuplexFault(f"Home refused the voice connection ({status}); pair this bot with Home again") from None
             except (TimeoutError, OSError) as exc:
+                if self.on_unreachable is not None:
+                    await _settle(self.on_unreachable())
                 raise DuplexFault(f"could not reach MaiPai Home at {self.base} ({exc}); check that Home is on") from None
         raise DuplexFault("Home refused the voice connection; pair this bot with Home again")
 
@@ -247,41 +263,48 @@ class DuplexClient:
         player: Any,
         *,
         hello: dict[str, Any] | None = None,
-        on_open: Callable[[], None] | None = None,
+        on_open: Callable[[], Any] | None = None,
+        on_first_block: Callable[[], Any] | None = None,
+        tasks: Sequence[Callable[[Any], Awaitable[Any]]] = (),
     ) -> str:
         """Connect, say hello and stream until Home closes the socket, asks the bot to sleep, or the task is canceled.
 
         ``mic`` is filled by the body with 20 ms s16le blocks (see ``hold``); blocks queued while Home connects are sent first.
         Returns ``"sleep"`` when Home asked the bot to sleep and ``"closed"`` when Home closed the socket. Faults raise
         ``DuplexFault``.
+
+        Hooks for a body with more to do: ``on_open`` and the handler methods may be async; ``on_first_block`` runs after the
+        first microphone block went out; each of ``tasks`` is called with the socket and runs beside the session, and the first
+        one to finish ends the run with its return value (``"sleep"`` or any reason string; ``None`` counts as ``"closed"``).
         """
         from websockets.exceptions import ConnectionClosed
 
         socket = await self.connect()
         self.socket = socket
-        tasks: list[asyncio.Task] = []
+        running: list[asyncio.Task] = []
         try:
             await socket.send(json.dumps({"type": "hello", "endpoint": self.endpoint, "device": self.device, **(hello or {})}))
             if on_open is not None:
-                on_open()
-            tasks = [
-                asyncio.create_task(self._send(mic, socket)),
+                await _settle(on_open())
+            running = [
+                asyncio.create_task(self._send(mic, socket, on_first_block)),
                 asyncio.create_task(self._listen(socket, handler)),
                 asyncio.create_task(self._report(socket, player)),
+                *(asyncio.create_task(extra(socket)) for extra in tasks),
             ]
-            done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+            done, _ = await asyncio.wait(running, return_when=asyncio.FIRST_COMPLETED)
             for task in done:
                 try:
                     outcome = task.result()
                 except ConnectionClosed:
                     return "closed"
-                if outcome == "sleep":
-                    return "sleep"
+                if isinstance(outcome, str) and outcome != "closed":
+                    return outcome
             return "closed"
         finally:
-            for task in tasks:
+            for task in running:
                 task.cancel()
-            await asyncio.gather(*tasks, return_exceptions=True)
+            await asyncio.gather(*running, return_exceptions=True)
             self.socket = None
             try:
                 await asyncio.wait_for(socket.close(), 2)
@@ -289,9 +312,13 @@ class DuplexClient:
                 pass
 
     @staticmethod
-    async def _send(mic: asyncio.Queue, socket: Any) -> None:
+    async def _send(mic: asyncio.Queue, socket: Any, on_first_block: Callable[[], Any] | None = None) -> None:
+        first = on_first_block
         while True:
             await socket.send(await mic.get())
+            if first is not None:
+                notify, first = first, None
+                await _settle(notify())
 
     @staticmethod
     async def _report(socket: Any, player: Any) -> None:
@@ -304,7 +331,7 @@ class DuplexClient:
     async def _listen(socket: Any, handler: DuplexHandler) -> str:
         async for message in socket:
             if isinstance(message, (bytes, bytearray)):
-                handler.audio(bytes(message))
+                await _settle(handler.audio(bytes(message)))
                 continue
             try:
                 payload = json.loads(message)
@@ -314,30 +341,38 @@ class DuplexClient:
                 continue
             kind = payload.get("type")
             if kind == "audio":
-                handler.audio_start(_int(payload.get("generation"), 0))
+                await _settle(handler.audio_start(_int(payload.get("generation"), 0)))
             elif kind == "flush":
-                handler.flush(_int(payload.get("fade_ms"), 120))
+                await _settle(handler.flush(_int(payload.get("fade_ms"), 120)))
             elif kind == "command" and payload.get("name") == "sleep":
-                while not handler.drained():
+                while not await _settle(handler.drained()):
                     await asyncio.sleep(0.02)
                 await asyncio.sleep(PLAYOUT_DRAIN_S)
                 return "sleep"
             elif kind == "command":
-                handler.command(payload)
+                await _settle(handler.command(payload))
             elif kind == "cue":
-                handler.cue(payload)
+                await _settle(handler.cue(payload))
             elif kind == "look":
-                handler.look()
+                await _settle(handler.look())
             elif kind == "state":
-                handler.state(str(payload.get("value", "")))
+                await _settle(handler.state(str(payload.get("value", ""))))
             elif kind == "transcript":
                 if payload.get("final", True):
-                    handler.transcript(
-                        "user" if payload.get("role") == "user" else "assistant", " ".join(str(payload.get("text", "")).split())
+                    await _settle(
+                        handler.transcript(
+                            "user" if payload.get("role") == "user" else "assistant",
+                            " ".join(str(payload.get("text", "")).split()),
+                        )
                     )
             else:
-                handler.other(kind if isinstance(kind, str) else None, payload)
+                await _settle(handler.other(kind if isinstance(kind, str) else None, payload))
         return "closed"
+
+
+async def _settle(value: Any) -> Any:
+    """A hook may be plain or async: await it when it is."""
+    return await value if inspect.isawaitable(value) else value
 
 
 def _int(value: Any, default: int) -> int:

@@ -245,3 +245,101 @@ def test_a_refusal_and_an_unreachable_home_are_faults_with_a_next_step():
         asyncio.run(refused())
     with pytest.raises(DuplexFault, match="check that Home is on"):
         asyncio.run(DuplexClient("http://127.0.0.1:9", lambda: "x", endpoint="x").run(asyncio.Queue(), Recorder(), DuplexPlayer()))
+
+
+# --- hooks for a body with its own leases, traces and watchers --------------------------------------------------------------------
+
+
+def test_the_address_comes_from_base_source_each_attempt_and_unreachable_calls_back():
+    async def go():
+        home = StandInHome([json.dumps({"type": "command", "name": "sleep"})])
+        server, base = await start(home)
+        refreshed = []
+        try:
+            client = DuplexClient("http://leased.invalid", lambda: "good", endpoint="x", base_source=lambda: base)
+            assert await asyncio.wait_for(client.run(asyncio.Queue(), Recorder(), DuplexPlayer()), 5) == "sleep"
+            assert client.base == base and home.seen[0].startswith("http://127.0.0.1")
+        finally:
+            server.close()
+        gone = DuplexClient("http://127.0.0.1:9", lambda: "x", endpoint="x", on_unreachable=lambda: refreshed.append(1))
+        with pytest.raises(DuplexFault, match="check that Home is on"):
+            await gone.run(asyncio.Queue(), Recorder(), DuplexPlayer())
+        return refreshed
+
+    assert asyncio.run(go()) == [1]
+
+
+def test_the_wording_of_a_fault_can_name_the_bots_own_next_step():
+    async def go():
+        home = StandInHome(status=404)
+        server, base = await start(home)
+        try:
+            client = DuplexClient(base, lambda: "good", endpoint="x", off_hint="say the wake word again")
+            await client.run(asyncio.Queue(), Recorder(), DuplexPlayer())
+        finally:
+            server.close()
+
+    with pytest.raises(duplex.DuplexOff, match="say the wake word again"):
+        asyncio.run(go())
+
+
+def test_extra_tasks_run_beside_the_session_and_one_that_ends_ends_the_run():
+    async def go():
+        home = StandInHome()
+        server, base = await start(home)
+        seen = []
+
+        async def watcher(socket):
+            seen.append("started")
+            await asyncio.sleep(0.1)
+            return "idle"
+
+        try:
+            client = DuplexClient(base, lambda: "good", endpoint="x")
+            return await asyncio.wait_for(client.run(asyncio.Queue(), Recorder(), DuplexPlayer(), tasks=[watcher]), 5), seen
+        finally:
+            server.close()
+
+    assert asyncio.run(go()) == ("idle", ["started"])
+
+
+def test_handlers_may_be_async_and_the_first_block_and_open_hooks_fire():
+    async def go():
+        home = StandInHome(
+            [
+                json.dumps({"type": "trace", "id": "t1"}),
+                json.dumps({"type": "state", "value": "thinking"}),
+                json.dumps({"type": "command", "name": "sleep"}),
+            ]
+        )
+        server, base = await start(home)
+        events = []
+
+        class Async(DuplexHandler):
+            async def other(self, kind, payload):
+                await asyncio.sleep(0)
+                events.append(("other", kind))
+
+            async def state(self, value):
+                await asyncio.sleep(0)
+                events.append(("state", value))
+
+        async def opened():
+            await asyncio.sleep(0)
+            events.append("open")
+
+        try:
+            mic = asyncio.Queue()
+            duplex.hold(mic, block())
+            client = DuplexClient(base, lambda: "good", endpoint="x")
+            reason = await asyncio.wait_for(
+                client.run(mic, Async(), DuplexPlayer(), on_open=opened, on_first_block=lambda: events.append("first")), 5
+            )
+            return reason, events
+        finally:
+            server.close()
+
+    reason, events = asyncio.run(go())
+    assert reason == "sleep"
+    assert events[0] == "open" and "first" in events
+    assert ("other", "trace") in events and ("state", "thinking") in events
