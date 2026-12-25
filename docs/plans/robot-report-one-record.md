@@ -5,11 +5,11 @@ audience: developer
 ---
 # One report from a robot to its hub: spec change for retiring the check-in
 
-Proposed, nothing built. StackChan sends its hub two reports: the pulse and an older check-in. Twelve check-in fields that Home reads, plus two that guard against a crash loop, have no home in `RobotPulse` or `RobotState`. This note proposes where each goes, in bot-neutral names, so the check-in can be retired. The owner reads it before any spec, hub or robot change.
+Proposed, nothing built. StackChan sends its hub a pulse and an older check-in. Fourteen check-in fields have no place in `RobotPulse` or `RobotState`; this note proposes where each goes so the check-in can retire. The owner reads it before any change.
 
 ## Why
 
-Two reports of one robot to one hub is a second copy, which the platform rules forbid. The end state is the pulse and the state record only. The order is spec, then hub, then robot.
+Two reports of one robot to one hub is a second copy. The end state is the pulse and the state record only, built spec first, then hub, then robot.
 
 ## The fields
 
