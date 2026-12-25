@@ -102,6 +102,7 @@ link/lifecycle.py
 link/offline.py
 link/pairing_flow.py
 link/plain_sender.py
+link/plain_session.py
 link/prints.py
 link/rediscovery.py
 link/replay.py

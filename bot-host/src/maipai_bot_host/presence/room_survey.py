@@ -3,6 +3,11 @@
 Bot-neutral: the plan, the look-by-look loop and the trigger (after a carry that settled, and now and then while idle)
 are here; a body supplies ``move``, ``grab``, ``held`` and ``heard``. ``post_frame`` and ``finish_survey`` talk to
 Home's two routes (``/api/devices/me/survey/<id>/frame`` and ``/finish``). Moved in from the first bot that ran it.
+
+The two calls go out through ``session`` (anything with a ``requests``-shaped ``post``): ``requests`` itself by default, or
+``link.plain_session.PlainSession`` for a body that has only the standard library; ``requests`` is not imported until it is
+used. ``cookie_line`` is a whole ``name=value`` sign-in cookie (a body that redeemed its own); ``origin`` adds the ``Origin``
+header Home's cross-site check reads.
 """
 
 from __future__ import annotations
@@ -13,8 +18,6 @@ import random
 import string
 import time
 from typing import Any
-
-import requests
 
 log = logging.getLogger(__name__)
 
@@ -197,23 +200,48 @@ def survey_id(rng: Any = random) -> str:
     return "".join(rng.choice(string.ascii_letters + string.digits) for _ in range(ID_LEN))
 
 
+def _http(session: Any) -> Any:
+    if session is not None:
+        return session
+    import requests  # only a body that gives no session needs it
+
+    return requests
+
+
+def _headers(content_type: str, cookie: str, cookie_line: str | None, origin: str | None) -> dict[str, str]:
+    headers = {"Content-Type": content_type, "Cookie": cookie_line if cookie_line else f"session={cookie}"}
+    if origin:
+        headers["Origin"] = origin
+    return headers
+
+
 def post_frame(
-    base: str, cookie: str, sid: str, jpeg: bytes, yaw: float, pitch: float, seen: dict | None = None, *, session: Any = None
+    base: str,
+    cookie: str,
+    sid: str,
+    jpeg: bytes,
+    yaw: float,
+    pitch: float,
+    seen: dict | None = None,
+    *,
+    session: Any = None,
+    cookie_line: str | None = None,
+    origin: str | None = None,
 ) -> int:
     """Send one picture: the HTTP status Home answered, or 0 when Home could not be reached.
 
     ``yaw`` is positive to the robot's left, in degrees. ``seen["recognized"]`` is set when Home says it already knows the room.
     """
-    http = session or requests
+    http = _http(session)
     try:
         response = http.post(
             f"{base.rstrip('/')}/api/devices/me/survey/{sid}/frame",
             params={"yaw": yaw, "pitch": pitch},
             data=jpeg,
-            headers={"Content-Type": "image/jpeg", "Cookie": f"session={cookie}"},
+            headers=_headers("image/jpeg", cookie, cookie_line, origin),
             timeout=HTTP_TIMEOUT_S,
         )
-    except (requests.RequestException, OSError) as exc:
+    except OSError as exc:  # requests' own errors are OSError too
         log.warning(
             "Home could not be reached for the room survey (%s). Check that Home is running; the survey is tried again later.",
             type(exc).__name__,
@@ -227,17 +255,19 @@ def post_frame(
     return int(response.status_code)
 
 
-def finish_survey(base: str, cookie: str, sid: str, *, session: Any = None) -> dict | None:
+def finish_survey(
+    base: str, cookie: str, sid: str, *, session: Any = None, cookie_line: str | None = None, origin: str | None = None
+) -> dict | None:
     """Ask Home what the pictures added up to: its reply, or None when it did not answer."""
-    http = session or requests
+    http = _http(session)
     try:
         response = http.post(
             f"{base.rstrip('/')}/api/devices/me/survey/{sid}/finish",
             data=json.dumps({}),
-            headers={"Content-Type": "application/json", "Cookie": f"session={cookie}"},
+            headers=_headers("application/json", cookie, cookie_line, origin),
             timeout=HTTP_TIMEOUT_S,
         )
         reply = response.json() if response.status_code == 200 else None
-    except (requests.RequestException, OSError, ValueError):
+    except (OSError, ValueError):
         return None
     return reply if isinstance(reply, dict) else None

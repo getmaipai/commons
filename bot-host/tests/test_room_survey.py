@@ -251,3 +251,52 @@ def test_a_body_with_a_narrow_neck_keeps_its_glances_inside_its_limit():
 
     for seed in range(40):
         assert all(abs(yaw) <= 60.0 for yaw, _pitch, _pause in survey.glance_plan(random.Random(seed), limit_deg=60.0))
+
+
+def test_a_body_with_its_own_cookie_and_only_the_standard_library_posts_the_same_two_calls():
+    import io
+    import urllib.error
+
+    from maipai_bot_host.link.plain_session import PlainSession
+
+    sent = []
+
+    class _Reply(io.BytesIO):
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    def opener(request, timeout):
+        sent.append(request)
+        if request.full_url.endswith("/finish"):
+            return _Reply(b'{"verdict": "known", "place_name": "kitchen"}')
+        return _Reply(b'{"recognized": true}')
+
+    http = PlainSession(opener=opener)
+    seen = {}
+    base = "https://hub.example.com:62901"
+    status = survey.post_frame(base, "", "sid1", b"jpeg", 30.0, -5.0, seen, session=http, cookie_line="sess=abc", origin=base)
+    assert status == 200 and seen == {"recognized": True}
+    frame = sent[0]
+    assert frame.full_url == f"{base}/api/devices/me/survey/sid1/frame?yaw=30.0&pitch=-5.0" and frame.data == b"jpeg"
+    assert frame.get_method() == "POST" and frame.get_header("Cookie") == "sess=abc" and frame.get_header("Origin") == base
+    assert frame.get_header("Content-type") == "image/jpeg"
+    reply = survey.finish_survey(base, "", "sid1", session=http, cookie_line="sess=abc", origin=base)
+    assert reply == {"verdict": "known", "place_name": "kitchen"} and sent[1].data == b"{}"
+
+    def refused(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, 403, "no", None, io.BytesIO(b"no"))
+
+    assert survey.post_frame(base, "", "s", b"j", 0.0, 0.0, session=PlainSession(opener=refused), cookie_line="sess=abc") == 403
+
+    def down(request, timeout):
+        raise urllib.error.URLError("down")
+
+    gone = PlainSession(opener=down)
+    assert survey.post_frame(base, "", "s", b"j", 0.0, 0.0, session=gone, cookie_line="sess=abc") == 0
+    assert survey.finish_survey(base, "", "s", session=gone, cookie_line="sess=abc") is None
+    assert "requests" not in vars(survey), "the survey module must not import requests for a body that brings its own session"
