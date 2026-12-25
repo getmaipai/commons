@@ -8,9 +8,10 @@ sent; a part that is not known is left out, never filled in. This is the one def
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from typing import Any
 
+from maipai_bot_host import capabilities as capabilities_module
 from maipai_bot_host import health_record, power_panel
 
 TURN_ACTIVITIES = ("listening", "thinking", "speaking")
@@ -61,6 +62,7 @@ def build_frame(
     power: Mapping[str, Any] | None = None,
     health: Mapping[str, Any] | None = None,
     null_battery: bool = True,
+    capabilities: Iterable[str] | None = None,
 ) -> dict[str, Any]:
     """The frame for one report.
 
@@ -68,7 +70,9 @@ def build_frame(
     hands them in (built with ``power_panel.reading_from`` and ``health_record.record_from``). The flat battery fields follow the power
     record; ``app_version`` is the bot program's release and ``daemon_version`` the robot daemon's (the firmware line of the hub's
     status), each sent only when the bot knows it; ``null_battery`` False leaves ``battery_level`` out when there is none
-    instead of sending null.
+    instead of sending null. ``capabilities`` is the bot's declared capability names (``identity.declared_capabilities()``). Given, the
+    frame carries them sorted, so Home can write the body block of the companion prompt from what the bot really has. Left out (the
+    default), the frame is byte-for-byte what it was, and Home reads that as unknown, never as none.
     """
     power = power_panel.reading(now=now) if power is None else power
     frame: dict[str, Any] = {
@@ -96,4 +100,6 @@ def build_frame(
         frame["app_version"] = app_version
     if daemon_version:
         frame["daemon_version"] = daemon_version
+    if capabilities is not None:
+        frame["capabilities"] = sorted(capabilities_module.validate(capabilities))
     return frame

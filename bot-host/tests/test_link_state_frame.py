@@ -117,3 +117,25 @@ def test_the_program_and_daemon_versions_are_sent_only_when_known():
     assert both["app_version"] == "1.2.3" and both["daemon_version"] == "1.7.0"
     neither = state_frame.build_frame(**base)
     assert "app_version" not in neither and "daemon_version" not in neither
+
+
+def test_capabilities_are_sent_sorted_only_when_handed_in():
+    base = dict(connected=True, resting=False, in_turn=False, turn_state=None, muted=False, tracking=False, now=NOW)
+    power = {"state": "plugged", "volts": 7.5, "updated_at": NOW - 5}
+    without = state_frame.build_frame(power=power, health={"updated_at": NOW - 5}, **base)
+    assert "capabilities" not in without
+    frame = state_frame.build_frame(power=power, health={"updated_at": NOW - 5}, capabilities={"motion", "camera", "face_display"}, **base)
+    assert frame["capabilities"] == ["camera", "face_display", "motion"]
+    empty = state_frame.build_frame(power=power, health={"updated_at": NOW - 5}, capabilities=[], **base)
+    assert empty["capabilities"] == []
+
+
+def test_an_unknown_capability_name_is_refused_with_the_fix():
+    base = dict(connected=True, resting=False, in_turn=False, turn_state=None, muted=False, tracking=False, now=NOW)
+    with pytest.raises(ValueError, match="Unknown bot capability"):
+        state_frame.build_frame(
+            power={"state": "plugged", "volts": 7.5, "updated_at": NOW - 5},
+            health={"updated_at": NOW - 5},
+            capabilities=["warp_drive"],
+            **base,
+        )

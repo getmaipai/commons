@@ -84,6 +84,8 @@ def test_capability_registry_has_the_agreed_names():
         "self_voice_guard",
         "shared_look",
         "speaker_id",
+        "face_display",
+        "touch",
         "wake_word",
         "wake_physical",
         "wake_soft_word",

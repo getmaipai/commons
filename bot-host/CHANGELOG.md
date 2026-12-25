@@ -1,3 +1,7 @@
+## 0.93.0
+
+- `link.state_frame.build_frame` takes `capabilities` (the bot's declared names, `identity.declared_capabilities()`) and sends them sorted in the state frame. Left out, the frame is unchanged and Home reads the list as unknown. Home (spec 0.1.612 `RobotState.capabilities`) writes the body block of the companion prompt from them. Two new capability names: `face_display` and `touch`.
+
 ## 0.92.0
 
 - `name_head_run`: `--cache DIR` keeps every embedding on disk by a key (so a stopped run resumes; a rerun of a finished run takes seconds), each clip is made from a generator seeded by its key, and progress lines print to stderr every 100 clips or files.
