@@ -211,6 +211,7 @@ settings_ui/p_brainwiz.py
 settings_ui/p_dashlang.py
 settings_ui/p_interpreter.py
 settings_ui/p_language_coach.py
+settings_ui/p_minichip.py
 settings_ui/p_network.py
 settings_ui/p_system.py
 settings_ui/p_time.py

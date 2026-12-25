@@ -1,3 +1,7 @@
+## 0.107.0
+
+- `settings_ui.shared("minichip")` (`settings_ui/p_minichip.py`): the Mini AI chip on the Home card (`miniChipEl`, `miniChip`, the `.mchip` styles), drawn once for both bots; the only difference was the API prefix (`__API__/brain/mini-ai`).
+
 ## 0.106.0
 
 - `settings_ui.shared("voice")` (`settings_ui/p_voice.py`): the voice list (installed, download with progress, Play) as `voiceList(o)` and the wake word maker as `wakeMakerView(page)`, lifted from the two bots' identical copies. `o.choose` turns on radio rows for a bot that lets the person pick a voice; `o.body` adds fields (the picked robot) to the Play request. No new route or seam: the routes are the shared `voices`, `voice/test`, `voices/download` and `wakeword` ones. The Voice page's rows and the speech and listening settings stay each bot's own.

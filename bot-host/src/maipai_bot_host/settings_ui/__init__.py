@@ -34,6 +34,7 @@ SHARED = {
     "network": "maipai_bot_host.settings_ui.p_network",
     "time": "maipai_bot_host.settings_ui.p_time",
     "voice": "maipai_bot_host.settings_ui.p_voice",
+    "minichip": "maipai_bot_host.settings_ui.p_minichip",
 }
 
 
