@@ -214,6 +214,7 @@ settings_ui/p_language_coach.py
 settings_ui/p_network.py
 settings_ui/p_system.py
 settings_ui/p_time.py
+settings_ui/p_voice.py
 settings_ui/p_wake.py
 settings_ui/p_web_search.py
 settings_ui/shell.py

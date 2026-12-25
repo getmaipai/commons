@@ -33,6 +33,7 @@ SHARED = {
     "wake": "maipai_bot_host.settings_ui.p_wake",
     "network": "maipai_bot_host.settings_ui.p_network",
     "time": "maipai_bot_host.settings_ui.p_time",
+    "voice": "maipai_bot_host.settings_ui.p_voice",
 }
 
 

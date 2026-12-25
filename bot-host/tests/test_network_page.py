@@ -144,3 +144,12 @@ def test_the_page_module_is_shared_and_names_no_bot():
     assert "__API__/network" in module.JS
     low = module.JS.lower()
     assert "stackchan" not in low and "reachy" not in low and "tskey" not in low
+
+
+def test_the_rows_go_on_the_bots_network_page_or_on_its_system_page():
+    from maipai_bot_host import settings_ui
+
+    js = settings_ui.shared("network")[0].JS
+    assert "const NETP=FRONT.network?'network':'system'" in js
+    assert "page:'network'" not in js and "DETAIL['network/" not in js and "nav('network'" not in js
+    assert "DETAIL[NETP+'/check']" in js and "detailHead(T('nw.check'),NETP)" in js

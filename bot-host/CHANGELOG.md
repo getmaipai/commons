@@ -1,3 +1,8 @@
+## 0.106.0
+
+- `settings_ui.shared("voice")` (`settings_ui/p_voice.py`): the voice list (installed, download with progress, Play) as `voiceList(o)` and the wake word maker as `wakeMakerView(page)`, lifted from the two bots' identical copies. `o.choose` turns on radio rows for a bot that lets the person pick a voice; `o.body` adds fields (the picked robot) to the Play request. No new route or seam: the routes are the shared `voices`, `voice/test`, `voices/download` and `wakeword` ones. The Voice page's rows and the speech and listening settings stay each bot's own.
+- The Network page's rows (`netcheck`, `netrobots`, `netaway`) sit on the bot's own Network front page when its table has one, else on its System page (`NETP`), so a bot whose navigation is full needs no extra page.
+
 ## 0.105.0
 
 - `time_page` and capability `time_page`: the shared Time page (docs/plans/time-page-shared.md). `sntp_probe` (the source rule, the six-server list, the SNTP test) moves here from StackChan, unchanged; `i18n_time` holds the page words and the plain sentences (English, Spanish) with both privacy disclosures; `seams.set_time_facts(read, save_source, save_zone)` is the bot's part (the zone and the source are the robot's own clock); routes `GET <api>/time?unit=`, `POST <api>/time`, `POST <api>/time/zone` and `POST <api>/time/test` (admin only; capability checked before the import; the source rule runs before the bot sees a name; one test at a time; only the offset comes back); page module `settings_ui.shared("time")` with the row `time`. A robot whose clock the host cannot change passes only `read`: the controls are not drawn.
