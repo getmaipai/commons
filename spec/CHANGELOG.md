@@ -1,3 +1,7 @@
+## [spec-v0.1.607] - 2026-12-24
+
+- Discretion (docs/design/reachy-experience/discretion-design.md, phase 1). New schemas `discretion-topics`, `discretion-scenarios`, `discretion-audience-state`, `discretion-verdict`, `discretion-log-entry`; shipped data `discretion/topics.json` (55 topics) and `discretion/scenarios.json` (82 judge scenarios, each with structured listeners). `memory-record` gains optional `discretion`, `discretion_topics`, `source_kind`, `discretion_owner`, `audience`, `subjects`, `release_at`, `fades_at`, `label_source`. All additive.
+
 ## [spec-v0.1.606] - 2026-12-24
 
 - `device-command` announce payload: new optional `card_kind` (`weather_alert`, `alert`, `notice`) so a robot with a screen can title its notice card. Additive; an absent value is a plain notice.

@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/discretion-topics.schema.json",
+  "title": "DiscretionTopics",
+  "description": "The shipped list of subjects a MaiPai robot and Home hold back (discretion design, section 4). Data the judge reads as descriptions, never matched as keywords. A hit makes an item a discretion item in code. default: discretion = held; judge = the judge decides and doubt holds; never_keep = on the fixed never-kept list, nothing stored.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "date",
+    "defaults",
+    "topics"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "date": {
+      "type": "string"
+    },
+    "defaults": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "discretion",
+          "judge",
+          "never_keep"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/topic"
+      }
+    }
+  },
+  "$defs": {
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "examples",
+        "near_misses",
+        "default",
+        "applies_to",
+        "sources",
+        "origin"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "near_misses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "default": {
+          "enum": [
+            "discretion",
+            "judge",
+            "never_keep"
+          ]
+        },
+        "applies_to": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "subject",
+              "third_party",
+              "minor"
+            ]
+          },
+          "minItems": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "told",
+              "witnessed",
+              "overheard",
+              "inferred",
+              "screen"
+            ]
+          },
+          "minItems": 1
+        },
+        "notes": {
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "seed",
+            "proposed",
+            "admin"
+          ]
+        }
+      }
+    }
+  }
+}

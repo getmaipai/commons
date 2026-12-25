@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/discretion-audience-state.schema.json",
+  "title": "AudienceState",
+  "description": "Runtime state, never stored: who is in earshot at the moment of speaking, each with a class. Built by Home from the scene model; the robot only forwards the evidence. A face or voice unlocks nothing (I12). Unknown is the least trusted class. A screen in playback is not a listener.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "listeners",
+    "at"
+  ],
+  "properties": {
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "surface": {
+      "enum": [
+        "chat",
+        "voice",
+        "robot",
+        "notification",
+        "digest",
+        "people_page"
+      ]
+    },
+    "signed_in_person": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^person-[a-z0-9]{6,}$",
+      "description": "Set only when the person authenticated on their own device or session. Recognition by face or voice never sets it."
+    },
+    "listeners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "class"
+        ],
+        "properties": {
+          "class": {
+            "$ref": "#/$defs/listener_class"
+          },
+          "person": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "listener_class": {
+      "enum": [
+        "household_adult",
+        "household_teen",
+        "household_child",
+        "guest",
+        "unknown"
+      ],
+      "description": "household_*: an enrolled household member at confirmed. guest: an observed person however familiar, or anyone at tentative. unknown: no identity, an unattributed voice in the last 120 s, anyone on a call or a screen in call_suspected."
+    }
+  }
+}

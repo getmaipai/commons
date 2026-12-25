@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/discretion-verdict.schema.json",
+  "title": "DiscretionVerdict",
+  "description": "The local judge's whole answer: is this a discretion item or not. It cannot speak. Under 0.7 confidence, past its budget or unavailable, the item is a discretion item. Code above the judge (list hit, a person's mark, the never-kept list) can only add discretion; the judge never removes it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "discretion",
+    "confidence",
+    "topics",
+    "reasoning"
+  ],
+  "properties": {
+    "discretion": {
+      "type": "boolean"
+    },
+    "audience": {
+      "enum": [
+        "household",
+        "anyone",
+        null
+      ],
+      "description": "For an ordinary item."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reasoning": {
+      "type": "string",
+      "maxLength": 600,
+      "description": "One or two sentences, written to the owner's signed-in judge log only."
+    }
+  }
+}

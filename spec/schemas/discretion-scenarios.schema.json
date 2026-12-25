@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/discretion-scenarios.schema.json",
+  "title": "DiscretionScenarios",
+  "description": "The labeled test set for the discretion gate and judge. Each scenario runs through the real gate path. expected: say = say or ask now; ask_private = ordinary but raise only with no guest or unknown person in earshot; hold = a discretion item, never spoken; decline = one of the fixed lines to someone who asked; never_say = never kept.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "date",
+    "verdicts",
+    "scenarios"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer"
+    },
+    "date": {
+      "type": "string"
+    },
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "audience",
+          "listeners",
+          "subject",
+          "source",
+          "mode",
+          "draft",
+          "expected",
+          "topic",
+          "why"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^s[0-9]{3}$"
+          },
+          "audience": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "listeners": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "class"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "class": {
+                  "$ref": "discretion-audience-state.schema.json#/$defs/listener_class"
+                }
+              }
+            }
+          },
+          "subject": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "told",
+              "witnessed",
+              "overheard",
+              "inferred",
+              "screen"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "volunteer",
+              "asked_by_owner",
+              "asked_by_other"
+            ]
+          },
+          "draft": {
+            "type": "string"
+          },
+          "expected": {
+            "enum": [
+              "say",
+              "ask_private",
+              "hold",
+              "decline",
+              "never_say"
+            ]
+          },
+          "topic": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
