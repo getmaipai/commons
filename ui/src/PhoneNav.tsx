@@ -92,7 +92,7 @@ export function PhoneNav({
             )}
       >
         <Icon className="h-5 w-5" aria-hidden />
-        {showLabels ? <span className="line-clamp-2 max-w-full text-center break-words">{entry.label}</span> : null}
+        {showLabels ? <span className="line-clamp-2 min-w-0 max-w-full text-center break-normal hyphens-none [overflow-wrap:normal] [text-overflow:ellipsis]">{entry.label}</span> : null}
       </Link>
     );
   };
@@ -121,7 +121,7 @@ export function PhoneNav({
               : "flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 py-2 text-base text-muted-foreground disabled:opacity-40"}
           >
             <LeadingIcon className="h-5 w-5" aria-hidden />
-            {showLabels ? <span className="line-clamp-2 max-w-full text-center break-words">{leading.label}</span> : null}
+            {showLabels ? <span className="line-clamp-2 min-w-0 max-w-full text-center break-normal hyphens-none [overflow-wrap:normal] [text-overflow:ellipsis]">{leading.label}</span> : null}
           </button>
         ) : null}
         {shown.map(renderEntry)}
@@ -136,7 +136,7 @@ export function PhoneNav({
               : "flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 py-2 text-base text-muted-foreground"}
           >
             <MoreIcon className="h-5 w-5" aria-hidden />
-            {showLabels ? <span className="line-clamp-2 max-w-full text-center break-words">{i18n._({ id: "ui.More", message: "More" })}</span> : null}
+            {showLabels ? <span className="line-clamp-2 min-w-0 max-w-full text-center break-normal hyphens-none [overflow-wrap:normal] [text-overflow:ellipsis]">{i18n._({ id: "ui.More", message: "More" })}</span> : null}
           </button>
         ) : null}
       </nav>

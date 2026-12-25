@@ -302,4 +302,17 @@ describe("PhoneNav", () => {
     const label = container.querySelector("a span");
     expect(label?.className).toContain("line-clamp-2");
   });
+
+  test("labels never split inside a word: they wrap between words or end in an ellipsis", () => {
+    const { container } = render(<MemoryRouter><PhoneNav entries={FIVE_ENTRIES.slice(0, 2)} trailing={{ to: "/lib", icon: "home", label: "Library" }} more={[{ to: "/x", icon: "home", label: "Extra" }]} variant="docked" /></MemoryRouter>);
+    const labels = Array.from(container.querySelectorAll("nav a span, nav button span"));
+    expect(labels.length).toBeGreaterThan(3);
+    for (const l of labels) {
+      expect(l.className).not.toContain("break-words");
+      expect(l.className).toContain("break-normal");
+      expect(l.className).toContain("hyphens-none");
+      expect(l.className).toContain("[overflow-wrap:normal]");
+      expect(l.className).toContain("min-w-0");
+    }
+  });
 });

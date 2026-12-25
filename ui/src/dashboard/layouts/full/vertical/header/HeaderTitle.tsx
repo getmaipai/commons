@@ -23,14 +23,14 @@ export function HeaderTitle({ icon: EntryIcon, label, heading = false, hideInTop
   return (
     <div
       data-slot="header-title-row"
-      className={cn("flex min-w-0 flex-1 items-center gap-3 px-2", heading && "max-sm:px-0", className)}
+      className={cn("flex min-w-[12ch] flex-1 flex-wrap items-center gap-x-3 px-2", heading && "max-sm:px-0", className)}
       {...(hideInTopRow ? { "data-top-row-hide": "" } : {})}
     >
       <EntryIcon aria-hidden className={cn("text-muted-foreground size-6 shrink-0", heading && "max-sm:hidden")} />
       <Name
         data-slot="header-title"
         title={label}
-        className="min-w-0 flex-1 text-xl leading-tight font-semibold wrap-anywhere line-clamp-2 max-sm:text-base"
+        className="min-w-[8ch] flex-1 text-xl leading-tight font-semibold wrap-anywhere line-clamp-2 max-sm:text-base"
       >
         {label}
       </Name>

@@ -31,4 +31,14 @@ describe("HeaderTitle", () => {
     expect(container.querySelector("h1")).toBeNull();
     expect(container.querySelector("span[data-slot=header-title]")).not.toBeNull();
   });
+
+  test("at a narrow width with large text the row wraps and the title keeps a readable minimum width", () => {
+    const { container } = render(<HeaderTitle icon={getIcon("clock")} label="Timers" />);
+    const row = container.querySelector('[data-slot="header-title-row"]') as HTMLElement;
+    const name = container.querySelector('[data-slot="header-title"]') as HTMLElement;
+    expect(row.className).toContain("flex-wrap");
+    expect(row.className).toContain("min-w-[12ch]");
+    expect(name.className).toContain("min-w-[8ch]");
+    expect(name.className).not.toMatch(/(^|\s)min-w-0(\s|$)/);
+  });
 });
