@@ -1,3 +1,7 @@
+## 0.79.0
+
+- `tools/train_name_head.py` and `docs/name-head.md`: a host-side trainer for a name-only wake head, parameterized by the name (so Reachy and StackChan share it). `Embedder` (the listener's mel and embedding pipeline), `windows`, `label_windows`, a small numpy `train`, `export_onnx` (extra `train`), the evaluation numbers `false_accepts_per_hour`, `detected` and `false_reject_rate`, and `recipe_record` (every source needs a licence). No model is shipped here.
+
 ## 0.78.0
 
 - `wire_types.py` registers `handled` (bot to Home) and `trace` (Home to bot), which the duplex socket already carried.

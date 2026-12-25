@@ -244,6 +244,7 @@ spelling_aliases.py
 supervisor.py
 tailnet_address.py
 tailnet_devices.py
+tools/train_name_head.py
 turn_clock.py
 vision/align.py
 vision/capture.py

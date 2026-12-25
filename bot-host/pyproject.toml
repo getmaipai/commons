@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "maipai-bot-host"
-version = "0.78.0"
+version = "0.79.0"
 description = "The shared host framework for MaiPai robot repos: one server page, brain setup, settings and install for every bot."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -18,11 +18,16 @@ dependencies = [
     "websockets>=15.0,<16",
 ]
 
+[project.optional-dependencies]
+train = ["onnx>=1.17", "onnxruntime>=1.20"]  # tools/train_name_head.py: the host-side name head trainer
+
 [project.scripts]
 maipai-bot-host = "maipai_bot_host.cli:main"
 
 [dependency-groups]
 dev = [
+    "onnx>=1.17",  # the name head trainer's export test
+    "onnxruntime>=1.20",
     "psutil>=6",  # only the one test of measure.budget.psutil_lister; the bots depend on it themselves
     "pytest>=9.1.1",
     "ruff>=0.16.6",
