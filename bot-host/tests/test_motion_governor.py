@@ -407,10 +407,12 @@ TICK = 0.02
 LIMITS = {"antenna": (60.0, 240.0, 4.0), "head": (120.0, 700.0, 10.0)}
 
 
-def lagged(kind):
+def lagged(kind, lead_lag=0.2):
     speed, accel, lead = LIMITS[kind]
     clock = Clock()
-    gov = MotionGovernor((Actuator("a", speed, accel, max_lead=lead, lead_lag=0.2),), default_speed=speed, default_accel=accel, clock=clock)
+    gov = MotionGovernor(
+        (Actuator("a", speed, accel, max_lead=lead, lead_lag=lead_lag),), default_speed=speed, default_accel=accel, clock=clock
+    )
     return gov, clock, speed, accel
 
 
@@ -504,3 +506,84 @@ def test_a_joint_pushed_against_its_motion_or_along_it_is_rebased_and_cannot_whi
     )  # a moving hand: the command trails it by about a step
     assert window_speed(rows, 1, since=2.5) <= speed * 1.05
     assert abs(rows[-1][2] - 165.0) < 2.0
+
+
+def saturating_motor(gov, clock, target, seconds, top=55.0, lag_s=0.1, hand=None):
+    """A motor that cannot follow the limit: speed is the gap over lag_s but never above `top` (the robot's head measured 44 to 104 deg/s
+    against a 120 deg/s command on 2026-12-25 and trailed it by 13 to 16 degrees). Returns (rows, rebased)."""
+    measured = 0.0
+    gov.step({"a": 0.0}, {"a": 0.0})
+    rows, rebased = [], {}
+    for i in range(int(seconds / TICK)):
+        t = i * TICK
+        command = gov.step({"a": target}, {"a": measured})["a"]
+        for k, v in gov.take_rebased().items():
+            rebased[k] = max(rebased.get(k, 0.0), v)
+        forced = hand(t, measured) if hand else None
+        if forced is not None:
+            measured = forced
+        else:
+            speed = max(-top, min(top, (command - measured) / lag_s))
+            measured += speed * TICK
+        rows.append((t, command, measured))
+        clock.now += TICK
+    return rows, rebased
+
+
+@pytest.mark.parametrize("kind, travel, top", [("head", 60.0, 55.0), ("head", 20.0, 55.0), ("head", 100.0, 80.0), ("antenna", 165.0, 45.0)])
+def test_a_motor_that_cannot_keep_up_with_the_limit_is_followed_at_its_own_speed_not_restarted_from_rest(kind, travel, top):
+    """The 25 s sleep stop: the head motors trailed a 120 deg/s command by 13 to 16 degrees, the rebase fired every tick and zeroed the
+    command's speed, so the move crawled. The command must instead hold its lead over the motor and let the motor run at its own best."""
+    gov, clock, speed, accel = lagged(kind, 0.1)
+    lead = LIMITS[kind][2]
+    rows, rebased = saturating_motor(gov, clock, travel, 12.0, top=top)
+    arrived = next((t for t, _, m in rows if abs(travel - m) < 2.0), None)
+    assert arrived is not None and arrived <= travel / (top * 0.8) + 1.0, f"arrived after {arrived}"  # near the motor's own best time
+    assert max(abs(c - m) for _, c, m in rows) <= lead + 0.1 * speed + 1.0  # and the command never ran away from it
+    assert window_speed(rows, 1) <= speed * 1.05
+
+
+def test_a_hand_holding_a_saturated_motor_still_stops_the_command():
+    gov, clock, speed, accel = lagged("head", 0.1)
+    held = {}
+
+    def hand(t, measured):
+        if 0.5 <= t < 3.0:
+            held.setdefault("p", measured)
+            return held["p"]
+        return None
+
+    rows, rebased = saturating_motor(gov, clock, 100.0, 8.0, top=55.0, hand=hand)
+    assert rebased
+    assert all(abs(c - m) <= 10.0 + 0.1 * 35.0 + 1.5 for t, c, m in rows if 0.8 <= t < 3.0)
+    assert abs(rows[-1][2] - 100.0) < 2.0 and window_speed(rows, 1, since=3.0) <= speed * 1.05 + 22.0
+
+
+def delayed_motor(gov, clock, target, seconds, top, lag_s=0.08, dead_s=0.12):
+    """A motor whose position reaches the governor `dead_s` late (the read is old by then) and follows its goal with `lag_s`."""
+    from collections import deque
+
+    pos = 0.0
+    history = deque([0.0] * (round(dead_s / TICK) + 1))
+    gov.step({"a": 0.0}, {"a": 0.0})
+    rows = []
+    for i in range(int(15.0 / TICK)):
+        command = gov.step({"a": target}, {"a": history[0]})["a"]
+        pos += max(-top, min(top, (command - pos) / lag_s)) * TICK
+        history.append(pos)
+        history.popleft()
+        rows.append((i * TICK, command, pos))
+        clock.now += TICK
+    return rows
+
+
+@pytest.mark.parametrize(
+    "kind, travel, top, longest", [("antenna", 165.0, 70.0, 6.0), ("head", 60.0, 110.0, 1.5), ("head", 60.0, 60.0, 2.0)]
+)
+def test_a_motor_whose_reading_arrives_late_does_not_make_the_move_crawl(kind, travel, top, longest):
+    """The 25 s sleep stop (2026-12-25): with a late reading the gap at the limit beat the lead at the start of every ramp, the command was
+    snapped back and its speed zeroed, and the move never got going (this antenna never arrived in 15 s)."""
+    gov, clock, speed, accel = lagged(kind, 0.1)
+    rows = delayed_motor(gov, clock, travel, 15.0, top)
+    arrived = next((t for t, _, m in rows if abs(travel - m) < 2.0), None)
+    assert arrived is not None and arrived <= longest, f"arrived after {arrived}"

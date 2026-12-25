@@ -1,3 +1,7 @@
+## 0.110.2
+
+- `MotionGovernor`: a joint whose command runs more than `max_lead` (plus the `lead_lag` allowance) ahead of the measured position is now clamped to that lead and its command speed is cut to the speed the motor really makes toward it, instead of being snapped onto the motor with its speed zeroed. A motor that cannot keep up, or whose reading arrives late, no longer restarts its ramp every tick (on 2026-12-25 the stop-time sleep took 25 s, and a simulated antenna with a 0.12 s late reading never arrived in 15 s). A held joint still stops the command: the command waits `max_lead` ahead with no speed. Tests: late-reading and saturated motors arrive in the motor's own time; a hand holding a saturated motor still stops the command.
+
 ## 0.110.1
 
 - Tier 1 drafts (nl, pl, tr, sv, da, nb, cs) for the 47 catalog keys the shared Time and Network pages added (`settings.ui.tm.*`, `settings.ui.nw.*`); a bot that pinned 0.104.0 or later failed its own "every catalog key has a draft" test without them. `tests/test_i18n_tier1_complete.py` now fails here when any catalog key lacks a draft in any of the seven languages.

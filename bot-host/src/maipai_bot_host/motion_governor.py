@@ -248,9 +248,17 @@ class MotionGovernor:
                 along = max(0.0, state.measured_velocity * math.copysign(1.0, state.velocity))
                 lead += min(abs(state.velocity), max(along, floor)) * limits.lead_lag
             if lead is not None and seen is not None and math.isfinite(seen) and abs(seen - state.position) > lead:
-                # A hand holds or pushes it: the command must not run on, or the motor would whip to it the moment the hand lets go.
-                self._rebased[name] = max(self._rebased.get(name, 0.0), abs(seen - state.position))
-                state.position, state.velocity = float(seen), 0.0
+                # The command is too far ahead of the motor, a hand holds it or the motor cannot keep up: it comes back to `lead` ahead of
+                # the motor, so it cannot run on and whip when let go. Its speed is cut to the speed the motor really makes toward it: a
+                # motor that is saturated keeps running at its own best (the command waits `lead` ahead), a held one makes none, and the
+                # command stops with it. Snapping the command all the way to the motor and zeroing its speed made a move crawl.
+                gap = state.position - seen
+                self._rebased[name] = max(self._rebased.get(name, 0.0), abs(gap))
+                direction = math.copysign(1.0, gap)
+                toward = max(0.0, state.measured_velocity * direction)
+                state.position = float(seen) + direction * lead
+                moving_that_way = state.velocity * direction > 0.0
+                state.velocity = direction * min(abs(state.velocity), toward) if moving_that_way else 0.0
         before = {name: self._state[name].position for name in targets}
         if self._scale() <= 0.0:  # a condition that holds: nothing moves, and motion restarts from rest when it clears
             for name in targets:
