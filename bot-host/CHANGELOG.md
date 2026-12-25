@@ -1,3 +1,8 @@
+## 0.83.0
+
+- Capability `brain_rediscovery` and `link/rediscovery.py`: a bot finds its brain computer again after the address changes, from the multicast announcement (`parse_announcement`, `Rediscovery` with lost, found and repoint events, `listen_once`). Standard library only. Moved from the Reachy agent.
+- Capability `announce_speech` and `link/announce_speech.py`: say a line Home announced, waiting for a free speaker lease, urgent cutting in, never over a person. The bot supplies `fetch`, `sound` and the lease. Moved from the Reachy agent.
+
 ## 0.82.0
 
 - `behavior_table`: generates the bot behavior parity table from the shipped definitions (`behaviors/behaviors.json`) and per-bot declarations, and `generate()` returns the text. A bot's test compares its committed `docs/design/behavior-parity.md` with it. The data ships in the wheel as `maipai_bot_host/behaviors_data`. Run `python -m maipai_bot_host.behavior_table --out FILE`.

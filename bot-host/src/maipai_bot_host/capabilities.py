@@ -16,6 +16,8 @@ from collections.abc import Iterable
 KNOWN: dict[str, str] = {
     "camera": "The bot has a camera and can look at its surroundings.",
     "canned_clips": "The bot plays the shared canned clips (speech/offline_clips.py) when no voice engine is ready.",
+    "announce_speech": "The bot speaks a line Home announces, waiting for a free speaker (link/announce_speech.py).",
+    "brain_rediscovery": "The bot finds its brain computer again after the address changes (link/rediscovery.py).",
     "care_mood": "The bot has a resting mood that follows how it is cared for, set by the shared mood rule.",
     "child_gate": "The bot applies the shared child and teen reply gate before it speaks.",
     "duplex_voice": "The bot talks to Home over the two-way voice socket (speech/duplex.py).",

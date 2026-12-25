@@ -90,6 +90,7 @@ initiative/alarm.py
 initiative/offer.py
 link/address_walk.py
 link/announce.py
+link/announce_speech.py
 link/assets.py
 link/channel.py
 link/client.py
@@ -99,6 +100,7 @@ link/hello.py
 link/lifecycle.py
 link/offline.py
 link/prints.py
+link/rediscovery.py
 link/replay.py
 link/roster.py
 link/rung0.py

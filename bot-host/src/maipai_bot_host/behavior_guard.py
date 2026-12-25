@@ -28,6 +28,8 @@ from maipai_bot_host import wire_types
 
 # The shared module whose import means "this bot implements the capability".
 CAPABILITY_MODULES: dict[str, tuple[str, ...]] = {
+    "announce_speech": ("maipai_bot_host.link.announce_speech",),
+    "brain_rediscovery": ("maipai_bot_host.link.rediscovery",),
     "canned_clips": ("maipai_bot_host.speech.offline_clips",),
     "care_mood": ("maipai_bot_host.care_mood",),
     "child_gate": ("maipai_bot_host.child_gate",),
