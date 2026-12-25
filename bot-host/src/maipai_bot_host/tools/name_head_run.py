@@ -143,15 +143,15 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     sources: list[dict[str, Any]] = [
         {
             "what": "Kokoro v0.19 text to speech, run locally (synthetic positives and negatives)",
-            "licence": "Apache-2.0",
+            "license": "Apache-2.0",
             "sha256": sha256(Path(args.kokoro) / "model.int8.onnx"),
         },
         {
             "what": "openWakeWord melspectrogram.onnx and embedding_model.onnx feature models (pinned in agent/install.sh)",
-            "licence": "none stated; written confirmation pending (docs/design/reachy-experience/wake-word-license.md)",
+            "license": "none stated; written confirmation pending (docs/design/reachy-experience/wake-word-license.md)",
             "sha256": sha256(Path(args.models) / "embedding_model.onnx"),
         },
-        {"what": "synthetic room impulse and colored noise, generated in name_head_data.augment", "licence": "generated, ours"},
+        {"what": "synthetic room impulse and colored noise, generated in name_head_data.augment", "license": "generated, ours"},
     ]
     held_audio: dict[str, list[np.ndarray]] = {}
     for spec in args.negatives:
@@ -161,11 +161,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             xs.append(t.windows(emb.embed(read_audio(p)), n_emb))
             ys.append(np.zeros(len(xs[-1]), np.float32))
         held_audio[label] = [read_audio(p) for p in held_files]
-        lic = args.licence_of.get(label, "") if hasattr(args, "licence_of") else ""
+        lic = args.license_of.get(label, "") if hasattr(args, "license_of") else ""
         sources.append(
             {
                 "what": f"real negative audio {label} ({len(train_files)} train files, {len(held_files)} held out)",
-                "licence": lic or "UNSET: pass --licence label=licence",
+                "license": lic or "UNSET: pass --license label=license",
             }
         )
     x = np.concatenate([a for a in xs if len(a)])
@@ -227,7 +227,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--kokoro", required=True, help="a sherpa-onnx Kokoro package folder")
     p.add_argument("--out", required=True)
     p.add_argument("--negatives", action="append", default=[], metavar="LABEL=DIR")
-    p.add_argument("--licence", action="append", default=[], metavar="LABEL=LICENCE")
+    p.add_argument("--license", action="append", default=[], metavar="LABEL=LICENSE")
     p.add_argument("--speeds", default="0.9,1.0,1.1")
     p.add_argument("--voices", type=int, default=9)
     p.add_argument("--max-sentences", type=int, default=10_000)
@@ -237,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--pos-weight", type=float, default=3.0)
     p.add_argument("--seed", type=int, default=0)
     args = p.parse_args(argv)
-    args.licence_of = dict(x.split("=", 1) for x in args.licence)
+    args.license_of = dict(x.split("=", 1) for x in args.license)
     record = run(args)
     print(json.dumps(record["metrics"], indent=2))
     return 0

@@ -9,7 +9,7 @@ Summary: `maipai_bot_host.tools.train_name_head` trains a small ONNX head that h
 
 ## What it makes
 
-A model `<name>_name.onnx` (input `[1, 16, 96]`, output `[1, 1]`) and a `recipe.json` beside it that lists every training source with its licence and sha256. `recipe_record` refuses a source with no licence.
+A model `<name>_name.onnx` (input `[1, 16, 96]`, output `[1, 1]`) and a `recipe.json` beside it that lists every training source with its license and sha256. `recipe_record` refuses a source with no license.
 
 ## Steps
 
@@ -23,7 +23,7 @@ A model `<name>_name.onnx` (input `[1, 16, 96]`, output `[1, 1]`) and a `recipe.
 
 ## One command
 
-`python -m maipai_bot_host.tools.name_head_run --name Name --models DIR --kokoro DIR --out DIR --negatives label=DIR --licence label=LICENCE` runs steps 1 to 7 with a local Kokoro voice (sherpa-onnx package folder). Every `--negatives` folder is split by file, so evaluation never sees a training file. Run it with the `train` extra, `sherpa-onnx` and `ffmpeg` installed.
+`python -m maipai_bot_host.tools.name_head_run --name Name --models DIR --kokoro DIR --out DIR --negatives label=DIR --license label=LICENSE` runs steps 1 to 7 with a local Kokoro voice (sherpa-onnx package folder). Every `--negatives` folder is split by file, so evaluation never sees a training file. Run it with the `train` extra, `sherpa-onnx` and `ffmpeg` installed.
 
 ## Numbers to report
 

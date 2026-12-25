@@ -6,7 +6,7 @@ scores the same 96-number embeddings openWakeWord's own head reads, so it adds o
 The pieces, each testable on its own: ``Embedder`` (the mel and embedding models, run exactly as the listener runs them), ``windows`` and
 ``label_windows`` (what counts as a positive), ``train`` (a small numpy network), ``export_onnx`` (needs the ``onnx`` package, the ``train``
 extra), and the numbers a threshold is chosen from: ``false_accepts_per_hour``, ``detected`` and ``false_reject_rate``. ``recipe_record`` is
-the provenance file saved beside the model: every source with its licence and hash.
+the provenance file saved beside the model: every source with its license and hash.
 
 Recipe, in order (the whole thing is in docs/dev/name-head.md): make positive clips (the name inside sentences, spoken by local text to
 speech voices, with room, noise and speed changes) and negative audio (speech without the name, household sound), embed them all with
@@ -212,10 +212,10 @@ def false_reject_rate(clips: list[tuple[np.ndarray, int]], *, after_windows: int
 
 
 def recipe_record(*, name: str, sources: list[dict[str, Any]], counts: dict[str, Any], metrics: dict[str, Any]) -> dict[str, Any]:
-    """The provenance file kept with the model. Every source names its licence; a source without one is refused."""
+    """The provenance file kept with the model. Every source names its license; a source without one is refused."""
     for source in sources:
-        if not source.get("licence"):
-            raise ValueError(f"source {source.get('what', '?')!r} has no licence: record it before the model is shipped")
+        if not source.get("license"):
+            raise ValueError(f"source {source.get('what', '?')!r} has no license: record it before the model is shipped")
     return {"name": name, "sources": sources, "counts": counts, "metrics": metrics}
 
 

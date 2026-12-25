@@ -72,13 +72,13 @@ def test_false_reject_rate_is_the_share_of_clips_missed():
     assert t.false_reject_rate(clips, after_windows=2, threshold=0.8) == 0.5
 
 
-def test_a_recipe_record_lists_every_source_with_its_licence_and_hash():
+def test_a_recipe_record_lists_every_source_with_its_license_and_hash():
     record = t.recipe_record(
         name="Reachy",
-        sources=[{"what": "voices", "licence": "Apache-2.0", "sha256": "ab"}],
+        sources=[{"what": "voices", "license": "Apache-2.0", "sha256": "ab"}],
         counts={"positives": 10},
         metrics={"far_per_hour": {"0.65": 1.0}},
     )
-    assert record["name"] == "Reachy" and record["sources"][0]["licence"] == "Apache-2.0" and record["metrics"]["far_per_hour"]
-    with pytest.raises(ValueError, match="licence"):
+    assert record["name"] == "Reachy" and record["sources"][0]["license"] == "Apache-2.0" and record["metrics"]["far_per_hour"]
+    with pytest.raises(ValueError, match="license"):
         t.recipe_record(name="x", sources=[{"what": "audio", "sha256": "ab"}], counts={}, metrics={})

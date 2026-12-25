@@ -167,7 +167,7 @@ def mix_noise(signal: np.ndarray, noise: np.ndarray, *, snr_db: float) -> np.nda
 
 
 def _room(rng: np.random.Generator) -> np.ndarray:
-    """A synthetic room impulse: decaying noise, 0.1 to 0.5 s (no recorded impulse set, so no licence to track)."""
+    """A synthetic room impulse: decaying noise, 0.1 to 0.5 s (no recorded impulse set, so no license to track)."""
     t60 = rng.uniform(0.1, 0.5)
     n = int(RATE * t60)
     ir = rng.standard_normal(n) * np.exp(-6.9 * np.arange(n) / n)
