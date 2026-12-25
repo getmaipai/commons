@@ -289,10 +289,15 @@ class Gateway:
             duplex_path = path in {"/api/voice/duplex", "/api/voice/duplex/"}
             if upgrade and not duplex_path:
                 return await self._reply(writer, 400, b"upgrade refused")
-            pairing_route = next((r for r in self.routes if r.method == method.upper() and r.pairing_group in {"pairing", "enrollment"} and r.pattern.fullmatch(path)), None)
+            pairing_groups = {"pairing", "enrollment"}
+            pairing_route = next(
+                (r for r in self.routes if r.method == method.upper() and r.pairing_group in pairing_groups and r.pattern.fullmatch(path)),
+                None,
+            )
             if pairing_route is not None:
                 # Exact path, no smuggled query: only the poll token may ride in a query, and only on the poll route.
-                allowed_query = re.fullmatch(r"poll_token=[A-Za-z0-9_.~-]{1,256}", query) if path.rstrip("/").endswith("/poll") else not query
+                is_poll = path.rstrip("/").endswith("/poll")
+                allowed_query = re.fullmatch(r"poll_token=[A-Za-z0-9_.~-]{1,256}", query) if is_poll else not query
                 if not allowed_query:
                     self.record_failure(source)
                     return await self._reply(writer, 404, b"refused")
@@ -308,7 +313,8 @@ class Gateway:
             bound_device = self._bound_device_ids.get(port, self.device_id)
             role_set = self._port_roles.get(port, self.roles)
             result = self.authorize(bound_device, method, path, auth, role_set, session_cookie, port)
-            if not isinstance(result, int) and result.pairing_group in {"pairing", "enrollment"} and self.pairing_rate_limited(port):
+            pairing_hit = not isinstance(result, int) and result.pairing_group in {"pairing", "enrollment"}
+            if pairing_hit and self.pairing_rate_limited(port):
                 return await self._reply(writer, 429, b"too many pairing requests")
             if isinstance(result, int):
                 self.record_failure(source)
@@ -318,7 +324,9 @@ class Gateway:
                 headers["_bound_device"] = bound_device
                 return await self._websocket(reader, writer, target, headers, source)
             length = int(headers.get("content-length", "0"))
-            cap = 4096 if result.pairing_group in {"pairing", "enrollment"} else 8 * 1024 * 1024 if result.grant == "camera" else 1024 * 1024
+            cap = 8 * 1024 * 1024 if result.grant == "camera" else 1024 * 1024
+            if result.pairing_group in {"pairing", "enrollment"}:
+                cap = 4096
             if length > cap:
                 return await self._reply(writer, 413, b"body too large")
             body = await asyncio.wait_for(reader.readexactly(length), 10) if length else b""
@@ -427,6 +435,14 @@ class Gateway:
 
     @staticmethod
     async def _reply(writer: asyncio.StreamWriter, status: int, body: bytes) -> None:
-        reason = {401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 413: "Payload Too Large", 429: "Too Many Requests", 502: "Bad Gateway"}.get(status, "Error")
+        names = {
+            401: "Unauthorized",
+            403: "Forbidden",
+            404: "Not Found",
+            413: "Payload Too Large",
+            429: "Too Many Requests",
+            502: "Bad Gateway",
+        }
+        reason = names.get(status, "Error")
         writer.write(f"HTTP/1.1 {status} {reason}\r\nContent-Length: {len(body)}\r\nConnection: close\r\n\r\n".encode() + body)
         await writer.drain()

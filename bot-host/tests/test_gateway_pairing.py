@@ -18,7 +18,11 @@ async def _session(requests, *, roles=("control",), open_window=True, open_other
 
     async def home(reader, writer):
         data = await reader.readuntil(b"\r\n\r\n")
-        length = int([ln for ln in data.split(b"\r\n") if ln.lower().startswith(b"content-length")][0].split(b":")[1]) if b"ontent-" in data else 0
+        length = (
+            int([ln for ln in data.split(b"\r\n") if ln.lower().startswith(b"content-length")][0].split(b":")[1])
+            if b"ontent-" in data
+            else 0
+        )
         data += await reader.readexactly(length) if length else b""
         seen.append(data)
         body = APPROVED if b"/poll" in data.split(b"\r\n")[0] else home_body
@@ -27,7 +31,9 @@ async def _session(requests, *, roles=("control",), open_window=True, open_other
         writer.close()
 
     server = await asyncio.start_server(home, "127.0.0.1", 0)
-    gateway = Gateway.from_spec(SPEC, roles=set(roles), device_id="robot-a", home_port=server.sockets[0].getsockname()[1], enforce_range=False, **kw)
+    gateway = Gateway.from_spec(
+        SPEC, roles=set(roles), device_id="robot-a", home_port=server.sockets[0].getsockname()[1], enforce_range=False, **kw
+    )
     replies = []
     async with gateway.serve("127.0.0.1", 0) as listener:
         port = listener.sockets[0].getsockname()[1]
@@ -52,7 +58,9 @@ def run(requests, **kw):
 
 
 def post(path, body=b"", extra=""):
-    return (f"POST {path} HTTP/1.1\r\nHost: 127.0.0.1:{{port}}\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n{extra}\r\n").encode() + body
+    return (
+        f"POST {path} HTTP/1.1\r\nHost: 127.0.0.1:{{port}}\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n{extra}\r\n"
+    ).encode() + body
 
 
 def get(path):
@@ -73,14 +81,22 @@ def test_the_code_route_is_closed_until_a_window_is_opened():
 
 def test_an_open_window_forwards_code_poll_and_redeem_without_any_token():
     replies, seen, _ = run(
-        [post("/api/auth/quick-connect/code", CODE_BODY), get("/api/auth/quick-connect/poll?poll_token=abc-123"), post("/api/auth/devices/redeem", b'{"token":"t"}')]
+        [
+            post("/api/auth/quick-connect/code", CODE_BODY),
+            get("/api/auth/quick-connect/poll?poll_token=abc-123"),
+            post("/api/auth/devices/redeem", b'{"token":"t"}'),
+        ]
     )
     assert [status(r) for r in replies] == [200, 200, 200] and len(seen) == 3
 
 
 def test_a_paired_robot_is_refused_once_home_approves_the_poll():
     replies, seen, gateway = run(
-        [post("/api/auth/quick-connect/code", CODE_BODY), get("/api/auth/quick-connect/poll?poll_token=abc"), post("/api/auth/quick-connect/code", CODE_BODY)]
+        [
+            post("/api/auth/quick-connect/code", CODE_BODY),
+            get("/api/auth/quick-connect/poll?poll_token=abc"),
+            post("/api/auth/quick-connect/code", CODE_BODY),
+        ]
     )
     assert [status(r) for r in replies] == [200, 200, 404]
     assert len(seen) == 2 and not gateway.pairing_is_open(gateway.test_port)
@@ -99,17 +115,26 @@ def test_a_port_for_another_role_never_reaches_the_pairing_routes():
 
 def test_wrong_methods_are_refused_even_with_the_window_open():
     replies, seen, _ = run(
-        [get("/api/auth/quick-connect/code"), post("/api/auth/quick-connect/poll?poll_token=a"), get("/api/auth/devices/redeem"),
-         b"PUT /api/auth/quick-connect/code HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 0\r\n\r\n"]
+        [
+            get("/api/auth/quick-connect/code"),
+            post("/api/auth/quick-connect/poll?poll_token=a"),
+            get("/api/auth/devices/redeem"),
+            b"PUT /api/auth/quick-connect/code HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Length: 0\r\n\r\n",
+        ]
     )
     assert all(status(r) == 404 for r in replies) and seen == []
 
 
 def test_query_smuggling_is_refused():
     replies, seen, _ = run(
-        [post("/api/auth/quick-connect/code?x=1", CODE_BODY), post("/api/auth/devices/redeem?token=t", b"{}"),
-         get("/api/auth/quick-connect/poll?poll_token=a&role=admin"), get("/api/auth/quick-connect/poll?token=a"),
-         get("/api/auth/quick-connect/poll?poll_token=a%0d%0aX:1"), get("/api/auth/quick-connect/poll")]
+        [
+            post("/api/auth/quick-connect/code?x=1", CODE_BODY),
+            post("/api/auth/devices/redeem?token=t", b"{}"),
+            get("/api/auth/quick-connect/poll?poll_token=a&role=admin"),
+            get("/api/auth/quick-connect/poll?token=a"),
+            get("/api/auth/quick-connect/poll?poll_token=a%0d%0aX:1"),
+            get("/api/auth/quick-connect/poll"),
+        ]
     )
     assert all(status(r) == 404 for r in replies) and seen == []
 
