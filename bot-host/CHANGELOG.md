@@ -1,3 +1,7 @@
+## 0.77.0
+
+- `behavior_guard` (run `python -m maipai_bot_host.behavior_guard <bot code dir> --debt docs/design/behavior-debt.txt [--seams F] [--capabilities F]` from a bot's `check.sh`) and `wire_types.py`. Fails a bot that sends or handles a Home message type commons does not define, has a behavior module with no commons import and no seam declaration, or implements a commons capability without declaring it (or the reverse). Known offenders live in the bot's debt file, which can only shrink.
+
 ## 0.76.0
 
 - Five capabilities, each defined here with the seam a bot implements: `speaker_lease` (`speech/speaker_lease.py`: safety beats Home speech beats cues, a carry line cuts in; the bot supplies the audio sink), `wake_bearing` (`presence/wake_bearing.py`: where the wake word came from; seam `read_doa()`, `head_yaw()`, with the retry in `sample`), `humane_motion` (`expression/humane_move.py`: head leads, body follows, eased curves; seam `goto(head, body, ease)`; the head's one owner is `presence/head_owner.py`), `idle_gaze` (`presence/idle_gaze.py`; seam `look`) and `ambient_light` (`presence/ambient_light.py`: brightness from the camera exposure; seam `read_exposure()`). `seam_contracts.py` has a `check_*` for each, for a bot to run against its own implementation. Moved from the Reachy agent.
