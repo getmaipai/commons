@@ -274,3 +274,73 @@ def test_a_condition_slows_a_coupled_limit_too():
         out = new
         clock.now += 0.02
     assert out["neck"] > 0.0
+
+
+# --- a hand on the actuator, and the log of what was slowed (bot-host 0.94.0) -------------------------------------------------
+
+HAND = (Actuator("antenna", 40.0, 150.0, max_lead=8.0),)
+
+
+def hand_gov():
+    clock = Clock()
+    return MotionGovernor(HAND, default_speed=120.0, default_accel=700.0, clock=clock), clock
+
+
+def test_a_command_never_runs_ahead_of_a_held_actuator_so_it_cannot_whip_when_let_go():
+    gov, clock = hand_gov()
+    at, held, sent = 0.0, 0.0, []
+    gov.step({"antenna": 0.0}, {"antenna": 0.0})
+    for tick in range(200):  # the caller asks for 90 degrees; a hand holds the antenna at 5
+        clock.now += 0.02
+        held = 5.0
+        sent.append(gov.step({"antenna": 90.0}, {"antenna": held})["antenna"])
+    assert max(abs(s - held) for s in sent) <= 8.0 + 40.0 * 0.02 + 1e-6  # the command stayed within its lead of the hand
+    assert gov.take_rebased()["antenna"] > 0.0
+    # the hand lets go: the antenna is where the command is, and from there it goes at the limit, not in one jump
+    last, at = sent[-1], sent[-1]
+    for _ in range(40):
+        clock.now += 0.02
+        new = gov.step({"antenna": 90.0}, {"antenna": at})["antenna"]
+        assert abs(new - last) / 0.02 <= 40.0 + 1e-6
+        last = at = new
+
+
+def test_an_actuator_with_no_lead_is_not_pulled_back():
+    gov, clock = make()
+    gov.step({"arm": 0.0}, {"arm": 0.0})
+    for _ in range(20):
+        clock.now += 0.02
+        gov.step({"arm": 50.0}, {"arm": 0.0})
+    assert gov.take_rebased() == {}
+
+
+def test_a_move_that_was_stretched_is_reported_with_the_speed_asked_and_the_limit():
+    gov, clock = hand_gov()
+    gov.step({"antenna": 0.0}, {"antenna": 0.0})
+    clock.now += 0.02
+    gov.step({"antenna": 90.0}, {"antenna": 0.0})  # 90 degrees in one 20 ms tick: 4500 degrees a second
+    asked, limit = gov.take_limited()["antenna"]
+    assert asked == pytest.approx(4500.0) and limit == 40.0
+    assert gov.take_limited() == {}  # taken once
+    for _ in range(50):  # a request inside the limit is not reported
+        clock.now += 0.02
+        gov.step({"antenna": 0.0}, {"antenna": 0.0})
+    gov.take_limited()
+    clock.now += 0.02
+    gov.step({"antenna": 0.0}, {"antenna": 0.0})
+    assert gov.take_limited() == {}
+
+
+def test_a_clock_that_jumps_forward_cannot_make_a_move_shorter():
+    gov, clock = hand_gov()
+    gov.step({"antenna": 0.0}, {"antenna": 0.0})
+    clock.now += 0.02
+    gov.step({"antenna": 90.0}, {"antenna": 0.0})
+    clock.now += 3600.0  # an hour in one tick
+    new = gov.step({"antenna": 90.0}, {"antenna": 0.0})["antenna"]
+    assert new <= 40.0 * 0.1 + 1e-6 + 1.0  # one tick of at most max_tick (0.1 s) at the limit, no more
+
+
+def test_a_limit_without_a_real_number_is_refused():
+    with pytest.raises(ValueError):
+        MotionGovernor((Actuator("a", max_lead=0.0),), default_speed=1.0, default_accel=1.0)

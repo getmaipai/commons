@@ -1,5 +1,8 @@
 ## 0.97.0
 
+- `MotionGovernor`: `Actuator.max_lead` is how far the commanded position may run ahead of the measured one. Past it (a hand holds or pushes the actuator) the command is pulled back to the measured position, so it cannot whip to a far goal the moment the hand lets go. `take_rebased()` reports the gap per actuator.
+- `MotionGovernor.take_limited()` reports, per actuator, the fastest speed a caller asked for and the limit that stretched it, so a bot can log every move it slowed. A clock jump already cannot shorten a move (a tick counts as at most `max_tick`); a test now says so. Tests in `test_motion_governor.py`.
+
 - `DuplexClient` puts the bot's declared capabilities (an array of names) in its `hello`, field `capabilities`, so Home can turn on what the bot shows (Home ignores a name it does not know), such as the `reply_mood` cue. A `hello` extra passed by the caller still wins.
 
 Every bot on this shared client, Reachy included, gains the field in its hello once it pins 0.97.0.

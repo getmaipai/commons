@@ -42,6 +42,7 @@ class Actuator:
     max_speed: float | None = None  # None: the bot-wide maximum
     max_accel: float | None = None
     group: str | None = None
+    max_lead: float | None = None  # how far the commanded position may run ahead of the measured one; None: not watched
 
 
 @dataclass(frozen=True)
@@ -69,7 +70,7 @@ def _positive(what: str, value: float) -> float:
 
 
 class _State:
-    __slots__ = ("position", "velocity", "stamp", "peak", "dt")
+    __slots__ = ("position", "velocity", "stamp", "peak", "dt", "asked")
 
     def __init__(self, position: float):
         self.position = position
@@ -77,6 +78,7 @@ class _State:
         self.stamp: float | None = None
         self.peak = 0.0
         self.dt = 0.0
+        self.asked = position  # the target of the last step, to see how fast the caller's own target moves
 
 
 class MotionGovernor:
@@ -91,6 +93,7 @@ class MotionGovernor:
                 self._default.max_speed if a.max_speed is None else _positive(f"Actuator '{a.name}' max_speed", a.max_speed),
                 self._default.max_accel if a.max_accel is None else _positive(f"Actuator '{a.name}' max_accel", a.max_accel),
                 a.group,
+                None if a.max_lead is None else _positive(f"Actuator '{a.name}' max_lead", a.max_lead),
             )
         self._coupled = tuple(coupled)
         for c in self._coupled:
@@ -113,6 +116,8 @@ class MotionGovernor:
         self._clock = clock
         self._max_tick = max_tick
         self._settled = False
+        self._limited: dict[str, tuple[float, float]] = {}
+        self._rebased: dict[str, float] = {}
 
     def enter(self, name: str, seconds: float | None = None) -> None:
         """Turn a declared exception on. It ends after `seconds`, never later than its max_seconds."""
@@ -185,6 +190,18 @@ class MotionGovernor:
             st.peak = 0.0
         return peaks
 
+    def take_limited(self) -> dict[str, tuple[float, float]]:
+        """Per actuator, the fastest speed a caller asked for and the limit that held it back, for every actuator that was slowed
+        since the last call (a move stretched in time, never dropped). Then clear it."""
+        out, self._limited = self._limited, {}
+        return out
+
+    def take_rebased(self) -> dict[str, float]:
+        """Per actuator, the largest gap between where it was commanded and where it measured (something held or pushed it), for
+        every actuator whose command was pulled back to the measured position since the last call. Then clear it."""
+        out, self._rebased = self._rebased, {}
+        return out
+
     def step(self, targets: dict[str, float], measured: dict[str, float]) -> dict[str, float]:
         """Move every commanded actuator toward its target and return the new positions."""
         seeds = {}
@@ -200,6 +217,14 @@ class MotionGovernor:
             self._state[name] = _State(start)
 
         now = self._clock()
+        for name in targets:
+            lead = self._limits(name).max_lead
+            seen = measured.get(name)
+            state = self._state[name]
+            if lead is not None and seen is not None and math.isfinite(seen) and abs(seen - state.position) > lead:
+                # A hand holds or pushes it: the command must not run on, or the motor would whip to it the moment the hand lets go.
+                self._rebased[name] = max(self._rebased.get(name, 0.0), abs(seen - state.position))
+                state.position, state.velocity = float(seen), 0.0
         before = {name: self._state[name].position for name in targets}
         if self._scale() <= 0.0:  # a condition that holds: nothing moves, and motion restarts from rest when it clears
             for name in targets:
@@ -221,6 +246,9 @@ class MotionGovernor:
                     state.velocity = 0.0
                 dt = min(gap, self._max_tick)
                 state.dt = dt
+                asked, limit = abs(targets[name] - state.asked) / max(dt, 0.02), self.speed(name)  # judged on the first step too
+                if limit > 0.0 and asked > limit * 1.05:
+                    self._limited[name] = (max(self._limited.get(name, (0.0, limit))[0], asked), limit)
                 if state.stamp is None:
                     state.stamp = now
                 if dt <= 0.0:
@@ -275,6 +303,7 @@ class MotionGovernor:
 
         for name in targets:
             state = self._state[name]
+            state.asked = targets[name]
             if state.dt > 0.0:
                 state.peak = max(state.peak, abs(state.position - before[name]) / state.dt)
         out = {name: self._state[name].position for name in targets}
