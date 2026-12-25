@@ -90,16 +90,25 @@ class BodyApi:
 
 def make_server(api, host="0.0.0.0", port=DEFAULT_PORT):
     class Handler(BaseHTTPRequestHandler):
-        def _go(self, method):
-            n = int(self.headers.get("Content-Length") or 0)
-            body = self.rfile.read(min(n, MAX_BODY + 1)) if n else b""
-            status, payload = api.handle(self.client_address[0], method, self.path, body)
+        def _answer(self, status, payload):
             data = json.dumps(payload).encode()
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
+
+        def _go(self, method):
+            if self.client_address[0] not in api.allowed:  # refuse before reading anything the caller sends
+                self.close_connection = True
+                return self._answer(*api.handle(self.client_address[0], method, self.path))
+            raw = (self.headers.get("Content-Length") or "0").strip()
+            if not raw.isdigit():
+                self.close_connection = True
+                return self._answer(400, {"error": "Content-Length must be a whole number of bytes, zero or more."})
+            n = int(raw)
+            body = self.rfile.read(min(n, MAX_BODY + 1)) if n else b""
+            self._answer(*api.handle(self.client_address[0], method, self.path, body))
 
         def do_GET(self):
             self._go("GET")

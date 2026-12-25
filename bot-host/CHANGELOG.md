@@ -1,3 +1,7 @@
+## 0.86.1
+
+- `link/body_api.py`: the server checks the caller's address before it reads any body, and answers 400 to a negative or non-numeric `Content-Length` (a negative length used to make the read wait for end of stream and tie up a handler thread).
+
 ## 0.86.0
 
 - Two more capabilities moved from the Reachy agent, with their tests: `role_ports` (`link/role_ports.py`: `role_for` and `HubPorts` route each call to the port Home leased for its role, from the shared route table the body passes in) and `body_api` (`link/body_api.py`: `BodyApi` and `make_server`, the small look, clip, wake-events and health API the brain computer calls).

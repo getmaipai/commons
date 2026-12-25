@@ -82,3 +82,43 @@ def test_real_server_on_loopback():
             assert r.status == 200 and json.loads(r.read())["state"] == "awake"
     finally:
         srv.shutdown()
+
+
+def _raw(port, request: bytes) -> bytes:
+    import socket
+
+    with socket.create_connection(("127.0.0.1", port), timeout=3) as s:
+        s.sendall(request)
+        out = b""
+        while chunk := s.recv(4096):
+            out += chunk
+    return out
+
+
+def _serve(allowed):
+    a, _ = make(allowed=allowed)
+    srv = body_api.make_server(a, "127.0.0.1", 0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+def test_a_caller_that_is_not_allowed_is_refused_before_any_body_is_read():
+    srv = _serve(("192.0.2.20",))
+    try:
+        # the body never arrives and the client keeps the connection open: reading before the check would hang until the timeout
+        reply = _raw(srv.server_address[1], b"POST /look HTTP/1.0\r\nContent-Length: 1000000\r\n\r\n")
+        assert reply.startswith(b"HTTP/1.0 403")
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_a_negative_or_garbled_content_length_is_400():
+    srv = _serve(("127.0.0.1",))
+    try:
+        for value in (b"-1", b"abc", b"1e3"):
+            reply = _raw(srv.server_address[1], b"POST /look HTTP/1.0\r\nContent-Length: " + value + b"\r\n\r\n")
+            assert reply.startswith(b"HTTP/1.0 400"), value
+    finally:
+        srv.shutdown()
+        srv.server_close()
