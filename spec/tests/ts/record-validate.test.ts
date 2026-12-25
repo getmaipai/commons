@@ -228,7 +228,7 @@ describe("memory record rules", () => {
       ...memoryRecord(),
       record_kind: "episode",
       fact_confidence: null,
-      confidence_evidence: [{ source_id: "turn-1", source_person_id: null, kind: "initial_assertion", observed_at: "2026-09-14T00:00:00Z" }],
+      confidence_evidence: [{ source_id: "turn-1", source_person_id: null, kind: "initial_assertion", observed_at: "2026-09-14T00:00:00Z" } as MemoryRecord["confidence_evidence"][number]],
     };
     expect(validateMemoryRecord(withEvidence)).toContainEqual(expect.stringContaining("confidence_evidence is only meaningful"));
   });
