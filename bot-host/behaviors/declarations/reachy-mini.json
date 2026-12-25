@@ -260,8 +260,8 @@
   ""
  ],
  "safety-alarm": [
-  "not-yet",
-  ""
+  "partial",
+  "chime, Home's recorded alarm line, the volume floor and amber eyes (agent/safety_alarm.py); no alarm pose yet, and not yet proven on a robot"
  ],
  "announce-command": [
   "implemented",

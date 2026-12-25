@@ -1,3 +1,7 @@
+## 0.93.1
+
+- Reachy behavior declaration: `safety-alarm` partial (Reachy main 89df03c2 plays Home's alarm command through `initiative/alarm.py`: chime, recorded line, volume floor, amber eyes; no alarm pose, not yet proven on a robot).
+
 ## 0.93.0
 
 - `link.state_frame.build_frame` takes `capabilities` (the bot's declared names, `identity.declared_capabilities()`) and sends them sorted in the state frame. Left out, the frame is unchanged and Home reads the list as unknown. Home (spec 0.1.612 `RobotState.capabilities`) writes the body block of the companion prompt from them. Two new capability names: `face_display` and `touch`.
