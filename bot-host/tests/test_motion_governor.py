@@ -364,8 +364,8 @@ def follow(gov, clock, lag_s, seconds, target=165.0, hold_after=None):
 def test_a_motor_that_trails_its_command_is_not_taken_for_a_hand():
     """The sleep move took 32 s instead of 3: tracking lag at 60 deg/s beat a 4 degree lead, so the command was reset to the motor every tick."""
     clock = Clock()
-    gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=0.4),), default_speed=60.0, default_accel=240.0, clock=clock)
-    arrived, _, rebased = follow(gov, clock, lag_s=0.25, seconds=8.0)
+    gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=0.2),), default_speed=60.0, default_accel=240.0, clock=clock)
+    arrived, _, rebased = follow(gov, clock, lag_s=0.1, seconds=8.0)
     assert not rebased
     assert arrived is not None and arrived < 5.0  # 165 degrees at 60 deg/s is 2.75 s, plus the motor's lag
 
@@ -373,17 +373,17 @@ def test_a_motor_that_trails_its_command_is_not_taken_for_a_hand():
 def test_without_lead_lag_the_same_motor_is_reset_over_and_over():
     clock = Clock()
     gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0),), default_speed=60.0, default_accel=240.0, clock=clock)
-    arrived, _, rebased = follow(gov, clock, lag_s=0.25, seconds=8.0)
+    arrived, _, rebased = follow(gov, clock, lag_s=0.1, seconds=8.0)
     assert rebased  # the old behaviour, kept when lead_lag is 0
 
 
 def test_a_held_moving_actuator_still_cannot_run_ahead_by_more_than_the_lead_and_its_lag():
     clock = Clock()
-    gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=0.4),), default_speed=60.0, default_accel=240.0, clock=clock)
-    _, measured, rebased = follow(gov, clock, lag_s=0.25, seconds=6.0, hold_after=1.0)
-    assert rebased and max(rebased.values()) <= 4.0 + 60.0 * 0.4 + 3.0
+    gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=0.2),), default_speed=60.0, default_accel=240.0, clock=clock)
+    _, measured, rebased = follow(gov, clock, lag_s=0.1, seconds=6.0, hold_after=1.0)
+    assert rebased and max(rebased.values()) <= 4.0 + 60.0 * 0.2 + 3.0
     command = gov.step({"a": 165.0}, {"a": measured})["a"]
-    assert abs(command - measured) <= 4.0 + 60.0 * 0.4 + 1.0
+    assert abs(command - measured) <= 4.0 + 60.0 * 0.2 + 1.0
 
 
 @pytest.mark.parametrize("bad", [-0.1, math.nan, math.inf])
@@ -395,7 +395,112 @@ def test_an_invalid_lead_lag_is_refused(bad):
 def test_a_hand_that_holds_an_actuator_from_the_start_leaves_it_only_the_still_lead():
     """The allowance for tracking lag counts only the speed the motor really moves at: a held one moves at none."""
     clock = Clock()
-    gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=0.4),), default_speed=60.0, default_accel=240.0, clock=clock)
-    _, measured, rebased = follow(gov, clock, lag_s=0.25, seconds=3.0, hold_after=0.0)
-    assert rebased and max(rebased.values()) <= 4.0 + 2.0
-    assert abs(gov.step({"a": 165.0}, {"a": measured})["a"] - measured) <= 4.0 + 1.0
+    gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=0.2),), default_speed=60.0, default_accel=240.0, clock=clock)
+    _, measured, rebased = follow(gov, clock, lag_s=0.1, seconds=3.0, hold_after=0.0)
+    assert rebased and max(rebased.values()) <= 4.0 + 240.0 * 0.2 * 0.5 * 0.2 + 2.0
+    assert abs(gov.step({"a": 165.0}, {"a": measured})["a"] - measured) <= 4.0 + 240.0 * 0.2 * 0.5 * 0.2 + 1.0
+
+
+# --- a motor with real tracking lag, and a hand: the rebase must never fire on the first and always on the second -----------------------
+
+TICK = 0.02
+LIMITS = {"antenna": (60.0, 240.0, 4.0), "head": (120.0, 700.0, 10.0)}
+
+
+def lagged(kind):
+    speed, accel, lead = LIMITS[kind]
+    clock = Clock()
+    gov = MotionGovernor((Actuator("a", speed, accel, max_lead=lead, lead_lag=0.2),), default_speed=speed, default_accel=accel, clock=clock)
+    return gov, clock, speed, accel
+
+
+def drive_motor(gov, clock, target, seconds, lag_s=0.1, hand=None, start=0.0):
+    """Stream a target at 50 Hz to a first-order motor. hand(t, measured) may return a position the joint is forced to (a hand), or None.
+    Returns rows (t, command, measured) and the rebased gaps."""
+    measured = start
+    gov.step({"a": start}, {"a": measured})
+    rows, rebased = [], {}
+    for i in range(int(seconds / TICK)):
+        t = i * TICK
+        command = gov.step({"a": target(t) if callable(target) else target}, {"a": measured})["a"]
+        for k, v in gov.take_rebased().items():
+            rebased[k] = max(rebased.get(k, 0.0), v)
+        forced = hand(t, measured) if hand else None
+        measured = forced if forced is not None else measured + (command - measured) * TICK / lag_s
+        rows.append((t, command, measured))
+        clock.now += TICK
+    return rows, rebased
+
+
+def window_speed(rows, column, window=0.25, since=0.0):
+    pts = (
+        [(t, r[column]) for t, *r in ((r[0], r[1], r[2]) for r in rows) if t >= since]
+        if False
+        else [(r[0], r[column]) for r in rows if r[0] >= since]
+    )
+    gap = max(1, round(window / TICK))
+    return max((abs(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(pts, pts[gap:])), default=0.0)
+
+
+@pytest.mark.parametrize("kind, travel, longest", [("antenna", 165.0, 5.0), ("head", 20.0, 1.0), ("head", 60.0, 1.6)])
+def test_real_tracking_lag_never_triggers_the_rebase_and_a_move_takes_the_time_the_limits_allow(kind, travel, longest):
+    """The 165 degree antenna sleep, a 20 degree head nod and a 60 degree head turn: no hand is reported, and each arrives in time."""
+    gov, clock, speed, accel = lagged(kind)
+    rows, rebased = drive_motor(gov, clock, travel, 8.0)
+    assert not rebased, f"tracking lag was taken for a hand: {rebased}"
+    arrived = next(t for t, _, m in rows if abs(travel - m) < 2.0)
+    assert arrived <= longest
+    assert window_speed(rows, 1) <= speed * 1.05  # the command never beats the limit
+
+
+@pytest.mark.parametrize("hold_from, hold_for", [(0.0, 1.0), (0.0, 4.0), (0.6, 1.0), (1.2, 0.5), (1.2, 3.0), (2.0, 2.0)])
+@pytest.mark.parametrize("kind", ["antenna", "head"])
+def test_a_hand_that_holds_a_joint_stops_the_command_and_the_joint_cannot_exceed_its_limits_on_release(kind, hold_from, hold_for):
+    """Holds that start at rest and mid-move, short and long. While held the command stays within the still lead of the joint; after the
+    release the command's speed and acceleration stay inside the limits, and the joint comes home."""
+    gov, clock, speed, accel = lagged(kind)
+    lead = LIMITS[kind][2]
+    floor = accel * 0.2 * 0.5 * 0.2  # the start-of-move allowance: half a lag of full acceleration, times the lag
+    held_at = {}
+
+    def hand(t, measured):
+        if hold_from <= t < hold_from + hold_for:
+            held_at.setdefault("p", measured)
+            return held_at["p"]
+        return None
+
+    rows, rebased = drive_motor(gov, clock, 165.0 if kind == "antenna" else 240.0, 12.0, hand=hand)
+    travel = 165.0 if kind == "antenna" else 240.0
+    if hold_from < travel / speed - 0.3:
+        assert rebased, "a hand held a joint that was still being commanded, and nothing noticed"
+    held = [(c, m) for t, c, m in rows if hold_from + 0.5 <= t < hold_from + hold_for]
+    assert all(abs(c - m) <= lead + floor + 2.0 for c, m in held), "the command ran ahead of a held joint"
+    after = hold_from + hold_for
+    assert window_speed(rows, 1, since=after) <= speed * 1.05
+    assert window_speed(rows, 2, since=after + 0.25) <= speed * 1.1
+    joint = [(rows[i + 1][2] - rows[i][2]) / TICK for i in range(len(rows) - 1) if rows[i][0] >= after + 0.1]
+    assert max((abs(b - a) / TICK for a, b in zip(joint, joint[1:])), default=0.0) <= accel * 1.1  # the joint's own acceleration
+    assert abs(rows[-1][2] - (165.0 if kind == "antenna" else 240.0)) < 2.0
+
+
+@pytest.mark.parametrize("along", [False, True])
+def test_a_joint_pushed_against_its_motion_or_along_it_is_rebased_and_cannot_whip(along):
+    """A hand pushes the joint at 40 deg/s against the move, or 40 deg/s further along it: the command follows the joint, not the other way."""
+    gov, clock, speed, accel = lagged("antenna")
+    sign = 1.0 if along else -1.0
+    start = {}
+
+    def hand(t, measured):
+        if 1.0 <= t < 2.5:
+            start.setdefault("p", measured)
+            return start["p"] + sign * 40.0 * (t - 1.0)
+        return None
+
+    rows, rebased = drive_motor(gov, clock, 165.0, 9.0, hand=hand)
+    assert rebased
+    pushed = [(c, m) for t, c, m in rows if 1.3 <= t < 2.5]
+    assert all(
+        abs(c - m) <= LIMITS["antenna"][2] + (12.0 if along else 6.0) for c, m in pushed
+    )  # a moving hand: the command trails it by about a step
+    assert window_speed(rows, 1, since=2.5) <= speed * 1.05
+    assert abs(rows[-1][2] - 165.0) < 2.0

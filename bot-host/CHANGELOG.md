@@ -1,3 +1,7 @@
+## 0.109.1
+
+- `Actuator.lead_lag` is safer for a hand: only the speed the motor really moves at along the command counts (measured over 0.06 s, signed, never more than the command's), with a floor of half a lag of full acceleration for the first moment of a move. A joint a hand holds or pushes back earns no allowance beyond that floor and is rebased within `max_lead` plus `lead_lag` times the floor speed, with no memory of the speed it had before the hand arrived (0.109.0 kept that speed for `lead_lag` seconds, so a hold that began mid-move let the command run ahead by speed times lag). New tests: real first-order tracking lag never rebases (a 165 degree antenna sleep, a head nod and a head turn), and holds at several lengths, mid-move and from rest, pushes against and along the motion, all stay inside the speed and acceleration limits on release.
+
 ## 0.109.0
 
 - `Actuator.lead_lag` (added in 0.108.0) now counts only the speed the motor really moves at (measured over 0.1 s, and never more than the command's): a motor that follows its command may trail it by that speed times `lead_lag`, a motor a hand holds moves at none and keeps only `max_lead`. In 0.108.0 the command's own speed counted, so a held actuator under a moving command could run ahead by speed times lag.

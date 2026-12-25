@@ -16,7 +16,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 TINY = 1e-9
-FOLLOW_WINDOW_S = 0.1  # the measured speed is averaged over this long, to tell a motor that follows its command from one a hand holds
+FOLLOW_WINDOW_S = 0.06  # the measured speed is averaged over this long, to tell a motor that follows its command from one a hand holds
 
 # The one vocabulary of standing conditions for every bot, with the speed scale each gets unless the bot passes its own.
 # 0 holds every actuator where it is. A bot that limits motion in firmware reports its limiter states under these names.
@@ -78,7 +78,7 @@ def _non_negative(what: str, value: float) -> float:
 
 
 class _State:
-    __slots__ = ("position", "velocity", "stamp", "peak", "dt", "asked", "trail", "trail_at", "seen", "seen_at", "measured_velocity")
+    __slots__ = ("position", "velocity", "stamp", "peak", "dt", "asked", "seen", "seen_at", "measured_velocity")
 
     def __init__(self, position: float):
         self.position = position
@@ -86,8 +86,6 @@ class _State:
         self.stamp: float | None = None
         self.peak = 0.0
         self.dt = 0.0
-        self.trail = 0.0  # the recent speed a following motor is still catching up with: it decays over lead_lag after the command slows
-        self.trail_at: float | None = None
         self.seen: float | None = None  # a measured position and when, for the speed the motor really moves at
         self.seen_at = 0.0
         self.measured_velocity = 0.0
@@ -243,12 +241,12 @@ class MotionGovernor:
                     state.measured_velocity = (seen - state.seen) / (now - state.seen_at)
                     state.seen, state.seen_at = float(seen), now
             if lead is not None and limits.lead_lag > 0.0:
-                elapsed = 0.0 if state.trail_at is None else max(0.0, now - state.trail_at)
-                # Only the speed the motor really moves at counts (and never more than the command's): a hand holds it at zero.
-                moved = min(abs(state.velocity), abs(state.measured_velocity))
-                state.trail = max(moved, state.trail * math.exp(-elapsed / limits.lead_lag))
-                state.trail_at = now
-                lead += state.trail * limits.lead_lag  # a motor that follows its command is behind it by about speed times lag
+                # A motor that follows trails its command by about speed times lag. Only the speed it moves at, along the command, counts
+                # (never more than the command's): a hand that holds or pushes it back earns none. A floor covers the first moment
+                # of a move, before the motor has started: the speed the command reaches after half a lag at full acceleration.
+                floor = limits.max_accel * limits.lead_lag * 0.5
+                along = max(0.0, state.measured_velocity * math.copysign(1.0, state.velocity))
+                lead += min(abs(state.velocity), max(along, floor)) * limits.lead_lag
             if lead is not None and seen is not None and math.isfinite(seen) and abs(seen - state.position) > lead:
                 # A hand holds or pushes it: the command must not run on, or the motor would whip to it the moment the hand lets go.
                 self._rebased[name] = max(self._rebased.get(name, 0.0), abs(seen - state.position))
