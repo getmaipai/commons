@@ -1,3 +1,7 @@
+## [spec-v0.1.607] - 2026-12-24
+
+- No schema change. Tag spec-v0.1.606 was cut one commit before its package version was set, so a consumer pin check refused it; this tag carries the matching version.
+
 ## [spec-v0.1.606] - 2026-12-24
 
 - `device-command` announce payload: new optional `card_kind` (`weather_alert`, `alert`, `notice`) so a robot with a screen can title its notice card. Additive; an absent value is a plain notice.
