@@ -1,3 +1,7 @@
+## [spec-v0.1.608] - 2026-12-24
+
+- `robot.wake.soft_word` and the `soft_word` wake method now mean: say the robot's name in a sentence; if Home judges you were talking to it, it wakes quietly and answers. Copy only, no schema change.
+
 ## [spec-v0.1.607] - 2026-12-24
 
 - No schema change. Tag spec-v0.1.606 was cut one commit before its package version was set, so a consumer pin check refused it; this tag carries the matching version.
