@@ -615,6 +615,10 @@ class Payload23(BaseModel):
         None,
         description='Where the head turns once awake, before the words. Absent: person when one is seen, else none.',
     )
+    card_kind: Literal['weather_alert', 'alert', 'notice'] | None = Field(
+        None,
+        description='What kind of notice this is, so a robot with a screen can title its card (Weather alert, Alert, Notice). Optional; absent: a plain notice. A body that does not know a value shows a plain notice.',
+    )
 
 
 class DeviceCommand26(BaseModel):

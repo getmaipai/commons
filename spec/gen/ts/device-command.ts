@@ -450,6 +450,13 @@ export const DeviceCommand = z
                   "Where the head turns once awake, before the words. Absent: person when one is seen, else none.",
                 )
                 .optional(),
+              /**What kind of notice this is, so a robot with a screen can title its card (Weather alert, Alert, Notice). Optional; absent: a plain notice. A body that does not know a value shows a plain notice.*/
+              card_kind: z
+                .enum(["weather_alert", "alert", "notice"])
+                .describe(
+                  "What kind of notice this is, so a robot with a screen can title its card (Weather alert, Alert, Notice). Optional; absent: a plain notice. A body that does not know a value shows a plain notice.",
+                )
+                .optional(),
             })
             .strict(),
         })

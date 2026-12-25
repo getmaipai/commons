@@ -1,3 +1,7 @@
+## [spec-v0.1.606] - 2026-12-24
+
+- `device-command` announce payload: new optional `card_kind` (`weather_alert`, `alert`, `notice`) so a robot with a screen can title its notice card. Additive; an absent value is a plain notice.
+
 ## [spec-v0.1.605] - 2026-12-24
 
 - `announce` description: the wake-first rule has one exception, a carried or fallen-asleep body, which speaks with no wake motion. Text only.
