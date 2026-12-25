@@ -151,6 +151,7 @@ presence/shared_look_feed.py
 presence/shared_look_runner.py
 presence/sleep_auto.py
 presence/smile_reflex.py
+presence/source_feed.py
 presence/stare_wake.py
 presence/stare_wake_runner.py
 presence/thermal.py

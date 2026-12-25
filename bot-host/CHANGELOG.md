@@ -1,3 +1,7 @@
+## 0.73.0
+
+- Capability `speaker_evidence_feed` and `presence/source_feed.py`: the one definition of what a bot tells Home about a voice. `direction_message`, `evidence_message` and `source_sample` (the `source_evidence` v1 shape, with the own-voice and replay rules), the `send_clip` and `send_evidence` command names, `ClipCapture` (clip on request, capped at 8 s and 6 a conversation, never written to disk), and the `VoiceBearing` and `FaceBearing` seams a bot implements. Moved from the Reachy agent; the bot-specific geometry (microphone array angle, head yaw, camera field of view) stays the bot's own.
+
 ## 0.72.0
 
 - Capability `overheard` and `presence/overheard_wire.py`: the one definition of what a bot overheard before its wake. `OverheardClip`, the `OverheardSource.take()` seam a bot implements, `messages()` and `send()` (the `overheard` message and its audio, padded or cut to the exact length Home counts), and `OverheardSettings` (`robot.overheard.*`, on until Home says off, window 1 to 10 s). Moved from the Reachy agent; the keeper's file hand-off stays the bot's own.
