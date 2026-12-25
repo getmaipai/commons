@@ -1,3 +1,7 @@
+## 0.110.0
+
+- `presence.notify_gesture.decide_at_rest`: the hold rule for a body whose own cue player is not running (before a first wake, between sessions). A resting body (awake, head up, no conversation open) may play Home's nod or perk with its own motors; it holds with `asleep` (a sleeping body never moves), `being handled`, `stuck or fallen`, `quiet hours`, `not resting`, `speaking`, `waking` or `too soon` (at most one gesture per `REST_GAP_S`, 20 s). `decide` is unchanged.
+
 ## 0.109.1
 
 - `Actuator.lead_lag` is safer for a hand: only the speed the motor really moves at along the command counts (measured over 0.06 s, signed, never more than the command's), with a floor of half a lag of full acceleration for the first moment of a move. A joint a hand holds or pushes back earns no allowance beyond that floor and is rebased within `max_lead` plus `lead_lag` times the floor speed, with no memory of the speed it had before the hand arrived (0.109.0 kept that speed for `lead_lag` seconds, so a hold that began mid-move let the command run ahead by speed times lag). New tests: real first-order tracking lag never rebases (a 165 degree antenna sleep, a head nod and a head turn), and holds at several lengths, mid-move and from rest, pushes against and along the motion, all stay inside the speed and acceleration limits on release.
