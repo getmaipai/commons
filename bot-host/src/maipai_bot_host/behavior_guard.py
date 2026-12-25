@@ -149,12 +149,19 @@ def declared_capabilities(root: Path, extra: Path | None) -> set[str]:
         if "__pycache__" in path.parts:
             continue
         tree = _parse(path)
+        # ``capabilities=NAME``: follow NAME to a module-level assignment in the same file (``NAME = frozenset({...})``).
+        constants = {
+            t.id: stmt.value
+            for stmt in (tree.body if tree else ())
+            if isinstance(stmt, ast.Assign)
+            for t in stmt.targets
+            if isinstance(t, ast.Name)
+        }
         for node in ast.walk(tree) if tree else ():
             if isinstance(node, ast.keyword) and node.arg == "capabilities":
+                value = constants.get(node.value.id, node.value) if isinstance(node.value, ast.Name) else node.value
                 names.update(
-                    n.value
-                    for n in ast.walk(node.value)
-                    if isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value in _caps.KNOWN
+                    n.value for n in ast.walk(value) if isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value in _caps.KNOWN
                 )
     if extra is not None and extra.exists():
         for raw in extra.read_text(encoding="utf-8").splitlines():

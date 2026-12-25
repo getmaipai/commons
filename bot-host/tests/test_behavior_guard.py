@@ -141,3 +141,14 @@ def test_commons_source_names_no_new_product():
     assert len(lines) <= _PRODUCT_LINES_TODAY, (
         f"{len(lines)} lines name a bot product (was {_PRODUCT_LINES_TODAY}); say 'a bot' instead: " + ", ".join(lines)
     )
+
+
+def test_capabilities_given_as_a_module_constant_are_read(tmp_path):
+    bot = _bot(
+        tmp_path,
+        {
+            "ident.py": "DECLARED = frozenset({'duplex_voice'})\nIDENT = make(capabilities=DECLARED)\n",
+            "uses.py": "from maipai_bot_host.speech.duplex import hold\n",
+        },
+    )
+    assert not any("duplex_voice" in key for key in bg.offenders(bot))

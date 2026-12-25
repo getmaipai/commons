@@ -1,3 +1,7 @@
+## 0.100.0
+
+- `behavior_guard`: `capabilities=NAME` is followed to a module-level `NAME = frozenset({...})` in the same file, so a bot that keeps its declared names in a constant no longer reads as declaring none.
+
 ## 0.99.0
 
 - `presence.notify_gesture`: the shared answer to Home's `notify_gesture` command. `CUES` maps Home's gesture names (`arrival`, `perk`, `nod`) to a cue, and `decide()` says whether a body plays it or holds still (unknown gesture, no body, asleep, being handled, stuck or fallen, quiet hours). The body plays the cue and logs one line either way.
