@@ -21,6 +21,12 @@ Handler = Callable[[dict], dict | None]
 SILENCE_LIMIT_S = 45.0
 
 
+def _refused_sign_in(exc: Exception) -> bool:
+    """Home answered the connect with HTTP 401 or 403 (the session ran out)."""
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    return status in (401, 403) or "HTTP 401" in str(exc) or "HTTP 403" in str(exc)
+
+
 class CommandChannel:
     """Reconnect, replay and dispatch durable hub commands once per id."""
 
@@ -39,6 +45,13 @@ class CommandChannel:
         connector: Callable = connect,
         clock: Callable[[], float] = time.monotonic,
         silence_limit_s: float = SILENCE_LIMIT_S,
+        default_handler: Callable[[str, dict], dict | None] | None = None,
+        ack_fields: Callable[[dict | None], dict] | None = None,
+        ack_on_error: bool = False,
+        header_hook: Callable[[dict[str, str]], dict[str, str]] | None = None,
+        ssl_context: object | None = None,
+        heartbeat_s: float | None = None,
+        on_auth_failure: Callable[[], None] | None = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.session_cookie = session_cookie
@@ -56,6 +69,18 @@ class CommandChannel:
         self._connect = connector
         self._clock = clock
         self._silence_limit_s = silence_limit_s
+        # Optional, for a bot whose Home link differs a little (all off by default, so a bot that sets none behaves as before):
+        # ``default_handler(kind, payload)`` takes every kind with no handler; ``ack_fields(result)`` builds extra top-level ack keys from
+        # a handler's answer (instead of ``state``); ``ack_on_error`` still acknowledges a command whose handler raised; ``header_hook``
+        # may rewrite the connect headers (cookie shape, origin); ``ssl_context`` is used for ``wss``; ``heartbeat_s`` sends our own
+        # heartbeat that often; ``on_auth_failure`` runs when Home refuses the sign-in (HTTP 401 or 403), so the bot can sign in again.
+        self._default_handler = default_handler
+        self._ack_fields = ack_fields
+        self._ack_on_error = ack_on_error
+        self._header_hook = header_hook
+        self._ssl_context = ssl_context
+        self._heartbeat_s = heartbeat_s
+        self._on_auth_failure = on_auth_failure
         self._processed_ids: set[str] = set()
         self.last_event_id: str | None = None
         self._ws_lock = threading.Lock()
@@ -117,7 +142,11 @@ class CommandChannel:
         headers = {"Cookie": f"session={cookie}"}
         if self.last_event_id:
             headers["Last-Event-ID"] = self.last_event_id
-        return headers
+        return self._header_hook(headers) if self._header_hook is not None else headers
+
+    def _send_heartbeat(self, ws: ClientConnection) -> None:
+        device_time = datetime.fromtimestamp(self._wall_clock(), UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+        ws.send(json.dumps({"type": "heartbeat", "device_time": device_time}))
 
     def _handle_text(self, raw: str, ws: ClientConnection) -> None:
         try:
@@ -144,24 +173,37 @@ class CommandChannel:
         response_state = None
         if event_id not in self._processed_ids:
             handler = self.handlers.get(kind)
+            if handler is None and self._default_handler is not None:
+                default = self._default_handler
+
+                def handler(body: dict, _kind: str = kind) -> dict | None:
+                    return default(_kind, body)
+
             if handler is not None:
                 try:
                     response_state = handler(payload if isinstance(payload, dict) else {})
                 except Exception:
                     logger.warning("hub command %s failed", kind, exc_info=True)
-                    return
+                    if not self._ack_on_error:
+                        return
             # Record before sending the ack so an interrupted ack cannot
             # repeat a successful side effect when the event is replayed.
             self._processed_ids.add(event_id)
-        ack = {"type": "ack", "id": event_id}
-        if response_state:
+        ack: dict = {"type": "ack", "id": event_id}
+        if self._ack_fields is not None:
+            ack.update(self._ack_fields(response_state if isinstance(response_state, dict) else None))
+        elif response_state:
             ack["state"] = response_state
         ws.send(json.dumps(ack))
         self.last_event_id = event_id
 
     def _receive(self, ws: ClientConnection, stop_event: threading.Event) -> None:
         heard = self._clock()
+        beat_at = heard
         while not stop_event.is_set():
+            if self._heartbeat_s is not None and self._clock() - beat_at >= self._heartbeat_s:
+                beat_at = self._clock()
+                self._send_heartbeat(ws)
             try:
                 message = ws.recv(timeout=0.5)
             except TimeoutError:
@@ -178,12 +220,15 @@ class CommandChannel:
         while not stop_event.is_set():
             try:
                 base_url, session_cookie = self._credentials()
+                url = self._url(base_url)
+                extra = {"ssl": self._ssl_context} if self._ssl_context is not None and url.startswith("wss:") else {}
                 with self._connect(
-                    self._url(base_url),
+                    url,
                     additional_headers=self._headers(session_cookie),
                     open_timeout=10,
                     close_timeout=2,
                     ping_interval=None,
+                    **extra,
                 ) as ws:
                     delay = self._reconnect_delay_s
                     self._set_ws(ws)
@@ -204,9 +249,11 @@ class CommandChannel:
                             self._on_drop(f"command channel lost: {type(exc).__name__}")
                         except Exception:
                             logger.warning("command channel drop callback failed", exc_info=True)
-            except Exception:
+            except Exception as exc:
                 if not stop_event.is_set():
                     logger.warning("hub command channel failed", exc_info=True)
+                    if self._on_auth_failure is not None and _refused_sign_in(exc):
+                        self._on_auth_failure()
                     if self._on_drop is not None:
                         try:
                             self._on_drop("command channel failed")

@@ -1,3 +1,7 @@
+## 0.84.0
+
+- `CommandChannel` optional settings for a bot whose Home link differs a little, all off by default: `default_handler(kind, payload)`, `ack_fields(result)` (extra top-level ack keys instead of `state`), `ack_on_error`, `header_hook`, `ssl_context`, `heartbeat_s` (the bot's own heartbeat) and `on_auth_failure` (Home refused the sign-in with 401 or 403). Lets a bot with its own hand-written channel use this one.
+
 ## 0.83.1
 
 - The 0.83.0 modules no longer name the bot they came from, and a test fails when commons source names a bot product on a new line (11 old lines remain; the count only goes down).
