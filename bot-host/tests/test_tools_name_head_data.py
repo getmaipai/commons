@@ -55,3 +55,37 @@ def test_noise_chunk_returns_none_without_a_pool_and_a_slice_with_one():
     assert r.noise_chunk([], rng) is None
     pool = [np.arange(200000, dtype=np.int16)]
     assert len(r.noise_chunk(pool, rng, 2.0)) == 32000
+
+
+def test_feature_cache_makes_once_and_a_second_cache_on_the_same_folder_resumes(tmp_path):
+    from maipai_bot_host.tools import name_head_run as r
+
+    calls = []
+
+    def make():
+        calls.append(1)
+        return np.ones((5, 96), np.float32), 3
+
+    first = r.FeatureCache(str(tmp_path))
+    first.get("a", make)
+    resumed = r.FeatureCache(str(tmp_path))
+    embs, end = resumed.get("a", make)
+    assert len(calls) == 1 and embs.shape == (5, 96) and end == 3 and resumed.hits == 1 and resumed.made == 0
+    r.FeatureCache("").get("a", make)
+    assert len(calls) == 2  # no folder, no caching
+
+
+def test_key_rng_is_the_same_for_a_key_and_differs_between_keys():
+    from maipai_bot_host.tools import name_head_run as r
+
+    assert r.key_rng(1, "x").random() == r.key_rng(1, "x").random()
+    assert r.key_rng(1, "x").random() != r.key_rng(1, "y").random()
+
+
+def test_progress_prints_every_n_ticks(capsys):
+    from maipai_bot_host.tools import name_head_run as r
+
+    p = r.Progress(0.0, every=2)
+    for _ in range(4):
+        p.tick("clips")
+    assert capsys.readouterr().err.count("clips: ") == 2

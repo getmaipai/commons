@@ -1,3 +1,7 @@
+## 0.92.0
+
+- `name_head_run`: `--cache DIR` keeps every embedding on disk by a key (so a stopped run resumes; a rerun of a finished run takes seconds), each clip is made from a generator seeded by its key, and progress lines print to stderr every 100 clips or files.
+
 ## 0.91.0
 
 - Capability `motors_off_held`: ONE definition of what a body does about being picked up, carried, tipped, put down or knocked

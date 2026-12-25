@@ -126,10 +126,52 @@ def real_files(directory: Path) -> tuple[list[Path], list[Path]]:
     return train, held
 
 
+class FeatureCache:
+    """Embeddings kept on disk by a text key, so a stopped run resumes where it was (``--cache DIR``; no folder, no caching)."""
+
+    def __init__(self, folder: str | None) -> None:
+        self.folder = Path(folder) if folder else None
+        if self.folder:
+            self.folder.mkdir(parents=True, exist_ok=True)
+        self.hits = 0
+        self.made = 0
+
+    def get(self, key: str, make: Any) -> tuple[np.ndarray, int]:
+        """``make()`` returns ``(embeddings, end_frame)`` (end_frame -1 when there is no name); it runs only when the key is not on disk."""
+        path = self.folder / (hashlib.sha256(key.encode()).hexdigest()[:32] + ".npz") if self.folder else None
+        if path and path.is_file():
+            with np.load(path) as z:
+                self.hits += 1
+                return z["embs"], int(z["end"])
+        embs, end = make()
+        self.made += 1
+        if path:
+            tmp = path.with_suffix(".tmp.npz")
+            np.savez(tmp, embs=embs, end=np.int64(end))
+            tmp.replace(path)
+        return embs, end
+
+
+def key_rng(seed: int, key: str) -> np.random.Generator:
+    """A random generator that depends only on the seed and the key, so a clip made again after a restart is the same clip."""
+    return np.random.default_rng([seed, int(hashlib.sha256(key.encode()).hexdigest()[:12], 16)])
+
+
+class Progress:
+    def __init__(self, started: float, every: int = 100) -> None:
+        self.started, self.every, self.n = started, every, 0
+
+    def tick(self, what: str) -> None:
+        self.n += 1
+        if self.n % self.every == 0:
+            print(f"[{round(time.time() - self.started)} s] {what}: {self.n} done", file=sys.stderr, flush=True)
+
+
 def run(args: argparse.Namespace) -> dict[str, Any]:
     started = time.time()
-    rng = np.random.default_rng(args.seed)
     emb = t.Embedder(args.models)
+    cache = FeatureCache(getattr(args, "cache", None))
+    progress = Progress(started)
     spk = Speaker(Path(args.kokoro))
     n_emb = t.DEFAULT_N_EMB
     voices = [v for v in range(spk.voices)]
@@ -157,11 +199,25 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     for text, prefix in pos_train[: args.max_sentences]:
         for sid in train_voices:
             for speed in speeds:
-                pcm, end = positive_clip(spk, text, prefix, sid, speed, rng, noise_train)
-                add(emb.embed(pcm), end)
+                key = f"pos|{args.name}|{text}|{sid}|{speed}|{args.seed}"
+
+                def make_pos(key=key, text=text, prefix=prefix, sid=sid, speed=speed):
+                    pcm, end = positive_clip(spk, text, prefix, sid, speed, key_rng(args.seed, key), noise_train)
+                    return emb.embed(pcm), end
+
+                embs, end = cache.get(key, make_pos)
+                add(embs, end)
+                progress.tick("positive clips")
     for text in neg_train[: args.max_sentences * 2]:
         for sid in train_voices:
-            add(emb.embed(negative_clip(spk, text, sid, float(rng.choice(speeds)), rng, noise_train)), None)
+            key = f"neg|{text}|{sid}|{args.seed}"
+
+            def make_neg(key=key, text=text, sid=sid):
+                r = key_rng(args.seed, key)
+                return emb.embed(negative_clip(spk, text, sid, float(r.choice(speeds)), r, noise_train)), -1
+
+            add(cache.get(key, make_neg)[0], None)
+            progress.tick("negative clips")
     sources: list[dict[str, Any]] = [
         {
             "what": "Kokoro v0.19 text to speech, run locally (synthetic positives and negatives)",
@@ -175,30 +231,37 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         },
         {"what": "synthetic room impulse and colored noise, generated in name_head_data.augment", "license": "generated, ours"},
     ]
-    held_audio: dict[str, list[np.ndarray]] = {}
+    held_audio: dict[str, list[tuple[str, Any]]] = {}
+
+    def noisy(a: np.ndarray, key: str) -> np.ndarray:
+        r = key_rng(args.seed, key)
+        mixed = data.mix_noise(a.astype(np.float32), noise_chunk(noise_held, r, len(a) / t.RATE), snr_db=float(r.uniform(5, 15)))
+        return mixed.clip(-32768, 32767).astype(np.int16)
+
     for spec in args.negatives:
         label, _, folder = spec.partition("=")
         train_files, held_files = real_files(Path(folder))
         for p in train_files[: args.max_real]:
-            pcm = read_audio(p)
-            if noise_train and rng.random() < 0.5:
-                pcm = (
-                    data.mix_noise(
-                        pcm.astype(np.float32), noise_chunk(noise_train, rng, len(pcm) / t.RATE), snr_db=float(rng.uniform(5, 20))
+            key = f"real|{p}|{args.seed}|{bool(noise_train)}"
+
+            def make_real(key=key, p=p):
+                r = key_rng(args.seed, key)
+                pcm = read_audio(p)
+                if noise_train and r.random() < 0.5:
+                    mixed = data.mix_noise(
+                        pcm.astype(np.float32), noise_chunk(noise_train, r, len(pcm) / t.RATE), snr_db=float(r.uniform(5, 20))
                     )
-                    .clip(-32768, 32767)
-                    .astype(np.int16)
-                )
-            xs.append(t.windows(emb.embed(pcm), n_emb))
+                    pcm = mixed.clip(-32768, 32767).astype(np.int16)
+                return emb.embed(pcm), -1
+
+            xs.append(t.windows(cache.get(key, make_real)[0], n_emb))
             ys.append(np.zeros(len(xs[-1]), np.float32))
-        held = [read_audio(p) for p in held_files[: args.max_held]]
-        held_audio[label] = held
+            progress.tick("real training files")
+        held_audio[label] = [(f"held|{label}|{p}", lambda p=p: read_audio(p)) for p in held_files[: args.max_held]]
         if noise_held:
             held_audio[f"{label}+noise"] = [
-                data.mix_noise(
-                    a.astype(np.float32), noise_chunk(noise_held, rng, len(a) / t.RATE), snr_db=float(rng.uniform(5, 15))
-                ).astype(np.int16)
-                for a in held
+                (f"heldnoise|{label}|{p}|{args.seed}", lambda p=p, k=f"heldnoise|{label}|{p}|{args.seed}": noisy(read_audio(p), k))
+                for p in held_files[: args.max_held]
             ]
         lic = args.license_of.get(label, "") if hasattr(args, "license_of") else ""
         sources.append(
@@ -216,9 +279,15 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     mention = {"asks": [], "mentions": []}
     for text, prefix in pos_held[: args.max_sentences]:
         for sid in held_voices:
-            pcm, end = positive_clip(spk, text, prefix, sid, 1.0, rng, noise_held)
-            w = t.windows(emb.embed(pcm), n_emb)
-            s = head.score(w)
+            key = f"heldpos|{args.name}|{text}|{sid}|{args.seed}"
+
+            def make_hp(key=key, text=text, prefix=prefix, sid=sid):
+                pcm, end = positive_clip(spk, text, prefix, sid, 1.0, key_rng(args.seed, key), noise_held)
+                return emb.embed(pcm), end
+
+            embs, end = cache.get(key, make_hp)
+            s = head.score(t.windows(embs, n_emb))
+            progress.tick("held-out name clips")
             end_w = max(0, end - (n_emb - 1))
             clips.append((s, end_w))
             mention[
@@ -226,10 +295,16 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 if text.startswith(("I told you", "did you see", "my kids", "yesterday", "everyone", "we got", "do you know", "I think"))
                 else "asks"
             ].append((s, end_w))
-    synth_neg = [negative_clip(spk, text, sid, 1.0, rng, noise_held) for text in neg_held[: args.max_sentences * 2] for sid in held_voices]
-    held_audio["synthetic_speech"] = synth_neg
+    held_audio["synthetic_speech"] = [
+        (
+            f"heldneg|{text}|{sid}|{args.seed}",
+            lambda text=text, sid=sid: negative_clip(spk, text, sid, 1.0, key_rng(args.seed, f"heldneg|{text}|{sid}"), noise_held),
+        )
+        for text in neg_held[: args.max_sentences * 2]
+        for sid in held_voices
+    ]
     if noise_held:
-        held_audio["noise_alone"] = [x for x in noise_held]
+        held_audio["noise_alone"] = [(f"noisealone|{i}", lambda a=a: a) for i, a in enumerate(noise_held)]
         sources.append(
             {
                 "what": f"noise folder {args.noise_dir} ({len(noise_train)} train, {len(noise_held)} held out)",
@@ -238,9 +313,13 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         )
     metrics: dict[str, Any] = {"far_per_hour": {}, "false_reject": {}, "hours": {}}
     for label, audios in held_audio.items():
-        scores = np.concatenate(
-            [head.score(t.windows(emb.embed(a), n_emb)) for a in audios if len(a) > t.BLOCK * (n_emb + 1)] or [np.zeros(0)]
-        )
+        parts = []
+        for key, make_pcm in audios:
+            embs = cache.get(key, lambda make_pcm=make_pcm: (emb.embed(make_pcm()), -1))[0]
+            if len(embs) > n_emb:
+                parts.append(head.score(t.windows(embs, n_emb)))
+            progress.tick(f"held-out {label}")
+        scores = np.concatenate(parts or [np.zeros(0)])
         metrics["hours"][label] = round(len(scores) * t.BLOCK_S / 3600, 3)
         metrics["far_per_hour"][label] = {
             k: round(t.false_accepts_per_hour(scores, t.BLOCK_S, threshold=v), 2) for k, v in THRESHOLDS.items()
@@ -288,6 +367,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--noise-license", default="")
     p.add_argument("--max-noise", type=int, default=400)
     p.add_argument("--max-held", type=int, default=300)
+    p.add_argument("--cache", default="", help="folder where embeddings are kept so a stopped run resumes (default: no cache)")
     p.add_argument("--seed", type=int, default=0)
     args = p.parse_args(argv)
     args.license_of = dict(x.split("=", 1) for x in args.license)
