@@ -50,8 +50,10 @@ function ToggleGroup({
       className={cn(
         "group/toggle-group flex min-h-[48px] w-fit items-center gap-[--spacing(var(--gap))] rounded-md",
         variant === "segmented" && "rounded-full bg-muted p-1",
-        fill && "w-full",
-        wrap && "flex-wrap",
+        // A fill group wraps too: at large text on a phone the labels no longer fit one line, so the
+        // items drop to a second line (each still spans its line) instead of pushing the row sideways.
+        fill && "w-full min-w-0",
+        (wrap || fill) && "flex-wrap",
         className
       )}
       {...props}
@@ -96,7 +98,7 @@ function ToggleGroupItem({
         "w-auto min-w-0 shrink-0 px-3 before:content-none focus:z-10 focus-visible:z-10",
         context.variant !== "segmented" && context.variant !== "chip" &&
           "data-[spacing=0]:rounded-none data-[spacing=0]:shadow-none data-[spacing=0]:first:rounded-l-md data-[spacing=0]:last:rounded-r-md data-[spacing=0]:data-[variant=outline]:border-l-0 data-[spacing=0]:data-[variant=outline]:first:border-l",
-        context.fill && "flex-1",
+        context.fill && "h-auto min-h-12 max-w-full flex-1 py-2 text-center whitespace-normal",
         className
       )}
       {...props}
