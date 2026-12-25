@@ -41,3 +41,15 @@ test("minRows and maxRows combine", () => {
   expect(area.style.getPropertyValue("--textarea-min-rows")).toBe("4");
   expect(area.style.getPropertyValue("--textarea-max-rows")).toBe("10");
 });
+
+test("minRows height is applied inline so the unlayered 48px touch-target floor in tokens.css cannot override it", () => {
+  const { container } = render(<Textarea minRows={8} />);
+  const area = container.querySelector<HTMLTextAreaElement>("textarea")!;
+  expect(area.getAttribute("style")).toContain("min-height");
+  expect(area.getAttribute("style")).toContain("--textarea-min-rows");
+});
+
+test("without minRows no inline min-height is set", () => {
+  const { container } = render(<Textarea maxRows={4} />);
+  expect(container.querySelector("textarea")!.getAttribute("style")).not.toContain("min-height");
+});

@@ -35,7 +35,7 @@ function Textarea({
         maxRows !== undefined && "max-h-[calc(var(--textarea-max-rows)*1lh+1.5rem)] overflow-y-auto",
         className
       )}
-      style={maxRows !== undefined || minRows !== undefined ? ({ ...(maxRows !== undefined ? { "--textarea-max-rows": maxRows } : {}), ...(minRows !== undefined ? { "--textarea-min-rows": minRows } : {}), ...style } as React.CSSProperties) : style}
+      style={maxRows !== undefined || minRows !== undefined ? ({ ...(maxRows !== undefined ? { "--textarea-max-rows": maxRows } : {}), ...(minRows !== undefined ? { "--textarea-min-rows": minRows, minHeight: "calc(var(--textarea-min-rows) * 1lh + 1.5rem)" } : {}), ...style } as React.CSSProperties) : style}
       {...props}
     />
   )
