@@ -1,3 +1,18 @@
+## 0.91.0
+
+- Capability `motors_off_held`: ONE definition of what a body does about being picked up, carried, tipped, put down or knocked
+  over, in `presence/handling_reaction.py`. `HandlingReaction` rests the motors while the body is held or lying down, turns back on
+  only motors it turned off, stands down when the detector takes the motors off too often, and says the carry, held, tipped,
+  put-down and help lines (rate limited, no repeat until a pool is used up, never over another voice except the help line).
+  `OwnMotion` tells the body's own move from a hand, `HardMove` finds a hard move in a hand, and `HandlingWatch` joins them with
+  `presence/first_sign.py` and `presence/handling.py`. Moved from the first bot that ran it; the bot keeps its seam (motor calls,
+  where its lines are, its flag files). Behavior row `motors-off-when-held` now names the module (group B).
+- Room survey posting has one definition for every body. `presence/room_survey.py` `post_frame` and `finish_survey` take
+  `cookie_line` (a whole `name=value` sign-in cookie) and `origin` (the `Origin` header Home's cross-site check reads), and no
+  longer import `requests` unless no `session` is given. `link/plain_session.py` `PlainSession` is a session made of the standard
+  library only (household TLS context, no redirect followed, an HTTP error status returned and not raised), for a body with no
+  `requests`. Existing callers are unchanged.
+
 ## 0.90.1
 
 - Behavior declarations after a row-by-row read of both bots at their main. Reachy: `smile-reflex` (the expression model is pinned in
