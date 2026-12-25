@@ -83,3 +83,9 @@ class MoveSpacing:
                 "The robot keeps its present state."
             )
         self._last[kind] = now
+
+    def clear(self, kind: str) -> None:
+        """Forget the last send of one kind. The opposite call (motors off) ends the window of motors on: a wake right after a lift must
+        be able to switch them on again, or the robot sits limp while it talks. Two sends of one kind with no opposite call between
+        them are still spaced."""
+        self._last.pop(kind, None)

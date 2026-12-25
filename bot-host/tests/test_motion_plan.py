@@ -48,3 +48,26 @@ def test_two_sends_of_one_kind_need_a_gap():
         spacing.check("wake_up")
     t[0] = 11.0
     spacing.check("wake_up")
+
+
+def test_a_clear_ends_the_window_so_a_wake_after_a_lift_can_enable():
+    t = [0.0]
+    spacing = MoveSpacing(10.0, clock=lambda: t[0])
+    spacing.check("enable")                  # the robot is set down and its motors come on
+    t[0] = 3.0
+    spacing.clear("enable")                  # it is lifted: the motors go off
+    t[0] = 7.0
+    spacing.check("enable")                  # a wake 7 s after the first enable must not be refused
+
+
+def test_two_enables_with_no_off_between_are_still_spaced():
+    t = [0.0]
+    spacing = MoveSpacing(10.0, clock=lambda: t[0])
+    spacing.check("enable")
+    t[0] = 7.0
+    with pytest.raises(MoveRefused):
+        spacing.check("enable")
+    spacing.clear("wake_up")                 # clearing another kind changes nothing
+    with pytest.raises(MoveRefused):
+        spacing.check("enable")
+    spacing.clear("never_sent")              # clearing a kind never sent is fine

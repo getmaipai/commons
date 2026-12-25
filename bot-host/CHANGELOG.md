@@ -1,3 +1,7 @@
+## 0.110.5
+
+- `motion_plan.MoveSpacing.clear(kind)`: forget the last send of one kind. A body calls it with the opposite call (motors off ends the window of motors on), so a wake right after a lift can switch the motors on instead of being refused for up to 10 s and leaving the robot limp. Two sends of one kind with no opposite call between them are still spaced.
+
 ## 0.110.4
 
 - `presence.rest_notice.RestNotice`: a resting body notices a person who comes into view after 60 s of nobody (confirm window 1.5 s, one notice per 5 min, never on someone already there, blind spells forgotten), with the `decide_at_rest` holds. Pure; capabilities `camera` and `motion`. Tests: each hold, flicker, already there, once per five minutes.
