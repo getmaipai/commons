@@ -1,3 +1,7 @@
+## 0.89.1
+
+- StackChan behavior declarations: `speaker-owner` implemented (one speaker lease per unit); `motor-health-watchdog`, `link-watchdog` and `face-hold` not possible, each with its reason.
+
 ## 0.89.0
 
 - The gateway pairs a gateway-mode robot with its one-time code (spec 0.1.611 routes). The window is closed unless `--pairing-ports` (or `MAIPAI_GATEWAY_PAIRING_PORTS`) names the robot's control port, closes for good when Home approves the poll, allows only exact method and path, only `poll_token` in a query, bodies up to 4096 bytes and 20 requests a minute per port, and logs nothing from these requests. Tests in `test_gateway_pairing.py`.
