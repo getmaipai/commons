@@ -4,8 +4,8 @@
   ""
  ],
  "face-hold": [
-  "not-yet",
-  ""
+  "not-possible",
+  "the unit has no voice bearing, so no voice pulls the head off a face (stackchan docs/dev/hardware-fit.md, item 3)"
  ],
  "idle-breathing": [
   "partial",
@@ -124,8 +124,8 @@
   "no antennas"
  ],
  "motor-health-watchdog": [
-  "not-yet",
-  ""
+  "not-possible",
+  "the servos report position, load and temperature but no fault flag; a load threshold would be a guess (hardware-fit.md, item 9)"
  ],
  "battery-ladder": [
   "implemented",
@@ -296,8 +296,8 @@
   ""
  ],
  "link-watchdog": [
-  "partial",
-  "reconnect guards only, no gateway ping"
+  "not-possible",
+  "the shared module acts on the host computer network, which is the Home hub; the unit recovers its own link in firmware (SF49, SF64, RM01)"
  ],
  "pulse": [
   "implemented",
@@ -472,7 +472,7 @@
   ""
  ],
  "speaker-owner": [
-  "not-yet",
+  "implemented",
   ""
  ],
  "turn-trace": [
