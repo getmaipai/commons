@@ -1,3 +1,7 @@
+## 0.95.0
+
+- Reply mood on the two-way voice socket (architect ruling MOOD-WIRE-A, 2026-12-25). `duplex_wire.mood_cue(mood)` builds the optional Home-to-bot message `{"type": "cue", "cue": "mood", "mood": <name>}`, sent before the sentence it colors; `parse_mood_cue` reads it. The shared client calls the new `DuplexHandler.mood(mood)` for a known name and drops an unknown one; an old bot ignores the message. New capability `reply_mood`. The mood names are `spec/vocab/reply-moods.json` (spec-v0.1.613), and a test keeps `reply_tags.MOODS` equal to it.
+
 ## 0.94.0
 
 - `host_address`: this computer's LAN address for a robot (UDP connect to a TEST-NET address, then `ifconfig` or `ip -4 addr`; never loopback or link-local, Tailscale last), `describe(port)` for the address and `.local` name, `lan_ipv4s`, `local_host_name`, `mdns_name`. Moved from StackChan `host_address.py`; the port is now an argument, not `MAIPAI_XIAOZHI_PORT`. New capability `host_address`.

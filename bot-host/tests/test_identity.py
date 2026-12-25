@@ -86,6 +86,7 @@ def test_capability_registry_has_the_agreed_names():
         "shared_look",
         "speaker_id",
         "face_display",
+        "reply_mood",
         "touch",
         "wake_word",
         "wake_physical",

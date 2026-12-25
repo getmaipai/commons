@@ -25,6 +25,7 @@ from typing import Any
 
 import numpy as np
 
+from . import duplex_wire
 from .duplex_wire import BLOCK_MS, DUPLEX_PATH, RATE  # the wire's one definition; re-exported here for existing callers
 
 BLOCK_SAMPLES = RATE * BLOCK_MS // 1000
@@ -157,6 +158,9 @@ class DuplexHandler:
 
     def cue(self, payload: dict[str, Any]) -> None:
         """A body cue (``notice``, ``offer``, ``relax``) with an optional ``bearing_rad``."""
+
+    def mood(self, mood: str) -> None:
+        """The mood of the sentence that follows (a name from ``reply_tags.MOODS``). A bot that shows moods declares ``reply_mood``."""
 
     def look(self) -> None:
         """Home asks for a fresh picture to go with the question."""
@@ -350,6 +354,11 @@ class DuplexClient:
                 return "sleep"
             elif kind == "command":
                 await _settle(handler.command(payload))
+            elif kind == "cue" and payload.get("cue") == "mood":
+                mood = duplex_wire.parse_mood_cue(payload)
+                show = getattr(handler, "mood", None)  # a handler written before moods simply has none
+                if mood is not None and show is not None:  # an unknown mood name is dropped, never shown
+                    await _settle(show(mood))
             elif kind == "cue":
                 await _settle(handler.cue(payload))
             elif kind == "look":

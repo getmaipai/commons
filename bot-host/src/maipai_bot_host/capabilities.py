@@ -33,6 +33,7 @@ KNOWN: dict[str, str] = {
     "motors_off_held": "The bot rests its motors while held or lying down and says its carry lines (presence/handling_reaction.py).",
     "link_watchdog": "The bot watches its gateway and brain computer and recovers its own network (link/watchdog.py).",
     "motion": "The bot can move its body (head, arms, wheels) on a cue.",
+    "reply_mood": "The bot shows the mood of a reply as it speaks, from the mood cue Home sends (speech/duplex_wire.py mood_cue).",
     "face_display": "The bot has a face on a screen that shows how it feels.",
     "touch": "The bot feels touch on its body.",
     "own_brain": "The bot can run its own small model without the Home hub.",

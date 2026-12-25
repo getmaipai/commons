@@ -343,3 +343,75 @@ def test_handlers_may_be_async_and_the_first_block_and_open_hooks_fire():
     assert reason == "sleep"
     assert events[0] == "open" and "first" in events
     assert ("other", "trace") in events and ("state", "thinking") in events
+
+
+def test_a_mood_cue_wire_message_names_one_known_mood_and_an_unknown_name_is_dropped():
+    from maipai_bot_host.speech import duplex_wire
+
+    assert duplex_wire.mood_cue("happy") == {"type": "cue", "cue": "mood", "mood": "happy"}
+    assert duplex_wire.parse_mood_cue(duplex_wire.mood_cue("happy")) == "happy"
+    assert duplex_wire.parse_mood_cue({"type": "cue", "cue": "mood", "mood": "furious"}) is None
+    assert duplex_wire.parse_mood_cue({"type": "cue", "cue": "notice", "mood": "happy"}) is None
+    assert duplex_wire.parse_mood_cue({"type": "cue", "cue": "mood"}) is None
+
+
+def test_the_shared_client_hands_a_known_mood_to_the_handler_and_other_cues_stay_cues():
+    import asyncio
+
+    from maipai_bot_host.speech.duplex import DuplexClient
+
+    seen = []
+
+    class Handler:
+        def cue(self, payload):
+            seen.append(("cue", payload["cue"]))
+
+        def mood(self, mood):
+            seen.append(("mood", mood))
+
+    class Socket:
+        def __init__(self, frames):
+            self.frames = frames
+
+        def __aiter__(self):
+            return self._go()
+
+        async def _go(self):
+            for frame in self.frames:
+                yield frame
+
+    frames = [
+        json.dumps({"type": "cue", "cue": "mood", "mood": "happy"}),
+        json.dumps({"type": "cue", "cue": "mood", "mood": "furious"}),
+        json.dumps({"type": "cue", "cue": "notice"}),
+    ]
+    asyncio.run(DuplexClient._listen(Socket(frames), Handler()))
+    assert seen == [("mood", "happy"), ("cue", "notice")]
+
+
+def test_a_handler_with_no_mood_method_ignores_a_mood_cue():
+    import asyncio
+
+    from maipai_bot_host.speech.duplex import DuplexClient
+
+    class Old:
+        def cue(self, payload):
+            raise AssertionError("a mood is not a plain cue")
+
+    class Socket:
+        def __aiter__(self):
+            return self._go()
+
+        async def _go(self):
+            yield json.dumps({"type": "cue", "cue": "mood", "mood": "happy"})
+
+    asyncio.run(DuplexClient._listen(Socket(), Old()))
+
+
+def test_the_mood_names_equal_the_spec_vocabulary():
+    from pathlib import Path
+
+    from maipai_bot_host.reply_tags import MOODS
+
+    spec = json.loads((Path(__file__).parents[2] / "spec" / "vocab" / "reply-moods.json").read_text())["moods"]
+    assert list(MOODS) == spec and len(set(spec)) == len(spec)

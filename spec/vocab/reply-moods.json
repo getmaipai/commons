@@ -1,0 +1,23 @@
+{
+  "$comment": "The mood names a reply can carry, defined once here (2026-12-25). Home names one with the robot message {type:'cue', cue:'mood', mood} on the two-way voice socket, sent before the sentence it colors; the model's reply tags use the same names. Each bot maps a name to its own face or movement. commons bot-host reply_tags.MOODS must equal this list (tested).",
+  "moods": [
+    "happy",
+    "sad",
+    "surprised",
+    "angry",
+    "doubt",
+    "love",
+    "sleepy",
+    "neutral",
+    "funny",
+    "crying",
+    "loving",
+    "embarrassed",
+    "cool",
+    "relaxed",
+    "delicious",
+    "kissy",
+    "confident",
+    "confused"
+  ]
+}

@@ -99,5 +99,19 @@ def transcript(role: str, text: str) -> dict[str, Any]:
     return {"type": "transcript", "role": role, "text": text, "final": True}
 
 
+def mood_cue(mood: str) -> dict[str, Any]:
+    """The mood of the sentence that follows (one of ``reply_tags.MOODS``; ``spec/vocab/reply-moods.json``). Optional: a bot that
+    does not know it ignores it."""
+    return {"type": "cue", "cue": "mood", "mood": mood}
+
+
+def parse_mood_cue(payload: dict[str, Any]) -> str | None:
+    """The mood name in a ``cue`` message, or None when it is not a mood cue or names a mood this host does not know."""
+    from maipai_bot_host.reply_tags import MOODS
+
+    mood = payload.get("mood") if payload.get("cue") == "mood" else None
+    return mood if isinstance(mood, str) and mood in MOODS else None
+
+
 def command(name: str, **extra: Any) -> dict[str, Any]:
     return {"type": "command", "name": name, **extra}

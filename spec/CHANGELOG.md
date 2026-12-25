@@ -1,3 +1,7 @@
+## [spec-v0.1.613] - 2026-12-25
+
+- New `vocab/reply-moods.json`: the 18 mood names a reply can carry, for the optional `cue:"mood"` message on the two-way voice socket. The list is the one `reply_tags.MOODS` in commons bot-host already used; bot-host tests keep the two equal.
+
 ## [spec-v0.1.612] - 2026-12-25
 
 - New `vocab/bot-capabilities.json` and `body/ts/clauses.ts`: the body block of a bot's companion prompt, one `has` and one `lacks` sentence per capability (camera, motion, face_display, touch, speaker_id, power), with `bodyClauses(declared)` rendering them. A robot that never reported its capabilities gets no clause. `RobotState` gains an optional `capabilities` array (additive): the capability names the robot declares, which Home merges into its device record.
