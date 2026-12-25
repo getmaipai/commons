@@ -92,8 +92,15 @@ class RestNotice:
         if self.absent_before < self.absent_s:
             return cue, "already there"
         _, why = notify_gesture.decide_at_rest(
-            GESTURE, resting=resting, asleep=asleep, handled=handled, faulted=faulted, quiet_hours=quiet_hours,
-            speaking=speaking, waking=waking, since_last_s=since_last_s,
+            GESTURE,
+            resting=resting,
+            asleep=asleep,
+            handled=handled,
+            faulted=faulted,
+            quiet_hours=quiet_hours,
+            speaking=speaking,
+            waking=waking,
+            since_last_s=since_last_s,
         )
         if why is None and self.last_notice is not None and now - self.last_notice < self.notice_gap_s:
             why = "too soon"
