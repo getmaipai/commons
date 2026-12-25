@@ -1,4 +1,4 @@
-"""Train a name-only wake head ("Reachy", "Stackchan", any name) on the embeddings the wake word already computes.
+"""Train a name-only wake head (any robot name) on the embeddings the wake word already computes.
 
 Bot-neutral, host-side tool (commons ``bot-host``). A bot's spotter (``presence.soft_word.NameSpotter``) loads the ONNX head this writes and
 scores the same 96-number embeddings openWakeWord's own head reads, so it adds one tiny model run per 80 ms block and no feature work.
