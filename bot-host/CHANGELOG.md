@@ -1,3 +1,7 @@
+## 0.99.0
+
+- `presence.notify_gesture`: the shared answer to Home's `notify_gesture` command. `CUES` maps Home's gesture names (`arrival`, `perk`, `nod`) to a cue, and `decide()` says whether a body plays it or holds still (unknown gesture, no body, asleep, being handled, stuck or fallen, quiet hours). The body plays the cue and logs one line either way.
+
 ## 0.97.0
 
 - `MotionGovernor`: `Actuator.max_lead` is how far the commanded position may run ahead of the measured one. Past it (a hand holds or pushes the actuator) the command is pulled back to the measured position, so it cannot whip to a far goal the moment the hand lets go. `take_rebased()` reports the gap per actuator.
