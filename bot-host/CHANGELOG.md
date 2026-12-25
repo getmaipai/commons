@@ -1,3 +1,7 @@
+## 0.72.0
+
+- Capability `overheard` and `presence/overheard_wire.py`: the one definition of what a bot overheard before its wake. `OverheardClip`, the `OverheardSource.take()` seam a bot implements, `messages()` and `send()` (the `overheard` message and its audio, padded or cut to the exact length Home counts), and `OverheardSettings` (`robot.overheard.*`, on until Home says off, window 1 to 10 s). Moved from the Reachy agent; the keeper's file hand-off stays the bot's own.
+
 ## 0.71.0
 
 - `speech/duplex.DuplexClient` takes hooks for a body with its own leases and watchers: `base_source` (Home's voice address afresh on every connect), `on_unreachable` (refresh the lease), `off_hint` (the bot's own next step when Home has duplex off), `run(..., tasks=[...], on_first_block=...)` (extra watchers beside the session; the first to finish ends the run). `on_open` and every `DuplexHandler` method may now be async. Without the hooks nothing changes.

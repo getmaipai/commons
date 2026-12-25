@@ -142,6 +142,7 @@ presence/motor_types.py
 presence/mutual_gaze.py
 presence/observations.py
 presence/overheard.py
+presence/overheard_wire.py
 presence/power.py
 presence/room_survey.py
 presence/safety.py
