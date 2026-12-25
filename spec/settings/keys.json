@@ -2862,7 +2862,7 @@
     "label": "Soft wake word",
     "help": "Lets the robot wake quietly when you say its name in a sentence and Home judges you were talking to it.",
     "copy": {
-      "does": "Say its name in a sentence. If Home judges you were talking to it, it wakes quietly and answers what you said."
+      "does": "Wakes quietly when you say its name in a sentence and Home judges you meant it."
     },
     "level": "basic",
     "secret": false,
