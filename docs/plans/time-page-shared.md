@@ -1,6 +1,6 @@
 # Time page, shared (design note, 2026-12-25)
 
-Status: proposed. Moves the bot-neutral part of StackChan's System > Time page into commons `bot-host` as `time_page` (capability `time_page`, bot-host 0.105.0).
+Status: architect APPROVED with changes 2026-12-25, applied below. Moves the bot-neutral part of StackChan's System > Time page into commons `bot-host` as `time_page` (capability `time_page`, bot-host 0.105.0).
 Page type: design note. Summary: one Time page for every bot: the zone, where the robot gets the time (this computer, a public server from a short list, or the person's
 own), and a Test button that asks one SNTP question from this computer; each bot supplies only what it can read and change.
 
@@ -21,11 +21,11 @@ own), and a Test button that asks one SNTP question from this computer; each bot
 | `sntp_probe.py` (rule, list, probe) | commons, moved verbatim | bot-neutral, no robot involved; one definition of a valid source |
 | the Test sentences (`time_test_*`) and the page words | commons `i18n_time.py` | one place for words every bot shows |
 | `time_page.py`: the view allowlist, `test(source)` | commons | the page's document and the Test answer are the same for every bot |
-| routes `GET <api>/time`, `POST <api>/time`, `POST <api>/time/test` (admin only) | commons `settings_backend.py` tables | follow `network_page` and `p_wake` |
+| routes `GET <api>/time`, `POST <api>/time`, `POST <api>/time/zone`, `POST <api>/time/test` (all admin only, GET too, as `_network_get`) | commons `settings_backend.py` tables | follow `network_page` and `p_wake` |
 | the page module `settings_ui/p_time.py` | commons | one page; rows `timesource` and `timezone` |
 | read and change the source and the zone | the bot, through `seams.set_time_facts(read, save_source, save_zone)` | a robot's clock is its own hardware (StackChan: firmware `self.time.*` tools; Reachy: the Pi's own clock) |
 
-The picked robot comes from the shell's `pickedUnit()` (the left-column picker, `seams.set_left_top`): the page sends `unit` in the query and in the POST body; a bot with one body ignores it.
+The picked robot comes from the shell's `pickedUnit()` (the left-column picker, `seams.set_left_top`): the page sends `unit` in the query and in the POST body; a bot with one body ignores it. Commons caps `unit` (80 characters, `_text`) and the seam must check it against its own paired robots, refusing an unknown one with a plain sentence.
 
 ## Contract
 
@@ -33,8 +33,8 @@ The picked robot comes from the shell's `pickedUnit()` (the left-column picker, 
 "servers": [{"address","title"}], "zone": null | {"id": str, "zones": [{"id","label"}]}}`; the servers always come from `POPULAR`, never from the bot.
 `POST <api>/time` takes exactly `source` (plus the kit's `lang` and the optional `unit`); the rule runs here first, so a bad name is refused with a plain sentence before the bot sees it.
 `POST <api>/time/zone` takes exactly `zone` (plus `lang`, `unit`). `POST <api>/time/test` takes `source` (plus `lang`, `unit`) and needs no robot.
-Every other key is refused. A seam that raises gives one plain line with no exception text. Free text from a seam is cut and any `tskey-` value masked (the same `_text` as the Network page).
-The routes and the seam setter ship with their first caller: StackChan passes all three functions; Reachy passes `read` only (a robot whose clock this host cannot change shows `supported: false` and the controls off, plain line saying who sets its time), so Test and the list still work.
+Every other key is refused. A POST to `/time` or `/time/zone` answers `{"ok": bool, "pushed": bool, "message": str}` (the plain sentence is the bot's, cut and masked). `age_s` and `offset_ms` are not passed on, and `state` is checked against the list above. A seam that raises gives one plain line with no exception text. Free text from a seam is cut and any `tskey-` value masked (the same `_text` as the Network page).
+The routes and the seam setter ship with their first caller: StackChan passes all three functions; Reachy passes `read` only (a robot whose clock this host cannot change shows `supported: false` and the controls off, plain line saying who sets its time), so Test still works; the source rows are hidden whenever `supported` is false (the default row "This computer" only means something where the robot asks the host), and the page shows the seam's plain line instead.
 
 ## Failing-first tests
 
@@ -53,3 +53,9 @@ The zone row of System > Advanced keeps its own place (the same setting); it is 
 ## Open
 
 `set_clock_now` ("set the unit's clock from this computer") is a separate button on StackChan's Advanced page and stays StackChan's.
+
+## Added by the architect read
+
+- **The Test route sends one fixed 48-byte UDP packet to a host the admin names** (a private address too: the person asked for it). Admin only; one probe in flight at a time (a second press while one runs answers a plain "a test is already running, wait a few seconds"); only the offset in milliseconds is returned, never the reply bytes. Tested.
+- **Privacy** (`docs/PRIVACY.md`, `docs/THIRD-PARTY-SERVICES.md`): choosing a public server, or pressing Test on one, sends this computer's address to that server, and only on that choice or press. Both disclosure sentences ("Choosing a public server means the robot or this computer contacts it." and "The default contacts nothing outside your home.") live in `i18n_time` in English and Spanish, with a test that the page shows them.
+- **Sequencing:** StackChan's pin bump and deletions land in one commit with the tag; Reachy declares `time_page` and fills `read` on its own branch.
