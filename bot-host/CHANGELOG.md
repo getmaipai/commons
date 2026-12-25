@@ -1,3 +1,7 @@
+## 0.93.2
+
+- `HubPorts` takes `auth_headers`, a callable that gives the headers (a session Cookie or a Bearer token) for the `/api/devices/me/hub-endpoints` fetch. Behind a leased-port gateway that call is not a pairing route, so without a credential it got 401 and the voice port was never found. The fetch now also sends `Origin`. Tests in `test_role_ports.py`.
+
 ## 0.93.1
 
 - Reachy behavior declaration: `safety-alarm` partial (Reachy main 89df03c2 plays Home's alarm command through `initiative/alarm.py`: chime, recorded line, volume floor, amber eyes; no alarm pose, not yet proven on a robot).

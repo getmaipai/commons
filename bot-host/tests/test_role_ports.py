@@ -83,3 +83,55 @@ def test_refusal_refreshes_and_retries(tmp_path):
         "http://home.example.com:62910/api/devices/me/hub-endpoints",
         "http://home.example.com:62912/api/voice/duplex",
     ]
+
+
+def test_refresh_carries_the_credentials_the_gateway_needs(tmp_path):
+    seen = []
+
+    class Reply:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def read(self):
+            return b'{"ports":{"voice":62912}}'
+
+    def opener(request, **kwargs):
+        seen.append(dict(request.header_items()))
+        return Reply()
+
+    ports = role_ports.HubPorts(
+        "http://home.example.com:62910",
+        ROUTES,
+        opener=opener,
+        state_path=tmp_path / "ports.json",
+        auth_headers=lambda: {"Cookie": "session=abc"},
+    )
+    assert ports.base_for("voice") == "http://home.example.com:62912"
+    assert seen[0]["Cookie"] == "session=abc"
+    assert seen[0]["Origin"] == "http://home.example.com:62910"
+
+
+def test_refresh_without_a_credential_source_sends_none(tmp_path):
+    seen = []
+
+    class Reply:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def read(self):
+            return b'{"ports":{"voice":62912}}'
+
+    ports = role_ports.HubPorts(
+        "http://home.example.com:62910",
+        ROUTES,
+        opener=lambda r, **k: seen.append(dict(r.header_items())) or Reply(),
+        state_path=tmp_path / "p.json",
+    )
+    ports.base_for("voice")
+    assert "Cookie" not in seen[0]

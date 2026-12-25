@@ -32,7 +32,7 @@ def role_for(method, path, routes):
 
 
 class HubPorts:
-    def __init__(self, configured, routes, state_path, opener=urllib.request.urlopen):
+    def __init__(self, configured, routes, state_path, opener=urllib.request.urlopen, auth_headers=None):
         self.configured = configured.rstrip("/")
         parsed = urlsplit(self.configured)
         try:
@@ -43,6 +43,8 @@ class HubPorts:
         self.scheme = parsed.scheme or "http"
         self.control = self.configured
         self.opener = opener
+        # Called for each refresh: the headers (a session Cookie or a Bearer token) the gateway needs on /api/devices/me/*.
+        self.auth_headers = auth_headers
         self.routes = routes
         self.state_path = Path(state_path)
         self.ports = {}
@@ -59,7 +61,10 @@ class HubPorts:
             pass
 
     def refresh(self):
-        request = urllib.request.Request(self.control + "/api/devices/me/hub-endpoints")
+        headers = {"Origin": self.control}
+        if self.auth_headers is not None:
+            headers.update(self.auth_headers())
+        request = urllib.request.Request(self.control + "/api/devices/me/hub-endpoints", headers=headers)
         with self.opener(request, timeout=8) as response:
             data = json.loads(response.read().decode())
         entries = data.get("endpoints", []) if isinstance(data, dict) else []
