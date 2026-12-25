@@ -427,6 +427,14 @@
   "implemented",
   ""
  ],
+ "reconnect-keeps-wake-mic": [
+  "implemented",
+  "the wake word runs on the unit and there is no reconnect loop: one socket per wake, no microphone audio sent before the hello; not proven on a unit with Home down"
+ ],
+ "outage-local-commands": [
+  "not-yet",
+  "speech-to-text is Home's on a Home-brained unit, so nothing hears a command while Home is away; not shown to be a hardware limit"
+ ],
  "wake-first-speech": [
   "implemented",
   ""

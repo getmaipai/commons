@@ -7,6 +7,8 @@ Commons defines none of the rows below yet. Each line gives the id, the proposed
 - `voice-search-sweep` (group D): commons defines it: no. Proposed capability `voice_search_sweep`, seam `SweepPolicy`.
 - `wake-chime` (group D): commons defines it: no. Proposed capability `wake_chime`, seam `EarconPlayer`.
 - `wake-first-speech` (group D): commons defines it: no. Proposed capability `wake_before_speech`, seam `WakePolicy`.
+- `reconnect-keeps-wake-mic` (group D): commons defines it: no. Proposed capability `reconnect_mic_hold`, seam `MicHandOff`. The rule: a retry while Home is away connects and says hello first; the body gives the microphone to the session only after Home answered, so the wake word and local commands keep working through an outage.
+- `outage-local-commands` (group D): commons defines it: no. Proposed capability `outage_local_commands`, seam `LocalCommandRunner`. The rule: a wake while Home is away is answered on the bot for a short fixed list (time, timer, volume, stop), and the outage is said once in plain words with what happens next.
 - `boot-asleep` (group D): commons defines it: no. Proposed capability `boot_asleep`, seam `BootPolicy`.
 - `sleep-on-home-request` (group D): commons defines it: no. Proposed capability `sleep_command`, seam `SleepHook`.
 - `listening-pose` (group D): commons defines it: no. Proposed capability `listening_pose`, seam `PrimitiveRenderer`.

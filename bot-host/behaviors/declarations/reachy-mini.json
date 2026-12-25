@@ -427,6 +427,14 @@
   "implemented",
   ""
  ],
+ "reconnect-keeps-wake-mic": [
+  "implemented",
+  "the kit sends reconnect, the voice client connects and says hello first, and the microphone is handed over only after ANSWERED"
+ ],
+ "outage-local-commands": [
+  "implemented",
+  "with AGENT_LOCAL_COMMANDS=1 and the keyword model installed; off by default"
+ ],
  "wake-first-speech": [
   "implemented",
   ""

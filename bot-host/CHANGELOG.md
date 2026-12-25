@@ -1,3 +1,12 @@
+## 0.100.1
+
+- Behavior row `reconnect-keeps-wake-mic`: a reconnect to Home never takes the microphone before Home has answered, and the wake
+  listener keeps it during an outage (found in 48 hours of a Reachy log: 31 percent listening in an hour with Home down). Reachy
+  implements it in its kit and voice client; StackChan's unit keeps its own wake word and opens one socket per wake. The rule
+  has no shared module yet (group D, proposed capability `reconnect_mic_hold`): `DuplexClient` never owns the microphone.
+- Behavior row `outage-local-commands`: a wake while Home is away still answers time, timer, volume and stop on the bot and says the
+  outage once. Reachy implements it behind its switch; StackChan does not yet (speech-to-text is Home's on a Home-brained unit).
+
 ## 0.100.0
 
 - `behavior_guard`: `capabilities=NAME` is followed to a module-level `NAME = frozenset({...})` in the same file, so a bot that keeps its declared names in a constant no longer reads as declaring none.

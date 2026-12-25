@@ -864,6 +864,22 @@
   "seam": "WakePolicy"
  },
  {
+  "id": "reconnect-keeps-wake-mic",
+  "title": "A reconnect to Home never takes the microphone before Home has answered; the wake listener keeps it during an outage",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:reconnect_mic_hold",
+  "seam": "MicHandOff"
+ },
+ {
+  "id": "outage-local-commands",
+  "title": "A wake while Home is away still answers time, timer, volume and stop on the bot, and says the outage once",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:outage_local_commands",
+  "seam": "LocalCommandRunner"
+ },
+ {
   "id": "boot-asleep",
   "title": "Boot silent and asleep by default",
   "group": "D",
