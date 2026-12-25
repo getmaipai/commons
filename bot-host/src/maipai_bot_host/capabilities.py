@@ -36,7 +36,7 @@ KNOWN: dict[str, str] = {
     "speaker_id": "The bot can tell who is speaking from their voice.",
     "wake_word": "The bot listens for a wake word on its own microphone.",
     "wake_physical": "The bot wakes when touched or moved by hand.",
-    "wake_soft_word": "The bot wakes quietly to a gentler phrase.",
+    "wake_soft_word": "The bot wakes quietly when it hears its name in a sentence and Home says it was meant for it.",
     "wake_stare": "The bot wakes quietly when someone looks at it.",
 }
 

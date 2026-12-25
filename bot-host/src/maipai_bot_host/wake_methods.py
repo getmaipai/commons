@@ -30,7 +30,7 @@ class WakeSetting:
 METHODS = (
     Method("voice_word", "Wake word", "Say its wake word.", "wake_word", True),
     Method("physical", "Physical", "Touch it or move it by hand.", "wake_physical", True),
-    Method("soft_word", "Soft wake word", "Say a second, gentler phrase. It wakes quietly, with no greeting.", "wake_soft_word", False),
+    Method("soft_word", "Soft wake word", "Say its name in a sentence. If Home judges you were talking to it, it wakes quietly and answers what you said.", "wake_soft_word", False),
     Method(
         "stare",
         "Look to wake",

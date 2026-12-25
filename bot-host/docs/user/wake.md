@@ -6,7 +6,7 @@ Open **Settings**, then **Voice**, then **Wake up**. You see only the ways {{rob
 | --- | --- | --- |
 | Wake word | Say its wake word. | Yes |
 | Physical | Touch it or move it by hand. Your robot may word this differently. | Yes |
-| Soft wake word | Say a second, gentler phrase. It wakes quietly, with no greeting. | No |
+| Soft wake word | Say its name in a sentence. If Home judges you were talking to it, it wakes quietly and answers what you said. | No |
 | Look to wake | Look at it for a moment. It uses the camera and keeps no picture. | No |
 
 ## Still need help?
