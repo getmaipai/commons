@@ -1,6 +1,6 @@
 # Network page, shared (design note, 2026-12-25)
 
-Status: proposed, for an architect verdict. Moves the bot-neutral part of StackChan's `settings_ui_p_network.py` (146 lines of page JS) into commons `bot-host` as `settings_ui/p_network.py`, capability `network_page`, and gives Reachy the page it lacks.
+Status: architect APPROVED 2026-12-25 with four changes, applied below. Moves the bot-neutral part of StackChan's `settings_ui_p_network.py` (146 lines of page JS) into commons `bot-host` as `settings_ui/p_network.py`, capability `network_page`, and gives Reachy the page it lacks.
 
 ## What the StackChan page does today
 
@@ -49,3 +49,10 @@ No key or code crosses the shared page. The StackChan wizard keeps the key out o
 ## Not decided here
 
 Home mirroring a robot's network state (Home owns it later); the Tailscale key flow for Reachy.
+
+## Changes from the architect verdict (applied)
+
+1. **No second status surface.** The check steps come from the existing health document (`health.py`, `<api>/health`) and `link/status` and `link/watchdog`. The seam `set_network_facts` supplies only extra steps (a bot's own route tests, for example StackChan's unit `network-test`). The page never keeps a health source of its own.
+2. **The p_wake pattern, exactly.** Add `network_page` to `capabilities.KNOWN` first; the page is hidden with `capabilities.when_supported`. Both routes (`GET network`, `POST network/check`, `POST network/away`) are registered in the `settings_backend.py` route tables, which pass the admin argument and answer 403 to a non-admin with a plain sentence ("Only an admin can change the network settings. Sign in as an admin and try again."). A test covers the 403 on each POST. `set_network_facts` is a plain `set_*` setter in `seams.py`.
+3. **Contract limits.** The reply is trimmed to an allowlist of fields. Every address passes `ipaddress` validation or is dropped. A seam that raises gives a plain sentence and `checks: []`. `set_away` takes only `enabled`: a body with a key (anything starting `tskey-`, or any field other than `enabled`) is refused with a plain sentence and nothing is forwarded. A test sends a `tskey-` value and proves it is refused.
+4. **Supersedes.** StackChan's `settings_ui_p_network.py` (check, robots and Away card parts; the wizard stays). It is deleted from StackChan in the same change that pins the new tag, and the wizard module is listed in `shared-code-allow.txt` or `body-seams.txt` with a reason. Reachy declares `network_page` in `BotIdentity.capabilities`, fills the seam, and pins the tag in `host/pyproject.toml` (with `install.sh` and `uv.lock`) in its own branch.
