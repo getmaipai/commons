@@ -1,5 +1,6 @@
 """The shared policies for wake_first, speaker_lease, wake_bearing, humane_motion, idle_gaze and ambient_light, and their contract checks
 run against small fake bots (a real bot runs the same checks against its own implementation)."""
+
 import math
 
 import pytest

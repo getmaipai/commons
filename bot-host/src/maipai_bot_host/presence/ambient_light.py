@@ -4,6 +4,7 @@ Shared by every bot with the ``ambient_light`` capability. A dark room makes the
 the exposure value (EV) rises; the rule maps EV to a share of full brightness along measured points. The bot implements one seam,
 ``AmbientSeam.read_exposure()``, returning (exposure, analogue_gain_code) or None when it cannot read.
 """
+
 from __future__ import annotations
 
 import math

@@ -8,15 +8,16 @@ The lease is a small JSON file under a flock, because Home's voice runs in its o
 This is the policy every bot with the ``speaker_lease`` capability shares. The bot supplies the audio sink: the ``fn`` given to
 ``Speaker.play`` plays the sound, returns when it ends, and (for a long sound) polls ``Lease.valid``.
 """
+
 import fcntl
 import json
 import os
 import time
 
 SAFETY, CUT_IN, HOME, OTHER = 3, 2.5, 2, 1
-PATH = os.environ.get("MAIPAI_SPEAKER_LEASE", "/tmp/maipai-speaker.json")   # a bot passes its own path to Speaker(path=...)
-SAFETY_WAIT_S = 1.5         # a safety line waits this long for Home to let go
-CUT_IN_WAIT_S = 0.06        # a cut-in waits only this long for Home to see the stop, then takes the speaker anyway
+PATH = os.environ.get("MAIPAI_SPEAKER_LEASE", "/tmp/maipai-speaker.json")  # a bot passes its own path to Speaker(path=...)
+SAFETY_WAIT_S = 1.5  # a safety line waits this long for Home to let go
+CUT_IN_WAIT_S = 0.06  # a cut-in waits only this long for Home to see the stop, then takes the speaker anyway
 
 
 def _alive(pid):
@@ -77,6 +78,7 @@ class Speaker:
     def claim(self, prio, ttl, name="", take=False):
         """A Lease when the speaker is free, else None (the sound is dropped). SAFETY or CUT_IN over a lower sound asks it to stop;
         take=True then takes the speaker from that lower sound without waiting for it to let go."""
+
         def go():
             cur = self._read()
             if cur is not None:
@@ -90,6 +92,7 @@ class Speaker:
             token = f"{os.getpid()}-{self._n}-{self.clock()}"
             self._write({"prio": prio, "pid": os.getpid(), "name": name, "token": token, "until": self.clock() + ttl})
             return Lease(self, token)
+
         return self._locked(go)
 
     def _update(self, token, fn):
@@ -98,6 +101,7 @@ class Speaker:
             if cur and cur.get("token") == token:
                 fn(cur)
                 self._write(cur)
+
         self._locked(go)
 
     def _release(self, token):
@@ -105,6 +109,7 @@ class Speaker:
             cur = self._read()
             if cur and cur.get("token") == token and os.path.exists(self.path):
                 os.remove(self.path)
+
         self._locked(go)
 
     def busy(self):
@@ -122,7 +127,7 @@ class Speaker:
             held = self.holder_prio()
             if held is not None and held < CUT_IN:
                 if held == HOME:
-                    sleep(CUT_IN_WAIT_S)         # Home's player checks its lease every few milliseconds and stops writing sound
+                    sleep(CUT_IN_WAIT_S)  # Home's player checks its lease every few milliseconds and stops writing sound
                 lease = self.claim(prio, ttl, name, take=True)
         if lease is None and prio == SAFETY:
             waited = 0.0

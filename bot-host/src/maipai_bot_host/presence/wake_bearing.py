@@ -6,13 +6,14 @@ got nothing, or the direction of whatever sounded after the word (2026-12-19: "w
 is sampled all the time the robot listens for the wake word (it rides on the state read the handling watch already makes) and
 the wake picks the bearing out of the seconds in which the word was said.
 """
+
 import math
 from collections import deque
 
-KEEP_S = 6.0                # history kept
-WORD_S = 2.5                # the wake word was said within this long before it was reported
-AGREE_DEG = 20.0            # readings this close are the same voice
-CHANGED_DEG = 5.0           # with no speech flag, a direction that moved this much inside the window is a fresh one
+KEEP_S = 6.0  # history kept
+WORD_S = 2.5  # the wake word was said within this long before it was reported
+AGREE_DEG = 20.0  # readings this close are the same voice
+CHANGED_DEG = 5.0  # with no speech flag, a direction that moved this much inside the window is a fresh one
 LIMIT_DEG = 170.0
 
 
@@ -23,7 +24,7 @@ def room_deg(angle_rad, head_yaw_rad):
 
 class BearingHistory:
     def __init__(self):
-        self.samples = deque()      # (monotonic time, degrees to face, speech flag)
+        self.samples = deque()  # (monotonic time, degrees to face, speech flag)
 
     def note(self, now, state):
         """One daemon state reading that may carry "doa" and "head_pose"."""
@@ -53,9 +54,9 @@ class BearingHistory:
             best.sort()
             deg = best[len(best) // 2]
         elif abs(window[-1][1] - window[0][1]) >= CHANGED_DEG:
-            deg = window[-1][1]         # no speech flag (it is sparse), but the direction moved while the word was said
+            deg = window[-1][1]  # no speech flag (it is sparse), but the direction moved while the word was said
         else:
-            return None                 # a held value from before the word: not a direction
+            return None  # a held value from before the word: not a direction
         return max(-LIMIT_DEG, min(LIMIT_DEG, deg))
 
 

@@ -2,6 +2,7 @@
 
 A face in view keeps the head. Only the face lock that follows it, something the person said, a cue from Home, another program
 that is already moving it, a voice from where the face is, or a clear speaker well off to one side may move it."""
+
 import sys
 import threading
 import time
@@ -12,8 +13,8 @@ from maipai_bot_host.presence.interest import Candidate, InterestScorer  # the s
 # Asked for aloud, following the face, already happening, or Home saying who is being talked to.
 ALWAYS = ("spoken", "spoken hold", "face lock", "outside", "cue")
 # Not in ALWAYS, so a face in view keeps the head from them: a glance about, a sound, the look-around survey, the reconnect sway.
-SWITCH_MIN_DEG = 45.0       # a clear speaker takes the head off a face only from at least this far (unmeasured starting value)
-STALE_FACE_S = 3.0          # the same face position for this long is the finder repeating itself, not a person
+SWITCH_MIN_DEG = 45.0  # a clear speaker takes the head off a face only from at least this far (unmeasured starting value)
+STALE_FACE_S = 3.0  # the same face position for this long is the finder repeating itself, not a person
 
 
 _inside = threading.local()
@@ -48,14 +49,14 @@ class LiveFace:
 class HeadController:
     def __init__(self, hold, mover, aim):
         self.hold, self.mover = hold, mover
-        self.aim = aim                  # what was last asked of the head, (yaw, pitch) in degrees
+        self.aim = aim  # what was last asked of the head, (yaw, pitch) in degrees
 
     def refusal(self, source, now, change_deg):
         """Why source may not move the head now, or None when it may."""
         if source in ALWAYS or not self.hold.holding(now):
             return None
         if source == "voice" and abs(change_deg) <= HOLD_NEAR_DEG:
-            return None                 # that is the person in view talking
+            return None  # that is the person in view talking
         if source in ("voice", "voice clear"):
             return None if self._pick(now, source == "voice clear" and abs(change_deg) >= SWITCH_MIN_DEG) == "voice" else "holding a face"
         return "holding a face"

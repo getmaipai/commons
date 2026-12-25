@@ -17,6 +17,7 @@ Pure arithmetic: degrees in, degrees out, no robot library, so it is tested as i
 limits and are the defaults; a bot with other limits passes its own ``peak`` to ``Turn``. The one seam is ``Humane.goto(head, body, ease)``:
 the bot moves its head to ``head`` (yaw, pitch, roll degrees) and its body to ``body`` (degrees), ``ease`` being the progress 0 to 1.
 """
+
 import math
 
 from maipai_bot_host.expression import curves as _curves
@@ -32,21 +33,21 @@ from maipai_bot_host.expression.curves import (  # noqa: F401  (the agent and it
 )
 
 GOVERNOR_DEG_S = 120.0
-PLAN_PEAK_DEG_S = 0.75 * GOVERNOR_DEG_S     # a planned move peaks here; the governor is the net under it
-PLAN_ACCEL_DEG_S2 = 500.0                   # ... and speeds up no harder than this (the governor allows 700)
+PLAN_PEAK_DEG_S = 0.75 * GOVERNOR_DEG_S  # a planned move peaks here; the governor is the net under it
+PLAN_ACCEL_DEG_S2 = 500.0  # ... and speeds up no harder than this (the governor allows 700)
 MIN_TURN_S = 0.5
-HEAD_SHARE = 0.7                # on a small turn the head arrives at this share of the whole move ...
-BODY_START = 0.2                # ... and the body sets off at this share
-NECK_LEAD_MAX_DEG = 40.0        # the head is never further ahead of the body than this while both turn
-DIP_PER_DEG, DIP_MAX_DEG = 0.04, 3.0        # the head dips this much at the middle of a turn
-LEAN_PER_DEG, LEAN_MAX_DEG = 0.04, 3.0      # and leans into it
-TRAIL_PER_DEG, TRAIL_MAX_DEG = 0.15, 12.0   # the antennas trail behind the turn by up to this much at its fastest
-SMALL_DEG = 6.0                 # under this a move is a correction (a face lock step): no dip, lean or trail
+HEAD_SHARE = 0.7  # on a small turn the head arrives at this share of the whole move ...
+BODY_START = 0.2  # ... and the body sets off at this share
+NECK_LEAD_MAX_DEG = 40.0  # the head is never further ahead of the body than this while both turn
+DIP_PER_DEG, DIP_MAX_DEG = 0.04, 3.0  # the head dips this much at the middle of a turn
+LEAN_PER_DEG, LEAN_MAX_DEG = 0.04, 3.0  # and leans into it
+TRAIL_PER_DEG, TRAIL_MAX_DEG = 0.15, 12.0  # the antennas trail behind the turn by up to this much at its fastest
+SMALL_DEG = 6.0  # under this a move is a correction (a face lock step): no dip, lean or trail
 
-BREATH_MM, BREATH_HZ = 5.0, 0.1             # Pollen's breathing
-SWAY_DEG, SWAY_HZ = 6.0, 0.2                # Pollen's 15 degrees at 0.5 Hz read as fidgeting (owner, 2026-12-20)
-TIRED_SLOWER = 0.3                          # tired breathing is this much slower and a little deeper
-TIRED_RATE = 0.5                            # tiredness changes no faster than this a second: no jump when someone walks in
+BREATH_MM, BREATH_HZ = 5.0, 0.1  # Pollen's breathing
+SWAY_DEG, SWAY_HZ = 6.0, 0.2  # Pollen's 15 degrees at 0.5 Hz read as fidgeting (owner, 2026-12-20)
+TIRED_SLOWER = 0.3  # tired breathing is this much slower and a little deeper
+TIRED_RATE = 0.5  # tiredness changes no faster than this a second: no jump when someone walks in
 BREATH_EASE_S = 1.0
 
 
@@ -77,7 +78,7 @@ class Turn:
         if lead > NECK_LEAD_MAX_DEG:
             k = NECK_LEAD_MAX_DEG / lead
         if abs(self.d_body) < 1.0:
-            k = 0.0 if size < SMALL_DEG else 1.0            # the body stays: the head simply takes the whole time
+            k = 0.0 if size < SMALL_DEG else 1.0  # the body stays: the head simply takes the whole time
             self.head_share, self.body_start = (1.0, 0.0) if size < SMALL_DEG else (HEAD_SHARE + (1 - HEAD_SHARE) * 0.5, 0.0)
         else:
             self.head_share, self.body_start = 1.0 - (1.0 - HEAD_SHARE) * k, BODY_START * k
@@ -85,14 +86,14 @@ class Turn:
         body_s = glide_seconds(self.d_body, peak)
         # The time asked for is the head's: a slow look about stays as slow as asked, and the body's follow-through comes on top.
         self.seconds = max(seconds / self.head_share, head_s / self.head_share, body_s / (1.0 - self.body_start))
-        self.head_s = self.seconds * self.head_share        # when the head arrives
-        self.body_from = self.seconds * self.body_start     # when the body sets off; it arrives at the end
+        self.head_s = self.seconds * self.head_share  # when the head arrives
+        self.body_from = self.seconds * self.body_start  # when the body sets off; it arrives at the end
         self.m0 = 0.0
-        if speed0 * self.d_yaw > 0 and size >= 1.0:         # already moving that way: carry the speed on, no stop and start
+        if speed0 * self.d_yaw > 0 and size >= 1.0:  # already moving that way: carry the speed on, no stop and start
             # The usual time, never one worked out from the speed: a head all but stopped gave 683 s (robot, 2026-12-20).
             self.head_s = max(seconds, 1.875 * size / peak, glide_seconds(self.d_pitch, peak))
             self.m0 = abs(speed0) * self.head_s / size
-            if self.m0 > 2.0:                               # faster than this move would go: shorten it to the speed it has
+            if self.m0 > 2.0:  # faster than this move would go: shorten it to the speed it has
                 self.head_s, self.m0 = 2.0 * size / abs(speed0), 2.0
             self.seconds = max(self.head_s, self.body_from + body_s)
         flourish = 0.0 if size < SMALL_DEG else 1.0
@@ -105,14 +106,16 @@ class Turn:
         t = max(0.0, min(self.seconds, t))
         head = 1.0 if self.head_s <= 0 else min(1.0, t / self.head_s)
         body = 1.0 if self.seconds <= self.body_from else max(0.0, (t - self.body_from) / (self.seconds - self.body_from))
-        going = self.m0 > 0.0                                                   # set off at speed: the carried curve
+        going = self.m0 > 0.0  # set off at speed: the carried curve
         speed = (carried_speed(head, self.m0) / 1.875 if going else glide_speed(head) / GLIDE_PEAK) if head < 1.0 else 0.0
         settle = _hump((t - self.head_s) / (self.seconds - self.head_s)) if self.head_s < t < self.seconds else 0.0
-        return (self.yaw0 + self.d_yaw * (carried(head, self.m0) if going else glide(head)),
-                self.pitch0 + self.d_pitch * glide(head) + self.dip * _hump(head),
-                self.lean * _hump(head),
-                self.body0 + self.d_body * glide(body),
-                -self.trail * min(1.0, speed) + 0.35 * self.trail * settle)     # trail behind, then one soft swing past rest
+        return (
+            self.yaw0 + self.d_yaw * (carried(head, self.m0) if going else glide(head)),
+            self.pitch0 + self.d_pitch * glide(head) + self.dip * _hump(head),
+            self.lean * _hump(head),
+            self.body0 + self.d_body * glide(body),
+            -self.trail * min(1.0, speed) + 0.35 * self.trail * settle,
+        )  # trail behind, then one soft swing past rest
 
     def head_speed(self, t):
         """The head's yaw speed in degrees a second at t, signed; 0 once it has arrived."""
@@ -122,8 +125,8 @@ class Turn:
         return self.d_yaw * (carried_speed(s, self.m0) if self.m0 > 0.0 else glide_speed(s)) / self.head_s
 
 
-FOLLOW_RATE = 7.0               # how eagerly a followed goal is chased (1/s); 2 / rate = 0.29 s behind a moving one
-BODY_FOLLOW_RATE = 3.5          # the body is lazier than the head, so the head leads
+FOLLOW_RATE = 7.0  # how eagerly a followed goal is chased (1/s); 2 / rate = 0.29 s behind a moving one
+BODY_FOLLOW_RATE = 3.5  # the body is lazier than the head, so the head leads
 
 
 class Glider:
@@ -156,7 +159,7 @@ class Breath:
         want = 1.0 if alive else 0.0
         self.level += max(-dt / BREATH_EASE_S, min(dt / BREATH_EASE_S, want - self.level))
         self.tired += max(-dt * TIRED_RATE, min(dt * TIRED_RATE, tired - self.tired))
-        pace = 1.0 - TIRED_SLOWER * self.tired              # phase is added up, so a change of pace never jumps
+        pace = 1.0 - TIRED_SLOWER * self.tired  # phase is added up, so a change of pace never jumps
         if self._breaths is None:
             self._breaths, self._sways = BREATH_HZ * t, SWAY_HZ * t
         else:
@@ -165,8 +168,10 @@ class Breath:
             self._sways += step * SWAY_HZ * pace
         self._last = t
         ease = min_jerk(self.level)
-        return (ease * BREATH_MM * (1.0 + 0.4 * self.tired) / 1000.0 * math.sin(2 * math.pi * self._breaths),
-                ease * math.radians(SWAY_DEG) * (1.0 - 0.6 * self.tired) * math.sin(2 * math.pi * self._sways))
+        return (
+            ease * BREATH_MM * (1.0 + 0.4 * self.tired) / 1000.0 * math.sin(2 * math.pi * self._breaths),
+            ease * math.radians(SWAY_DEG) * (1.0 - 0.6 * self.tired) * math.sin(2 * math.pi * self._sways),
+        )
 
 
 class Humane:
