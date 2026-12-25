@@ -952,7 +952,7 @@ describe("ROBOT-NET-01", () => {
     expect(ROBOT_CAPABILITIES).toEqual(["mic", "speaker", "screen", "camera"]);
     expect(ROBOT_CAPABILITY_ROLES).toEqual({ mic: ["voice"], speaker: ["voice"], screen: ["avatar"], camera: ["vision"] });
     expect([ROBOT_PORT_MIN, ROBOT_PORT_MAX]).toEqual([62900, 62999]);
-    expect(ROBOT_ROUTES).toHaveLength(30);
+    expect(ROBOT_ROUTES).toHaveLength(33);
     expect(ROBOT_ROUTES.some((route) => route.path === "/api/devices/me/vision/?")).toBe(true);
   });
   test("hosted robot fixtures validate or reject", () => {
