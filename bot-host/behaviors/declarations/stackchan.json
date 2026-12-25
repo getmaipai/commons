@@ -24,8 +24,8 @@
   ""
  ],
  "expression-suppression": [
-  "not-yet",
-  ""
+  "implemented",
+  "alarm, held and muted are supplied; the other reasons have no source on this body"
  ],
  "motion-arbitration": [
   "not-yet",
@@ -132,8 +132,8 @@
   ""
  ],
  "battery-lines": [
-  "not-yet",
-  ""
+  "implemented",
+  "the shared percent line; the unit says it whether or not Home is reachable"
  ],
  "power-panel": [
   "implemented",
@@ -472,8 +472,8 @@
   ""
  ],
  "low-battery-slowdown": [
-  "not-yet",
-  ""
+  "implemented",
+  "the unit's own limiter slows the motors and reports it under the shared name"
  ],
  "motors-off-when-held": [
   "not-yet",

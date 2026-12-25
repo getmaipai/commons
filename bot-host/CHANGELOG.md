@@ -1,3 +1,7 @@
+## 0.110.3
+
+- Behavior declarations, StackChan: `expression-suppression`, `battery-lines` and `low-battery-slowdown` are implemented (StackChan main `f8392a6e`). No code change.
+
 ## 0.110.2
 
 - `MotionGovernor`: a joint whose command runs more than `max_lead` (plus the `lead_lag` allowance) ahead of the measured position is now clamped to that lead and its command speed is cut to the speed the motor really makes toward it, instead of being snapped onto the motor with its speed zeroed. A motor that cannot keep up, or whose reading arrives late, no longer restarts its ramp every tick (on 2026-12-25 the stop-time sleep took 25 s, and a simulated antenna with a 0.12 s late reading never arrived in 15 s). A held joint still stops the command: the command waits `max_lead` ahead with no speed. Tests: late-reading and saturated motors arrive in the motor's own time; a hand holding a saturated motor still stops the command.
