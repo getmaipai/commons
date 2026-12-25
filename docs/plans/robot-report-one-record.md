@@ -5,13 +5,13 @@ audience: developer
 ---
 # One report from a robot to its hub: spec change for retiring the check-in
 
-Proposed, nothing built. StackChan sends its hub two reports: the pulse and an older check-in. Twelve check-in fields that Home reads have no home in `RobotPulse` or `RobotState`. This note proposes where each goes, in bot-neutral names, so the check-in can be retired. The owner reads it before any spec, hub or robot change.
+Proposed, nothing built. StackChan sends its hub two reports: the pulse and an older check-in. Twelve check-in fields that Home reads, plus two that guard against a crash loop, have no home in `RobotPulse` or `RobotState`. This note proposes where each goes, in bot-neutral names, so the check-in can be retired. The owner reads it before any spec, hub or robot change.
 
 ## Why
 
 Two reports of one robot to one hub is a second copy, which the platform rules forbid. The end state is the pulse and the state record only. The order is spec, then hub, then robot.
 
-## The twelve fields
+## The fields
 
 | Today (check-in) | Proposed | Record | Written by | Notes |
 |---|---|---|---|---|
@@ -25,6 +25,7 @@ Two reports of one robot to one hub is a second copy, which the platform rules f
 | `heal_hold` | `restarts.hold` (boolean) | pulse | the bot | Same capability. |
 | `timers_active` | `timers_active` (integer) | state | the bot | Changes rarely, so it belongs with the state record. |
 | `wifi_saved` | `wifi_saved_count` (integer), or the names (10 at most, 32 characters each) | state | the bot | Owner decision, see below. A bot with no saved-network list leaves it out. |
+| `crash_resets`, `free_heap_min` | `restarts.crashes` (integer) and `memory_low_mark` (integer, bytes) | pulse | the bot | Behind `resource_guard`. Nothing in Home shows a crash loop or low memory today, so StackChan keeps sending both in the check-in until the spec carries them. |
 | `ip` | none | none | none | Home already holds the address of the connection it talks to. Drop, unless the owner wants the field shown. |
 | `mic_level` | none | none | none | A live sound level of a room is a privacy signal, and only a debug line shows it. Drop, unless the owner decides otherwise. |
 
