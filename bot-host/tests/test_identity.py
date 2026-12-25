@@ -54,6 +54,7 @@ def test_capability_registry_has_the_agreed_names():
         "health_panel",
         "link_watchdog",
         "announce_speech",
+        "state_report",
         "brain_rediscovery",
         "wake_first",
         "expression_model",

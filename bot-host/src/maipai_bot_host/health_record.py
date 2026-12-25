@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import math
 import time
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from typing import Any
 
@@ -27,18 +27,52 @@ def _number(value: Any, maximum: float = 100.0) -> float | None:
 
 
 def record(now: float | None = None) -> dict[str, Any]:
+    """The bot's health record, from the bot's seams."""
     now = time.time() if now is None else now
     raw = None
     try:
         raw = seams.health_source() if seams.health_source else None
     except Exception:
         log.warning("Could not read robot health. Check the robot's health reader.", exc_info=True)
-    fresh = isinstance(raw, Mapping)
-    result: dict[str, Any] = {"state": "unknown", "power": {"state": "unknown"}, "temperatures": [], "checks": []}
+    power: Mapping[str, Any] = {"state": "unknown"}
     try:
-        result["power"] = power_panel.reading(now=now) if capabilities.supports("power") else {"state": "unknown"}
+        power = power_panel.reading(now=now) if capabilities.supports("power") else {"state": "unknown"}
     except Exception:
         pass
+    return record_from(
+        raw,
+        power,
+        now,
+        robot_health=seams.robot_health,
+        power_measured=capabilities.supports("power") and seams.power_source is not None,
+        expects_health=seams.health_source is not None,
+    )
+
+
+def record_from(
+    raw: Any,
+    power: Mapping[str, Any] | None,
+    now: float,
+    *,
+    robot_health: Any = None,
+    power_measured: bool = True,
+    expects_health: bool = True,
+    temp_warn_c: float = TEMP_WARN_C,
+    temp_failed_c: float = TEMP_FAILED_C,
+) -> dict[str, Any]:
+    """The one health record (``spec`` ``RobotState.$defs.health``) from a bot's raw reading and its power record; pure.
+
+    ``raw`` holds ``updated_at``, ``temperatures``, ``checks``, ``cpu_percent`` and the like; ``power_measured`` says whether the bot
+    measures power (an unknown power then makes the whole record unknown); ``expects_health`` says a missing or old ``raw`` is a silent
+    reader, not a bot with nothing to report; ``temp_warn_c`` and ``temp_failed_c`` are the body's own limits.
+    """
+    fresh = isinstance(raw, Mapping)
+    result: dict[str, Any] = {
+        "state": "unknown",
+        "power": power if isinstance(power, Mapping) else {"state": "unknown"},
+        "temperatures": [],
+        "checks": [],
+    }
     source_checks: list[dict[str, Any]] = []
     if fresh:
         for check in raw.get("checks", ()):
@@ -67,7 +101,7 @@ def record(now: float | None = None) -> dict[str, Any]:
                     celsius = item.get("celsius")
                     if isinstance(celsius, bool) or not isinstance(celsius, int | float) or not math.isfinite(celsius):
                         continue
-                    temp_state = "failed" if celsius >= TEMP_FAILED_C else "warn" if celsius >= TEMP_WARN_C else "ok"
+                    temp_state = "failed" if celsius >= temp_failed_c else "warn" if celsius >= temp_warn_c else "ok"
                     temps.append({"name": item["name"], "celsius": float(celsius), "state": temp_state})
                 result["temperatures"] = temps
                 fan = raw.get("fan")
@@ -84,9 +118,9 @@ def record(now: float | None = None) -> dict[str, Any]:
                         result[key] = number
         except Exception:
             log.warning("Could not use the robot health reading. Check its field values.", exc_info=True)
-    if seams.robot_health is not None:
+    if robot_health is not None:
         try:
-            checks, _events = seams.robot_health()
+            checks, _events = robot_health()
             for check in checks:
                 if isinstance(check, Mapping) and isinstance(check.get("name"), str):
                     result["checks"].append(
@@ -127,26 +161,94 @@ def record(now: float | None = None) -> dict[str, Any]:
         or any(c["state"] == "unknown" for c in result["checks"])
     )
     power_state = result["power"].get("state", "unknown")
-    if capabilities.supports("power") and seams.power_source is not None:
+    if power_measured:
         states.append(power_state)
-    measured = (capabilities.supports("power") and seams.power_source is not None and result["power"].get("state") != "unknown") or bool(
+    measured = (power_measured and result["power"].get("state") != "unknown") or bool(
         result["temperatures"]
         or "fan" in result
         or any(k in result for k in ("cpu_percent", "memory_percent", "disk_percent"))
         or result["checks"]
     )
-    silent = seams.health_source is not None and not fresh
+    silent = expects_health and not fresh
     if not measured:
         result["state"] = "unknown"
     elif "failed" in states:
         result["state"] = "failed"
     elif "warn" in states:
         result["state"] = "warn"
-    elif silent or (power_state == "unknown" and capabilities.supports("power") and seams.power_source is not None) or non_power_unknown:
+    elif silent or (power_state == "unknown" and power_measured) or non_power_unknown:
         result["state"] = "unknown"
     else:
         result["state"] = "ok"
     return result
+
+
+def _check(name: str, state: str, message: str, advice: str = "") -> dict[str, str]:
+    return {"name": name, "state": state, "message": message, "advice": advice}
+
+
+def _level(value: float, warn: float, failed: float) -> str:
+    return "failed" if value >= failed else "warn" if value >= warn else "ok"
+
+
+def measurements_raw(
+    power: Mapping[str, Any] | None,
+    system: Mapping[str, float],
+    motors: Sequence[str],
+    now: float,
+    *,
+    temp_warn_c: float,
+    temp_failed_c: float,
+    warn_volts: float,
+    urgent_volts: float,
+    disk: tuple[float, float] = (90.0, 97.0),
+    memory: tuple[float, float] = (90.0, 97.0),
+    motor_advice: str = "Power the robot off for two minutes, then on.",
+) -> dict[str, Any]:
+    """A raw health reading (what ``record_from`` takes) from a small Linux body's own measurements.
+
+    ``system`` holds ``cpu_temp`` (degrees), ``cpu``, ``memory`` and ``disk`` (percent); ``motors`` names the motors that report a
+    fault; ``power`` is a power record (``power_panel.reading_from``) or None when it could not be read. The limits are the body's own.
+    """
+    checks: list[dict[str, str]] = []
+    if power is None or power.get("state") not in ("plugged", "battery", "low"):
+        checks.append(_check("power", "unknown", "The voltage could not be read."))
+    elif power["state"] == "plugged":
+        checks.append(_check("power", "ok", "Plugged in."))
+    else:
+        volts = round(float(power.get("volts", 0.0)), 2)
+        state = "failed" if volts <= urgent_volts else "warn" if volts <= warn_volts or power["state"] == "low" else "ok"
+        checks.append(_check("power", state, f"{volts:.1f} volts, on battery.", "" if state == "ok" else "Plug it in."))
+    if motors:
+        names = ", ".join(m.replace("_", " ") for m in motors)
+        checks.append(_check("motors", "failed", f"A motor reports a fault: {names}.", motor_advice))
+    else:
+        checks.append(_check("motors", "ok", "No motor reports a fault."))
+    raw: dict[str, Any] = {"updated_at": now, "temperatures": [], "checks": checks}
+    temp = system.get("cpu_temp")
+    if temp is not None:
+        level = _level(temp, temp_warn_c, temp_failed_c)
+        raw["temperatures"].append({"name": "processor", "celsius": temp})
+        checks.append(
+            _check(
+                "temperature",
+                level,
+                f"The processor is at {temp:.0f} degrees.",
+                "" if level == "ok" else "Move it out of the sun and give it room to breathe.",
+            )
+        )
+    for name, (warn, failed), advice in (
+        ("disk", disk, "Remove old logs or files from the robot."),
+        ("memory", memory, "Restart the robot."),
+    ):
+        value = system.get(name)
+        if value is not None:
+            level = _level(value, warn, failed)
+            checks.append(_check(name, level, f"The {name} is {value:.0f} percent full.", "" if level == "ok" else advice))
+    for key, field in (("cpu", "cpu_percent"), ("memory", "memory_percent"), ("disk", "disk_percent")):
+        if system.get(key) is not None:
+            raw[field] = system[key]
+    return raw
 
 
 def facts(value: Mapping[str, Any]) -> list[dict[str, Any]]:

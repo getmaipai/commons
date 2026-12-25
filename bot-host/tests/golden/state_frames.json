@@ -1,0 +1,207 @@
+{
+ "battery_speaking": {
+  "args": {
+   "app_version": "1.2.3",
+   "connected": true,
+   "in_turn": true,
+   "mood": {
+    "level": "happy"
+   },
+   "muted": true,
+   "resting": false,
+   "tracking": true,
+   "turn_state": "speaking",
+   "watch_level": "presence"
+  },
+  "frame": {
+   "activity": "speaking",
+   "app_version": "1.2.3",
+   "battery_level": 0.30000000000000004,
+   "health": {
+    "checks": [],
+    "power": {
+     "battery_level": 0.30000000000000004,
+     "estimated": true,
+     "minutes_left": 75,
+     "state": "battery",
+     "updated_at": "2027-01-15T07:59:55Z",
+     "volts": 6.8
+    },
+    "state": "warn",
+    "temperatures": [
+     {
+      "celsius": 72.0,
+      "name": "cpu",
+      "state": "warn"
+     }
+    ],
+    "updated_at": "2027-01-15T07:59:55Z"
+   },
+   "mood": {
+    "level": "happy"
+   },
+   "muted": true,
+   "on_battery": true,
+   "power": {
+    "battery_level": 0.30000000000000004,
+    "estimated": true,
+    "minutes_left": 75,
+    "state": "battery",
+    "updated_at": "2027-01-15T07:59:55Z",
+    "volts": 6.8
+   },
+   "tracking": true,
+   "watch_level": "presence"
+  }
+ },
+ "low_sleeping": {
+  "args": {
+   "connected": true,
+   "in_turn": false,
+   "muted": false,
+   "resting": true,
+   "tracking": false,
+   "turn_state": null
+  },
+  "frame": {
+   "activity": "sleeping",
+   "battery_level": 0.1,
+   "health": {
+    "checks": [],
+    "power": {
+     "battery_level": 0.1,
+     "estimated": true,
+     "minutes_left": 30,
+     "state": "low",
+     "updated_at": "2027-01-15T07:59:55Z",
+     "volts": 6.5
+    },
+    "state": "failed",
+    "temperatures": [
+     {
+      "celsius": 85.0,
+      "name": "cpu",
+      "state": "failed"
+     }
+    ],
+    "updated_at": "2027-01-15T07:59:55Z"
+   },
+   "muted": false,
+   "on_battery": true,
+   "power": {
+    "battery_level": 0.1,
+    "estimated": true,
+    "minutes_left": 30,
+    "state": "low",
+    "updated_at": "2027-01-15T07:59:55Z",
+    "volts": 6.5
+   },
+   "tracking": false
+  }
+ },
+ "no_readings_starting": {
+  "args": {
+   "connected": false,
+   "in_turn": false,
+   "muted": false,
+   "resting": false,
+   "tracking": false,
+   "turn_state": null
+  },
+  "frame": {
+   "activity": "starting",
+   "battery_level": null,
+   "health": {
+    "checks": [],
+    "power": {
+     "state": "unknown"
+    },
+    "state": "unknown",
+    "temperatures": []
+   },
+   "muted": false,
+   "on_battery": null,
+   "power": {
+    "state": "unknown"
+   },
+   "tracking": false
+  }
+ },
+ "plugged_idle": {
+  "args": {
+   "connected": true,
+   "in_turn": false,
+   "muted": false,
+   "resting": false,
+   "tracking": false,
+   "turn_state": null
+  },
+  "frame": {
+   "activity": "idle",
+   "battery_level": null,
+   "health": {
+    "checks": [
+     {
+      "advice": "",
+      "message": "fine",
+      "name": "disk",
+      "state": "ok"
+     }
+    ],
+    "cpu_percent": 12.0,
+    "power": {
+     "state": "plugged",
+     "updated_at": "2027-01-15T07:59:55Z",
+     "volts": 7.5
+    },
+    "state": "ok",
+    "temperatures": [
+     {
+      "celsius": 55.0,
+      "name": "cpu",
+      "state": "ok"
+     }
+    ],
+    "updated_at": "2027-01-15T07:59:55Z"
+   },
+   "muted": false,
+   "on_battery": false,
+   "power": {
+    "state": "plugged",
+    "updated_at": "2027-01-15T07:59:55Z",
+    "volts": 7.5
+   },
+   "tracking": false
+  }
+ },
+ "stale_power": {
+  "args": {
+   "connected": true,
+   "in_turn": false,
+   "muted": false,
+   "resting": false,
+   "tracking": false,
+   "turn_state": null
+  },
+  "frame": {
+   "activity": "idle",
+   "battery_level": null,
+   "health": {
+    "checks": [],
+    "power": {
+     "state": "unknown",
+     "updated_at": "2027-01-15T07:51:40Z"
+    },
+    "state": "unknown",
+    "temperatures": []
+   },
+   "muted": false,
+   "on_battery": null,
+   "power": {
+    "state": "unknown",
+    "updated_at": "2027-01-15T07:51:40Z"
+   },
+   "tracking": false
+  }
+ }
+}

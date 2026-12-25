@@ -3,7 +3,7 @@ offer turns, tilts the head and holds, relax levels the head, a sound glance and
 
 Pure: it touches no body and holds no clock; the caller passes now and runs the due steps. A step is ("turn", yaw, pitch, seconds)
 (head and body) or ("head", yaw, pitch, roll, seconds) (the head alone). The body supplies its own limits in CueLimits and runs
-the steps (home_gestures.perform on Reachy), every move asked of its one head owner.
+the steps (a bot's own gesture player), every move asked of its one head owner.
 """
 
 from __future__ import annotations

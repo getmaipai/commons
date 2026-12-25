@@ -98,7 +98,8 @@ def test_connection_failure_logs_and_waits_for_next_wake(caplog):
         thread.join(timeout=0.5)
     session.put.assert_called_once()
     assert not thread.is_alive()
-    assert "robot state report failed" in caplog.text
+    assert "could not tell MaiPai Home how the robot is (offline); check that Home is on" in caplog.text
+    assert "Traceback" not in caplog.text  # one plain line saying what went wrong and what to do
 
 
 def test_pre_set_stop_event_returns_without_sending():
@@ -107,3 +108,48 @@ def test_pre_set_stop_event_returns_without_sending():
     reporter._stop_event.set()
     reporter.run()
     session.put.assert_not_called()
+
+
+def test_a_bot_with_no_http_package_sends_through_its_own_put_and_signs_in_again_on_401():
+    import io
+    import json
+    import urllib.error
+
+    from maipai_bot_host.link.state import StateReporter, send_frame
+
+    sent, said, auth = [], [], []
+
+    def put(body):
+        sent.append(json.loads(body))
+        if len(sent) == 1:
+            raise urllib.error.HTTPError("u", 401, "no", {}, io.BytesIO())
+
+    stop = threading.Event()
+    wake = threading.Event()
+    reporter = StateReporter(
+        lambda: ("", ""),
+        stop,
+        lambda: {"activity": "idle"},
+        wake,
+        interval_s=0.01,
+        put=put,
+        on_auth_failure=lambda: auth.append(1),
+        log=said.append,
+    )
+    thread = threading.Thread(target=reporter.run, daemon=True)
+    thread.start()
+    deadline = time.monotonic() + 2
+    while len(sent) < 2 and time.monotonic() < deadline:
+        time.sleep(0.005)
+    stop.set()
+    thread.join(timeout=1)
+    assert len(sent) >= 2 and auth == [1] and len(said) == 1 and "check that Home is on" in said[0]
+    older = []
+
+    def put_old(body):
+        older.append(json.loads(body))
+        if "power" in older[-1]:
+            raise urllib.error.HTTPError("u", 400, "bad", {}, io.BytesIO())
+
+    send_frame({"activity": "idle", "power": {"state": "battery"}}, put_old)
+    assert len(older) == 2 and "power" not in older[1]

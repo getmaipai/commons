@@ -1,3 +1,7 @@
+## 0.87.0
+
+- Capability `state_report`: ONE definition of what a bot tells Home about itself. `link/state_frame.py` (moved here from a bot, same bytes: a golden test holds it) is the frame; `activity` gains `reconnecting`, `build_frame` takes `power` and `health` records handed in (a body with no seams) and `null_battery`. The records are pure functions that the seam readers call: `power_panel.reading_from(raw, now, curve, stale_s)` (a curve of `(volts, minutes)` points gives a time left and never a percentage) and `health_record.record_from(...)`, with `health_record.measurements_raw` turning a small Linux body's own numbers (`system_reading.System`) into a raw reading. `link.state.StateReporter` can send through a bot's own `put` (no HTTP package needed), signs in again on 401 or 403, and says a failure once in one plain line instead of a traceback; `send_frame` keeps the older-hub fallback.
+
 ## 0.86.1
 
 - `link/body_api.py`: the server checks the caller's address before it reads any body, and answers 400 to a negative or non-numeric `Content-Length` (a negative length used to make the read wait for end of stream and tie up a handler thread).

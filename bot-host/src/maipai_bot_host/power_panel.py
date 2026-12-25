@@ -10,7 +10,7 @@ from __future__ import annotations
 import logging
 import math
 import time
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from typing import Any
 
@@ -43,19 +43,30 @@ def _epoch(value: Any) -> float | None:
 
 
 def reading(now: float | None = None) -> dict[str, Any]:
-    """The bot's power record. Only what was measured is in it."""
+    """The bot's power record, from the bot's power seam. Only what was measured is in it."""
     try:
         raw = seams.power_source() if seams.power_source else None
     except Exception:  # the bot's reader is outside this package: whatever it raises, the answer is "unknown"
         log.warning("Could not read the robot's power. Check the robot's own log for the power reader.", exc_info=True)
         raw = None
+    return reading_from(raw, now, seams.power_curve)
+
+
+def reading_from(
+    raw: Any, now: float | None = None, curve: Sequence[Sequence[float]] | None = None, stale_s: float = STALE_AFTER_S
+) -> dict[str, Any]:
+    """The one power record (``spec`` ``RobotState.$defs.power``) from a bot's raw reading; pure, so a bot with no seams can call it.
+
+    ``curve`` is ``(volts, minutes_left, battery_level)`` points, highest volts first, or ``(volts, minutes_left)`` points for a body
+    with no percentage (then ``battery_level`` is never invented). A reading older than ``stale_s`` is ``unknown``.
+    """
     if not isinstance(raw, Mapping) or raw.get("state") not in STATES:
         return {"state": "unknown"}
     record: dict[str, Any] = {"state": raw["state"]}
     at = _epoch(raw.get("updated_at"))
     if at is not None:
         record["updated_at"] = datetime.fromtimestamp(at, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-        if (time.time() if now is None else now) - at > STALE_AFTER_S:
+        if (time.time() if now is None else now) - at > stale_s:
             return {**record, "state": "unknown"}
     for name, top in (("volts", 1000.0), ("battery_level", 1.0), ("warn_volts", 1000.0), ("urgent_volts", 1000.0)):
         value = _number(raw.get(name), top)
@@ -64,25 +75,26 @@ def reading(now: float | None = None) -> dict[str, Any]:
     minutes = _number(raw.get("minutes_left"), 1e9)
     if minutes is not None:
         record["minutes_left"] = minutes
-    if record["state"] in ("battery", "low") and "volts" in record and "battery_level" not in record and seams.power_curve:
-        points = seams.power_curve
+    if record["state"] in ("battery", "low") and "volts" in record and "battery_level" not in record and curve:
         try:
-            points = tuple((float(v), float(m), float(level)) for v, m, level in points)
+            points = sorted((tuple(float(x) for x in point) for point in curve), reverse=True)
+            with_level = all(len(point) == 3 for point in points)
             volts = record["volts"]
             floor = volts > points[0][0]
             if volts >= points[0][0]:
-                minutes, level = points[0][1:]
+                found = points[0][1:]
             elif volts <= points[-1][0]:
-                minutes, level = points[-1][1:]
+                found = points[-1][1:]
             else:
+                found = points[-1][1:]
                 for upper, lower in zip(points, points[1:]):
                     if upper[0] >= volts >= lower[0]:
                         ratio = (volts - lower[0]) / (upper[0] - lower[0])
-                        minutes = lower[1] + ratio * (upper[1] - lower[1])
-                        level = lower[2] + ratio * (upper[2] - lower[2])
+                        found = tuple(lo + ratio * (up - lo) for up, lo in zip(upper[1:], lower[1:]))
                         break
-            record["minutes_left"] = round(minutes)
-            record["battery_level"] = level
+            record["minutes_left"] = round(found[0])
+            if with_level:
+                record["battery_level"] = found[1]
             record["estimated"] = True
             if floor:
                 record["minutes_left_is_floor"] = True
