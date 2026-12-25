@@ -1,3 +1,7 @@
+## [ui-v0.5.1004] - 2026-12-25
+
+- DropdownMenuContent: optional `width` ("default" | "content"). "content" sizes the menu to its widest row (14rem to 22rem, capped to the viewport) so rows with a description wrap to about two lines. Default is unchanged.
+
 ## [ui-v0.5.1003] - 2026-12-23
 
 - Fixed: large-text layout. The compact composer's lead and trail wrappers use `min-height: 48px` (the "Ask" chip no longer overflows). A Thread with a `ThreadViewportExtra` gives its column `px-11` so the conversation-map ticks clear the Send button. `ItemActions` can shrink (`min-w-0 max-w-full shrink`), and a setting select trigger is capped at the row width with its value truncating, so a wide select stays inside a 375 px card. On a phone the dialog footer sticks to the bottom of the scrolling sheet (`bg-popover`), so Cancel stays fully visible.

@@ -35,9 +35,15 @@ function DropdownMenuContent({
   className,
   sideOffset = 4,
   density = "default",
+  width = "default",
   container,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content> & {
+  /** "content": the menu sizes to its widest row, at least 14rem and at most
+   * 22rem (never wider than the viewport minus 2rem), so a row with a
+   * description wraps to about two lines instead of a narrow column.
+   * "default": unchanged (8rem minimum, 12rem when compact). */
+  width?: "default" | "content"
   /** "compact": the chat row menu's size (single-line 32px rows, text-sm,
    * 192px minimum width), so one conversation menu looks the same wherever
    * it opens. Items and checkbox items inside follow it. */
@@ -52,9 +58,10 @@ function DropdownMenuContent({
       <DropdownMenuPrimitive.Content
         data-slot="dropdown-menu-content"
         data-density={density}
+        data-width={width}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-[8rem] motion-reveal overflow-x-hidden overflow-y-auto surface-menu p-1 text-popover-foreground data-[density=compact]:min-w-48 data-[density=compact]:rounded-xl data-[density=compact]:p-1.5",
+          "z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-[8rem] motion-reveal overflow-x-hidden overflow-y-auto surface-menu p-1 text-popover-foreground data-[density=compact]:min-w-48 data-[density=compact]:rounded-xl data-[density=compact]:p-1.5 data-[width=content]:w-max data-[width=content]:min-w-56 data-[width=content]:max-w-[min(22rem,calc(100vw-2rem))]",
           className
         )}
         {...props}

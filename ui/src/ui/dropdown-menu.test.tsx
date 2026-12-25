@@ -28,6 +28,33 @@ describe("DropdownMenuContent density", () => {
   });
 });
 
+describe("DropdownMenuContent width", () => {
+  const open = (width?: "content") =>
+    render(
+      <DropdownMenu open>
+        <DropdownMenuTrigger>t</DropdownMenuTrigger>
+        <DropdownMenuContent width={width}>
+          <DropdownMenuItem>One</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    );
+
+  test("defaults to the default width and keeps the old classes", () => {
+    open();
+    const el = document.querySelector('[data-slot="dropdown-menu-content"]');
+    expect(el?.getAttribute("data-width")).toBe("default");
+    expect(el?.className).toContain("min-w-[8rem]");
+  });
+
+  test("content sizes to the rows with a rem min and max", () => {
+    open("content");
+    const el = document.querySelector('[data-slot="dropdown-menu-content"]');
+    expect(el?.getAttribute("data-width")).toBe("content");
+    expect(el?.className).toContain("data-[width=content]:w-max");
+    expect(el?.className).toContain("data-[width=content]:max-w-[min(22rem,calc(100vw-2rem))]");
+  });
+});
+
 describe("DropdownMenuContent container", () => {
   test("portals into the given element (the Player root, so a menu shows in fullscreen)", () => {
     const host = document.createElement("div");
