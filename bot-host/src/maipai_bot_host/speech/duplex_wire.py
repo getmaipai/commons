@@ -113,5 +113,20 @@ def parse_mood_cue(payload: dict[str, Any]) -> str | None:
     return mood if isinstance(mood, str) and mood in MOODS else None
 
 
+def reply_window(seconds: float) -> dict[str, Any]:
+    """The line being said expects an answer: keep listening this long after it, with no wake word (speech/reply_window.py).
+    Optional: a bot that does not know it ignores it."""
+    return {"type": "listen", "reason": "reply_expected", "seconds": seconds}
+
+
+def parse_reply_window(kind: str, payload: dict[str, Any]) -> float | None:
+    """The seconds a ``listen`` message asks for, or None when it is not one or carries no usable length."""
+    from maipai_bot_host.speech.reply_window import clamp
+
+    if kind != "listen" or payload.get("reason") != "reply_expected":
+        return None
+    return clamp(payload.get("seconds"))
+
+
 def command(name: str, **extra: Any) -> dict[str, Any]:
     return {"type": "command", "name": name, **extra}
