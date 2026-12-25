@@ -1,3 +1,7 @@
+## 0.76.0
+
+- Five capabilities, each defined here with the seam a bot implements: `speaker_lease` (`speech/speaker_lease.py`: safety beats Home speech beats cues, a carry line cuts in; the bot supplies the audio sink), `wake_bearing` (`presence/wake_bearing.py`: where the wake word came from; seam `read_doa()`, `head_yaw()`, with the retry in `sample`), `humane_motion` (`expression/humane_move.py`: head leads, body follows, eased curves; seam `goto(head, body, ease)`; the head's one owner is `presence/head_owner.py`), `idle_gaze` (`presence/idle_gaze.py`; seam `look`) and `ambient_light` (`presence/ambient_light.py`: brightness from the camera exposure; seam `read_exposure()`). `seam_contracts.py` has a `check_*` for each, for a bot to run against its own implementation. Moved from the Reachy agent.
+
 ## 0.75.0
 
 - Capability `wake_first` and `speech/wake_first.py`: the one gate in a bot's speech path (owner rule, 2026-12-24). `speak(say, asleep=, wake=, tucked=)` wakes a sleeping bot and confirms it before any alert or announce, answers `refused:wake_failed` when the wake fails and `refused:busy` when the speaker is taken, and never moves a carried or fallen bot. Moved from the Reachy agent; a bot supplies the three seams.

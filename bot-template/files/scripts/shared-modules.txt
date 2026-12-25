@@ -40,6 +40,7 @@ expression/curves.py
 expression/engine.py
 expression/gaze.py
 expression/hooks.py
+expression/humane_move.py
 expression/idle.py
 expression/primitives.py
 expression/renderers.py
@@ -117,6 +118,7 @@ packages.py
 packages_contract.py
 part_labels.py
 power_panel.py
+presence/ambient_light.py
 presence/arbitration.py
 presence/attention.py
 presence/battery_lines.py
@@ -132,6 +134,8 @@ presence/gaze_interest.py
 presence/hand_feed.py
 presence/hand_gestures.py
 presence/handling.py
+presence/head_owner.py
+presence/idle_gaze.py
 presence/interest.py
 presence/knock.py
 presence/look_feed.py
@@ -157,6 +161,7 @@ presence/stare_wake.py
 presence/stare_wake_runner.py
 presence/thermal.py
 presence/touch.py
+presence/wake_bearing.py
 pulse.py
 qr.py
 reply_tags.py
@@ -165,6 +170,7 @@ robot/api.py
 robot/core.py
 robot/models.py
 run_loop.py
+seam_contracts.py
 seams.py
 selftest/client.py
 selftest/core.py
@@ -220,6 +226,7 @@ speech/recorded_set.py
 speech/reply_stream.py
 speech/self_voice.py
 speech/sherpa_engines.py
+speech/speaker_lease.py
 speech/stt_stream.py
 speech/tts_playback.py
 speech/turn_client.py
