@@ -387,6 +387,43 @@ export const MemoryRecord = z
                 "For a lookup the page address; for speech the turn id.",
               )
               .default(null),
+            /**Seconds of live evidence in this entry (own speech in a language, an activity held). The promotion rules ask for 20 s or 10 minutes.*/
+            duration_s: z
+              .union([
+                z
+                  .number()
+                  .gte(0)
+                  .describe(
+                    "Seconds of live evidence in this entry (own speech in a language, an activity held). The promotion rules ask for 20 s or 10 minutes.",
+                  ),
+                z
+                  .null()
+                  .describe(
+                    "Seconds of live evidence in this entry (own speech in a language, an activity held). The promotion rules ask for 20 s or 10 minutes.",
+                  ),
+              ])
+              .describe(
+                "Seconds of live evidence in this entry (own speech in a language, an activity held). The promotion rules ask for 20 s or 10 minutes.",
+              )
+              .default(null),
+            /**The recognizer's own score for this reading, 0 to 1.*/
+            score: z
+              .union([
+                z
+                  .number()
+                  .gte(0)
+                  .lte(1)
+                  .describe(
+                    "The recognizer's own score for this reading, 0 to 1.",
+                  ),
+                z
+                  .null()
+                  .describe(
+                    "The recognizer's own score for this reading, 0 to 1.",
+                  ),
+              ])
+              .describe("The recognizer's own score for this reading, 0 to 1.")
+              .default(null),
           })
           .strict(),
       )

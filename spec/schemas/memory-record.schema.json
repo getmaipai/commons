@@ -240,6 +240,19 @@
             "type": ["string", "null"],
             "default": null,
             "description": "For a lookup the page address; for speech the turn id."
+          },
+          "duration_s": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "default": null,
+            "description": "Seconds of live evidence in this entry (own speech in a language, an activity held). The promotion rules ask for 20 s or 10 minutes."
+          },
+          "score": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1,
+            "default": null,
+            "description": "The recognizer's own score for this reading, 0 to 1."
           }
         }
       },

@@ -66,6 +66,13 @@ class ConfidenceEvidenceItem(BaseModel):
     source_ref: str | None = Field(
         None, description='For a lookup the page address; for speech the turn id.'
     )
+    duration_s: confloat(ge=0.0) | None = Field(
+        None,
+        description='Seconds of live evidence in this entry (own speech in a language, an activity held). The promotion rules ask for 20 s or 10 minutes.',
+    )
+    score: confloat(ge=0.0, le=1.0) | None = Field(
+        None, description="The recognizer's own score for this reading, 0 to 1."
+    )
 
 
 class RetrievalFeedback(BaseModel):
