@@ -25,6 +25,7 @@ from typing import Any
 
 import numpy as np
 
+from ..capabilities import declared as declared_capabilities
 from . import duplex_wire
 from .duplex_wire import BLOCK_MS, DUPLEX_PATH, RATE  # the wire's one definition; re-exported here for existing callers
 
@@ -286,7 +287,13 @@ class DuplexClient:
         self.socket = socket
         running: list[asyncio.Task] = []
         try:
-            await socket.send(json.dumps({"type": "hello", "endpoint": self.endpoint, "device": self.device, **(hello or {})}))
+            # The declared capabilities ride in the hello, so Home turns on only what this bot can show (for example ``reply_mood``).
+            capabilities = sorted(declared_capabilities())
+            await socket.send(
+                json.dumps(
+                    {"type": "hello", "endpoint": self.endpoint, "device": self.device, "capabilities": capabilities, **(hello or {})}
+                )
+            )
             if on_open is not None:
                 await _settle(on_open())
             running = [

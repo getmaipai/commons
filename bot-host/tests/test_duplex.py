@@ -171,7 +171,7 @@ def test_a_conversation_end_to_end():
 
     reason, events, home = asyncio.run(go())
     assert reason == "sleep"
-    assert home.hello == {"type": "hello", "endpoint": "stackchan", "device": "unit-1", "woke": "wake_word"}
+    assert home.hello == {"type": "hello", "endpoint": "stackchan", "device": "unit-1", "capabilities": [], "woke": "wake_word"}
     assert home.mic == 3 and home.seen[0].startswith("http://127.0.0.1")
     assert events == [
         ("state", "listening"),
@@ -415,3 +415,21 @@ def test_the_mood_names_equal_the_spec_vocabulary():
 
     spec = json.loads((Path(__file__).parents[2] / "spec" / "vocab" / "reply-moods.json").read_text())["moods"]
     assert list(MOODS) == spec and len(set(spec)) == len(spec)
+
+
+def test_the_hello_carries_the_declared_capabilities_as_a_sorted_list_of_names(monkeypatch):
+    monkeypatch.setattr(duplex, "declared_capabilities", lambda: frozenset({"reply_mood", "camera"}))
+
+    async def go():
+        home = StandInHome([json.dumps({"type": "command", "name": "sleep"})])
+        server, base = await start(home)
+        try:
+            client = DuplexClient(base, lambda: "good", endpoint="stackchan", device="unit-1")
+            mic = asyncio.Queue()
+            duplex.hold(mic, block())
+            await asyncio.wait_for(client.run(mic, Recorder(), DuplexPlayer()), 5)
+            return home
+        finally:
+            server.close()
+
+    assert asyncio.run(go()).hello["capabilities"] == ["camera", "reply_mood"]

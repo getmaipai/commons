@@ -1,3 +1,9 @@
+## 0.97.0
+
+- `DuplexClient` puts the bot's declared capabilities (an array of names) in its `hello`, field `capabilities`, so Home can turn on what the bot shows (Home ignores a name it does not know), such as the `reply_mood` cue. A `hello` extra passed by the caller still wins.
+
+Every bot on this shared client, Reachy included, gains the field in its hello once it pins 0.97.0.
+
 ## 0.96.0
 
 - `lan_advert`: the host's mDNS advertisement of the robot link (moved from StackChan `discovery_advert.py`). The bot passes its service types (the first is the label robots in the field ask for, later ones are extra) and TXT; LAN interfaces only, loopback-only hosts do not advertise, never fatal, `zeroconf` imported only when it starts. New capability `lan_advert`. `zeroconf` is not a dependency of bot-host: a bot that advertises lists it itself.
