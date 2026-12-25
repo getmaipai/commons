@@ -65,4 +65,11 @@ describe("code block fold (CHAT-14)", () => {
     expect(getAllByRole("button")[0]!.getAttribute("aria-expanded")).toBe("true");
     expect(getAllByRole("button")[1]!.getAttribute("aria-expanded")).toBe("false");
   });
+
+  test("the folded height ends at line 12 and never reveals a slice of line 13", () => {
+    const { container } = render(<SyntaxHighlighter code={lines(30)} language="text" fold />);
+    const body = container.querySelector("[data-folded]") as HTMLElement;
+    // 12 lines at 13px / 1.625 leading plus only the block's 0.875rem top padding: the 0.875rem bottom padding would show the top of line 13.
+    expect(body.style.maxHeight).toBe("calc(12 * 1.625 * 13px + 0.875rem)");
+  });
 });

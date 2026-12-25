@@ -23,8 +23,8 @@ export type SyntaxHighlighterProps = Omit<
 const FOLD_VISIBLE_LINES = 12;
 const FOLD_OVER_LINES = 20;
 const FOLD_OVER_CHARS = 1200;
-// 12 lines at the block's 13px / 1.625 leading, plus its 14px top and bottom padding.
-const FOLDED_MAX_HEIGHT = `calc(${FOLD_VISIBLE_LINES} * 1.625 * 13px + 1.75rem)`;
+// 12 lines at the block's 13px / 1.625 leading, plus its 14px top padding only: the bottom padding would show the top of line 13.
+const FOLDED_MAX_HEIGHT = `calc(${FOLD_VISIBLE_LINES} * 1.625 * 13px + 0.875rem)`;
 
 const containerClassName =
   "aui-shiki-base [&_pre]:border-border/50 [&_pre]:bg-muted/30! [&_.line]:px-0! [&_pre]:overflow-x-auto [&_pre]:rounded-t-none [&_pre]:rounded-b-xl [&_pre]:border [&_pre]:border-t-0 [&_pre]:p-3.5 [&_pre]:text-[13px] [&_pre]:leading-relaxed";
