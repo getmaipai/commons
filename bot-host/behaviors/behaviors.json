@@ -1,0 +1,1370 @@
+[
+ {
+  "id": "face-follow-gaze",
+  "title": "Head follows the nearest face",
+  "group": "A",
+  "module": "expression/gaze.py",
+  "capability": "motion",
+  "seam": "GazeController"
+ },
+ {
+  "id": "face-hold",
+  "title": "A found face keeps the head against other cues",
+  "group": "B",
+  "module": "presence/face_hold.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "idle-breathing",
+  "title": "Idle breathing and micro-poses",
+  "group": "A",
+  "module": "expression/idle.py",
+  "capability": "motion",
+  "seam": "IdlePolicy"
+ },
+ {
+  "id": "motion-curves",
+  "title": "Jerk-limited rest-to-rest move curves",
+  "group": "B",
+  "module": "expression/curves.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "expression-primitives",
+  "title": "One shared expression vocabulary rendered per body",
+  "group": "B",
+  "module": "expression/primitives.py",
+  "capability": "-",
+  "seam": "PrimitiveRenderer"
+ },
+ {
+  "id": "cue-to-primitive",
+  "title": "Home cue mapped to one expression primitive",
+  "group": "B",
+  "module": "cue.py",
+  "capability": "-",
+  "seam": "ExpressionHooks"
+ },
+ {
+  "id": "expression-suppression",
+  "title": "Expression withheld by a reason (hand near, dock, child)",
+  "group": "B",
+  "module": "expression/suppression.py",
+  "capability": "-",
+  "seam": "SuppressionContext"
+ },
+ {
+  "id": "motion-arbitration",
+  "title": "Motion priority: reflex above tracking above idle",
+  "group": "B",
+  "module": "presence/arbitration.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "motion-governor",
+  "title": "One speed and acceleration cap on every actuator",
+  "group": "A",
+  "module": "motion_governor.py",
+  "capability": "motion",
+  "seam": "motion_governor.step"
+ },
+ {
+  "id": "hal-envelope-clamp",
+  "title": "Targets outside the body's axis range are refused",
+  "group": "A",
+  "module": "hal/envelope.py",
+  "capability": "motion",
+  "seam": "BodyProfile axes"
+ },
+ {
+  "id": "attention-scorer",
+  "title": "One rule scores what the bot looks at",
+  "group": "B",
+  "module": "presence/interest.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "gaze-by-interest",
+  "title": "Look at interesting objects like a person would",
+  "group": "B",
+  "module": "presence/gaze_interest.py",
+  "capability": "camera",
+  "seam": "GazeChooser"
+ },
+ {
+  "id": "gaze-object-feed",
+  "title": "Objects from Look become gaze candidates",
+  "group": "B",
+  "module": "presence/look_feed.py",
+  "capability": "camera",
+  "seam": "-"
+ },
+ {
+  "id": "doa-front-back",
+  "title": "Tell a sound in front from its mirror behind",
+  "group": "A",
+  "module": "presence/doa.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "turn-to-speaker",
+  "title": "Head turns toward whoever is talking",
+  "group": "A",
+  "module": "presence/interest.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "mutual-gaze-acknowledge",
+  "title": "Look back and nod once when a person faces the bot",
+  "group": "B",
+  "module": "presence/mutual_gaze.py",
+  "capability": "camera",
+  "seam": "-"
+ },
+ {
+  "id": "shared-look-glance",
+  "title": "Glance where a person keeps looking",
+  "group": "A",
+  "module": "presence/shared_look_runner.py",
+  "capability": "shared_look",
+  "seam": "-"
+ },
+ {
+  "id": "stare-wake",
+  "title": "A held look wakes the bot with no wake word",
+  "group": "A",
+  "module": "presence/stare_wake_runner.py",
+  "capability": "wake_stare",
+  "seam": "-"
+ },
+ {
+  "id": "smile-reflex",
+  "title": "Answer a held smile with a happy look",
+  "group": "A",
+  "module": "presence/smile_reflex.py",
+  "capability": "camera",
+  "seam": "-"
+ },
+ {
+  "id": "hand-wave-greet",
+  "title": "Greet back a wave",
+  "group": "A",
+  "module": "presence/hand_feed.py",
+  "capability": "hand_gestures",
+  "seam": "-"
+ },
+ {
+  "id": "open-palm-hold",
+  "title": "Open palm makes the bot hold still",
+  "group": "A",
+  "module": "presence/hand_gestures.py",
+  "capability": "hand_gestures",
+  "seam": "-"
+ },
+ {
+  "id": "overheard-then-addressed",
+  "title": "Speech just before a wake is kept and sent with it",
+  "group": "B",
+  "module": "presence/overheard.py",
+  "capability": "overheard",
+  "seam": "-"
+ },
+ {
+  "id": "room-survey",
+  "title": "Look around the room after being set down",
+  "group": "A",
+  "module": "presence/room_survey.py",
+  "capability": "camera",
+  "seam": "-"
+ },
+ {
+  "id": "head-pose-estimate",
+  "title": "Head yaw and pitch from face landmarks",
+  "group": "A",
+  "module": "vision/head_pose.py",
+  "capability": "camera",
+  "seam": "-"
+ },
+ {
+  "id": "tip-freefall-safety",
+  "title": "Tip or freefall stops the motors and asks for help",
+  "group": "A",
+  "module": "presence/safety.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "lift-carry-putdown",
+  "title": "Lifted, carried and put down read from the IMU",
+  "group": "A",
+  "module": "presence/motion_state.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "carry-reaction",
+  "title": "Look and line while carried, line when set down",
+  "group": "A",
+  "module": "presence/carry_reaction.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "first-sign-of-hand",
+  "title": "Sense a hand on the body early from IMU",
+  "group": "B",
+  "module": "presence/first_sign.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "handling-monitor",
+  "title": "Posture, fallen state and motor condition from IMU",
+  "group": "A",
+  "module": "presence/handling.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "knock-detect",
+  "title": "Double knock on the body wakes the bot",
+  "group": "A",
+  "module": "presence/knock.py",
+  "capability": "wake_physical",
+  "seam": "-"
+ },
+ {
+  "id": "antenna-touch",
+  "title": "Touch on an antenna wakes the bot",
+  "group": "A",
+  "module": "presence/touch.py",
+  "capability": "wake_physical",
+  "seam": "-"
+ },
+ {
+  "id": "motor-health-watchdog",
+  "title": "A stuck servo is detected and recovered",
+  "group": "B",
+  "module": "presence/motor_health.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "battery-ladder",
+  "title": "Battery warns, degrades, docks and sleeps by level",
+  "group": "A",
+  "module": "presence/power.py",
+  "capability": "power",
+  "seam": "-"
+ },
+ {
+  "id": "battery-lines",
+  "title": "Spoken low-battery line while Home is away",
+  "group": "B",
+  "module": "presence/battery_lines.py",
+  "capability": "power",
+  "seam": "-"
+ },
+ {
+  "id": "power-panel",
+  "title": "Dashboard shows plugged in, on battery or low",
+  "group": "A",
+  "module": "power_panel.py",
+  "capability": "power",
+  "seam": "-"
+ },
+ {
+  "id": "thermal-load-shed",
+  "title": "Heat drops vision rate, then gestures, then voice",
+  "group": "B",
+  "module": "presence/thermal.py",
+  "capability": "resource_guard",
+  "seam": "-"
+ },
+ {
+  "id": "sleep-auto",
+  "title": "Sleep when dark and quiet, wake on arrival",
+  "group": "A",
+  "module": "presence/sleep_auto.py",
+  "capability": "camera",
+  "seam": "-"
+ },
+ {
+  "id": "body-cues-from-home",
+  "title": "Home's silent notice and relax cues move the body",
+  "group": "A",
+  "module": "presence/body_cues.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "initiative-offer",
+  "title": "Offer gesture then listen for an answer",
+  "group": "A",
+  "module": "initiative/offer.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "turn-wait-clock",
+  "title": "Show a sign of thinking while Home is slow",
+  "group": "A",
+  "module": "turn_clock.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "barge-in-cut",
+  "title": "Speaking over a reply cuts it short",
+  "group": "A",
+  "module": "speech/barge.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "stop-word",
+  "title": "Saying stop ends the turn",
+  "group": "B",
+  "module": "speech/barge.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "wake-word",
+  "title": "Listen for the wake word on the bot's own mic",
+  "group": "A",
+  "module": "speech/wake.py",
+  "capability": "wake_word",
+  "seam": "-"
+ },
+ {
+  "id": "follow-up-window",
+  "title": "Mic reopens after a reply for a follow-up",
+  "group": "B",
+  "module": "speech/follow_up.py",
+  "capability": "speaker_id",
+  "seam": "-"
+ },
+ {
+  "id": "duplex-voice",
+  "title": "Two-way voice socket with Home",
+  "group": "A",
+  "module": "speech/duplex.py",
+  "capability": "duplex_voice",
+  "seam": "-"
+ },
+ {
+  "id": "reply-tags",
+  "title": "Mood and overlay tags in a reply parsed once, never spoken",
+  "group": "B",
+  "module": "reply_tags.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "reply-variants",
+  "title": "Canned lines come from pools and never repeat",
+  "group": "B",
+  "module": "reply_variants.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "voice-pitch-shift",
+  "title": "Voice pitch offset applied the same on every bot",
+  "group": "B",
+  "module": "speech/pitch.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "volume-by-voice",
+  "title": "Spoken volume command, validated and kept",
+  "group": "A",
+  "module": "speech/volume_setting.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "noise-gate",
+  "title": "Steady noise and unvoiced audio dropped before speech to text",
+  "group": "B",
+  "module": "speech/noise_gate.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "self-voice-guard",
+  "title": "Never take its own voice or a replay for a person",
+  "group": "B",
+  "module": "speech/self_voice.py",
+  "capability": "self_voice_guard",
+  "seam": "-"
+ },
+ {
+  "id": "media-words-gate",
+  "title": "TV and video speech sent as short clips only",
+  "group": "A",
+  "module": "speech/media_words.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "music-detect",
+  "title": "Detect playing music from beat and tone",
+  "group": "B",
+  "module": "speech/music.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "voiceprint-speaker-id",
+  "title": "Match a voice to an enrolled person",
+  "group": "B",
+  "module": "speech/voiceprint.py",
+  "capability": "speaker_id",
+  "seam": "-"
+ },
+ {
+  "id": "offline-clips",
+  "title": "Pre-rendered canned lines when no brain is reachable",
+  "group": "A",
+  "module": "speech/offline_clips.py",
+  "capability": "canned_clips",
+  "seam": "-"
+ },
+ {
+  "id": "offline-clip-rules",
+  "title": "Rules pick the canned clip and look to play",
+  "group": "B",
+  "module": "speech/offline_rules.py",
+  "capability": "canned_clips",
+  "seam": "-"
+ },
+ {
+  "id": "fallback-lines",
+  "title": "Spoken fallback WAV lines when speech engines are down",
+  "group": "B",
+  "module": "speech/fallback_lines.py",
+  "capability": "canned_clips",
+  "seam": "-"
+ },
+ {
+  "id": "recorded-lines-from-home",
+  "title": "Home's recorded set of short lines kept on the bot",
+  "group": "A",
+  "module": "speech/recorded_set.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "local-keyword-commands",
+  "title": "With the hub away, a closed list of spoken commands still works",
+  "group": "B",
+  "module": "link/commands.py",
+  "capability": "wake_word",
+  "seam": "-"
+ },
+ {
+  "id": "local-keyword-spotter",
+  "title": "Offline keyword spotter for commands",
+  "group": "A",
+  "module": "speech/kws.py",
+  "capability": "wake_word",
+  "seam": "-"
+ },
+ {
+  "id": "local-speech-no-home",
+  "title": "Speak and listen through local servers with no Home",
+  "group": "B",
+  "module": "speech/local_speech.py",
+  "capability": "own_brain",
+  "seam": "-"
+ },
+ {
+  "id": "own-llm-brain",
+  "title": "Answer from an owner-configured model over HTTP",
+  "group": "B",
+  "module": "brain/own_llm.py",
+  "capability": "own_brain",
+  "seam": "-"
+ },
+ {
+  "id": "local-tools",
+  "title": "Built-in model: clock, math, units, timers, personality, gated search and notes",
+  "group": "B",
+  "module": "brain/local_tools.py",
+  "capability": "own_brain",
+  "seam": "-"
+ },
+ {
+  "id": "child-present-hold",
+  "title": "Hold consequential commands while a child is near",
+  "group": "B",
+  "module": "child_gate.py",
+  "capability": "child_gate",
+  "seam": "-"
+ },
+ {
+  "id": "care-mood",
+  "title": "Resting mood follows how the bot is cared for",
+  "group": "B",
+  "module": "care_mood.py",
+  "capability": "care_mood",
+  "seam": "-"
+ },
+ {
+  "id": "safety-alarm",
+  "title": "Hub alarm command plays a deterministic alarm",
+  "group": "B",
+  "module": "initiative/alarm.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "announce-command",
+  "title": "Speak Home's announcement line",
+  "group": "A",
+  "module": "link/announce.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "eyes-looks",
+  "title": "Indicator looks from one table and a director",
+  "group": "A",
+  "module": "indicator/looks.py",
+  "capability": "-",
+  "seam": "IndicatorRenderer"
+ },
+ {
+  "id": "live-capture-cue",
+  "title": "Visible cue whenever mic or camera is live",
+  "group": "B",
+  "module": "indicator/live.py",
+  "capability": "camera",
+  "seam": "-"
+ },
+ {
+  "id": "face-detect",
+  "title": "Detect faces with the pinned model",
+  "group": "A",
+  "module": "vision/yunet.py",
+  "capability": "camera",
+  "seam": "-"
+ },
+ {
+  "id": "face-gallery",
+  "title": "Local gallery of enrolled faces",
+  "group": "B",
+  "module": "vision/gallery.py",
+  "capability": "camera",
+  "seam": "-"
+ },
+ {
+  "id": "hub-pairing",
+  "title": "Pair with the hub by code and keep a sealed token",
+  "group": "A",
+  "module": "link/client.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "offline-rung0-cues",
+  "title": "On link loss settle and breathe, no speech",
+  "group": "A",
+  "module": "link/rung0.py",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "offline-status-line",
+  "title": "Offline status spoken from a template over real values",
+  "group": "B",
+  "module": "link/status.py",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "link-watchdog",
+  "title": "Watch gateway and brain computer, recover the network",
+  "group": "A",
+  "module": "link/watchdog.py",
+  "capability": "link_watchdog",
+  "seam": "-"
+ },
+ {
+  "id": "pulse",
+  "title": "Pulse record to the hub, full on change, keepalive otherwise",
+  "group": "A",
+  "module": "pulse.py",
+  "capability": "pulse",
+  "seam": "-"
+ },
+ {
+  "id": "health-document",
+  "title": "One plain-words health document per part",
+  "group": "A",
+  "module": "health.py",
+  "capability": "health_panel",
+  "seam": "-"
+ },
+ {
+  "id": "linux-health",
+  "title": "Read-only Linux vitals, services and logs",
+  "group": "B",
+  "module": "linux_health.py",
+  "capability": "health_panel",
+  "seam": "-"
+ },
+ {
+  "id": "persistent-journal",
+  "title": "Crash-safe journal readable after a restart",
+  "group": "B",
+  "module": "-",
+  "capability": "persistent_journal",
+  "seam": "-"
+ },
+ {
+  "id": "eyes-emotion-colors",
+  "title": "Emotions map to LED eye colors and animation",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "IndicatorRenderer"
+ },
+ {
+  "id": "eyes-natural-blink",
+  "title": "Eyes blink at uneven intervals, not while listening",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "IndicatorRenderer"
+ },
+ {
+  "id": "eyes-frozen-recovery",
+  "title": "Frozen LED eyes board is detected and power-cycled",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "IndicatorRenderer"
+ },
+ {
+  "id": "light-ring",
+  "title": "12-pixel ring shows state looks",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "IndicatorRenderer"
+ },
+ {
+  "id": "wake-head-lift",
+  "title": "Wake plays the head-lift move and enables motors",
+  "group": "C",
+  "module": "-",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "mic-echo-clean-channel",
+  "title": "Use the echo-canceled mic channel",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "camera-color",
+  "title": "Camera focus, exposure and white balance tuned",
+  "group": "C",
+  "module": "-",
+  "capability": "camera",
+  "seam": "-"
+ },
+ {
+  "id": "telemetry-off",
+  "title": "Vendor usage telemetry switched off",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "stock-app-lockout",
+  "title": "Vendor app patches: no greeting, own wake tone, move clock, volume hold",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "port-lockdown",
+  "title": "Only hub and owner computers reach SSH and daemon ports",
+  "group": "C",
+  "module": "-",
+  "capability": "egress_guard",
+  "seam": "-"
+ },
+ {
+  "id": "egress-closed-mode",
+  "title": "Closed mode limits outbound traffic to the LAN",
+  "group": "C",
+  "module": "-",
+  "capability": "egress_guard",
+  "seam": "-"
+ },
+ {
+  "id": "guest-network-lockdown",
+  "title": "Default-drop firewall on untrusted Wi-Fi",
+  "group": "C",
+  "module": "-",
+  "capability": "egress_guard",
+  "seam": "-"
+ },
+ {
+  "id": "root-helper",
+  "title": "One narrow root helper with a fixed command list",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "frozen-awake-revive",
+  "title": "Awake but motionless head restarts the move loop",
+  "group": "C",
+  "module": "-",
+  "capability": "motion",
+  "seam": "-"
+ },
+ {
+  "id": "install-over-usb",
+  "title": "Flash the robot over USB from a signed image",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "firmware-update",
+  "title": "Signed firmware update with anti-rollback",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "dev-ota",
+  "title": "Lab serves a signed dev image to one robot",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "update-screen",
+  "title": "Update cover and ring show progress",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "wifi-setup",
+  "title": "Hotspot, captive portal, QR and serial Wi-Fi setup",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "wifi-roam-and-saved",
+  "title": "Roam to a stronger access point, keep saved networks",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "local-first-firmware",
+  "title": "Firmware drops cloud hooks and registry",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "unit-logs-and-capture",
+  "title": "Dev: read logs, screen and camera from the robot",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "bench-measures",
+  "title": "Dev: bench battery, wake, wifi and keyword speed",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "virtual-unit-playground",
+  "title": "Dev: simulated robot in the browser",
+  "group": "C",
+  "module": "-",
+  "capability": "-",
+  "seam": "-"
+ },
+ {
+  "id": "wake-bearing",
+  "title": "Head turns toward the wake-word direction",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:wake_bearing",
+  "seam": "WakeBearingSource"
+ },
+ {
+  "id": "sound-glance",
+  "title": "Head glances toward a non-speech sound",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:sound_glance",
+  "seam": "SoundBearingSource"
+ },
+ {
+  "id": "voice-search-sweep",
+  "title": "Sweep left and right to find a speaker with no face",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:voice_search_sweep",
+  "seam": "SweepPolicy"
+ },
+ {
+  "id": "wake-chime",
+  "title": "Soft chime when Home starts hearing",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:wake_chime",
+  "seam": "EarconPlayer"
+ },
+ {
+  "id": "wake-first-speech",
+  "title": "Never speak asleep: wake first, then speak",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:wake_before_speech",
+  "seam": "WakePolicy"
+ },
+ {
+  "id": "boot-asleep",
+  "title": "Boot silent and asleep by default",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:boot_asleep",
+  "seam": "BootPolicy"
+ },
+ {
+  "id": "sleep-on-home-request",
+  "title": "Home's sleep command ends the session and sleeps",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:sleep_command",
+  "seam": "SleepHook"
+ },
+ {
+  "id": "listening-pose",
+  "title": "Hold a listening pose while Home listens",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:listening_pose",
+  "seam": "PrimitiveRenderer"
+ },
+ {
+  "id": "idle-tiredness",
+  "title": "Droop slowly with no face or word for minutes",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:idle_tiredness",
+  "seam": "IdlePolicy"
+ },
+ {
+  "id": "idle-lookabout",
+  "title": "Glance about now and then while awake and idle",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:idle_lookabout",
+  "seam": "IdlePolicy"
+ },
+ {
+  "id": "spoken-head-commands",
+  "title": "Spoken turn, look, face-front and hold-still commands",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:spoken_head_commands",
+  "seam": "CommandHandler"
+ },
+ {
+  "id": "look-around-on-wake",
+  "title": "Look around once after wake and settle on a face",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:wake_look_around",
+  "seam": "WakeLookPolicy"
+ },
+ {
+  "id": "ready-to-talk",
+  "title": "Connecting pulse, then a signal that it can hear you",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:ready_cue",
+  "seam": "EarconPlayer"
+ },
+ {
+  "id": "low-battery-slowdown",
+  "title": "Low power slows every motor",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:power_slowdown",
+  "seam": "MotionGovernor"
+ },
+ {
+  "id": "motors-off-when-held",
+  "title": "Motors disable when held or lying down",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:motors_off_held",
+  "seam": "HandlingHook"
+ },
+ {
+  "id": "speaker-owner",
+  "title": "One owner of the speaker with a priority order",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:speaker_owner",
+  "seam": "SpeakerArbiter"
+ },
+ {
+  "id": "turn-trace",
+  "title": "Heard and said text shown while Home's trace is on",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:turn_trace",
+  "seam": "TraceSink"
+ },
+ {
+  "id": "camera-to-home",
+  "title": "Camera pictures sent to Home at the right moments",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:camera_to_home",
+  "seam": "FrameSource"
+ },
+ {
+  "id": "brain-discovery",
+  "title": "Find the brain computer by multicast announce",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:brain_discovery",
+  "seam": "DiscoveryAdapter"
+ },
+ {
+  "id": "tailnet-access",
+  "title": "Private network access away from home",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:tailnet_access",
+  "seam": "NetworkAdapter"
+ },
+ {
+  "id": "brain-mode-select",
+  "title": "First run: name, brain option (stock, agent, Home)",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:brain_mode",
+  "seam": "BrainModeStore"
+ },
+ {
+  "id": "self-heal",
+  "title": "Restart or recover a connected robot that stalls",
+  "group": "D",
+  "module": "-",
+  "capability": "proposed:self_heal",
+  "seam": "HealHook"
+ },
+ {
+  "id": "meeting-faces",
+  "title": "Person-meeting events pick a face",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:meeting_faces",
+  "seam": "FaceRenderer"
+ },
+ {
+  "id": "idle-face-greeting",
+  "title": "Greet on arrival while idle",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:idle_greeting",
+  "seam": "GreetPolicy"
+ },
+ {
+  "id": "ambient-vision-note",
+  "title": "Silent text note of the room kept for Home",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:ambient_vision_note",
+  "seam": "FrameSource"
+ },
+ {
+  "id": "what-are-you-looking-at",
+  "title": "Honest answer for why the head points where it does",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:gaze_explain",
+  "seam": "GazeExplainer"
+ },
+ {
+  "id": "look-fast-things",
+  "title": "Fast local pass names household things",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:fast_look",
+  "seam": "LookModel"
+ },
+ {
+  "id": "touch-reactions",
+  "title": "Touch, tap, pet and shake reactions",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:touch_reactions",
+  "seam": "TouchSource"
+ },
+ {
+  "id": "face-touch-toggles",
+  "title": "Touch eyes or mouth to change face parts",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:face_touch",
+  "seam": "FaceRenderer"
+ },
+ {
+  "id": "praise-reaction",
+  "title": "Being praised triggers an expression",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:praise_reaction",
+  "seam": "ExpressionHooks"
+ },
+ {
+  "id": "idle-faces",
+  "title": "Gentle random expression changes while idle",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:idle_faces",
+  "seam": "FaceRenderer"
+ },
+ {
+  "id": "dance",
+  "title": "Short dance on request",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:dance",
+  "seam": "DanceMoves"
+ },
+ {
+  "id": "music-dance",
+  "title": "Clear music triggers a liking face and dance",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:music_dance",
+  "seam": "DanceMoves"
+ },
+ {
+  "id": "music-identify",
+  "title": "Capture and name a playing song",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:music_identify",
+  "seam": "ClipSource"
+ },
+ {
+  "id": "auto-dance-policy",
+  "title": "Policy decides when to start and stop dancing",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:auto_dance",
+  "seam": "DancePolicy"
+ },
+ {
+  "id": "timers",
+  "title": "On-unit timers with presets and countdown",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:timers",
+  "seam": "TimerStore"
+ },
+ {
+  "id": "alarms",
+  "title": "Voice alarms at a set time",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:alarms",
+  "seam": "AlarmStore"
+ },
+ {
+  "id": "clock-faces",
+  "title": "Clock page with desk and flip styles",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:clock_faces",
+  "seam": "FaceRenderer"
+ },
+ {
+  "id": "games-engine",
+  "title": "Games run on the unit with one shared engine",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:games_engine",
+  "seam": "GameEngine"
+ },
+ {
+  "id": "question-games",
+  "title": "Screen games: grid, arcade and question screens",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:games_questions",
+  "seam": "GameEngine"
+ },
+ {
+  "id": "voice-games",
+  "title": "Start a game by voice: play a game, I'm bored",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:games_voice",
+  "seam": "GameEngine"
+ },
+ {
+  "id": "shortcuts-page",
+  "title": "Stream-deck style shortcut grid",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:shortcuts_page",
+  "seam": "PageRenderer"
+ },
+ {
+  "id": "swipe-pages-sheet",
+  "title": "Swipe pages, control sheet and quick actions",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:swipe_pages",
+  "seam": "PageRenderer"
+ },
+ {
+  "id": "lock-passcode",
+  "title": "Passcode lock with keypad and lockout",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:lock_passcode",
+  "seam": "LockStore"
+ },
+ {
+  "id": "lock-by-voice",
+  "title": "Say lock to lock the robot that heard it",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:lock_voice",
+  "seam": "LockStore"
+ },
+ {
+  "id": "passcode-pages",
+  "title": "Dashboard pages set, change or remove the passcode",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:passcode_pages",
+  "seam": "SettingsPage"
+ },
+ {
+  "id": "privacy-mute",
+  "title": "Mute, vision off and full quiet switches",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:privacy_mute",
+  "seam": "PrivacySwitch"
+ },
+ {
+  "id": "face-styles-and-looks",
+  "title": "Face colors, pictures and scenes, per unit and person",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:face_looks",
+  "seam": "FaceRenderer"
+ },
+ {
+  "id": "character-packs",
+  "title": "Signed packs of persona, face, voice, sounds, games",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:character_packs",
+  "seam": "PackStore"
+ },
+ {
+  "id": "face-fluid-motion",
+  "title": "Eyes drift, blink and ease with springs",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:face_fluid",
+  "seam": "FaceRenderer"
+ },
+ {
+  "id": "mouth-sync",
+  "title": "Mouth follows speech audio",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:mouth_sync",
+  "seam": "FaceRenderer"
+ },
+ {
+  "id": "captions",
+  "title": "Subtitles for reply or heard words",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:captions",
+  "seam": "CaptionRenderer"
+ },
+ {
+  "id": "status-icons",
+  "title": "Top-row icons for camera, mic, speaker and brain",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:status_icons",
+  "seam": "IconRenderer"
+ },
+ {
+  "id": "screen-effects",
+  "title": "Rain, snow, confetti and weather overlays",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:screen_effects",
+  "seam": "OverlayRenderer"
+ },
+ {
+  "id": "thinking-cue-fillers",
+  "title": "Thinking cue and filler while the AI thinks",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:thinking_fillers",
+  "seam": "ExpressionHooks"
+ },
+ {
+  "id": "listening-cues",
+  "title": "Cues show the unit is listening",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:listening_cues",
+  "seam": "ExpressionHooks"
+ },
+ {
+  "id": "sounds-and-earcons",
+  "title": "Own sounds and earcons with a sound set",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:earcons",
+  "seam": "EarconPlayer"
+ },
+ {
+  "id": "repeat-and-missed",
+  "title": "Repeat that and what did I miss",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:repeat_missed",
+  "seam": "ReplyLog"
+ },
+ {
+  "id": "language-coach-packs",
+  "title": "On-screen language pack words with accents",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:language_coach",
+  "seam": "PackStore"
+ },
+ {
+  "id": "dashboard-remote-control",
+  "title": "Dashboard sends live actions to the robot",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:remote_control",
+  "seam": "ControlChannel"
+ },
+ {
+  "id": "wake-word-maker",
+  "title": "Record clips in the browser to build a wake word",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:wake_word_maker",
+  "seam": "WakeTrainer"
+ },
+ {
+  "id": "multi-unit",
+  "title": "Several robots on one host, one id each",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:multi_unit",
+  "seam": "UnitRegistry"
+ },
+ {
+  "id": "avatar-channel",
+  "title": "Stream camera frames and receive avatar commands",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:avatar_channel",
+  "seam": "FrameSource"
+ },
+ {
+  "id": "diagnostics-bundle",
+  "title": "Support bundle and crash notes kept until acknowledged",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:diagnostics_bundle",
+  "seam": "BundleWriter"
+ },
+ {
+  "id": "self-test",
+  "title": "Seven part checks from one self-test",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:self_test",
+  "seam": "SelfTest"
+ },
+ {
+  "id": "link-encryption",
+  "title": "Robot link uses TLS-PSK key exchange",
+  "group": "E",
+  "module": "-",
+  "capability": "proposed:link_encryption",
+  "seam": "LinkAdapter"
+ },
+ {
+  "id": "settings-dashboard",
+  "title": "Settings dashboard with behavior, voice and installed pages",
+  "group": "A",
+  "module": "dashboard_shell.py",
+  "capability": "-",
+  "seam": "DashboardShell"
+ },
+ {
+  "id": "installed-page",
+  "title": "Dashboard page of what is installed",
+  "group": "B",
+  "module": "dashboard_shell.py",
+  "capability": "-",
+  "seam": "-"
+ }
+]

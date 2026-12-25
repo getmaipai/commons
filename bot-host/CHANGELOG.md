@@ -1,3 +1,7 @@
+## 0.82.0
+
+- `behavior_table`: generates the bot behavior parity table from the shipped definitions (`behaviors/behaviors.json`) and per-bot declarations, and `generate()` returns the text. A bot's test compares its committed `docs/design/behavior-parity.md` with it. The data ships in the wheel as `maipai_bot_host/behaviors_data`. Run `python -m maipai_bot_host.behavior_table --out FILE`.
+
 ## 0.81.0
 
 - Name head tools: American spelling, `license` in the recipe record and the `--license` flag (was `licence`).

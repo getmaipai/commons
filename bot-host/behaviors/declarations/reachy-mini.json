@@ -1,0 +1,686 @@
+{
+ "face-follow-gaze": [
+  "implemented",
+  ""
+ ],
+ "face-hold": [
+  "implemented",
+  ""
+ ],
+ "idle-breathing": [
+  "implemented",
+  ""
+ ],
+ "motion-curves": [
+  "implemented",
+  ""
+ ],
+ "expression-primitives": [
+  "not-yet",
+  ""
+ ],
+ "cue-to-primitive": [
+  "not-yet",
+  ""
+ ],
+ "expression-suppression": [
+  "not-yet",
+  ""
+ ],
+ "motion-arbitration": [
+  "not-yet",
+  ""
+ ],
+ "motion-governor": [
+  "implemented",
+  ""
+ ],
+ "hal-envelope-clamp": [
+  "implemented",
+  ""
+ ],
+ "attention-scorer": [
+  "implemented",
+  ""
+ ],
+ "gaze-by-interest": [
+  "implemented",
+  ""
+ ],
+ "gaze-object-feed": [
+  "not-yet",
+  ""
+ ],
+ "doa-front-back": [
+  "implemented",
+  ""
+ ],
+ "turn-to-speaker": [
+  "implemented",
+  ""
+ ],
+ "mutual-gaze-acknowledge": [
+  "not-yet",
+  ""
+ ],
+ "shared-look-glance": [
+  "implemented",
+  ""
+ ],
+ "stare-wake": [
+  "implemented",
+  ""
+ ],
+ "smile-reflex": [
+  "partial",
+  "wired to the shared gate, but no expression model is pinned yet"
+ ],
+ "hand-wave-greet": [
+  "implemented",
+  ""
+ ],
+ "open-palm-hold": [
+  "implemented",
+  ""
+ ],
+ "overheard-then-addressed": [
+  "implemented",
+  ""
+ ],
+ "room-survey": [
+  "implemented",
+  ""
+ ],
+ "head-pose-estimate": [
+  "implemented",
+  ""
+ ],
+ "tip-freefall-safety": [
+  "implemented",
+  ""
+ ],
+ "lift-carry-putdown": [
+  "implemented",
+  ""
+ ],
+ "carry-reaction": [
+  "implemented",
+  ""
+ ],
+ "first-sign-of-hand": [
+  "implemented",
+  ""
+ ],
+ "handling-monitor": [
+  "implemented",
+  ""
+ ],
+ "knock-detect": [
+  "partial",
+  "knock-to-sleep failed on this IMU, not relied on"
+ ],
+ "antenna-touch": [
+  "implemented",
+  ""
+ ],
+ "motor-health-watchdog": [
+  "implemented",
+  ""
+ ],
+ "battery-ladder": [
+  "partial",
+  "plugged or battery from motor voltage, no percentage"
+ ],
+ "battery-lines": [
+  "implemented",
+  ""
+ ],
+ "power-panel": [
+  "partial",
+  "voltage class only, no percentage"
+ ],
+ "thermal-load-shed": [
+  "partial",
+  "temperature reported, no load shedding"
+ ],
+ "sleep-auto": [
+  "partial",
+  "quiet minutes only, no darkness check"
+ ],
+ "body-cues-from-home": [
+  "implemented",
+  ""
+ ],
+ "initiative-offer": [
+  "implemented",
+  ""
+ ],
+ "turn-wait-clock": [
+  "implemented",
+  ""
+ ],
+ "barge-in-cut": [
+  "implemented",
+  ""
+ ],
+ "stop-word": [
+  "not-yet",
+  ""
+ ],
+ "wake-word": [
+  "implemented",
+  ""
+ ],
+ "follow-up-window": [
+  "not-yet",
+  ""
+ ],
+ "duplex-voice": [
+  "implemented",
+  ""
+ ],
+ "reply-tags": [
+  "not-yet",
+  ""
+ ],
+ "reply-variants": [
+  "not-yet",
+  ""
+ ],
+ "voice-pitch-shift": [
+  "not-yet",
+  ""
+ ],
+ "volume-by-voice": [
+  "implemented",
+  ""
+ ],
+ "noise-gate": [
+  "not-yet",
+  ""
+ ],
+ "self-voice-guard": [
+  "implemented",
+  ""
+ ],
+ "media-words-gate": [
+  "implemented",
+  ""
+ ],
+ "music-detect": [
+  "not-yet",
+  ""
+ ],
+ "voiceprint-speaker-id": [
+  "partial",
+  "sends evidence, Home matches in Home mode; on-bot matcher only for own-AI"
+ ],
+ "offline-clips": [
+  "implemented",
+  ""
+ ],
+ "offline-clip-rules": [
+  "implemented",
+  ""
+ ],
+ "fallback-lines": [
+  "not-yet",
+  ""
+ ],
+ "recorded-lines-from-home": [
+  "implemented",
+  ""
+ ],
+ "local-keyword-commands": [
+  "implemented",
+  ""
+ ],
+ "local-keyword-spotter": [
+  "implemented",
+  ""
+ ],
+ "local-speech-no-home": [
+  "not-yet",
+  ""
+ ],
+ "own-llm-brain": [
+  "not-yet",
+  ""
+ ],
+ "local-tools": [
+  "not-yet",
+  ""
+ ],
+ "child-present-hold": [
+  "partial",
+  "Home gates it in Home mode; required for own-AI (host/)"
+ ],
+ "care-mood": [
+  "partial",
+  "mood in the check-in (agent/care_mood_unit.py); eyes half follows"
+ ],
+ "safety-alarm": [
+  "not-yet",
+  ""
+ ],
+ "announce-command": [
+  "implemented",
+  ""
+ ],
+ "eyes-looks": [
+  "implemented",
+  ""
+ ],
+ "live-capture-cue": [
+  "not-yet",
+  ""
+ ],
+ "face-detect": [
+  "implemented",
+  ""
+ ],
+ "face-gallery": [
+  "not-yet",
+  ""
+ ],
+ "hub-pairing": [
+  "implemented",
+  ""
+ ],
+ "offline-rung0-cues": [
+  "implemented",
+  ""
+ ],
+ "offline-status-line": [
+  "implemented",
+  ""
+ ],
+ "link-watchdog": [
+  "implemented",
+  ""
+ ],
+ "pulse": [
+  "implemented",
+  ""
+ ],
+ "health-document": [
+  "implemented",
+  ""
+ ],
+ "linux-health": [
+  "implemented",
+  ""
+ ],
+ "persistent-journal": [
+  "implemented",
+  ""
+ ],
+ "eyes-emotion-colors": [
+  "implemented",
+  ""
+ ],
+ "eyes-natural-blink": [
+  "implemented",
+  ""
+ ],
+ "eyes-frozen-recovery": [
+  "implemented",
+  ""
+ ],
+ "light-ring": [
+  "not-possible",
+  "no LED ring, eyes board shows state"
+ ],
+ "wake-head-lift": [
+  "implemented",
+  ""
+ ],
+ "mic-echo-clean-channel": [
+  "implemented",
+  ""
+ ],
+ "camera-color": [
+  "implemented",
+  ""
+ ],
+ "telemetry-off": [
+  "implemented",
+  ""
+ ],
+ "stock-app-lockout": [
+  "implemented",
+  ""
+ ],
+ "port-lockdown": [
+  "implemented",
+  ""
+ ],
+ "egress-closed-mode": [
+  "implemented",
+  ""
+ ],
+ "guest-network-lockdown": [
+  "implemented",
+  ""
+ ],
+ "root-helper": [
+  "implemented",
+  ""
+ ],
+ "frozen-awake-revive": [
+  "implemented",
+  ""
+ ],
+ "install-over-usb": [
+  "not-possible",
+  "installs over SSH, no USB flashing"
+ ],
+ "firmware-update": [
+  "not-possible",
+  "no firmware, software updates over SSH"
+ ],
+ "dev-ota": [
+  "not-possible",
+  "no firmware image"
+ ],
+ "update-screen": [
+  "not-possible",
+  "no screen"
+ ],
+ "wifi-setup": [
+  "partial",
+  "vendor setup, no captive portal"
+ ],
+ "wifi-roam-and-saved": [
+  "not-yet",
+  ""
+ ],
+ "local-first-firmware": [
+  "not-possible",
+  "no vendor firmware to patch"
+ ],
+ "unit-logs-and-capture": [
+  "partial",
+  "logs over SSH, no screen capture"
+ ],
+ "bench-measures": [
+  "not-yet",
+  ""
+ ],
+ "virtual-unit-playground": [
+  "not-yet",
+  ""
+ ],
+ "wake-bearing": [
+  "implemented",
+  ""
+ ],
+ "sound-glance": [
+  "implemented",
+  ""
+ ],
+ "voice-search-sweep": [
+  "implemented",
+  ""
+ ],
+ "wake-chime": [
+  "implemented",
+  ""
+ ],
+ "wake-first-speech": [
+  "implemented",
+  ""
+ ],
+ "boot-asleep": [
+  "implemented",
+  ""
+ ],
+ "sleep-on-home-request": [
+  "implemented",
+  ""
+ ],
+ "listening-pose": [
+  "implemented",
+  ""
+ ],
+ "idle-tiredness": [
+  "implemented",
+  ""
+ ],
+ "idle-lookabout": [
+  "implemented",
+  ""
+ ],
+ "spoken-head-commands": [
+  "implemented",
+  ""
+ ],
+ "look-around-on-wake": [
+  "implemented",
+  ""
+ ],
+ "ready-to-talk": [
+  "implemented",
+  ""
+ ],
+ "low-battery-slowdown": [
+  "implemented",
+  ""
+ ],
+ "motors-off-when-held": [
+  "implemented",
+  ""
+ ],
+ "speaker-owner": [
+  "implemented",
+  ""
+ ],
+ "turn-trace": [
+  "implemented",
+  ""
+ ],
+ "camera-to-home": [
+  "implemented",
+  ""
+ ],
+ "brain-discovery": [
+  "implemented",
+  ""
+ ],
+ "tailnet-access": [
+  "implemented",
+  ""
+ ],
+ "brain-mode-select": [
+  "implemented",
+  ""
+ ],
+ "self-heal": [
+  "implemented",
+  ""
+ ],
+ "meeting-faces": [
+  "not-possible",
+  "no screen face"
+ ],
+ "idle-face-greeting": [
+  "not-yet",
+  ""
+ ],
+ "ambient-vision-note": [
+  "not-yet",
+  ""
+ ],
+ "what-are-you-looking-at": [
+  "not-yet",
+  ""
+ ],
+ "look-fast-things": [
+  "not-yet",
+  ""
+ ],
+ "touch-reactions": [
+  "partial",
+  "antenna touch only, no touch surface"
+ ],
+ "face-touch-toggles": [
+  "not-possible",
+  "no screen"
+ ],
+ "praise-reaction": [
+  "not-yet",
+  ""
+ ],
+ "idle-faces": [
+  "not-possible",
+  "no screen face"
+ ],
+ "dance": [
+  "partial",
+  "stock dance moves, no nods inside a dance"
+ ],
+ "music-dance": [
+  "not-yet",
+  ""
+ ],
+ "music-identify": [
+  "not-yet",
+  ""
+ ],
+ "auto-dance-policy": [
+  "not-yet",
+  ""
+ ],
+ "timers": [
+  "partial",
+  "offline timers spoken only, no countdown display"
+ ],
+ "alarms": [
+  "not-yet",
+  ""
+ ],
+ "clock-faces": [
+  "not-possible",
+  "no screen"
+ ],
+ "games-engine": [
+  "not-possible",
+  "no screen or touch for games"
+ ],
+ "question-games": [
+  "not-possible",
+  "no screen for game screens"
+ ],
+ "voice-games": [
+  "not-yet",
+  ""
+ ],
+ "shortcuts-page": [
+  "not-possible",
+  "no screen"
+ ],
+ "swipe-pages-sheet": [
+  "not-possible",
+  "no screen or touch"
+ ],
+ "lock-passcode": [
+  "not-possible",
+  "no screen keypad"
+ ],
+ "lock-by-voice": [
+  "not-yet",
+  ""
+ ],
+ "passcode-pages": [
+  "not-possible",
+  "no passcode lock without a keypad"
+ ],
+ "privacy-mute": [
+  "not-yet",
+  ""
+ ],
+ "face-styles-and-looks": [
+  "not-possible",
+  "no screen face"
+ ],
+ "character-packs": [
+  "not-yet",
+  ""
+ ],
+ "face-fluid-motion": [
+  "not-possible",
+  "no screen face"
+ ],
+ "mouth-sync": [
+  "not-possible",
+  "no mouth"
+ ],
+ "captions": [
+  "not-possible",
+  "no screen"
+ ],
+ "status-icons": [
+  "not-possible",
+  "no screen"
+ ],
+ "screen-effects": [
+  "not-possible",
+  "no screen"
+ ],
+ "thinking-cue-fillers": [
+  "partial",
+  "head tilt only, no filler line"
+ ],
+ "listening-cues": [
+  "partial",
+  "listening pose and eyes ack only"
+ ],
+ "sounds-and-earcons": [
+  "partial",
+  "chimes only, no sound sets"
+ ],
+ "repeat-and-missed": [
+  "not-yet",
+  ""
+ ],
+ "language-coach-packs": [
+  "not-possible",
+  "no screen"
+ ],
+ "dashboard-remote-control": [
+  "not-yet",
+  ""
+ ],
+ "wake-word-maker": [
+  "not-yet",
+  ""
+ ],
+ "multi-unit": [
+  "not-possible",
+  "one robot per daemon"
+ ],
+ "avatar-channel": [
+  "not-yet",
+  ""
+ ],
+ "diagnostics-bundle": [
+  "not-yet",
+  ""
+ ],
+ "self-test": [
+  "not-yet",
+  ""
+ ],
+ "link-encryption": [
+  "not-yet",
+  ""
+ ],
+ "settings-dashboard": [
+  "implemented",
+  ""
+ ],
+ "installed-page": [
+  "implemented",
+  ""
+ ]
+}

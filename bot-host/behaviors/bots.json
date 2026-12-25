@@ -1,0 +1,10 @@
+{
+ "bots": [["reachy-mini", "Reachy"], ["stackchan", "StackChan"]],
+ "groups": {
+  "A": "Defined in commons, implemented by a bot",
+  "B": "Defined in commons, not wired into every bot",
+  "C": "Hardware or body specific (a seam, not a shared body)",
+  "D": "Not defined in commons yet",
+  "E": "StackChan-only behaviors"
+ }
+}

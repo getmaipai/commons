@@ -1,0 +1,686 @@
+{
+ "face-follow-gaze": [
+  "implemented",
+  ""
+ ],
+ "face-hold": [
+  "not-yet",
+  ""
+ ],
+ "idle-breathing": [
+  "partial",
+  "head micro-motion and sleepy face only, no antennas"
+ ],
+ "motion-curves": [
+  "not-yet",
+  ""
+ ],
+ "expression-primitives": [
+  "not-yet",
+  ""
+ ],
+ "cue-to-primitive": [
+  "implemented",
+  ""
+ ],
+ "expression-suppression": [
+  "not-yet",
+  ""
+ ],
+ "motion-arbitration": [
+  "not-yet",
+  ""
+ ],
+ "motion-governor": [
+  "implemented",
+  ""
+ ],
+ "hal-envelope-clamp": [
+  "implemented",
+  ""
+ ],
+ "attention-scorer": [
+  "not-yet",
+  ""
+ ],
+ "gaze-by-interest": [
+  "not-yet",
+  ""
+ ],
+ "gaze-object-feed": [
+  "implemented",
+  ""
+ ],
+ "doa-front-back": [
+  "not-possible",
+  "one microphone cannot give sound direction"
+ ],
+ "turn-to-speaker": [
+  "implemented",
+  ""
+ ],
+ "mutual-gaze-acknowledge": [
+  "implemented",
+  ""
+ ],
+ "shared-look-glance": [
+  "implemented",
+  ""
+ ],
+ "stare-wake": [
+  "implemented",
+  ""
+ ],
+ "smile-reflex": [
+  "partial",
+  "wired to the shared gate, but no expression model is pinned yet"
+ ],
+ "hand-wave-greet": [
+  "implemented",
+  ""
+ ],
+ "open-palm-hold": [
+  "implemented",
+  ""
+ ],
+ "overheard-then-addressed": [
+  "not-yet",
+  ""
+ ],
+ "room-survey": [
+  "implemented",
+  ""
+ ],
+ "head-pose-estimate": [
+  "implemented",
+  ""
+ ],
+ "tip-freefall-safety": [
+  "partial",
+  "tilt and pick-up reaction only, no freefall motor stop"
+ ],
+ "lift-carry-putdown": [
+  "implemented",
+  ""
+ ],
+ "carry-reaction": [
+  "implemented",
+  ""
+ ],
+ "first-sign-of-hand": [
+  "not-yet",
+  ""
+ ],
+ "handling-monitor": [
+  "partial",
+  "pick-up and orientation only"
+ ],
+ "knock-detect": [
+  "implemented",
+  ""
+ ],
+ "antenna-touch": [
+  "not-possible",
+  "no antennas"
+ ],
+ "motor-health-watchdog": [
+  "not-yet",
+  ""
+ ],
+ "battery-ladder": [
+  "implemented",
+  ""
+ ],
+ "battery-lines": [
+  "not-yet",
+  ""
+ ],
+ "power-panel": [
+  "implemented",
+  ""
+ ],
+ "thermal-load-shed": [
+  "not-yet",
+  ""
+ ],
+ "sleep-auto": [
+  "implemented",
+  ""
+ ],
+ "body-cues-from-home": [
+  "implemented",
+  ""
+ ],
+ "initiative-offer": [
+  "implemented",
+  ""
+ ],
+ "turn-wait-clock": [
+  "implemented",
+  ""
+ ],
+ "barge-in-cut": [
+  "implemented",
+  ""
+ ],
+ "stop-word": [
+  "implemented",
+  ""
+ ],
+ "wake-word": [
+  "implemented",
+  ""
+ ],
+ "follow-up-window": [
+  "implemented",
+  ""
+ ],
+ "duplex-voice": [
+  "implemented",
+  ""
+ ],
+ "reply-tags": [
+  "implemented",
+  ""
+ ],
+ "reply-variants": [
+  "implemented",
+  ""
+ ],
+ "voice-pitch-shift": [
+  "implemented",
+  ""
+ ],
+ "volume-by-voice": [
+  "implemented",
+  ""
+ ],
+ "noise-gate": [
+  "implemented",
+  ""
+ ],
+ "self-voice-guard": [
+  "implemented",
+  ""
+ ],
+ "media-words-gate": [
+  "implemented",
+  ""
+ ],
+ "music-detect": [
+  "implemented",
+  ""
+ ],
+ "voiceprint-speaker-id": [
+  "not-yet",
+  ""
+ ],
+ "offline-clips": [
+  "implemented",
+  ""
+ ],
+ "offline-clip-rules": [
+  "not-yet",
+  ""
+ ],
+ "fallback-lines": [
+  "implemented",
+  ""
+ ],
+ "recorded-lines-from-home": [
+  "implemented",
+  ""
+ ],
+ "local-keyword-commands": [
+  "not-yet",
+  ""
+ ],
+ "local-keyword-spotter": [
+  "implemented",
+  ""
+ ],
+ "local-speech-no-home": [
+  "implemented",
+  ""
+ ],
+ "own-llm-brain": [
+  "implemented",
+  ""
+ ],
+ "local-tools": [
+  "not-yet",
+  ""
+ ],
+ "child-present-hold": [
+  "not-yet",
+  ""
+ ],
+ "care-mood": [
+  "implemented",
+  ""
+ ],
+ "safety-alarm": [
+  "not-yet",
+  ""
+ ],
+ "announce-command": [
+  "implemented",
+  ""
+ ],
+ "eyes-looks": [
+  "implemented",
+  ""
+ ],
+ "live-capture-cue": [
+  "implemented",
+  ""
+ ],
+ "face-detect": [
+  "implemented",
+  ""
+ ],
+ "face-gallery": [
+  "implemented",
+  ""
+ ],
+ "hub-pairing": [
+  "implemented",
+  ""
+ ],
+ "offline-rung0-cues": [
+  "implemented",
+  ""
+ ],
+ "offline-status-line": [
+  "not-yet",
+  ""
+ ],
+ "link-watchdog": [
+  "partial",
+  "reconnect guards only, no gateway ping"
+ ],
+ "pulse": [
+  "implemented",
+  ""
+ ],
+ "health-document": [
+  "implemented",
+  ""
+ ],
+ "linux-health": [
+  "not-possible",
+  "firmware runs no Linux shell or services"
+ ],
+ "persistent-journal": [
+  "partial",
+  "crash notes and core dump, not a journal"
+ ],
+ "eyes-emotion-colors": [
+  "not-possible",
+  "face is a screen, not LED eyes"
+ ],
+ "eyes-natural-blink": [
+  "implemented",
+  ""
+ ],
+ "eyes-frozen-recovery": [
+  "not-possible",
+  "no LED eyes board"
+ ],
+ "light-ring": [
+  "implemented",
+  ""
+ ],
+ "wake-head-lift": [
+  "not-yet",
+  ""
+ ],
+ "mic-echo-clean-channel": [
+  "implemented",
+  ""
+ ],
+ "camera-color": [
+  "not-yet",
+  ""
+ ],
+ "telemetry-off": [
+  "implemented",
+  ""
+ ],
+ "stock-app-lockout": [
+  "not-possible",
+  "no vendor chat app"
+ ],
+ "port-lockdown": [
+  "not-possible",
+  "no SSH or open daemon ports"
+ ],
+ "egress-closed-mode": [
+  "not-possible",
+  "no nft firewall on the unit"
+ ],
+ "guest-network-lockdown": [
+  "not-possible",
+  "no nft firewall on the unit"
+ ],
+ "root-helper": [
+  "not-possible",
+  "firmware has no root user"
+ ],
+ "frozen-awake-revive": [
+  "not-yet",
+  ""
+ ],
+ "install-over-usb": [
+  "implemented",
+  ""
+ ],
+ "firmware-update": [
+  "implemented",
+  ""
+ ],
+ "dev-ota": [
+  "implemented",
+  ""
+ ],
+ "update-screen": [
+  "implemented",
+  ""
+ ],
+ "wifi-setup": [
+  "implemented",
+  ""
+ ],
+ "wifi-roam-and-saved": [
+  "implemented",
+  ""
+ ],
+ "local-first-firmware": [
+  "implemented",
+  ""
+ ],
+ "unit-logs-and-capture": [
+  "implemented",
+  ""
+ ],
+ "bench-measures": [
+  "implemented",
+  ""
+ ],
+ "virtual-unit-playground": [
+  "implemented",
+  ""
+ ],
+ "wake-bearing": [
+  "not-possible",
+  "one microphone cannot give direction"
+ ],
+ "sound-glance": [
+  "not-possible",
+  "one microphone cannot give direction"
+ ],
+ "voice-search-sweep": [
+  "not-yet",
+  ""
+ ],
+ "wake-chime": [
+  "not-yet",
+  ""
+ ],
+ "wake-first-speech": [
+  "not-yet",
+  ""
+ ],
+ "boot-asleep": [
+  "not-yet",
+  ""
+ ],
+ "sleep-on-home-request": [
+  "not-yet",
+  ""
+ ],
+ "listening-pose": [
+  "partial",
+  "face cue only, no head pose"
+ ],
+ "idle-tiredness": [
+  "implemented",
+  ""
+ ],
+ "idle-lookabout": [
+  "implemented",
+  ""
+ ],
+ "spoken-head-commands": [
+  "implemented",
+  ""
+ ],
+ "look-around-on-wake": [
+  "implemented",
+  ""
+ ],
+ "ready-to-talk": [
+  "not-yet",
+  ""
+ ],
+ "low-battery-slowdown": [
+  "not-yet",
+  ""
+ ],
+ "motors-off-when-held": [
+  "not-yet",
+  ""
+ ],
+ "speaker-owner": [
+  "not-yet",
+  ""
+ ],
+ "turn-trace": [
+  "not-yet",
+  ""
+ ],
+ "camera-to-home": [
+  "implemented",
+  ""
+ ],
+ "brain-discovery": [
+  "implemented",
+  ""
+ ],
+ "tailnet-access": [
+  "implemented",
+  ""
+ ],
+ "brain-mode-select": [
+  "implemented",
+  ""
+ ],
+ "self-heal": [
+  "implemented",
+  ""
+ ],
+ "meeting-faces": [
+  "implemented",
+  ""
+ ],
+ "idle-face-greeting": [
+  "implemented",
+  ""
+ ],
+ "ambient-vision-note": [
+  "implemented",
+  ""
+ ],
+ "what-are-you-looking-at": [
+  "implemented",
+  ""
+ ],
+ "look-fast-things": [
+  "implemented",
+  ""
+ ],
+ "touch-reactions": [
+  "implemented",
+  ""
+ ],
+ "face-touch-toggles": [
+  "implemented",
+  ""
+ ],
+ "praise-reaction": [
+  "implemented",
+  ""
+ ],
+ "idle-faces": [
+  "implemented",
+  ""
+ ],
+ "dance": [
+  "implemented",
+  ""
+ ],
+ "music-dance": [
+  "implemented",
+  ""
+ ],
+ "music-identify": [
+  "implemented",
+  ""
+ ],
+ "auto-dance-policy": [
+  "implemented",
+  ""
+ ],
+ "timers": [
+  "implemented",
+  ""
+ ],
+ "alarms": [
+  "implemented",
+  ""
+ ],
+ "clock-faces": [
+  "implemented",
+  ""
+ ],
+ "games-engine": [
+  "implemented",
+  ""
+ ],
+ "question-games": [
+  "implemented",
+  ""
+ ],
+ "voice-games": [
+  "implemented",
+  ""
+ ],
+ "shortcuts-page": [
+  "implemented",
+  ""
+ ],
+ "swipe-pages-sheet": [
+  "implemented",
+  ""
+ ],
+ "lock-passcode": [
+  "implemented",
+  ""
+ ],
+ "lock-by-voice": [
+  "implemented",
+  ""
+ ],
+ "passcode-pages": [
+  "implemented",
+  ""
+ ],
+ "privacy-mute": [
+  "implemented",
+  ""
+ ],
+ "face-styles-and-looks": [
+  "implemented",
+  ""
+ ],
+ "character-packs": [
+  "implemented",
+  ""
+ ],
+ "face-fluid-motion": [
+  "implemented",
+  ""
+ ],
+ "mouth-sync": [
+  "implemented",
+  ""
+ ],
+ "captions": [
+  "implemented",
+  ""
+ ],
+ "status-icons": [
+  "implemented",
+  ""
+ ],
+ "screen-effects": [
+  "implemented",
+  ""
+ ],
+ "thinking-cue-fillers": [
+  "implemented",
+  ""
+ ],
+ "listening-cues": [
+  "implemented",
+  ""
+ ],
+ "sounds-and-earcons": [
+  "implemented",
+  ""
+ ],
+ "repeat-and-missed": [
+  "implemented",
+  ""
+ ],
+ "language-coach-packs": [
+  "implemented",
+  ""
+ ],
+ "dashboard-remote-control": [
+  "implemented",
+  ""
+ ],
+ "wake-word-maker": [
+  "implemented",
+  ""
+ ],
+ "multi-unit": [
+  "implemented",
+  ""
+ ],
+ "avatar-channel": [
+  "implemented",
+  ""
+ ],
+ "diagnostics-bundle": [
+  "implemented",
+  ""
+ ],
+ "self-test": [
+  "implemented",
+  ""
+ ],
+ "link-encryption": [
+  "implemented",
+  ""
+ ],
+ "settings-dashboard": [
+  "implemented",
+  ""
+ ],
+ "installed-page": [
+  "implemented",
+  ""
+ ]
+}
