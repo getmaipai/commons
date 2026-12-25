@@ -40,6 +40,17 @@ export const RobotState = z
         "Whether the robot's clock was last corrected against the hub's. Omission means the producer does not yet report this field.",
       )
       .optional(),
+    /**The capability names this robot declares (the commons bot-host capability list, for example camera, motion, face_display). Home merges them into the robot's device record and renders the body block of its companion prompt from them (vocab/bot-capabilities.json). Omission means the robot has not reported its capabilities, which Home reads as unknown, never as none.*/
+    capabilities: z
+      .array(z.string())
+      .refine(
+        (arr) => arr.every((item, i) => arr.indexOf(item) == i),
+        "All items must be unique!",
+      )
+      .describe(
+        "The capability names this robot declares (the commons bot-host capability list, for example camera, motion, face_display). Home merges them into the robot's device record and renders the body block of its companion prompt from them (vocab/bot-capabilities.json). Omission means the robot has not reported its capabilities, which Home reads as unknown, never as none.",
+      )
+      .optional(),
     /**The one power record of every bot: what its own body measured. A producer that sends it derives on_battery (battery or low: true; plugged: false; unknown: null) and battery_level from it.*/
     power: z
       .object({

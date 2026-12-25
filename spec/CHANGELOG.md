@@ -1,3 +1,7 @@
+## [spec-v0.1.612] - 2026-12-25
+
+- New `vocab/bot-capabilities.json` and `body/ts/clauses.ts`: the body block of a bot's companion prompt, one `has` and one `lacks` sentence per capability (camera, motion, face_display, touch, speaker_id, power), with `bodyClauses(declared)` rendering them. A robot that never reported its capabilities gets no clause. `RobotState` gains an optional `capabilities` array (additive): the capability names the robot declares, which Home merges into its device record.
+
 ## [spec-v0.1.611] - 2026-12-25
 
 - `vocab/robot-network.json` gains the three quick-connect routes a gateway-mode robot needs to pair with its one-time Add a robot code: `POST /api/auth/quick-connect/code` and `GET /api/auth/quick-connect/poll` (pairingGroup `pairing`), `POST /api/auth/devices/redeem` (`enrollment`). `robotSessionMayReach` never admits them, so a robot session cannot use them.

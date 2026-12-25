@@ -211,6 +211,10 @@ class RobotState(BaseModel):
         None,
         description="Whether the robot's clock was last corrected against the hub's. Omission means the producer does not yet report this field.",
     )
+    capabilities: list[str] | None = Field(
+        None,
+        description="The capability names this robot declares (the commons bot-host capability list, for example camera, motion, face_display). Home merges them into the robot's device record and renders the body block of its companion prompt from them (vocab/bot-capabilities.json). Omission means the robot has not reported its capabilities, which Home reads as unknown, never as none.",
+    )
     power: Power | None = None
     health: Health | None = None
     mood: Mood | None = None
