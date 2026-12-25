@@ -37,3 +37,10 @@ def test_builders_produce_what_the_client_reads():
     assert wire.state("thinking") == {"type": "state", "value": "thinking"}
     assert wire.transcript("user", "hi") == {"type": "transcript", "role": "user", "text": "hi", "final": True}
     assert wire.command("sleep") == {"type": "command", "name": "sleep"}
+
+
+def test_every_wire_message_type_is_registered_in_wire_types():
+    from maipai_bot_host import wire_types
+
+    assert set(wire.ROBOT_TO_HOME) <= wire_types.BOT_TO_HOME
+    assert set(wire.HOME_TO_ROBOT) <= wire_types.HOME_TO_BOT
