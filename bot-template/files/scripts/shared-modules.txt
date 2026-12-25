@@ -89,6 +89,7 @@ indicator/looks.py
 indicator/settings.py
 initiative/alarm.py
 initiative/offer.py
+lan_advert.py
 link/address_walk.py
 link/announce.py
 link/announce_speech.py
