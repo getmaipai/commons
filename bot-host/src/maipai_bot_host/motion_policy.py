@@ -18,6 +18,7 @@ from dataclasses import dataclass
 class Facts:
     fallen_reason: str = ""  # why the unit must not move at all ("fallen", "on its side"), else ""
     held: bool = False  # the unit's movement limiter says no move is allowed (held or carried)
+    held_reason: str = ""  # the limiter's own words; a reason alone also counts as held
     listening: bool = False
     moving: bool = False  # a head move is already running
     in_turn: bool = False  # a turn is on, so moves answer a person
@@ -45,8 +46,8 @@ def decide(
         if facts.listening:
             return False, "not while listening (the settle waits for the turn to end)"
         return True, "return to center or hold"
-    if facts.held:
-        return False, "movement limited"
+    if facts.held or facts.held_reason:
+        return False, f"movement limited ({facts.held_reason})" if facts.held_reason else "movement limited"
     if facts.listening:
         return False, "not while listening"
     if check_moving and facts.moving:

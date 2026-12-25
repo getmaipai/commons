@@ -36,7 +36,10 @@ def test_a_response_skips_the_moving_check_and_the_ambient_checks():
 
 
 def test_ambient_checks_in_order():
-    assert decide(Facts(must_be_still_reason="night", busy_reason="speaking", resting=True), "x", now=0.0, recent=[])[1] == "must be still (night)"
+    assert (
+        decide(Facts(must_be_still_reason="night", busy_reason="speaking", resting=True), "x", now=0.0, recent=[])[1]
+        == "must be still (night)"
+    )
     assert decide(Facts(busy_reason="speaking", resting=True), "x", now=0.0, recent=[])[1] == "not while speaking"
     assert decide(Facts(resting=True), "x", now=0.0, recent=[])[1] == "resting"
 
@@ -63,3 +66,10 @@ def test_reachys_mapping_only_held_refuses():
 def test_reachys_blocked_is_held_or_feeling(held, feeling):
     blocked = held or feeling
     assert decide(Facts(held=blocked), "reachy:goto", now=0.0, recent=[])[0] is (not (held or feeling))
+
+
+def test_the_limiters_own_words_ride_along_and_count_as_held():
+    assert decide(Facts(held_reason="held or carried"), "x", now=0.0, recent=[]) == (
+        False,
+        "movement limited (held or carried)",
+    )
