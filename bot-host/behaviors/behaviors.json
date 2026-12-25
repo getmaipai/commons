@@ -1345,7 +1345,7 @@
  },
  {
   "id": "link-encryption",
-  "title": "Robot link uses TLS-PSK key exchange",
+  "title": "Robot link is encrypted (TLS, or TLS-PSK on a microcontroller)",
   "group": "E",
   "module": "-",
   "capability": "proposed:link_encryption",

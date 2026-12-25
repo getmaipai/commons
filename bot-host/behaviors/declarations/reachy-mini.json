@@ -72,8 +72,8 @@
   ""
  ],
  "smile-reflex": [
-  "partial",
-  "wired to the shared gate, but no expression model is pinned yet"
+  "implemented",
+  ""
  ],
  "hand-wave-greet": [
   "implemented",
@@ -116,8 +116,8 @@
   ""
  ],
  "knock-detect": [
-  "partial",
-  "knock-to-sleep failed on this IMU, not relied on"
+  "not-yet",
+  "a detector was built and removed: the robot's own head moves jolt the IMU and read as knocks (docs/dev/agent/design-lessons.md, lesson 5)"
  ],
  "antenna-touch": [
   "implemented",
@@ -256,8 +256,8 @@
   "Home gates it in Home mode; required for own-AI (host/)"
  ],
  "care-mood": [
-  "partial",
-  "mood in the check-in (agent/care_mood_unit.py); eyes half follows"
+  "implemented",
+  ""
  ],
  "safety-alarm": [
   "not-yet",
@@ -544,7 +544,7 @@
   ""
  ],
  "music-identify": [
-  "not-yet",
+  "implemented",
   ""
  ],
  "auto-dance-policy": [
@@ -588,8 +588,8 @@
   "no screen keypad"
  ],
  "lock-by-voice": [
-  "not-yet",
-  ""
+  "not-possible",
+  "no screen or keypad to unlock with; the passcode lock (lock-passcode) is not possible on this body either"
  ],
  "passcode-pages": [
   "not-possible",
@@ -672,8 +672,8 @@
   ""
  ],
  "link-encryption": [
-  "not-yet",
-  ""
+  "partial",
+  "TLS with the household certificate when Home is reached over https (agent/home_pair.py); plain http otherwise"
  ],
  "settings-dashboard": [
   "implemented",

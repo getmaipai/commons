@@ -1,3 +1,12 @@
+## 0.90.1
+
+- Behavior declarations after a row-by-row read of both bots at their main. Reachy: `smile-reflex` (the expression model is pinned in
+  `agent/install.sh`), `care-mood` (pat counted, resting eyes show it) and `music-identify` (clip sent to Home on request) implemented;
+  `lock-by-voice` not possible (no keypad to unlock with); `knock-detect` back to not-yet (the detector was removed); `link-encryption`
+  partial (TLS when Home is on https). StackChan: `expression-primitives`, `child-present-hold`, `voice-search-sweep`, `wake-chime`,
+  `wake-first-speech`, `ready-to-talk`, `wake-head-lift` and `listening-pose` implemented; `frozen-awake-revive` does not apply.
+  `link-encryption` is retitled to name the behavior, not one bot's key exchange.
+
 ## 0.90.0
 
 - Capability `hub_pairing`: ONE definition of the hub pairing protocol, with no transport. `link/pairing_flow.py` holds the routes, the

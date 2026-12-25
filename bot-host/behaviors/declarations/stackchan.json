@@ -9,14 +9,14 @@
  ],
  "idle-breathing": [
   "partial",
-  "head micro-motion and sleepy face only, no antennas"
+  "head micro-motion and sleepy face only: the unit has no antennas, and the head holds still when idle by owner rule"
  ],
  "motion-curves": [
   "not-yet",
   ""
  ],
  "expression-primitives": [
-  "not-yet",
+  "implemented",
   ""
  ],
  "cue-to-primitive": [
@@ -252,7 +252,7 @@
   ""
  ],
  "child-present-hold": [
-  "not-yet",
+  "implemented",
   ""
  ],
  "care-mood": [
@@ -332,7 +332,7 @@
   ""
  ],
  "wake-head-lift": [
-  "not-yet",
+  "implemented",
   ""
  ],
  "mic-echo-clean-channel": [
@@ -368,8 +368,8 @@
   "firmware has no root user"
  ],
  "frozen-awake-revive": [
-  "not-yet",
-  ""
+  "not-possible",
+  "does not apply: the unit has no separate move loop to restart; a stuck firmware task reboots the unit (patch SF291), counted under self-heal"
  ],
  "install-over-usb": [
   "implemented",
@@ -420,15 +420,15 @@
   "one microphone cannot give direction"
  ],
  "voice-search-sweep": [
-  "not-yet",
+  "implemented",
   ""
  ],
  "wake-chime": [
-  "not-yet",
+  "implemented",
   ""
  ],
  "wake-first-speech": [
-  "not-yet",
+  "implemented",
   ""
  ],
  "boot-asleep": [
@@ -440,8 +440,8 @@
   ""
  ],
  "listening-pose": [
-  "partial",
-  "face cue only, no head pose"
+  "implemented",
+  ""
  ],
  "idle-tiredness": [
   "implemented",
@@ -460,7 +460,7 @@
   ""
  ],
  "ready-to-talk": [
-  "not-yet",
+  "implemented",
   ""
  ],
  "low-battery-slowdown": [
