@@ -43,6 +43,7 @@ class Actuator:
     max_accel: float | None = None
     group: str | None = None
     max_lead: float | None = None  # how far the commanded position may run ahead of the measured one; None: not watched
+    lead_lag: float = 0.0  # seconds a healthy motor trails its command: while moving, max_lead grows by speed times this, so tracking lag is not a hand
 
 
 @dataclass(frozen=True)
@@ -69,8 +70,14 @@ def _positive(what: str, value: float) -> float:
     return float(value)
 
 
+def _non_negative(what: str, value: float) -> float:
+    if not math.isfinite(value) or value < 0.0:
+        raise ValueError(f"{what} needs a finite number of zero or more, got {value!r}; set a real time in seconds.")
+    return float(value)
+
+
 class _State:
-    __slots__ = ("position", "velocity", "stamp", "peak", "dt", "asked")
+    __slots__ = ("position", "velocity", "stamp", "peak", "dt", "asked", "trail", "trail_at")
 
     def __init__(self, position: float):
         self.position = position
@@ -78,6 +85,8 @@ class _State:
         self.stamp: float | None = None
         self.peak = 0.0
         self.dt = 0.0
+        self.trail = 0.0  # the recent speed a following motor is still catching up with: it decays over lead_lag after the command slows
+        self.trail_at: float | None = None
         self.asked = position  # the target of the last step, to see how fast the caller's own target moves
 
 
@@ -94,6 +103,7 @@ class MotionGovernor:
                 self._default.max_accel if a.max_accel is None else _positive(f"Actuator '{a.name}' max_accel", a.max_accel),
                 a.group,
                 None if a.max_lead is None else _positive(f"Actuator '{a.name}' max_lead", a.max_lead),
+                _non_negative(f"Actuator '{a.name}' lead_lag", a.lead_lag),
             )
         self._coupled = tuple(coupled)
         for c in self._coupled:
@@ -218,9 +228,15 @@ class MotionGovernor:
 
         now = self._clock()
         for name in targets:
-            lead = self._limits(name).max_lead
+            limits = self._limits(name)
+            lead = limits.max_lead
             seen = measured.get(name)
             state = self._state[name]
+            if lead is not None and limits.lead_lag > 0.0:
+                elapsed = 0.0 if state.trail_at is None else max(0.0, now - state.trail_at)
+                state.trail = max(abs(state.velocity), state.trail * math.exp(-elapsed / limits.lead_lag))
+                state.trail_at = now
+                lead += state.trail * limits.lead_lag             # a motor that follows its command is behind it by about speed times lag
             if lead is not None and seen is not None and math.isfinite(seen) and abs(seen - state.position) > lead:
                 # A hand holds or pushes it: the command must not run on, or the motor would whip to it the moment the hand lets go.
                 self._rebased[name] = max(self._rebased.get(name, 0.0), abs(seen - state.position))

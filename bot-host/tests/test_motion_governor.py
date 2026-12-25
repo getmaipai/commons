@@ -344,3 +344,49 @@ def test_a_clock_that_jumps_forward_cannot_make_a_move_shorter():
 def test_a_limit_without_a_real_number_is_refused():
     with pytest.raises(ValueError):
         MotionGovernor((Actuator("a", max_lead=0.0),), default_speed=1.0, default_accel=1.0)
+
+
+def follow(gov, clock, lag_s, seconds, target=165.0, hold_after=None):
+    """A motor that trails its command by a first-order lag, as a real one does. Returns (time to arrive, measured, rebased gaps)."""
+    measured, arrived, rebased = 0.0, None, {}
+    gov.step({"a": target}, {"a": 0.0})
+    for i in range(int(seconds / 0.02)):
+        command = gov.step({"a": target}, {"a": measured})["a"]
+        rebased.update(gov.take_rebased())
+        if hold_after is None or i * 0.02 < hold_after:
+            measured += (command - measured) * 0.02 / lag_s
+        clock.now += 0.02
+        if arrived is None and abs(target - measured) < 2.0:
+            arrived = i * 0.02
+    return arrived, measured, rebased
+
+
+def test_a_motor_that_trails_its_command_is_not_taken_for_a_hand():
+    """The sleep move took 32 s instead of 3: tracking lag at 60 deg/s beat a 4 degree lead, so the command was reset to the motor every tick."""
+    clock = Clock()
+    gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=0.4),), default_speed=60.0, default_accel=240.0, clock=clock)
+    arrived, _, rebased = follow(gov, clock, lag_s=0.25, seconds=8.0)
+    assert not rebased
+    assert arrived is not None and arrived < 5.0          # 165 degrees at 60 deg/s is 2.75 s, plus the motor's lag
+
+
+def test_without_lead_lag_the_same_motor_is_reset_over_and_over():
+    clock = Clock()
+    gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0),), default_speed=60.0, default_accel=240.0, clock=clock)
+    arrived, _, rebased = follow(gov, clock, lag_s=0.25, seconds=8.0)
+    assert rebased                                            # the old behaviour, kept when lead_lag is 0
+
+
+def test_a_held_moving_actuator_still_cannot_run_ahead_by_more_than_the_lead_and_its_lag():
+    clock = Clock()
+    gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=0.4),), default_speed=60.0, default_accel=240.0, clock=clock)
+    _, measured, rebased = follow(gov, clock, lag_s=0.25, seconds=6.0, hold_after=1.0)
+    assert rebased and max(rebased.values()) <= 4.0 + 60.0 * 0.4 + 3.0
+    command = gov.step({"a": 165.0}, {"a": measured})["a"]
+    assert abs(command - measured) <= 4.0 + 60.0 * 0.4 + 1.0
+
+
+@pytest.mark.parametrize("bad", [-0.1, math.nan, math.inf])
+def test_an_invalid_lead_lag_is_refused(bad):
+    with pytest.raises(ValueError, match="lead_lag"):
+        MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=bad),), default_speed=60.0, default_accel=240.0)

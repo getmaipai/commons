@@ -1,3 +1,7 @@
+## 0.108.0
+
+- `Actuator.lead_lag` (seconds, default 0): while the command moves, `max_lead` grows by the recent speed times this, so a motor that merely trails its command is not taken for a hand. Without it a 60 deg/s antenna move beat a 4 degree lead every tick, the command was reset to the motor each time, and a 165 degree sleep move took 26 s instead of 3. A joint that stops (hand) still holds the command back to `max_lead`.
+
 ## 0.107.1
 
 - `speech/volume_command.py`: `FILLER_WORDS` and `level_in` are public names, so a bot can reuse the spoken filler list and the number-word reader. `_FILLER_WORDS` and `_level_in` stay as aliases for one release.
