@@ -169,7 +169,6 @@ presence/notify_gesture.py
 presence/observations.py
 presence/overheard.py
 presence/overheard_wire.py
-presence/placement.py
 presence/power.py
 presence/rest_notice.py
 presence/room_survey.py

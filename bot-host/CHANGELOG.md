@@ -1,3 +1,7 @@
+## 0.112.0
+
+- Removed `presence.placement` and the `placement` capability (added in 0.111.0, never used on a robot). A bot does not guess floor or table from face heights: what it says about its surroundings comes from what it perceives (the scene pictures), or it is not said. Hubs ignore the `placement` query on a scene picture.
+
 ## 0.111.0
 
 - `presence.placement`: where a bot stands, as a guess with a confidence (`low`, `raised` or `unknown`), from how far above the camera faces appear. `PlacementEstimator` collects face elevations for one placement and forgets them on `lifted()`; `Placement.as_query()` puts a known record on a call that already goes to the hub and adds nothing when unknown. Capability `placement`. Tests: floor and table angles, the overlap is unknown, too few looks is unknown, a lift forgets.
