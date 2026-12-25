@@ -205,6 +205,8 @@ speech/capture.py
 speech/clip_render.py
 speech/delivery_mode.py
 speech/duplex.py
+speech/duplex_server.py
+speech/duplex_wire.py
 speech/engines.py
 speech/fallback_lines.py
 speech/follow_up.py

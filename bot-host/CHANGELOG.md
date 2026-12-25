@@ -1,3 +1,8 @@
+## 0.78.0
+
+- `speech/duplex_wire.py`: the two-way voice wire defined once (`WIRE_VERSION` 1): path, audio format, the bot-to-server and server-to-bot message tables, `parse_robot_message` (drops oversize, unreadable, unknown and incomplete frames) and the message builders. `duplex.DuplexClient` takes its path and audio constants from it; nothing changes for bots.
+- `speech/duplex_server.py`: a local server that speaks the same wire as Home's `/api/voice/duplex`, for a bot whose brain is its own AI (no Home). Seams: a per-connection transcriber factory (`UtteranceTranscriber` over `transcribe(audio) -> text`, or any `push(block) -> events`), `reply(text, history, context)` as text chunks, `speak(text)` as PCM frames; optional `take_turns`, `robot_command`, `unheard_line`, sleep names. Turn-taking, barge-in, stop words and fillers, merge of a cut remark, `handled`, take-turns mode and sleep follow Home. Left to Home: people evidence, memory, companions, gates, overheard turns, tracing. Network-facing and guarded: loopback by default, a random secret per start (`server.cookie`; no-secret only with `insecure_no_cookie=True` on loopback), no browser `Origin` and no foreign `Host`, one 64 KiB frame, two sessions, idle and stale connections closed, plain sync seams run in worker threads, logs carry error types only. Optional: imported only when own-AI is on. The contract test runs the real `DuplexClient` against it.
+
 ## 0.77.1
 
 - `behavior_guard`: an import inside a bot's hardware layer (`bodies/`, `hal/`) now counts as implementing the capability. 0.77.0 wrongly reported StackChan's six capabilities as declared but unimplemented.

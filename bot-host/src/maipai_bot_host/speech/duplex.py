@@ -25,9 +25,8 @@ from typing import Any
 
 import numpy as np
 
-DUPLEX_PATH = "/api/voice/duplex"
-RATE = 16000
-BLOCK_MS = 20
+from .duplex_wire import BLOCK_MS, DUPLEX_PATH, RATE  # the wire's one definition; re-exported here for existing callers
+
 BLOCK_SAMPLES = RATE * BLOCK_MS // 1000
 REPORT_S = 0.1
 HELD_BLOCKS = 250  # microphone blocks kept while Home connects (5 s), so the first words are not lost

@@ -1,0 +1,21 @@
+{
+  "about": "One turn as Home's duplexSession sends it (state, audio, user transcript, paced PCM, listening), reconstructed from backend/src/lib/duplexSession.ts at origin/main on 2026-12-24; not a live capture.",
+  "script": [
+    {"type": "state", "value": "listening"},
+    {"type": "transcript", "role": "user", "text": "what time is it", "final": true},
+    {"type": "audio", "generation": 1},
+    {"type": "state", "value": "thinking"},
+    {"pcm_blocks": 3},
+    {"type": "state", "value": "speaking"},
+    {"pcm_blocks": 3},
+    {"type": "command", "name": "glance_sound", "kind": "dog", "yaw_deg": 20},
+    {"type": "future_message_type", "x": 1},
+    {"type": "flush", "generation": 1, "fade_ms": 120},
+    {"type": "state", "value": "listening"}
+  ],
+  "expect": [
+    ["state", "listening"], ["user", "what time is it"], ["start", 1], ["state", "thinking"], ["audio", 640], ["audio", 640], ["audio", 640],
+    ["state", "speaking"], ["audio", 640], ["audio", 640], ["audio", 640], ["command", "glance_sound"], ["other", "future_message_type"],
+    ["flush", 120], ["state", "listening"]
+  ]
+}
