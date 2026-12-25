@@ -46,3 +46,12 @@ def test_noise_at_snr_has_the_requested_level():
     mixed = d.mix_noise(sig, noise, snr_db=10.0)
     resid = mixed - sig
     assert abs(10 * np.log10((sig**2).mean() / (resid**2).mean()) - 10) < 0.5
+
+
+def test_noise_chunk_returns_none_without_a_pool_and_a_slice_with_one():
+    from maipai_bot_host.tools import name_head_run as r
+
+    rng = np.random.default_rng(0)
+    assert r.noise_chunk([], rng) is None
+    pool = [np.arange(200000, dtype=np.int16)]
+    assert len(r.noise_chunk(pool, rng, 2.0)) == 32000

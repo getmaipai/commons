@@ -1,4 +1,4 @@
-"""Run the name head recipe end to end: ``python -m maipai_bot_host.tools.name_head_run --name Reachy ...``.
+"""Run the name head recipe end to end: ``python -m maipai_bot_host.tools.name_head_run --name Robot ...``.
 
 Local text to speech only (a sherpa-onnx Kokoro package folder); no outside service is called. Real negative audio
 comes from folders
@@ -80,19 +80,35 @@ def trimmed_len(x: np.ndarray) -> int:
     return int(loud[-1]) + 1 if len(loud) else len(x)
 
 
-def positive_clip(spk: Speaker, text: str, prefix: str, sid: int, speed: float, rng: np.random.Generator) -> tuple[np.ndarray, int]:
+def noise_chunk(pool: list[np.ndarray], rng: np.random.Generator, seconds: float = 8.0) -> np.ndarray | None:
+    """A random stretch of a random noise file (None without a pool, so augment makes colored noise)."""
+    if not pool:
+        return None
+    x = pool[int(rng.integers(len(pool)))]
+    n = int(seconds * t.RATE)
+    if len(x) <= n:
+        return x.astype(np.float32)
+    start = int(rng.integers(len(x) - n))
+    return x[start : start + n].astype(np.float32)
+
+
+def positive_clip(
+    spk: Speaker, text: str, prefix: str, sid: int, speed: float, rng: np.random.Generator, pool: list[np.ndarray] | None = None
+) -> tuple[np.ndarray, int]:
     full = spk.say(text, sid, speed)
     end = min(trimmed_len(spk.say(prefix, sid, speed)), len(full))
     lead = int(rng.uniform(0.3, 1.0) * t.RATE)
     pcm = np.concatenate([np.zeros(lead, np.float32), full, np.zeros(int(1.5 * t.RATE), np.float32)])
     pcm = (pcm * 12000 / (np.abs(pcm).max() + 1e-9)).astype(np.int16)
-    return data.augment(pcm, rng), data.name_end_frame(end_sample=end, lead_samples=lead)
+    return data.augment(pcm, rng, noise_chunk(pool or [], rng)), data.name_end_frame(end_sample=end, lead_samples=lead)
 
 
-def negative_clip(spk: Speaker, text: str, sid: int, speed: float, rng: np.random.Generator) -> np.ndarray:
+def negative_clip(
+    spk: Speaker, text: str, sid: int, speed: float, rng: np.random.Generator, pool: list[np.ndarray] | None = None
+) -> np.ndarray:
     full = spk.say(text, sid, speed)
     pcm = np.concatenate([np.zeros(int(0.4 * t.RATE), np.float32), full, np.zeros(int(0.8 * t.RATE), np.float32)])
-    return data.augment((pcm * 12000 / (np.abs(pcm).max() + 1e-9)).astype(np.int16), rng)
+    return data.augment((pcm * 12000 / (np.abs(pcm).max() + 1e-9)).astype(np.int16), rng, noise_chunk(pool or [], rng))
 
 
 def labeled(embs: np.ndarray, n_emb: int, end_frame: int) -> tuple[np.ndarray, np.ndarray]:
@@ -122,6 +138,12 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     pos_train, pos_held = data.split(data.positive_sentences(args.name), held_out=0.25, seed=args.seed)
     neg_train, neg_held = data.split(data.negative_sentences(args.name), held_out=0.25, seed=args.seed)
     speeds = [float(s) for s in args.speeds.split(",")]
+    noise_train: list[np.ndarray] = []
+    noise_held: list[np.ndarray] = []
+    if args.noise_dir:
+        n_train, n_held = real_files(Path(args.noise_dir))
+        noise_train = [read_audio(p) for p in n_train[: args.max_noise]]
+        noise_held = [read_audio(p) for p in n_held[: args.max_noise]]
     xs: list[np.ndarray] = []
     ys: list[np.ndarray] = []
 
@@ -135,11 +157,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     for text, prefix in pos_train[: args.max_sentences]:
         for sid in train_voices:
             for speed in speeds:
-                pcm, end = positive_clip(spk, text, prefix, sid, speed, rng)
+                pcm, end = positive_clip(spk, text, prefix, sid, speed, rng, noise_train)
                 add(emb.embed(pcm), end)
     for text in neg_train[: args.max_sentences * 2]:
         for sid in train_voices:
-            add(emb.embed(negative_clip(spk, text, sid, float(rng.choice(speeds)), rng)), None)
+            add(emb.embed(negative_clip(spk, text, sid, float(rng.choice(speeds)), rng, noise_train)), None)
     sources: list[dict[str, Any]] = [
         {
             "what": "Kokoro v0.19 text to speech, run locally (synthetic positives and negatives)",
@@ -148,7 +170,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         },
         {
             "what": "openWakeWord melspectrogram.onnx and embedding_model.onnx feature models (pinned in agent/install.sh)",
-            "license": "none stated; written confirmation pending (docs/design/reachy-experience/wake-word-license.md)",
+            "license": "none stated by the publisher; get written confirmation before shipping",
             "sha256": sha256(Path(args.models) / "embedding_model.onnx"),
         },
         {"what": "synthetic room impulse and colored noise, generated in name_head_data.augment", "license": "generated, ours"},
@@ -158,9 +180,26 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         label, _, folder = spec.partition("=")
         train_files, held_files = real_files(Path(folder))
         for p in train_files[: args.max_real]:
-            xs.append(t.windows(emb.embed(read_audio(p)), n_emb))
+            pcm = read_audio(p)
+            if noise_train and rng.random() < 0.5:
+                pcm = (
+                    data.mix_noise(
+                        pcm.astype(np.float32), noise_chunk(noise_train, rng, len(pcm) / t.RATE), snr_db=float(rng.uniform(5, 20))
+                    )
+                    .clip(-32768, 32767)
+                    .astype(np.int16)
+                )
+            xs.append(t.windows(emb.embed(pcm), n_emb))
             ys.append(np.zeros(len(xs[-1]), np.float32))
-        held_audio[label] = [read_audio(p) for p in held_files]
+        held = [read_audio(p) for p in held_files[: args.max_held]]
+        held_audio[label] = held
+        if noise_held:
+            held_audio[f"{label}+noise"] = [
+                data.mix_noise(
+                    a.astype(np.float32), noise_chunk(noise_held, rng, len(a) / t.RATE), snr_db=float(rng.uniform(5, 15))
+                ).astype(np.int16)
+                for a in held
+            ]
         lic = args.license_of.get(label, "") if hasattr(args, "license_of") else ""
         sources.append(
             {
@@ -177,7 +216,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     mention = {"asks": [], "mentions": []}
     for text, prefix in pos_held[: args.max_sentences]:
         for sid in held_voices:
-            pcm, end = positive_clip(spk, text, prefix, sid, 1.0, rng)
+            pcm, end = positive_clip(spk, text, prefix, sid, 1.0, rng, noise_held)
             w = t.windows(emb.embed(pcm), n_emb)
             s = head.score(w)
             end_w = max(0, end - (n_emb - 1))
@@ -187,8 +226,16 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 if text.startswith(("I told you", "did you see", "my kids", "yesterday", "everyone", "we got", "do you know", "I think"))
                 else "asks"
             ].append((s, end_w))
-    synth_neg = [negative_clip(spk, text, sid, 1.0, rng) for text in neg_held[: args.max_sentences * 2] for sid in held_voices]
+    synth_neg = [negative_clip(spk, text, sid, 1.0, rng, noise_held) for text in neg_held[: args.max_sentences * 2] for sid in held_voices]
     held_audio["synthetic_speech"] = synth_neg
+    if noise_held:
+        held_audio["noise_alone"] = [x for x in noise_held]
+        sources.append(
+            {
+                "what": f"noise folder {args.noise_dir} ({len(noise_train)} train, {len(noise_held)} held out)",
+                "license": args.noise_license or "UNSET: pass --noise-license",
+            }
+        )
     metrics: dict[str, Any] = {"far_per_hour": {}, "false_reject": {}, "hours": {}}
     for label, audios in held_audio.items():
         scores = np.concatenate(
@@ -235,6 +282,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--hidden", type=int, default=32)
     p.add_argument("--epochs", type=int, default=40)
     p.add_argument("--pos-weight", type=float, default=3.0)
+    p.add_argument(
+        "--noise-dir", default="", help="folder of noise files: mixed into training clips, and held-out files make the noise test sets"
+    )
+    p.add_argument("--noise-license", default="")
+    p.add_argument("--max-noise", type=int, default=400)
+    p.add_argument("--max-held", type=int, default=300)
     p.add_argument("--seed", type=int, default=0)
     args = p.parse_args(argv)
     args.license_of = dict(x.split("=", 1) for x in args.license)
