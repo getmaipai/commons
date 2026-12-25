@@ -424,6 +424,31 @@ export const MemoryRecord = z
               ])
               .describe("The recognizer's own score for this reading, 0 to 1.")
               .default(null),
+            /**Who vouched, set from the verified speaker and never from text. self: the person about themself (+4.0). adult: a confirmed household adult about someone else (+3.5). Told evidence is not capped by group.*/
+            told: z
+              .union([z.literal("self"), z.literal("adult"), z.literal(null)])
+              .describe(
+                "Who vouched, set from the verified speaker and never from text. self: the person about themself (+4.0). adult: a confirmed household adult about someone else (+3.5). Told evidence is not capped by group.",
+              )
+              .default(null),
+            /**A joke or sarcasm judged doubtful: a told entry then counts +1.0, not +4.0.*/
+            doubtful: z
+              .union([
+                z
+                  .boolean()
+                  .describe(
+                    "A joke or sarcasm judged doubtful: a told entry then counts +1.0, not +4.0.",
+                  ),
+                z
+                  .null()
+                  .describe(
+                    "A joke or sarcasm judged doubtful: a told entry then counts +1.0, not +4.0.",
+                  ),
+              ])
+              .describe(
+                "A joke or sarcasm judged doubtful: a told entry then counts +1.0, not +4.0.",
+              )
+              .default(null),
           })
           .strict(),
       )

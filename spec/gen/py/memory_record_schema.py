@@ -73,6 +73,14 @@ class ConfidenceEvidenceItem(BaseModel):
     score: confloat(ge=0.0, le=1.0) | None = Field(
         None, description="The recognizer's own score for this reading, 0 to 1."
     )
+    told: Literal['self', 'adult'] | None = Field(
+        None,
+        description='Who vouched, set from the verified speaker and never from text. self: the person about themself (+4.0). adult: a confirmed household adult about someone else (+3.5). Told evidence is not capped by group.',
+    )
+    doubtful: bool | None = Field(
+        None,
+        description='A joke or sarcasm judged doubtful: a told entry then counts +1.0, not +4.0.',
+    )
 
 
 class RetrievalFeedback(BaseModel):
