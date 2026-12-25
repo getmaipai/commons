@@ -1,3 +1,7 @@
+## 0.70.0
+
+- `presence/first_sign.py`: `FirstSign`, the first sign of a hand on the body: a few readings in a row that the body's own move cannot make (a steady pull off one g, or a turn with the body still and no sound playing). Moved from the Reachy agent's handling watch; any IMU reading with `accelerometer` and `gyroscope` fits.
+
 ## 0.69.0
 
 - `expression/curves.py`: the move curves from the Reachy agent. `min_jerk`, `glide` and `glide_speed` (ramp, cruise, ramp), `glide_seconds(degrees, peak, accel)` (the shortest glide under the bot's limits) and `carried` and `carried_speed` (set off at a given speed). For any bot with the `motion` capability.

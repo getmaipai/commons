@@ -125,6 +125,7 @@ presence/carry_reaction.py
 presence/doa.py
 presence/entries.py
 presence/face_hold.py
+presence/first_sign.py
 presence/funnel.py
 presence/gaze_attend.py
 presence/gaze_interest.py
