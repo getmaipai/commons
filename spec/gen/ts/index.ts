@@ -145,6 +145,7 @@ export * from "./tier-slot.js";
 export * from "./topic-copy.js";
 export * from "./tour-progress.js";
 export * from "./tour.js";
+export * from "./tracker-tick.js";
 export * from "./transcript-revision.js";
 export * from "./transcript.js";
 export * from "./turn-artifact.js";

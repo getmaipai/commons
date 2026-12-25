@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/tracker-tick.schema.json",
+  "title": "TrackerTick",
+  "description": "Who ticked a tracker row cell, and when. Append-only history: a tick is never edited or deleted, and an untick is another TrackerTick with the cleared value (false for a checkbox). The current value of a cell is the tick with the latest clock.hlc. person_id is the signed-in person on the hub's session, never a value the request body supplies; the hub sets it. Carries the standard id, provenance and clock stamp from first boot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "row_id", "column_id", "value", "person_id", "provenance", "clock"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^tick-[a-z0-9]{6,}$",
+      "description": "Stable id, never reused."
+    },
+    "row_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The tracker row the cell belongs to."
+    },
+    "column_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The tracker column the cell belongs to."
+    },
+    "value": {
+      "type": ["boolean", "number", "string"],
+      "maxLength": 200,
+      "description": "What the cell holds after this tick: true or false for a checkbox, a number for a count, short text for a choice. Never null; clearing a cell is a tick with false, 0 or an empty string."
+    },
+    "person_id": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$",
+      "description": "Who ticked it. Set by the hub from the session."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_kind", "engine"],
+      "properties": {
+        "source_kind": {
+          "type": "string",
+          "enum": ["session", "imported", "automation"]
+        },
+        "engine": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "updated_at", "hlc"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "hlc": {
+          "type": "string",
+          "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$",
+          "description": "Hybrid logical clock: wall_ms:counter:node."
+        }
+      }
+    }
+  }
+}

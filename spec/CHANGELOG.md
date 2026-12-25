@@ -1,3 +1,7 @@
+## [spec-v0.1.609] - 2026-12-25
+
+- New `TrackerTick`, who ticked a tracker row cell and when: `row_id`, `column_id`, `value`, `person_id` (set by the hub from the session, never the request body), with the standard id, provenance and clock stamp. Append-only: an untick is another tick. Additive.
+
 ## [spec-v0.1.608] - 2026-12-24
 
 - `robot.wake.soft_word` and the `soft_word` wake method now mean: say the robot's name in a sentence; if Home judges you were talking to it, it wakes quietly and answers. Copy only, no schema change.
