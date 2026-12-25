@@ -92,6 +92,7 @@ def test_capability_registry_has_the_agreed_names():
         "voice_volume_commands",
         "voice_timers",
         "earcons",
+        "motion_policy",
         "wake_word",
         "wake_physical",
         "wake_soft_word",

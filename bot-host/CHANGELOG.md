@@ -1,3 +1,7 @@
+## 0.103.0
+
+- `motion_policy.py` and capability `motion_policy`: one answer to "may the head move now?" for every bot. `Facts` is what the bot reads from its own sensors (`fallen_reason`, `held`, `listening`, `moving`, `in_turn`, `must_be_still_reason`, `busy_reason`, `resting`); `decide(facts, source, ...)` returns `(allowed, reason)` in one order: never move, essential return to center, the unit's movement limit, listening, a move already running, the ambient checks (a response to a person skips them), then the bot's own per-minute cap. A fact a bot lacks stays off and its step never fires. The bot keeps its own enforcement point.
+
 ## 0.102.0
 
 - `ExpressionHooks.motion` is optional. A body that draws only on its own device (`renders_on_device=True`) and moves its head through its own driver passes no `MotionKit`; the engine then builds no worker and every worker-only call (`set_gaze`, `set_idle`, `sleep_breathe`, `set_speech_rms`, `antenna_probe`, `close`) answers a neutral value. `motion=None` without `renders_on_device` is refused with a plain error. A body with a kit behaves exactly as before.

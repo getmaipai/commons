@@ -128,6 +128,7 @@ measure/stats.py
 model_assets.py
 motion_governor.py
 motion_plan.py
+motion_policy.py
 packages.py
 packages_contract.py
 part_labels.py

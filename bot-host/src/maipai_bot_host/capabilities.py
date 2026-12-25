@@ -47,6 +47,7 @@ KNOWN: dict[str, str] = {
     "speaker_id": "The bot can tell who is speaking from their voice.",
     "voice_volume_commands": "The bot understands spoken volume commands on its own (speech/volume_command.py).",
     "voice_timers": "The bot sets, lists and cancels alarms and timers by voice with no hub (initiative/voice_timers.py).",
+    "motion_policy": "The bot decides head moves with the shared reasons and order (motion_policy.py); it supplies the facts.",
     "earcons": "The bot plays short sounds under the shared earcon rules (speech/earcon_rules.py); it supplies the sounds.",
     "wake_word": "The bot listens for a wake word on its own microphone.",
     "wake_physical": "The bot wakes when touched or moved by hand.",
