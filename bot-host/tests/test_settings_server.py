@@ -189,3 +189,25 @@ def test_new_modules_name_no_bot():
     for name in ("settings_keys", "local_guard", "settings_server", "settings_ui_p_qr"):
         source = (SRC / f"{name}.py").read_text(encoding="utf-8")
         assert not pattern.search(source), name
+
+
+def test_a_post_from_another_page_or_name_never_reaches_a_handler(server):
+    """Admin requests need a same-origin browser or a local tool: a foreign Origin, a foreign Host, or a body that is not JSON is
+    refused before any handler runs; no Origin (curl) and the dashboard's own Origin keep working."""
+    own = f"127.0.0.1:{server.port}"
+    before = len(server.fake.posts)
+    assert _post(server, "/api/x", b"{}", Origin="https://evil.example")[0].status == 403
+    assert _post(server, "/api/x", b"{}", Origin="http://127.0.0.1:1")[0].status == 403
+    assert _post(server, "/api/x", b"{}", Host="evil.example")[0].status in (401, 403)
+    assert _post(server, "/api/x", b"{}", Host="rebound.example:80", Origin="http://rebound.example:80")[0].status in (401, 403)
+    assert _post(server, "/api/x", b"a=1", **{"Content-Type": "application/x-www-form-urlencoded"})[0].status == 415
+    assert _post(server, "/api/x", b"{}", **{"Content-Type": "multipart/form-data; boundary=x"})[0].status == 415
+    assert len(server.fake.posts) == before
+    assert _post(server, "/api/x", b"{}")[0].status == 200
+    assert _post(server, "/api/x", b"{}", Origin=f"http://{own}")[0].status == 200
+
+
+def test_every_post_reply_is_not_cached(server):
+    """A pairing reply carries a one-time token, so no POST answer may be stored by a browser or a proxy."""
+    resp, _ = _post(server, "/api/x", b"{}")
+    assert resp.status == 200 and resp.getheader("Cache-Control") == "no-store"
