@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from maipai_bot_host import behavior_guard as bg
@@ -120,3 +121,23 @@ def test_an_import_inside_a_hardware_layer_counts_as_implemented(tmp_path):
     cap = tmp_path / "c.txt"
     cap.write_text("duplex_voice\n")
     assert bg.check(bot, None, None, cap) == []
+
+
+_PRODUCT = re.compile(r"reachy|stackchan", re.I)
+_PRODUCT_LINES_TODAY = 11  # lines that name a product in commons source, as measured when this test was added; it only goes down
+
+
+def test_commons_source_names_no_new_product():
+    """Commons is bot-neutral: a new line that names a bot product (a comment, a docstring, a value) fails here."""
+    root = Path(bg.__file__).parent
+    skip = {"name_head_data.py"}  # "Reach" and sound-alike names are data for a wake-word recipe, not a product reference
+    lines = [
+        f"{p.relative_to(root)}:{n}"
+        for p in root.rglob("*.py")
+        if p.name not in skip
+        for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
+        if _PRODUCT.search(line)
+    ]
+    assert len(lines) <= _PRODUCT_LINES_TODAY, (
+        f"{len(lines)} lines name a bot product (was {_PRODUCT_LINES_TODAY}); say 'a bot' instead: " + ", ".join(lines)
+    )

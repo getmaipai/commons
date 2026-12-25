@@ -5,7 +5,7 @@ The brain computer sends one small UDP multicast datagram every few seconds:
 address, and reports three events: ``lost`` (nothing heard for a while),
 ``found`` (heard again after a loss) and ``repoint`` (the address changed while
 healthy). Standard library only, and every interval uses a monotonic clock
-because a small bot may have no clock battery. Moved from the Reachy agent.
+because a small bot may have no clock battery.
 """
 
 from __future__ import annotations

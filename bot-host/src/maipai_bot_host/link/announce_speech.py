@@ -4,7 +4,7 @@ Home decides when to send one and writes the words; the bot fetches the speech f
 someone is talking or another sound has the speaker; an urgent line may cut in on a lower one. Bot-neutral: the bot
 supplies ``fetch(text) -> wav bytes`` (it holds the sign-in to Home), ``sound(path, seconds)`` (play one file) and the
 speaker lease ``spk`` (``speech/speaker_lease``). The command handler that accepts or refuses the command is
-``link/announce.py``. Moved from the Reachy agent.
+``link/announce.py``.
 """
 
 from __future__ import annotations

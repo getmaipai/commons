@@ -1,3 +1,7 @@
+## 0.83.1
+
+- The 0.83.0 modules no longer name the bot they came from, and a test fails when commons source names a bot product on a new line (11 old lines remain; the count only goes down).
+
 ## 0.83.0
 
 - Capability `brain_rediscovery` and `link/rediscovery.py`: a bot finds its brain computer again after the address changes, from the multicast announcement (`parse_announcement`, `Rediscovery` with lost, found and repoint events, `listen_once`). Standard library only. Moved from the Reachy agent.
