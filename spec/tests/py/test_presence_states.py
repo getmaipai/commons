@@ -27,6 +27,7 @@ def test_each_state_has_a_valid_eyes_primitive_web_and_emotion_mapping():
         "idle",
         "present",
         "listening",
+        "listening_open",
         "thinking",
         "working",
         "speaking",

@@ -111,6 +111,7 @@ def test_tab_view_and_audience_constraints_and_robot_detail():
     assert [t["id"] for t in stack["tabs"]] == [
         "general",
         "models",
+        "engines",
         "styles",
         "monitor",
         "maintain",
