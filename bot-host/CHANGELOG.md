@@ -1,3 +1,7 @@
+## 0.107.1
+
+- `speech/volume_command.py`: `FILLER_WORDS` and `level_in` are public names, so a bot can reuse the spoken filler list and the number-word reader. `_FILLER_WORDS` and `_level_in` stay as aliases for one release.
+
 ## 0.107.0
 
 - `settings_ui.shared("minichip")` (`settings_ui/p_minichip.py`): the Mini AI chip on the Home card (`miniChipEl`, `miniChip`, the `.mchip` styles), drawn once for both bots; the only difference was the API prefix (`__API__/brain/mini-ai`).

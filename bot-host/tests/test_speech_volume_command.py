@@ -186,3 +186,11 @@ def test_the_floor_of_twenty_holds_for_every_way_of_asking_quieter_but_mute_is_z
     assert next_level(20, parse_volume_command("you're too loud")) == 20
     assert next_level(60, parse_volume_command("set your volume to five")) == 20
     assert next_level(60, parse_volume_command("mute")) == 0
+
+
+def test_the_filler_words_and_level_reader_have_public_names():
+    from maipai_bot_host.speech import volume_command as vc
+
+    assert vc.FILLER_WORDS and "please" in vc.FILLER_WORDS
+    assert vc.level_in("sixty") == vc.level_in("60") == 60
+    assert vc._FILLER_WORDS is vc.FILLER_WORDS and vc._level_in is vc.level_in  # old names stay for one release

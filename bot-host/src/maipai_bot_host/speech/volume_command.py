@@ -47,7 +47,7 @@ _DIGITS = re.compile(r"\b(\d{1,3})\s?(?:%|percent)?(?!\d)")
 _LEVEL_CONTEXT = re.compile(r"\b(volume|sound|set|make|put|turn)\b|%|percent")
 _BARE = {"volume", "the volume", "your volume", "my volume", "sound", "the sound", "sound level"}
 _LOUDNESS = re.compile(r"\b(volume|loud|louder|quiet|quieter|softer|too soft|speak up)\b")
-_FILLER_WORDS = ("please", "ok", "okay", "hey", "hi", "um", "uh", "now", "thanks", "thank you")
+FILLER_WORDS = ("please", "ok", "okay", "hey", "hi", "um", "uh", "now", "thanks", "thank you")
 
 _UNITS = {
     "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
@@ -94,7 +94,7 @@ def _spoken_number(words: list[str]) -> int | None:
     return None
 
 
-def _level_in(spoken: str) -> int | None:
+def level_in(spoken: str) -> int | None:
     digits = _DIGITS.search(spoken)
     if digits:
         return int(digits.group(1))
@@ -112,7 +112,7 @@ def parse_volume_command(text: str, names: tuple[str, ...] = ()) -> VolumeComman
     not matter. A remark about the volume that matches no command still never reaches the hub as a
     question: a bare "volume" asks which way, anything else says how to ask. ``names`` are the bot's own name patterns
     (regex, such as ``"robo ?pal"``), ignored like "please"."""
-    fillers = re.compile(r"\b(" + "|".join((*_FILLER_WORDS, *names)) + r")\b")
+    fillers = re.compile(r"\b(" + "|".join((*FILLER_WORDS, *names)) + r")\b")
     spoken = re.sub(r"[^\w%' ]+", " ", text.lower())
     spoken = re.sub(r"\s+", " ", fillers.sub(" ", spoken)).strip()
     if not spoken:
@@ -126,7 +126,7 @@ def parse_volume_command(text: str, names: tuple[str, ...] = ()) -> VolumeComman
         # "raise the volume by one" is a step, not a level.
         level = None
         if _LEVEL_CONTEXT.search(spoken) and not re.search(r"\bby\b", spoken):
-            level = _level_in(spoken)
+            level = level_in(spoken)
         if level is not None and not _UP.search(spoken.replace("up to", "")):
             return VolumeCommand("set", max(0, min(100, level)))
         if level is not None and re.search(r"\b(to|at) ", spoken):
@@ -218,3 +218,8 @@ class VolumeControl:
             self._on_set(after, command)
         logger.info("volume %d -> %d (%s)", before, after, command.kind)
         return before, after
+
+
+# The old private names, kept for one release.
+_FILLER_WORDS = FILLER_WORDS
+_level_in = level_in
