@@ -300,6 +300,10 @@ def _merge_more() -> None:
 
     for code, words in lock_words.CATALOGS.items():
         CATALOG[code].update(words)
+    from maipai_bot_host import i18n_time as time_words
+
+    for code, words in time_words.CATALOGS.items():
+        CATALOG[code].update(words)
     from maipai_bot_host import i18n_network as network_words
 
     for code, words in network_words.CATALOGS.items():

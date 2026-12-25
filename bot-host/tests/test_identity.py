@@ -60,6 +60,7 @@ def test_capability_registry_has_the_agreed_names():
         "host_address",
         "lan_advert",
         "network_page",
+        "time_page",
         "brain_rediscovery",
         "wake_first",
         "expression_model",

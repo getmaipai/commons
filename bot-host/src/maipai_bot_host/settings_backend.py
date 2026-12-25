@@ -153,6 +153,7 @@ class SettingsBackendBase:
         "/language-coach": "_language_coach_get",
         "/health": "_health_get",
         "/network": "_network_get",
+        "/time": "_time_get",
         "~/health": "_health_get",
         "/brain": "_brain_get",
         "~/brain": "_brain_get",
@@ -186,6 +187,8 @@ class SettingsBackendBase:
         "/wakeword/": "_wakeword_route_post",
         "/brain/": "_brain_route_post",
         "/network/": "_network_post",
+        "/time": "_time_post",
+        "/time/": "_time_post",
     }
 
     def __init__(self, deps: BackendDeps | None = None, *, host_address: str = "", language: str = "en") -> None:
@@ -452,6 +455,34 @@ class SettingsBackendBase:
         from maipai_bot_host import network_page
 
         return self._json(200, network_page.view(self.health()))
+
+    def _time_get(self, path: str, lang: str, admin: Any, query: str) -> Any:
+        if not capabilities.supports("time_page"):
+            return None
+        if admin is not True:
+            return self._local_only(lang)
+        from urllib.parse import parse_qs
+
+        from maipai_bot_host import time_page
+
+        unit = (parse_qs(query).get("unit") or [""])[0]
+        return self._json(200, time_page.view(unit, lang))
+
+    def _time_post(self, path: str, body: dict[str, Any], admin: Any) -> tuple[int, dict[str, Any]] | None:
+        if not capabilities.supports("time_page"):
+            return None
+        if admin is not True:
+            return self._refused(self._post_lang(body))
+        from maipai_bot_host import time_page
+
+        action = self._suffix(path)
+        if action == "/time":
+            return time_page.save_source(body)
+        if action == "/time/zone":
+            return time_page.save_zone(body)
+        if action == "/time/test":
+            return time_page.run_test(body)
+        return 404, {"error": NOT_FOUND}
 
     def _network_post(self, path: str, body: dict[str, Any], admin: Any) -> tuple[int, dict[str, Any]] | None:
         if self.health is None or not capabilities.supports("network_page"):

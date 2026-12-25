@@ -79,6 +79,7 @@ i18n_pictures.py
 i18n_polish.py
 i18n_remote.py
 i18n_tier1.py
+i18n_time.py
 i18n_wake.py
 i18n_wakemaker.py
 i18n_welcome.py
@@ -212,6 +213,7 @@ settings_ui/p_interpreter.py
 settings_ui/p_language_coach.py
 settings_ui/p_network.py
 settings_ui/p_system.py
+settings_ui/p_time.py
 settings_ui/p_wake.py
 settings_ui/p_web_search.py
 settings_ui/shell.py
@@ -219,6 +221,7 @@ settings_ui/table.py
 settings_ui/wizard.py
 settings_ui_p_qr.py
 shell_style.py
+sntp_probe.py
 speaker_evidence.py
 speaker_fusion.py
 spec_pin.py
@@ -271,6 +274,7 @@ supervisor.py
 system_reading.py
 tailnet_address.py
 tailnet_devices.py
+time_page.py
 tools/name_head_data.py
 tools/name_head_run.py
 tools/train_name_head.py

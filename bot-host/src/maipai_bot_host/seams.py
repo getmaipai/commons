@@ -26,6 +26,9 @@ power_curve: tuple[tuple[float, float, float], ...] | None = None  # (volts, min
 wake_store_reader: Callable[[], Mapping[str, Any] | None] | None = None  # () -> wake setting values
 wake_store_writer: Callable[[str, Any], None] | None = None  # (key, value) -> None
 
+time_read: Callable[[str], Mapping[str, Any] | None] | None = None  # (unit) -> source, state, line, supported, zone (time_page.py)
+time_save_source: Callable[[str, str], Mapping[str, Any] | None] | None = None  # (unit, source) -> pushed, message
+time_save_zone: Callable[[str, str], Mapping[str, Any] | None] | None = None  # (unit, zone) -> pushed, message
 network_facts: Callable[[], Mapping[str, Any] | None] | None = None  # () -> extra steps, robots, address, away card (network_page)
 
 wake_descriptions: Mapping[str, str] | None = None  # method id -> what it means on this bot's body
@@ -69,6 +72,24 @@ def set_wake_store(read: Callable[[], Mapping[str, Any] | None] | None, write: C
     """Set the store accessors for shared wake settings."""
     global wake_store_reader, wake_store_writer
     wake_store_reader, wake_store_writer = read, write
+
+
+def set_time_facts(
+    read: Callable[[str], Mapping[str, Any] | None] | None,
+    save_source: Callable[[str, str], Mapping[str, Any] | None] | None,
+    save_zone: Callable[[str, str], Mapping[str, Any] | None] | None,
+) -> None:
+    """The bot's part of the shared Time page (``time_page``).
+
+    - ``read(unit)``: ``{"source", "state", "line", "supported", "zone": None | {"id", "zones": [{"id", "label"}]}}`` for one robot.
+      ``unit`` is the picked robot, "" for a bot with one body; the bot checks it against its own paired robots.
+    - ``save_source(unit, source)`` and ``save_zone(unit, zone)``: change it and return ``{"pushed": bool, "message": str}``.
+      The source has already passed the shared rule. A refusal raises ``time_page.Refused`` with a plain sentence;
+      any other exception is hidden behind one generic sentence.
+
+    Any argument may be None: a robot whose clock this host cannot change passes only ``read`` and the page shows the controls off."""
+    global time_read, time_save_source, time_save_zone
+    time_read, time_save_source, time_save_zone = read, save_source, save_zone
 
 
 def set_network_facts(read: Callable[[], Mapping[str, Any] | None] | None) -> None:

@@ -33,6 +33,7 @@ CAPABILITY_MODULES: dict[str, tuple[str, ...]] = {
     "host_address": ("maipai_bot_host.host_address",),
     "lan_advert": ("maipai_bot_host.lan_advert",),
     "network_page": ("maipai_bot_host.network_page",),
+    "time_page": ("maipai_bot_host.time_page", "maipai_bot_host.sntp_probe"),
     "announce_speech": ("maipai_bot_host.link.announce_speech",),
     "brain_rediscovery": ("maipai_bot_host.link.rediscovery",),
     "canned_clips": ("maipai_bot_host.speech.offline_clips",),

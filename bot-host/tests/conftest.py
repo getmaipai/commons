@@ -29,6 +29,9 @@ from maipai_bot_host import identity, seams  # noqa: E402
 
 _SEAM_NAMES = (
     "network_facts",
+    "time_read",
+    "time_save_source",
+    "time_save_zone",
     "data_dir_fn",
     "sensor_settle_s",
     "service_env_extra",
