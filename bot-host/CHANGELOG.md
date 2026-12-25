@@ -1,3 +1,7 @@
+## 0.110.1
+
+- Tier 1 drafts (nl, pl, tr, sv, da, nb, cs) for the 47 catalog keys the shared Time and Network pages added (`settings.ui.tm.*`, `settings.ui.nw.*`); a bot that pinned 0.104.0 or later failed its own "every catalog key has a draft" test without them. `tests/test_i18n_tier1_complete.py` now fails here when any catalog key lacks a draft in any of the seven languages.
+
 ## 0.110.0
 
 - `presence.notify_gesture.decide_at_rest`: the hold rule for a body whose own cue player is not running (before a first wake, between sessions). A resting body (awake, head up, no conversation open) may play Home's nod or perk with its own motors; it holds with `asleep` (a sleeping body never moves), `being handled`, `stuck or fallen`, `quiet hours`, `not resting`, `speaking`, `waking` or `too soon` (at most one gesture per `REST_GAP_S`, 20 s). `decide` is unchanged.
