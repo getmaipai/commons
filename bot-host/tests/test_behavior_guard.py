@@ -113,3 +113,10 @@ def test_capability_modules_name_real_capabilities_and_modules():
         for m in mods:
             rel = m.replace("maipai_bot_host.", "", 1).replace(".", "/")
             assert (root / f"{rel}.py").exists() or (root / rel / "__init__.py").exists(), m
+
+
+def test_an_import_inside_a_hardware_layer_counts_as_implemented(tmp_path):
+    bot = _bot(tmp_path, {"bodies/x/duplex.py": "from maipai_bot_host.speech import duplex\n"})
+    cap = tmp_path / "c.txt"
+    cap.write_text("duplex_voice\n")
+    assert bg.check(bot, None, None, cap) == []

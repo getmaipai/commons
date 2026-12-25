@@ -1,3 +1,7 @@
+## 0.77.1
+
+- `behavior_guard`: an import inside a bot's hardware layer (`bodies/`, `hal/`) now counts as implementing the capability. 0.77.0 wrongly reported StackChan's six capabilities as declared but unimplemented.
+
 ## 0.77.0
 
 - `behavior_guard` (run `python -m maipai_bot_host.behavior_guard <bot code dir> --debt docs/design/behavior-debt.txt [--seams F] [--capabilities F]` from a bot's `check.sh`) and `wire_types.py`. Fails a bot that sends or handles a Home message type commons does not define, has a behavior module with no commons import and no seam declaration, or implements a commons capability without declaring it (or the reverse). Known offenders live in the bot's debt file, which can only shrink.

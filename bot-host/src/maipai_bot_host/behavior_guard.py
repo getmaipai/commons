@@ -168,6 +168,10 @@ def offenders(root: Path, seams: Path | None = None, cap_file: Path | None = Non
             )
     seam_ok, _ = read_reasoned(seams)
     imported: set[str] = set()
+    # Hardware layers (bodies, hal) are not behavior candidates, but what they import still counts as implemented.
+    for path in sorted(root.rglob("*.py")):
+        if "__pycache__" not in path.parts and (tree := _parse(path)) is not None:
+            imported |= _imports(tree)
     for path in _py_files(root):
         tree = _parse(path)
         if tree is None:
