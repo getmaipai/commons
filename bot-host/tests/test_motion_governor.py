@@ -367,14 +367,14 @@ def test_a_motor_that_trails_its_command_is_not_taken_for_a_hand():
     gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0, lead_lag=0.4),), default_speed=60.0, default_accel=240.0, clock=clock)
     arrived, _, rebased = follow(gov, clock, lag_s=0.25, seconds=8.0)
     assert not rebased
-    assert arrived is not None and arrived < 5.0          # 165 degrees at 60 deg/s is 2.75 s, plus the motor's lag
+    assert arrived is not None and arrived < 5.0  # 165 degrees at 60 deg/s is 2.75 s, plus the motor's lag
 
 
 def test_without_lead_lag_the_same_motor_is_reset_over_and_over():
     clock = Clock()
     gov = MotionGovernor((Actuator("a", 60.0, 240.0, max_lead=4.0),), default_speed=60.0, default_accel=240.0, clock=clock)
     arrived, _, rebased = follow(gov, clock, lag_s=0.25, seconds=8.0)
-    assert rebased                                            # the old behaviour, kept when lead_lag is 0
+    assert rebased  # the old behaviour, kept when lead_lag is 0
 
 
 def test_a_held_moving_actuator_still_cannot_run_ahead_by_more_than_the_lead_and_its_lag():

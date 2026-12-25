@@ -43,7 +43,7 @@ class Actuator:
     max_accel: float | None = None
     group: str | None = None
     max_lead: float | None = None  # how far the commanded position may run ahead of the measured one; None: not watched
-    lead_lag: float = 0.0  # seconds a healthy motor trails its command: while moving, max_lead grows by speed times this, so tracking lag is not a hand
+    lead_lag: float = 0.0  # seconds a healthy motor trails its command: max_lead grows by speed times this while it moves
 
 
 @dataclass(frozen=True)
@@ -236,7 +236,7 @@ class MotionGovernor:
                 elapsed = 0.0 if state.trail_at is None else max(0.0, now - state.trail_at)
                 state.trail = max(abs(state.velocity), state.trail * math.exp(-elapsed / limits.lead_lag))
                 state.trail_at = now
-                lead += state.trail * limits.lead_lag             # a motor that follows its command is behind it by about speed times lag
+                lead += state.trail * limits.lead_lag  # a motor that follows its command is behind it by about speed times lag
             if lead is not None and seen is not None and math.isfinite(seen) and abs(seen - state.position) > lead:
                 # A hand holds or pushes it: the command must not run on, or the motor would whip to it the moment the hand lets go.
                 self._rebased[name] = max(self._rebased.get(name, 0.0), abs(seen - state.position))
