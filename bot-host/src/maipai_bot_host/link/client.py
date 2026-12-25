@@ -28,12 +28,12 @@ import os
 import re
 import ssl
 import stat
-import time
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
 import requests
 
+from maipai_bot_host.link import pairing_flow
 from maipai_bot_host.link.discovery import DiscoverHub, HubAddress, discover_hub
 from maipai_bot_host.link.store import HubPairing, PairingStore
 from maipai_bot_host.link.timesync import ClockSync
@@ -160,7 +160,6 @@ class HubLinkClient:
         the code before blocking on approval, not after."""
         base_url = self._base_url(address)
         fingerprint = self._expected_fingerprint(address)
-        payload = {"label": label, "kind": "robot", "capabilities": capabilities or []}
         if pairing_secret is None and pairing_secret_path is not None:
             from pathlib import Path
 
@@ -185,22 +184,22 @@ class HubLinkClient:
             finally:
                 if fd is not None:
                     os.close(fd)
-        if pairing_secret is not None:
-            payload["pairing_secret"] = pairing_secret
         try:
-            resp = self._session.post(f"{base_url}/api/auth/quick-connect/code", json=payload, timeout=10)
+            code, poll_token = self._flow(
+                lambda: pairing_flow.request_code(
+                    self._send, base_url, label=label, capabilities=capabilities, pairing_secret=pairing_secret
+                )
+            )
         finally:
             if pairing_secret_path is not None:
                 from pathlib import Path
 
                 Path(pairing_secret_path).unlink(missing_ok=True)
-        resp.raise_for_status()
-        body = resp.json()
         return PendingCode(
             base_url=base_url,
             fingerprint=fingerprint,
-            code=body["code"],
-            poll_token=body["poll_token"],
+            code=code,
+            poll_token=poll_token,
             hub_instance_id=address.instance_id,
         )
 
@@ -240,21 +239,40 @@ class HubLinkClient:
         return self.await_approval(pending)
 
     def _poll_until_approved(self, base_url: str, poll_token: str) -> str:
-        deadline = time.monotonic() + POLL_TIMEOUT_S
-        while time.monotonic() < deadline:
-            resp = self._session.get(
-                f"{base_url}/api/auth/quick-connect/poll",
-                params={"poll_token": poll_token},
-                timeout=10,
+        try:
+            return self._flow(
+                lambda: pairing_flow.wait_for_approval(
+                    self._send, base_url, poll_token, timeout_s=POLL_TIMEOUT_S, interval_s=POLL_INTERVAL_S
+                )
             )
-            resp.raise_for_status()
-            body = resp.json()
-            if body["status"] == "approved":
-                return body["device_token"]
-            if body["status"] == "expired":
-                raise PairingRefused("the pairing code expired before it was approved")
-            time.sleep(POLL_INTERVAL_S)
-        raise PairingTimedOut(f"no approval within {POLL_TIMEOUT_S:.0f}s")
+        except pairing_flow.CodeExpired as exc:
+            raise PairingRefused("the pairing code expired before it was approved") from exc
+        except pairing_flow.ApprovalTimedOut as exc:
+            raise PairingTimedOut(f"no approval within {POLL_TIMEOUT_S:.0f}s") from exc
+
+    def _send(self, method: str, url: str, *, body=None, params=None, timeout: float = 10.0) -> pairing_flow.Reply:
+        """The ``requests`` sender for the shared pairing flow."""
+        if method == "POST":
+            resp = self._session.post(url, json=body, timeout=timeout, allow_redirects=False)
+        else:
+            resp = self._session.get(url, params=params, timeout=timeout, allow_redirects=False)
+        try:
+            parsed = resp.json()
+        except (ValueError, AttributeError):  # no JSON body (a redeem answers only a cookie)
+            parsed = {}
+        return pairing_flow.Reply(
+            resp.status_code, parsed if isinstance(parsed, dict) else {}, resp.headers.get("Set-Cookie", ""), resp.headers.get("Date", "")
+        )
+
+    @staticmethod
+    def _flow(call):
+        """Run a flow step; an unexpected HTTP status stays a ``requests.HTTPError`` for callers that already handle one."""
+        try:
+            return call()
+        except pairing_flow.HttpStatusError as exc:
+            if isinstance(exc, pairing_flow.Revoked):
+                raise
+            raise requests.HTTPError(str(exc)) from exc
 
     def _redeem(self, pairing: HubPairing, *, changed: bool = False, instance_id: str | None = None) -> None:
         """Exchange the device token for a session cookie on this
@@ -267,19 +285,20 @@ class HubLinkClient:
         can be up to five minutes), or on 401 (unknown/expired token,
         disabled profile) or 403 (an unrotated robot credential -
         ROBOT-DEVICE-01's own gate)."""
-        if changed:
-            self._verify_changed_address(pairing, instance_id)
-        else:
-            self._verify_identity(pairing)
-        resp = self._session.post(
-            f"{pairing.base_url}/api/auth/devices/redeem",
-            json={"token": pairing.device_token},
-            timeout=WALK_TIMEOUT_S,
-        )
-        if resp.status_code in (401, 403):
-            raise PairingRevoked(f"hub refused redemption: {resp.status_code} {resp.text[:200]}")
-        resp.raise_for_status()
-        self.clock_sync.observe_http_date(resp.headers.get("Date"))
+
+        def verify(_base: str) -> None:
+            if changed:
+                self._verify_changed_address(pairing, instance_id)
+            else:
+                self._verify_identity(pairing)
+
+        try:
+            reply = self._flow(
+                lambda: pairing_flow.redeem(self._send, pairing.base_url, pairing.device_token, verify, timeout=WALK_TIMEOUT_S)
+            )
+        except pairing_flow.Revoked as exc:
+            raise PairingRevoked(f"hub refused redemption: {exc.status}") from exc
+        self.clock_sync.observe_http_date(reply.date or None)
 
     def fetch_hub_endpoints(self, base_url: str | None = None) -> list[dict]:
         """Read the authenticated device address book from the last hub session."""

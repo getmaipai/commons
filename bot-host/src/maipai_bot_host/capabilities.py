@@ -17,6 +17,7 @@ KNOWN: dict[str, str] = {
     "camera": "The bot has a camera and can look at its surroundings.",
     "canned_clips": "The bot plays the shared canned clips (speech/offline_clips.py) when no voice engine is ready.",
     "state_report": "The bot tells Home its activity, power and health, only what it measured (link/state_frame.py).",
+    "hub_pairing": "The bot pairs with Home: code, approval, redeem, enrollment code, leased address (link/pairing_flow.py).",
     "announce_speech": "The bot speaks a line Home announces, waiting for a free speaker (link/announce_speech.py).",
     "brain_rediscovery": "The bot finds its brain computer again after the address changes (link/rediscovery.py).",
     "care_mood": "The bot has a resting mood that follows how it is cared for, set by the shared mood rule.",

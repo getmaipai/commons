@@ -1,3 +1,14 @@
+## 0.90.0
+
+- Capability `hub_pairing`: ONE definition of the hub pairing protocol, with no transport. `link/pairing_flow.py` holds the routes, the
+  code request body (label, kind, capabilities, enrollment code as a string), polling until approved or expired, the redeem (its
+  `verify_identity` hook is a required argument, so a caller cannot leave the check out), the cookie line, the leased address
+  check and the plain-words errors. No error or log line carries a token, the enrollment code or a response body. `link/plain_sender.py`
+  is a sender made of the standard library only, for a small body with no `requests`. `HubLinkClient` now calls the flow with a
+  `requests` sender; its public API and behavior are unchanged (its tests are the proof). The token store is still two things
+  (`PairingStore` here, a bare token file in Reachy): recorded in the Reachy design note, not merged. A redirect is never followed
+  (both senders), and `leased_url` allows plain http only to a tailnet (100.64.0.0/10) or loopback address and says what to do otherwise.
+
 ## 0.89.1
 
 - StackChan behavior declarations: `speaker-owner` implemented (one speaker lease per unit); `motor-health-watchdog`, `link-watchdog` and `face-hold` not possible, each with its reason.

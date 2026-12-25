@@ -55,6 +55,7 @@ def test_capability_registry_has_the_agreed_names():
         "link_watchdog",
         "announce_speech",
         "state_report",
+        "hub_pairing",
         "brain_rediscovery",
         "wake_first",
         "expression_model",
