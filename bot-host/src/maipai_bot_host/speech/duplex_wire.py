@@ -18,6 +18,7 @@ RATE = 16000
 BLOCK_MS = 20
 BYTES_PER_MS = RATE * 2 // 1000
 HANDLED_LINE_MAX = 300  # the longest line a server says for a bot that handled a line itself
+SAID_LINE_MAX = 400  # the longest line a bot reports having said by itself (the announce limit)
 TEXT_FRAME_MAX = 4096  # a longer JSON frame from the bot is noise, not one message
 
 STATES = ("listening", "thinking", "speaking")
@@ -26,6 +27,7 @@ STATES = ("listening", "thinking", "speaking")
 ROBOT_TO_HOME: dict[str, dict[str, type | tuple[type, ...]]] = {
     "hello": {},
     "woke": {},
+    "said": {"text": str},
     "overheard": {"started_ms_ago": (int, float), "ended_ms_ago": (int, float)},
     "trace": {"id": str, "stage": str},
     "played": {"generation": (int, float), "ms": (int, float)},
@@ -44,6 +46,7 @@ HOME_TO_ROBOT: dict[str, dict[str, type | tuple[type, ...]]] = {
     "cue": {},
     "look": {},
     "trace": {"on": bool},
+    "listen": {"reason": str, "seconds": (int, float)},
 }
 
 
@@ -111,6 +114,13 @@ def parse_mood_cue(payload: dict[str, Any]) -> str | None:
 
     mood = payload.get("mood") if payload.get("cue") == "mood" else None
     return mood if isinstance(mood, str) and mood in MOODS else None
+
+
+def said(text: str) -> dict[str, Any]:
+    """Bot to server: the bot just said this line by itself (an announce), outside any reply the server sent. The server then
+    knows what the person may be answering; when the line asks a question it sends ``reply_window`` back. Also valid as the
+    ``said`` field of the hello, for a line said just before the session opened."""
+    return {"type": "said", "text": text.strip()[:SAID_LINE_MAX]}
 
 
 def reply_window(seconds: float) -> dict[str, Any]:

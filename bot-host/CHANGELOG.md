@@ -1,7 +1,7 @@
 ## 0.111.0
 
 - `presence.placement`: where a bot stands, as a guess with a confidence (`low`, `raised` or `unknown`), from how far above the camera faces appear. `PlacementEstimator` collects face elevations for one placement and forgets them on `lifted()`; `Placement.as_query()` puts a known record on a call that already goes to the hub and adds nothing when unknown. Capability `placement`. Tests: floor and table angles, the overlap is unknown, too few looks is unknown, a lift forgets.
-- `speech.reply_window`: a spoken question opens the microphone. The hub sends `duplex_wire.reply_window(seconds)` (`{"type": "listen", "reason": "reply_expected"}`); `ReplyWindow` holds the bot in the conversation until it closes; `expects_reply(line)` judges a line said with no hub session; `may_say_unheard(line)` refuses a question from a producer nobody listens after. Default 15 s (the 8 s follow-up window plus 7). Capability `reply_window`.
+- `speech.reply_window`: a spoken question opens the microphone. The hub sends `duplex_wire.reply_window(seconds)` (`{"type": "listen", "reason": "reply_expected"}`); `ReplyWindow` holds the bot in the conversation until it closes; `expects_reply(line)` judges a line said with no hub session; `may_say_unheard(line)` refuses a question from a producer nobody listens after. `ReplyWindow.expect()` plus `tick(now, speaking)` start the window when the speaker falls silent. `duplex_wire.said(text)` (also a hello field) tells the hub a line the bot said by itself, so an announce that asks is answered too. Default 15 s (the 8 s follow-up window plus 7). Capability `reply_window`.
 
 ## 0.110.5
 

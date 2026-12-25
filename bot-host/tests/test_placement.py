@@ -54,8 +54,9 @@ def test_unknown_puts_nothing_on_the_wire_and_known_round_trips():
 
 
 def test_face_elevation_adds_the_head_tilt_and_the_place_in_the_picture():
-    assert placement.face_elevation_deg(10.0, -0.5, 40.0) == 20.0  # head up 10, face in the upper half
-    assert placement.face_elevation_deg(0.0, 0.5, 40.0) == -10.0  # level head, face below the middle
+    assert round(placement.face_elevation_deg(10.0, -1.0, 1.0), 6) == 55.0  # head up 10, face at the top edge of a 90 degree view
+    assert round(placement.face_elevation_deg(0.0, 1.0, 1.0), 6) == -45.0  # level head, face at the bottom edge
+    assert placement.face_elevation_deg(-4.0, 0.0, 0.7) == -4.0  # a face in the middle is where the head points
 
 
 def test_capability_is_registered():

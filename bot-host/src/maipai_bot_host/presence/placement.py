@@ -13,6 +13,7 @@ from unknown. Pure: no clock of its own, no I/O. Capability: ``placement``.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from statistics import median
 from typing import Literal
@@ -112,8 +113,9 @@ class PlacementEstimator:
         return judge(self._elevations)
 
 
-def face_elevation_deg(head_up_deg: float, face_y: float, vertical_fov_deg: float) -> float:
+def face_elevation_deg(head_up_deg: float, face_y: float, tan_half_vertical_fov: float) -> float:
     """Elevation of a face above the camera's level line: the head's own upward tilt plus where the face sits in the picture.
 
-    ``face_y`` runs from -1 at the top edge to 1 at the bottom edge, as face trackers report it."""
-    return head_up_deg - face_y * vertical_fov_deg / 2.0
+    ``face_y`` runs from -1 at the top edge to 1 at the bottom edge, as face trackers report it. ``tan_half_vertical_fov`` is
+    the camera's own number (half the picture height over the focal length, both in pixels)."""
+    return head_up_deg + math.degrees(math.atan(-face_y * tan_half_vertical_fov))

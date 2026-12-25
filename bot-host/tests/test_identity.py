@@ -65,6 +65,8 @@ def test_capability_registry_has_the_agreed_names():
         "wake_first",
         "expression_model",
         "quiet_sound",
+        "placement",
+        "reply_window",
         "role_ports",
         "body_api",
         "onnx_wake",

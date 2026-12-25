@@ -13,7 +13,7 @@ def test_client_and_wire_share_one_path_and_audio_format():
 
 
 def test_robot_messages_match_homes_wire_table():
-    assert set(wire.ROBOT_TO_HOME) == {"hello", "woke", "overheard", "trace", "played", "direction", "evidence", "handled"}
+    assert set(wire.ROBOT_TO_HOME) == {"hello", "woke", "said", "overheard", "trace", "played", "direction", "evidence", "handled"}
 
 
 def test_every_home_message_is_one_the_client_handles():

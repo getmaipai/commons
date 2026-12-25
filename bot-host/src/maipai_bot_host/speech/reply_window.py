@@ -45,6 +45,19 @@ class ReplyWindow:
 
     def __init__(self) -> None:
         self._until = 0.0
+        self._pending: float | None = None
+
+    def expect(self, seconds: float = DEFAULT_SECONDS) -> None:
+        """The hub said a reply is expected to the line now being spoken. The window opens when the speaker falls silent
+        (``tick``), so a long line does not use it up."""
+        self._pending = min(max(float(seconds), 0.0), MAX_SECONDS)
+
+    def tick(self, now: float, speaking: bool) -> bool:
+        """Call often. Opens the pending window once the bot has stopped speaking. True while the bot must stay listening."""
+        if self._pending is not None and not speaking:
+            self.open(now, self._pending)
+            self._pending = None
+        return self.waiting(now)
 
     def open(self, now: float, seconds: float = DEFAULT_SECONDS) -> float:
         """Open (or lengthen) the window from ``now``. Returns when it closes."""
@@ -52,10 +65,12 @@ class ReplyWindow:
         return self._until
 
     def close(self) -> None:
+        """The person answered, or the conversation ended."""
         self._until = 0.0
+        self._pending = None
 
     def waiting(self, now: float) -> bool:
-        return now < self._until
+        return self._pending is not None or now < self._until
 
     def remaining(self, now: float) -> float:
         return max(0.0, self._until - now)

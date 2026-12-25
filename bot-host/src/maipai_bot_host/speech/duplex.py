@@ -166,6 +166,9 @@ class DuplexHandler:
     def look(self) -> None:
         """Home asks for a fresh picture to go with the question."""
 
+    def reply_window(self, seconds: float) -> None:
+        """The line being said expects an answer: stay listening this long after it ends (speech/reply_window.py)."""
+
     def other(self, kind: str | None, payload: dict[str, Any]) -> None:
         """A message type this client does not know."""
 
@@ -370,6 +373,11 @@ class DuplexClient:
                 await _settle(handler.cue(payload))
             elif kind == "look":
                 await _settle(handler.look())
+            elif kind == "listen":
+                seconds = duplex_wire.parse_reply_window(kind, payload)
+                expect = getattr(handler, "reply_window", None)  # a handler from before the reply window ignores it
+                if seconds is not None and expect is not None:
+                    await _settle(expect(seconds))
             elif kind == "state":
                 await _settle(handler.state(str(payload.get("value", ""))))
             elif kind == "transcript":

@@ -169,7 +169,9 @@ presence/notify_gesture.py
 presence/observations.py
 presence/overheard.py
 presence/overheard_wire.py
+presence/placement.py
 presence/power.py
+presence/rest_notice.py
 presence/room_survey.py
 presence/safety.py
 presence/shared_look.py
@@ -257,6 +259,7 @@ speech/process.py
 speech/quiet_action.py
 speech/recorded_set.py
 speech/reply_stream.py
+speech/reply_window.py
 speech/self_voice.py
 speech/sherpa_engines.py
 speech/speaker_lease.py

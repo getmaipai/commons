@@ -9,12 +9,12 @@ from __future__ import annotations
 
 # Bot to Home over the duplex voice socket (speech/duplex.py, presence/overheard_wire.py, presence/source_feed.py).
 BOT_TO_HOME: frozenset[str] = frozenset(
-    {"hello", "played", "direction", "evidence", "woke", "overheard", "trace", "handled", "heartbeat", "ack", "ping", "pong"}
+    {"hello", "played", "direction", "evidence", "woke", "said", "overheard", "trace", "handled", "heartbeat", "ack", "ping", "pong"}
 )
 
 # Home to bot: the duplex socket plus the typed device command envelope.
 HOME_TO_BOT: frozenset[str] = frozenset(
-    {"audio", "flush", "state", "transcript", "command", "cue", "look", "trace", "device-command", "ping", "pong"}
+    {"audio", "flush", "state", "transcript", "command", "cue", "look", "listen", "trace", "device-command", "ping", "pong"}
 )
 
 # The ``kind`` of a typed hub-to-device command (spec/schemas/device-command.schema.json).

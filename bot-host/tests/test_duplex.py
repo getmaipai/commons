@@ -433,3 +433,39 @@ def test_the_hello_carries_the_declared_capabilities_as_a_sorted_list_of_names(m
             server.close()
 
     assert asyncio.run(go()).hello["capabilities"] == ["camera", "reply_mood"]
+
+
+def test_the_shared_client_hands_a_reply_window_to_the_handler_and_an_old_handler_ignores_it():
+    import asyncio
+
+    from maipai_bot_host.speech import duplex_wire
+    from maipai_bot_host.speech.duplex import DuplexClient
+
+    seen = []
+
+    class Handler:
+        def reply_window(self, seconds):
+            seen.append(seconds)
+
+        def other(self, kind, payload):
+            seen.append(("other", kind))
+
+    class Old:
+        def other(self, kind, payload):
+            seen.append(("old", kind))
+
+    class Socket:
+        def __init__(self, frames):
+            self.frames = frames
+
+        def __aiter__(self):
+            return self._go()
+
+        async def _go(self):
+            for frame in self.frames:
+                yield frame
+
+    frames = [json.dumps(duplex_wire.reply_window(15)), json.dumps({"type": "listen", "reason": "reply_expected", "seconds": "soon"})]
+    asyncio.run(DuplexClient._listen(Socket(frames), Handler()))
+    asyncio.run(DuplexClient._listen(Socket(frames), Old()))
+    assert seen == [15.0]
