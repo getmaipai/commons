@@ -31,6 +31,7 @@ SHARED = {
     "brainwiz": "maipai_bot_host.settings_ui.p_brainwiz",
     "aipaths": "maipai_bot_host.settings_ui.p_aipaths",
     "wake": "maipai_bot_host.settings_ui.p_wake",
+    "network": "maipai_bot_host.settings_ui.p_network",
 }
 
 

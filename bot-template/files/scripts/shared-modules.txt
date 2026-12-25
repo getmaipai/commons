@@ -73,6 +73,7 @@ i18n_literals.py
 i18n_lock.py
 i18n_locks.py
 i18n_more.py
+i18n_network.py
 i18n_pages.py
 i18n_pictures.py
 i18n_polish.py
@@ -129,6 +130,7 @@ model_assets.py
 motion_governor.py
 motion_plan.py
 motion_policy.py
+network_page.py
 packages.py
 packages_contract.py
 part_labels.py
@@ -208,6 +210,7 @@ settings_ui/p_brainwiz.py
 settings_ui/p_dashlang.py
 settings_ui/p_interpreter.py
 settings_ui/p_language_coach.py
+settings_ui/p_network.py
 settings_ui/p_system.py
 settings_ui/p_wake.py
 settings_ui/p_web_search.py

@@ -1,3 +1,7 @@
+## 0.104.0
+
+- `network_page` and capability `network_page`: the shared Network page (docs/plans/network-page-shared.md). One document from the health document plus the bot's own extras (`seams.set_network_facts(read)`), trimmed to an allowlist with every address checked and any `tskey-` value masked; routes `GET <api>/network` and `POST <api>/network/check` (admin only, the capability checked before the module is imported); page module `settings_ui.shared("network")` with the rows `netcheck`, `netrobots` and `netaway` (status only); words in `i18n_network`. The away switch and its route come back with the first bot that can really switch the connection. Replaces StackChan's check and robots views; its Away tab and setup wizard stay StackChan's.
+
 ## 0.103.0
 
 - `motion_policy.py` and capability `motion_policy`: one answer to "may the head move now?" for every bot. `Facts` is what the bot reads from its own sensors (`fallen_reason`, `held`, `listening`, `moving`, `in_turn`, `must_be_still_reason`, `busy_reason`, `resting`); `decide(facts, source, ...)` returns `(allowed, reason)` in one order: never move, essential return to center, the unit's movement limit, listening, a move already running, the ambient checks (a response to a person skips them), then the bot's own per-minute cap. A fact a bot lacks stays off and its step never fires. The bot keeps its own enforcement point.

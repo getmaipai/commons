@@ -26,6 +26,8 @@ power_curve: tuple[tuple[float, float, float], ...] | None = None  # (volts, min
 wake_store_reader: Callable[[], Mapping[str, Any] | None] | None = None  # () -> wake setting values
 wake_store_writer: Callable[[str, Any], None] | None = None  # (key, value) -> None
 
+network_facts: Callable[[], Mapping[str, Any] | None] | None = None  # () -> extra steps, robots, address, away card (network_page)
+
 wake_descriptions: Mapping[str, str] | None = None  # method id -> what it means on this bot's body
 
 settings_backend_factory: Callable[[], Any] | None = None  # () -> the bot's settings page backend (route_get, route_post, language)
@@ -67,6 +69,19 @@ def set_wake_store(read: Callable[[], Mapping[str, Any] | None] | None, write: C
     """Set the store accessors for shared wake settings."""
     global wake_store_reader, wake_store_writer
     wake_store_reader, wake_store_writer = read, write
+
+
+def set_network_facts(read: Callable[[], Mapping[str, Any] | None] | None) -> None:
+    """The bot's part of the shared Network page (``network_page``). ``read()`` returns the bot's own extras:
+
+    - ``checks``: ``[{"state": "ok" | "warn" | "fail", "line": str}]``, steps only this bot can test.
+    - ``robots``: ``[{"name", "online"}]``, used when the health document has none.
+    - ``address``: this computer's address.
+    - ``away``: ``None``, or ``{"phase": "not_set_up" | "joining" | "on" | "off", "line", "address"}``.
+
+    The page only shows the away card; a switch comes back with the first bot that can really turn the away connection on and off."""
+    global network_facts
+    network_facts = read
 
 
 def set_wake_descriptions(words: Mapping[str, str] | None) -> None:

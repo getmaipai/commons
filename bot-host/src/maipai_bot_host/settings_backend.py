@@ -32,7 +32,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
-from maipai_bot_host import identity, services
+from maipai_bot_host import capabilities, identity, services
 from maipai_bot_host.i18n import normalize, t
 
 JSON = "application/json"
@@ -152,6 +152,7 @@ class SettingsBackendBase:
         "/chat-memory": "_chat_memory_get",
         "/language-coach": "_language_coach_get",
         "/health": "_health_get",
+        "/network": "_network_get",
         "~/health": "_health_get",
         "/brain": "_brain_get",
         "~/brain": "_brain_get",
@@ -184,6 +185,7 @@ class SettingsBackendBase:
         "/language-coach/": "_language_coach_route_post",
         "/wakeword/": "_wakeword_route_post",
         "/brain/": "_brain_route_post",
+        "/network/": "_network_post",
     }
 
     def __init__(self, deps: BackendDeps | None = None, *, host_address: str = "", language: str = "en") -> None:
@@ -441,6 +443,27 @@ class SettingsBackendBase:
         if path == "/health":
             return 200, HTML, health_mod.render_page(doc)
         return self._json(200, doc)
+
+    def _network_get(self, path: str, lang: str, admin: Any, query: str) -> Any:
+        if self.health is None or not capabilities.supports("network_page"):
+            return None
+        if admin is not True:
+            return self._local_only(lang)
+        from maipai_bot_host import network_page
+
+        return self._json(200, network_page.view(self.health()))
+
+    def _network_post(self, path: str, body: dict[str, Any], admin: Any) -> tuple[int, dict[str, Any]] | None:
+        if self.health is None or not capabilities.supports("network_page"):
+            return None
+        if admin is not True:
+            return self._refused(self._post_lang(body))
+        from maipai_bot_host import network_page
+
+        action = self._suffix(path)
+        if action == "/network/check":
+            return 200, network_page.view(self.health())
+        return 404, {"error": NOT_FOUND}
 
     def _brain_get(self, path: str, lang: str, admin: Any, query: str) -> Any:
         if self.brain_setup is None:

@@ -17,6 +17,7 @@ KNOWN: dict[str, str] = {
     "camera": "The bot has a camera and can look at its surroundings.",
     "canned_clips": "The bot plays the shared canned clips (speech/offline_clips.py) when no voice engine is ready.",
     "state_report": "The bot tells Home its activity, power and health, only what it measured (link/state_frame.py).",
+    "network_page": "The bot shows the shared Network page: route checks, its robots, and the away-from-home card (network_page.py).",
     "lan_advert": "The bot's host tells the home network where the robot link is, over mDNS, on LAN interfaces only (lan_advert.py).",
     "host_address": "The bot shows the address of this computer to type into the robot (host_address.py).",
     "hub_pairing": "The bot pairs with Home: code, approval, redeem, enrollment code, leased address (link/pairing_flow.py).",

@@ -27,7 +27,14 @@ import pytest  # noqa: E402
 
 from maipai_bot_host import identity, seams  # noqa: E402
 
-_SEAM_NAMES = ("data_dir_fn", "sensor_settle_s", "service_env_extra", "service_env_pass", "health_pair_wording")
+_SEAM_NAMES = (
+    "network_facts",
+    "data_dir_fn",
+    "sensor_settle_s",
+    "service_env_extra",
+    "service_env_pass",
+    "health_pair_wording",
+)
 
 
 def _stackchan_identity() -> identity.BotIdentity:
