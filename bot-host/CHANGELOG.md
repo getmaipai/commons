@@ -1,3 +1,8 @@
+## 0.94.0
+
+- `host_address`: this computer's LAN address for a robot (UDP connect to a TEST-NET address, then `ifconfig` or `ip -4 addr`; never loopback or link-local, Tailscale last), `describe(port)` for the address and `.local` name, `lan_ipv4s`, `local_host_name`, `mdns_name`. Moved from StackChan `host_address.py`; the port is now an argument, not `MAIPAI_XIAOZHI_PORT`. New capability `host_address`.
+- `wire_types` gains `TURN_STREAM` (the turn-stream event types), `HEARTBEAT_REPLY` and `ENDPOINT_KINDS` (`lan`, `overlay`), so a bench stand-in or a bot that handles them no longer reads as carrying its own wire definition.
+
 ## 0.93.2
 
 - `HubPorts` takes `auth_headers`, a callable that gives the headers (a session Cookie or a Bearer token) for the `/api/devices/me/hub-endpoints` fetch. Behind a leased-port gateway that call is not a pairing route, so without a credential it got 401 and the voice port was never found. The fetch now also sends `Origin`. Tests in `test_role_ports.py`.

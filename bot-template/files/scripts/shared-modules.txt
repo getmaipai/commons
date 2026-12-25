@@ -55,6 +55,7 @@ hal/seam.py
 health.py
 health_record.py
 home_page.py
+host_address.py
 host_release.py
 host_update.py
 i18n.py

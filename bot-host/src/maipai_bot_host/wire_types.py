@@ -55,4 +55,16 @@ DEVICE_COMMAND_KINDS: frozenset[str] = frozenset(
     }
 )
 
-ALL: frozenset[str] = BOT_TO_HOME | HOME_TO_BOT | DEVICE_COMMAND_KINDS
+# The ``type`` or ``t`` of one NDJSON line of Home's turn stream (``POST /api/turn/stream``). The tool shapes are in
+# spec/schemas/turn-stream-event.schema.json; the rest are defined by the Home backend and named by that schema's description.
+TURN_STREAM: frozenset[str] = frozenset(
+    {"turn_meta", "signal", "delta", "reasoning", "spoken_cue", "done", "error", "tool_call", "tool_result", "tool_error", "block"}
+)
+
+# Home's reply to a bot heartbeat on the link.
+HEARTBEAT_REPLY: frozenset[str] = frozenset({"heartbeat_ack"})
+
+# The ``kind`` of an address Home lists for itself in ``/api/devices/me/hub-endpoints``.
+ENDPOINT_KINDS: frozenset[str] = frozenset({"lan", "overlay"})
+
+ALL: frozenset[str] = BOT_TO_HOME | HOME_TO_BOT | DEVICE_COMMAND_KINDS | TURN_STREAM | HEARTBEAT_REPLY | ENDPOINT_KINDS

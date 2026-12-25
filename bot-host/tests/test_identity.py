@@ -57,6 +57,7 @@ def test_capability_registry_has_the_agreed_names():
         "announce_speech",
         "state_report",
         "hub_pairing",
+        "host_address",
         "brain_rediscovery",
         "wake_first",
         "expression_model",
