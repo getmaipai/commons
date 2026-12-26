@@ -185,6 +185,17 @@ describe("ChatHeader", () => {
   });
 });
 
+describe("ChatHeader reserveEnd compact", () => {
+  test("reserves five rem for the bell alone, less than the full reserve", () => {
+    const compact = render(<ChatHeader name="Marlow" media={<span />} reserveEnd="compact" />);
+    expect(compact.getByRole("banner").className).toContain("pe-20");
+    expect(compact.getByRole("banner").className).not.toContain("pe-28");
+    compact.unmount();
+    const full = render(<ChatHeader name="Marlow" media={<span />} reserveEnd />);
+    expect(full.getByRole("banner").className).toContain("pe-28");
+  });
+});
+
 describe("ChatHeader reserveEnd", () => {
   test("leaves room at the end only when asked", () => {
     const withRoom = render(<ChatHeader name="Marlow" media={<span>portrait</span>} reserveEnd />);

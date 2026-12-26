@@ -21,7 +21,8 @@ export interface ChatHeaderChoice {
 
 export interface ChatHeaderProps {
   /** Leaves room at the end for a control the shell draws at the top right of the workspace (the notification bell and account avatar, about 7rem wide). */
-  reserveEnd?: boolean;
+  /** `"compact"` reserves only the bell (about 5rem): use it where the shell shows the bell alone, so the action group sits beside it and the companion keeps its room. */
+  reserveEnd?: boolean | "compact";
   name: string;
   media: ReactNode;
   /** Picture slot size; defaults to the existing 36px size. */
@@ -92,7 +93,7 @@ export function ChatHeader({ reserveEnd, name, media, mediaSize = "sm", activity
     {pinPickerFooter ? pickerChoices : <>{identityIntro ? <p className="px-3 py-2 text-xs text-muted-foreground">{identityIntro}</p> : null}{searchable ? <div className="p-2" onKeyDown={(event) => event.stopPropagation()}><Input aria-label={identitySearchLabel} placeholder={identitySearchPlaceholder} value={search} onChange={(event) => setSearch(event.currentTarget.value)} onKeyDown={(event) => event.stopPropagation()} /></div> : null}{filteredChoices?.length ? <DropdownMenuRadioGroup value={identityValue} onValueChange={onIdentityChange}>{filteredChoices.map((choice) => <DropdownMenuRadioItem key={choice.value} value={choice.value} className="min-h-12 gap-3">{choice.imageUrl ? <Avatar aria-hidden="true" className="size-9"><AvatarImage src={choice.imageUrl} alt="" /><AvatarFallback><SeededAvatar name={choice.label} seed={choice.seed ?? choice.value} className="size-9" /></AvatarFallback></Avatar> : <SeededAvatar name={choice.label} seed={choice.seed ?? choice.value} className="size-9" />}<span className="flex min-w-0 flex-1 flex-col text-left"><span className="truncate">{choice.label}</span>{choice.description ? <span className="truncate text-xs font-normal text-muted-foreground">{choice.description}</span> : null}</span>{choice.hint ? <span className="shrink-0 text-xs font-normal text-muted-foreground">{choice.hint}</span> : null}</DropdownMenuRadioItem>)}</DropdownMenuRadioGroup> : searchable && search ? <p className="px-3 py-2 text-sm text-muted-foreground">{i18n._({ id: "ui.No companion matches. Clear the search to see them all.", message: "No companion matches. Clear the search to see them all." })}</p> : null}</>}
     {identityFooter ? <><DropdownMenuSeparator />{identityFooter}</> : null}
   </> : identityMenu;
-  return <header className={cn("grid min-h-14 w-full min-w-0 grid-cols-[1fr_auto_1fr] items-center gap-2 px-4", reserveEnd && "pe-28")}>
+  return <header className={cn("grid min-h-14 w-full min-w-0 grid-cols-[1fr_auto_1fr] items-center gap-2 px-4", reserveEnd === "compact" ? "pe-20" : reserveEnd && "pe-28")}>
     <div className="flex items-center justify-self-start">{onMenu ? <Button variant="ghost" size="icon" aria-label={i18n._({ id: "ui.Open menu", message: "Open menu" })} aria-expanded={menuExpanded} aria-controls={menuControls} onClick={onMenu}><MenuIcon aria-hidden="true" /></Button> : null}</div>
     {onOpenCompanionPane ? <div className="flex min-w-0 flex-1 items-center justify-center">{companionPanePill}</div> : picker ? <DropdownMenu onOpenChange={(open) => { if (open) setSearch(""); }}>
       {onOpenIdentity && !identityOpensPicker ? <div className="flex min-w-0 items-center justify-center gap-1">{identityControl}<DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={identityLabel}><ChevronDownIcon aria-hidden="true" /></Button></DropdownMenuTrigger></div> : <DropdownMenuTrigger asChild><Button variant="ghost" size="sm" aria-label={identityLabel} className="min-w-0 justify-center gap-2 px-2">{identity}<ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" /></Button></DropdownMenuTrigger>}
