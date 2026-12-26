@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { useState } from "react";
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { PromptBar, type PromptBarMode } from "./prompt-bar";
-import { qualityChipFor, type ComposerChipData, type ComposerQualityData } from "./composer-parts";
+import { ComposerModePill, qualityChipFor, type ComposerChipData, type ComposerQualityData } from "./composer-parts";
 
 afterEach(cleanup);
 
@@ -351,7 +351,6 @@ describe("composer reference slots share the top row", () => {
 describe("the mode list placement", () => {
   const list = [{ id: "a", label: "Ask", icon: "message-circle" }, { id: "b", label: "Picture", icon: "image" }] as never;
   const openAt = (top: number, height: number) => {
-    const { ComposerModePill } = require("./composer-parts");
     const original = Element.prototype.getBoundingClientRect;
     Element.prototype.getBoundingClientRect = () => ({ top, bottom: top + 30, left: 0, right: 80, width: 80, height: 30, x: 0, y: top, toJSON() {} }) as DOMRect;
     Object.defineProperty(window, "innerHeight", { value: height, configurable: true });
