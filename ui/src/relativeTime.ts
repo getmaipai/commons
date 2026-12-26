@@ -33,7 +33,9 @@ function shortDate(ms: number, now: Date): string {
 export function dateMs(value: unknown): number | undefined {
   if (typeof value === "number" && Number.isFinite(value) && value > 0) return value < 1e11 ? value * 1000 : value;
   if (typeof value === "string" && value !== "") {
-    const ms = new Date(value).getTime();
+    // A date with no time means that calendar day here; Date would read it as midnight UTC, the day before in the Americas.
+    const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    const ms = dateOnly ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3])).getTime() : new Date(value).getTime();
     return Number.isFinite(ms) ? ms : undefined;
   }
   return undefined;
