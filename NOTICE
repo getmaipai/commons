@@ -13,6 +13,8 @@ getmaipai/.github.
 - @hono/zod-openapi (MIT) - https://github.com/honojs/middleware
   (`openapi.ts`'s route/schema scaffolding)
 - Zod (MIT) - https://zod.dev (`openapi.ts`'s schemas)
+- plist (MIT) - https://github.com/TooTallNate/node-plist (Copyright (c)
+  2010-2017 Nathan Rajlich)
 
 ## ui
 
@@ -54,6 +56,44 @@ getmaipai/.github.
 - usehooks-ts (MIT) - https://usehooks-ts.com (`useSurface.ts`'s media
   query hooks)
 - Zod (MIT) - https://zod.dev (the UI-schema types)
+- @dicebear/adventurer (code MIT, Copyright (c) 2024 Florian Körner; design
+  CC-BY-4.0) - https://github.com/dicebear/dicebear. The avatar design is
+  "Adventurer" (https://www.figma.com/community/file/1184595184137881796)
+  by Lisa Wischofsky (https://www.instagram.com/lischi_art/), licensed under
+  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Remix of the
+  original: rendered through @dicebear/core.
+- @dicebear/core (MIT, Copyright (c) 2024 Florian Körner) -
+  https://www.dicebear.com
+- @assistant-ui/react, @assistant-ui/react-markdown,
+  @assistant-ui/react-streamdown (MIT, Copyright (c) 2025 to 2026
+  AgentbaseAI Inc.) - https://www.assistant-ui.com
+- @radix-ui/react-hover-card, @radix-ui/react-popover (MIT, Copyright (c)
+  2022 WorkOS) - https://radix-ui.com/primitives
+- @xterm/xterm, @xterm/addon-fit (MIT, Copyright (c) The xterm.js authors) -
+  https://github.com/xtermjs/xterm.js
+- beautiful-mermaid (MIT, Copyright (c) 2026 Craft Docs) -
+  https://github.com/lukilabs/beautiful-mermaid
+- embla-carousel-autoplay (MIT) - https://www.embla-carousel.com
+- epubjs (BSD-2-Clause, Copyright (c) 2013, FuturePress) -
+  https://github.com/futurepress/epub.js
+- katex (MIT, Copyright (c) 2013-2020 Khan Academy and other contributors) -
+  https://katex.org
+- media-chrome (MIT, Copyright (c) 2020 Mux, Inc.) -
+  https://github.com/muxinc/media-chrome
+- pdfjs-dist (Apache-2.0) - https://mozilla.github.io/pdf.js/
+- qrcode.react (ISC, Copyright (c) 2015, Paul O'Shannessy) -
+  http://zpao.github.io/qrcode.react
+- react-joyride (MIT, Copyright (c) 2015, Gil Barbara) -
+  https://react-joyride.com
+- react-shiki (MIT, Copyright (c) 2026 Bassim Shahidy) -
+  https://react-shiki.vercel.app
+- rehype-katex, remark-math (MIT) -
+  https://github.com/remarkjs/remark-math
+- remark-gfm (MIT, Copyright (c) Titus Wormer) -
+  https://github.com/remarkjs/remark-gfm
+- streamdown (Apache-2.0, Copyright 2023 Vercel, Inc.) - https://streamdown.ai
+- zustand (MIT, Copyright (c) 2019 Paul Henschel) -
+  https://github.com/pmndrs/zustand
 
 ### `ui/src/dashboard/` - vendored from shadcndashboard
 
