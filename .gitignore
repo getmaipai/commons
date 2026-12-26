@@ -24,4 +24,3 @@ data-scratch/
 
 bot-host/dist/
 bot-host/.pytest_cache/
-.ruff_cache/
