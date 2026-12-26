@@ -23,7 +23,7 @@ Punctuation was normalized to the org writing standard; wording is
 otherwise the supplied document's.
 
 The supplied blue-black MaiPai Stack Overview dashboard
-([overview-dashboard.png](overview-dashboard.png)) is the visual source
+([overview-dashboard.png](reference/overview-dashboard.png)) is the visual source
 of truth. This specification preserves its taxonomy-first sidebar,
 layered navy panels, luminous category accents, dense live monitoring,
 actionable cards, and desktop-control-center clarity. It supersedes the
@@ -273,7 +273,7 @@ image accompanies it as the visual authority for implementation.
 
 ## Machine stack selector reference
 
-[machine-stack-selector.png](machine-stack-selector.png) is the visual
+[machine-stack-selector.png](reference/machine-stack-selector.png) is the visual
 authority for the upper-right machine and stack selector. It replaces
 any avatar, user profile, account menu, identity-provider row, or
 sign-out pattern. The approved full dashboard remains the source of
@@ -350,7 +350,7 @@ or switching stacks where safely possible.
 
 ## Bottom-left system pulse reference
 
-[system-pulse.png](system-pulse.png) is the visual authority for the
+[system-pulse.png](reference/system-pulse.png) is the visual authority for the
 bottom-left status area of the MaiPai application shell. It replaces
 mini-bars, a machine identity card, text-heavy resource summaries, and
 any larger card treatment in that location.
@@ -380,7 +380,7 @@ any larger card treatment in that location.
 
 ## Component browser and details pane reference
 
-[models-browser-and-pane.png](models-browser-and-pane.png) is the visual
+[models-browser-and-pane.png](reference/models-browser-and-pane.png) is the visual
 authority for category browsers and right-side component detail panes.
 The pattern begins with Models and is reused for every managed
 component category: Adapters, Apps, Runtimes, Workflows, Extensions,
@@ -443,7 +443,7 @@ Training, and System.
 
 ## Settings workspace reference
 
-[settings-workspace.png](settings-workspace.png) is the visual authority
+[settings-workspace.png](reference/settings-workspace.png) is the visual authority
 for the Settings destination. Settings uses a VS Code style workspace
 within the canonical MaiPai application shell: a local settings
 navigator at left and an editor-like settings content pane at right. It
@@ -534,7 +534,7 @@ left showing the prior destination.
 
 ## Footer summary reference
 
-[footer.png](footer.png) is the visual authority for the fixed MaiPai
+[footer.png](reference/footer.png) is the visual authority for the fixed MaiPai
 Stack footer. It confirms a quiet, global operational summary rather
 than a sensor strip or diagnostic surface.
 
