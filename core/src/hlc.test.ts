@@ -104,3 +104,11 @@ describe("createHlcClock().seed()", () => {
     expect(compareHlc(fresh, "9999999999999:5:abc123")).toBeLessThan(0);
   });
 });
+
+describe("compareHlc with a malformed part", () => {
+  test("a part that is not a number counts as oldest instead of returning NaN", () => {
+    expect(compareHlc("abc", "1:0:n")).toBeLessThan(0);
+    expect(compareHlc("1:0:n", "abc")).toBeGreaterThan(0);
+    expect(compareHlc("1:x:n", "1:0:n")).toBe(0);
+  });
+});

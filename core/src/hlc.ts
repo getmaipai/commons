@@ -18,17 +18,23 @@ export interface HlcClock {
   __resetForTests(): void;
 }
 
+/** A part that is not a finite number (a corrupt or foreign hlc) counts as 0, the oldest value, so a comparison never returns NaN. */
+function finiteOrZero(value: string): number {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
+
 /** Splits only on the first two colons, so a nodeId that itself contains
  * a colon (a MAC-derived id like "aa:bb:cc:dd:ee:ff") survives whole in
  * `node` instead of being truncated to its first segment. */
 export function parseHlc(hlc: string): { wallMs: number; counter: number; node: string } {
   const firstColon = hlc.indexOf(":");
-  if (firstColon === -1) return { wallMs: Number(hlc), counter: 0, node: "" };
+  if (firstColon === -1) return { wallMs: finiteOrZero(hlc), counter: 0, node: "" };
   const secondColon = hlc.indexOf(":", firstColon + 1);
-  if (secondColon === -1) return { wallMs: Number(hlc.slice(0, firstColon)), counter: Number(hlc.slice(firstColon + 1)), node: "" };
+  if (secondColon === -1) return { wallMs: finiteOrZero(hlc.slice(0, firstColon)), counter: finiteOrZero(hlc.slice(firstColon + 1)), node: "" };
   return {
-    wallMs: Number(hlc.slice(0, firstColon)),
-    counter: Number(hlc.slice(firstColon + 1, secondColon)),
+    wallMs: finiteOrZero(hlc.slice(0, firstColon)),
+    counter: finiteOrZero(hlc.slice(firstColon + 1, secondColon)),
     node: hlc.slice(secondColon + 1),
   };
 }
