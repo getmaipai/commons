@@ -6056,6 +6056,27 @@
     }
   },
   {
+    "key": "coding.tool_quiet_minutes",
+    "scope": "household",
+    "selector": "number",
+    "default": 30,
+    "label": "Quiet tool limit (minutes)",
+    "help": "A build or test run can be silent for a long time. A tool call that shows no sign of life for this long is stopped. The quiet turn limit applies the rest of the time.",
+    "copy": {
+      "does": "Gives long builds and test runs more room before a silent coding turn is stopped."
+    },
+    "level": "advanced",
+    "secret": false,
+    "lives_in": "household.coding_limits",
+    "honoured_by": [
+      "home"
+    ],
+    "range": {
+      "min": 1,
+      "step": 1
+    }
+  },
+  {
     "key": "coding.requests_per_minute_per_key",
     "scope": "household",
     "selector": "number",

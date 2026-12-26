@@ -1,3 +1,7 @@
+## [spec-v0.1.624] - 2026-12-26
+
+- New household setting `coding.tool_quiet_minutes` (number, default 30, minimum 1, advanced, group `household.coding_limits`): how long a tool call in flight may show no sign of life before the turn is stopped. Additive. (Written as 0.1.621 on a branch; renumbered because 0.1.623 landed first.)
+
 ## [spec-v0.1.623] - 2026-12-25
 
 - New person settings for outside coding agents, set by an admin for other people (control guardian in every band): `coding.person.outside_workers` (select, multiple; `claude-code`, `codex`, `claude-api`; none by default), `coding.person.outside_max_mode` (select: `plan`, `ask`, `auto_edit`, `unattended`, `full_access`; default `auto_edit`, `plan` for child and teen) and `coding.person.max_external_sessions` (number, minimum 1, unset follows `coding.max_external_sessions`). Additive.

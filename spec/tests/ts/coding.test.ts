@@ -154,3 +154,8 @@ test("the watchdog and cap settings are household numbers with the set defaults 
       lives_in: "household.coding_limits", honoured_by: ["home"], range: { min, step: 1 } });
   }
 });
+
+test("the tool quiet limit is a household number, default 30 minutes, minimum 1", () => {
+  expect(key("tool_quiet_minutes")).toMatchObject({ scope: "household", selector: "number", default: 30, level: "advanced",
+    lives_in: "household.coding_limits", honoured_by: ["home"], range: { min: 1, step: 1 } });
+});
