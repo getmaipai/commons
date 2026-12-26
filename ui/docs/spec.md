@@ -17,8 +17,7 @@ The owner's approved UI specification, transcribed from the supplied
 document into the repo so every session builds from the same words and
 pictures. The six reference images beside this file are the visual
 authority; this text is the contract. Where this specification and any
-earlier section of `docs/ux.md` disagree, this specification wins (the
-reconciliation program is [`../ui-reconcile-2026-09-19.md`](../ui-reconcile-2026-09-19.md)).
+earlier section of `docs/ux.md` disagree, this specification wins.
 Punctuation was normalized to the org writing standard; wording is
 otherwise the supplied document's.
 
