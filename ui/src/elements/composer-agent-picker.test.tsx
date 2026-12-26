@@ -76,7 +76,7 @@ describe("ComposerAgentPicker", () => {
     expect(row.querySelector('[data-slot="composer-agent-name"]')!.textContent).toBe("Claude Code");
     const description = row.querySelector('[data-slot="composer-agent-description"]')!;
     expect(description.textContent).toBe("Slower answers, only for you.");
-    expect(description.className).toContain("truncate");
+    expect(description.className).not.toContain("truncate"); // R2: a long description wraps to a second muted line instead of being cut to "Slower a…"
     expect(description.className).not.toContain("font-mono");
     expect(row.querySelector('[data-slot="composer-agent-meta"]')!.getAttribute("title")).toBe("41% of weekly limit used");
     expect(row.className).toContain("grid-cols-subgrid");
@@ -92,5 +92,40 @@ describe("ComposerAgentPicker", () => {
     expect(menu.className).toContain("end-0");
     expect(menu.className).toContain("w-full");
     expect(menu.className).not.toContain("w-[min(40rem");
+  });
+
+  test("the menu stays inside the viewport: it opens upward when there is room above the header, downward when there is not, and scrolls inside what is left", () => {
+    const rectAt = (top: number) => () => ({ top, bottom: top + 28, left: 0, right: 100, width: 100, height: 28, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
+    const proto = HTMLElement.prototype;
+    const original = proto.getBoundingClientRect;
+    try {
+      proto.getBoundingClientRect = rectAt(700);
+      const roomy = mount();
+      fireEvent.click(trigger(roomy));
+      const up = roomy.container.querySelector('[data-slot="composer-menu"]') as HTMLElement;
+      expect(up.className).toContain("bottom-full");
+      expect(up.className).not.toContain("top-full");
+      expect(parseInt(up.style.maxHeight, 10)).toBeLessThanOrEqual(700 - 72);
+      cleanup();
+      proto.getBoundingClientRect = rectAt(120);
+      const tight = mount();
+      fireEvent.click(trigger(tight));
+      const down = tight.container.querySelector('[data-slot="composer-menu"]') as HTMLElement;
+      expect(down.className).toContain("top-full");
+      expect(down.className).not.toContain("bottom-full");
+      expect(parseInt(down.style.maxHeight, 10)).toBeGreaterThan(0);
+    } finally {
+      proto.getBoundingClientRect = original;
+    }
+  });
+
+  test("the two sides stack until the menu is wide enough for both (container width, not screen width), so narrow rows keep their whole description", () => {
+    const view = mount();
+    fireEvent.click(trigger(view));
+    const menu = view.container.querySelector('[data-slot="composer-menu"]')!;
+    expect(menu.className).toContain("@container");
+    const grid = menu.firstElementChild!;
+    expect(grid.className).toContain("@xl:grid-cols-");
+    expect(grid.className).not.toContain("sm:grid-cols-");
   });
 });

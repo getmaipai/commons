@@ -1,3 +1,7 @@
+## [ui-v0.5.1023] - 2026-12-26
+
+- `ComposerAgentPicker`: stays inside the viewport (opens upward when there is room below the header, else downward, and scrolls inside what is left); the two sides stack by the menu's own width (container query), so narrow menus show whole rows; descriptions wrap to a second muted line instead of truncating; the icon column has a gap before the name.
+
 ## [ui-v0.5.1022] - 2026-12-26
 
 - `ComposerAgentPicker`: worker rows are one grid (icon, name, one-line description, right-aligned meta) via new item fields `icon`, `description`, `metaHint`; no monospace; the menu opens upward from the composer's right edge, as wide as the composer up to 44rem (the picker root is no longer a positioned box, so the menu anchors to the composer row).

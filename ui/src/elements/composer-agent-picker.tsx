@@ -63,6 +63,10 @@ export interface ComposerAgentPickerProps {
   align?: "start" | "end";
 }
 
+/** Room kept clear above the control for the page header, and below it for the screen edge. */
+const HEADER_ROOM = 72;
+const EDGE_ROOM = 12;
+
 function Section({ section }: { section: ComposerPickerSection }) {
   return (
     <div data-section={section.id} className="flex flex-col gap-0.5">
@@ -122,8 +126,24 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   const root = useRef<HTMLDivElement>(null);
   const [inner, setInner] = useState(false);
   const [pointed, setPointed] = useState<string | undefined>();
+  const [fit, setFit] = useState<{ below: boolean; maxHeight: number } | null>(null);
   const open = openProp ?? inner;
   const setOpen = (next: boolean) => { setInner(next); onOpenChange?.(next); };
+  // Stay inside the viewport: open upward when there is room above the control (below the header), else downward; the menu scrolls inside what is left.
+  useEffect(() => {
+    if (!open || !root.current) { setFit(null); return; }
+    const place = () => {
+      const rect = root.current!.getBoundingClientRect();
+      const above = rect.top - HEADER_ROOM;
+      const below = window.innerHeight - rect.bottom - EDGE_ROOM;
+      const wanted = 18 * 16;
+      const down = above < wanted && below > above;
+      setFit({ below: down, maxHeight: Math.max(160, Math.floor(down ? below : above)) });
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const away = (event: Event) => { if (root.current && event.target instanceof Node && !root.current.contains(event.target)) { setInner(false); onOpenChange?.(false); } };
@@ -141,13 +161,13 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
     const Icon = item.icon ? getIcon(item.icon) : null;
     const cells = (end: ReactNode) => (
       <>
-        <span className="flex size-4 items-center justify-center" data-slot="composer-agent-icon">{Icon ? <Icon aria-hidden="true" className="size-4" /> : null}</span>
+        <span className="flex size-4 items-center justify-start" data-slot="composer-agent-icon">{Icon ? <Icon aria-hidden="true" className="size-4" /> : null}</span>
         <span className="truncate text-start" data-slot="composer-agent-name">{item.name}</span>
-        <span className="text-muted-foreground min-w-0 truncate text-start text-[11px]" data-slot="composer-agent-description">{item.description ?? ""}</span>
+        <span className="text-muted-foreground min-w-0 text-start text-[11px] leading-snug" data-slot="composer-agent-description">{item.description ?? ""}</span>
         <span className="text-muted-foreground flex items-center justify-end text-[11px] tabular-nums" data-slot="composer-agent-meta" title={item.metaHint}>{end}</span>
       </>
     );
-    const rowClass = "col-span-4 grid grid-cols-subgrid items-center gap-x-2";
+    const rowClass = "col-span-4 grid grid-cols-subgrid items-center gap-x-2 text-start";
     if (item.actionLabel) {
       return (
         <ComposerMenuItem key={item.id} role="menuitem" data-action={item.id} disabled={locked} className={rowClass} onMouseEnter={() => setPointed(item.id)} onClick={() => { setOpen(false); onAction?.(item.id); }}>
@@ -166,9 +186,9 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   return (
     <div ref={root} data-slot="composer-agent-picker">
       <ComposerModelTrigger model={label} open={open} data-slot="model-selector-trigger" aria-label={ariaLabel} title={ariaLabel} aria-haspopup="menu" onClick={() => setOpen(!open)} />
-      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} className={cn("max-h-[70dvh] overflow-y-auto", detail ? "w-full max-w-[44rem]" : "")}>
-        <div className={cn("grid gap-1", detail ? "sm:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]" : "")}>
-          <div className="grid grid-cols-[1rem_max-content_minmax(0,1fr)_auto] content-start gap-x-2 gap-y-0.5 sm:border-border sm:border-e sm:pe-1" data-slot="composer-agent-workers">
+      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight } : undefined} className={cn("@container overflow-y-auto", !fit && "max-h-[70dvh]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : "")}>
+        <div className={cn("grid gap-1", detail ? "@xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]" : "")}>
+          <div className="grid grid-cols-[1.25rem_max-content_minmax(0,1fr)_auto] content-start gap-x-2 gap-y-0.5 @xl:border-border @xl:border-e @xl:pe-1" data-slot="composer-agent-workers">
             {groups.map((group) => (
               <div key={group.id} data-group={group.id} className="col-span-4 grid grid-cols-subgrid gap-y-0.5">
                 {group.label ? <div className="col-span-4"><ComposerMenuLabel>{group.label}</ComposerMenuLabel></div> : null}
