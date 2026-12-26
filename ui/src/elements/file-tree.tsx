@@ -3,6 +3,7 @@
 import type { ComponentProps } from "react";
 import { ChevronDownIcon, FileIcon, FolderIcon } from "lucide-react";
 import { cn } from "cn";
+import { i18n } from "@/kit/i18n";
 import { mono, paper } from "./surfaces";
 import { take } from "./range";
 
@@ -61,7 +62,7 @@ export function FileTree({
       {...props}
     >
       <div className="flex items-baseline justify-between px-1">
-        <span className="text-[13.5px] font-medium">{summary ? summary(files) : files === 1 ? "1 file changed" : `${files} files changed`}</span>
+        <span className="text-[13.5px] font-medium">{summary ? summary(files) : `${files} ${files === 1 ? i18n._({ id: "ui.file changed", message: "file changed" }) : i18n._({ id: "ui.files changed", message: "files changed" })}`}</span>
         <span className={cn(mono, "tabular-nums")}>
           <span className="text-status-ok-ink">
             +{totalAdditions}

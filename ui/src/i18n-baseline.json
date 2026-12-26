@@ -64,7 +64,6 @@
   "elements/diagram.tsx": 4,
   "elements/document-reference.tsx": 2,
   "elements/edit-message.tsx": 4,
-  "elements/file-tree.tsx": 1,
   "elements/mcp-server-panel.tsx": 5,
   "elements/message-actions.tsx": 6,
   "elements/message-branches.tsx": 2,
