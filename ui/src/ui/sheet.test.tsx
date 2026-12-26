@@ -27,3 +27,15 @@ describe("SheetContent grabber", () => {
     expect(document.body.querySelector("[data-slot=sheet-grabber]")).toBeNull();
   });
 });
+
+describe("SheetContent safe area", () => {
+  const content = () => document.body.querySelector("[data-slot=sheet-content]") as HTMLElement;
+  test("a bottom sheet keeps the home-indicator inset clear (zero where there is none)", () => {
+    open("bottom");
+    expect(content().className).toContain("pb-[env(safe-area-inset-bottom)]");
+  });
+  test("a side sheet is unchanged", () => {
+    open("right");
+    expect(content().className).not.toContain("safe-area-inset-bottom");
+  });
+});

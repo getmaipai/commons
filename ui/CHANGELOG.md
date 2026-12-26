@@ -1,3 +1,7 @@
+## [ui-v0.5.1027] - 2026-12-26
+
+- Sheet (side="bottom") and Drawer (direction bottom): bottom padding of `env(safe-area-inset-bottom)` so content clears a phone's home indicator. Zero where there is no inset (desktop); other sides unchanged. A caller's own `pb-*` class still wins.
+
 ## [ui-v0.5.1026] - 2026-12-26
 
 - RightPane: optional `phoneFullScreen`. On a phone the pane takes the whole screen (`h-dvh w-screen`), the top row keeps title, state and a labeled "Close" button (44px), the header and tab content pad for the safe areas, tab triggers are 44px tall. Off by default; the 22rem sheet is unchanged.
