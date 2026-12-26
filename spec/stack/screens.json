@@ -114,7 +114,7 @@
     },
     {
       "id": "licences",
-      "label": "Licences",
+      "label": "Licenses",
       "question": "Which model terms have been accepted?",
       "group": "setup",
       "tab": "models",
