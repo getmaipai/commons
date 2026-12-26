@@ -1,5 +1,6 @@
 "use client";
 
+import { formatClock as formatSharedClock } from "@/kit/format";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   AlertCircleIcon,
@@ -133,10 +134,7 @@ export const defaultCopy = (): Required<VideoPlayerCopy> => ({
 
 /** m:ss for a count of milliseconds. */
 export function formatClock(ms: number): string {
-  const total = Math.max(0, Math.floor(ms / 1000));
-  const minutes = Math.floor(total / 60);
-  const seconds = total % 60;
-  return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+  return formatSharedClock(ms / 1000);
 }
 
 /** The share of the bar to draw. A reported progress wins; with none, a slow estimate from elapsed time that never passes 90. */

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatClock } from "@/kit/format";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "cn";
 import { getIcon } from "../icons";
@@ -97,8 +98,7 @@ export interface StoryboardPlayerProps {
 
 /** `m:ss` for a position in seconds. */
 export function formatStoryboardTime(sec: number): string {
-  const whole = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+  return formatClock(sec);
 }
 
 const TICK_MS = 50;

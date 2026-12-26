@@ -2,6 +2,8 @@
 // element. Media Chrome (media-chrome/react, the rule 9b pick) draws the controls; these decide what the kit adds
 // on top: chapters and skip, FileTube's touch gestures, resume and the Up next countdown.
 
+import { formatClock } from "@/kit/format";
+
 /** One chapter: where it starts, in seconds, and its title. A chapter ends where the next one starts. */
 export interface PlayerChapter {
   start_s: number;
@@ -72,12 +74,7 @@ export const RESUME_MIN_S = 5;
 
 /** "12:40" or "1:02:03". Negative and non-finite values read as 0:00. */
 export function formatTime(seconds: number): string {
-  const total = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
-  const h = Math.floor(total / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  const s = total % 60;
-  const ss = s.toString().padStart(2, "0");
-  return h > 0 ? `${h}:${m.toString().padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+  return formatClock(seconds);
 }
 
 /** Chapters sorted by start, with duplicates and negative starts dropped. */

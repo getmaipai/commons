@@ -1,5 +1,6 @@
 "use client";
 
+import { formatClock as formatSharedClock } from "@/kit/format";
 import { i18n } from "@/kit/i18n"
 import { Children, Fragment, isValidElement, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { DownloadIcon, PauseIcon, PlayIcon, Share2Icon, BookOpenIcon, PencilIcon, LibraryIcon, WandSparklesIcon, SquareIcon, RefreshCwIcon, ChevronLeftIcon, ChevronRightIcon, GaugeIcon } from "lucide-react";
@@ -36,7 +37,7 @@ const defaultCopy = (): MusicTrackCopy => ({
   versionOf: (n, total) => i18n._({ id: "ui.Version {n} of {total}", message: "Version {n} of {total}", values: { n, total } }), queuePosition: (position) => i18n._({ id: "ui.Place in line: {position}", message: "Place in line: {position}", values: { position } }), progress: (value, elapsed) => (elapsed ? i18n._({ id: "ui.{value} percent, {elapsed} so far", message: "{value} percent, {elapsed} so far", values: { value, elapsed } }) : i18n._({ id: "ui.{value} percent", message: "{value} percent", values: { value } })), player: {},
 });
 const defaultStages = () => [i18n._({ id: "ui.Queued", message: "Queued" }), i18n._({ id: "ui.Loading", message: "Loading" }), i18n._({ id: "ui.Planning", message: "Planning" }), i18n._({ id: "ui.Making", message: "Making" }), i18n._({ id: "ui.Mixing", message: "Mixing" }), i18n._({ id: "ui.Finishing", message: "Finishing" })].map((label, i) => ({ id: String(i), label }));
-const formatSeconds = (seconds: number) => `${Math.floor(Math.max(0, seconds) / 60)}:${String(Math.floor(Math.max(0, seconds) % 60)).padStart(2, "0")}`;
+const formatSeconds = (seconds: number) => formatSharedClock(seconds);
 function download(src: string, name: string) { const link = document.createElement("a"); link.href = src; link.download = name; link.rel = "noopener"; document.body.append(link); link.click(); link.remove(); }
 function legacyEditLayout(content: ReactNode): { modes: Array<{ id: string; label: string; content: ReactNode; disabledReason?: string }>; full?: ReactNode; extra: ReactNode[] } | undefined {
   const flatten = (children: ReactNode): ReactNode[] => Children.toArray(children).flatMap(child => isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment ? flatten(child.props.children) : [child]);

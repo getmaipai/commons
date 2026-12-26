@@ -84,3 +84,12 @@ export function formatTileNumber(value: number, options: { unit?: string; maximu
   const number = new Intl.NumberFormat(kitLocaleTag(), { maximumFractionDigits }).format(value);
   return unit === "" ? number : /^[°%]/.test(unit) ? `${number}${unit}` : `${number} ${unit}`;
 }
+
+/** A playback clock: "0:59", "12:40", "1:02:03". Floors to whole seconds; negative and non-finite values read "0:00". */
+export function formatClock(seconds: number): string {
+  const whole = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+  const hours = Math.floor(whole / 3600);
+  const minutes = Math.floor((whole % 3600) / 60);
+  const rest = String(whole % 60).padStart(2, "0");
+  return hours > 0 ? `${hours}:${String(minutes).padStart(2, "0")}:${rest}` : `${minutes}:${rest}`;
+}

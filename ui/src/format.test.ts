@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { formatBytes } from "./format";
+import { formatBytes, formatClock } from "./format";
 
 describe("formatBytes", () => {
   test("promotes to the next unit when rounding reaches 1024", () => {
@@ -27,4 +27,12 @@ describe("formatBytes on values with no whole unit", () => {
     expect(formatBytes(Number.NaN)).toBe("Not reported");
     expect(formatBytes(Number.POSITIVE_INFINITY)).toBe("Not reported");
   });
+});
+
+describe("formatClock", () => {
+  const rows: Array<[number, string]> = [
+    [0, "0:00"], [59.9, "0:59"], [60, "1:00"], [3599, "59:59"], [3600, "1:00:00"], [4500, "1:15:00"],
+    [Number.NaN, "0:00"], [-5, "0:00"], [Number.POSITIVE_INFINITY, "0:00"],
+  ];
+  for (const [input, expected] of rows) test(`${input} reads ${expected}`, () => expect(formatClock(input)).toBe(expected));
 });

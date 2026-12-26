@@ -1,6 +1,7 @@
 // VIDEO-STUDIO-04 and -05 (K3): the TrackStudio timeline model. Pure functions and plain data, no DOM, so the math of trim, split,
 // delete, join order, ripple, crossfade overlap, level and fade curves is tested without a browser. The Element (track-studio.tsx)
 // draws this model; the preview engine (track-studio-engine.ts) plays it; `toPlan` is what Export hands the host.
+import { formatClock } from "@/kit/format"
 import { i18n } from "@/kit/i18n"
 
 
@@ -367,8 +368,7 @@ export function setLaneMuted(state: StudioState, id: LaneId, muted: boolean): St
 // Time words and the ruler
 
 export function formatTime(t: number): string {
-  const s = Math.max(0, Math.floor(t + 1e-6));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  return formatClock(t + 1e-6);
 }
 /** A time a person can say: "6 seconds", "1 minute 5 seconds". */
 export function spokenTime(t: number): string {

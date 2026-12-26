@@ -1,3 +1,4 @@
+import { formatClock as formatSharedClock } from "@/kit/format";
 import { useState, type MouseEvent, type ReactElement, type ReactNode, type Ref } from "react";
 import { Avatar } from "@/kit/primitives/Avatar";
 import { Card } from "@/kit/primitives/Card";
@@ -64,11 +65,7 @@ function listNames(names: readonly string[]): string {
 
 /** 75 becomes "1:15"; 3725 becomes "1:02:05". */
 export function formatClock(seconds: number): string {
-  const whole = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
-  const hours = Math.floor(whole / 3600);
-  const minutes = Math.floor((whole % 3600) / 60);
-  const rest = String(whole % 60).padStart(2, "0");
-  return hours > 0 ? `${hours}:${String(minutes).padStart(2, "0")}:${rest}` : `${minutes}:${rest}`;
+  return formatSharedClock(seconds);
 }
 
 export interface FileTileProps extends FileTileData {
