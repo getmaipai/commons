@@ -1,3 +1,7 @@
+## 0.113.0
+
+- Capability `urgent_cues`: `link/urgent_cues.py` is the one bot-neutral sender for urgent cues (smoke, a child with something dangerous, a fall, crying, a stranger, self-harm, injury). `Cue.to_wire()` refuses a kind outside the fixed list, a bad score or an unknown field, so a cue never carries words, pictures or sound; `send_cue`, `send_answer` and `send_adult_arrived` use any `pairing_flow.Send`. It decides nothing and keeps nothing: Home ranks, speaks the calm line and tells the adults. Needs spec 0.1.626 for a robot session to reach the routes. The robot-side detectors stay in each bot's repository.
+
 ## 0.112.2
 
 - Privacy fix: onnxruntime no longer phones home. Measured on macOS arm64 with onnxruntime 1.30.0 from PyPI (per-process byte counts): `import onnxruntime` alone sends nothing; about 12 s after the first InferenceSession the process connects to a Microsoft telemetry address on port 443 (about 5.3 KB out, 9.6 KB in); `onnxruntime.disable_telemetry_events()` called first still connects; `ORT_DISABLE_TELEMETRY=1` set before the import sends 0 bytes. Linux was not measured. `import maipai_bot_host` now sets the variable, the new `onnx_runtime.load()` is the one way to import onnxruntime (all five bot-host imports use it), and `drift_guard` fails a bot file that imports it directly unless the allow file lists it with a reason. Tests: variable set from an unset, "0" or empty parent environment; the seam; a source scan; the guard rule.

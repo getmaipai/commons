@@ -69,6 +69,7 @@ KNOWN: dict[str, str] = {
     "role_ports": "The bot reaches Home on the port leased for each role and refreshes the lease when one is refused (link/role_ports.py).",
     "body_api": "The bot serves the small body API the brain computer calls: look, clip, wake-events and health (link/body_api.py).",
     "reply_window": "The bot keeps listening, with no wake word, after it says a question (speech/reply_window.py).",
+    "urgent_cues": "The bot sends urgent cues from its own detectors to Home, which tells the adults (link/urgent_cues.py).",
     "quiet_sound": "The bot plays a sound it cannot turn down itself at a lower volume, then restores it (speech/quiet_action.py).",
 }
 
