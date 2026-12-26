@@ -45,3 +45,10 @@ test("once sent, the thanks line has no Cancel and an outside press does not cal
   fireEvent.pointerDown(document.body);
   expect(onCancel).not.toHaveBeenCalled();
 });
+
+test("without onToggleReason the chips are real disabled buttons", () => {
+  const view = render(<FeedbackDialog {...base} onSubmit={() => {}} />);
+  const chip = view.getByRole("button", { name: "Wrong" }) as HTMLButtonElement;
+  expect(chip.tagName).toBe("BUTTON");
+  expect(chip.disabled).toBe(true);
+});

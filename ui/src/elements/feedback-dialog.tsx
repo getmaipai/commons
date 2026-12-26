@@ -135,15 +135,15 @@ export function FeedbackDialog({
                   {reason}
                 </button>
               ) : (
-                <span
+                <button
                   key={reason}
-                  role="button"
-                  aria-disabled="true"
+                  type="button"
+                  disabled
                   aria-pressed={active}
                   className={className}
                 >
                   {reason}
-                </span>
+                </button>
               );
             })}
           </div>
