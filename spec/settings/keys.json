@@ -1221,7 +1221,7 @@
       ]
     },
     "default": "allowed",
-    "label": "Adult-only adapters",
+    "label": "Adult-only style files",
     "help": "Whether adults can use styles marked adult-only. Children and teens never can.",
     "copy": {
       "does": "Decides whether every saved style can be picked in chat.",
@@ -6515,7 +6515,7 @@
     "selector": "number",
     "default": null,
     "label": "Max outside agent sessions",
-    "help": "Limits how many outside agent sessions this person runs at once. Unset follows the home cap (coding.max_external_sessions). The home cap always wins.",
+    "help": "Limits how many outside agent sessions this person runs at once. Unset follows the home cap. The home cap always wins.",
     "copy": {
       "does": "Caps how many outside coding agents you run at once, within the home limit."
     },
