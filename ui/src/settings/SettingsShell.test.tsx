@@ -256,7 +256,7 @@ describe("SettingsShell layout: two panes from lg, a drill-in below", () => {
     expect(root.getAttribute("role")).toBe("region");
     expect(root.getAttribute("aria-label")).toBe("Chat settings");
     expect(root.className).toContain("fixed");
-    expect(root.className).toContain("left-[var(--sidebar-width-icon,52px)]");
+    expect(root.className).toContain("left-[52px]");
     expect(root.className).toContain("w-auto");
     expect(root.parentElement).toBe(document.body);
     expect(content(view.container).firstElementChild?.className).toContain("max-w-(--settings-content-max)");
