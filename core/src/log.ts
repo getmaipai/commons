@@ -28,8 +28,9 @@ export interface Logger {
   /** Logs an uncaughtException/unhandledRejection, awaits `shutdown`,
    * then exits - a fatal error leaves state a running process can't
    * trust, so this always terminates rather than limping on.
-   * Idempotent per process. */
-  installFatalErrorHandlers(shutdown?: () => Promise<void>): void;
+   * A failing or hanging `shutdown` (default limit 30 s) never blocks the
+   * exit, and a second error while exiting is ignored. Idempotent per process. */
+  installFatalErrorHandlers(shutdown?: () => Promise<void>, shutdownTimeoutMs?: number): void;
 }
 
 /**
@@ -120,14 +121,29 @@ export function createLogger(dir: string, name: string, options: LoggerOptions =
   }
 
   const fatalKey = `__maipaiFatalHandlers_${name}`;
-  function installFatalErrorHandlers(shutdown: () => Promise<void> = async () => {}): void {
+  function installFatalErrorHandlers(shutdown: () => Promise<void> = async () => {}, shutdownTimeoutMs = 30_000): void {
     const state = globalThis as typeof globalThis & Record<string, boolean | undefined>;
     if (state[fatalKey]) return;
     state[fatalKey] = true;
+    let exiting = false;
     const exitAfterLogging = async (kind: string, error: unknown): Promise<void> => {
+      if (exiting) return;
+      exiting = true;
       appendLine(`[fatal] ${kind}: ${error instanceof Error ? (error.stack ?? error.message) : format(error)}`);
       appendLine(`${name} exiting`);
-      await shutdown();
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      try {
+        await Promise.race([
+          shutdown(),
+          new Promise<void>((resolve) => {
+            timer = setTimeout(resolve, shutdownTimeoutMs);
+          }),
+        ]);
+      } catch (shutdownError) {
+        appendLine(`[fatal] shutdown failed: ${shutdownError instanceof Error ? shutdownError.message : format(shutdownError)}`);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
       process.exit(1);
     };
     process.on("uncaughtException", (error) => void exitAfterLogging("uncaughtException", error));

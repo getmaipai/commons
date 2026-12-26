@@ -94,4 +94,49 @@ describe("createLogger", () => {
       console.log = originalLog;
     }
   });
+
+  test("a fatal handler whose shutdown throws exits once and never re-enters", async () => {
+    dir = mkdtempSync(join(tmpdir(), "maipai-core-log-"));
+    const logger = createLogger(dir, "fatal-throw");
+    const realExit = process.exit;
+    const before = { u: process.listeners("uncaughtException"), r: process.listeners("unhandledRejection") };
+    const exits: unknown[] = [];
+    process.exit = ((code?: number) => {
+      exits.push(code);
+    }) as typeof process.exit;
+    try {
+      logger.installFatalErrorHandlers(async () => {
+        throw new Error("shutdown failed");
+      });
+      process.emit("uncaughtException", new Error("boom"), "uncaughtException");
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      expect(exits).toEqual([1]);
+      expect(readFileSync(join(dir, "fatal-throw.log"), "utf8").match(/exiting/g)?.length).toBe(1);
+    } finally {
+      process.exit = realExit;
+      for (const l of process.listeners("uncaughtException")) if (!before.u.includes(l)) process.off("uncaughtException", l);
+      for (const l of process.listeners("unhandledRejection")) if (!before.r.includes(l)) process.off("unhandledRejection", l);
+    }
+  });
+
+  test("a fatal handler whose shutdown hangs still exits after the timeout", async () => {
+    dir = mkdtempSync(join(tmpdir(), "maipai-core-log-"));
+    const logger = createLogger(dir, "fatal-hang");
+    const realExit = process.exit;
+    const before = { u: process.listeners("uncaughtException"), r: process.listeners("unhandledRejection") };
+    const exits: unknown[] = [];
+    process.exit = ((code?: number) => {
+      exits.push(code);
+    }) as typeof process.exit;
+    try {
+      logger.installFatalErrorHandlers(() => new Promise<void>(() => {}), 50);
+      process.emit("uncaughtException", new Error("boom"), "uncaughtException");
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      expect(exits).toEqual([1]);
+    } finally {
+      process.exit = realExit;
+      for (const l of process.listeners("uncaughtException")) if (!before.u.includes(l)) process.off("uncaughtException", l);
+      for (const l of process.listeners("unhandledRejection")) if (!before.r.includes(l)) process.off("unhandledRejection", l);
+    }
+  });
 });
