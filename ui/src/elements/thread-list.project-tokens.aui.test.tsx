@@ -40,4 +40,8 @@ describe("projects section (default-open prop and inline Show more)", () => {
     expect(list).toContain("PROJECT_LIST_PREVIEW_COUNT = 8");
     expect(list).toContain("aui_thread-list-projects-show-more");
   });
+  test("the in-project Show more row says whether the list is expanded", () => {
+    const row = list.slice(list.indexOf('data-slot="aui_thread-list-project-show-more"'));
+    expect(row.slice(0, row.indexOf("</Button>"))).toContain("aria-expanded={showAll}");
+  });
 });

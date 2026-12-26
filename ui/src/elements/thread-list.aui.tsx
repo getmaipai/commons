@@ -1118,6 +1118,7 @@ const ThreadListProjectRow: FC<{
             <Button
               variant="ghost"
               data-slot="aui_thread-list-project-show-more"
+              aria-expanded={showAll}
               className="text-muted-foreground h-[var(--aui-thread-list-project-show-more-height,2rem)] justify-start rounded-md px-[var(--aui-thread-list-project-note-padding-x,0.625rem)] text-[length:var(--aui-thread-list-project-show-more-font-size,0.875rem)] leading-5 font-normal"
               onClick={() => setShowAll((all) => !all)}
             >
