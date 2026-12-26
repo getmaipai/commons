@@ -5972,6 +5972,90 @@
     }
   },
   {
+    "key": "coding.turn_quiet_seconds",
+    "scope": "household",
+    "selector": "number",
+    "default": 300,
+    "label": "Quiet turn limit (seconds)",
+    "help": "Stops a coding turn that has shown no sign of life for this long, and frees its place in line.",
+    "copy": {
+      "does": "Cancels a coding turn that has gone silent, so a stuck agent cannot hold a slot."
+    },
+    "level": "advanced",
+    "secret": false,
+    "lives_in": "household.coding_limits",
+    "honoured_by": [
+      "home"
+    ],
+    "range": {
+      "min": 30,
+      "step": 1
+    }
+  },
+  {
+    "key": "coding.ask_expire_minutes",
+    "scope": "household",
+    "selector": "number",
+    "default": 30,
+    "label": "Unanswered ask limit (minutes)",
+    "help": "An approval or question nobody answers for this long counts as a no. Other sessions are never held up while it waits.",
+    "copy": {
+      "does": "Turns an unanswered approval into a no after this long."
+    },
+    "level": "advanced",
+    "secret": false,
+    "lives_in": "household.coding_limits",
+    "honoured_by": [
+      "home"
+    ],
+    "range": {
+      "min": 1,
+      "step": 1
+    }
+  },
+  {
+    "key": "coding.session_max_hours",
+    "scope": "household",
+    "selector": "number",
+    "default": 8,
+    "label": "Session time cap (hours)",
+    "help": "Ends a coding session's running agent after this many hours of work. Its files stay and you can start it again.",
+    "copy": {
+      "does": "Stops a coding session's agent after this many hours, keeping its files."
+    },
+    "level": "advanced",
+    "secret": false,
+    "lives_in": "household.coding_limits",
+    "honoured_by": [
+      "home"
+    ],
+    "range": {
+      "min": 1,
+      "step": 1
+    }
+  },
+  {
+    "key": "coding.session_idle_minutes",
+    "scope": "household",
+    "selector": "number",
+    "default": 30,
+    "label": "Session idle cap (minutes)",
+    "help": "Stops a coding session's agent after this long with no activity. Its files stay and you can start it again.",
+    "copy": {
+      "does": "Frees the agent of a coding session nobody is using, keeping its files."
+    },
+    "level": "advanced",
+    "secret": false,
+    "lives_in": "household.coding_limits",
+    "honoured_by": [
+      "home"
+    ],
+    "range": {
+      "min": 1,
+      "step": 1
+    }
+  },
+  {
     "key": "coding.requests_per_minute_per_key",
     "scope": "household",
     "selector": "number",

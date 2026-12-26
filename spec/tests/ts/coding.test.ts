@@ -146,3 +146,11 @@ test("the children-per-session cap is a household number, default 4, minimum 1",
   expect(key("max_children_per_session")).toMatchObject({ scope: "household", selector: "number", default: 4, level: "advanced",
     lives_in: "household.coding_limits", honoured_by: ["home"], range: { min: 1, step: 1 } });
 });
+
+test("the watchdog and cap settings are household numbers with the set defaults and minimums", () => {
+  const want: Record<string, [number, number]> = { turn_quiet_seconds: [300, 30], ask_expire_minutes: [30, 1], session_max_hours: [8, 1], session_idle_minutes: [30, 1] };
+  for (const [name, [def, min]] of Object.entries(want)) {
+    expect(key(name)).toMatchObject({ scope: "household", selector: "number", default: def, level: "advanced",
+      lives_in: "household.coding_limits", honoured_by: ["home"], range: { min, step: 1 } });
+  }
+});

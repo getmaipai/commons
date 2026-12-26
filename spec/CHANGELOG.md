@@ -1,3 +1,7 @@
+## [spec-v0.1.619] - 2026-12-25
+
+- New household settings for the coding watchdog and caps (number, advanced, group `household.coding_limits`, minimums as listed): `coding.turn_quiet_seconds` (default 300, min 30), `coding.ask_expire_minutes` (default 30, min 1), `coding.session_max_hours` (default 8, min 1), `coding.session_idle_minutes` (default 30, min 1). Additive.
+
 ## [spec-v0.1.618] - 2026-12-25
 
 - New `CodingPullRequest` (`cpr-` id, CODE-PR-01): the one record of a coding chat's pull request on the person's own git host: person, optional session and worktree, connection, host kind (`github`, `gitea`), number, link, draft, state (`open`, `merged`, `closed`), head commit, `checks` (summary state `none`, `pending`, `passing`, `failing`, `unknown`, up to 30 rows of name, state and link, and a checked-at stamp), fix attempts, provenance and clock stamp. Never a token.
