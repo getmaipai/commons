@@ -8,7 +8,7 @@ The pieces, each testable on its own: ``Embedder`` (the mel and embedding models
 extra), and the numbers a threshold is chosen from: ``false_accepts_per_hour``, ``detected`` and ``false_reject_rate``. ``recipe_record`` is
 the provenance file saved beside the model: every source with its license and hash.
 
-Recipe, in order (the whole thing is in docs/dev/name-head.md): make positive clips (the name inside sentences, spoken by local text to
+Recipe, in order (the whole thing is in docs/name-head.md): make positive clips (the name inside sentences, spoken by local text to
 speech voices, with room, noise and speed changes) and negative audio (speech without the name, household sound), embed them all with
 ``Embedder``, ``train``, pick a threshold from ``false_accepts_per_hour`` on held-out audio, check ``false_reject_rate`` on held-out name
 clips, ``export_onnx``, write ``recipe_record``.

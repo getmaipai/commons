@@ -1,6 +1,6 @@
 # ruff: noqa: E501
 # Placement: host (the Time page's Test button measures this computer's clock against a time server the person chose; no robot is involved)
-"""The server name rule and the SNTP test for the time source setting (docs/user/time.md).
+"""The server name rule and the SNTP test for the time source setting (docs/plans/time-page-shared.md).
 
 ``check_source`` is the one definition of a valid time source on the host: the word ``host`` (any case, meaning "ask this computer"), a name made of letters, digits,
 dots and dashes, or an IPv4 address, at most 63 characters (the same rule and limit as the robot's firmware, so the robot never has to refuse). ``probe`` sends one
