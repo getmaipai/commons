@@ -351,13 +351,20 @@ describe("composer reference slots share the top row", () => {
 describe("the mode list placement", () => {
   const list = [{ id: "a", label: "Ask", icon: "message-circle" }, { id: "b", label: "Picture", icon: "image" }] as never;
   const openAt = (top: number, height: number) => {
-    const original = Element.prototype.getBoundingClientRect;
-    Element.prototype.getBoundingClientRect = () => ({ top, bottom: top + 30, left: 0, right: 80, width: 80, height: 30, x: 0, y: top, toJSON() {} }) as DOMRect;
+    // HTMLElement, not Element: other files leave an own method on HTMLElement.prototype that would shadow an Element stub.
+    const original = HTMLElement.prototype.getBoundingClientRect;
+    const originalHeight = Object.getOwnPropertyDescriptor(window, "innerHeight");
+    HTMLElement.prototype.getBoundingClientRect = () => ({ top, bottom: top + 30, left: 0, right: 80, width: 80, height: 30, x: 0, y: top, toJSON() {} }) as DOMRect;
     Object.defineProperty(window, "innerHeight", { value: height, configurable: true });
-    const view = render(<ComposerModePill modes={list} mode="a" onModeChange={() => {}} />);
-    fireEvent.click(view.getByRole("button"));
-    Element.prototype.getBoundingClientRect = original;
-    return view.container.querySelector("[role=listbox]")!.getAttribute("data-side");
+    try {
+      const view = render(<ComposerModePill modes={list} mode="a" onModeChange={() => {}} />);
+      fireEvent.click(view.getByRole("button"));
+      return view.container.querySelector("[role=listbox]")!.getAttribute("data-side");
+    } finally {
+      HTMLElement.prototype.getBoundingClientRect = original;
+      if (originalHeight) Object.defineProperty(window, "innerHeight", originalHeight);
+      else Reflect.deleteProperty(window, "innerHeight");
+    }
   };
   test("opens upward with room above and downward when the box sits near the top of a window", () => {
     expect(openAt(600, 800)).toBe("top");

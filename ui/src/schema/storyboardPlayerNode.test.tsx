@@ -66,7 +66,9 @@ describe("storyboard_player node", () => {
     }));
     await view.findByText("Adjusted the doorway.");
     expect(view.getByText("Wide · Kitchen")).toBeTruthy();
-    expect(view.container.querySelector('[data-slot="storyboard-strip"] li button')?.className).toContain("border-[var(--primary)]");
+    const selected = view.container.querySelector('[data-slot="storyboard-strip"] li button');
+    expect(selected?.getAttribute("data-selected")).toBe("true");
+    expect(selected?.className).toContain("storyboard-selected-ring");
     expect(view.container.querySelector('audio[src="/bed.mp3"]')).toBeTruthy();
   });
 
@@ -95,7 +97,7 @@ describe("storyboard_player node", () => {
   test("a picture, clip or voice that is not from this origin is never loaded", async () => {
     hub({ shots: [shot("s1", "Away", 5, { picture: { url: "https://elsewhere.example.com/a.jpg" }, clip: { url: "//elsewhere.example.com/a.mp4" }, line: { speaker: "A", text: "Hi.", voice: { url: "https://elsewhere.example.com/a.wav" } } })] });
     const view = mountBlock(node());
-    await view.findByText("Hi.");
+    await view.findByRole("button", { name: "Shot 1: Away, 5 seconds" });
     const loaded = [...view.container.querySelectorAll("[src]")].map((el) => el.getAttribute("src") ?? "");
     expect(loaded.filter((src) => src.includes("elsewhere"))).toEqual([]);
   });
