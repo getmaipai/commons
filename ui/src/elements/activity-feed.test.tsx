@@ -48,4 +48,15 @@ describe("ActivityFeed", () => {
     expect(view.getByText("Working")).toBeTruthy();
     expect(view.getByText("Done")).toBeTruthy();
   });
+
+  test("Show more announces its collapsed state and the extra rows appear on click", () => {
+    const items = [1, 2, 3].map((n) => ({ id: String(n), title: `Row ${n}` }));
+    const view = render(<ActivityFeed label="Activity" maxPerDay={2} groups={[{ id: "g", label: "Today", items }]} />);
+    const button = view.getByRole("button", { name: "Show more" });
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    expect(view.queryByText("Row 3")).toBeNull();
+    fireEvent.click(button);
+    expect(view.getByText("Row 3")).toBeTruthy();
+    expect(view.queryByRole("button", { name: "Show more" })).toBeNull();
+  });
 });
