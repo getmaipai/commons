@@ -1,3 +1,8 @@
+## [spec-v0.1.623] - 2026-12-25
+
+- New person settings for outside coding agents, set by an admin for other people (control guardian in every band): `coding.person.outside_workers` (select, multiple; `claude-code`, `codex`, `claude-api`; none by default), `coding.person.outside_max_mode` (select: `plan`, `ask`, `auto_edit`, `unattended`, `full_access`; default `auto_edit`, `plan` for child and teen) and `coding.person.max_external_sessions` (number, minimum 1, unset follows `coding.max_external_sessions`). Additive.
+- New `CodingOutsideSend` (`cosend-` id): one send of a person's message to an outside coding agent: person, session, worker, provider (`anthropic`, `openai`), byte count, attachment count (0 to 1000), time, provenance and clock stamp. Counts only: never message text, a path, a file name or a key.
+
 ## [spec-v0.1.620] - 2026-12-25
 
 - `CodingEventBody`: the `tool_end` detail gains an optional `title` (string, at most 300 characters), the short label of the finished tool call. Additive; absent keeps today's events valid.

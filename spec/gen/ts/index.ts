@@ -16,6 +16,7 @@ export * from "./coding-environment.js";
 export * from "./coding-event-body.js";
 export * from "./coding-event.js";
 export * from "./coding-mode-readiness.js";
+export * from "./coding-outside-send.js";
 export * from "./coding-project-note.js";
 export * from "./coding-pull-request.js";
 export * from "./coding-session.js";

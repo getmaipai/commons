@@ -1,0 +1,13 @@
+{
+  "id": "cosend-sage001",
+  "person_id": "person-sage001",
+  "session_id": "csess-sage001",
+  "worker": "claude-code",
+  "provider": "anthropic",
+  "bytes": 1840,
+  "attachments": 2,
+  "at": "2026-12-25T10:00:00Z",
+  "provenance": "Recorded by the outside agent bridge",
+  "hlc": "1798192800000:0:sage01",
+  "text": "hello"
+}

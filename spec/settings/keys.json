@@ -6364,6 +6364,147 @@
     }
   },
   {
+    "key": "coding.person.outside_workers",
+    "scope": "person",
+    "selector": "select",
+    "default": [],
+    "label": "Outside coding agents",
+    "help": "Which outside coding agents this person may use. None are on until an admin turns them on. An outside agent sends the person's prompts and workspace text to its provider.",
+    "copy": {
+      "does": "Chooses which agents from other companies can write code for you.",
+      "options": {
+        "claude-code": "Claude Code, run on your own sign-in.",
+        "codex": "Codex, run on your own sign-in.",
+        "claude-api": "The Claude API, billed to the key you connected."
+      },
+      "option_labels": {
+        "claude-code": "Claude Code",
+        "codex": "Codex",
+        "claude-api": "Claude API"
+      }
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.coding",
+    "honoured_by": [
+      "home"
+    ],
+    "range": {
+      "options": [
+        "claude-code",
+        "codex",
+        "claude-api"
+      ],
+      "multiple": true
+    },
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "guardian"
+    },
+    "band_default": {
+      "child": [],
+      "teen": [],
+      "adult": []
+    }
+  },
+  {
+    "key": "coding.person.outside_max_mode",
+    "scope": "person",
+    "selector": "select",
+    "default": "auto_edit",
+    "label": "Highest outside agent mode",
+    "help": "The highest permission mode this person may give an outside agent. A session can use this mode or any below it.",
+    "copy": {
+      "does": "Sets the most freedom you may give an outside coding agent.",
+      "options": {
+        "plan": "The agent only plans and changes nothing.",
+        "ask": "The agent asks before each change.",
+        "auto_edit": "The agent edits files on its own and asks before anything else.",
+        "unattended": "The agent works on its own without asking.",
+        "full_access": "The agent has full access to the workspace."
+      },
+      "option_labels": {
+        "plan": "Plan only",
+        "ask": "Ask first",
+        "auto_edit": "Edit files",
+        "unattended": "Work on its own",
+        "full_access": "Full access"
+      }
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.coding",
+    "honoured_by": [
+      "home"
+    ],
+    "range": {
+      "options": [
+        "plan",
+        "ask",
+        "auto_edit",
+        "unattended",
+        "full_access"
+      ]
+    },
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "guardian"
+    },
+    "band_default": {
+      "child": "plan",
+      "teen": "plan",
+      "adult": "auto_edit"
+    }
+  },
+  {
+    "key": "coding.person.max_external_sessions",
+    "scope": "person",
+    "selector": "number",
+    "default": null,
+    "label": "Max outside agent sessions",
+    "help": "Limits how many outside agent sessions this person runs at once. Unset follows the home cap (coding.max_external_sessions). The home cap always wins.",
+    "copy": {
+      "does": "Caps how many outside agent sessions you can run at once within the home limit."
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.coding",
+    "honoured_by": [
+      "home"
+    ],
+    "range": {
+      "min": 1,
+      "step": 1
+    },
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "guardian"
+    },
+    "band_default": {
+      "child": null,
+      "teen": null,
+      "adult": null
+    }
+  },
+  {
     "key": "coding.person.daily_tokens",
     "scope": "person",
     "selector": "number",

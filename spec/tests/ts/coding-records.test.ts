@@ -14,6 +14,7 @@ import { PriceWatch } from "../../gen/ts/price-watch.js";
 import { Errand } from "../../gen/ts/errand.js";
 import { ComputerAccess } from "../../gen/ts/computer-access.js";
 import { CodingUsage } from "../../gen/ts/coding-usage.js";
+import { CodingOutsideSend } from "../../gen/ts/coding-outside-send.js";
 import { CodingCredential } from "../../gen/ts/coding-credential.js";
 import { GitConnection } from "../../gen/ts/git-connection.js";
 import { CodingPullRequest } from "../../gen/ts/coding-pull-request.js";
@@ -28,6 +29,7 @@ const cases = [
   ["coding-environment", CodingEnvironment, ["coding-environment", "coding-environment.household"], ["coding-environment.invalid-secret.invalid"]],
   ["coding-event", CodingEvent, ["coding-event", "coding-event.secret-found", "coding-event.pull_request_updated", "coding-event.checks_failed", "coding-event.checks_passed"], ["coding-event.invalid-kind.invalid"]],
   ["coding-usage", CodingUsage, ["coding-usage"], ["coding-usage.invalid-negative-tokens.invalid"]],
+  ["coding-outside-send", CodingOutsideSend, ["coding-outside-send"], ["coding-outside-send.invalid-text-field.invalid"]],
   ["coding-credential", CodingCredential, ["coding-credential", "coding-credential.cli-login"], ["coding-credential.invalid-secret.invalid"]],
   ["coding-pull-request", CodingPullRequest, ["coding-pull-request", "coding-pull-request.minimal"], ["coding-pull-request.invalid-state.invalid", "coding-pull-request.invalid-checks-state.invalid"]],
   ["git-connection", GitConnection, ["git-connection"], ["git-connection.invalid-token.invalid"]],

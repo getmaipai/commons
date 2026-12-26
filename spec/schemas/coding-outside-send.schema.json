@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/coding-outside-send.schema.json",
+  "title": "CodingOutsideSend",
+  "description": "One send of a person's message to an outside coding agent: who, which session, which worker and provider, when, how many bytes and attachments. Counts only: never message text, a path, a file name or a key. Admin-visible audit of what left the home.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "person_id",
+    "session_id",
+    "worker",
+    "provider",
+    "bytes",
+    "attachments",
+    "at",
+    "provenance",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^cosend-[a-z0-9]{6,}$"
+    },
+    "person_id": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^csess-[a-z0-9]{6,}$"
+    },
+    "worker": {
+      "type": "string",
+      "enum": [
+        "claude-code",
+        "codex",
+        "claude-api"
+      ]
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "anthropic",
+        "openai"
+      ]
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "attachments": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$",
+      "description": "Hybrid logical clock: wall_ms:counter:node."
+    }
+  }
+}
