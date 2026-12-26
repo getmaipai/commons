@@ -187,6 +187,8 @@ export function ComposerModePill({ modes, mode, onModeChange, onChosen, quiet = 
 }) {
   const [open, setOpen] = useState(false);
   const [highlighted, setHighlighted] = useState(0);
+  // The list opens upward from the pill; where the box sits high on the screen (a short window, an empty chat) there is no room above, so it opens downward instead.
+  const [below, setBelow] = useState(false);
   const button = useRef<HTMLButtonElement | null>(null);
   const list = useRef<HTMLDivElement | null>(null);
   const current = modes.find((m) => m.id === mode) ?? modes[0];
@@ -199,7 +201,7 @@ export function ComposerModePill({ modes, mode, onModeChange, onChosen, quiet = 
     setOpen(false);
     if (!onChosen) requestAnimationFrame(() => button.current?.focus({ preventScroll: true }));
   };
-  const openList = () => { setOpen(true); setHighlighted(indexOfCurrent()); requestAnimationFrame(() => list.current?.focus()); };
+  const openList = () => { const rect = button.current?.getBoundingClientRect(); if (rect) { const need = modes.length * 40 + 24; setBelow(rect.top < need && window.innerHeight - rect.bottom > rect.top); } setOpen(true); setHighlighted(indexOfCurrent()); requestAnimationFrame(() => list.current?.focus()); };
   return (
     <div data-slot="composer-mode-pill" className="relative shrink-0" onKeyDown={(e) => { if (e.key === "Escape" && open) { e.stopPropagation(); setOpen(false); button.current?.focus(); } }}>
       <button
@@ -221,7 +223,7 @@ export function ComposerModePill({ modes, mode, onModeChange, onChosen, quiet = 
           role="listbox"
           aria-label={i18n._({ id: "ui.Composer modes", message: "Composer modes" })}
           tabIndex={-1}
-          className={cn("absolute bottom-full z-50 mb-2 min-w-44 motion-reveal surface-menu p-1.5 text-popover-foreground", quiet ? "right-0 w-max text-sm" : "left-0")}
+          data-side={below ? "bottom" : "top"} className={cn("absolute z-50 min-w-44 motion-reveal surface-menu p-1.5 text-popover-foreground max-h-[60dvh] overflow-y-auto", below ? "top-full mt-2" : "bottom-full mb-2", quiet ? "right-0 w-max text-sm" : "left-0")}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setHighlighted((i) => (i + (e.key === "ArrowDown" ? 1 : -1) + modes.length) % modes.length); }
             if (e.key === "Enter") { e.preventDefault(); const chosen = modes[highlighted]; if (chosen) choose(chosen.id); }

@@ -347,3 +347,22 @@ describe("composer reference slots share the top row", () => {
     expect(group?.className).toContain("contents");
   });
 });
+
+describe("the mode list placement", () => {
+  const list = [{ id: "a", label: "Ask", icon: "message-circle" }, { id: "b", label: "Picture", icon: "image" }] as never;
+  const openAt = (top: number, height: number) => {
+    const { ComposerModePill } = require("./composer-parts");
+    const original = Element.prototype.getBoundingClientRect;
+    Element.prototype.getBoundingClientRect = () => ({ top, bottom: top + 30, left: 0, right: 80, width: 80, height: 30, x: 0, y: top, toJSON() {} }) as DOMRect;
+    Object.defineProperty(window, "innerHeight", { value: height, configurable: true });
+    const view = render(<ComposerModePill modes={list} mode="a" onModeChange={() => {}} />);
+    fireEvent.click(view.getByRole("button"));
+    Element.prototype.getBoundingClientRect = original;
+    return view.container.querySelector("[role=listbox]")!.getAttribute("data-side");
+  };
+  test("opens upward with room above and downward when the box sits near the top of a window", () => {
+    expect(openAt(600, 800)).toBe("top");
+    cleanup();
+    expect(openAt(40, 800)).toBe("bottom");
+  });
+});
