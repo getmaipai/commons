@@ -220,7 +220,9 @@ const ThreadListItemStatusContext = createContext<Readonly<Record<string, Thread
 /** What a host knows about one row beyond its title: `icon` is a kit icon name for the kind of the last activity, `line` the second line
  * (where and what now, or the last thing said), `running` swaps the icon for the activity glyph, `badge` marks needs-you or failed on the icon,
  * `attention` lifts the row into the "Needs you" group and `waited` is the time it has waited. */
-export type ThreadListRowInfo = { icon: string; line?: string; running?: boolean; badge?: "needs_you" | "failed"; attention?: boolean; waited?: string; kindLabel?: string };
+export type ThreadListRowInfo = { icon: string; line?: string; running?: boolean; badge?: "needs_you" | "failed"; attention?: boolean; waited?: string; kindLabel?: string;
+  /** The thread id of the row this one is a sub-session of: it draws indented right under that row and never in a group of its own (unless searching). */
+  parentId?: string };
 const ThreadListRowInfoContext = createContext<Readonly<Record<string, ThreadListRowInfo>> | undefined>(undefined);
 
 /** Reads the project id a host keeps in a thread's custom metadata. */
@@ -425,10 +427,11 @@ export type ThreadListGroup = { label: string; indices: number[] };
  */
 export const useThreadListGroups = (
   searchQuery = "",
-  options: { pinnable?: boolean; pinnedLabel?: string; folderIds?: ReadonlySet<string> | null; attentionIds?: ReadonlySet<string> | null; attentionLabel?: string } = {},
+  options: { pinnable?: boolean; pinnedLabel?: string; folderIds?: ReadonlySet<string> | null; attentionIds?: ReadonlySet<string> | null; attentionLabel?: string; nestedIds?: ReadonlySet<string> | null } = {},
 ) => {
   const attentionIds = options.attentionIds ?? null;
   const attentionLabel = options.attentionLabel ?? "";
+  const nestedIds = options.nestedIds ?? null;
   const pinnable = options.pinnable ?? false;
   const folderIds = options.folderIds ?? null;
   const pinnedLabel = options.pinnedLabel ?? defaultPinConfig().pinned;
@@ -454,6 +457,7 @@ export const useThreadListGroups = (
     // Projects mode, not searching: a chat in a listed project goes under
     // that project (unless pinned, when Pinned wins), never in a day group.
     const byFolder = new Map<string, number[]>();
+    const nested = (index: number) => !query && nestedIds !== null && nestedIds.has(threadIds[index] ?? "");
     const inFolder = (index: number): string | null => {
       if (!folderIds || query) return null;
       const custom = itemsById.get(threadIds[index] ?? "")?.custom;
@@ -464,14 +468,14 @@ export const useThreadListGroups = (
     const timeOf = (index: number) => dates[index]?.getTime() ?? Number.MAX_SAFE_INTEGER;
     if (folderIds && !query) {
       for (const index of [...filteredIndices].sort((a, b) => timeOf(b) - timeOf(a))) {
-        if (attentionIds?.has(threadIds[index] ?? "")) continue;
+        if (attentionIds?.has(threadIds[index] ?? "") || nested(index)) continue;
         const folderId = inFolder(index);
         if (folderId) byFolder.set(folderId, [...(byFolder.get(folderId) ?? []), index]);
       }
     }
-    const attentionIndices = attentionIds ? filteredIndices.filter((index) => attentionIds.has(threadIds[index] ?? "")) : [];
+    const attentionIndices = attentionIds ? filteredIndices.filter((index) => !nested(index) && attentionIds.has(threadIds[index] ?? "")) : [];
     const isAttention = (index: number) => attentionIndices.includes(index);
-    const looseIndices = filteredIndices.filter((index) => !isAttention(index) && inFolder(index) === null);
+    const looseIndices = filteredIndices.filter((index) => !nested(index) && !isAttention(index) && inFolder(index) === null);
     if (attentionIndices.length === 0 && !looseIndices.some((index) => dates[index])) {
       return { threadIds, filteredIndices, groups: null, looseIndices, byFolder };
     }
@@ -507,7 +511,7 @@ export const useThreadListGroups = (
       }
     }
     return { threadIds, filteredIndices, groups: result, looseIndices, byFolder };
-  }, [threadIds, threadItems, query, pinnable, pinnedLabel, folderIds, attentionIds, attentionLabel, lang]);
+  }, [threadIds, threadItems, query, pinnable, pinnedLabel, folderIds, attentionIds, attentionLabel, nestedIds, lang]);
 };
 
 const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labels?: ThreadListLabels }> = ({
@@ -529,9 +533,22 @@ const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labe
     return ids.length > 0 ? new Set(ids) : null;
   }, [rowInfo]);
   const attentionLabel = labels?.needsYou ?? i18n._({ id: "ui.Needs you", message: "Needs you" });
+  // Sub-sessions: a row whose parent is in the list nests under it (not while searching).
+  const allThreadIds = useAuiState((st) => st.threads.threadIds);
+  const kidsOf = useMemo(() => {
+    const map = new Map<string, string[]>();
+    if (!rowInfo || searchQuery.trim()) return map;
+    const known = new Set(allThreadIds);
+    for (const id of allThreadIds) {
+      const parent = rowInfo[id]?.parentId;
+      if (parent && parent !== id && known.has(parent)) map.set(parent, [...(map.get(parent) ?? []), id]);
+    }
+    return map;
+  }, [rowInfo, searchQuery, allThreadIds]);
+  const nestedIds = useMemo(() => (kidsOf.size > 0 ? new Set([...kidsOf.values()].flat()) : null), [kidsOf]);
   const { threadIds, filteredIndices, groups: allGroups, looseIndices, byFolder } = useThreadListGroups(
     searchQuery,
-    { pinnable: pin.pinnable, pinnedLabel: pin.pinned, folderIds, attentionIds, attentionLabel },
+    { pinnable: pin.pinnable, pinnedLabel: pin.pinned, folderIds, attentionIds, attentionLabel, nestedIds },
   );
   const attentionGroup = allGroups && attentionIds && allGroups[0]?.label === attentionLabel ? allGroups[0] : null;
   const groups = attentionGroup && allGroups ? allGroups.slice(1) : allGroups;
@@ -551,13 +568,20 @@ const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labe
     );
   }
 
-  const row = (index: number) => (
-    <ThreadListPrimitive.ItemByIndex
-      key={threadIds[index]}
-      index={index}
-      components={{ ThreadListItem }}
-    />
-  );
+  const row = (index: number): React.ReactNode => {
+    const id = threadIds[index] ?? "";
+    const kids = kidsOf.get(id);
+    return (
+      <Fragment key={id}>
+        <ThreadListPrimitive.ItemByIndex index={index} components={{ ThreadListItem }} />
+        {kids && kids.length > 0 ? (
+          <div data-slot="aui_thread-list-children" role="group" className="border-border ms-4 flex flex-col border-s ps-1">
+            {kids.map((kid) => row(threadIds.indexOf(kid)))}
+          </div>
+        ) : null}
+      </Fragment>
+    );
+  };
   const pinnedFolders = projects && !query && pin.pinnable ? projects.folders.filter((folder) => folder.pinned) : [];
   const pinnedProjectRows = projects
     ? pinnedFolders.map((folder) => (

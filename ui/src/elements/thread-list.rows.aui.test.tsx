@@ -56,3 +56,21 @@ describe("ThreadList rows", () => {
     expect(view.container.querySelector("[data-slot=aui_thread-list-item-line]")).toBeNull();
   });
 });
+
+describe("ThreadList sub-sessions", () => {
+  test("a child nests under its parent, outside every group, and Needs you carries the parent", async () => {
+    const rows = {
+      a: { icon: "code", line: "Local working, 2 helpers", attention: true, badge: "needs_you" as const },
+      b: { icon: "code", line: "Codex", parentId: "a", badge: "needs_you" as const },
+      c: { icon: "code", line: "Local", parentId: "a" },
+    };
+    const view = render(<Harness rows={rows} />);
+    await view.findByText("Alpha");
+    const kids = view.container.querySelector("[data-slot=aui_thread-list-children]") as HTMLElement;
+    expect(kids).toBeTruthy();
+    expect([...kids.querySelectorAll("[data-slot=aui_thread-list-item-title]")].map((n) => n.textContent)).toEqual(["Beta", "Gamma"]);
+    expect(kids.previousElementSibling?.textContent).toContain("Alpha");
+    const labels = [...view.container.querySelectorAll("[data-slot=aui_thread-list-group-label]")].map((n) => n.textContent);
+    expect(labels).toEqual(["Needs you"]);
+  });
+});
