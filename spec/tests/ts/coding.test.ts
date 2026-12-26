@@ -141,3 +141,8 @@ test("the outside-agent session cap is a household number, default 4, minimum 1"
   expect(key("max_external_sessions")).toMatchObject({ scope: "household", selector: "number", default: 4, level: "advanced",
     lives_in: "household.coding_limits", honoured_by: ["home"], range: { min: 1, step: 1 } });
 });
+
+test("the children-per-session cap is a household number, default 4, minimum 1", () => {
+  expect(key("max_children_per_session")).toMatchObject({ scope: "household", selector: "number", default: 4, level: "advanced",
+    lives_in: "household.coding_limits", honoured_by: ["home"], range: { min: 1, step: 1 } });
+});

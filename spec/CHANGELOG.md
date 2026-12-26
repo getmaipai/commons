@@ -1,3 +1,7 @@
+## [spec-v0.1.617] - 2026-12-25
+
+- New household setting `coding.max_children_per_session` (number, default 4, minimum 1, advanced, group `household.coding_limits`): how many helper sessions one coding session may start. Additive.
+
 ## [spec-v0.1.616] - 2026-12-25
 
 - New household setting `coding.max_external_sessions` (number, default 4, minimum 1, advanced, group `household.coding_limits`): how many outside-agent coding sessions work at once. Additive.
