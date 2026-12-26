@@ -348,8 +348,10 @@ export const ThreadListItems: FC<
     statuses?: Readonly<Record<string, ThreadListItemStatus>>;
     /** Two-line rows with a kind icon and a "Needs you" group, keyed by thread id. */
     rows?: Readonly<Record<string, ThreadListRowInfo>>;
+    /** Only these thread ids are listed (a host filter); unset lists every thread. */
+    visibleIds?: ReadonlySet<string> | null;
   }
-> = ({ className, searchQuery = "", pinnable, labels, projects, density = "default", groupLimit, statuses, rows, ...props }) => {
+> = ({ className, searchQuery = "", pinnable, labels, projects, density = "default", groupLimit, statuses, rows, visibleIds, ...props }) => {
   const { pin: pinLabel, unpin: unpinLabel, pinned: pinnedLabel } = labels ?? {};
   const lang = kitLocaleTag();
   const pin = useMemo(
@@ -389,7 +391,7 @@ export const ThreadListItems: FC<
           <ThreadListSkeleton />
         </AuiIf>
         <AuiIf condition={(s) => !s.threads.isLoading}>
-              <ThreadListItemGroups searchQuery={searchQuery} groupLimit={groupLimit} labels={labels} />
+              <ThreadListItemGroups searchQuery={searchQuery} groupLimit={groupLimit} labels={labels} visibleIds={visibleIds ?? null} />
         </AuiIf>
       </div>
       </ThreadListProjectsContext.Provider>
@@ -429,11 +431,12 @@ export type ThreadListGroup = { label: string; indices: number[] };
  */
 export const useThreadListGroups = (
   searchQuery = "",
-  options: { pinnable?: boolean; pinnedLabel?: string; folderIds?: ReadonlySet<string> | null; attentionIds?: ReadonlySet<string> | null; attentionLabel?: string; nestedIds?: ReadonlySet<string> | null } = {},
+  options: { pinnable?: boolean; pinnedLabel?: string; folderIds?: ReadonlySet<string> | null; attentionIds?: ReadonlySet<string> | null; attentionLabel?: string; nestedIds?: ReadonlySet<string> | null; visibleIds?: ReadonlySet<string> | null } = {},
 ) => {
   const attentionIds = options.attentionIds ?? null;
   const attentionLabel = options.attentionLabel ?? "";
   const nestedIds = options.nestedIds ?? null;
+  const visibleIds = options.visibleIds ?? null;
   const pinnable = options.pinnable ?? false;
   const folderIds = options.folderIds ?? null;
   const pinnedLabel = options.pinnedLabel ?? defaultPinConfig().pinned;
@@ -448,6 +451,7 @@ export const useThreadListGroups = (
     const dates = threadIds.map((id) => itemsById.get(id)?.lastMessageAt);
     const filteredIndices = threadIds
       .map((id, index) => ({ id, index }))
+      .filter(({ id }) => visibleIds === null || visibleIds.has(id))
       .filter(
         ({ id }) =>
           !query ||
@@ -513,13 +517,14 @@ export const useThreadListGroups = (
       }
     }
     return { threadIds, filteredIndices, groups: result, looseIndices, byFolder };
-  }, [threadIds, threadItems, query, pinnable, pinnedLabel, folderIds, attentionIds, attentionLabel, nestedIds, lang]);
+  }, [threadIds, threadItems, query, pinnable, pinnedLabel, folderIds, attentionIds, attentionLabel, nestedIds, visibleIds, lang]);
 };
 
-const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labels?: ThreadListLabels }> = ({
+const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labels?: ThreadListLabels; visibleIds?: ReadonlySet<string> | null }> = ({
   searchQuery = "",
   groupLimit,
   labels,
+  visibleIds = null,
 }) => {
   const pin = useContext(ThreadListPinContext) ?? defaultPinConfig();
   const projects = useContext(ThreadListProjectsContext);
@@ -550,7 +555,7 @@ const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labe
   const nestedIds = useMemo(() => (kidsOf.size > 0 ? new Set([...kidsOf.values()].flat()) : null), [kidsOf]);
   const { threadIds, filteredIndices, groups: allGroups, looseIndices, byFolder } = useThreadListGroups(
     searchQuery,
-    { pinnable: pin.pinnable, pinnedLabel: pin.pinned, folderIds, attentionIds, attentionLabel, nestedIds },
+    { pinnable: pin.pinnable, pinnedLabel: pin.pinned, folderIds, attentionIds, attentionLabel, nestedIds, visibleIds },
   );
   const attentionGroup = allGroups && attentionIds && allGroups[0]?.label === attentionLabel ? allGroups[0] : null;
   const groups = attentionGroup && allGroups ? allGroups.slice(1) : allGroups;

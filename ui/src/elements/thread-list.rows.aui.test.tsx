@@ -86,3 +86,15 @@ describe("ThreadList row companion picture", () => {
     expect(b.querySelector("[data-slot=aui_thread-list-item-line-avatar]")?.textContent).toBe("N");
   });
 });
+
+describe("ThreadList visibleIds", () => {
+  test("lists only the ids the host keeps", async () => {
+    function Filtered() {
+      const runtime = useRemoteThreadListRuntime({ runtimeHook: useChatRuntime, adapter: adapter() });
+      return <AssistantRuntimeProvider runtime={runtime}><ThreadListRoot><ThreadListItems density="compact" visibleIds={new Set(["a", "c"])} /></ThreadListRoot></AssistantRuntimeProvider>;
+    }
+    const view = render(<Filtered />);
+    await view.findByText("Alpha");
+    expect([...view.container.querySelectorAll("[data-slot=aui_thread-list-item-title]")].map((n) => n.textContent)).toEqual(["Alpha", "Gamma"]);
+  });
+});
