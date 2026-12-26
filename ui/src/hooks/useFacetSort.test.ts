@@ -1,5 +1,6 @@
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, expect, test } from "bun:test";
+import { createElement, type ReactNode } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { useFacetSort } from "@/kit/hooks/useFacetSort";
 
@@ -19,4 +20,12 @@ test("the typed filter debounces before landing in state", async () => {
   act(() => result.current[1].setFilter("qwen"));
   expect(result.current[0].filter).toBe("qwen");
   await waitFor(() => expect(result.current[0].filter).toBe("qwen"));
+});
+
+test("a mode or view the URL made up falls back to the default", () => {
+  const wrapper = ({ children }: { children: ReactNode }) => createElement(MemoryRouter, { initialEntries: ["/?mode=junk&view=x&sort=size"] }, children);
+  const { result } = renderHook(() => useFacetSort({ view: "grid" }), { wrapper });
+  expect(result.current[0].mode).toBe("installed");
+  expect(result.current[0].view).toBe("grid");
+  expect(result.current[0].sort).toBe("size");
 });

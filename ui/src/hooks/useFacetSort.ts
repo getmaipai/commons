@@ -4,6 +4,13 @@ import { useSearchParams } from "react-router-dom";
 export type BrowserMode = "installed" | "browse" | "updates" | "recommended";
 export type BrowserView = "list" | "grid";
 
+// The URL is typed by people and old links: a value no screen handles falls back to the default.
+const MODES: readonly BrowserMode[] = ["installed", "browse", "updates", "recommended"];
+const VIEWS: readonly BrowserView[] = ["list", "grid"];
+function oneOf<T extends string>(allowed: readonly T[], value: string | null): T | undefined {
+  return allowed.find((item) => item === value);
+}
+
 export interface FacetSortState {
   mode: BrowserMode;
   facet: string;
@@ -70,10 +77,10 @@ export function useFacetSort(defaults: FacetSortDefaults = {}): [FacetSortState,
   }, [setParams]);
 
   const state: FacetSortState = {
-    mode: (params.get("mode") as BrowserMode | null) ?? defaults.mode ?? "installed",
+    mode: oneOf(MODES, params.get("mode")) ?? defaults.mode ?? "installed",
     facet: params.get("facet") ?? defaults.facet ?? "all",
     sort: params.get("sort") ?? defaults.sort ?? "name",
-    view: (params.get("view") as BrowserView | null) ?? defaults.view ?? "list",
+    view: oneOf(VIEWS, params.get("view")) ?? defaults.view ?? "list",
     filter: filterInput,
   };
 
