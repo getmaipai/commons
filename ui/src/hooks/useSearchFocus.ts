@@ -21,7 +21,9 @@ export function useSearchFocus(ref: RefObject<HTMLInputElement | null>, options:
     function onKeyDown(event: KeyboardEvent): void {
       const target = event.target as HTMLElement | null;
       const typing = target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
-      if ((enableCmdK && event.key === "k" && (event.metaKey || event.ctrlKey)) || (event.key === "/" && !typing)) {
+      const modified = event.metaKey || event.ctrlKey || event.altKey;
+      // "/" with a modifier is a browser or app shortcut, not ours; Caps Lock sends "K".
+      if ((enableCmdK && event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) || (event.key === "/" && !typing && !modified)) {
         event.preventDefault();
         ref.current?.focus();
       }

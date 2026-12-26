@@ -44,3 +44,16 @@ test("enableCmdK: false leaves Cmd+K to another owner (a page-local field inside
   expect(document.activeElement).toBe(input);
   input.remove();
 });
+
+test("/ with a modifier held belongs to the browser or app, and Cmd+K works under Caps Lock", () => {
+  const input = withInput();
+  renderHook(() => useSearchFocus({ current: input }));
+  for (const modifier of [{ metaKey: true }, { ctrlKey: true }, { altKey: true }]) {
+    const passed = fireEvent.keyDown(window, { key: "/", ...modifier });
+    expect(passed).toBe(true);
+    expect(document.activeElement).not.toBe(input);
+  }
+  fireEvent.keyDown(window, { key: "K", metaKey: true });
+  expect(document.activeElement).toBe(input);
+  input.remove();
+});
