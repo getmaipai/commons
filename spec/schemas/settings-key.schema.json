@@ -69,6 +69,7 @@
     "default": {},
     "label": { "type": "string", "minLength": 1 },
     "help": { "type": "string" },
+    "display_scale": { "type": "number", "exclusiveMinimum": 0, "description": "Divide the stored numeric value by this factor for display and multiply edits by it before storage." },
     "confirm_off": {
       "type": "object",
       "additionalProperties": false,

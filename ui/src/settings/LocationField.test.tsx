@@ -216,7 +216,8 @@ describe("SettingRow with a location selector", () => {
       resolved: { key: "household.home", value: null, source: "default", label: "Home", level: "basic", secret: false },
     } as never;
     const r = render(<SettingRow setting={setting} onChange={async () => true} onReset={() => {}} />);
-    expect(r.getByText(/Not supported/)).toBeTruthy();
+    expect(r.getByText("Home")).toBeTruthy();
+    expect(r.container.querySelector('[data-slot="item-actions"]')?.textContent).toBe("");
   });
 });
 

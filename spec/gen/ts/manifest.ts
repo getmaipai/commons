@@ -1495,6 +1495,14 @@ export const PackageManifest = z
             default: z.any(),
             label: z.string().min(1),
             help: z.string().optional(),
+            /**Divide the stored numeric value by this factor for display and multiply edits by it before storage.*/
+            display_scale: z
+              .number()
+              .gt(0)
+              .describe(
+                "Divide the stored numeric value by this factor for display and multiply edits by it before storage.",
+              )
+              .optional(),
             /**Confirmation shown before a boolean setting is turned off.*/
             confirm_off: z
               .object({
@@ -2542,6 +2550,398 @@ export const PackageManifest = z
                       .strict()
                       .describe(
                         "A record detail screen at /settings/<area>/<section>/<id>; it is not an additional page.",
+                      )
+                      .optional(),
+                    /**Nested settings pages listed after the section's cards. The host owns their route.*/
+                    pages: z
+                      .array(
+                        z
+                          .object({
+                            id: z
+                              .string()
+                              .regex(new RegExp("^[a-z][a-z0-9-]{0,31}$")),
+                            label: z.string().min(1).max(40),
+                            summary: z.string().min(1).max(160).optional(),
+                            cards: z
+                              .array(
+                                z
+                                  .object({
+                                    /**The card's heading; the one place a group's title is written.*/
+                                    label: z
+                                      .string()
+                                      .min(1)
+                                      .max(60)
+                                      .describe(
+                                        "The card's heading; the one place a group's title is written.",
+                                      ),
+                                    /**A registry group: SettingsKey lives_in.*/
+                                    group: z
+                                      .string()
+                                      .min(1)
+                                      .describe(
+                                        "A registry group: SettingsKey lives_in.",
+                                      )
+                                      .optional(),
+                                    /**Several registry groups one view draws together (a card with a view and a scope, never with group).*/
+                                    groups: z
+                                      .array(z.string().min(1))
+                                      .min(2)
+                                      .describe(
+                                        "Several registry groups one view draws together (a card with a view and a scope, never with group).",
+                                      )
+                                      .optional(),
+                                    /**The section tab that contains this card. Omitted cards appear in the summary strip above the tabs.*/
+                                    tab: z
+                                      .string()
+                                      .regex(new RegExp("^[a-z][a-z0-9-]*$"))
+                                      .describe(
+                                        "The section tab that contains this card. Omitted cards appear in the summary strip above the tabs.",
+                                      )
+                                      .optional(),
+                                    scope: z
+                                      .enum(["household", "person", "device"])
+                                      .optional(),
+                                    /**Which key levels this card draws. Absent means basic and advanced. Expert keys are drawn only by a card in a section with id developer, whose levels are exactly [expert].*/
+                                    levels: z
+                                      .array(
+                                        z.enum(["basic", "advanced", "expert"]),
+                                      )
+                                      .min(1)
+                                      .refine(
+                                        (arr) =>
+                                          arr.every(
+                                            (item, i) => arr.indexOf(item) == i,
+                                          ),
+                                        "All items must be unique!",
+                                      )
+                                      .describe(
+                                        "Which key levels this card draws. Absent means basic and advanced. Expert keys are drawn only by a card in a section with id developer, whose levels are exactly [expert].",
+                                      )
+                                      .optional(),
+                                    /**A card of link rows to existing pages instead of keys.*/
+                                    links: z
+                                      .array(
+                                        z
+                                          .object({
+                                            label: z.string().min(1).max(60),
+                                            /**An in-app path. {self} is the only placeholder, resolved on the client to the viewer's own id; no other person id can appear.*/
+                                            href: z
+                                              .string()
+                                              .regex(
+                                                new RegExp(
+                                                  "^/([^{}]|\\{self\\})*$",
+                                                ),
+                                              )
+                                              .describe(
+                                                "An in-app path. {self} is the only placeholder, resolved on the client to the viewer's own id; no other person id can appear.",
+                                              ),
+                                            icon: z
+                                              .string()
+                                              .regex(
+                                                new RegExp("^[a-z][a-z0-9-]*$"),
+                                              )
+                                              .optional(),
+                                            /**The role ladder, most to least privileged. min_role is the lowest role that may see the thing.*/
+                                            min_role: z
+                                              .enum([
+                                                "owner",
+                                                "admin",
+                                                "adult",
+                                                "teen",
+                                                "child",
+                                                "guest",
+                                              ])
+                                              .describe(
+                                                "The role ladder, most to least privileged. min_role is the lowest role that may see the thing.",
+                                              )
+                                              .optional(),
+                                          })
+                                          .strict(),
+                                      )
+                                      .min(1)
+                                      .describe(
+                                        "A card of link rows to existing pages instead of keys.",
+                                      )
+                                      .optional(),
+                                    /**A view that is this card's body, drawn in place of the group's default rows. With a group and scope the view draws that group's keys; without them it draws no keys.*/
+                                    view: z
+                                      .enum([
+                                        "account.profile",
+                                        "account.voice",
+                                        "account.likeness",
+                                        "account.device_appearance",
+                                        "chat.skills",
+                                        "chat.shortcuts",
+                                        "home.commands",
+                                        "home.voice_catalog",
+                                        "home.engine_admin",
+                                        "stack.general",
+                                        "stack.monitor",
+                                        "stack.engines",
+                                        "stack.maintain",
+                                        "home.devices_admin",
+                                        "home.routing_stats",
+                                        "home.reference_library",
+                                        "home.pictures_library",
+                                        "home.media_library",
+                                        "home.media_pictures",
+                                        "home.media_kids",
+                                        "home.media_videos",
+                                        "home.media_music",
+                                        "home.media_styles",
+                                        "account.coding_keys",
+                                        "account.connected_accounts",
+                                        "ai.job_choices",
+                                        "ai.always_on",
+                                        "ai.glance",
+                                      ])
+                                      .describe(
+                                        "A view that is this card's body, drawn in place of the group's default rows. With a group and scope the view draws that group's keys; without them it draws no keys.",
+                                      )
+                                      .optional(),
+                                    /**One plain sentence under the card heading, for a view card. The one place that sentence is written.*/
+                                    description: z
+                                      .string()
+                                      .min(1)
+                                      .max(160)
+                                      .describe(
+                                        "One plain sentence under the card heading, for a view card. The one place that sentence is written.",
+                                      )
+                                      .optional(),
+                                    /**A view card's choices that set no setting (a switch that installs or removes a part): the one place their label and description are written.*/
+                                    choices: z
+                                      .array(
+                                        z
+                                          .object({
+                                            id: z
+                                              .string()
+                                              .regex(
+                                                new RegExp(
+                                                  "^[a-z][a-z0-9_-]*$",
+                                                ),
+                                              ),
+                                            label: z.string().min(1).max(60),
+                                            description: z
+                                              .string()
+                                              .min(1)
+                                              .max(160),
+                                          })
+                                          .strict(),
+                                      )
+                                      .min(1)
+                                      .describe(
+                                        "A view card's choices that set no setting (a switch that installs or removes a part): the one place their label and description are written.",
+                                      )
+                                      .optional(),
+                                    collapsed: z.boolean().default(false),
+                                    order: z.number().int().optional(),
+                                    /**The role ladder, most to least privileged. min_role is the lowest role that may see the thing.*/
+                                    min_role: z
+                                      .enum([
+                                        "owner",
+                                        "admin",
+                                        "adult",
+                                        "teen",
+                                        "child",
+                                        "guest",
+                                      ])
+                                      .describe(
+                                        "The role ladder, most to least privileged. min_role is the lowest role that may see the thing.",
+                                      )
+                                      .optional(),
+                                    bands: z
+                                      .array(z.enum(["child", "teen", "adult"]))
+                                      .min(1)
+                                      .refine(
+                                        (arr) =>
+                                          arr.every(
+                                            (item, i) => arr.indexOf(item) == i,
+                                          ),
+                                        "All items must be unique!",
+                                      )
+                                      .optional(),
+                                    needs: z
+                                      .array(z.string().min(1))
+                                      .refine(
+                                        (arr) =>
+                                          arr.every(
+                                            (item, i) => arr.indexOf(item) == i,
+                                          ),
+                                        "All items must be unique!",
+                                      )
+                                      .optional(),
+                                    /**Draw the card's list-choice keys as one checkbox grid: a row per list, a column per user type. The rows come from the named policy file (one definition); each column is the existing multi-select key for that user type, so the grid reads and writes the same values and keeps no second store. Those keys are hidden from the card's ordinary rows (each key is drawn once). The card's other keys still draw as rows under the grid.*/
+                                    matrix: z
+                                      .object({
+                                        /**The policy file the rows come from (spec/search/blocklists.json or spec/news/feed-lists.json). house/exposure has no spec file: the host supplies the rows at run time from the household's Home Assistant exposure list. A list in its locked_for for a column's band shows checked and disabled. A list whose offered_for leaves a column's band out shows unchecked and disabled, with the unavailable_note.*/
+                                        rows: z
+                                          .enum([
+                                            "search/blocklists",
+                                            "news/feed-lists",
+                                            "house/exposure",
+                                          ])
+                                          .describe(
+                                            "The policy file the rows come from (spec/search/blocklists.json or spec/news/feed-lists.json). house/exposure has no spec file: the host supplies the rows at run time from the household's Home Assistant exposure list. A list in its locked_for for a column's band shows checked and disabled. A list whose offered_for leaves a column's band out shows unchecked and disabled, with the unavailable_note.",
+                                          ),
+                                        /**The heading over the row labels. Omitted, the renderer says Kind of site.*/
+                                        rows_label: z
+                                          .string()
+                                          .min(1)
+                                          .max(40)
+                                          .describe(
+                                            "The heading over the row labels. Omitted, the renderer says Kind of site.",
+                                          )
+                                          .optional(),
+                                        columns: z
+                                          .array(
+                                            z
+                                              .object({
+                                                label: z
+                                                  .string()
+                                                  .min(1)
+                                                  .max(20),
+                                                /**A select key with range.multiple in this card's group and scope.*/
+                                                key: z
+                                                  .string()
+                                                  .min(1)
+                                                  .describe(
+                                                    "A select key with range.multiple in this card's group and scope.",
+                                                  ),
+                                                band: z.enum([
+                                                  "child",
+                                                  "teen",
+                                                  "adult",
+                                                ]),
+                                              })
+                                              .strict(),
+                                          )
+                                          .min(1)
+                                          .max(3),
+                                        /**The plain reason shown under the grid when any cell is locked.*/
+                                        locked_note: z
+                                          .string()
+                                          .min(1)
+                                          .describe(
+                                            "The plain reason shown under the grid when any cell is locked.",
+                                          )
+                                          .optional(),
+                                        /**The plain reason shown under the grid when a list is not offered to a column's user type.*/
+                                        unavailable_note: z
+                                          .string()
+                                          .min(1)
+                                          .describe(
+                                            "The plain reason shown under the grid when a list is not offered to a column's user type.",
+                                          )
+                                          .optional(),
+                                        /**What the person sees when a tick does not save: what happened and what to do.*/
+                                        save_error: z
+                                          .string()
+                                          .min(1)
+                                          .describe(
+                                            "What the person sees when a tick does not save: what happened and what to do.",
+                                          )
+                                          .optional(),
+                                      })
+                                      .strict()
+                                      .describe(
+                                        "Draw the card's list-choice keys as one checkbox grid: a row per list, a column per user type. The rows come from the named policy file (one definition); each column is the existing multi-select key for that user type, so the grid reads and writes the same values and keeps no second store. Those keys are hidden from the card's ordinary rows (each key is drawn once). The card's other keys still draw as rows under the grid.",
+                                      )
+                                      .optional(),
+                                    /**Named sentences a view card draws (banners, counters, badges, dialog and confirm text): the one place they are written. Placeholders in braces, such as {count}, are filled by the view.*/
+                                    copy: z
+                                      .record(
+                                        z.string(),
+                                        z.string().min(1).max(200),
+                                      )
+                                      .describe(
+                                        "Named sentences a view card draws (banners, counters, badges, dialog and confirm text): the one place they are written. Placeholders in braces, such as {count}, are filled by the view.",
+                                      )
+                                      .optional(),
+                                  })
+                                  .strict()
+                                  .describe(
+                                    "One card: either a registry group at one scope (group and scope together) or a list of link rows (links), or a view (view), never links with the others. areas-check.ts enforces the pairing.",
+                                  ),
+                              )
+                              .min(1)
+                              .optional(),
+                            /**A named view in Home's view table. The list is closed so a package cannot name one Home does not have.*/
+                            view: z
+                              .enum([
+                                "account.profile",
+                                "account.voice",
+                                "account.likeness",
+                                "account.device_appearance",
+                                "chat.skills",
+                                "chat.shortcuts",
+                                "home.commands",
+                                "home.voice_catalog",
+                                "home.engine_admin",
+                                "stack.general",
+                                "stack.monitor",
+                                "stack.engines",
+                                "stack.maintain",
+                                "home.devices_admin",
+                                "home.routing_stats",
+                                "home.reference_library",
+                                "home.pictures_library",
+                                "home.media_library",
+                                "home.media_pictures",
+                                "home.media_kids",
+                                "home.media_videos",
+                                "home.media_music",
+                                "home.media_styles",
+                                "account.coding_keys",
+                                "account.connected_accounts",
+                                "ai.job_choices",
+                                "ai.always_on",
+                                "ai.glance",
+                              ])
+                              .describe(
+                                "A named view in Home's view table. The list is closed so a package cannot name one Home does not have.",
+                              )
+                              .optional(),
+                            /**The role ladder, most to least privileged. min_role is the lowest role that may see the thing.*/
+                            min_role: z
+                              .enum([
+                                "owner",
+                                "admin",
+                                "adult",
+                                "teen",
+                                "child",
+                                "guest",
+                              ])
+                              .describe(
+                                "The role ladder, most to least privileged. min_role is the lowest role that may see the thing.",
+                              )
+                              .optional(),
+                            bands: z
+                              .array(z.enum(["child", "teen", "adult"]))
+                              .min(1)
+                              .refine(
+                                (arr) =>
+                                  arr.every(
+                                    (item, i) => arr.indexOf(item) == i,
+                                  ),
+                                "All items must be unique!",
+                              )
+                              .optional(),
+                            needs: z
+                              .array(z.string().min(1))
+                              .refine(
+                                (arr) =>
+                                  arr.every(
+                                    (item, i) => arr.indexOf(item) == i,
+                                  ),
+                                "All items must be unique!",
+                              )
+                              .optional(),
+                          })
+                          .strict(),
+                      )
+                      .min(1)
+                      .describe(
+                        "Nested settings pages listed after the section's cards. The host owns their route.",
                       )
                       .optional(),
                     /**Whether the page edits the viewer’s own settings or household settings.*/

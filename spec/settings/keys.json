@@ -1221,7 +1221,7 @@
       ]
     },
     "default": "allowed",
-    "label": "Adult-only styles",
+    "label": "Adult-only adapters",
     "help": "Whether adults can use styles marked adult-only. Children and teens never can.",
     "copy": {
       "does": "Decides whether every saved style can be picked in chat.",
@@ -2648,7 +2648,7 @@
     },
     "default": "identify",
     "label": "Robot camera watch level",
-    "help": "Robot-only device setting delivered by Home as settings_changed. The stricter of this and each person’s watch level applies.",
+    "help": "Robot-only device setting delivered by Home as settings_changed. The stricter of this and each person\u2019s watch level applies.",
     "level": "basic",
     "secret": false,
     "lives_in": "robot.hello",
@@ -2753,7 +2753,7 @@
     "selector": "boolean",
     "scope": "device",
     "default": true,
-    "label": "Wake word",
+    "label": "Answer to a wake word",
     "help": "Lets the robot wake when someone says its wake word.",
     "copy": {
       "does": "Lets the robot listen for its wake phrase."
@@ -3098,7 +3098,7 @@
     },
     "default": "default",
     "label": "Offer acceptance phrases",
-    "help": "Uses the closed default set: “go ahead” or “yes please” to accept, and “not now” or “no thanks” to decline. No gesture accepts an offer.",
+    "help": "Uses the closed default set: \u201cgo ahead\u201d or \u201cyes please\u201d to accept, and \u201cnot now\u201d or \u201cno thanks\u201d to decline. No gesture accepts an offer.",
     "level": "basic",
     "secret": false,
     "lives_in": "robot.settings",
@@ -4333,8 +4333,9 @@
     "scope": "household",
     "selector": "number",
     "default": 0,
-    "label": "Household storage cap (bytes)",
-    "help": "The total bytes the whole household's files may use. 0 means no cap is set yet - the setup wizard sets this from the disk.",
+    "label": "Household storage cap (GB)",
+    "help": "The total GB the whole household's files may use. 0 means no cap is set yet - the setup wizard sets this from the disk.",
+    "display_scale": 1073741824,
     "level": "basic",
     "secret": false,
     "lives_in": "household.storage",
@@ -4361,8 +4362,9 @@
     "scope": "person",
     "selector": "number",
     "default": 0,
-    "label": "This person's storage cap override (bytes)",
+    "label": "This person's storage cap override (GB)",
     "help": "Overrides the household's default per-person cap for this one person. 0 means no override: this person follows the household default. Set by an owner or admin.",
+    "display_scale": 1073741824,
     "level": "advanced",
     "secret": false,
     "lives_in": "person.storage",
@@ -4375,8 +4377,9 @@
     "scope": "household",
     "selector": "number",
     "default": 21474836480,
-    "label": "Default per-person storage cap (bytes)",
-    "help": "How many bytes each person may use for their own files, unless that person has their own override below.",
+    "label": "Default per-person storage cap (GB)",
+    "help": "How many GB each person may use for their own files, unless that person has their own override below.",
+    "display_scale": 1073741824,
     "level": "basic",
     "secret": false,
     "lives_in": "household.storage",
@@ -6720,7 +6723,7 @@
       ]
     },
     "default": "chat_first",
-    "label": "Big-job behaviour",
+    "label": "Big-job behavior",
     "help": "How Home shares the computer when a big job needs more room. A preset sets the quiet time, the wait and whether Home asks before lowering a job. Changing one of those by hand shows Custom.",
     "copy": {
       "does": "Chooses how much big jobs may simplify chat while they run.",
@@ -7778,7 +7781,7 @@
       ]
     },
     "default": "standard",
-    "label": "Level when nobody says",
+    "label": "Picture level when nobody says",
     "help": "Standard is fast. Boost has finer detail and takes longer. Anyone can pick a level for one picture.",
     "copy": {
       "does": "Picks how chat makes a picture if no level is named.",
@@ -7805,7 +7808,7 @@
       ]
     },
     "default": "standard",
-    "label": "Level when nobody says",
+    "label": "Video level when nobody says",
     "help": "Standard is fast and has sound. Boost has a sharper picture and takes a little longer. Anyone can pick a level for one video.",
     "copy": {
       "does": "Picks how chat makes a video if no level is named.",

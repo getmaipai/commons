@@ -63,7 +63,9 @@ export interface Section {
   tabs?: (Gated & { id: string; label: string; view?: string })[];
   view_tab?: string;
   detail?: { param: string; view: string; tabs?: SettingsTab[] };
+  pages?: AreaPage[];
 }
+export interface AreaPage extends Gated { id: string; label: string; summary?: string; cards?: AreaCard[]; view?: string }
 export type Card = AreaCard;
 export type SettingsTab = Gated & { id: string; label: string; view?: string };
 
@@ -166,13 +168,17 @@ export function visibleCards(section: Section, viewer: SettingsViewer, registry?
   return out;
 }
 
+export function visiblePages(section: Section, viewer: SettingsViewer): AreaPage[] {
+  return (section.pages ?? []).filter((page) => audienceAllows(viewer, page));
+}
+
 export function sectionVisible(section: Section, viewer: SettingsViewer, registry?: readonly SettingsKey[], honouredBy?: string): boolean {
   if (!audienceAllows(viewer, section)) return false;
   // A tabbed page remains visible if at least one of its tabs is visible.
   if (section.tabs?.length && visibleTabs(section, viewer).length === 0) return false;
   if (section.kind !== "keys") return true;
   // A keys section is hidden when it has no visible card and no view of its own.
-  return visibleCards(section, viewer, registry, honouredBy).length > 0 || Boolean(section.lead_view || section.trail_view);
+  return visibleCards(section, viewer, registry, honouredBy).length > 0 || visiblePages(section, viewer).length > 0 || Boolean(section.lead_view || section.trail_view);
 }
 
 export interface VisibleGroup {

@@ -33,6 +33,10 @@ export const SECTION_TITLES: Record<string, string> = {
   // the browser (2026-09-05).
   get "household.ai"() { return i18n._({ id: "ui.AI model tuning", message: "AI model tuning" }); },
   get "household.integrations"() { return i18n._({ id: "ui.Integrations", message: "Integrations" }); },
+  get "household.service_storage"() { return i18n._({ id: "ui.Storage and files", message: "Storage and files" }); },
+  get "household.service_other"() { return i18n._({ id: "ui.Other services", message: "Other services" }); },
+  get "household.service_mail"() { return i18n._({ id: "ui.Mail checks", message: "Mail checks" }); },
+  get "household.notice"() { return i18n._({ id: "ui.What Home may notice", message: "What Home may notice" }); },
   get "household.notifications"() { return i18n._({ id: "ui.Notifications", message: "Notifications" }); },
   get "household.storage"() { return i18n._({ id: "ui.Storage", message: "Storage" }); },
   get "person.storage"() { return i18n._({ id: "ui.My storage", message: "My storage" }); },

@@ -88,6 +88,14 @@ export const SettingsKey = z
     default: z.any(),
     label: z.string().min(1),
     help: z.string().optional(),
+    /**Divide the stored numeric value by this factor for display and multiply edits by it before storage.*/
+    display_scale: z
+      .number()
+      .gt(0)
+      .describe(
+        "Divide the stored numeric value by this factor for display and multiply edits by it before storage.",
+      )
+      .optional(),
     /**Confirmation shown before a boolean setting is turned off.*/
     confirm_off: z
       .object({

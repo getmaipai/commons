@@ -34,6 +34,7 @@ export interface AreaCard {
   tab?: string;
 }
 export interface AreaTab { id: string; label: string; view?: string; min_role?: Role; bands?: Band[]; needs?: string[] }
+export interface AreaPage { id: string; label: string; cards?: AreaCard[]; view?: string; min_role?: Role; bands?: Band[]; needs?: string[]; summary?: string }
 export interface AreaDetail { param: string; view: string; tabs?: AreaTab[] }
 export interface AreaMatrixColumn { label: string; key: string; band: Band }
 export interface AreaMatrix { rows: string; rows_label?: string; columns: AreaMatrixColumn[]; locked_note?: string; unavailable_note?: string; save_error?: string }
@@ -57,6 +58,7 @@ export interface AreaSection {
   tabs?: AreaTab[];
   view_tab?: string;
   detail?: AreaDetail;
+  pages?: AreaPage[];
 }
 export interface SettingsArea {
   id: string;
@@ -162,7 +164,7 @@ export function checkAreas(file: AreasFile, registry: RegistryKey[]): string[] {
         if (s.detail.tabs && (s.detail.tabs.length < 2 || s.detail.tabs.length > 5)) errors.push(`${where}: detail tabs must contain 2 to 5 entries`);
         if (s.detail.tabs && new Set(s.detail.tabs.map((tab) => tab.id)).size !== s.detail.tabs.length) errors.push(`${where}: detail tab ids must be unique`);
       }
-      if (s.kind === "keys" && !s.cards?.length && !s.tabs?.length) errors.push(`${where}: a keys section needs cards`);
+      if (s.kind === "keys" && !s.cards?.length && !s.tabs?.length && !s.pages?.length) errors.push(`${where}: a keys section needs cards`);
       if (s.kind === "view" && !s.view) errors.push(`${where}: a view section needs a view`);
       if (s.kind === "link" && !s.href) errors.push(`${where}: a link section needs an href`);
       if (s.kind === "keys" && (s.view || s.href)) errors.push(`${where}: a keys section holds no view or href`);
@@ -181,11 +183,26 @@ export function checkAreas(file: AreasFile, registry: RegistryKey[]): string[] {
       if (s.min_role && rank(s.min_role) > rank(area.audience.min_role)) {
         errors.push(`${where}: min_role ${s.min_role} is broader than the area's ${(s.min_role ?? area.audience.min_role)}`);
       }
-      for (const c of s.cards ?? []) {
+      const pageIds = new Set<string>();
+      for (const page of s.pages ?? []) {
+        const pageWhere = `${where}/${page.id}`;
+        if (pageIds.has(page.id)) errors.push(`${where}: duplicate page "${page.id}"`);
+        pageIds.add(page.id);
+        if (page.min_role && rank(page.min_role) > rank(area.audience.min_role)) errors.push(`${pageWhere}: min_role ${page.min_role} is broader than the area's ${area.audience.min_role}`);
+        if (s.min_role && (!page.min_role || rank(page.min_role) < rank(s.min_role))) errors.push(`${pageWhere}: audience is broader than its section min_role ${s.min_role}`);
+        if (s.bands && page.bands?.some((band) => !s.bands!.includes(band))) errors.push(`${pageWhere}: audience bands are broader than its section`);
+        if (s.needs && s.needs.some((need) => !page.needs?.includes(need))) errors.push(`${pageWhere}: audience needs are broader than its section`);
+        if (page.view !== undefined && !ALLOWED_VIEW_IDS.includes(page.view)) errors.push(`${pageWhere}: unknown view "${page.view}"`);
+      }
+      const allCards = [...(s.cards ?? []).map((card) => ({ card, page: undefined as AreaPage | undefined })), ...(s.pages ?? []).flatMap((page) => (page.cards ?? []).map((card) => ({ card, page })))];
+      for (const { card: c, page } of allCards) {
         if (c.tab && !validTabIds.has(c.tab)) errors.push(`${where}: card "${c.label}" tab "${c.tab}" is not a tab id of the section`);
         if (c.min_role && rank(c.min_role) > rank(area.audience.min_role)) {
           errors.push(`${where}: card "${c.label}" min_role ${c.min_role} is broader than the area's ${(s.min_role ?? area.audience.min_role)}`);
         }
+        if (page?.min_role && (!c.min_role || rank(c.min_role) < rank(page.min_role))) errors.push(`${where}/${page.id}: card "${c.label}" audience is broader than its page min_role ${page.min_role}`);
+        if (page?.bands && c.bands?.some((band) => !page.bands!.includes(band))) errors.push(`${where}/${page.id}: card "${c.label}" audience bands are broader than its page`);
+        if (page?.needs && page.needs.some((need) => !c.needs?.includes(need))) errors.push(`${where}/${page.id}: card "${c.label}" audience needs are broader than its page`);
         for (const l of c.links ?? []) checkHref(`${where}: link "${l.label}"`, l.href, errors);
         if (c.links && (c.group || c.scope || c.levels)) errors.push(`${where}: card "${c.label}" is a link card, so it has no group, scope or levels`);
         if (c.view !== undefined && !ALLOWED_VIEW_IDS.includes(c.view)) errors.push(`${where}: card "${c.label}" has unknown view "${c.view}"`);

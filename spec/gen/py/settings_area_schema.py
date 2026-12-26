@@ -423,6 +423,60 @@ class Detail(BaseModel):
     tabs: list[Tab] | None = Field(None, max_length=5, min_length=2)
 
 
+class Page(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: constr(pattern=r'^[a-z][a-z0-9-]{0,31}$')
+    label: constr(min_length=1, max_length=40)
+    summary: constr(min_length=1, max_length=160) | None = None
+    cards: list[Card] | None = Field(None, min_length=1)
+    view: (
+        Literal[
+            'account.profile',
+            'account.voice',
+            'account.likeness',
+            'account.device_appearance',
+            'chat.skills',
+            'chat.shortcuts',
+            'home.commands',
+            'home.voice_catalog',
+            'home.engine_admin',
+            'stack.general',
+            'stack.monitor',
+            'stack.engines',
+            'stack.maintain',
+            'home.devices_admin',
+            'home.routing_stats',
+            'home.reference_library',
+            'home.pictures_library',
+            'home.media_library',
+            'home.media_pictures',
+            'home.media_kids',
+            'home.media_videos',
+            'home.media_music',
+            'home.media_styles',
+            'account.coding_keys',
+            'account.connected_accounts',
+            'ai.job_choices',
+            'ai.always_on',
+            'ai.glance',
+        ]
+        | None
+    ) = Field(
+        None,
+        description="A named view in Home's view table. The list is closed so a package cannot name one Home does not have.",
+    )
+    min_role: Literal['owner', 'admin', 'adult', 'teen', 'child', 'guest'] | None = (
+        Field(
+            None,
+            description='The role ladder, most to least privileged. min_role is the lowest role that may see the thing.',
+        )
+    )
+    bands: list[Literal['child', 'teen', 'adult']] | None = Field(None, min_length=1)
+    needs: list[constr(min_length=1)] | None = None
+
+
 class Keyword(RootModel[constr(min_length=1)]):
     root: constr(min_length=1)
 
@@ -573,6 +627,11 @@ class Section(BaseModel):
         None, description='Tab id for a section view, lead_view or trail_view.'
     )
     detail: Detail | None = None
+    pages: list[Page] | None = Field(
+        None,
+        description="Nested settings pages listed after the section's cards. The host owns their route.",
+        min_length=1,
+    )
     scope: Literal['person', 'household'] | None = Field(
         None,
         description='Whether the page edits the viewer’s own settings or household settings.',

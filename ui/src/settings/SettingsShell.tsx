@@ -11,11 +11,13 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator } from "../ui/breadcrumb";
-import { resolveHref, visibleGroups, type Section, type SettingsAreaDef, type SettingsViewer, type SettingsTab } from "./settingsAudience";
+import { resolveHref, visibleGroups, visiblePages, type Section, type SettingsAreaDef, type SettingsViewer, type SettingsTab } from "./settingsAudience";
+import { Item, ItemContent, ItemDescription, ItemTitle } from "../dashboard/components/ui/item";
 import { i18n } from "@/kit/i18n";
 
 const ArrowUpRight = getIcon("arrow-up-right");
 const ChevronLeft = getIcon("chevron-left");
+const ChevronRight = getIcon("chevron-right");
 const PanelLeftOpen = getIcon("panel-left-open");
 const PanelLeftClose = getIcon("panel-left-close");
 
@@ -58,6 +60,8 @@ export interface SettingsShellProps {
   honouredBy?: string;
   /** The open section's id. Absent: on a phone the column is shown on its own. */
   activeSection?: string;
+  activePage?: string;
+  onOpenPage?: (id: string) => void;
   onNavigate: (to: SettingsNavigation) => void;
   /** The real href for a section row, so a click is a link a person can
    * open in a new tab. Defaults to "#". */
@@ -107,6 +111,8 @@ export function SettingsShell({
   registry,
   honouredBy,
   activeSection,
+  activePage,
+  onOpenPage,
   onNavigate,
   sectionHref,
   searchQuery,
@@ -129,8 +135,9 @@ export function SettingsShell({
   const searching = searchQuery.trim().length > 0;
   const groups = visibleGroups(area, viewer, registry, honouredBy);
   const active = groups.flatMap((g) => g.sections).find((s) => s.id === activeSection);
+  const openPage = active?.pages?.find((p) => p.id === activePage);
   const searchLabel = labels?.search ?? i18n._({ id: "ui.Search", message: "Search" });
-  const title = searching ? (labels?.results ?? i18n._({ id: "ui.Results", message: "Results" })) : (active?.label ?? area.title);
+  const title = searching ? (labels?.results ?? i18n._({ id: "ui.Results", message: "Results" })) : (openPage?.label ?? active?.label ?? area.title);
   const showColumn = !active || searching;
   const showContent = Boolean(active) || searching;
   const collapsed = Boolean(collapsible?.collapsed);
@@ -257,6 +264,9 @@ export function SettingsShell({
           ) : null}
           </div>
           <SettingsHeadingLevelContext.Provider value={2}>{children}</SettingsHeadingLevelContext.Provider>
+          {!searching && active && !openPage ? visiblePages(active, viewer).map((page) => (
+            <Item key={page.id} size="setting" render={<button type="button" onClick={() => onOpenPage?.(page.id)} aria-label={page.summary ? `${page.label}: ${page.summary}` : page.label} />} className="w-full text-left"><ItemContent><ItemTitle>{page.label}</ItemTitle>{page.summary ? <ItemDescription>{page.summary}</ItemDescription> : null}</ItemContent><ChevronRight aria-hidden className="size-4 shrink-0 text-settings-arrow" /></Item>
+          )) : null}
         </div>
       </Content>
     </SidebarProvider>

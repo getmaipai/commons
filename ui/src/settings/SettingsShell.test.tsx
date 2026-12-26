@@ -133,6 +133,15 @@ describe("SettingsShell column", () => {
 });
 
 describe("SettingsShell navigation", () => {
+  test("shows visible section pages and asks the host to open the selected page", () => {
+    const custom = { ...area("chat"), sections: area("chat").sections.map((s) => s.id === "general" ? { ...s, pages: [{ id: "privacy", label: "Privacy", summary: "What Home may notice", cards: [{ label: "Privacy", group: "household.notice", scope: "household" as const }], min_role: "adult" as const }] } : s) };
+    const onOpenPage = mock((_id: string) => {});
+    const { view } = shell({ area: custom, activePage: undefined, onOpenPage });
+    expect(view.getByText("What Home may notice")).toBeTruthy();
+    fireEvent.click(view.getByText("Privacy").closest("button")!);
+    expect(onOpenPage).toHaveBeenCalledWith("privacy");
+  });
+
   test("a click on a section asks the host to open it, with the real href", () => {
     const { view, onNavigate } = shell();
     const link = view.getByText("Personalization").closest("a")!;

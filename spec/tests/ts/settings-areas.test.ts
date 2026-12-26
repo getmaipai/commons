@@ -35,6 +35,15 @@ describe("single Settings area",()=>{
   const scope=clone(file);page(scope,"household").scope="person";expect(checkAreas(scope,registry).join(" ")).toMatch(/disagrees with section scope/);
   const sectionView=clone(file);page(sectionView,"stack").trail_view="home.engine_admin";expect(checkAreas(sectionView,registry).join(" ")).toMatch(/section-level views/);
  });
+ test("nested pages validate audience narrowing, unique ids, and one registry placement",()=>{
+  const f=clone(file);const section=page(f,"apps");section.pages=[{id:"services",label:"Services",min_role:"admin"}];
+  expect(checkAreas(f,registry)).toEqual([]);
+  section.pages.push({...section.pages[0]!,label:"Duplicate id"});expect(checkAreas(f,registry).join(" ")).toMatch(/duplicate page/);
+  const broad=clone(file);page(broad,"apps").min_role="admin";page(broad,"apps").pages=[{id:"too-wide",label:"Too wide",min_role:"owner"}];expect(checkAreas(broad,registry).join(" ")).toMatch(/broader than its section min_role/);
+  const omitted=clone(file);page(omitted,"apps").min_role="admin";page(omitted,"apps").pages=[{id:"too-wide",label:"Too wide"}];expect(checkAreas(omitted,registry).join(" ")).toMatch(/broader than its section min_role/);
+  const duplicate=clone(file);page(duplicate,"apps").pages=[{id:"again",label:"Again",cards:[{label:"Duplicate",group:"household.integrations",scope:"household"}]}];expect(checkAreas(duplicate,registry).join(" ")).toMatch(/more than one card/);
+  expect(validate({...area(),sections:area().sections.map(s=>s.id==="apps"?{...s,pages:[{id:"services",label:"Services",summary:"Manage services",min_role:"admin",cards:[{label:"Integrations",group:"household.integrations",scope:"household"}]}]}:s)})).toBe(true);
+ });
  test("preserves gated tabs and robot detail",()=>{
   expect(page(file,"media").tabs?.map(t=>t.min_role)).toEqual(["admin","admin","admin"]);
   expect(page(file,"voice").tabs?.find(t=>t.id==="robot")).toMatchObject({bands:["adult"],needs:["robot.paired","robots.enabled"]});

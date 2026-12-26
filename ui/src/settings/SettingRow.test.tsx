@@ -42,6 +42,18 @@ function numberSetting(value: number, source: "user" | "default" = "default"): M
 }
 
 describe("SettingRow - number selector", () => {
+  test("storage cap displays GB and writes bytes", async () => {
+    const base = numberSetting(21474836480);
+    const setting = { ...base, def: { ...base.def, key: "storage.person.default_cap_bytes", label: "Default per-person storage cap (GB)", default: 21474836480, display_scale: 1073741824 } } as MergedSetting;
+    const onChange = mock(() => Promise.resolve(true));
+    const { getByLabelText, getByText } = render(<SettingRow setting={setting} onChange={onChange} onReset={() => {}} />);
+    expect(getByLabelText("Default per-person storage cap (GB)")).toHaveValue(20);
+    expect(getByText("20 GB")).toBeTruthy();
+    fireEvent.change(getByLabelText("Default per-person storage cap (GB)"), { target: { value: "20" } });
+    await act(async () => { fireEvent.blur(getByLabelText("Default per-person storage cap (GB)")); });
+    expect(onChange).toHaveBeenCalledWith(21474836480);
+  });
+
   // Real bug, found live testing the Settings page (2026-09-04): a reset
   // or any external re-fetch updated the stored value but the input kept
   // showing whatever was last typed, because the local `draft` string
@@ -325,11 +337,11 @@ describe("SettingRow - secret write-only flow", () => {
   });
 
   test("clicking Set reveals a masked input with Save disabled until something is typed", () => {
-    const { getByRole, getByLabelText } = render(
+    const { getByRole, getByPlaceholderText } = render(
       <SettingRow setting={secretSetting(false)} onChange={async () => true} onReset={() => {}} />,
     );
     fireEvent.click(getByRole("button", { name: "Set" }));
-    const input = getByLabelText("Telegram bot token") as HTMLInputElement;
+    const input = getByPlaceholderText("Paste the new value") as HTMLInputElement;
     expect(input.type).toBe("password");
     expect(getByRole("button", { name: "Save" })).toBeDisabled();
     fireEvent.change(input, { target: { value: "123:abc" } });
@@ -338,42 +350,44 @@ describe("SettingRow - secret write-only flow", () => {
 
   test("saving calls onChange with the typed value and collapses back to status on success", async () => {
     const onChange = mock(() => Promise.resolve(true));
-    const { getByRole, getByLabelText, queryByLabelText } = render(
+    const { getByRole, getByPlaceholderText, queryByRole, getByText } = render(
       <SettingRow setting={secretSetting(false)} onChange={onChange} onReset={() => {}} />,
     );
     fireEvent.click(getByRole("button", { name: "Set" }));
-    fireEvent.change(getByLabelText("Telegram bot token"), { target: { value: "123:abc" } });
+    fireEvent.change(getByPlaceholderText("Paste the new value"), { target: { value: "123:abc" } });
     await act(async () => {
       fireEvent.click(getByRole("button", { name: "Save" }));
     });
     expect(onChange).toHaveBeenCalledWith("123:abc");
-    expect(queryByLabelText("Telegram bot token")).toBeNull();
+    expect(getByText("Not set")).toBeTruthy();
+    expect(queryByRole("textbox", { name: "Password" })).toBeNull();
   });
 
   test("a rejected save keeps the input open with the typed draft, not the never-returned old value", async () => {
     const onChange = mock(() => Promise.resolve(false));
-    const { getByRole, getByLabelText } = render(
+    const { getByRole, getByPlaceholderText } = render(
       <SettingRow setting={secretSetting(false)} onChange={onChange} onReset={() => {}} />,
     );
     fireEvent.click(getByRole("button", { name: "Set" }));
-    const input = getByLabelText("Telegram bot token") as HTMLInputElement;
+    const input = getByPlaceholderText("Paste the new value") as HTMLInputElement;
     fireEvent.change(input, { target: { value: "123:abc" } });
     await act(async () => {
       fireEvent.click(getByRole("button", { name: "Save" }));
     });
-    expect(getByLabelText("Telegram bot token")).toHaveValue("123:abc");
+    expect(getByPlaceholderText("Paste the new value")).toHaveValue("123:abc");
   });
 
   test("Cancel discards the draft without calling onChange", () => {
     const onChange = mock(() => Promise.resolve(true));
-    const { getByRole, getByLabelText, queryByLabelText } = render(
+    const { getByRole, getByPlaceholderText, queryByRole, getByText } = render(
       <SettingRow setting={secretSetting(false)} onChange={onChange} onReset={() => {}} />,
     );
     fireEvent.click(getByRole("button", { name: "Set" }));
-    fireEvent.change(getByLabelText("Telegram bot token"), { target: { value: "123:abc" } });
+    fireEvent.change(getByPlaceholderText("Paste the new value"), { target: { value: "123:abc" } });
     fireEvent.click(getByRole("button", { name: "Cancel" }));
     expect(onChange).not.toHaveBeenCalled();
-    expect(queryByLabelText("Telegram bot token")).toBeNull();
+    expect(getByText("Not set")).toBeTruthy();
+    expect(queryByRole("dialog")).toBeNull();
   });
 
   // A code review (2026-09-06) found this write flow made voice.hf_token
@@ -564,17 +578,17 @@ describe("SettingRow - text selector reads as a value plus Change", () => {
 
   test("Cancel and Escape discard the edit without writing", () => {
     const onChange = mock(() => Promise.resolve(true));
-    const { getByRole, queryByRole } = render(<SettingRow setting={makeSetting({ selector: "text", value: "old" })} onChange={onChange} onReset={() => {}} />);
+    const { getByRole, queryAllByRole } = render(<SettingRow setting={makeSetting({ selector: "text", value: "old" })} onChange={onChange} onReset={() => {}} />);
     fireEvent.click(getByRole("button", { name: "Change" }));
     fireEvent.change(getByRole("textbox"), { target: { value: "new" } });
     fireEvent.click(getByRole("button", { name: "Cancel" }));
     expect(onChange).not.toHaveBeenCalled();
-    expect(queryByRole("textbox")).toBeNull();
+    expect(queryAllByRole("textbox")).toHaveLength(1);
     fireEvent.click(getByRole("button", { name: "Change" }));
     fireEvent.change(getByRole("textbox"), { target: { value: "other" } });
     fireEvent.keyDown(getByRole("textbox"), { key: "Escape" });
     expect(onChange).not.toHaveBeenCalled();
-    expect(queryByRole("textbox")).toBeNull();
+    expect(queryAllByRole("textbox")).toHaveLength(1);
   });
 
   test("an empty value reads Not set", () => {
@@ -594,9 +608,9 @@ describe("SettingRow - a secret is never echoed", () => {
 
   test("the editor is a password field and starts empty", () => {
     const setting = makeSetting({ selector: "text", key: "search.brave_api_key", value: "s3cr3t-token-value", secret: true, isSet: true });
-    const { getByRole, getByLabelText } = render(<SettingRow setting={setting} onChange={async () => true} onReset={() => {}} />);
+    const { getByRole, getByPlaceholderText } = render(<SettingRow setting={setting} onChange={async () => true} onReset={() => {}} />);
     fireEvent.click(getByRole("button", { name: "Change" }));
-    const input = getByLabelText("Sample setting") as HTMLInputElement;
+    const input = getByPlaceholderText("Paste the new value") as HTMLInputElement;
     expect(input.type).toBe("password");
     expect(input.value).toBe("");
   });
@@ -691,9 +705,10 @@ describe("SettingRow - select with range.multiple", () => {
 });
 
 describe("SettingRow - unknown selector and reset", () => {
-  test("a selector with no real key yet says so instead of drawing nothing", () => {
+  test("a selector the table does not know renders no placeholder", () => {
     const { getByText } = render(<SettingRow setting={makeSetting({ selector: "duration", value: 5 })} onChange={async () => true} onReset={() => {}} />);
-    expect(getByText("Not supported in this hub version yet.")).toBeTruthy();
+    expect(getByText("Sample setting")).toBeTruthy();
+    expect(document.body.textContent).not.toContain("Not supported in this hub version yet.");
   });
 
   test("a settings row title may wrap to two lines inside its column instead of running under a badge", () => {
@@ -725,6 +740,18 @@ describe("SettingRow - unknown selector and reset", () => {
     rerender(<SettingRow setting={makeSetting({ selector: "boolean", value: true, source: "user" })} onChange={async () => true} onReset={onReset} showReset />);
     fireEvent.click(getByRole("button", { name: "Reset to default" }));
     expect(onReset).toHaveBeenCalled();
+  });
+});
+
+describe("SettingRow - text dialog", () => {
+  test("Change opens the text dialog without an inline editor", () => {
+    const base = numberSetting(5);
+    const setting = { ...base, def: { ...base.def, key: "example.text", selector: "text", default: "hello", label: "Text setting" }, resolved: { ...base.resolved, value: "hello" } } as unknown as MergedSetting;
+    const { getByRole, queryByRole } = render(<SettingRow setting={setting} onChange={async () => true} onReset={() => {}} />);
+    fireEvent.click(getByRole("button", { name: "Change" }));
+    expect(getByRole("dialog")).toBeTruthy();
+    expect(getByRole("textbox", { name: "Text setting" })).toHaveValue("hello");
+    expect(queryByRole("textbox", { name: "Text setting" })).toBeTruthy();
   });
 });
 

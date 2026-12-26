@@ -77,8 +77,10 @@ export interface SettingRowProps {
 export function SettingRow({ setting, onChange, onReset, disabled: disabledProp, selfPersonId, people, optionsFrom, places, beforeChange, note: summary, lockedReason, action, showReset = false, error, onEdit }: SettingRowProps) {
   const disabled = disabledProp || Boolean(lockedReason);
   const { def, resolved } = setting;
+  const displayScale = (def as typeof def & { display_scale?: number }).display_scale ?? 1;
+  const displayValue = typeof resolved.value === "number" && displayScale !== 1 ? resolved.value / displayScale : resolved.value;
   const titleId = useId();
-  const [draft, setDraft] = useState<string>(String(resolved.value ?? ""));
+  const [draft, setDraft] = useState<string>(String(displayValue ?? ""));
   const [editing, setEditing] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const editorRef = useRef<HTMLInputElement>(null);
@@ -155,8 +157,8 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
   // `draft` re-syncs only when the resolved value itself changes (a reset,
   // a reload, our own commit echoing back), never mid-keystroke.
   useEffect(() => {
-    setDraft(String(resolved.value ?? ""));
-  }, [resolved.value]);
+    setDraft(String(displayValue ?? ""));
+  }, [resolved.value, displayValue]);
 
   // Two bugs a code review (2026-09-04) found: `Number("")` is 0, so
   // clearing and blurring silently committed 0 (a trimmed empty string
@@ -165,65 +167,29 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
   async function commitDraft(): Promise<boolean> {
     const trimmed = draft.trim();
     if (trimmed === "") {
-      setDraft(String(resolved.value ?? ""));
+      setDraft(String(displayValue ?? ""));
       return false;
     }
     let value: unknown = trimmed;
     if (def.selector === "number") {
       const n = Number(trimmed);
       if (Number.isNaN(n)) {
-        setDraft(String(resolved.value ?? ""));
+        setDraft(String(displayValue ?? ""));
         return false;
       }
-      value = n;
+      value = n * displayScale;
     }
     const ok = await write(value);
-    if (!ok) setDraft(String(resolved.value ?? ""));
+      if (!ok) setDraft(String(displayValue ?? ""));
     return ok;
   }
 
   let control: ReactNode;
-  let rowSummary = summary;
+  let rowSummary = summary ?? (displayScale !== 1 ? (resolved.value == null || resolved.value === 0 ? i18n._({ id: "ui.Not set", message: "Not set" }) : `${displayValue} GB`) : undefined);
   if (resolved.secret && SECRETS_WITH_DEDICATED_FLOWS.has(def.key)) {
     control = <span className="text-sm text-settings-helper">{resolved.isSet ? i18n._({ id: "ui.Set", message: "Set" }) : i18n._({ id: "ui.Not set", message: "Not set" })}</span>;
   } else if (resolved.secret) {
-    control = secretEditing ? (
-      <>
-        <HitField pad={10}><Input
-          size="row"
-          type="password"
-          className="w-56"
-          placeholder={i18n._({ id: "ui.Paste the new value", message: "Paste the new value" })}
-          value={secretDraft}
-          disabled={secretSaving}
-          onChange={(e) => setSecretDraft(e.target.value)}
-          aria-label={def.label}
-          autoComplete="off"
-        /></HitField>
-        <Button type="button" size="row" disabled={secretSaving || !secretDraft} onClick={commitSecret}>
-          {secretSaving ? i18n._({ id: "ui.Saving…", message: "Saving…" }) : i18n._({ id: "ui.Save", message: "Save" })}
-        </Button>
-        <Button
-          type="button"
-          size="row"
-          variant="secondary"
-          disabled={secretSaving}
-          onClick={() => {
-            setSecretDraft("");
-            setSecretEditing(false);
-          }}
-        >
-          {i18n._({ id: "ui.Cancel", message: "Cancel" })}
-        </Button>
-      </>
-    ) : (
-      <>
-        <span className="text-sm text-settings-helper">{resolved.isSet ? i18n._({ id: "ui.Set", message: "Set" }) : i18n._({ id: "ui.Not set", message: "Not set" })}</span>
-        <Button type="button" size="row" variant="secondary" disabled={disabled} aria-describedby={titleId} onClick={() => setSecretEditing(true)}>
-          {resolved.isSet ? i18n._({ id: "ui.Change", message: "Change" }) : i18n._({ id: "ui.Set (verb)", message: "Set" })}
-        </Button>
-      </>
-    );
+    control = secretEditing ? <><HitField pad={10}><Input size="row" type="password" className="w-56" placeholder={i18n._({ id: "ui.Paste the new value", message: "Paste the new value" })} value={secretDraft} disabled={secretSaving} onChange={(e) => setSecretDraft(e.target.value)} aria-label={def.label} autoComplete="off" /></HitField><Button type="button" size="row" disabled={secretSaving || !secretDraft} onClick={commitSecret}>{secretSaving ? i18n._({ id: "ui.Saving…", message: "Saving…" }) : i18n._({ id: "ui.Save", message: "Save" })}</Button><Button type="button" size="row" variant="secondary" disabled={secretSaving} onClick={() => { setSecretDraft(""); setSecretEditing(false); }}>{i18n._({ id: "ui.Cancel", message: "Cancel" })}</Button></> : <><span className="text-sm text-settings-helper">{resolved.isSet ? i18n._({ id: "ui.Set", message: "Set" }) : i18n._({ id: "ui.Not set", message: "Not set" })}</span><Button type="button" size="row" variant="secondary" disabled={disabled} aria-describedby={titleId} onClick={() => setSecretEditing(true)}>{resolved.isSet ? i18n._({ id: "ui.Change", message: "Change" }) : i18n._({ id: "ui.Set (verb)", message: "Set" })}</Button></>;
   } else if (def.selector === "boolean") {
     const confirmOff = (def as typeof def & { confirm_off?: { title: string; body: string; action: string } }).confirm_off;
     control = (
@@ -320,7 +286,7 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
         </SelectContent>
       </Select>
     );
-    if (unavailable) rowSummary = i18n._({ id: "ui.Options are not available here.", message: "Options are not available here." });
+    if (unavailable && options.length > 0) rowSummary = i18n._({ id: "ui.Options are not available here.", message: "Options are not available here." });
   } else if (def.selector === "number") {
     const range = def.range as { min?: number; max?: number } | undefined;
     control = (
@@ -328,8 +294,9 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
         size="row"
         type="number"
         className="w-28"
-        min={range?.min}
-        max={range?.max}
+        min={range?.min == null ? undefined : range.min / displayScale}
+        max={range?.max == null ? undefined : range.max / displayScale}
+        step={displayScale === 1 ? undefined : "any"}
         value={draft}
         disabled={disabled}
         onChange={(e) => { setDraft(e.target.value); onEdit?.(); }}
@@ -359,51 +326,9 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
     );
   } else if (def.selector === "text") {
     // Text and URL values read as the value, muted and monospaced with a
-    // middle ellipsis, plus a Change button that opens an inline editor.
+    // middle ellipsis, plus a Change button that opens a dialog editor.
     const current = String(resolved.value ?? "");
-    control = editing ? (
-      <>
-        <HitField pad={10}><Input
-          size="row"
-          className="w-64"
-          value={draft}
-          disabled={disabled}
-          ref={editorRef}
-          onChange={(e) => { setDraft(e.target.value); onEdit?.(); }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") void commitDraft().then((ok) => ok && setEditing(false));
-            if (e.key === "Escape") {
-              setDraft(current);
-              setEditing(false);
-            }
-          }}
-          aria-label={def.label}
-        /></HitField>
-        <Button type="button" size="row" disabled={disabled} onClick={() => void commitDraft().then((ok) => ok && setEditing(false))}>
-          {i18n._({ id: "ui.Save", message: "Save" })}
-        </Button>
-        <Button
-          type="button"
-          size="row"
-          variant="secondary"
-          onClick={() => {
-            setDraft(current);
-            setEditing(false);
-          }}
-        >
-          {i18n._({ id: "ui.Cancel", message: "Cancel" })}
-        </Button>
-      </>
-    ) : (
-      <>
-        <span title={current} className="min-w-0 max-w-full truncate font-mono text-[13px] text-settings-helper">
-          {current ? middleEllipsis(current) : i18n._({ id: "ui.Not set", message: "Not set" })}
-        </span>
-        <Button type="button" size="row" variant="secondary" disabled={disabled} aria-describedby={titleId} onClick={() => setEditing(true)}>
-          {i18n._({ id: "ui.Change", message: "Change" })}
-        </Button>
-      </>
-    );
+    control = <><span title={current} className="min-w-0 max-w-full truncate font-mono text-[13px] text-settings-helper">{current ? middleEllipsis(current) : i18n._({ id: "ui.Not set", message: "Not set" })}</span><Button type="button" size="row" variant="secondary" disabled={disabled} aria-describedby={titleId} onClick={() => { setDraft(current); setEditing(true); }}>{i18n._({ id: "ui.Change", message: "Change" })}</Button></>;
   } else if (def.selector === "person" && (def.range as { multiple?: boolean } | undefined)?.multiple) {
     control = (
       <PersonMultiSelect
@@ -431,7 +356,7 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
   } else {
     // duration, entity, area, media, and a scalar `person`: typed by the
     // spec's selector vocabulary but with no real registry key yet.
-    control = <span className="text-sm text-settings-helper">{i18n._({ id: "ui.Not supported in this hub version yet.", message: "Not supported in this hub version yet." })}</span>;
+    control = null;
   }
 
   // A switch is small enough to stay beside the text on a phone; every other
@@ -463,6 +388,7 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
         ) : null}
       </ItemContent>
       <ItemActions className={stacks ? "w-full min-w-0 flex-wrap sm:w-auto sm:flex-nowrap" : "min-w-0"}>{control}</ItemActions>
+      {def.selector === "text" && !resolved.secret ? <Dialog open={editing} onOpenChange={(open) => { setEditing(open); if (!open) setDraft(String(resolved.value ?? "")); }}><DialogContent><DialogHeader><DialogTitle>{def.label}</DialogTitle>{def.help ? <DialogDescription>{def.help}</DialogDescription> : null}</DialogHeader><Input size="row" value={draft} disabled={disabled} aria-label={def.label} onChange={(e) => { setDraft(e.target.value); onEdit?.(); }} onKeyDown={(e) => { if (e.key === "Escape") { setDraft(String(resolved.value ?? "")); setEditing(false); } }} /><DialogFooter><Button type="button" variant="outline" size="row" onClick={() => setEditing(false)}>{i18n._({ id: "ui.Cancel", message: "Cancel" })}</Button><Button type="button" size="row" disabled={disabled} onClick={async () => { if (await commitDraft()) setEditing(false); }}>{i18n._({ id: "ui.Save", message: "Save" })}</Button></DialogFooter></DialogContent></Dialog> : null}
     </Item>
   );
 }

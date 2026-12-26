@@ -10,6 +10,7 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    PositiveFloat,
     ValidationInfo,
     constr,
     field_validator,
@@ -150,6 +151,10 @@ class SettingsKey(BaseModel):
     default: Any
     label: constr(min_length=1)
     help: str | None = None
+    display_scale: PositiveFloat | None = Field(
+        None,
+        description='Divide the stored numeric value by this factor for display and multiply edits by it before storage.',
+    )
     confirm_off: ConfirmOff | None = Field(
         None, description='Confirmation shown before a boolean setting is turned off.'
     )
