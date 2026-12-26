@@ -13,8 +13,8 @@ export function formatRelative(iso: string, now: Date = new Date()): string {
   if (diffH < 24) return i18n._({ id: "ui.{hours}h", message: "{hours}h", values: { hours: diffH } });
   const dayDiff = calendarDayDiff(now, new Date(then));
   if (dayDiff === 1) return i18n._({ id: "ui.Yesterday", message: "Yesterday" });
-  const diffD = Math.floor(diffMs / 86_400_000);
-  if (diffD < 7) return i18n._({ id: "ui.{days}d", message: "{days}d", values: { days: diffD } });
+  // Calendar days, the same measure as Yesterday: elapsed 24 hour blocks would say "1d" for two evenings ago.
+  if (dayDiff < 7) return i18n._({ id: "ui.{days}d", message: "{days}d", values: { days: dayDiff } });
   return shortDate(then, now);
 }
 
