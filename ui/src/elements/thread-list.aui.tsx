@@ -5,6 +5,7 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Skeleton } from "./ui/skeleton";
+import { SafeImage } from "../primitives/SafeImage";
 import { cn } from "cn";
 import {
   AuiIf,
@@ -1283,7 +1284,7 @@ export const ThreadListItem: FC = () => {
                 <ThreadListItemPrimitive.Title fallback={i18n._({ id: "ui.New Chat", message: "New Chat" })} />
               </span>
               {info.line ? <span data-slot="aui_thread-list-item-line" className="text-muted-foreground flex min-w-0 items-center gap-1 text-xs leading-4">
-                {info.lineAvatar ? (info.lineAvatar.src ? <img data-slot="aui_thread-list-item-line-avatar" src={info.lineAvatar.src} alt="" className="size-3.5 shrink-0 rounded-full object-cover" /> : <span aria-hidden data-slot="aui_thread-list-item-line-avatar" className="bg-muted text-muted-foreground flex size-3.5 shrink-0 items-center justify-center rounded-full text-[9px] leading-none">{info.lineAvatar.initial}</span>) : null}
+                {info.lineAvatar ? (info.lineAvatar.src ? <SafeImage data-slot="aui_thread-list-item-line-avatar" src={info.lineAvatar.src} alt="" className="size-3.5 shrink-0 rounded-full object-cover" /> : <span aria-hidden data-slot="aui_thread-list-item-line-avatar" className="bg-muted text-muted-foreground flex size-3.5 shrink-0 items-center justify-center rounded-full text-[9px] leading-none">{info.lineAvatar.initial}</span>) : null}
                 <span className="min-w-0 truncate">{info.line}</span>
               </span> : null}
             </span>
