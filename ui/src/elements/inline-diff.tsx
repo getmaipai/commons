@@ -41,7 +41,7 @@ export function InlineDiff({ path, patch, maxLines, className }: InlineDiffProps
         <span className="truncate">{path}</span>
         <span data-slot="inline-diff-stat" className="tabular-nums">{`+${additions} -${deletions}`}</span>
       </figcaption>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto overflow-y-hidden">
         {shown.map((line, i) => (
           <div key={i} data-slot="inline-diff-line" data-kind={line.kind} className={cn("flex whitespace-pre px-3", line.kind === "add" && "bg-[color:color-mix(in_srgb,var(--pro-add,var(--status-ok))_14%,transparent)]", line.kind === "del" && "bg-[color:color-mix(in_srgb,var(--pro-del,var(--status-error))_14%,transparent)]", line.kind === "hunk" && "text-muted-foreground")}>
             <span aria-hidden className="w-4 shrink-0 select-none text-muted-foreground">{mark[line.kind]}</span>
