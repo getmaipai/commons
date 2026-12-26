@@ -23,6 +23,7 @@ export function FileTree({
   onSelect,
   totalAdditions,
   totalDeletions,
+  summary,
   className,
   ...props
 }: Omit<
@@ -40,6 +41,8 @@ export function FileTree({
   onSelect?: (path: string) => void;
   totalAdditions: number;
   totalDeletions: number;
+  /** The heading for the number of changed files, already plural and translated by the host. Defaults to English "1 file changed" / "N files changed". */
+  summary?: (files: number) => string;
 }) {
   const files = nodes.filter((node) => node.kind === "file").length;
   const interactive = onSelect !== undefined;
@@ -58,7 +61,7 @@ export function FileTree({
       {...props}
     >
       <div className="flex items-baseline justify-between px-1">
-        <span className="text-[13.5px] font-medium">{files} files changed</span>
+        <span className="text-[13.5px] font-medium">{summary ? summary(files) : files === 1 ? "1 file changed" : `${files} files changed`}</span>
         <span className={cn(mono, "tabular-nums")}>
           <span className="text-status-ok-ink">
             +{totalAdditions}

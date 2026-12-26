@@ -36,6 +36,18 @@ describe("FileTree live and selection", () => {
     expect(container.querySelector("[aria-selected], [tabindex], [role]")).toBeNull();
   });
 
+  test("the heading is a proper plural, and the host can pass its own (translated) wording", () => {
+    const one = render(<FileTree nodes={NODES.slice(0, 2)} live totalAdditions={4} totalDeletions={1} />);
+    expect(one.container.textContent).toContain("1 file changed");
+    expect(one.container.textContent).not.toContain("1 files changed");
+    cleanup();
+    const two = render(<FileTree nodes={NODES} live totalAdditions={6} totalDeletions={1} />);
+    expect(two.container.textContent).toContain("2 files changed");
+    cleanup();
+    const custom = render(<FileTree nodes={NODES} live totalAdditions={6} totalDeletions={1} summary={(n) => `${n} archivos`} />);
+    expect(custom.container.textContent).toContain("2 archivos");
+  });
+
   test("selectedPath marks one row aria-selected", () => {
     const { container } = render(<FileTree nodes={NODES} live selectedPath="src/b.ts" totalAdditions={6} totalDeletions={1} />);
     const selected = container.querySelectorAll("[aria-selected='true']");
