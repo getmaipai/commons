@@ -113,3 +113,8 @@ describe("ease tokens", () => {
     }
   })
 })
+
+test("large touch targets keep the page header on one row tall enough for the buttons (phone title was clipped at the top)", () => {
+  const css = readFileSync(new URL("./tokens.css", import.meta.url), "utf8");
+  expect(css).toMatch(/html\[data-ease-targets="large"\] \[data-slot="rail-page-header"\] \{[^}]*flex-wrap: nowrap/);
+});

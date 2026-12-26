@@ -17,4 +17,12 @@ describe("ComposerMenuItem", () => {
     const open = render(<ComposerMenu open><ComposerMenuItem>Add files</ComposerMenuItem></ComposerMenu>);
     expect(open.container.querySelector('[data-slot="composer-menu"]')?.className).not.toContain("invisible");
   });
+
+  test("never wider than the screen and never taller than the room the host gives it (larger text widened w-72 past a phone edge)", () => {
+    const { container } = render(<ComposerMenu open><ComposerMenuItem>Add files</ComposerMenuItem></ComposerMenu>);
+    const cls = container.querySelector('[data-slot="composer-menu"]')?.className ?? "";
+    expect(cls).toContain("max-w-[calc(100vw-1rem)]");
+    expect(cls).toContain("max-h-[var(--composer-menu-room,32rem)]");
+    expect(cls).toContain("overflow-y-auto");
+  });
 });

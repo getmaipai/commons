@@ -1185,6 +1185,9 @@ body {
   [data-slot="story-grid"] [data-slot="story-card"][data-tier="hero"] { grid-column: 1 / -1; }
   [data-slot="story-card"][data-phone-card] button { font-size: 0.9375rem; line-height: 1.3; }
   [data-slot="story-card"][data-phone-card][data-tier="hero"] button { font-size: 1.375rem; line-height: 1.2; }
+  /* Large touch targets: the bell and avatar are 76px and larger text widens the title, so the header holds one row at a height that fits them (it wrapped, set the title above the buttons and clipped it at the top edge). */
+  html[data-ease-targets="large"] [data-slot="rail-page-header"] { height: auto !important; min-height: calc(var(--target-min) + 0.5rem) !important; flex-wrap: nowrap; }
+  html[data-ease-targets="large"] [data-slot="rail-page-header"] [data-slot="header-title-row"] { min-width: 0; flex-wrap: nowrap; }
 }
 
 @media (max-width: 639.98px) {

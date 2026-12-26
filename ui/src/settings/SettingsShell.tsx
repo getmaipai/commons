@@ -159,7 +159,7 @@ export function SettingsShell({
       aria-label={layout === "docked" ? area.title : undefined}
       className={cn(
         "h-full min-h-[var(--settings-shell-min-height)] min-w-0 flex-col bg-settings-page lg:flex-row",
-        layout === "docked" && "fixed inset-y-0 left-14 right-0 z-10 h-svh w-auto",
+        layout === "docked" && "fixed inset-y-0 left-[var(--sidebar-width-icon,52px)] right-0 z-10 h-svh w-auto",
       )}
     >
       <span id={describedId} className="sr-only">

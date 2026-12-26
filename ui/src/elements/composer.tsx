@@ -153,7 +153,7 @@ export function ComposerMenu({
       data-open={open || undefined}
       className={cn(
         floating,
-        "absolute bottom-full z-10 mb-2 flex w-72 flex-col gap-0.5 rounded-2xl p-1.5",
+        "absolute bottom-full z-10 mb-2 flex w-72 max-w-[calc(100vw-1rem)] max-h-[var(--composer-menu-room,32rem)] flex-col gap-0.5 overflow-y-auto rounded-2xl p-1.5",
         align === "start"
           ? "start-0 origin-bottom-left"
           : "end-0 origin-bottom-right",
