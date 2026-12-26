@@ -127,3 +127,34 @@ test("the pane is 22rem by default and a width prop widens it through one token"
   const wide = render(<RightPane {...props({ pinned: true, width: "25rem" })} />);
   expect((wide.container.querySelector("aside") as HTMLElement).style.getPropertyValue("--right-pane-width")).toBe("25rem");
 });
+
+test("phoneFullScreen: on a phone the pane is a full-screen sheet with a labeled Close, safe-area padding and 44px targets", () => {
+  const width = window.innerWidth;
+  Object.defineProperty(window, "innerWidth", { value: 375, configurable: true, writable: true });
+  try {
+    const onOpenChange = (() => { calls.push("closed"); }) as (open: boolean) => void;
+    const calls: string[] = [];
+    const view = render(<RightPane {...props({ phoneFullScreen: true, onOpenChange, tabs: [{ id: "tasks", label: "Tasks", content: "Tasks body" }] })} />);
+    const sheet = document.querySelector('[data-slot="sheet-content"]') as HTMLElement;
+    expect(sheet.className).toContain("w-screen");
+    expect(sheet.className).toContain("h-dvh");
+    expect(sheet.innerHTML).toContain("env(safe-area-inset-top)");
+    expect(sheet.innerHTML).toContain("env(safe-area-inset-bottom)");
+    expect(view.getByRole("tab", { name: "Tasks" }).className).toContain("min-h-11");
+    const close = view.getByRole("button", { name: "Close pane" });
+    expect(close.textContent).toContain("Close");
+    expect(close.className).toContain("min-h-11");
+    fireEvent.click(close);
+    expect(calls).toEqual(["closed"]);
+  } finally { Object.defineProperty(window, "innerWidth", { value: width, configurable: true, writable: true }); }
+});
+
+test("without phoneFullScreen the phone sheet stays as it was", () => {
+  const width = window.innerWidth;
+  Object.defineProperty(window, "innerWidth", { value: 375, configurable: true, writable: true });
+  try {
+    render(<RightPane {...props()} />);
+    const sheet = document.querySelector('[data-slot="sheet-content"]') as HTMLElement;
+    expect(sheet.className).not.toContain("w-screen");
+  } finally { Object.defineProperty(window, "innerWidth", { value: width, configurable: true, writable: true }); }
+});

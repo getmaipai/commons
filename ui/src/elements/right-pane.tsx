@@ -26,11 +26,15 @@ export interface RightPaneProps {
   label: string;
   /** The desktop pane's width as a CSS length. Default 22rem (352px); the Code pane passes 25rem. Sets `--right-pane-width`. */
   width?: string;
+  /** On a phone, take the whole screen: a labeled Close in the top row, safe-area padding at both edges, 44px touch targets. Off by default (the 22rem sheet). */
+  phoneFullScreen?: boolean;
   overflowTabs?: string[];
   maxVisibleTabs?: number;
 }
 
-export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companionTab, tabs = [], activeTab, onActiveTabChange, title, headerActions, avatar, pinLabel, closeLabel, label, overflowTabs, maxVisibleTabs, width }: RightPaneProps) {
+export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companionTab, tabs = [], activeTab, onActiveTabChange, title, headerActions, avatar, pinLabel, closeLabel, label, overflowTabs, maxVisibleTabs, width, phoneFullScreen = false }: RightPaneProps) {
+  const phone = useBreakpoint().tier === "phone";
+  const full = phone && phoneFullScreen;
   const allTabs = [companionTab, ...tabs];
   const selected = allTabs.some((tab) => tab.id === activeTab) ? activeTab : companionTab.id;
   const hidden = allTabs.filter((tab, index) => (overflowTabs?.includes(tab.id) ?? (maxVisibleTabs !== undefined && index >= maxVisibleTabs)) && tab.id !== selected);
@@ -46,33 +50,34 @@ export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companio
     if (trigger && typeof trigger.scrollIntoView === "function") trigger.scrollIntoView({ inline: "nearest", block: "nearest" });
   }, [selected]);
   const panel = <>
-    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-sidebar-border ps-4 pe-3">
+    <header className={full ? "flex min-h-14 shrink-0 items-center gap-2 border-b border-sidebar-border ps-4 pe-3 pt-[env(safe-area-inset-top)]" : "flex h-14 shrink-0 items-center gap-2 border-b border-sidebar-border ps-4 pe-3"}>
       <div className="min-w-0 flex-1 truncate font-medium">{title ?? allTabs.find((tab) => tab.id === selected)?.label}</div>
       {headerActions ? <div className="flex shrink-0 items-center gap-1">{headerActions}</div> : null}
-      <Button type="button" variant="ghost" size="icon-sm" aria-label={pinLabel} aria-pressed={pinned} onClick={() => onPinnedChange(!pinned)}><Pin aria-hidden="true" /></Button>
-      <Button type="button" variant="ghost" size="icon-sm" aria-label={closeLabel} onClick={() => onOpenChange(false)}><X aria-hidden="true" /></Button>
-      <div className="shrink-0">{avatar}</div>
+      {full ? <Button type="button" variant="outline" className="min-h-11 px-4" aria-label={closeLabel} onClick={() => onOpenChange(false)}>{i18n._({ id: "ui.Close", message: "Close" })}</Button> : <>
+        <Button type="button" variant="ghost" size="icon-sm" aria-label={pinLabel} aria-pressed={pinned} onClick={() => onPinnedChange(!pinned)}><Pin aria-hidden="true" /></Button>
+        <Button type="button" variant="ghost" size="icon-sm" aria-label={closeLabel} onClick={() => onOpenChange(false)}><X aria-hidden="true" /></Button>
+        <div className="shrink-0">{avatar}</div>
+      </>}
     </header>
     <Tabs value={selected} onValueChange={onActiveTabChange} className="min-h-0 flex-1 gap-0">
       <TabsList ref={listRef} aria-label={i18n._({ id: "ui.{label} tabs", message: "{label} tabs", values: { label } })} variant="line" className="w-full justify-start overflow-x-auto overflow-y-hidden rounded-none border-b border-sidebar-border px-2">
-        {visible.map((tab) => <TabsTrigger key={tab.id} value={tab.id}>{tab.label}</TabsTrigger>)}
+        {visible.map((tab) => <TabsTrigger key={tab.id} value={tab.id} className={full ? "min-h-11 px-4" : undefined}>{tab.label}</TabsTrigger>)}
         {hidden.length ? <DropdownMenu><DropdownMenuTrigger render={<Button type="button" variant="ghost" size="sm" />}>{i18n._({ id: "ui.More", message: "More" })}</DropdownMenuTrigger><DropdownMenuContent align="end">{hidden.map((tab) => <DropdownMenuItem key={tab.id} onClick={() => onActiveTabChange(tab.id)}>{tab.label}</DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu> : null}
       </TabsList>
-      {allTabs.map((tab) => <TabsContent key={tab.id} value={tab.id} className="min-h-0 flex-1 overflow-y-auto p-3">{tab.content}</TabsContent>)}
+      {allTabs.map((tab) => <TabsContent key={tab.id} value={tab.id} className={full ? "min-h-0 flex-1 overflow-y-auto p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]" : "min-h-0 flex-1 overflow-y-auto p-3"}>{tab.content}</TabsContent>)}
     </Tabs>
   </>;
 
-  const phone = useBreakpoint().tier === "phone";
   useEffect(() => {
     if (!open || pinned || phone) return;
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") onOpenChange(false); };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open, pinned, phone, onOpenChange]);
-  const body = <aside aria-label={label} style={width ? ({ "--right-pane-width": width } as React.CSSProperties) : undefined} className="flex h-full w-[var(--right-pane-width,22rem)] max-w-[100vw] flex-col overflow-hidden border-l border-sidebar-border bg-sidebar text-sidebar-foreground">{panel}</aside>;
+  const body = <aside aria-label={label} style={width ? ({ "--right-pane-width": width } as React.CSSProperties) : undefined} className={full ? "flex h-full w-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground" : "flex h-full w-[var(--right-pane-width,22rem)] max-w-[100vw] flex-col overflow-hidden border-l border-sidebar-border bg-sidebar text-sidebar-foreground"}>{panel}</aside>;
   // A pinned pane takes its own width beside the page; an unpinned one floats over it and closes on outside click or Escape. On a phone it is the kit sheet.
   if (phone) return <Sheet open={open} onOpenChange={onOpenChange}>
-    <SheetContent side="right" showCloseButton={false} className="w-[22rem] max-w-[100vw] gap-0 p-0">
+    <SheetContent side="right" showCloseButton={false} className={full ? "h-dvh w-screen max-w-none gap-0 p-0 sm:max-w-none" : "w-[22rem] max-w-[100vw] gap-0 p-0"}>
       <SheetTitle className="sr-only">{label}</SheetTitle>
       <SheetDescription className="sr-only">{label}</SheetDescription>
       {body}

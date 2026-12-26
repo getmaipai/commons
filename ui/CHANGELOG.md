@@ -1,3 +1,7 @@
+## [ui-v0.5.1026] - 2026-12-26
+
+- RightPane: optional `phoneFullScreen`. On a phone the pane takes the whole screen (`h-dvh w-screen`), the top row keeps title, state and a labeled "Close" button (44px), the header and tab content pad for the safe areas, tab triggers are 44px tall. Off by default; the 22rem sheet is unchanged.
+
 ## [ui-v0.5.1025] - 2026-12-26
 
 - Thread: `components.userBubble: "accent"` paints the person's message bubble in the accent token (readable foreground, right-aligned). Unset keeps the muted bubble.
