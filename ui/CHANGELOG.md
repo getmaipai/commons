@@ -1,3 +1,7 @@
+## [ui-v0.5.1024] - 2026-12-26
+
+- `ComposerAgentPicker`: below the `sm` breakpoint the menu is a full-width bottom sheet (fixed to the bottom edge, up to 80dvh, bottom padding clears the home indicator via `env(safe-area-inset-bottom)`); wider screens are unchanged.
+
 ## [ui-v0.5.1023] - 2026-12-26
 
 - `ComposerAgentPicker`: stays inside the viewport (opens upward when there is room below the header, else downward, and scrolls inside what is left); the two sides stack by the menu's own width (container query), so narrow menus show whole rows; descriptions wrap to a second muted line instead of truncating; the icon column has a gap before the name.

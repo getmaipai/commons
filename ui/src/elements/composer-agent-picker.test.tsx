@@ -128,4 +128,12 @@ describe("ComposerAgentPicker", () => {
     expect(grid.className).toContain("@xl:grid-cols-");
     expect(grid.className).not.toContain("sm:grid-cols-");
   });
+
+  test("on a phone the menu is a full-width bottom sheet that clears the home indicator and never outgrows the dynamic viewport", () => {
+    const view = mount();
+    fireEvent.click(trigger(view));
+    const cls = view.container.querySelector('[data-slot="composer-menu"]')!.className;
+    for (const part of ["max-sm:fixed", "max-sm:inset-x-0", "max-sm:bottom-0", "max-sm:max-h-[80dvh]", "env(safe-area-inset-bottom)"]) expect(cls).toContain(part);
+    expect(cls).not.toContain("100vh");
+  });
 });

@@ -4519,7 +4519,7 @@ msgid "ui.Fix light and colour for me"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer-agent-picker.tsx:178
+#: src/elements/composer-agent-picker.tsx:182
 msgid "ui.Fixed for this session"
 msgstr ""
 

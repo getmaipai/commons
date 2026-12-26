@@ -65,6 +65,8 @@ export interface ComposerAgentPickerProps {
 
 /** Room kept clear above the control for the page header, and below it for the screen edge. */
 const HEADER_ROOM = 72;
+/** Below this viewport width (the `sm` breakpoint) the menu is a full-width bottom sheet. */
+const PHONE_WIDTH = 640;
 const EDGE_ROOM = 12;
 
 function Section({ section }: { section: ComposerPickerSection }) {
@@ -133,6 +135,8 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   useEffect(() => {
     if (!open || !root.current) { setFit(null); return; }
     const place = () => {
+      // A phone draws the menu as a bottom sheet (CSS below), so there is nothing to fit.
+      if (window.innerWidth < PHONE_WIDTH) { setFit(null); return; }
       const rect = root.current!.getBoundingClientRect();
       const above = rect.top - HEADER_ROOM;
       const below = window.innerHeight - rect.bottom - EDGE_ROOM;
@@ -186,7 +190,7 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   return (
     <div ref={root} data-slot="composer-agent-picker">
       <ComposerModelTrigger model={label} open={open} data-slot="model-selector-trigger" aria-label={ariaLabel} title={ariaLabel} aria-haspopup="menu" onClick={() => setOpen(!open)} />
-      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight } : undefined} className={cn("@container overflow-y-auto", !fit && "max-h-[70dvh]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : "")}>
+      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight } : undefined} className={cn("@container overflow-y-auto", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : "")}>
         <div className={cn("grid gap-1", detail ? "@xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]" : "")}>
           <div className="grid grid-cols-[1.25rem_max-content_minmax(0,1fr)_auto] content-start gap-x-2 gap-y-0.5 @xl:border-border @xl:border-e @xl:pe-1" data-slot="composer-agent-workers">
             {groups.map((group) => (
