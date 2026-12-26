@@ -1,3 +1,8 @@
+## [ui-v0.5.1029] - 2026-12-26
+
+- ComposerAgentPicker: optional `truncate`. The closed control stays on one line: the worker name (before the first " · ") is kept whole, the level or model gets the ellipsis. Default unchanged.
+- ComposerAttachments: the remove button is now named for the file ("Remove {name}"; "Remove file" only when the file has no name), and an optional `removeLabel(name)` overrides it.
+
 ## [ui-v0.5.1028] - 2026-12-26
 
 - TaskCard: optional `width` ("default" | "fill"). "fill" takes the full column width (`max-w-none`); default keeps the 24rem cap.

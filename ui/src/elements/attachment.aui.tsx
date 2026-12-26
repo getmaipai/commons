@@ -141,7 +141,7 @@ const AttachmentThumb: FC = () => {
   );
 };
 
-const AttachmentUI: FC = () => {
+const AttachmentUI: FC<{ removeLabel?: ((name: string) => string) | undefined }> = ({ removeLabel }) => {
   const aui = useAui();
   const isComposer = aui.attachment.source !== "message";
 
@@ -240,7 +240,7 @@ const AttachmentUI: FC = () => {
               </div>
             </TooltipTrigger>
           </AttachmentPreviewDialog>
-          {isComposer && <AttachmentRemove />}
+          {isComposer && <AttachmentRemove {...(removeLabel ? { removeLabel } : {})} />}
           {!isComposer && isImage && <AttachmentEdit />}
         </AttachmentPrimitive.Root>
         <TooltipContent side="top">
@@ -284,11 +284,13 @@ const AttachmentEdit: FC = () => {
   );
 };
 
-const AttachmentRemove: FC = () => {
+const AttachmentRemove: FC<{ removeLabel?: ((name: string) => string) | undefined }> = ({ removeLabel }) => {
+  const name = useAuiState((s) => s.attachment.name);
+  const label = removeLabel ? removeLabel(name) : name ? i18n._({ id: "ui.Remove {name}", message: "Remove {name}", values: { name } }) : i18n._({ id: "ui.Remove file", message: "Remove file" });
   return (
     <AttachmentPrimitive.Remove asChild>
       <TooltipIconButton
-        tooltip={i18n._({ id: "ui.Remove file", message: "Remove file" })}
+        tooltip={label}
         className="aui-attachment-tile-remove absolute end-1 top-1 size-5 rounded-full bg-background/70! text-foreground after:absolute after:inset-[min(0px,calc((100%-49px)/2))] hover:bg-background/90! hover:text-foreground! active:scale-[0.96] motion-reduce:transition-none"
         side="top"
       >
@@ -308,11 +310,12 @@ export const UserMessageAttachments: FC = () => {
   );
 };
 
-export const ComposerAttachments: FC = () => {
+/** `removeLabel` names each tile's remove button from its file name (default "Remove {name}"). */
+export const ComposerAttachments: FC<{ removeLabel?: ((name: string) => string) | undefined }> = ({ removeLabel }) => {
   return (
     <div className="aui-composer-attachments flex w-full flex-row items-center gap-2 overflow-x-auto overflow-y-hidden empty:hidden">
       <ComposerPrimitive.Attachments>
-        {() => <AttachmentUI />}
+        {() => <AttachmentUI {...(removeLabel ? { removeLabel } : {})} />}
       </ComposerPrimitive.Attachments>
     </div>
   );

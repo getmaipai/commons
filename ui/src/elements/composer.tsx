@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentProps, useMemo } from "react";
+import { type ComponentProps, type ReactNode, useMemo } from "react";
 import {
   ArrowUpIcon,
   CheckIcon,
@@ -452,7 +452,7 @@ export function ComposerModelTrigger({
   className,
   ...props
 }: Omit<ComponentProps<"button">, "children"> & {
-  model: string;
+  model: ReactNode;
   open: boolean;
 }) {
   return (

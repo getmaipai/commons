@@ -137,3 +137,31 @@ describe("ComposerAgentPicker", () => {
     expect(cls).not.toContain("100vh");
   });
 });
+
+describe("ComposerAgentPicker truncate", () => {
+  const two = { label: "Local coder · Standard", ariaLabel: "Who answers: Local coder · Standard" };
+  test("default draws the label as before, with no split parts", () => {
+    const view = render(<ComposerAgentPicker {...two} menuLabel="Who answers" groups={groups()} onSelect={() => {}} />);
+    expect(view.container.querySelector("[data-slot=composer-agent-secondary]")).toBeNull();
+    expect(view.getByRole("button", { name: two.ariaLabel }).textContent).toContain("Local coder · Standard");
+  });
+  test("truncate keeps the worker name whole and gives the level an ellipsis, on one line", () => {
+    const view = render(<ComposerAgentPicker {...two} truncate menuLabel="Who answers" groups={groups()} onSelect={() => {}} />);
+    const btn = view.getByRole("button", { name: two.ariaLabel });
+    const primary = btn.querySelector("[data-slot=composer-agent-primary]") as HTMLElement;
+    const secondary = btn.querySelector("[data-slot=composer-agent-secondary]") as HTMLElement;
+    expect(primary.textContent).toBe("Local coder");
+    expect(primary.className).toContain("shrink-0");
+    expect(secondary.textContent).toBe(" · Standard");
+    expect(secondary.className).toContain("truncate");
+    expect(secondary.className).toContain("min-w-0");
+    expect(btn.className).toContain("whitespace-nowrap");
+    expect(btn.className).toContain("min-w-0");
+  });
+  test("truncate with a single-part label keeps it whole", () => {
+    const view = mount({ truncate: true });
+    const primary = trigger(view).querySelector("[data-slot=composer-agent-primary]") as HTMLElement;
+    expect(primary.textContent).toBe("Claude Code");
+    expect(trigger(view).querySelector("[data-slot=composer-agent-secondary]")).toBeNull();
+  });
+});

@@ -1207,8 +1207,8 @@ msgid "ui.Add attachment"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:325
-#: src/elements/attachment.aui.tsx:330
+#: src/elements/attachment.aui.tsx:328
+#: src/elements/attachment.aui.tsx:333
 msgid "ui.Add Attachment"
 msgstr ""
 
@@ -4113,7 +4113,7 @@ msgid "ui.Fix light and colour for me"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer-agent-picker.tsx:182
+#: src/elements/composer-agent-picker.tsx:194
 msgid "ui.Fixed for this session"
 msgstr ""
 
@@ -8284,6 +8284,7 @@ msgid "ui.Remove {model}?"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/attachment.aui.tsx:289
 #: src/elements/composer.tsx:309
 msgid "ui.Remove {name}"
 msgstr ""
@@ -8347,7 +8348,7 @@ msgid "ui.Remove character {name}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:291
+#: src/elements/attachment.aui.tsx:289
 msgid "ui.Remove file"
 msgstr ""
 
