@@ -27,6 +27,8 @@ export function Chart({
   variant = "area",
   trend,
   upIsGood = true,
+  width = "default",
+  labelFace = "mono",
   className,
   ...props
 }: Omit<
@@ -40,6 +42,8 @@ export function Chart({
   | "variant"
   | "trend"
   | "upIsGood"
+  | "width"
+  | "labelFace"
 > & {
   label: string;
   value: string;
@@ -49,6 +53,10 @@ export function Chart({
   variant?: ChartVariant;
   trend?: "up" | "down" | "flat";
   upIsGood?: boolean;
+  /** "fill" takes the whole width of its container (an agent card); "default" keeps the max-w-sm card. */
+  width?: "default" | "fill";
+  /** The label's face: "mono" (default) or "ui" for the surrounding interface font. */
+  labelFace?: "mono" | "ui";
 }) {
   const shown = take(points, clamp(visibleCount, 1, points.length));
   const y = scale(points);
@@ -68,16 +76,18 @@ export function Chart({
   return (
     <div
       data-slot="chart"
+      data-width={width === "fill" ? "fill" : undefined}
       className={cn(
         paper,
-        "flex w-full max-w-sm flex-col gap-3 rounded-2xl p-4",
+        "flex w-full flex-col gap-3 rounded-2xl p-4",
+        width === "fill" ? "max-w-none" : "max-w-sm",
         className,
       )}
 
       {...props}
     >
       <div className="flex items-baseline justify-between">
-        <span className={cn(mono, "text-muted-foreground")}>{label}</span>
+        <span data-slot="chart-label" className={cn(labelFace === "ui" ? "text-[13px]" : mono, "text-muted-foreground")}>{label}</span>
         {delta !== undefined && (
           <span
             className={cn(
