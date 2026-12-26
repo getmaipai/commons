@@ -324,6 +324,14 @@ describe("folder markers", () => {
     expect(writeFolderMarker(folder, { ...base, product: "stack", class: "stack-models" }).note).toContain("MaiPai Stack");
   });
 
+  test("a caller-passed productName replaces the built-in display name in the note", () => {
+    const folder = join(dir, "named");
+    mkdirSync(folder);
+    const note = writeFolderMarker(folder, { ...base, productName: "Acme Hub" }).note;
+    expect(note).toContain("part of a Acme Hub household's data");
+    expect(note).not.toContain("MaiPai Home");
+  });
+
   test("never creates the folder: a missing class folder is refused with the typed error", () => {
     const folder = join(dir, "not-plugged-in");
     let caught: unknown;

@@ -407,6 +407,9 @@ export interface WriteFolderMarkerInput {
   generation: number;
   /** The move that created this folder, when a move did. */
   moveId?: string;
+  /** The product's display name for the marker's note. Absent: the built-in
+   * name for `product`. */
+  productName?: string;
   now?: Date;
 }
 
@@ -424,7 +427,7 @@ export function writeFolderMarker(folder: string, input: WriteFolderMarkerInput)
     createdAt: (input.now ?? new Date()).toISOString(),
     ...(input.moveId ? { moveId: input.moveId } : {}),
     note:
-      `This folder holds part of a ${PRODUCT_NAME[input.product]} household's data (class: ${input.class}). ` +
+      `This folder holds part of a ${input.productName ?? PRODUCT_NAME[input.product]} household's data (class: ${input.class}). ` +
       `MaiPai uses it while Settings > Storage lists it; do not delete or move it by hand.`,
   };
   const file = folderMarkerPath(folder);
