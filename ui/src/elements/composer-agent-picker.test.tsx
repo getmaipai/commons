@@ -76,7 +76,7 @@ describe("ComposerAgentPicker", () => {
     expect(row.querySelector('[data-slot="composer-agent-name"]')!.textContent).toBe("Claude Code");
     const description = row.querySelector('[data-slot="composer-agent-description"]')!;
     expect(description.textContent).toBe("Slower answers, only for you.");
-    expect(description.className).not.toContain("truncate"); // R2: a long description wraps to a second muted line instead of being cut to "Slower a…"
+    expect(description.className).toContain("whitespace-nowrap"); // one line per row: a long description is cut with an ellipsis, never a second line
     expect(description.className).not.toContain("font-mono");
     expect(row.querySelector('[data-slot="composer-agent-meta"]')!.getAttribute("title")).toBe("41% of weekly limit used");
     expect(row.className).toContain("grid-cols-subgrid");
@@ -189,5 +189,30 @@ describe("ComposerAgentPicker title and icon gap", () => {
     const view = open();
     const grid = view.container.querySelector("[data-slot=composer-agent-workers]") as HTMLElement;
     expect(grid.className).toContain("var(--composer-agent-icon-col,1.5rem)");
+  });
+});
+
+describe("ComposerAgentPicker wide menu and anchor", () => {
+  const open = (extra: object = {}) => { const view = mount(extra); fireEvent.click(trigger(view)); return view; };
+  const menu = (view: ReturnType<typeof render>) => view.container.querySelector("[data-slot=composer-menu]") as HTMLElement;
+  test("every description cell is one line", () => {
+    const cells = [...open().container.querySelectorAll("[data-slot=composer-agent-description]")];
+    expect(cells.length).toBeGreaterThan(0);
+    for (const cell of cells) { expect(cell.className).toContain("truncate"); expect(cell.className).toContain("whitespace-nowrap"); }
+  });
+  test("menuWidth wide sizes the menu to its rows, capped at the composer", () => {
+    const view = open({ menuWidth: "wide", groups: groups().map((g) => ({ ...g, items: g.items.map((i) => ({ ...i, detail: undefined })) })) });
+    expect(menu(view).className).toContain("sm:w-max");
+    expect(menu(view).className).toContain("sm:max-w-full");
+  });
+  test("default width is unchanged", () => {
+    expect(menu(open()).className).not.toContain("sm:w-max");
+  });
+  test("anchor composer lets the menu hang from the composer root", () => {
+    const view = open({ anchor: "composer" });
+    const root = view.container.querySelector("[data-slot=composer-agent-picker]") as HTMLElement;
+    expect(root.getAttribute("data-anchor")).toBe("composer");
+    expect(root.className).toContain("static");
+    expect(menu(view).className).toContain("absolute");
   });
 });

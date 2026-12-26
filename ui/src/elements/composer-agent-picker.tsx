@@ -65,6 +65,10 @@ export interface ComposerAgentPickerProps {
   truncate?: boolean;
   /** Leave out the detail panel's title row (a panel whose title repeats the chosen row); an empty `detail.title` collapses it too. */
   hideTitle?: boolean;
+  /** Where the menu hangs from. "trigger" (default) keeps today's placement. "composer" lets the menu hang from the nearest positioned ancestor (the composer root), so its end edge matches the composer box and it opens upward. */
+  anchor?: "trigger" | "composer";
+  /** Width of the menu when there is no detail panel. "default" keeps w-72; "wide" is as wide as its rows need (icon, name, one-line description, meta), up to the composer width. A phone sheet is unchanged. */
+  menuWidth?: "default" | "wide";
 }
 
 /** Room kept clear above the control for the page header, and below it for the screen edge. */
@@ -138,7 +142,7 @@ function splitLabel(label: string) {
   </>;
 }
 
-export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSelect, onAction, locked = false, lockedHint, open: openProp, onOpenChange, align = "end", truncate = false, hideTitle = false }: ComposerAgentPickerProps) {
+export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSelect, onAction, locked = false, lockedHint, open: openProp, onOpenChange, align = "end", truncate = false, hideTitle = false, anchor = "trigger", menuWidth = "default" }: ComposerAgentPickerProps) {
   const root = useRef<HTMLDivElement>(null);
   const [inner, setInner] = useState(false);
   const [pointed, setPointed] = useState<string | undefined>();
@@ -181,7 +185,7 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
       <>
         <span className="flex size-4 items-center justify-start" data-slot="composer-agent-icon">{Icon ? <Icon aria-hidden="true" className="size-4" /> : null}</span>
         <span className="truncate text-start" data-slot="composer-agent-name">{item.name}</span>
-        <span className="text-muted-foreground min-w-0 text-start text-[11px] leading-snug" data-slot="composer-agent-description">{item.description ?? ""}</span>
+        <span className="text-muted-foreground min-w-0 truncate whitespace-nowrap text-start text-[11px] leading-snug" data-slot="composer-agent-description">{item.description ?? ""}</span>
         <span className="text-muted-foreground flex items-center justify-end text-[11px] tabular-nums" data-slot="composer-agent-meta" title={item.metaHint}>{end}</span>
       </>
     );
@@ -202,9 +206,9 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
     );
   };
   return (
-    <div ref={root} data-slot="composer-agent-picker">
+    <div ref={root} data-slot="composer-agent-picker" data-anchor={anchor} className={anchor === "composer" ? "static" : undefined}>
       <ComposerModelTrigger model={truncate ? splitLabel(label) : label} className={truncate ? "min-w-0 max-w-full whitespace-nowrap" : undefined} open={open} data-slot="model-selector-trigger" aria-label={ariaLabel} title={ariaLabel} aria-haspopup="menu" onClick={() => setOpen(!open)} />
-      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight } : undefined} className={cn("@container overflow-y-auto", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : "")}>
+      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight } : undefined} className={cn("@container overflow-y-auto", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : menuWidth === "wide" && "sm:w-max sm:min-w-72 sm:max-w-full")}>
         <div className={cn("grid gap-1", detail ? "@xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]" : "")}>
           <div className="grid grid-cols-[var(--composer-agent-icon-col,1.5rem)_max-content_minmax(0,1fr)_auto] content-start gap-x-2 gap-y-0.5 @xl:border-border @xl:border-e @xl:pe-1" data-slot="composer-agent-workers">
             {groups.map((group) => (

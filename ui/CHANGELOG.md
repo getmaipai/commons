@@ -1,3 +1,7 @@
+## [ui-v0.5.1032] - 2026-12-26
+
+- ComposerAgentPicker: every description cell is one line (nowrap, ellipsis when cut). New `menuWidth="wide"` sizes a menu with no detail panel to its rows (icon, name, description, meta), up to the composer width; the default stays w-72 and the phone sheet is unchanged. New `anchor="composer"` lets the menu hang from the nearest positioned ancestor (the composer root) so its end edge matches the composer box.
+
 ## [ui-v0.5.1031] - 2026-12-26
 
 - Thread: the queue slot above the composer (`aui_composer-queue`) is capped at 40dvh and scrolls inside itself (min-h-0), so a tall waiting stack never fills a phone and the transcript and Jump pill stay visible. Under the cap nothing moves.
