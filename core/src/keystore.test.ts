@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -176,5 +176,20 @@ describe("KeystoreUnavailableError", () => {
     const err = new KeystoreUnavailableError("secret_pepper");
     expect(err.message).toContain("secret_pepper");
     expect(err.message).toContain("Refusing to generate a replacement key");
+  });
+});
+
+describe("unreadable key file", () => {
+  test("a key file that exists but is not valid hex throws and is left untouched", () => {
+    const { keysDir, keystore } = tempKeystore();
+    try {
+      mkdirSync(keysDir, { recursive: true });
+      const path = join(keysDir, "k.key");
+      writeFileSync(path, "garbage");
+      expect(() => keystore.getOrCreateHexKey("k")).toThrow(/cannot be read/);
+      expect(readFileSync(path, "utf8")).toBe("garbage");
+    } finally {
+      rmSync(keysDir, { recursive: true, force: true });
+    }
   });
 });

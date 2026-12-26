@@ -39,6 +39,17 @@ export class KeystoreUnavailableError extends Error {
   }
 }
 
+export class KeystoreKeyUnreadableError extends Error {
+  constructor(name: string, path: string) {
+    super(
+      `Key file "${path}" for "${name}" exists but cannot be read or decoded. ` +
+        `Refusing to replace it: a new key would make everything encrypted with the old one unreadable. ` +
+        `Restore the file from a backup, or delete it on purpose if you accept losing that data, then retry.`,
+    );
+    this.name = "KeystoreKeyUnreadableError";
+  }
+}
+
 // ── Windows DPAPI (CurrentUser) via PowerShell ──────────────────────────
 
 // The key material used to be interpolated straight into the `-Command`
@@ -219,12 +230,14 @@ export function createKeystore(options: KeystoreOptions): Keystore {
       const raw = readFileSync(path, "utf8").trim();
       if (raw.startsWith(DPAPI_PREFIX)) {
         const dec = dpapiUnprotect(raw);
-        return dec && /^[0-9a-fA-F]+$/.test(dec) ? dec : null;
+        if (dec && /^[0-9a-fA-F]+$/.test(dec)) return dec;
+      } else if (/^[0-9a-fA-F]+$/.test(raw)) {
+        return raw;
       }
-      return /^[0-9a-fA-F]+$/.test(raw) ? raw : null;
     } catch {
-      return null;
+      // fall through to the typed error
     }
+    throw new KeystoreKeyUnreadableError(name, path);
   }
 
   function fileWrite(name: string, hex: string): void {
