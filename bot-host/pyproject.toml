@@ -20,6 +20,12 @@ dependencies = [
 
 [project.optional-dependencies]
 train = ["onnx>=1.17", "onnxruntime>=1.20"]  # tools/train_name_head.py: the host-side name head trainer
+discovery = ["zeroconf>=0.130"]  # lan_advert.py, link/discovery.py: advertise and find hubs on the LAN
+speech = ["sherpa-onnx>=1.13.8,<2"]  # speech/sherpa_engines.py, brain_setup/installer.py, tools/name_head_run.py
+wake = ["openwakeword>=0.6.0,<0.7", "sherpa-onnx>=1.13.8,<2", "sentencepiece>=0.2"]  # speech/wake.py, speech/kws.py
+assets = ["huggingface-hub>=0.24"]  # link/assets.py: model downloads
+release = ["packaging>=24"]  # host_release.py: version comparison
+measure = ["psutil>=6"]  # measure/budget.py: process lister
 
 [project.scripts]
 maipai-bot-host = "maipai_bot_host.cli:main"
@@ -42,6 +48,11 @@ artifacts = ["src/maipai_bot_host/brain_setup/tiers.json"]  # the four Mini tier
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "behaviors", "README.md", "CHANGELOG.md", "pyproject.toml"]
+
+[tool.uv]
+# openwakeword (the `wake` group) needs tflite-runtime, which has no Linux wheel for Python 3.12+, so the lock resolves for macOS
+# only, as the body repo does. The robot installs openwakeword by its own script.
+environments = ["sys_platform == 'darwin'"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
