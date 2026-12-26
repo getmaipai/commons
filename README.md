@@ -29,6 +29,10 @@ Status: pre-1.0. Home and the Stack run these libraries daily; expect rough edge
 | `docs-kit/` | `@maipai/docs-kit` | Every product's public site (Stack, Home, paddy, bot, stackchan) |
 | `bot-host/` | `maipai-bot-host` (Python) | every bot repo (`stackchan`, `reachy-mini`, later ones) |
 
+Cut a tag with `scripts/cut-tag.sh <workspace> <tag> [--push]`: it refuses when the workspace's `package.json` version at the
+tagged commit differs from the tag's version, and never moves an existing tag (ui-v0.5.1014 was once cut at version 0.5.1013 and
+broke Home's static check).
+
 A consumer pins one of these tags and states it in its own dev docs. Bumping is two edits in the consumer: the tag in its
 `scripts/check.sh` and the matching `file:` path in its
 `package.json`, then `bun install --force`; the consumer's gate calls
