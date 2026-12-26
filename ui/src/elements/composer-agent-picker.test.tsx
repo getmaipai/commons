@@ -216,3 +216,22 @@ describe("ComposerAgentPicker wide menu and anchor", () => {
     expect(menu(view).className).toContain("absolute");
   });
 });
+
+describe("ComposerAgentPicker effort strip fits its pane", () => {
+  test("five options share the pane width and never push it sideways", () => {
+    const g = groups();
+    const first = g.flatMap((x) => [...x.items]).find((i) => i.selected && i.detail)!;
+    const options = ["low", "medium", "high", "xhigh", "max"].map((v) => ({ value: v, label: v }));
+    (first as { detail: { sections: unknown } }).detail.sections = [{ id: "effort", label: "Effort", style: "segmented", value: "high", options, onChange: () => {} }];
+    const view = mount({ groups: g });
+    fireEvent.click(trigger(view));
+    const strip = view.container.querySelector('[data-section=effort] [role=radiogroup]') as HTMLElement;
+    expect(strip.className).toContain("w-full");
+    expect(strip.className).toContain("min-w-0");
+    expect(strip.className).not.toContain("inline-flex");
+    const buttons = [...strip.querySelectorAll("button")];
+    expect(buttons.length).toBe(5);
+    for (const b of buttons) { expect(b.className).toContain("min-w-0"); expect(b.className).toContain("flex-auto"); expect(b.className).toContain("truncate"); }
+    expect(view.container.querySelector("[data-slot=composer-menu]")!.className).toContain("overflow-x-hidden");
+  });
+});

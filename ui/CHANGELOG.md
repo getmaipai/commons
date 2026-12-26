@@ -1,3 +1,7 @@
+## [ui-v0.5.1035] - 2026-12-26
+
+- ComposerAgentPicker: the segmented strip in the detail panel (Effort) is a full-width row whose options share the pane (min-w-0, flex-auto, truncate) instead of an inline-flex strip that ran past the right pane, and the menu hides horizontal overflow, so five effort options fit without a sideways scrollbar.
+
 ## [ui-v0.5.1034] - 2026-12-26
 
 - Thread: optional `UserMoreItems` component slot mirrors `AssistantMoreItems` on the person's own message. When set, the user action bar gets a "More" menu (same menu parts and classes as the reply's) that renders the host's items. Unset, nothing changes.

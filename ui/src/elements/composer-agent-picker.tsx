@@ -82,10 +82,10 @@ function Section({ section }: { section: ComposerPickerSection }) {
     <div data-section={section.id} className="flex flex-col gap-0.5">
       <p className="text-muted-foreground px-2 pt-2 pb-1 text-[11px]">{section.label}</p>
       {section.style === "segmented" ? (
-        <div role="radiogroup" aria-label={section.label} className="border-border inline-flex self-start overflow-hidden rounded-md border">
+        <div role="radiogroup" aria-label={section.label} className="border-border flex w-full min-w-0 overflow-hidden rounded-md border">
           {section.options.map((option) => (
             <button key={option.value} type="button" role="radio" data-slot="composer-menu-item" aria-checked={option.value === section.value} onClick={() => section.onChange(option.value)}
-              className={cn("border-border min-h-8 border-e px-3 text-[12.5px] last:border-e-0", option.value === section.value ? "bg-foreground text-background" : "text-muted-foreground hover:bg-foreground/[0.06]")}>{option.label}</button>
+              className={cn("border-border min-h-8 min-w-0 flex-auto truncate border-e px-2 text-center text-[12.5px] last:border-e-0", option.value === section.value ? "bg-foreground text-background" : "text-muted-foreground hover:bg-foreground/[0.06]")}>{option.label}</button>
           ))}
         </div>
       ) : (
@@ -208,7 +208,7 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   return (
     <div ref={root} data-slot="composer-agent-picker" data-anchor={anchor} className={anchor === "composer" ? "static" : undefined}>
       <ComposerModelTrigger model={truncate ? splitLabel(label) : label} className={truncate ? "min-w-0 max-w-full whitespace-nowrap" : undefined} open={open} data-slot="model-selector-trigger" aria-label={ariaLabel} title={ariaLabel} aria-haspopup="menu" onClick={() => setOpen(!open)} />
-      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight } : undefined} className={cn("@container overflow-y-auto", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : menuWidth === "wide" && "sm:w-max sm:min-w-72 sm:max-w-full")}>
+      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight } : undefined} className={cn("@container overflow-y-auto overflow-x-hidden", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : menuWidth === "wide" && "sm:w-max sm:min-w-72 sm:max-w-full")}>
         <div className={cn("grid gap-1", detail ? "@xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]" : "")}>
           <div className="grid grid-cols-[var(--composer-agent-icon-col,1.5rem)_max-content_minmax(0,1fr)_auto] content-start gap-x-2 gap-y-0.5 @xl:border-border @xl:border-e @xl:pe-1" data-slot="composer-agent-workers">
             {groups.map((group) => (
