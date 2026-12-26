@@ -18,3 +18,13 @@ describe("formatBytes", () => {
     expect(formatBytes(1024 ** 5 * 2000)).toBe("2000 PB");
   });
 });
+
+describe("formatBytes on values with no whole unit", () => {
+  test("a fraction of a byte stays in bytes", () => {
+    expect(formatBytes(0.5)).toBe("0.5 B");
+  });
+  test("a value that is not a number reads as not reported", () => {
+    expect(formatBytes(Number.NaN)).toBe("Not reported");
+    expect(formatBytes(Number.POSITIVE_INFINITY)).toBe("Not reported");
+  });
+});
