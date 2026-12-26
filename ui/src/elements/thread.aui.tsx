@@ -309,6 +309,8 @@ export type ThreadComponents = {
     | undefined;
   TaskGroup?: ComponentType<{ group: ThreadGroupPart }> | undefined;
   AssistantMoreItems?: ComponentType | undefined;
+  /** Mirror of `AssistantMoreItems` for the person's own message: when set, the user action bar gets a "More" menu that renders these items. Unset, the bar is unchanged. */
+  UserMoreItems?: ComponentType | undefined;
   AssistantActionBarExtra?: ComponentType | undefined;
   AssistantMessageFooterExtra?: ComponentType | undefined;
   Indicator?: ComponentType | undefined;
@@ -1761,6 +1763,9 @@ const AssistantListen: FC = () => {
 
 const INLINE_LISTEN = "aui-assistant-listen-inline text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-xs outline-none focus-visible:ring-1";
 
+const MORE_MENU_CONTENT_CLASS =
+  "aui-action-bar-more-content bg-popover text-popover-foreground data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 min-w-[8rem] overflow-hidden rounded-xl border p-1.5";
+
 const AssistantActionBar: FC = () => {
   const { AssistantMoreItems, AssistantActionBarExtra, assistantActionBarAutohide = "not-last", assistantListen } = useContext(
     ThreadComponentsContext,
@@ -1843,7 +1848,7 @@ const AssistantActionBar: FC = () => {
           side="bottom"
           align="start"
           sideOffset={6}
-          className="aui-action-bar-more-content bg-popover text-popover-foreground data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:animate-out data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 min-w-[8rem] overflow-hidden rounded-xl border p-1.5"
+          className={MORE_MENU_CONTENT_CLASS}
         >
           <ActionBarPrimitive.ExportMarkdown asChild>
             <ActionBarMorePrimitive.Item className="aui-action-bar-more-item hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-sm outline-none select-none">
@@ -1997,6 +2002,7 @@ const UserRetryButton: FC = () => {
 
 const UserActionBar: FC = () => {
   const engine = useEngineDown();
+  const { UserMoreItems } = useContext(ThreadComponentsContext);
   return (
     <ActionBarPrimitive.Root
       hideWhenRunning
@@ -2015,6 +2021,21 @@ const UserActionBar: FC = () => {
           <CopyIconSwap />
         </TooltipIconButton>
       </ActionBarPrimitive.Copy>
+      {UserMoreItems ? (
+        <ActionBarMorePrimitive.Root>
+          <ActionBarMorePrimitive.Trigger asChild>
+            <TooltipIconButton
+              tooltip={i18n._({ id: "ui.More", message: "More" })}
+              className="data-[state=open]:bg-accent"
+            >
+              <MoreHorizontalIcon />
+            </TooltipIconButton>
+          </ActionBarMorePrimitive.Trigger>
+          <ActionBarMorePrimitive.Content side="bottom" align="end" sideOffset={6} className={MORE_MENU_CONTENT_CLASS}>
+            <UserMoreItems />
+          </ActionBarMorePrimitive.Content>
+        </ActionBarMorePrimitive.Root>
+      ) : null}
     </ActionBarPrimitive.Root>
   );
 };
