@@ -12,6 +12,7 @@ export * from "./camera-alert-rule.js";
 export * from "./caption-track.js";
 export * from "./chat-folder.js";
 export * from "./coding-environment.js";
+export * from "./coding-event-body.js";
 export * from "./coding-event.js";
 export * from "./coding-mode-readiness.js";
 export * from "./coding-project-note.js";

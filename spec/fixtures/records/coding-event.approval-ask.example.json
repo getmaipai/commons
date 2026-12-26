@@ -1,0 +1,25 @@
+{
+  "id": "cevt-sage004",
+  "session_id": "csess-sage001",
+  "at": "2026-12-25T10:00:00Z",
+  "kind": "approval_ask",
+  "turn_id": "cturn-sage001",
+  "seq": 4,
+  "detail": {
+    "request_id": "req-1",
+    "tool_call_id": "call-2",
+    "what": "Run bun test in the project folder",
+    "options": [
+      {
+        "id": "allow_once",
+        "label": "Allow once"
+      },
+      {
+        "id": "reject",
+        "label": "Reject"
+      }
+    ]
+  },
+  "provenance": "Streamed by the agent bridge",
+  "hlc": "1798192800000:4:sage01"
+}

@@ -153,6 +153,57 @@ export const CodingSession = z
       .string()
       .regex(new RegExp("^[0-9]+:[0-9]+:[a-z0-9]{6,}$"))
       .describe("Hybrid logical clock: wall_ms:counter:node."),
+    /**PHASE2-STREAM. Who does the work. Fixed for the life of the session; absent means local. Outside workers run the person's own signed-in program; the API worker uses a key the person enters, paid per token.*/
+    worker: z
+      .enum(["local", "claude-code", "codex", "claude-api"])
+      .describe(
+        "PHASE2-STREAM. Who does the work. Fixed for the life of the session; absent means local. Outside workers run the person's own signed-in program; the API worker uses a key the person enters, paid per token.",
+      )
+      .optional(),
+    /**The model the person picked for an outside worker. Changeable between turns. Not the local `model_id`, which stays provenance only.*/
+    model: z
+      .string()
+      .regex(new RegExp("^[A-Za-z0-9][A-Za-z0-9._:/-]*$"))
+      .min(1)
+      .max(200)
+      .describe(
+        "The model the person picked for an outside worker. Changeable between turns. Not the local `model_id`, which stays provenance only.",
+      )
+      .optional(),
+    /**Reasoning effort the person picked for the worker. Changeable between turns.*/
+    effort: z
+      .enum(["low", "medium", "high", "xhigh", "max"])
+      .describe(
+        "Reasoning effort the person picked for the worker. Changeable between turns.",
+      )
+      .optional(),
+    /**PHASE2-STREAM. Set on a sub-session: the session that started it. Absent or null on a top-level session. A child's state shows on the parent's card and its usage rolls up to the parent.*/
+    parent: z
+      .union([
+        z
+          .object({
+            session_id: z.string().regex(new RegExp("^csess-[a-z0-9]{6,}$")),
+            /**delegate: a sub-session the parent started for part of the work. helper: a worker's native sub-agent shown as a child. review: a read-only check of the parent's changes.*/
+            kind: z
+              .enum(["delegate", "helper", "review"])
+              .describe(
+                "delegate: a sub-session the parent started for part of the work. helper: a worker's native sub-agent shown as a child. review: a read-only check of the parent's changes.",
+              ),
+          })
+          .strict()
+          .describe(
+            "PHASE2-STREAM. Set on a sub-session: the session that started it. Absent or null on a top-level session. A child's state shows on the parent's card and its usage rolls up to the parent.",
+          ),
+        z
+          .null()
+          .describe(
+            "PHASE2-STREAM. Set on a sub-session: the session that started it. Absent or null on a top-level session. A child's state shows on the parent's card and its usage rolls up to the parent.",
+          ),
+      ])
+      .describe(
+        "PHASE2-STREAM. Set on a sub-session: the session that started it. Absent or null on a top-level session. A child's state shows on the parent's card and its usage rolls up to the parent.",
+      )
+      .optional(),
   })
   .strict()
   .describe(

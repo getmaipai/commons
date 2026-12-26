@@ -1,0 +1,14 @@
+{
+  "id": "cevt-sage008",
+  "session_id": "csess-sage001",
+  "at": "2026-12-25T10:00:00Z",
+  "kind": "state",
+  "turn_id": "cturn-sage001",
+  "seq": 8,
+  "detail": {
+    "state": "working",
+    "reason": "Turn started"
+  },
+  "provenance": "Streamed by the agent bridge",
+  "hlc": "1798192800000:8:sage01"
+}

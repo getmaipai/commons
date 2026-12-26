@@ -1,0 +1,18 @@
+{
+  "id": "cevt-sage002",
+  "session_id": "csess-sage001",
+  "at": "2026-12-25T10:00:00Z",
+  "kind": "tool_start",
+  "turn_id": "cturn-sage001",
+  "seq": 2,
+  "detail": {
+    "tool_call_id": "call-1",
+    "name": "bash",
+    "title": "Run the tests",
+    "input": {
+      "command": "bun test"
+    }
+  },
+  "provenance": "Streamed by the agent bridge",
+  "hlc": "1798192800000:2:sage01"
+}

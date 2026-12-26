@@ -102,6 +102,21 @@ class Checkpoint(BaseModel):
     files: conint(ge=0)
 
 
+class Parent(BaseModel):
+    """
+    PHASE2-STREAM. Set on a sub-session: the session that started it. Absent or null on a top-level session. A child's state shows on the parent's card and its usage rolls up to the parent.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    session_id: constr(pattern=r'^csess-[a-z0-9]{6,}$')
+    kind: Literal['delegate', 'helper', 'review'] = Field(
+        ...,
+        description="delegate: a sub-session the parent started for part of the work. helper: a worker's native sub-agent shown as a child. review: a read-only check of the parent's changes.",
+    )
+
+
 class CodingSession(BaseModel):
     """
     CODE-SPEC-01 and CODE-TIER-01 (Home docs/design/local-coding-2026-10-17.md section 4.2, code-session-tiers-2026-11-21.md section 3.1). One Code app session, person scope and owner only. `tier` is the person's stored choice and holds across turns and restarts; each turn still clamps it to what the person may run, and Home writes the corrected value back. `model_id` is provenance, never a choice: Home writes the model that answered the last turn from the Stack's reply and never maps a tier to a model. The transcript is the session's message list in the chat message-part shape and is stored like a conversation, not in this record.
@@ -153,4 +168,23 @@ class CodingSession(BaseModel):
     provenance: constr(min_length=1)
     hlc: constr(pattern=r'^[0-9]+:[0-9]+:[a-z0-9]{6,}$') = Field(
         ..., description='Hybrid logical clock: wall_ms:counter:node.'
+    )
+    worker: Literal['local', 'claude-code', 'codex', 'claude-api'] | None = Field(
+        None,
+        description="PHASE2-STREAM. Who does the work. Fixed for the life of the session; absent means local. Outside workers run the person's own signed-in program; the API worker uses a key the person enters, paid per token.",
+    )
+    model: (
+        constr(pattern=r'^[A-Za-z0-9][A-Za-z0-9._:/-]*$', min_length=1, max_length=200)
+        | None
+    ) = Field(
+        None,
+        description='The model the person picked for an outside worker. Changeable between turns. Not the local `model_id`, which stays provenance only.',
+    )
+    effort: Literal['low', 'medium', 'high', 'xhigh', 'max'] | None = Field(
+        None,
+        description='Reasoning effort the person picked for the worker. Changeable between turns.',
+    )
+    parent: Parent | None = Field(
+        None,
+        description="PHASE2-STREAM. Set on a sub-session: the session that started it. Absent or null on a top-level session. A child's state shows on the parent's card and its usage rolls up to the parent.",
     )

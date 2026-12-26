@@ -1,3 +1,8 @@
+## [spec-v0.1.614] - 2026-12-25
+
+- `CodingEvent` gains ten stream kinds: `text_delta`, `tool_start`, `tool_end`, `approval_ask`, `question`, `plan_update`, `usage` (tokens, cost, optional limit windows), `state`, `helper_start`, `helper_end`, plus optional `turn_id` and `seq`. New `CodingEventBody` (`coding-event-body.schema.json`) types the `{kind, detail}` pair of each. The audit kinds and their open `detail` are unchanged.
+- `CodingSession` gains optional `worker` (`local`, `claude-code`, `codex`, `claude-api`; fixed per session), `model` and `effort` (changeable), and `parent` (`session_id`, `kind`: `delegate`, `helper`, `review`) for sub-sessions. Additive; absent `worker` means local.
+
 ## [spec-v0.1.613] - 2026-12-25
 
 - New `vocab/reply-moods.json`: the 18 mood names a reply can carry, for the optional `cue:"mood"` message on the two-way voice socket. The list is the one `reply_tags.MOODS` in commons bot-host already used; bot-host tests keep the two equal.

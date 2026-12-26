@@ -1,0 +1,13 @@
+{
+  "id": "cevt-sage099",
+  "session_id": "csess-sage001",
+  "at": "2026-12-25T10:00:00Z",
+  "kind": "tool_start",
+  "turn_id": "cturn-sage001",
+  "seq": 99,
+  "detail": {
+    "name": "bash"
+  },
+  "provenance": "Streamed by the agent bridge",
+  "hlc": "1798192800000:99:sage01"
+}

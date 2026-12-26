@@ -1,0 +1,18 @@
+{
+  "id": "cevt-sage005",
+  "session_id": "csess-sage001",
+  "at": "2026-12-25T10:00:00Z",
+  "kind": "question",
+  "turn_id": "cturn-sage001",
+  "seq": 5,
+  "detail": {
+    "request_id": "req-2",
+    "prompt": "Which branch should this start from?",
+    "options": [
+      "main",
+      "develop"
+    ]
+  },
+  "provenance": "Streamed by the agent bridge",
+  "hlc": "1798192800000:5:sage01"
+}

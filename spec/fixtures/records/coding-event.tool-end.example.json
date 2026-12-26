@@ -1,0 +1,16 @@
+{
+  "id": "cevt-sage003",
+  "session_id": "csess-sage001",
+  "at": "2026-12-25T10:00:00Z",
+  "kind": "tool_end",
+  "turn_id": "cturn-sage001",
+  "seq": 3,
+  "detail": {
+    "tool_call_id": "call-1",
+    "status": "ok",
+    "output": "12 pass",
+    "exit_code": 0
+  },
+  "provenance": "Streamed by the agent bridge",
+  "hlc": "1798192800000:3:sage01"
+}

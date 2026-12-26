@@ -1,0 +1,15 @@
+{
+  "id": "cevt-sage010",
+  "session_id": "csess-sage001",
+  "at": "2026-12-25T10:00:00Z",
+  "kind": "helper_end",
+  "turn_id": "cturn-sage001",
+  "seq": 10,
+  "detail": {
+    "helper_id": "helper-1",
+    "status": "done",
+    "summary": "Sorted in listSessions"
+  },
+  "provenance": "Streamed by the agent bridge",
+  "hlc": "1798192800000:10:sage01"
+}

@@ -57,7 +57,7 @@ describe("coding records", () => {
   test("no new coding file names a model", () => {
     const files = ["schemas/coding-session", "schemas/coding-environment", "schemas/coding-event", "schemas/git-connection"].map((f) => `${f}.schema.json`)
       .concat(cases.flatMap(([, , g, b]) => [...g, ...b].map((f) => `fixtures/records/${f}.example.json`)));
-    for (const f of files) expect(readFileSync(join(root, f), "utf8"), f).not.toMatch(/qwen|llama|gpt|claude|gemma|mistral|deepseek|splash/i);
+    for (const f of files) expect(readFileSync(join(root, f), "utf8").replace(/"(claude-code|claude-api)"/g, "\"worker\""), f).not.toMatch(/qwen|llama|gpt|claude|gemma|mistral|deepseek|splash/i);
   });
   test("the three coding notification types have their Telegram keys", () => {
     const keys = read("settings/keys.json") as Array<{ key: string }>;

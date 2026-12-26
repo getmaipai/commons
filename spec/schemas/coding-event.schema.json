@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://getmaipai.github.io/shared/spec/schemas/coding-event.schema.json",
   "title": "CodingEvent",
-  "description": "CODE-SPEC-01 (Home docs/design/local-coding-2026-10-17.md section 4.2). One line of a Code session's audit trail: what the agent did. Person scope, owner only, exportable with the session. `secret_found` carries the path and line, never the value. Household logs never carry this record; they hold typed events with no person, text, path or id.",
+  "description": "CODE-SPEC-01 (Home docs/design/local-coding-2026-10-17.md section 4.2). One line of a Code session's audit trail: what the agent did. Person scope, owner only, exportable with the session. `secret_found` carries the path and line, never the value. Household logs never carry this record; they hold typed events with no person, text, path or id. PHASE2-STREAM: the same record also carries the live stream of a session driven through an agent adapter: text_delta, tool_start, tool_end, approval_ask, question, plan_update, usage, state, helper_start, helper_end. Their typed `detail` is `coding-event-body.schema.json`; `turn_id` and `seq` order them inside a turn. Additive: the audit kinds and their open `detail` are unchanged.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -43,8 +43,29 @@
         "folder_import",
         "folder_import_refused",
         "folder_apply",
-        "folder_apply_refused"
+        "folder_apply_refused",
+        "text_delta",
+        "tool_start",
+        "tool_end",
+        "approval_ask",
+        "question",
+        "plan_update",
+        "usage",
+        "state",
+        "helper_start",
+        "helper_end"
       ]
+    },
+    "turn_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "The turn the event belongs to. Optional; audit kinds omit it."
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Order of the event inside its session stream. Optional; audit kinds omit it."
     },
     "detail": {
       "type": "object",
