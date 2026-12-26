@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { i18n as lingui } from "@lingui/core";
 import { formatBytes, formatClock } from "./format";
 
 describe("formatBytes", () => {
@@ -26,6 +27,17 @@ describe("formatBytes on values with no whole unit", () => {
   test("a value that is not a number reads as not reported", () => {
     expect(formatBytes(Number.NaN)).toBe("Not reported");
     expect(formatBytes(Number.POSITIVE_INFINITY)).toBe("Not reported");
+  });
+
+  test("writes the decimal mark of the active locale", () => {
+    const before = lingui.locale;
+    lingui.activate("es");
+    try {
+      expect(formatBytes(1.5 * 1024 ** 3)).toBe("1,5 GB");
+    } finally {
+      lingui.activate(before || "en-US");
+    }
+    expect(formatBytes(1.5 * 1024 ** 3)).toBe("1.5 GB");
   });
 });
 

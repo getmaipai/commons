@@ -27,7 +27,7 @@ export function formatBytes(bytes: number | null, digits = 1): string {
   if (bytes === null || !Number.isFinite(bytes)) return notReported();
   if (bytes === 0) return "0 B";
   const { value, unit } = byteMagnitude(bytes, digits);
-  return `${trimmed(value, digits)} ${unit}`;
+  return `${value.toLocaleString(kitLocaleTag(), { maximumFractionDigits: digits, useGrouping: false })} ${unit}`;
 }
 
 export function formatPercent(value: number | null): string {
