@@ -1,3 +1,7 @@
+## [spec-v0.1.616] - 2026-12-25
+
+- New household setting `coding.max_external_sessions` (number, default 4, minimum 1, advanced, group `household.coding_limits`): how many outside-agent coding sessions work at once. Additive.
+
 ## [spec-v0.1.615] - 2026-12-25
 
 - New `CodingUsage` (`cuse-` id): one per-turn usage row for a Code agent: person, session, optional parent session for roll-up, worker, agent, model, input, output and cached tokens, optional cost. New `CodingCredential` (`ccred-` id): metadata of one account a person set up (`kind` api-key or cli-login, provider, state, public hint), never a secret. Both carry the standard provenance and clock stamp.

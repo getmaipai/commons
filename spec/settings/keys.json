@@ -5930,6 +5930,27 @@
     }
   },
   {
+    "key": "coding.max_external_sessions",
+    "scope": "household",
+    "selector": "number",
+    "default": 4,
+    "label": "Outside agent limit",
+    "help": "Limits how many coding sessions run on an outside agent at once. Local coding sessions have their own cap.",
+    "copy": {
+      "does": "Caps how many coding sessions can use Claude Code or Codex at the same time."
+    },
+    "level": "advanced",
+    "secret": false,
+    "lives_in": "household.coding_limits",
+    "honoured_by": [
+      "home"
+    ],
+    "range": {
+      "min": 1,
+      "step": 1
+    }
+  },
+  {
     "key": "coding.requests_per_minute_per_key",
     "scope": "household",
     "selector": "number",

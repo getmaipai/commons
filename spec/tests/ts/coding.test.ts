@@ -136,3 +136,8 @@ test("grant-actions stays byte-identical to the phase 1 baseline", () => {
   expect(createHash("sha256").update(bytes("vocab/grant-actions.json")).digest("hex"))
     .toBe("817df1cb063be778bc39a1c0aa28f35357f8dd54e4651cf123ec61a7afb36820");
 });
+
+test("the outside-agent session cap is a household number, default 4, minimum 1", () => {
+  expect(key("max_external_sessions")).toMatchObject({ scope: "household", selector: "number", default: 4, level: "advanced",
+    lives_in: "household.coding_limits", honoured_by: ["home"], range: { min: 1, step: 1 } });
+});
