@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/coding-usage.schema.json",
+  "title": "CodingUsage",
+  "description": "PHASE2-ACCOUNTS. One usage report from a Code agent for one turn: who spent it, in which session and worker, on which model, how many tokens, and what it cost. Person scope, owner only. `parent_session_id` rolls a helper or sub-session's use up to its parent. Numbers and short labels only: no text, path or key. `cost_usd` is null for a subscription or local worker.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "person_id",
+    "session_id",
+    "worker",
+    "agent",
+    "model",
+    "input_tokens",
+    "output_tokens",
+    "cached_tokens",
+    "at",
+    "provenance",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^cuse-[a-z0-9]{6,}$"
+    },
+    "person_id": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^csess-[a-z0-9]{6,}$"
+    },
+    "parent_session_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^csess-[a-z0-9]{6,}$"
+    },
+    "worker": {
+      "type": "string",
+      "enum": [
+        "local",
+        "claude-code",
+        "codex",
+        "claude-api"
+      ]
+    },
+    "agent": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[a-z0-9_]+$",
+      "description": "The account the use is billed to, for example claude_code, codex, claude_api, openai_api or local."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+    },
+    "input_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "output_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cached_tokens": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+    "cost_usd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$",
+      "description": "Hybrid logical clock: wall_ms:counter:node."
+    }
+  }
+}

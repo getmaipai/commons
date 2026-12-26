@@ -13,6 +13,8 @@ import { CodingProjectNote } from "../../gen/ts/coding-project-note.js";
 import { PriceWatch } from "../../gen/ts/price-watch.js";
 import { Errand } from "../../gen/ts/errand.js";
 import { ComputerAccess } from "../../gen/ts/computer-access.js";
+import { CodingUsage } from "../../gen/ts/coding-usage.js";
+import { CodingCredential } from "../../gen/ts/coding-credential.js";
 import { GitConnection } from "../../gen/ts/git-connection.js";
 
 const root = join(import.meta.dir, "../..");
@@ -24,6 +26,8 @@ const cases = [
   ["coding-session", CodingSession, ["coding-session", "coding-session.minimal"], ["coding-session.invalid-tier.invalid"]],
   ["coding-environment", CodingEnvironment, ["coding-environment", "coding-environment.household"], ["coding-environment.invalid-secret.invalid"]],
   ["coding-event", CodingEvent, ["coding-event", "coding-event.secret-found"], ["coding-event.invalid-kind.invalid"]],
+  ["coding-usage", CodingUsage, ["coding-usage"], ["coding-usage.invalid-negative-tokens.invalid"]],
+  ["coding-credential", CodingCredential, ["coding-credential", "coding-credential.cli-login"], ["coding-credential.invalid-secret.invalid"]],
   ["git-connection", GitConnection, ["git-connection"], ["git-connection.invalid-token.invalid"]],
   ["coding-project-note", CodingProjectNote, ["coding-project-note"], ["coding-project-note.invalid-too-long.invalid"]],
   ["price-watch", PriceWatch, ["price-watch"], ["price-watch.invalid-zero-threshold.invalid"]],
@@ -57,7 +61,7 @@ describe("coding records", () => {
   test("no new coding file names a model", () => {
     const files = ["schemas/coding-session", "schemas/coding-environment", "schemas/coding-event", "schemas/git-connection"].map((f) => `${f}.schema.json`)
       .concat(cases.flatMap(([, , g, b]) => [...g, ...b].map((f) => `fixtures/records/${f}.example.json`)));
-    for (const f of files) expect(readFileSync(join(root, f), "utf8").replace(/"(claude-code|claude-api)"/g, "\"worker\""), f).not.toMatch(/qwen|llama|gpt|claude|gemma|mistral|deepseek|splash/i);
+    for (const f of files) expect(readFileSync(join(root, f), "utf8").replace(/claude[-_](code|api)/g, "worker"), f).not.toMatch(/qwen|llama|gpt|claude|gemma|mistral|deepseek|splash/i);
   });
   test("the three coding notification types have their Telegram keys", () => {
     const keys = read("settings/keys.json") as Array<{ key: string }>;

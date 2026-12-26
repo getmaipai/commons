@@ -1,3 +1,7 @@
+## [spec-v0.1.615] - 2026-12-25
+
+- New `CodingUsage` (`cuse-` id): one per-turn usage row for a Code agent: person, session, optional parent session for roll-up, worker, agent, model, input, output and cached tokens, optional cost. New `CodingCredential` (`ccred-` id): metadata of one account a person set up (`kind` api-key or cli-login, provider, state, public hint), never a secret. Both carry the standard provenance and clock stamp.
+
 ## [spec-v0.1.614] - 2026-12-25
 
 - `CodingEvent` gains ten stream kinds: `text_delta`, `tool_start`, `tool_end`, `approval_ask`, `question`, `plan_update`, `usage` (tokens, cost, optional limit windows), `state`, `helper_start`, `helper_end`, plus optional `turn_id` and `seq`. New `CodingEventBody` (`coding-event-body.schema.json`) types the `{kind, detail}` pair of each. The audit kinds and their open `detail` are unchanged.
