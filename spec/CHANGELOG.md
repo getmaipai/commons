@@ -2,6 +2,10 @@
 
 - `vocab/robot-network.json` gains the three routes of the urgent tier, so a paired robot can send an urgent cue and answer it: `POST /api/urgent/cues`, `POST /api/urgent/events/:eventId/answer` and `POST /api/urgent/events/:eventId/adult-arrived` (grant `control`, pairingGroup `core`). Additive. The routes do nothing until the household turns on `urgent.enabled` in Home.
 
+## 0.1.627
+
+- Settings: sections can declare detail pages; settings keys can declare a display scale (storage caps shown in GB); unique labels.
+
 ## [spec-v0.1.625] - 2026-12-26
 
 - New household setting `coding.allow_full_access` (on by default; off removes the full-access choice). Additive. (Written as 0.1.622 on a branch; renumbered because 0.1.623 landed first.)
