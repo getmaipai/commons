@@ -8,11 +8,15 @@ shared dashboard or settings module (``dashboard*``, ``settings_ui*``, ``shell_s
 A bot module that has a real reason to stay goes in the allow file, one line each:
 ``<path inside the package>  # <why it stays>``. A line without a reason is refused, and so is a line
 naming a module the bot no longer has, so the list can only shrink.
+It also fails when a bot file imports onnxruntime directly (onnxruntime sends telemetry to Microsoft unless it is switched
+off before the import; ``maipai_bot_host.onnx_runtime.load()`` does that). A file that must import it anyway goes in the
+same allow file with a reason.
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
 import re
 import sys
 from pathlib import Path
@@ -34,6 +38,20 @@ def bot_paths(package_dir: Path) -> set[str]:
     return {
         p.relative_to(package_dir).as_posix() for p in package_dir.rglob("*.py") if p.name not in _SKIP and "__pycache__" not in p.parts
     }
+
+
+def imports_onnxruntime(source: str) -> bool:
+    """True when the code imports onnxruntime directly. Comments and strings do not count."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return False
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import) and any(a.name.split(".")[0] == "onnxruntime" for a in node.names):
+            return True
+        if isinstance(node, ast.ImportFrom) and node.level == 0 and (node.module or "").split(".")[0] == "onnxruntime":
+            return True
+    return False
 
 
 def read_allow(path: Path | None) -> tuple[dict[str, str], list[str]]:
@@ -60,6 +78,11 @@ def check(package_dir: Path, allow_file: Path | None = None) -> list[str]:
     shared = shared_paths()
     mine = bot_paths(package_dir)
     for mod in sorted(mine):
+        if mod not in allowed and imports_onnxruntime((package_dir / mod).read_text(encoding="utf-8", errors="replace")):
+            problems.append(
+                f"{mod}: imports onnxruntime directly, which sends telemetry to Microsoft. Use "
+                "maipai_bot_host.onnx_runtime.load() instead, or list the file in the allow file with the reason it must stay."
+            )
         if mod in allowed:
             continue
         if mod in shared and mod not in _OWN_ENTRY:

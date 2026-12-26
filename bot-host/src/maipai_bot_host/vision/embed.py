@@ -44,7 +44,9 @@ class SFaceEmbedder:
     scorer and the audio stream, never as the only thing on the CPU."""
 
     def __init__(self, model_path: Path) -> None:
-        import onnxruntime as ort  # the bot's own dependency, loaded only when a session is built
+        from maipai_bot_host import onnx_runtime
+
+        ort = onnx_runtime.load()  # the bot's own dependency, loaded only when a session is built
 
         options = ort.SessionOptions()
         options.intra_op_num_threads = 1

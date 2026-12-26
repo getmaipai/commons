@@ -19,7 +19,9 @@ TAIL = 480  # samples of the last block kept so the mel window spans blocks
 
 
 def ort_session(path: str) -> Any:
-    import onnxruntime as ort
+    from maipai_bot_host import onnx_runtime
+
+    ort = onnx_runtime.load()
 
     options = ort.SessionOptions()
     options.intra_op_num_threads = 1

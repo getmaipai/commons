@@ -1,3 +1,7 @@
+## 0.112.2
+
+- Privacy fix: onnxruntime no longer phones home. Measured on macOS arm64 with onnxruntime 1.30.0 from PyPI (per-process byte counts): `import onnxruntime` alone sends nothing; about 12 s after the first InferenceSession the process connects to a Microsoft telemetry address on port 443 (about 5.3 KB out, 9.6 KB in); `onnxruntime.disable_telemetry_events()` called first still connects; `ORT_DISABLE_TELEMETRY=1` set before the import sends 0 bytes. Linux was not measured. `import maipai_bot_host` now sets the variable, the new `onnx_runtime.load()` is the one way to import onnxruntime (all five bot-host imports use it), and `drift_guard` fails a bot file that imports it directly unless the allow file lists it with a reason. Tests: variable set from an unset, "0" or empty parent environment; the seam; a source scan; the guard rule.
+
 ## 0.112.1
 
 - Behavior rows: nine split from mixed ones so a bot's hardware limit is its own row, each declared for both bots: `idle-antenna-sway`, `idle-head-micro-poses`, `battery-percent-rungs`, `power-panel-percent`, `unit-logs`, `unit-screen-capture`, `unit-camera-capture`, `touch-surface-gestures`, `timer-countdown-display`. A row is implemented only where a named test on the bot's main drives the runtime path. No code change.

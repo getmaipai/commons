@@ -35,7 +35,9 @@ class Embedder:
     """The openWakeWord feature pipeline, block by block, as ``wake_listener.Detector`` runs it (checked against openwakeword 0.6.0)."""
 
     def __init__(self, models_dir: str | os.PathLike[str]) -> None:
-        import onnxruntime as ort
+        from maipai_bot_host import onnx_runtime
+
+        ort = onnx_runtime.load()
 
         options = ort.SessionOptions()
         options.intra_op_num_threads = 1

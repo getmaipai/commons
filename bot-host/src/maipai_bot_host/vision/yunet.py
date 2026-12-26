@@ -90,7 +90,9 @@ class YuNetDetector:
         score_threshold: float = SCORE_THRESHOLD,
         nms_threshold: float = 0.3,
     ) -> None:
-        import onnxruntime as ort
+        from maipai_bot_host import onnx_runtime
+
+        ort = onnx_runtime.load()
 
         options = ort.SessionOptions()
         options.intra_op_num_threads = 1  # one thread: it must not starve the voice path

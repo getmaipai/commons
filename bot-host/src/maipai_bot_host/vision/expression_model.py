@@ -30,7 +30,9 @@ def happiness(logits):
 
 
 def load(path):
-    import onnxruntime as ort
+    from maipai_bot_host import onnx_runtime
+
+    ort = onnx_runtime.load()
 
     options = ort.SessionOptions()
     options.intra_op_num_threads = options.inter_op_num_threads = 1
