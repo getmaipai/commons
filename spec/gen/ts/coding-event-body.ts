@@ -50,6 +50,7 @@ export const CodingEventBody = z
               output: z.string().optional(),
               exit_code: z.number().int().optional(),
               duration_ms: z.number().int().gte(0).optional(),
+              title: z.string().max(300).optional(),
             })
             .strict(),
         })

@@ -71,6 +71,7 @@ class Detail2(BaseModel):
     output: str | None = None
     exit_code: int | None = None
     duration_ms: conint(ge=0) | None = None
+    title: constr(max_length=300) | None = None
 
 
 class CodingEventBody3(BaseModel):

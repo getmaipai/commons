@@ -1,3 +1,7 @@
+## [spec-v0.1.620] - 2026-12-25
+
+- `CodingEventBody`: the `tool_end` detail gains an optional `title` (string, at most 300 characters), the short label of the finished tool call. Additive; absent keeps today's events valid.
+
 ## [spec-v0.1.619] - 2026-12-25
 
 - New household settings for the coding watchdog and caps (number, advanced, group `household.coding_limits`, minimums as listed): `coding.turn_quiet_seconds` (default 300, min 30), `coding.ask_expire_minutes` (default 30, min 1), `coding.session_max_hours` (default 8, min 1), `coding.session_idle_minutes` (default 30, min 1). Additive.

@@ -27,6 +27,13 @@ describe("coding stream events", () => {
       for (const ok of [validateEvent(v), CodingEvent.safeParse(v).success, validateBody({ kind: v.kind, detail: v.detail }), CodingEventBody.safeParse({ kind: v.kind, detail: v.detail }).success]) expect(ok).toBe(true);
     });
   }
+  test("a tool_end parses with and without the optional title, and rejects a title over 300 characters", () => {
+    const base = fx("coding-event.tool-end").detail;
+    const parse = (detail: unknown) => [validateBody({ kind: "tool_end", detail }), CodingEventBody.safeParse({ kind: "tool_end", detail }).success];
+    expect(parse(base)).toEqual([true, true]);
+    expect(parse({ ...base, title: "Run the tests" })).toEqual([true, true]);
+    expect(parse({ ...base, title: "x".repeat(301) })).toEqual([false, false]);
+  });
   test("a tool_start without a tool_call_id fails the typed detail", () => {
     const v = fx("coding-event.invalid-tool-start.invalid");
     expect(validateBody({ kind: v.kind, detail: v.detail })).toBe(false);

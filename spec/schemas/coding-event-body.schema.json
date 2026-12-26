@@ -125,6 +125,10 @@
             "duration_ms": {
               "type": "integer",
               "minimum": 0
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 300
             }
           }
         }
