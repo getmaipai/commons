@@ -28,10 +28,13 @@ Status: pre-1.0. Home and the Stack run these libraries daily; expect rough edge
 | `spec/` | `@maipai/spec` | Home, Stack, Catalog (Bot and Go later) |
 | `docs-kit/` | `@maipai/docs-kit` | Every product's public site (Stack, Home, paddy, bot, stackchan) |
 | `bot-host/` | `maipai-bot-host` (Python) | every bot repo (`stackchan`, `reachy-mini`, later ones) |
+| `code-agent/` | `@maipai/code-agent` | MaiPai coding sessions (shared Pi pin, guards, approval and todo extensions) |
+| `bot-template/` | none (scripts and files, not a package) | every bot repo, through `new-bot.sh` and `sync-bot.sh` |
 
-Cut a tag with `scripts/cut-tag.sh <workspace> <tag> [--push]`: it refuses when the workspace's `package.json` version at the
-tagged commit differs from the tag's version, and never moves an existing tag (ui-v0.5.1014 was once cut at version 0.5.1013 and
-broke Home's static check).
+Cut a tag with `scripts/cut-tag.sh <workspace> <tag> [<ref>] [--push]`. It reads `<workspace>/package.json`, so it works for
+`ui`, `core`, `spec`, `docs-kit` and `code-agent`, and it cannot tag `bot-host` (a Python package with a `pyproject.toml`) or
+`bot-template` (no package file). It refuses when the version at the tagged commit differs from the tag's version, and never moves an
+existing tag (ui-v0.5.1014 was once cut at version 0.5.1013 and broke Home's static check).
 
 A consumer pins one of these tags and states it in its own dev docs. Bumping is two edits in the consumer: the tag in its
 `scripts/check.sh` and the matching `file:` path in its
