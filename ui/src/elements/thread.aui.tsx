@@ -326,8 +326,8 @@ export type ThreadComponents = {
   assistantActionBarAutohide?: "not-last" | "never" | undefined;
   /** "accent" paints the person's message bubble in the accent token with its readable foreground (right-aligned); unset keeps the muted bubble. */
   userBubble?: "accent" | undefined;
-  /** "always" draws a quiet "Listen" text action under every assistant answer (when the thread can speak); unset keeps the hover-only icon. */
-  assistantListen?: "always" | undefined;
+  /** "always" draws a quiet "Listen" text action under every assistant answer (when the thread can speak); "inline" puts an icon-and-label Listen inside the action bar with copy and the others, and draws nothing for a reply with no text; unset keeps the hover-only icon. */
+  assistantListen?: "always" | "inline" | undefined;
   ComposerExtra?: ComponentType | undefined;
   ComposerAddAttachmentOverride?: ComponentType | undefined;
   ComposerExtraEnd?: ComponentType | undefined;
@@ -1759,6 +1759,8 @@ const AssistantListen: FC = () => {
   );
 };
 
+const INLINE_LISTEN = "aui-assistant-listen-inline text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 inline-flex h-7 items-center gap-1 rounded-md px-1.5 text-xs outline-none focus-visible:ring-1";
+
 const AssistantActionBar: FC = () => {
   const { AssistantMoreItems, AssistantActionBarExtra, assistantActionBarAutohide = "not-last", assistantListen } = useContext(
     ThreadComponentsContext,
@@ -1775,7 +1777,21 @@ const AssistantActionBar: FC = () => {
           <CopyIconSwap />
         </TooltipIconButton>
       </ActionBarPrimitive.Copy>
-      <AuiIf condition={(s) => s.thread.capabilities.speech && assistantListen !== "always"}>
+      {assistantListen === "inline" ? (
+        <AuiIf condition={(s) => s.thread.capabilities.speech && s.message.content.some((part) => part.type === "text" && part.text.trim() !== "")}>
+          <AuiIf condition={(s) => s.message.speech == null}>
+            <ActionBarPrimitive.Speak asChild>
+              <button type="button" data-slot="aui_assistant-listen-inline" className={INLINE_LISTEN}><Volume2Icon aria-hidden className="size-4" />{i18n._({ id: "ui.Listen", message: "Listen" })}</button>
+            </ActionBarPrimitive.Speak>
+          </AuiIf>
+          <AuiIf condition={(s) => s.message.speech != null}>
+            <ActionBarPrimitive.StopSpeaking asChild>
+              <button type="button" data-slot="aui_assistant-listen-inline" data-speaking="" className={INLINE_LISTEN}><SquareIcon aria-hidden className="size-3.5 fill-current" />{i18n._({ id: "ui.Stop listening", message: "Stop listening" })}</button>
+            </ActionBarPrimitive.StopSpeaking>
+          </AuiIf>
+        </AuiIf>
+      ) : null}
+      <AuiIf condition={(s) => s.thread.capabilities.speech && assistantListen !== "always" && assistantListen !== "inline"}>
         <AuiIf condition={(s) => s.message.speech == null}>
           <ActionBarPrimitive.Speak asChild>
             <TooltipIconButton tooltip={i18n._({ id: "ui.Read aloud", message: "Read aloud" })}>

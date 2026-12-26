@@ -1,3 +1,8 @@
+## [ui-v0.5.1028] - 2026-12-26
+
+- TaskCard: optional `width` ("default" | "fill"). "fill" takes the full column width (`max-w-none`); default keeps the 24rem cap.
+- Thread: `components.assistantListen: "inline"` puts an icon-and-label Listen inside the assistant action bar with copy and the others (replacing the hover-only icon), and draws nothing for a reply with no text. "always" and unset are unchanged.
+
 ## [ui-v0.5.1027] - 2026-12-26
 
 - Sheet (side="bottom") and Drawer (direction bottom): bottom padding of `env(safe-area-inset-bottom)` so content clears a phone's home indicator. Zero where there is no inset (desktop); other sides unchanged. A caller's own `pb-*` class still wins.

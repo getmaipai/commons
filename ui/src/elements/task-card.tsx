@@ -90,6 +90,7 @@ export function TaskCard({
   children,
   calm = false,
   size = "default",
+  width = "default",
   className,
   ...props
 }: Omit<
@@ -115,6 +116,8 @@ export function TaskCard({
   calm?: boolean | undefined;
   /** Comfortable raises kit-owned text to the 16px base token; default preserves current sizing. */
   size?: "default" | "comfortable" | undefined;
+  /** "fill" takes the full column width; default keeps the 24rem cap. */
+  width?: "default" | "fill" | undefined;
 }) {
   const hasTranscript = Children.toArray(children).length > 0;
   const inert = open !== undefined && onOpenChange === undefined;
@@ -130,9 +133,11 @@ export function TaskCard({
     <div
       data-slot="task-card"
       data-state={state}
+      data-width={width === "fill" ? "fill" : undefined}
       className={cn(
         paper,
-        "flex w-full max-w-sm flex-col overflow-hidden rounded-2xl",
+        "flex w-full flex-col overflow-hidden rounded-2xl",
+        width === "fill" ? "max-w-none" : "max-w-sm",
         className,
       )}
       {...props}

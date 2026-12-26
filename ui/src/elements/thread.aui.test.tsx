@@ -825,3 +825,40 @@ describe("Thread's assistantListen option", () => {
     expect(listenButtons()).toHaveLength(0);
   });
 });
+
+describe("Thread's assistantListen \"inline\" option", () => {
+  const bar = (n: number) => document.querySelectorAll(".aui-assistant-action-bar-root")[n] as HTMLElement;
+  const inlineListen = (root: HTMLElement | undefined) => root?.querySelector('[data-slot="aui_assistant-listen-inline"]') as HTMLElement | null | undefined;
+  test("an icon-and-label Listen sits inside the action bar with copy and the others", async () => {
+    const { findByText } = render(<SpeechHarness components={{ assistantListen: "inline", assistantActionBarAutohide: "never" }} />);
+    await findByText("second answer");
+    const btn = inlineListen(bar(1))!;
+    expect(btn).toBeTruthy();
+    expect(btn.textContent).toContain("Listen");
+    expect(btn.querySelector("svg")).toBeTruthy();
+    expect(btn.className).toContain("text-muted-foreground");
+    expect(bar(1).textContent).toContain("Copy");
+    // Not the footer button, and the plain hover icon is replaced, not doubled.
+    expect(document.querySelectorAll('[data-slot="aui_assistant-listen"]')).toHaveLength(0);
+    expect(bar(1).querySelectorAll("button svg.lucide-volume-2").length).toBe(1);
+  });
+  test("a reply with no text gets no Listen", async () => {
+    const empty = [
+      { id: "u1", role: "user" as const, content: [{ type: "text" as const, text: "q" }], createdAt: new Date("2026-10-05T09:00:00Z") },
+      { id: "a1", role: "assistant" as const, content: [{ type: "text" as const, text: "   " }], createdAt: new Date("2026-10-05T09:00:05Z") },
+    ];
+    function Empty() {
+      const runtime = useLocalRuntime(adapter, { initialMessages: empty, adapters: { speech: speechAdapter } });
+      return <AssistantRuntimeProvider runtime={runtime}><Thread components={{ assistantListen: "inline", assistantActionBarAutohide: "never" }} /></AssistantRuntimeProvider>;
+    }
+    const { findByText } = render(<Empty />);
+    await findByText("q");
+    expect(document.querySelectorAll('[data-slot="aui_assistant-listen-inline"]')).toHaveLength(0);
+  });
+  test('"always" and the default are unchanged', async () => {
+    const a = render(<SpeechHarness components={{ assistantListen: "always" }} />);
+    await a.findByText("second answer");
+    expect(document.querySelectorAll('[data-slot="aui_assistant-listen"]')).toHaveLength(2);
+    expect(document.querySelectorAll('[data-slot="aui_assistant-listen-inline"]')).toHaveLength(0);
+  });
+});
