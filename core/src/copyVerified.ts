@@ -22,6 +22,7 @@ import {
   utimesSync,
   writeSync,
 } from "node:fs";
+import * as path from "node:path";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
 /** One entry per copied path. Paths are forward-slash relative to the root
@@ -203,11 +204,20 @@ function syncFolder(folder: string): void {
   }
 }
 
+/** True when `candidate` is `root` or lives under it. A different drive
+ * (relative() answers an absolute path) or a sibling named `..foo` is judged
+ * correctly. `pathApi` is a test seam for Windows path rules. */
+export function isInsideRoot(root: string, candidate: string, pathApi: typeof path = path): boolean {
+  const rel = pathApi.relative(root, candidate);
+  if (rel === "") return true;
+  if (pathApi.isAbsolute(rel)) return false;
+  return rel !== ".." && !rel.startsWith(`..${pathApi.sep}`);
+}
+
 function assertStagingUsable(from: string, stagingDir: string): void {
   const sourceRoot = resolve(from);
   const stageRoot = resolve(stagingDir);
-  const rel = relative(sourceRoot, stageRoot);
-  if (rel === "" || (!rel.startsWith("..") && !rel.split(sep).includes(".."))) {
+  if (isInsideRoot(sourceRoot, stageRoot)) {
     throw new CopyVerifiedError(
       `The staging folder ${stageRoot} is inside ${sourceRoot}. Move it beside the data folder instead, so the copy never lands in its own source.`,
       stageRoot,
@@ -301,8 +311,10 @@ export async function copyVerified(from: string, staging: string, options: CopyV
     if (st.isFile()) {
       // A hard link inside the tree stays a hard link. The first name of an
       // inode is streamed and verified; every later name links to that copy.
+      // Only a file with more than one link can have a twin: some drives
+      // report the same inode number for unrelated single-link files.
       const inodeKey = `${st.dev}:${st.ino}`;
-      const first = twinsByInode.get(inodeKey);
+      const first = st.nlink > 1 ? twinsByInode.get(inodeKey) : undefined;
       if (first !== undefined) {
         linkSync(first, dest);
         chmodSync(dest, st.mode & 0o7777);
@@ -315,7 +327,7 @@ export async function copyVerified(from: string, staging: string, options: CopyV
       const readBack = await streamInto(full, dest, options);
       const onDisk = await sha256OfFile(dest);
       if (onDisk !== readBack.sha256) throw new CopyVerifiedError(`${dest} read back differently from ${full}. Copy again, and check the drive if it keeps happening.`, full);
-      twinsByInode.set(inodeKey, dest);
+      if (st.nlink > 1) twinsByInode.set(inodeKey, dest);
       bytes += readBack.size;
       chmodSync(dest, st.mode & 0o7777);
       utimesSync(dest, new Date(st.atimeMs), new Date(st.mtimeMs));
@@ -380,11 +392,13 @@ export async function verifyAgainstManifest(dir: string, manifest: CopyManifest)
   for (const entry of manifest.entries) {
     seen.add(entry.path);
     const full = join(root, ...entry.path.split("/"));
-    if (!existsSync(full)) {
+    let st: ReturnType<typeof lstatSync>;
+    try {
+      st = lstatSync(full);
+    } catch {
       mismatches.push({ path: entry.path, reason: "missing" });
       continue;
     }
-    const st = lstatSync(full);
     if (entry.kind === "symlink") {
       if (!st.isSymbolicLink()) {
         mismatches.push({ path: entry.path, reason: "size", expected: 0, found: st.size });

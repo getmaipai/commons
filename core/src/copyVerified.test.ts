@@ -15,7 +15,8 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "bun";
-import { copyVerified, verifyAgainstManifest, type CopyProgress } from "./copyVerified";
+import { win32 } from "node:path";
+import { copyVerified, isInsideRoot, verifyAgainstManifest, type CopyProgress } from "./copyVerified";
 
 let dir: string;
 beforeEach(() => {
@@ -289,5 +290,22 @@ describe("copyVerified", () => {
     const entry = manifest.entries.find((e) => e.path === "old.txt")!;
     expect(Math.abs(entry.mtime - new Date("2026-01-02T03:04:05.678Z").getTime())).toBeLessThan(2);
     expect(await verifyAgainstManifest(staging(), manifest)).toEqual([]);
+  });
+
+  test("a dangling symlink copies and verifies clean", async () => {
+    const from = join(dir, "data");
+    mkdirSync(from, { recursive: true });
+    writeFileSync(join(from, "a.txt"), "a");
+    symlinkSync("missing.txt", join(from, "dangling"));
+    const dest = staging();
+    const manifest = await copyVerified(from, dest);
+    expect(await verifyAgainstManifest(dest, manifest)).toEqual([]);
+  });
+
+  test("isInsideRoot handles another drive and a dot-dot named sibling", () => {
+    expect(isInsideRoot("C:\\data", "D:\\stage", win32)).toBe(false);
+    expect(isInsideRoot("C:\\data", "C:\\data\\..foo", win32)).toBe(true);
+    expect(isInsideRoot("C:\\data", "C:\\other", win32)).toBe(false);
+    expect(isInsideRoot("/data", "/data", undefined)).toBe(true);
   });
 });
