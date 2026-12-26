@@ -22,6 +22,12 @@ fi
 
 WORKSPACE="$1"
 TAG="$2"
+case "$WORKSPACE" in
+  ""|*[!A-Za-z0-9-]*)
+    echo "ensure-tag: \"$WORKSPACE\" is not a workspace name. Use one of the folders with tags, for example: ensure-tag.sh ui ui-v0.5.1035" >&2
+    exit 2
+    ;;
+esac
 # A linked worktree of this repo (scripts/wt.sh start) resolves to the main checkout,
 # whose parent holds commons-tags and whose worktree list owns the per-tag worktrees.
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
