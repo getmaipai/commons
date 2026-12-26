@@ -39,8 +39,11 @@ export function createSecrets(options: SecretsOptions): Secrets {
 
   function getKey(): Buffer {
     if (cachedKey) return cachedKey;
-    const envKey = envKeyVar ? process.env[envKeyVar] : undefined;
-    if (envKey && /^[0-9a-fA-F]{64}$/.test(envKey)) {
+    const envKey = envKeyVar ? process.env[envKeyVar]?.trim() : undefined;
+    if (envKey) {
+      if (!/^[0-9a-fA-F]{64}$/.test(envKey)) {
+        throw new Error(`${envKeyVar} must be 64 hex characters (32 bytes). Fix the value or unset it to use the stored key.`);
+      }
       cachedKey = Buffer.from(envKey, "hex");
       return cachedKey;
     }

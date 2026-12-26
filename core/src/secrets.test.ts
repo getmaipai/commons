@@ -100,3 +100,18 @@ describe("createSecrets", () => {
     }
   });
 });
+
+describe("malformed env key", () => {
+  test("a set but malformed env key throws; a padded valid one is accepted", () => {
+    const { keysDir, secrets } = tempSecrets();
+    try {
+      process.env.TEST_SECRETS_KEY = "abc";
+      expect(() => secrets.encrypt("x")).toThrow(/64 hex/);
+      secrets.__resetKeyCacheForTests();
+      process.env.TEST_SECRETS_KEY = `  ${"ab".repeat(32)}\n`;
+      expect(secrets.decrypt(secrets.encrypt("x"))).toBe("x");
+    } finally {
+      rmSync(keysDir, { recursive: true, force: true });
+    }
+  });
+});
