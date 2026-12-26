@@ -1,3 +1,8 @@
+## [ui-v0.5.1015] - 2026-12-25
+
+- ThreadListItems: `rows` (per thread: kind icon, second line, activity glyph while running, needs-you or failed badge, time waited, a "Needs you" group that lifts rows to the top, `parentId` nesting sub-sessions under their parent row, `lineAvatar` for the companion's own picture) and `visibleIds` (a host filter). Without them the list is unchanged. Label `needsYou` on ThreadListLabels.
+- New Element `FilterMenu`: a filter icon button that opens single-choice groups ("All" clears a group) with a dot when a filter is on.
+
 ## [ui-v0.5.1013] - 2026-12-25
 
 - New Element `ComposerAgentPicker`: one small composer control that says who answers. Opened, workers on the left (usage beside each, a "Set up" row for one with no account) and the chosen or pointed-at worker's model list, effort strip and usage meters on the right; `locked` fixes the worker with a lock while model and effort stay changeable. Built from the composer's trigger, menu and model-row parts.
