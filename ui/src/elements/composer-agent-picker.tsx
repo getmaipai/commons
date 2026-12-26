@@ -64,14 +64,14 @@ function Section({ section }: { section: ComposerPickerSection }) {
       {section.style === "segmented" ? (
         <div role="radiogroup" aria-label={section.label} className="border-border inline-flex self-start overflow-hidden rounded-md border">
           {section.options.map((option) => (
-            <button key={option.value} type="button" role="radio" aria-checked={option.value === section.value} onClick={() => section.onChange(option.value)}
+            <button key={option.value} type="button" role="radio" data-slot="composer-menu-item" aria-checked={option.value === section.value} onClick={() => section.onChange(option.value)}
               className={cn("border-border min-h-8 border-e px-3 text-[12.5px] last:border-e-0", option.value === section.value ? "bg-foreground text-background" : "text-muted-foreground hover:bg-foreground/[0.06]")}>{option.label}</button>
           ))}
         </div>
       ) : (
         <div role="radiogroup" aria-label={section.label} className="flex flex-col gap-0.5">
           {section.options.map((option) => (
-            <button key={option.value} type="button" role="radio" aria-checked={option.value === section.value} onClick={() => section.onChange(option.value)}
+            <button key={option.value} type="button" role="radio" data-slot="composer-menu-item" aria-checked={option.value === section.value} onClick={() => section.onChange(option.value)}
               className={cn("flex min-h-8 items-center gap-2 rounded-md px-2 text-start text-[13px]", option.value === section.value ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.04]")}>
               <span className="flex-1">{option.label}</span>
               {option.detail ? <span className="text-muted-foreground text-[11px]">{option.detail}</span> : null}
@@ -150,7 +150,7 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   };
   return (
     <div ref={root} data-slot="composer-agent-picker" className="relative">
-      <ComposerModelTrigger model={label} open={open} aria-label={ariaLabel} title={ariaLabel} aria-haspopup="menu" onClick={() => setOpen(!open)} />
+      <ComposerModelTrigger model={label} open={open} data-slot="model-selector-trigger" aria-label={ariaLabel} title={ariaLabel} aria-haspopup="menu" onClick={() => setOpen(!open)} />
       <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} className={cn("max-h-[70dvh] overflow-y-auto", detail ? "w-[min(40rem,calc(100vw-2rem))]" : "")}>
         <div className={cn("grid gap-1", detail ? "sm:grid-cols-[14rem_1fr]" : "")}>
           <div className="flex flex-col gap-0.5 sm:border-border sm:border-e sm:pe-1" data-slot="composer-agent-workers">

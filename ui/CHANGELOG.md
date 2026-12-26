@@ -1,3 +1,7 @@
+## [ui-v0.5.1016] - 2026-12-26
+
+- `ComposerAgentPicker`: the closed control is the composer's quiet model label (`data-slot="model-selector-trigger"`), so the compact composer no longer squeezes it into a round icon that its neighbours overlap; the option rows in the right side are menu rows (`data-slot="composer-menu-item"`), so the compact composer does not resize them.
+
 ## [ui-v0.5.1015] - 2026-12-25
 
 - ThreadListItems: `rows` (per thread: kind icon, second line, activity glyph while running, needs-you or failed badge, time waited, a "Needs you" group that lifts rows to the top, `parentId` nesting sub-sessions under their parent row, `lineAvatar` for the companion's own picture) and `visibleIds` (a host filter). Without them the list is unchanged. Label `needsYou` on ThreadListLabels.

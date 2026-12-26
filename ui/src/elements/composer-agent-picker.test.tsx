@@ -53,6 +53,13 @@ describe("ComposerAgentPicker", () => {
     expect(view.getByRole("radio", { name: /Opus 5.5/ }).hasAttribute("disabled")).toBe(false);
   });
 
+  test("the closed control is a quiet label (not a round icon) inside the compact composer, and the option rows are menu rows", () => {
+    const view = mount();
+    expect(trigger(view).getAttribute("data-slot")).toBe("model-selector-trigger");
+    fireEvent.click(trigger(view));
+    expect(view.getByRole("radio", { name: /Opus 5.5/ }).getAttribute("data-slot")).toBe("composer-menu-item");
+  });
+
   test("controlled open and Escape", () => {
     const onOpenChange = mock(() => {});
     const view = mount({ open: true, onOpenChange });

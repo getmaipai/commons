@@ -643,7 +643,7 @@ msgid "ui.{name}: {label}"
 msgstr "{name}: {label}"
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:442
+#: src/elements/composer-parts.tsx:444
 msgid "ui.{name}: {summary}"
 msgstr ""
 
@@ -1216,8 +1216,8 @@ msgid "ui.Add"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:278
-#: src/elements/composer-parts.tsx:299
+#: src/elements/composer-parts.tsx:280
+#: src/elements/composer-parts.tsx:301
 #: src/elements/prompt-bar.tsx:484
 #: src/elements/prompt-bar.tsx:722
 #: src/elements/prompt-bar.tsx:916
@@ -1343,7 +1343,7 @@ msgid "ui.Add channel"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:253
+#: src/elements/composer-parts.tsx:255
 msgid "ui.Add files"
 msgstr ""
 
@@ -1533,6 +1533,7 @@ msgstr "Alertas"
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:148
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:341
+#: src/elements/filter-menu.tsx:34
 #: src/elements/KitGalleryShowcase.tsx:118
 #, needs-review
 msgid "ui.All"
@@ -1724,7 +1725,7 @@ msgid "ui.AQI {aqi}: {category}"
 msgstr "AQI {aqi}: {category}"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:1408
+#: src/elements/thread-list.aui.tsx:1494
 #, needs-review
 msgid "ui.Archive"
 msgstr "Archivar"
@@ -1884,7 +1885,7 @@ msgstr "Bebé"
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:407
 #: src/elements/composer-trigger-popover.aui.tsx:202
 #: src/elements/question-flow.tsx:61
-#: src/elements/thread-list.aui.tsx:187
+#: src/elements/thread-list.aui.tsx:191
 #: src/elements/tool-fallback.aui.tsx:567
 #: src/elements/track-studio.tsx:683
 #: src/primitives/ArticleView.tsx:468
@@ -2061,7 +2062,7 @@ msgid "ui.Bring your own from Hugging Face. The Stack checks its size and licenc
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:198
+#: src/elements/thread-list.aui.tsx:202
 #, needs-review
 msgid "ui.Browse all projects"
 msgstr "Explorar todos los proyectos"
@@ -2134,7 +2135,7 @@ msgstr "Puede ver"
 #: src/elements/project-home-page.tsx:29
 #: src/elements/project-settings.tsx:72
 #: src/elements/quick-confirm.tsx:80
-#: src/elements/thread-list.aui.tsx:192
+#: src/elements/thread-list.aui.tsx:196
 #: src/elements/thread.aui.tsx:1997
 #: src/elements/tier-segment.tsx:55
 #: src/elements/video-player.tsx:124
@@ -2492,7 +2493,7 @@ msgid "ui.Circle open"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:548
+#: src/elements/composer-parts.tsx:550
 #: src/elements/image-editor.tsx:1260
 #: src/elements/image-editor.tsx:1290
 #: src/elements/image-editor.tsx:1342
@@ -2794,7 +2795,7 @@ msgid "ui.completed"
 msgstr "completado"
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:222
+#: src/elements/composer-parts.tsx:224
 msgid "ui.Composer modes"
 msgstr ""
 
@@ -3199,7 +3200,7 @@ msgid "ui.Cover art for {title}"
 msgstr "Carátula de {title}"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:199
+#: src/elements/thread-list.aui.tsx:203
 #, needs-review
 msgid "ui.Create"
 msgstr "Crear"
@@ -3320,8 +3321,8 @@ msgid "ui.degrees Fahrenheit"
 msgstr "grados Fahrenheit"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:190
-#: src/elements/thread-list.aui.tsx:1417
+#: src/elements/thread-list.aui.tsx:194
+#: src/elements/thread-list.aui.tsx:1503
 #: src/stack/StackNetworkRoutes.tsx:169
 #, needs-review
 msgid "ui.Delete"
@@ -3380,7 +3381,7 @@ msgid "ui.Delete this project?"
 msgstr "¿Eliminar este proyecto?"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:191
+#: src/elements/thread-list.aui.tsx:195
 #, needs-review
 msgid "ui.Delete this project? Its chats stay."
 msgstr "¿Eliminar este proyecto? Tus chats se quedan."
@@ -3846,7 +3847,7 @@ msgid "ui.Each side can be at most {max} pixels."
 msgstr "Cada lado puede medir como máximo {max} píxeles."
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:400
+#: src/elements/thread-list.aui.tsx:419
 #: src/schema/NodeRenderer.tsx:1682
 #, needs-review
 msgid "ui.Earlier"
@@ -3911,7 +3912,7 @@ msgstr "Editar imagen: {title}"
 
 #. js-lingui-explicit-id
 #: src/elements/project-home-page.tsx:24
-#: src/elements/thread-list.aui.tsx:197
+#: src/elements/thread-list.aui.tsx:201
 #, needs-review
 msgid "ui.Edit project"
 msgstr "Editar proyecto"
@@ -5140,7 +5141,7 @@ msgid "ui.Image preview"
 msgstr "Vista previa de la imagen"
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:549
+#: src/elements/composer-parts.tsx:551
 msgid "ui.Improve"
 msgstr ""
 
@@ -5752,7 +5753,7 @@ msgid "ui.Loading the storyboard"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:1116
+#: src/elements/thread-list.aui.tsx:1183
 #, needs-review
 msgid "ui.Loading threads"
 msgstr "Cargando hilos"
@@ -6272,7 +6273,7 @@ msgid "ui.Mixing"
 msgstr "Mezclando"
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:210
+#: src/elements/composer-parts.tsx:212
 msgid "ui.Mode: {label}"
 msgstr ""
 
@@ -6349,7 +6350,7 @@ msgstr "Fase lunar"
 
 #. js-lingui-explicit-id
 #: src/dashboard/components/ui/breadcrumb.tsx:113
-#: src/elements/composer-parts.tsx:526
+#: src/elements/composer-parts.tsx:528
 #: src/elements/creation-header.tsx:101
 #: src/elements/creation-header.tsx:145
 #: src/elements/image-editor.tsx:307
@@ -6409,7 +6410,7 @@ msgstr "Ver más como esto"
 #. js-lingui-explicit-id
 #: src/elements/ContextMenuShowcase.tsx:14
 #: src/elements/prompt-bar.tsx:900
-#: src/elements/thread-list.aui.tsx:1318
+#: src/elements/thread-list.aui.tsx:1404
 #, needs-review
 msgid "ui.More options"
 msgstr "Más opciones"
@@ -6529,7 +6530,7 @@ msgid "ui.Move to"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:185
+#: src/elements/thread-list.aui.tsx:189
 #, needs-review
 msgid "ui.Move to project"
 msgstr "Mover a proyecto"
@@ -6674,6 +6675,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:39
+#: src/elements/thread-list.aui.tsx:542
 #: src/stack/StackActivityPage.tsx:46
 #, needs-review
 msgid "ui.Needs you"
@@ -6719,22 +6721,23 @@ msgid "ui.New band picture"
 msgstr "Nueva foto de la banda"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:258
-#: src/elements/thread-list.aui.tsx:1069
+#: src/elements/thread-list.aui.tsx:271
+#: src/elements/thread-list.aui.tsx:1136
 #, needs-review
 msgid "ui.New chat"
 msgstr "Nuevo chat"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:434
-#: src/elements/thread-list.aui.tsx:1206
-#: src/elements/thread-list.aui.tsx:1212
+#: src/elements/thread-list.aui.tsx:458
+#: src/elements/thread-list.aui.tsx:1281
+#: src/elements/thread-list.aui.tsx:1291
+#: src/elements/thread-list.aui.tsx:1297
 #, needs-review
 msgid "ui.New Chat"
 msgstr "Nuevo chat"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:188
+#: src/elements/thread-list.aui.tsx:192
 #, needs-review
 msgid "ui.New chat in project"
 msgstr "Nuevo chat en el proyecto"
@@ -6765,7 +6768,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/KitGalleryShowcase.tsx:118
-#: src/elements/thread-list.aui.tsx:183
+#: src/elements/thread-list.aui.tsx:187
 #, needs-review
 msgid "ui.New project"
 msgstr "Nuevo proyecto"
@@ -6892,7 +6895,7 @@ msgid "ui.No artifacts yet"
 msgstr "Aún no hay artefactos"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:195
+#: src/elements/thread-list.aui.tsx:199
 #, needs-review
 msgid "ui.No chats"
 msgstr "Sin chats"
@@ -7115,7 +7118,7 @@ msgid "ui.No thread matches “{query}”"
 msgstr "No hay hilos que coincidan con “{query}”"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:519
+#: src/elements/thread-list.aui.tsx:573
 #, needs-review
 msgid "ui.No threads found"
 msgstr "No se encontraron hilos"
@@ -8248,7 +8251,7 @@ msgid "ui.Pictures"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:77
+#: src/elements/thread-list.aui.tsx:81
 #, needs-review
 msgid "ui.Pin"
 msgstr "Fijar"
@@ -8260,7 +8263,7 @@ msgid "ui.Pin {name} to the rail"
 msgstr "Fijar {name} en la barra"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:200
+#: src/elements/thread-list.aui.tsx:204
 #, needs-review
 msgid "ui.Pin project"
 msgstr "Fijar proyecto"
@@ -8279,7 +8282,7 @@ msgid "ui.pinned"
 msgstr "fijado"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:79
+#: src/elements/thread-list.aui.tsx:83
 #: src/schema/NodeRenderer.tsx:1717
 #, needs-review
 msgid "ui.Pinned"
@@ -8499,7 +8502,7 @@ msgid "ui.present"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:535
+#: src/elements/composer-parts.tsx:537
 msgid "ui.Presets"
 msgstr ""
 
@@ -8657,14 +8660,14 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/project-settings.tsx:64
-#: src/elements/thread-list.aui.tsx:184
+#: src/elements/thread-list.aui.tsx:188
 #, needs-review
 msgid "ui.Project name"
 msgstr "Nombre del proyecto"
 
 #. js-lingui-explicit-id
 #: src/elements/project-home-page.tsx:23
-#: src/elements/thread-list.aui.tsx:196
+#: src/elements/thread-list.aui.tsx:200
 #, needs-review
 msgid "ui.Project options"
 msgstr "Opciones del proyecto"
@@ -8692,7 +8695,7 @@ msgstr "Solo para el proyecto"
 #: src/elements/KitGalleryShowcase.tsx:118
 #: src/elements/KitGalleryShowcase.tsx:118
 #: src/elements/KitGalleryShowcase.tsx:118
-#: src/elements/thread-list.aui.tsx:182
+#: src/elements/thread-list.aui.tsx:186
 #, needs-review
 msgid "ui.Projects"
 msgstr "Proyectos"
@@ -8960,7 +8963,7 @@ msgid "ui.Reference library"
 msgstr "Biblioteca de referencia"
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:263
+#: src/elements/composer-parts.tsx:265
 msgid "ui.References"
 msgstr ""
 
@@ -9081,7 +9084,7 @@ msgid "ui.Remove {count, plural, one {# model} other {# models}} and free {size}
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:287
+#: src/elements/composer-parts.tsx:289
 #: src/elements/prompt-bar.tsx:946
 #: src/elements/prompt-bar.tsx:990
 #, needs-review
@@ -9089,7 +9092,7 @@ msgid "ui.Remove {label}"
 msgstr "Quitar {label}"
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:274
+#: src/elements/composer-parts.tsx:276
 #: src/elements/prompt-bar.tsx:924
 #: src/elements/prompt-bar.tsx:937
 msgid "ui.Remove {label} {n}"
@@ -9184,7 +9187,7 @@ msgid "ui.Remove file"
 msgstr "Quitar archivo"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:186
+#: src/elements/thread-list.aui.tsx:190
 #, needs-review
 msgid "ui.Remove from project"
 msgstr "Quitar del proyecto"
@@ -9245,8 +9248,8 @@ msgid "ui.Removing"
 msgstr "Eliminando"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:189
-#: src/elements/thread-list.aui.tsx:1363
+#: src/elements/thread-list.aui.tsx:193
+#: src/elements/thread-list.aui.tsx:1449
 #: src/settings/LocationField.tsx:298
 #, needs-review
 msgid "ui.Rename"
@@ -9259,7 +9262,7 @@ msgid "ui.Rename place"
 msgstr "Cambiar nombre del lugar"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:1271
+#: src/elements/thread-list.aui.tsx:1357
 #, needs-review
 msgid "ui.Rename thread"
 msgstr "Renombrar hilo"
@@ -9597,7 +9600,7 @@ msgid "ui.running"
 msgstr "en ejecución"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:1217
+#: src/elements/thread-list.aui.tsx:1303
 #: src/stack/StackActivityPage.tsx:142
 #, needs-review
 msgid "ui.Running"
@@ -9866,8 +9869,8 @@ msgid "ui.Search apps"
 msgstr "Buscar apps"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:259
-#: src/elements/thread-list.aui.tsx:285
+#: src/elements/thread-list.aui.tsx:272
+#: src/elements/thread-list.aui.tsx:298
 #, needs-review
 msgid "ui.Search chats"
 msgstr "Buscar chats"
@@ -10249,7 +10252,7 @@ msgid "ui.Settings scope"
 msgstr "Ámbito de la configuración"
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:392
+#: src/elements/composer-parts.tsx:394
 msgid "ui.Settings sections"
 msgstr ""
 
@@ -10433,8 +10436,8 @@ msgstr ""
 #: src/elements/creation-header.tsx:139
 #: src/elements/creation-header.tsx:178
 #: src/elements/shiki-highlighter.tsx:116
-#: src/elements/thread-list.aui.tsx:194
-#: src/elements/thread-list.aui.tsx:511
+#: src/elements/thread-list.aui.tsx:198
+#: src/elements/thread-list.aui.tsx:565
 #: src/schema/NodeRenderer.tsx:2520
 #, needs-review
 msgid "ui.Show less"
@@ -10444,14 +10447,14 @@ msgstr "Mostrar menos"
 #: src/elements/activity-feed.tsx:89
 #: src/elements/creation-header.tsx:139
 #: src/elements/creation-header.tsx:178
-#: src/elements/thread-list.aui.tsx:193
-#: src/elements/thread-list.aui.tsx:510
+#: src/elements/thread-list.aui.tsx:197
+#: src/elements/thread-list.aui.tsx:564
 #, needs-review
 msgid "ui.Show more"
 msgstr "Mostrar más"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:202
+#: src/elements/thread-list.aui.tsx:206
 #, needs-review
 msgid "ui.Show or hide chats"
 msgstr "Mostrar u ocultar chats"
@@ -12096,7 +12099,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/result-feed.tsx:61
-#: src/elements/thread-list.aui.tsx:398
+#: src/elements/thread-list.aui.tsx:417
 #: src/elements/weather-forecast-page.tsx:237
 #: src/elements/weather-forecast-page.tsx:239
 #: src/relativeTime.ts:56
@@ -12506,7 +12509,7 @@ msgid "ui.Unnamed file"
 msgstr "Archivo sin nombre"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:78
+#: src/elements/thread-list.aui.tsx:82
 #, needs-review
 msgid "ui.Unpin"
 msgstr "Desfijar"
@@ -12518,7 +12521,7 @@ msgid "ui.Unpin {name} from the rail"
 msgstr "Desfijar {name} de la barra"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:201
+#: src/elements/thread-list.aui.tsx:205
 #, needs-review
 msgid "ui.Unpin project"
 msgstr "Desfijar proyecto"
@@ -13296,7 +13299,7 @@ msgid "ui.Write it for me"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer-parts.tsx:550
+#: src/elements/composer-parts.tsx:552
 msgid "ui.Write lyrics"
 msgstr ""
 
@@ -13345,7 +13348,7 @@ msgstr "Sí"
 
 #. js-lingui-explicit-id
 #: src/elements/result-feed.tsx:62
-#: src/elements/thread-list.aui.tsx:399
+#: src/elements/thread-list.aui.tsx:418
 #: src/relativeTime.ts:15
 #: src/relativeTime.ts:57
 #, needs-review
