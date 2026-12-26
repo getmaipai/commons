@@ -2,6 +2,7 @@
 
 import { SafeImage } from "../primitives/SafeImage";
 import { i18n } from "@/kit/i18n"
+import { formatBytes as sharedFormatBytes } from "@/kit/format"
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { CheckIcon, CircleAlertIcon, CircleSlashIcon, Loader2Icon, XIcon } from "lucide-react";
 import { cn } from "cn";
@@ -64,12 +65,7 @@ export interface JobProgressShot {
 }
 
 function formatBytes(bytes: number): string {
-  const safe = Math.max(0, bytes);
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  let value = safe;
-  let unit = 0;
-  while (value >= 1000 && unit < units.length - 1) { value /= 1000; unit += 1; }
-  return `${unit === 0 ? Math.round(value) : value.toFixed(1)} ${units[unit]}`;
+  return sharedFormatBytes(Math.max(0, bytes));
 }
 
 function stateLabel(state: JobProgressItem["state"]): string {

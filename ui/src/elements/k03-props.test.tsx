@@ -286,7 +286,7 @@ describe("JobProgress", () => {
   test("download progress exposes bytes, speed and resume for paused and stalled jobs", () => {
     const items = [{ id: "weights", label: "model.gguf", completedBytes: 2_100_000_000, totalBytes: 9_400_000_000, state: "stalled" as const }];
     const paused = render(<JobProgress title="Model" stages={stages} stageIndex={0} stageProgress={0.2} completedBytes={2_100_000_000} totalBytes={9_400_000_000} bytesPerSecond={1_000_000} items={items} downloadState="paused" onResume={() => {}} />);
-    expect(paused.container.textContent).toContain("2.1 GB of 9.4 GB");
+    expect(paused.container.textContent).toContain("2 GB of 8.8 GB");
     expect(paused.getByRole("button", { name: "Resume" })).toBeTruthy();
     expect(paused.getByRole("button", { name: "File details" })).toBeTruthy();
     cleanup();

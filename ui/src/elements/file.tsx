@@ -14,7 +14,8 @@ import {
 import type { FileMessagePartComponent } from "@assistant-ui/react";
 import { cn } from "cn";
 import { hitArea } from "../utils";
-import { i18n, kitLocaleTag } from "@/kit/i18n";
+import { i18n } from "@/kit/i18n";
+import { formatBytes } from "@/kit/format";
 
 const fileVariants = cva(
   "aui-file-root inline-flex items-center gap-3 rounded-lg transition-colors",
@@ -118,18 +119,8 @@ function getDataUrlSize(data: string): number {
     .byteLength;
 }
 
-function formatOneDecimal(value: number): string {
-  return new Intl.NumberFormat(kitLocaleTag(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value);
-}
-
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024) {
-    return `${bytes} B`;
-  }
-  if (bytes < 1024 * 1024) {
-    return `${formatOneDecimal(bytes / 1024)} KB`;
-  }
-  return `${formatOneDecimal(bytes / (1024 * 1024))} MB`;
+  return formatBytes(bytes);
 }
 
 export type FileRootProps = React.ComponentProps<"div"> &
