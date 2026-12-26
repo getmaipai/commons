@@ -770,3 +770,58 @@ describe("TalkPill", () => {
     expect(view.container.querySelector('[data-slot="composer-attachments"], [aria-label="Add attachment"]')).toBeNull();
   });
 });
+
+// PHONE-VARIANTS-01: three opt-in looks for the phone thread. Each is off by default.
+const speechAdapter = { speak: () => ({ status: { type: "running" as const }, cancel() {}, subscribe: () => () => {} }) };
+function SpeechHarness({ components }: { components?: React.ComponentProps<typeof Thread>["components"] }) {
+  const runtime = useLocalRuntime(adapter, { initialMessages: TWO_EXCHANGES, adapters: { speech: speechAdapter } });
+  return (
+    <AssistantRuntimeProvider runtime={runtime}>
+      <Thread components={components} />
+    </AssistantRuntimeProvider>
+  );
+}
+const userBubbles = () => [...document.querySelectorAll(".aui-user-message-content")] as HTMLElement[];
+const listenButtons = () => [...document.querySelectorAll('[data-slot="aui_assistant-listen"]')] as HTMLElement[];
+
+describe("Thread's userBubble option", () => {
+  test("default keeps the muted bubble", async () => {
+    const { findByText } = render(<SeededHarness />);
+    await findByText("second answer");
+    expect(userBubbles()[0]!.className).toContain("bg-muted");
+    expect(userBubbles()[0]!.className).not.toContain("bg-primary");
+  });
+  test('"accent" paints the person\'s bubble in the accent token with its readable foreground, right-aligned', async () => {
+    const { findByText } = render(<SeededHarness components={{ userBubble: "accent" }} />);
+    await findByText("second answer");
+    const bubble = userBubbles()[0]!;
+    expect(bubble.className).toContain("bg-primary");
+    expect(bubble.className).toContain("text-primary-foreground");
+    expect(bubble.className).not.toContain("bg-muted");
+    expect(bubble.getAttribute("data-variant")).toBe("accent");
+    expect(bubble.className).toContain("ms-auto");
+  });
+});
+
+describe("Thread's assistantListen option", () => {
+  test("default shows no Listen action", async () => {
+    const { findByText } = render(<SpeechHarness />);
+    await findByText("second answer");
+    expect(listenButtons()).toHaveLength(0);
+  });
+  test('"always" puts a quiet Listen action under every answer, not only the last', async () => {
+    const { findByText } = render(<SpeechHarness components={{ assistantListen: "always" }} />);
+    await findByText("second answer");
+    const buttons = listenButtons();
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0]!.textContent).toBe("Listen");
+    expect(buttons[0]!.className).toContain("text-muted-foreground");
+    expect(buttons[0]!.className).toContain("text-xs");
+    expect(buttons[0]!.tagName).toBe("BUTTON");
+  });
+  test("without speech support in the thread nothing is drawn", async () => {
+    const { findByText } = render(<SeededHarness components={{ assistantListen: "always" }} />);
+    await findByText("second answer");
+    expect(listenButtons()).toHaveLength(0);
+  });
+});

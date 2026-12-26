@@ -324,6 +324,10 @@ export type ThreadComponents = {
   /** The "Show earlier messages" control above the first message; unset renders nothing. */
   earlier?: ThreadEarlierOptions | undefined;
   assistantActionBarAutohide?: "not-last" | "never" | undefined;
+  /** "accent" paints the person's message bubble in the accent token with its readable foreground (right-aligned); unset keeps the muted bubble. */
+  userBubble?: "accent" | undefined;
+  /** "always" draws a quiet "Listen" text action under every assistant answer (when the thread can speak); unset keeps the hover-only icon. */
+  assistantListen?: "always" | undefined;
   ComposerExtra?: ComponentType | undefined;
   ComposerAddAttachmentOverride?: ComponentType | undefined;
   ComposerExtraEnd?: ComponentType | undefined;
@@ -1726,6 +1730,7 @@ const AssistantMessage: FC = () => {
         className={cn("ms-2 flex items-center", ACTION_BAR_HEIGHT)}
       >
         <BranchPicker />
+        <AssistantListen />
         <AssistantActionBar />
       </div>
       {AssistantMessageFooterExtra ? <AssistantMessageFooterExtra /> : null}
@@ -1733,8 +1738,29 @@ const AssistantMessage: FC = () => {
   );
 };
 
+/** PHONE-VARIANTS-01: the quiet always-visible "Listen" under an answer. Only drawn when the host sets `assistantListen: "always"`. */
+const AssistantListen: FC = () => {
+  const { assistantListen } = useContext(ThreadComponentsContext);
+  if (assistantListen !== "always") return null;
+  const cls = "aui-assistant-listen text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 me-2 inline-flex items-center gap-1 rounded-md px-1 text-xs outline-none focus-visible:ring-1";
+  return (
+    <AuiIf condition={(s) => s.thread.capabilities.speech}>
+      <AuiIf condition={(s) => s.message.speech == null}>
+        <ActionBarPrimitive.Speak asChild>
+          <button type="button" data-slot="aui_assistant-listen" className={cls}>{i18n._({ id: "ui.Listen", message: "Listen" })}</button>
+        </ActionBarPrimitive.Speak>
+      </AuiIf>
+      <AuiIf condition={(s) => s.message.speech != null}>
+        <ActionBarPrimitive.StopSpeaking asChild>
+          <button type="button" data-slot="aui_assistant-listen" data-speaking="" className={cls}>{i18n._({ id: "ui.Stop listening", message: "Stop listening" })}</button>
+        </ActionBarPrimitive.StopSpeaking>
+      </AuiIf>
+    </AuiIf>
+  );
+};
+
 const AssistantActionBar: FC = () => {
-  const { AssistantMoreItems, AssistantActionBarExtra, assistantActionBarAutohide = "not-last" } = useContext(
+  const { AssistantMoreItems, AssistantActionBarExtra, assistantActionBarAutohide = "not-last", assistantListen } = useContext(
     ThreadComponentsContext,
   );
   const engine = useEngineDown();
@@ -1749,7 +1775,7 @@ const AssistantActionBar: FC = () => {
           <CopyIconSwap />
         </TooltipIconButton>
       </ActionBarPrimitive.Copy>
-      <AuiIf condition={(s) => s.thread.capabilities.speech}>
+      <AuiIf condition={(s) => s.thread.capabilities.speech && assistantListen !== "always"}>
         <AuiIf condition={(s) => s.message.speech == null}>
           <ActionBarPrimitive.Speak asChild>
             <TooltipIconButton tooltip={i18n._({ id: "ui.Read aloud", message: "Read aloud" })}>
@@ -1830,7 +1856,7 @@ const UserImagePart: ImageMessagePartComponent = (part) => (
 );
 
 const UserMessage: FC = () => {
-  const { SelectionToolbar } = useContext(ThreadComponentsContext);
+  const { SelectionToolbar, userBubble } = useContext(ThreadComponentsContext);
   return (
     <MessagePrimitive.Root
       data-slot="aui_user-message-root"
@@ -1859,7 +1885,13 @@ const UserMessage: FC = () => {
             grid row's own overall available width, so a genuinely long
             message still wraps exactly as before) makes the bubble's
             own width depend only on its own content, never a sibling's. */}
-        <div className="aui-user-message-content peer bg-muted text-foreground rounded-(--composer-radius) w-fit px-4 py-2 wrap-break-word empty:hidden">
+        <div
+          data-variant={userBubble}
+          className={cn(
+            "aui-user-message-content peer rounded-(--composer-radius) w-fit px-4 py-2 wrap-break-word empty:hidden",
+            userBubble === "accent" ? "bg-primary text-primary-foreground ms-auto" : "bg-muted text-foreground",
+          )}
+        >
           <MessagePrimitive.Parts
             components={{ File: UserFilePart, Image: UserImagePart }}
           />

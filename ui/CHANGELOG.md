@@ -1,3 +1,9 @@
+## [ui-v0.5.1025] - 2026-12-26
+
+- Thread: `components.userBubble: "accent"` paints the person's message bubble in the accent token (readable foreground, right-aligned). Unset keeps the muted bubble.
+- Thread: `components.assistantListen: "always"` draws a quiet "Listen" action under every answer when the thread can speak, and drops the hover-only speaker icon. Unset is unchanged.
+- Inline code already renders as a small muted mono chip (`aui-md-inline-code`); no variant was needed.
+
 ## [ui-v0.5.1024] - 2026-12-26
 
 - `ComposerAgentPicker`: below the `sm` breakpoint the menu is a full-width bottom sheet (fixed to the bottom edge, up to 80dvh, bottom padding clears the home indicator via `env(safe-area-inset-bottom)`); wider screens are unchanged.
