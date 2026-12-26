@@ -206,3 +206,16 @@ def test_the_bodys_low_battery_voltages_pass_through_power_and_the_record(bot):
     assert not {"warn_volts", "urgent_volts"} & set(power_panel.reading(now=NOW))
     shape = json.loads(SCHEMA.read_text(encoding="utf-8"))["$defs"]["power"]["properties"]
     assert shape["warn_volts"]["minimum"] == shape["urgent_volts"]["minimum"] == 0
+
+
+def test_a_failing_power_reader_is_logged_not_swallowed(bot, monkeypatch, caplog):
+    bot(health=None, power={"state": "battery"})
+
+    def boom(now=None):
+        raise RuntimeError("reader broke")
+
+    monkeypatch.setattr(power_panel, "reading", boom)
+    with caplog.at_level("WARNING"):
+        record = health_record.record()
+    assert record["power"] == {"state": "unknown"}
+    assert "power" in caplog.text.lower()

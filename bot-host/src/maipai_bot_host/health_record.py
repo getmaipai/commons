@@ -38,7 +38,7 @@ def record(now: float | None = None) -> dict[str, Any]:
     try:
         power = power_panel.reading(now=now) if capabilities.supports("power") else {"state": "unknown"}
     except Exception:
-        pass
+        log.warning("Could not read robot power. Check the robot's power reader.", exc_info=True)
     return record_from(
         raw,
         power,
