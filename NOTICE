@@ -16,6 +16,14 @@ getmaipai/.github.
 - plist (MIT) - https://github.com/TooTallNate/node-plist (Copyright (c)
   2010-2017 Nathan Rajlich)
 
+## spec
+
+- confusables (MIT, Copyright (c) 2019 gc) - https://github.com/gc/confusables
+- he (MIT, Copyright Mathias Bynens) - https://mths.be/he
+- mathjs (Apache-2.0) - https://mathjs.org
+- to-words (MIT, Copyright (c) 2017 Munjal Dhamecha) -
+  https://github.com/mastermunj/to-words
+
 ## ui
 
 - @fontsource-variable/inter (OFL-1.1) - https://github.com/fontsource/font-files
