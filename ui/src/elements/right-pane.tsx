@@ -24,11 +24,13 @@ export interface RightPaneProps {
   pinLabel: string;
   closeLabel: string;
   label: string;
+  /** The desktop pane's width as a CSS length. Default 22rem (352px); the Code pane passes 25rem. Sets `--right-pane-width`. */
+  width?: string;
   overflowTabs?: string[];
   maxVisibleTabs?: number;
 }
 
-export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companionTab, tabs = [], activeTab, onActiveTabChange, title, headerActions, avatar, pinLabel, closeLabel, label, overflowTabs, maxVisibleTabs }: RightPaneProps) {
+export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companionTab, tabs = [], activeTab, onActiveTabChange, title, headerActions, avatar, pinLabel, closeLabel, label, overflowTabs, maxVisibleTabs, width }: RightPaneProps) {
   const allTabs = [companionTab, ...tabs];
   const selected = allTabs.some((tab) => tab.id === activeTab) ? activeTab : companionTab.id;
   const hidden = allTabs.filter((tab, index) => (overflowTabs?.includes(tab.id) ?? (maxVisibleTabs !== undefined && index >= maxVisibleTabs)) && tab.id !== selected);
@@ -67,7 +69,7 @@ export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companio
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open, pinned, phone, onOpenChange]);
-  const body = <aside aria-label={label} className="flex h-full w-[22rem] max-w-[100vw] flex-col overflow-hidden border-l border-sidebar-border bg-sidebar text-sidebar-foreground">{panel}</aside>;
+  const body = <aside aria-label={label} style={width ? ({ "--right-pane-width": width } as React.CSSProperties) : undefined} className="flex h-full w-[var(--right-pane-width,22rem)] max-w-[100vw] flex-col overflow-hidden border-l border-sidebar-border bg-sidebar text-sidebar-foreground">{panel}</aside>;
   // A pinned pane takes its own width beside the page; an unpinned one floats over it and closes on outside click or Escape. On a phone it is the kit sheet.
   if (phone) return <Sheet open={open} onOpenChange={onOpenChange}>
     <SheetContent side="right" showCloseButton={false} className="w-[22rem] max-w-[100vw] gap-0 p-0">

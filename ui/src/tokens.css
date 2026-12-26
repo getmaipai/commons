@@ -3720,10 +3720,10 @@ html[data-ease-motion="calm"] *::after {
 }
 /* EASE-GENERATED:END */
 
-/* PRO-SKIN-01: the work-surface skin (thread, composer, sidebar, panes, settings). Opt in with data-skin="pro" on <html>; absent, nothing
+/* PRO-SKIN-01: the work-surface skin (thread, composer, sidebar, panes, settings). Opt in with data-skin="pro" on <html> or on any container (the tokens inherit); absent, nothing
  * changes. 4px grid, three text sizes, two weights, one accent per theme, 1px low-contrast hairlines, 8 to 12px radius, flat controls
  * (nothing painted behind or under them), 16px icons at a 1.5 stroke, mono tabular numbers. Elements read these variables with fallbacks. */
-html[data-skin="pro"] {
+html[data-skin="pro"], [data-skin="pro"] {
   --pro-space: 4px;
   --pro-text-sm: 11px;
   --pro-text-body: 13px;
@@ -3744,7 +3744,7 @@ html[data-skin="pro"] {
   --pro-add: #2f855a;
   --pro-del: #c53030;
 }
-html[data-skin="pro"].dark {
+html[data-skin="pro"].dark, .dark [data-skin="pro"], [data-skin="pro"].dark {
   --pro-surface: #151516;
   --pro-raise: #1b1b1d;
   --pro-hairline: #26262a;

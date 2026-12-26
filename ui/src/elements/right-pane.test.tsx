@@ -117,3 +117,13 @@ test("the active tab is scrolled into view on first render and whenever it chang
     expect(spy[spy.length - 1]!.el!.getAttribute("aria-selected")).toBe("true");
   } finally { Element.prototype.scrollIntoView = original; }
 });
+
+test("the pane is 22rem by default and a width prop widens it through one token", () => {
+  const narrow = render(<RightPane {...props({ pinned: true })} />);
+  const aside = narrow.container.querySelector("aside") as HTMLElement;
+  expect(aside.className).toContain("w-[var(--right-pane-width,22rem)]");
+  expect(aside.style.getPropertyValue("--right-pane-width")).toBe("");
+  cleanup();
+  const wide = render(<RightPane {...props({ pinned: true, width: "25rem" })} />);
+  expect((wide.container.querySelector("aside") as HTMLElement).style.getPropertyValue("--right-pane-width")).toBe("25rem");
+});

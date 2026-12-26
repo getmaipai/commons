@@ -1,3 +1,8 @@
+## [ui-v0.5.1018] - 2026-12-26
+
+- RightPane: optional `width` (a CSS length) sets `--right-pane-width` on the desktop pane; default stays 22rem (352px). The Code pane passes 25rem.
+- Pro skin: the `--pro-*` tokens now apply on any `[data-skin="pro"]` container (and its dark form), not only on `<html>`, so `--pro-text-body` (13px) reaches the sidebar rows.
+
 ## [ui-v0.5.1017] - 2026-12-25
 
 - SectionSidebar: optional `searchActions` (compact density). The search becomes an always-open field row with the node (a filter button) at the field's end, in place of the header search icon. Unset, nothing changes.

@@ -2,6 +2,8 @@ import { describe, expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
 
 const css = readFileSync(new URL("../tokens.css", import.meta.url), "utf8")
+const SKIN = 'html[data-skin="pro"], [data-skin="pro"]'
+const SKIN_DARK = 'html[data-skin="pro"].dark, .dark [data-skin="pro"], [data-skin="pro"].dark'
 const block = (sel: string) => {
   const esc = sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
   return new RegExp(`(?:^|\\n)${esc}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? ""
@@ -9,8 +11,8 @@ const block = (sel: string) => {
 const val = (body: string, name: string) => new RegExp(`(?:^|\\n)\\s*${name}:\\s*([^;]+);`).exec(body)?.[1]?.trim()
 
 describe("Pro skin (data-skin=pro)", () => {
-  const light = block('html[data-skin="pro"]')
-  const dark = block('html[data-skin="pro"].dark')
+  const light = block(SKIN)
+  const dark = block(SKIN_DARK)
   test("spacing grid, three text sizes, two weights, radius, hairline", () => {
     expect(val(light, "--pro-space")).toBe("4px")
     expect(val(light, "--pro-text-sm")).toBe("11px")
