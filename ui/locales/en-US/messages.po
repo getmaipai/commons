@@ -361,7 +361,7 @@ msgid "ui.{label} progress"
 msgstr "{label} progress"
 
 #. js-lingui-explicit-id
-#: src/elements/right-pane.tsx:55
+#: src/elements/right-pane.tsx:57
 msgid "ui.{label} tabs"
 msgstr "{label} tabs"
 
@@ -1567,7 +1567,7 @@ msgid "ui.AQI {aqi}: {category}"
 msgstr "AQI {aqi}: {category}"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:1494
+#: src/elements/thread-list.aui.tsx:1495
 msgid "ui.Archive"
 msgstr "Archive"
 
@@ -1904,7 +1904,7 @@ msgid "ui.Calendar"
 msgstr "Calendar"
 
 #. js-lingui-explicit-id
-#: src/elements/chat-header.tsx:103
+#: src/elements/chat-header.tsx:104
 msgid "ui.Call {name}"
 msgstr "Call {name}"
 
@@ -2051,7 +2051,7 @@ msgid "ui.Change admin password"
 msgstr "Change admin password"
 
 #. js-lingui-explicit-id
-#: src/elements/chat-header.tsx:65
+#: src/elements/chat-header.tsx:66
 msgid "ui.Change companion"
 msgstr "Change companion"
 
@@ -2516,7 +2516,7 @@ msgid "ui.Comment on"
 msgstr "Comment on"
 
 #. js-lingui-explicit-id
-#: src/elements/chat-header.tsx:79
+#: src/elements/chat-header.tsx:80
 msgid "ui.Companion settings"
 msgstr "Companion settings"
 
@@ -3021,7 +3021,7 @@ msgstr "degrees Fahrenheit"
 
 #. js-lingui-explicit-id
 #: src/elements/thread-list.aui.tsx:194
-#: src/elements/thread-list.aui.tsx:1503
+#: src/elements/thread-list.aui.tsx:1504
 #: src/stack/StackNetworkRoutes.tsx:169
 msgid "ui.Delete"
 msgstr "Delete"
@@ -4112,7 +4112,7 @@ msgid "ui.Fix light and colour for me"
 msgstr "Fix light and colour for me"
 
 #. js-lingui-explicit-id
-#: src/elements/composer-agent-picker.tsx:147
+#: src/elements/composer-agent-picker.tsx:158
 msgid "ui.Fixed for this session"
 msgstr "Fixed for this session"
 
@@ -4469,7 +4469,7 @@ msgstr "Hide settings sidebar"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:408
-#: src/primitives/SectionSidebar.tsx:190
+#: src/primitives/SectionSidebar.tsx:194
 msgid "ui.Hide sidebar"
 msgstr "Hide sidebar"
 
@@ -4911,7 +4911,7 @@ msgid "ui.Keep settings sidebar open"
 msgstr "Keep settings sidebar open"
 
 #. js-lingui-explicit-id
-#: src/primitives/SectionSidebar.tsx:190
+#: src/primitives/SectionSidebar.tsx:194
 msgid "ui.Keep sidebar open"
 msgstr "Keep sidebar open"
 
@@ -5782,7 +5782,7 @@ msgstr "Moon Phase"
 #: src/elements/image-editor.tsx:307
 #: src/elements/media-stage.tsx:60
 #: src/elements/prompt-bar.tsx:371
-#: src/elements/right-pane.tsx:57
+#: src/elements/right-pane.tsx:59
 #: src/elements/thread.aui.tsx:1794
 #: src/elements/video-player-actions.tsx:191
 #: src/elements/video-player.tsx:126
@@ -5832,7 +5832,7 @@ msgstr "More like this"
 #. js-lingui-explicit-id
 #: src/elements/ContextMenuShowcase.tsx:14
 #: src/elements/prompt-bar.tsx:900
-#: src/elements/thread-list.aui.tsx:1404
+#: src/elements/thread-list.aui.tsx:1405
 msgid "ui.More options"
 msgstr "More options"
 
@@ -6126,9 +6126,9 @@ msgstr "New chat"
 
 #. js-lingui-explicit-id
 #: src/elements/thread-list.aui.tsx:458
-#: src/elements/thread-list.aui.tsx:1281
-#: src/elements/thread-list.aui.tsx:1291
-#: src/elements/thread-list.aui.tsx:1297
+#: src/elements/thread-list.aui.tsx:1282
+#: src/elements/thread-list.aui.tsx:1292
+#: src/elements/thread-list.aui.tsx:1298
 msgid "ui.New Chat"
 msgstr "New Chat"
 
@@ -6290,8 +6290,8 @@ msgid "ui.No command matches “{query}”"
 msgstr "No command matches “{query}”"
 
 #. js-lingui-explicit-id
-#: src/elements/chat-header.tsx:89
-#: src/elements/chat-header.tsx:92
+#: src/elements/chat-header.tsx:90
+#: src/elements/chat-header.tsx:93
 msgid "ui.No companion matches. Clear the search to see them all."
 msgstr "No companion matches. Clear the search to see them all."
 
@@ -6991,7 +6991,7 @@ msgid "ui.Open"
 msgstr "Open"
 
 #. js-lingui-explicit-id
-#: src/elements/chat-header.tsx:77
+#: src/elements/chat-header.tsx:78
 #: src/elements/cover-tile.tsx:40
 msgid "ui.Open {name}"
 msgstr "Open {name}"
@@ -7052,7 +7052,7 @@ msgstr "Open media: {altText}"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/MobileNavDrawer.tsx:37
-#: src/elements/chat-header.tsx:96
+#: src/elements/chat-header.tsx:97
 msgid "ui.Open menu"
 msgstr "Open menu"
 
@@ -8076,7 +8076,7 @@ msgid "ui.recent runs"
 msgstr "recent runs"
 
 #. js-lingui-explicit-id
-#: src/primitives/SectionSidebar.tsx:474
+#: src/primitives/SectionSidebar.tsx:482
 msgid "ui.Recent searches"
 msgstr "Recent searches"
 
@@ -8405,7 +8405,7 @@ msgstr "Removing"
 
 #. js-lingui-explicit-id
 #: src/elements/thread-list.aui.tsx:193
-#: src/elements/thread-list.aui.tsx:1449
+#: src/elements/thread-list.aui.tsx:1450
 #: src/settings/LocationField.tsx:298
 msgid "ui.Rename"
 msgstr "Rename"
@@ -8416,7 +8416,7 @@ msgid "ui.Rename place"
 msgstr "Rename place"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:1357
+#: src/elements/thread-list.aui.tsx:1358
 msgid "ui.Rename thread"
 msgstr "Rename thread"
 
@@ -8728,7 +8728,7 @@ msgid "ui.running"
 msgstr "running"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:1303
+#: src/elements/thread-list.aui.tsx:1304
 #: src/stack/StackActivityPage.tsx:142
 msgid "ui.Running"
 msgstr "Running"
@@ -9525,8 +9525,8 @@ msgstr "Show settings sidebar"
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:414
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:443
-#: src/primitives/SectionSidebar.tsx:190
-#: src/primitives/SectionSidebar.tsx:559
+#: src/primitives/SectionSidebar.tsx:194
+#: src/primitives/SectionSidebar.tsx:567
 msgid "ui.Show sidebar"
 msgstr "Show sidebar"
 

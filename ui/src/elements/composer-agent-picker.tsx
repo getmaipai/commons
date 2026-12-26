@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/kit/utils";
 import { i18n } from "@/kit/i18n";
 import { getIcon } from "../icons";
-import { ComposerMenu, ComposerMenuItem, ComposerMenuLabel, ComposerModelItem, ComposerModelTrigger } from "./composer";
+import { ComposerMenu, ComposerMenuItem, ComposerMenuLabel, ComposerModelTrigger } from "./composer";
 
 const LockIcon = getIcon("lock");
 
@@ -29,8 +29,14 @@ export interface ComposerPickerDetail { title: string; note?: string; sections?:
 export interface ComposerPickerItem {
   id: string;
   name: string;
-  /** The small line at the end of the row (a usage figure, a short phrase). */
+  /** An icon name from the kit's icon set, drawn first in the row. */
+  icon?: string;
+  /** One muted line after the name, for example "fast". Truncates, never wraps. */
+  description?: string;
+  /** Right-aligned at the end of the row (a usage figure such as "41% used"). */
   meta?: string;
+  /** The meta in full words, for the tooltip and screen readers, for example "41% of weekly limit used". */
+  metaHint?: string;
   selected?: boolean;
   /** A row that cannot be chosen yet: it shows this word (for example "Set up") and pressing it calls `onAction`. */
   actionLabel?: string;
@@ -132,31 +138,40 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   const detail = shown?.detail;
   const Row = (item: ComposerPickerItem) => {
     const fixed = locked && !item.selected;
+    const Icon = item.icon ? getIcon(item.icon) : null;
+    const cells = (end: ReactNode) => (
+      <>
+        <span className="flex size-4 items-center justify-center" data-slot="composer-agent-icon">{Icon ? <Icon aria-hidden="true" className="size-4" /> : null}</span>
+        <span className="truncate text-start" data-slot="composer-agent-name">{item.name}</span>
+        <span className="text-muted-foreground min-w-0 truncate text-start text-[11px]" data-slot="composer-agent-description">{item.description ?? ""}</span>
+        <span className="text-muted-foreground flex items-center justify-end text-[11px] tabular-nums" data-slot="composer-agent-meta" title={item.metaHint}>{end}</span>
+      </>
+    );
+    const rowClass = "col-span-4 grid grid-cols-subgrid items-center gap-x-2";
     if (item.actionLabel) {
       return (
-        <ComposerMenuItem key={item.id} role="menuitem" data-action={item.id} disabled={locked} onMouseEnter={() => setPointed(item.id)} onClick={() => { setOpen(false); onAction?.(item.id); }}>
-          <span className="flex-1 text-start">{item.name}</span>
-          <span className="text-primary text-xs">{item.actionLabel}</span>
+        <ComposerMenuItem key={item.id} role="menuitem" data-action={item.id} disabled={locked} className={rowClass} onMouseEnter={() => setPointed(item.id)} onClick={() => { setOpen(false); onAction?.(item.id); }}>
+          {cells(<span className="text-primary">{item.actionLabel}</span>)}
         </ComposerMenuItem>
       );
     }
+    const lock = locked && item.selected ? <span title={lockedHint} data-slot="composer-agent-lock"><LockIcon aria-label={lockedHint ?? i18n._({ id: "ui.Fixed for this session", message: "Fixed for this session" })} className="size-3.5" /></span> : null;
     return (
-      <div key={item.id} onMouseEnter={() => { if (!locked) setPointed(item.id); }} className={cn(fixed && "opacity-50")}>
-        <ComposerModelItem entry={{ name: item.name, meta: item.meta ?? "" }} selected={Boolean(item.selected) && !locked} role="menuitemradio" aria-checked={Boolean(item.selected)} disabled={fixed}
-          onClick={() => { onSelect(item.id); setPointed(item.id); }} />
-        {locked && item.selected ? <span className="text-muted-foreground -mt-9 mb-3 flex justify-end pe-2" title={lockedHint} data-slot="composer-agent-lock"><LockIcon aria-label={lockedHint ?? i18n._({ id: "ui.Fixed for this session", message: "Fixed for this session" })} className="size-3.5" /></span> : null}
-      </div>
+      <ComposerMenuItem key={item.id} role="menuitemradio" aria-checked={Boolean(item.selected)} active={Boolean(item.selected) && !locked} disabled={fixed} aria-label={item.metaHint ? `${item.name}, ${item.metaHint}` : undefined} className={cn(rowClass, fixed && "opacity-50")}
+        onMouseEnter={() => { if (!locked) setPointed(item.id); }} onClick={() => { onSelect(item.id); setPointed(item.id); }}>
+        {cells(lock ?? item.meta)}
+      </ComposerMenuItem>
     );
   };
   return (
-    <div ref={root} data-slot="composer-agent-picker" className="relative">
+    <div ref={root} data-slot="composer-agent-picker">
       <ComposerModelTrigger model={label} open={open} data-slot="model-selector-trigger" aria-label={ariaLabel} title={ariaLabel} aria-haspopup="menu" onClick={() => setOpen(!open)} />
-      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} className={cn("max-h-[70dvh] overflow-y-auto", detail ? "w-[min(40rem,calc(100vw-2rem))]" : "")}>
-        <div className={cn("grid gap-1", detail ? "sm:grid-cols-[14rem_1fr]" : "")}>
-          <div className="flex flex-col gap-0.5 sm:border-border sm:border-e sm:pe-1" data-slot="composer-agent-workers">
+      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} className={cn("max-h-[70dvh] overflow-y-auto", detail ? "w-full max-w-[44rem]" : "")}>
+        <div className={cn("grid gap-1", detail ? "sm:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]" : "")}>
+          <div className="grid grid-cols-[1rem_max-content_minmax(0,1fr)_auto] content-start gap-x-2 gap-y-0.5 sm:border-border sm:border-e sm:pe-1" data-slot="composer-agent-workers">
             {groups.map((group) => (
-              <div key={group.id} data-group={group.id} className="flex flex-col gap-0.5">
-                {group.label ? <ComposerMenuLabel>{group.label}</ComposerMenuLabel> : null}
+              <div key={group.id} data-group={group.id} className="col-span-4 grid grid-cols-subgrid gap-y-0.5">
+                {group.label ? <div className="col-span-4"><ComposerMenuLabel>{group.label}</ComposerMenuLabel></div> : null}
                 {group.items.map(Row)}
               </div>
             ))}

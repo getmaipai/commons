@@ -1,3 +1,7 @@
+## [ui-v0.5.1022] - 2026-12-26
+
+- `ComposerAgentPicker`: worker rows are one grid (icon, name, one-line description, right-aligned meta) via new item fields `icon`, `description`, `metaHint`; no monospace; the menu opens upward from the composer's right edge, as wide as the composer up to 44rem (the picker root is no longer a positioned box, so the menu anchors to the composer row).
+
 ## [ui-v0.5.1020] - 2026-12-26
 
 - EmptyStateGreeting: the entrance starts at 60 percent opacity and holds no start state (no fill mode), so the heading stays readable when the animation does not run (background tab). Reduced motion still turns it off.

@@ -5,14 +5,14 @@ import { ComposerAgentPicker, type ComposerPickerGroup } from "./composer-agent-
 afterEach(cleanup);
 
 const groups = (effort = "high"): ComposerPickerGroup[] => [
-  { id: "auto", items: [{ id: "auto", name: "Auto", meta: "your companion decides" }] },
-  { id: "home", label: "On this Home", items: [{ id: "instant", name: "Instant", meta: "fast" }] },
+  { id: "auto", items: [{ id: "auto", name: "Auto", icon: "sparkles", description: "your companion decides" }] },
+  { id: "home", label: "On this Home", items: [{ id: "instant", name: "Instant", icon: "zap", description: "fast" }] },
   { id: "out", label: "Outside agents", items: [
-    { id: "cc", name: "Claude Code", meta: "41%", selected: true, detail: { title: "Claude Code", note: "Your Claude subscription", sections: [
+    { id: "cc", name: "Claude Code", icon: "terminal", description: "Slower answers, only for you.", meta: "41% used", metaHint: "41% of weekly limit used", selected: true, detail: { title: "Claude Code", note: "Your Claude subscription", sections: [
       { id: "model", label: "Model", value: "sonnet", options: [{ value: "opus", label: "Opus 5.5", detail: "hard problems" }, { value: "sonnet", label: "Sonnet 5.5" }], onChange: () => {} },
       { id: "effort", label: "Effort", style: "segmented", value: effort, options: [{ value: "low", label: "low" }, { value: "high", label: "high" }], onChange: () => {} },
     ], meters: [{ id: "5h", label: "5 hour limit", value: "41% used", percent: 41 }] } },
-    { id: "codex", name: "Codex", meta: "18%", detail: { title: "Codex", sections: [], meters: [{ id: "w", label: "Week", value: "18% used", percent: 18 }] } },
+    { id: "codex", name: "Codex", icon: "code", meta: "18% used", metaHint: "18% of weekly limit used", detail: { title: "Codex", sections: [], meters: [{ id: "w", label: "Week", value: "18% used", percent: 18 }] } },
     { id: "api", name: "Claude API", actionLabel: "Set up" },
   ] },
 ];
@@ -24,7 +24,7 @@ describe("ComposerAgentPicker", () => {
     const view = mount();
     fireEvent.click(trigger(view));
     expect(view.getByText("Outside agents")).toBeTruthy();
-    expect(view.getByText("41%")).toBeTruthy();
+    expect(view.getAllByText("41% used").length).toBeGreaterThan(0);
     expect(view.getByRole("radio", { name: /Opus 5.5/ })).toBeTruthy();
     expect(view.getByRole("radio", { name: "high" }).getAttribute("aria-checked")).toBe("true");
     expect(view.getByRole("progressbar", { name: "5 hour limit" }).getAttribute("aria-valuenow")).toBe("41");
@@ -35,7 +35,7 @@ describe("ComposerAgentPicker", () => {
     const onAction = mock(() => {});
     const view = mount({ onSelect, onAction });
     fireEvent.click(trigger(view));
-    fireEvent.mouseEnter(view.getByText("Codex").closest("div")!);
+    fireEvent.mouseEnter(view.getByText("Codex").closest("button")!);
     expect(view.getByRole("progressbar", { name: "Week" })).toBeTruthy();
     fireEvent.click(view.getByText("Instant"));
     expect(onSelect).toHaveBeenCalledWith("instant");
@@ -66,5 +66,31 @@ describe("ComposerAgentPicker", () => {
     expect(trigger(view).getAttribute("aria-expanded")).toBe("true");
     fireEvent.keyDown(document, { key: "Escape" });
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  test("every worker row is one grid: icon, name, one-line description, right-aligned meta, with no monospace words and a meta that says what it measures", () => {
+    const view = mount();
+    fireEvent.click(trigger(view));
+    const row = view.getByRole("menuitemradio", { name: /Claude Code/ });
+    expect(row.querySelector('[data-slot="composer-agent-icon"] svg')).toBeTruthy();
+    expect(row.querySelector('[data-slot="composer-agent-name"]')!.textContent).toBe("Claude Code");
+    const description = row.querySelector('[data-slot="composer-agent-description"]')!;
+    expect(description.textContent).toBe("Slower answers, only for you.");
+    expect(description.className).toContain("truncate");
+    expect(description.className).not.toContain("font-mono");
+    expect(row.querySelector('[data-slot="composer-agent-meta"]')!.getAttribute("title")).toBe("41% of weekly limit used");
+    expect(row.className).toContain("grid-cols-subgrid");
+    expect(view.getByRole("menuitemradio", { name: /Auto/ }).querySelector('[data-slot="composer-agent-icon"] svg')).toBeTruthy();
+    expect(view.container.querySelector(".font-mono")).toBeNull();
+  });
+
+  test("the menu opens upward and anchors to the composer, not the small control: the picker root is not a positioned box, and the menu is as wide as its anchor up to a cap", () => {
+    const view = mount();
+    expect(view.container.querySelector('[data-slot="composer-agent-picker"]')!.className).not.toContain("relative");
+    const menu = view.container.querySelector('[data-slot="composer-menu"]')!;
+    expect(menu.className).toContain("bottom-full");
+    expect(menu.className).toContain("end-0");
+    expect(menu.className).toContain("w-full");
+    expect(menu.className).not.toContain("w-[min(40rem");
   });
 });
