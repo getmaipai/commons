@@ -127,6 +127,14 @@ export interface GuardedFetchOptions {
 
 export type PinnedRequest = (url: URL, target: GuardedTarget, options: GuardedFetchOptions) => Promise<Response>;
 
+const CROSS_ORIGIN_STRIP = ["authorization", "cookie", "proxy-authorization", "host"];
+
+function stripCredentialHeaders(headers: GuardedFetchOptions["headers"]): GuardedFetchOptions["headers"] {
+  if (!headers) return headers;
+  const entries: [string, string][] = Array.isArray(headers) ? headers : headers instanceof Headers ? [...headers.entries()] : Object.entries(headers);
+  return entries.filter(([name]) => !CROSS_ORIGIN_STRIP.includes(name.toLowerCase()));
+}
+
 const REDIRECTS = new Set([301, 302, 303, 307, 308]);
 
 /** Fetch with a pinned DNS result, validating every redirect before its hop. */
@@ -135,11 +143,12 @@ export async function guardedFetch(input: string | URL, options: GuardedFetchOpt
   let url = new URL(input);
   let method = options.method ?? "GET";
   let body = options.body;
+  let headers = options.headers;
   for (let hop = 0; ; hop++) {
     if (url.protocol !== "http:" && url.protocol !== "https:") throw new TypeError("guardedFetch only supports http and https");
     if (options.signal?.aborted) throw options.signal.reason ?? new DOMException("Aborted", "AbortError");
     const target = await resolvePublicTarget(url.hostname, dnsLookup);
-    const response = await request(url, target, { ...options, method, body });
+    const response = await request(url, target, { ...options, headers, method, body });
     const location = response.headers.get("location");
     if (!REDIRECTS.has(response.status) || !location) return response;
     if ((options.redirect ?? "follow") === "manual") return response;
@@ -151,6 +160,7 @@ export async function guardedFetch(input: string | URL, options: GuardedFetchOpt
       method = "GET";
       body = undefined;
     }
+    if (next.origin !== url.origin) headers = stripCredentialHeaders(headers);
     url = next;
   }
 }

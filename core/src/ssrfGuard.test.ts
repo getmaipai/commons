@@ -168,3 +168,27 @@ describe("guardedFetch against raw servers", () => {
     } finally { process.off("uncaughtException", onError); server.close(); }
   });
 });
+
+describe("guardedFetch cross-origin redirects", () => {
+  const resolver: DnsLookup = async () => ({ address: "93.184.216.34", family: 4 });
+  for (const [label, headers] of [
+    ["object", { Authorization: "Bearer x", COOKIE: "a=b", "Proxy-Authorization": "p", Host: "h", "X-Keep": "1" }],
+    ["array", [["Authorization", "Bearer x"], ["cookie", "a=b"], ["proxy-authorization", "p"], ["host", "h"], ["X-Keep", "1"]]],
+    ["Headers", new Headers({ Authorization: "Bearer x", Cookie: "a=b", "Proxy-Authorization": "p", Host: "h", "X-Keep": "1" })],
+  ] as const) {
+    test(`drops credentials on another origin (${label}) and keeps them on the same origin`, async () => {
+      const seen: Headers[] = [];
+      const urls: string[] = [];
+      await guardedFetch("https://a.example/", { headers: headers as never }, resolver, async (url, _t, opts) => {
+        seen.push(new Headers(opts.headers as never));
+        urls.push(url.href);
+        if (urls.length === 1) return new Response(null, { status: 302, headers: { location: "/same" } });
+        if (urls.length === 2) return new Response(null, { status: 302, headers: { location: "https://b.example/" } });
+        return new Response("ok");
+      });
+      expect(seen[1]!.get("authorization")).toBe("Bearer x");
+      for (const h of ["authorization", "cookie", "proxy-authorization", "host"]) expect(seen[2]!.has(h)).toBe(false);
+      expect(seen[2]!.get("x-keep")).toBe("1");
+    });
+  }
+});
