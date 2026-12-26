@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentProps, ReactNode } from "react";
+import { Fragment, type ComponentProps, type ReactNode } from "react";
 import { MessageSquarePlusIcon } from "lucide-react";
 import { cn } from "cn";
 import { codeScroll, codeSurface, mono, paper } from "./surfaces";
@@ -54,6 +54,7 @@ export function CodeDiff({
   compareLabel,
   onLineComment,
   commentLabel = defaultCommentLabel,
+  renderLineNote,
   className,
   ...props
 }: Omit<
@@ -73,6 +74,8 @@ export function CodeDiff({
   /** Hover a line to add a comment; receives the filename and line number. */
   onLineComment?: (path: string, line: number) => void;
   commentLabel?: (line: number) => string;
+  /** Optional note under a line: a full-width row renders when it returns something. `side` is "old" for a removed line, "new" otherwise. */
+  renderLineNote?: (line: { path: string; line: number; side: "old" | "new" }) => ReactNode;
 }) {
   return (
     <div
@@ -101,9 +104,15 @@ export function CodeDiff({
       </div>
       <div className={codeScroll}>
         <div className={wrap ? "w-full" : codeSurface}>
-          {lines.map((line, i) => (
+          {lines.map((line, i) => {
+            const note = renderLineNote?.({
+              path: filename,
+              line: line.line ?? i + 1,
+              side: line.kind === "removed" ? "old" : "new",
+            });
+            return (
+            <Fragment key={`${cycle}-${i}-${line.text}`}>
             <div
-              key={`${cycle}-${i}-${line.text}`}
               data-wrap={wrap ? "" : undefined}
               className={cn(
                 onLineComment && "group/line",
@@ -128,7 +137,14 @@ export function CodeDiff({
                 />
               ) : null}
             </div>
-          ))}
+            {note ? (
+              <div data-slot="code-diff-line-note" className="flex px-4 py-0.5 whitespace-normal">
+                {note}
+              </div>
+            ) : null}
+            </Fragment>
+            );
+          })}
         </div>
       </div>
     </div>
