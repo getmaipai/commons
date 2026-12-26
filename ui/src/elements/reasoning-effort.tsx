@@ -1,11 +1,12 @@
 "use client";
 
+import { kitLocaleTag } from "@/kit/i18n";
 import type { ComponentProps } from "react";
 import { cn } from "cn";
 import { field, mono } from "./surfaces";
 import { announced, pct } from "./range";
 
-const fmt = (n: number) => n.toLocaleString("en-US");
+const fmt = (n: number) => n.toLocaleString(kitLocaleTag());
 
 export interface EffortLevel {
   key: string;

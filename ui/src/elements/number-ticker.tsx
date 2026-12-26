@@ -1,5 +1,6 @@
 "use client";
 
+import { kitLocaleTag } from "@/kit/i18n";
 import type { ComponentProps } from "react";
 import { cn } from "cn";
 import { mono } from "./surfaces";
@@ -30,7 +31,7 @@ export function NumberTicker({
   value: number;
   label: string;
 }) {
-  const formatted = value.toLocaleString("en-US");
+  const formatted = value.toLocaleString(kitLocaleTag());
 
   return (
     <div
