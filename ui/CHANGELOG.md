@@ -1,3 +1,8 @@
+## [ui-v0.5.1034] - 2026-12-26
+
+- Thread: optional `UserMoreItems` component slot mirrors `AssistantMoreItems` on the person's own message. When set, the user action bar gets a "More" menu (same menu parts and classes as the reply's) that renders the host's items. Unset, nothing changes.
+- CodeDiff: optional `renderLineNote({ path, line, side })` returns a note that renders as a full-width row under that diff line (`side` is "old" for a removed line, otherwise "new"). Unset or returning nothing, the markup is identical.
+
 ## [ui-v0.5.1033] - 2026-12-26
 
 - FileTree: the changed-files heading is a proper plural ("1 file changed") and takes an optional `summary(files)` for a translated heading; the default wording goes through i18n (reusing the existing file changed / files changed messages), which also fixes the i18n baseline test that the plural change broke.
