@@ -83,3 +83,23 @@ describe("request", () => {
     await expect(promise).rejects.not.toThrow(/Timed out/);
   });
 });
+
+describe("request headers and error bodies", () => {
+  test("a caller's lowercase content-type replaces the default instead of doubling it", async () => {
+    let captured: RequestInit | undefined;
+    globalThis.fetch = (async (_path: RequestInfo | URL, init?: RequestInit) => {
+      captured = init;
+      return { ok: true, status: 200, statusText: "", json: async () => ({}) } as Response;
+    }) as unknown as typeof fetch;
+    await request("/api/thing", { method: "POST", headers: { "content-type": "text/plain" } });
+    // Two keys that differ only by case become one doubled header in a browser.
+    expect(Object.entries(captured?.headers as Record<string, string>).filter(([name]) => name.toLowerCase() === "content-type")).toEqual([["content-type", "text/plain"]]);
+  });
+
+  test("a failed response whose body is JSON null still reports its status", async () => {
+    globalThis.fetch = (async () => ({ ok: false, status: 500, statusText: "Server Error", json: async () => null }) as Response) as unknown as typeof fetch;
+    const error = await request("/api/thing").catch((caught: unknown) => caught);
+    expect(error).toBeInstanceOf(ApiError);
+    expect((error as ApiError).status).toBe(500);
+  });
+});

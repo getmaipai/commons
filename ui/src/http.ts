@@ -46,6 +46,17 @@ function isAbortError(err: unknown): boolean {
   return err instanceof DOMException && err.name === "AbortError";
 }
 
+// The JSON content type is the default only: a caller's own content type (in
+// any letter case, as an object, a list or Headers) replaces it. Spreading both
+// kept two keys that differ by case, which a browser sends as one doubled value.
+function jsonHeaders(given: HeadersInit | undefined): Record<string, string> {
+  const entries = given instanceof Headers ? [...given.entries()] : Array.isArray(given) ? given : Object.entries(given ?? {});
+  const headers: Record<string, string> = {};
+  for (const [name, value] of entries) headers[name as string] = value as string;
+  if (!Object.keys(headers).some((name) => name.toLowerCase() === "content-type")) return { "Content-Type": "application/json", ...headers };
+  return headers;
+}
+
 export async function request<T>(path: string, init?: RequestInit & { timeoutMs?: number }): Promise<T> {
   const { timeoutMs, ...rest } = init ?? {};
   const { signal, clear, didTimeOut } = withTimeout(timeoutMs);
@@ -57,12 +68,13 @@ export async function request<T>(path: string, init?: RequestInit & { timeoutMs?
     const res = await fetch(path, {
       ...rest,
       credentials: "include",
-      headers: { "Content-Type": "application/json", ...rest.headers },
+      headers: jsonHeaders(rest.headers),
       signal: combinedSignal,
     });
-    const body = await res.json().catch(() => ({}));
+    // A body of JSON null (or no JSON at all) still has a status to report.
+    const body = (await res.json().catch(() => null)) ?? {};
     if (!res.ok) {
-      throw new ApiError(body.error ?? res.statusText, res.status, body.code);
+      throw new ApiError(typeof body.error === "string" ? body.error : res.statusText, res.status, body.code);
     }
     return body as T;
   } catch (err) {
