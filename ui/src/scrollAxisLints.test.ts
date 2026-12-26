@@ -14,8 +14,6 @@ const SRC = fileURLToPath(new URL(".", import.meta.url))
 const ALLOW: { file: string; reason: string }[] = [
   { file: "ui/table.tsx", reason: "Table wrapper with natural height: a fixed y-hidden would clip row focus rings and cell content." },
   { file: "dashboard/components/ui/table.tsx", reason: "Table wrapper with natural height: a fixed y-hidden would clip row focus rings and cell content." },
-  { file: "dashboard/components/tables/", reason: "Dashboard demo tables with natural height, no fixed box." },
-  { file: "dashboard/components/dashboards/modern/", reason: "Dashboard demo table wrappers with natural height, no fixed box." },
   { file: "primitives/ArticleView.tsx", reason: "Article table wrapper with natural height, no fixed box." },
   { file: "elements/markdown-text.tsx", reason: "Markdown pre blocks and tables with natural height, no fixed box." },
   { file: "elements/shiki-highlighter.tsx", reason: "Shiki pre block with natural height, no fixed box." },
