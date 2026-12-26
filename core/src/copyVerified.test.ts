@@ -169,6 +169,27 @@ describe("copyVerified", () => {
     expect(byPath.get("stray.txt")).toBe("extra");
   });
 
+  test("verifyAgainstManifest reports a wrong kind as kind and a changed link target as link", async () => {
+    const from = join(dir, "data");
+    stackShapedTree(from);
+    const dest = staging();
+    const manifest = await copyVerified(from, dest);
+
+    // A file where the manifest has a folder, and a folder where it has a file.
+    rmSync(join(dest, "models", "nova-7b"), { recursive: true });
+    writeFileSync(join(dest, "models", "nova-7b"), "now a file");
+    rmSync(join(dest, "store", "blobs", "a1.bin"));
+    mkdirSync(join(dest, "store", "blobs", "a1.bin"));
+    // A link whose target changed.
+    rmSync(join(dest, "store", "shared.bin"));
+    symlinkSync("blobs/a2.bin", join(dest, "store", "shared.bin"));
+
+    const byPath = new Map((await verifyAgainstManifest(dest, manifest)).map((m) => [m.path, m.reason]));
+    expect(byPath.get("models/nova-7b")).toBe("kind");
+    expect(byPath.get("store/blobs/a1.bin")).toBe("kind");
+    expect(byPath.get("store/shared.bin")).toBe("link");
+  });
+
   test("an injected write fault fails the copy instead of leaving a torn file", async () => {
     const from = join(dir, "data");
     stackShapedTree(from);

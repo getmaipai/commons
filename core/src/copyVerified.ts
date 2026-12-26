@@ -53,7 +53,7 @@ export interface CopyManifest {
 }
 
 /** Why one path did not match its manifest entry. */
-export type ManifestMismatchReason = "missing" | "extra" | "size" | "hash";
+export type ManifestMismatchReason = "missing" | "extra" | "size" | "hash" | "kind" | "link";
 
 export interface ManifestMismatch {
   path: string;
@@ -382,7 +382,8 @@ function describeKind(st: { isFIFO(): boolean; isSocket(): boolean; isCharacterD
 }
 
 /** Checks a folder against a manifest and returns every mismatch: a missing
- * path, an extra one, a size that moved, or a hash that changed. An empty
+ * path, an extra one, a wrong kind (file, folder or link swapped), a link
+ * whose target changed, a size that moved, or a hash that changed. An empty
  * array means the folder matches. */
 export async function verifyAgainstManifest(dir: string, manifest: CopyManifest): Promise<ManifestMismatch[]> {
   const root = resolve(dir);
@@ -401,20 +402,20 @@ export async function verifyAgainstManifest(dir: string, manifest: CopyManifest)
     }
     if (entry.kind === "symlink") {
       if (!st.isSymbolicLink()) {
-        mismatches.push({ path: entry.path, reason: "size", expected: 0, found: st.size });
+        mismatches.push({ path: entry.path, reason: "kind", expected: 0, found: st.size });
         continue;
       }
       if (readlinkSync(full) !== entry.link) {
-        mismatches.push({ path: entry.path, reason: "hash", expectedSha256: entry.sha256, foundSha256: readlinkSync(full) });
+        mismatches.push({ path: entry.path, reason: "link", expectedSha256: entry.sha256, foundSha256: readlinkSync(full) });
       }
       continue;
     }
     if (entry.kind === "dir") {
-      if (!st.isDirectory()) mismatches.push({ path: entry.path, reason: "size", expected: 0, found: st.size });
+      if (!st.isDirectory()) mismatches.push({ path: entry.path, reason: "kind", expected: 0, found: st.size });
       continue;
     }
-    if (st.isDirectory()) {
-      mismatches.push({ path: entry.path, reason: "size", expected: entry.size, found: 0 });
+    if (!st.isFile()) {
+      mismatches.push({ path: entry.path, reason: "kind", expected: entry.size, found: 0 });
       continue;
     }
     if (st.size !== entry.size) {
