@@ -1,3 +1,8 @@
+## [ui-v0.5.1031] - 2026-12-26
+
+- Thread: the queue slot above the composer (`aui_composer-queue`) is capped at 40dvh and scrolls inside itself (min-h-0), so a tall waiting stack never fills a phone and the transcript and Jump pill stay visible. Under the cap nothing moves.
+- Thread: the sticky footer gets a hairline top edge in the border token so it reads apart from the transcript. A new chat's footer is unchanged.
+
 ## [ui-v0.5.1030] - 2026-12-26
 
 - ComposerAgentPicker: optional `hideTitle` leaves out the detail panel's title row (an empty `detail.title` collapses it too), so a panel with no title leaves no gap.

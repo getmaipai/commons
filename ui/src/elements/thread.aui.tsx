@@ -644,13 +644,13 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
             className={cn(
               "aui-thread-viewport-footer bg-background flex flex-col gap-4 overflow-visible pb-4 md:pb-6",
               !isEmpty &&
-                "sticky bottom-0 mt-auto rounded-t-(--composer-radius)",
+                "sticky bottom-0 mt-auto rounded-t-(--composer-radius) border-t border-border",
             )}
           >
             <ThreadScrollToBottom visible={follow.showJump} onJump={follow.jump} />
             <ThreadFollowupSuggestions disabledReason={engineDown} />
             {ComposerQueue && (
-              <div data-slot="aui_composer-queue" className="empty:hidden">
+              <div data-slot="aui_composer-queue" className="min-h-0 max-h-[40dvh] overflow-y-auto empty:hidden">
                 <ComposerQueue />
               </div>
             )}

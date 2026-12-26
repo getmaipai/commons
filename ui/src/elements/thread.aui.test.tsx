@@ -862,3 +862,29 @@ describe("Thread's assistantListen \"inline\" option", () => {
     expect(document.querySelectorAll('[data-slot="aui_assistant-listen-inline"]')).toHaveLength(0);
   });
 });
+
+describe("Thread's sticky footer (G3, G4)", () => {
+  const footer = () => document.querySelector(".aui-thread-viewport-footer") as HTMLElement;
+  test("the queue slot is capped at about 40dvh and scrolls inside itself, so a tall stack never fills a phone", async () => {
+    function Queue() { return <div data-testid="queue-slot">queued</div>; }
+    const { findByText } = render(<SeededHarness components={{ ComposerQueue: Queue }} />);
+    await findByText("second answer");
+    const slot = document.querySelector("[data-slot='aui_composer-queue']") as HTMLElement;
+    expect(slot.className).toContain("max-h-[40dvh]");
+    expect(slot.className).toContain("overflow-y-auto");
+    expect(slot.className).toContain("min-h-0");
+    expect(slot.className).toContain("empty:hidden");
+  });
+  test("a sticky footer has a hairline top edge in the border token", async () => {
+    const { findByText } = render(<SeededHarness />);
+    await findByText("second answer");
+    expect(footer().className).toContain("sticky");
+    expect(footer().className).toContain("border-t");
+    expect(footer().className).toContain("border-border");
+  });
+  test("a new chat's footer is not sticky and has no edge", () => {
+    render(<Harness />);
+    expect(footer().className).not.toContain("sticky");
+    expect(footer().className).not.toContain("border-t");
+  });
+});
