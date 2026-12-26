@@ -159,3 +159,7 @@ test("the tool quiet limit is a household number, default 30 minutes, minimum 1"
   expect(key("tool_quiet_minutes")).toMatchObject({ scope: "household", selector: "number", default: 30, level: "advanced",
     lives_in: "household.coding_limits", honoured_by: ["home"], range: { min: 1, step: 1 } });
 });
+
+test("full access for outside agents is a household switch, on by default", () => {
+  expect(key("allow_full_access")).toMatchObject({ scope: "household", selector: "boolean", default: true, level: "advanced", lives_in: "household.coding", honoured_by: ["home"] });
+});

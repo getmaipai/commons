@@ -6077,6 +6077,23 @@
     }
   },
   {
+    "key": "coding.allow_full_access",
+    "scope": "household",
+    "selector": "boolean",
+    "default": true,
+    "label": "Full access level for outside agents",
+    "help": "An adult can choose Full access for one Claude Code or Codex session. Home then stops asking for each file change and command inside that session's own folder. The folder fence stays, and the level is never a default. Turn this off to remove the choice for everyone.",
+    "copy": {
+      "does": "Lets you skip the per-step questions inside one outside session's own folder."
+    },
+    "level": "advanced",
+    "secret": false,
+    "lives_in": "household.coding",
+    "honoured_by": [
+      "home"
+    ]
+  },
+  {
     "key": "coding.requests_per_minute_per_key",
     "scope": "household",
     "selector": "number",

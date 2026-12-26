@@ -1,3 +1,7 @@
+## [spec-v0.1.625] - 2026-12-26
+
+- New household setting `coding.allow_full_access` (on by default; off removes the full-access choice). Additive. (Written as 0.1.622 on a branch; renumbered because 0.1.623 landed first.)
+
 ## [spec-v0.1.624] - 2026-12-26
 
 - New household setting `coding.tool_quiet_minutes` (number, default 30, minimum 1, advanced, group `household.coding_limits`): how long a tool call in flight may show no sign of life before the turn is stopped. Additive. (Written as 0.1.621 on a branch; renumbered because 0.1.623 landed first.)
