@@ -538,3 +538,5 @@ Design: `home/docs/design/robots-switch-and-install-2026-10-20.md`, `home/docs/d
   provenance and clock stamp; signed and verified like a catalog package. Neither side invents offsets. Acceptance: schema, a
   StackChan (ESP32-S3) fixture, round-trip tests in both languages, a test that a part with a bad sha256 or an overlapping offset
   fails validation. Exit: `scripts/check.sh`, then tag spec.
+
+- [ ] **URGENT-CUES-DETECT-01: shared urgent-cue detector helpers for every bot** (M, commons `bot-host`; spec 0.1.626 and bot-host 0.113.0 hold the sender and the three routes). `link/urgent_cues.py` only sends a cue; each bot still writes its own smoke-sound, fall, crying and child-danger detectors. Add the bot-neutral parts behind the `urgent_cues` capability: a scorer interface that returns a `Cue` with a 0 to 1 score and no words, picture or sound, a local debounce, and the "Are you okay?" answer loop that calls `send_answer` and `send_adult_arrived`. Done when: a fake detector drives `send_cue`, `send_answer` and `send_adult_arrived` against a fake Home in a test, and a cue with a field outside the list is refused.
