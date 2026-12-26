@@ -4,7 +4,7 @@ Lint runs `tsc --noEmit && eslint src`; the workspace uses the recommended TypeS
 
 ## Pinning this workspace
 
-A consumer adds `"@maipai/core": "file:../../shared/core"` to its `package.json` (adjusted for its own depth), checks out this repo at the tag it wants, and runs `bun install`; `bun` copies a self-contained package, so a bump is a new checkout plus `bun install`. The pinned tag is stated in the consumer's own dev docs and checked by its `check.sh` against this workspace's `package.json` version. There is no registry; this is the `@maipai/standards` pattern.
+A consumer adds `"@maipai/core": "file:../../commons-tags/core-<tag>/core"` to its `package.json` (adjusted for its own depth), runs `scripts/ensure-tag.sh <tag>` (it checks that tag out under `commons-tags/`), and runs `bun install`; `bun` copies a self-contained package, so a bump is a new checkout plus `bun install`. The pinned tag is stated in the consumer's own dev docs and checked by its `check.sh` against this workspace's `package.json` version. There is no registry; this is the `@maipai/standards` pattern.
 
 ## Modules
 
@@ -14,12 +14,14 @@ A consumer adds `"@maipai/core": "file:../../shared/core"` to its `package.json`
 | `archive` | Extracts downloaded engine archives into a stable destination directory while flattening their single release folder. |
 | `backupCrypto` | Encrypts and decrypts backup files with AES-256-GCM and a dedicated keystore key. |
 | `boundedMap` | Internal, used by `rateLimiter` and `secretThrottle`, for bounded maps that evict caller-proven stale entries before adding new ones. |
+| `copyVerified` | Copies a folder with every file read back and its SHA-256 compared, and writes a manifest that can be checked against the folder again later. |
 | `dataLocation` | Reads and writes the data-location record and the visible folder marker atomically, validated against the spec shapes, and resolves each data class's folder from the environment, the record or the default. |
 | `hardware` | Detects real machine hardware facts for sizing, autotuning, and determining what a box can run. |
 | `hlc` | Implements the hybrid logical clock used for per-field last-writer-wins synchronization. |
 | `id` | Generates cryptographically random base36 suffixes and the prefixed identifiers built from them. |
 | `keystore` | Keeps at-rest encryption keys outside a product's database with platform-specific storage and protection. |
 | `log` | Provides a rotating, best-effort logger that redacts registered secrets. |
+| `net` | Tells whether a host name or address is on the household network (private, link-local, and optionally tailnet ranges). |
 | `openapi` | Provides shared Hono OpenAPI route scaffolding and reusable error response schemas. |
 | `paths` | Creates owner-only data directories (or, with `{ create: false }`, refuses to make a missing one) and reads file modification times safely. |
 | `rateLimiter` | Provides a per-key token bucket that budgets third-party service traffic at a single choke point. |

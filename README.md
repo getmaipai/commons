@@ -23,7 +23,7 @@ Status: pre-1.0. Home and the Stack run these libraries daily; expect rough edge
 
 | Workspace | Package | Consumers |
 |---|---|---|
-| `ui/` | `@maipai/ui` | Home (Go and catalog packages later) |
+| `ui/` | `@maipai/ui` | Home, Stack admin (Go and catalog packages later) |
 | `core/` | `@maipai/core` | Home, Stack |
 | `spec/` | `@maipai/spec` | Home, Stack, Catalog (Bot and Go later) |
 | `docs-kit/` | `@maipai/docs-kit` | Every product's public site (Stack, Home, paddy, bot, stackchan) |
@@ -42,9 +42,8 @@ worktree of that tag beside this checkout the first time and reuses it after
 
 The current tag of each workspace is `git tag --list '<workspace>-v*' --sort=-v:refname |
 head -1` and the top entry of that workspace's `CHANGELOG.md`; each
-consumer's pin is the tag string in its own `scripts/check.sh` (Home
-pins ui-v0.5.16 and spec-v0.1.14 at the time of writing, the Stack
-spec-v0.1.11), never copied here.
+consumer's pin is the tag string in its own `scripts/check.sh`, never
+copied here.
 
 Nothing in `commons` imports a product. A consuming repo resolves each
 workspace from the per-tag worktree, never from this working checkout

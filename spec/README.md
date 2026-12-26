@@ -243,7 +243,7 @@ entry for the full account.
 
 Mirrors `core` and `ui` (`../core/README.md`, `../ui/README.md`,
 "Pinning this workspace"): no registry. A TypeScript consumer adds
-`"@maipai/spec": "file:../../shared/spec"` to its `package.json`
+`"@maipai/spec": "file:../../commons-tags/spec-<tag>/spec"` to its `package.json`
 (adjusted for its own depth) and runs `bun install`. A Python consumer
 (the robot) points `uv`/`pip` at this directory directly - see "How the
 robot pins this" below for the exact form until a first tag is cut. The
