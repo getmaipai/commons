@@ -72,4 +72,19 @@ describe("extractArchive", () => {
       rmSync(stage, { recursive: true, force: true });
     }
   });
+
+  test("a second archive sharing a top-level folder merges into it", async () => {
+    const stage = tempDir();
+    const first = makeTarGz(join(stage, "one"), { "rel/bin/a": "a" });
+    const second = makeTarGz(join(stage, "two"), { "rel/bin/b": "b" });
+    const destDir = join(stage, "dest");
+    try {
+      await extractArchive(first, destDir);
+      await extractArchive(second, destDir);
+      expect(readFileSync(join(destDir, "bin", "a"), "utf8")).toBe("a");
+      expect(readFileSync(join(destDir, "bin", "b"), "utf8")).toBe("b");
+    } finally {
+      rmSync(stage, { recursive: true, force: true });
+    }
+  });
 });

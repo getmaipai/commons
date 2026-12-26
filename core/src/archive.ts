@@ -3,7 +3,7 @@
 // their files in (e.g. "llama-b10797/llama-server") so the extracted
 // path is stable across build-number bumps - a caller never needs to
 // know the archive's internal layout, only the destination directory.
-import { mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync, statSync } from "node:fs";
+import { lstatSync, mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { spawn } from "bun";
 
@@ -13,6 +13,27 @@ async function run(cmd: string[]): Promise<void> {
   if (code !== 0) {
     const stderr = await new Response(proc.stderr).text();
     throw new Error(`${cmd.join(" ")} exited ${code}: ${stderr.trim()}`);
+  }
+}
+
+/** Moves `from`'s entries into `to`: renames when the target is absent,
+ * recurses when both sides are directories, otherwise overwrites the file. */
+function mergeInto(from: string, to: string): void {
+  for (const entry of readdirSync(from)) {
+    const src = join(from, entry);
+    const dst = join(to, entry);
+    let dstStat: ReturnType<typeof lstatSync> | null = null;
+    try {
+      dstStat = lstatSync(dst);
+    } catch {
+      // absent: a plain rename below
+    }
+    if (dstStat?.isDirectory() && lstatSync(src).isDirectory()) {
+      mergeInto(src, dst);
+    } else {
+      if (dstStat) rmSync(dst, { recursive: true, force: true });
+      renameSync(src, dst);
+    }
   }
 }
 
@@ -38,9 +59,7 @@ export async function extractArchive(archivePath: string, destDir: string): Prom
       entries.length === 1 && statSync(join(stagingDir, entries[0]!)).isDirectory()
         ? join(stagingDir, entries[0]!)
         : stagingDir;
-    for (const entry of readdirSync(sourceDir)) {
-      renameSync(join(sourceDir, entry), join(destDir, entry));
-    }
+    mergeInto(sourceDir, destDir);
   } finally {
     rmSync(stagingDir, { recursive: true, force: true });
   }
