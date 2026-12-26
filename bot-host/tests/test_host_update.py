@@ -274,3 +274,24 @@ def test_pip_gets_the_source_after_a_double_dash_and_the_source_is_printed(tmp_p
     pip = next(c for c in seen if "install" in c)
     assert pip[-2] == "--" and pip[-1].startswith("git+https://user:SECRETTOKEN@")
     assert said and "SECRETTOKEN" not in " ".join(said) and "example.com/x.git" in " ".join(said)
+
+
+def test_a_rollback_that_cannot_switch_back_is_logged_with_its_reason(tmp_path, caplog):
+    rig = Rig(tmp_path, new_healthy=False)
+    _first_version(rig)
+    updater = rig.updater()
+    real_switch = updater._switch
+    calls = []
+
+    def switch(target):
+        calls.append(target)
+        if len(calls) == 2:
+            raise OSError("symlink is read-only")
+        return real_switch(target)
+
+    updater._switch = switch
+    with caplog.at_level("WARNING", logger="maipai_bot_host.host_update"):
+        result = updater.update("src")
+    assert not result.ok
+    records = [r for r in caplog.records if r.name == "maipai_bot_host.host_update" and r.exc_info]
+    assert records and "symlink is read-only" in str(records[0].exc_info[1])

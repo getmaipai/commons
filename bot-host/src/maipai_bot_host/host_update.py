@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import re
 import shutil
@@ -31,6 +32,8 @@ from maipai_bot_host.host_release import (
     local_fetcher,
     verify_release,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def _cmd() -> str:
@@ -218,7 +221,12 @@ class HostUpdater:
                     previous
                 )  # a later `<command> service start` runs the old version; the new folder stays, the service file still names it
             except Exception:
-                pass
+                logger.warning(
+                    "Could not point `current` back at the old host version while the new one could not be stopped. Run `%s service stop`, then `%s service install`.",
+                    _cmd(),
+                    _cmd(),
+                    exc_info=True,
+                )
             return self._record(
                 UpdateResult(
                     False,
@@ -232,6 +240,12 @@ class HostUpdater:
             self._switch(previous)
             back = self._activate(previous)
         except Exception:
+            logger.warning(
+                "Could not switch back to the old host version after a failed update. Run `%s service start` and read `%s service logs`.",
+                _cmd(),
+                _cmd(),
+                exc_info=True,
+            )
             back = False
         shutil.rmtree(new, ignore_errors=True)
         tail = (
