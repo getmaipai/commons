@@ -1,6 +1,11 @@
-import { afterEach, describe, expect, test, mock } from "bun:test";
+import { afterAll, afterEach, describe, expect, test, mock } from "bun:test";
 import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/kit/ui/carousel";
+
+// bun keeps a mock.module for the rest of the run, so the real carousel is captured first and put back after this file (ClipFeed needs it).
+const realEmbla = { ...(await import("embla-carousel-react")) };
+const realAutoplay = { ...(await import("embla-carousel-autoplay")) };
+afterAll(() => { mock.module("embla-carousel-react", () => realEmbla); mock.module("embla-carousel-autoplay", () => realAutoplay); });
 
 let activeIndex = 0;
 let carouselPlugins: unknown[] = [];
