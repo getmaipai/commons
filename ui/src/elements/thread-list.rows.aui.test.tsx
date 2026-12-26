@@ -74,3 +74,15 @@ describe("ThreadList sub-sessions", () => {
     expect(labels).toEqual(["Needs you"]);
   });
 });
+
+describe("ThreadList row companion picture", () => {
+  test("shows the companion picture before the line, and the initial only without a picture", async () => {
+    const view = render(<Harness rows={{ a: { icon: "message-circle", line: "Hi", lineAvatar: { src: "/p.png", initial: "I" } }, b: { icon: "message-circle", line: "Yo", lineAvatar: { initial: "N" } } }} />);
+    await view.findByText("Alpha");
+    const a = (await view.findByText("Alpha")).closest("[data-slot=aui_thread-list-item]") as HTMLElement;
+    expect(a.querySelector("img[data-slot=aui_thread-list-item-line-avatar]")?.getAttribute("src")).toBe("/p.png");
+    const b = (await view.findByText("Beta")).closest("[data-slot=aui_thread-list-item]") as HTMLElement;
+    expect(b.querySelector("img")).toBeNull();
+    expect(b.querySelector("[data-slot=aui_thread-list-item-line-avatar]")?.textContent).toBe("N");
+  });
+});

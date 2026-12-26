@@ -222,7 +222,9 @@ const ThreadListItemStatusContext = createContext<Readonly<Record<string, Thread
  * `attention` lifts the row into the "Needs you" group and `waited` is the time it has waited. */
 export type ThreadListRowInfo = { icon: string; line?: string; running?: boolean; badge?: "needs_you" | "failed"; attention?: boolean; waited?: string; kindLabel?: string;
   /** The thread id of the row this one is a sub-session of: it draws indented right under that row and never in a group of its own (unless searching). */
-  parentId?: string };
+  parentId?: string;
+  /** The companion who spoke: its own picture (small) before the second line; `initial` stands in only when it has no picture. */
+  lineAvatar?: { src?: string | undefined; initial: string } };
 const ThreadListRowInfoContext = createContext<Readonly<Record<string, ThreadListRowInfo>> | undefined>(undefined);
 
 /** Reads the project id a host keeps in a thread's custom metadata. */
@@ -1273,7 +1275,10 @@ export const ThreadListItem: FC = () => {
               <span data-slot="aui_thread-list-item-title" className="truncate">
                 <ThreadListItemPrimitive.Title fallback={i18n._({ id: "ui.New Chat", message: "New Chat" })} />
               </span>
-              {info.line ? <span data-slot="aui_thread-list-item-line" className="text-muted-foreground truncate text-xs leading-4">{info.line}</span> : null}
+              {info.line ? <span data-slot="aui_thread-list-item-line" className="text-muted-foreground flex min-w-0 items-center gap-1 text-xs leading-4">
+                {info.lineAvatar ? (info.lineAvatar.src ? <img data-slot="aui_thread-list-item-line-avatar" src={info.lineAvatar.src} alt="" className="size-3.5 shrink-0 rounded-full object-cover" /> : <span aria-hidden data-slot="aui_thread-list-item-line-avatar" className="bg-muted text-muted-foreground flex size-3.5 shrink-0 items-center justify-center rounded-full text-[9px] leading-none">{info.lineAvatar.initial}</span>) : null}
+                <span className="min-w-0 truncate">{info.line}</span>
+              </span> : null}
             </span>
           ) : pageRow ? (
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
