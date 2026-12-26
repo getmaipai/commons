@@ -15,6 +15,8 @@ import {
   useAuiState,
 } from "@assistant-ui/react";
 import { ProjectMark } from "./project-mark";
+import { getIcon } from "../icons";
+import { ActivityGlyph } from "./activity-glyph";
 import { formatRelative } from "../relativeTime";
 import { hitArea, HIT_PACKED } from "../utils";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./ui/collapsible";
@@ -63,6 +65,8 @@ export type ThreadListLabels = {
   pinned?: string;
   showMore?: string;
   showLess?: string;
+  /** Heading of the group of rows that wait on the person (only with `rows`). Default "Needs you". */
+  needsYou?: string;
 };
 
 type ThreadListPinConfig = {
@@ -213,6 +217,11 @@ export type ThreadListDensity = "default" | "compact";
 const ThreadListDensityContext = createContext<ThreadListDensity>("default");
 export type ThreadListItemStatus = { label: string; tone?: "neutral" | "working" | "needs_you" | "done" | "failed" };
 const ThreadListItemStatusContext = createContext<Readonly<Record<string, ThreadListItemStatus>> | undefined>(undefined);
+/** What a host knows about one row beyond its title: `icon` is a kit icon name for the kind of the last activity, `line` the second line
+ * (where and what now, or the last thing said), `running` swaps the icon for the activity glyph, `badge` marks needs-you or failed on the icon,
+ * `attention` lifts the row into the "Needs you" group and `waited` is the time it has waited. */
+export type ThreadListRowInfo = { icon: string; line?: string; running?: boolean; badge?: "needs_you" | "failed"; attention?: boolean; waited?: string; kindLabel?: string };
+const ThreadListRowInfoContext = createContext<Readonly<Record<string, ThreadListRowInfo>> | undefined>(undefined);
 
 /** Reads the project id a host keeps in a thread's custom metadata. */
 export const threadFolderId = (custom: Record<string, unknown> | undefined): string | null =>
@@ -333,8 +342,10 @@ export const ThreadListItems: FC<
     groupLimit?: number;
     /** Optional workspace status labels keyed by thread id. */
     statuses?: Readonly<Record<string, ThreadListItemStatus>>;
+    /** Two-line rows with a kind icon and a "Needs you" group, keyed by thread id. */
+    rows?: Readonly<Record<string, ThreadListRowInfo>>;
   }
-> = ({ className, searchQuery = "", pinnable, labels, projects, density = "default", groupLimit, statuses, ...props }) => {
+> = ({ className, searchQuery = "", pinnable, labels, projects, density = "default", groupLimit, statuses, rows, ...props }) => {
   const { pin: pinLabel, unpin: unpinLabel, pinned: pinnedLabel } = labels ?? {};
   const lang = kitLocaleTag();
   const pin = useMemo(
@@ -361,6 +372,7 @@ export const ThreadListItems: FC<
   return (
     <ThreadListDensityContext.Provider value={density}>
     <ThreadListItemStatusContext.Provider value={statuses}>
+    <ThreadListRowInfoContext.Provider value={rows}>
     <ThreadListPinContext.Provider value={pin}>
       <ThreadListProjectsContext.Provider value={resolvedProjects}>
       <div
@@ -378,6 +390,7 @@ export const ThreadListItems: FC<
       </div>
       </ThreadListProjectsContext.Provider>
     </ThreadListPinContext.Provider>
+    </ThreadListRowInfoContext.Provider>
     </ThreadListItemStatusContext.Provider>
     </ThreadListDensityContext.Provider>
   );
@@ -412,8 +425,10 @@ export type ThreadListGroup = { label: string; indices: number[] };
  */
 export const useThreadListGroups = (
   searchQuery = "",
-  options: { pinnable?: boolean; pinnedLabel?: string; folderIds?: ReadonlySet<string> | null } = {},
+  options: { pinnable?: boolean; pinnedLabel?: string; folderIds?: ReadonlySet<string> | null; attentionIds?: ReadonlySet<string> | null; attentionLabel?: string } = {},
 ) => {
+  const attentionIds = options.attentionIds ?? null;
+  const attentionLabel = options.attentionLabel ?? "";
   const pinnable = options.pinnable ?? false;
   const folderIds = options.folderIds ?? null;
   const pinnedLabel = options.pinnedLabel ?? defaultPinConfig().pinned;
@@ -449,12 +464,15 @@ export const useThreadListGroups = (
     const timeOf = (index: number) => dates[index]?.getTime() ?? Number.MAX_SAFE_INTEGER;
     if (folderIds && !query) {
       for (const index of [...filteredIndices].sort((a, b) => timeOf(b) - timeOf(a))) {
+        if (attentionIds?.has(threadIds[index] ?? "")) continue;
         const folderId = inFolder(index);
         if (folderId) byFolder.set(folderId, [...(byFolder.get(folderId) ?? []), index]);
       }
     }
-    const looseIndices = filteredIndices.filter((index) => inFolder(index) === null);
-    if (!looseIndices.some((index) => dates[index])) {
+    const attentionIndices = attentionIds ? filteredIndices.filter((index) => attentionIds.has(threadIds[index] ?? "")) : [];
+    const isAttention = (index: number) => attentionIndices.includes(index);
+    const looseIndices = filteredIndices.filter((index) => !isAttention(index) && inFolder(index) === null);
+    if (attentionIndices.length === 0 && !looseIndices.some((index) => dates[index])) {
       return { threadIds, filteredIndices, groups: null, looseIndices, byFolder };
     }
 
@@ -462,6 +480,9 @@ export const useThreadListGroups = (
     const sorted = [...looseIndices].sort((a, b) => timeOf(b) - timeOf(a));
 
     const result: ThreadListGroup[] = [];
+    if (attentionIndices.length > 0) {
+      result.push({ label: attentionLabel, indices: [...attentionIndices].sort((a, b) => timeOf(a) - timeOf(b)) });
+    }
     if (pinnable) {
       const pinned = sorted.filter((index) =>
         isThreadPinned(itemsById.get(threadIds[index] ?? "")?.custom),
@@ -486,7 +507,7 @@ export const useThreadListGroups = (
       }
     }
     return { threadIds, filteredIndices, groups: result, looseIndices, byFolder };
-  }, [threadIds, threadItems, query, pinnable, pinnedLabel, folderIds, lang]);
+  }, [threadIds, threadItems, query, pinnable, pinnedLabel, folderIds, attentionIds, attentionLabel, lang]);
 };
 
 const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labels?: ThreadListLabels }> = ({
@@ -501,10 +522,19 @@ const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labe
     () => (projects ? new Set(projects.folders.map((folder) => folder.id)) : null),
     [projects],
   );
-  const { threadIds, filteredIndices, groups, looseIndices, byFolder } = useThreadListGroups(
+  const rowInfo = useContext(ThreadListRowInfoContext);
+  const attentionIds = useMemo(() => {
+    if (!rowInfo) return null;
+    const ids = Object.keys(rowInfo).filter((id) => rowInfo[id]?.attention === true);
+    return ids.length > 0 ? new Set(ids) : null;
+  }, [rowInfo]);
+  const attentionLabel = labels?.needsYou ?? i18n._({ id: "ui.Needs you", message: "Needs you" });
+  const { threadIds, filteredIndices, groups: allGroups, looseIndices, byFolder } = useThreadListGroups(
     searchQuery,
-    { pinnable: pin.pinnable, pinnedLabel: pin.pinned, folderIds },
+    { pinnable: pin.pinnable, pinnedLabel: pin.pinned, folderIds, attentionIds, attentionLabel },
   );
+  const attentionGroup = allGroups && attentionIds && allGroups[0]?.label === attentionLabel ? allGroups[0] : null;
+  const groups = attentionGroup && allGroups ? allGroups.slice(1) : allGroups;
   const query = searchQuery.trim();
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(() => new Set());
   const moreLabel = labels?.showMore ?? i18n._({ id: "ui.Show more", message: "Show more" });
@@ -563,7 +593,7 @@ const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labe
     );
   }
 
-  // Pinned (when present) leads, then Projects, then the day groups.
+  // Needs you leads, then Pinned (when present), then Projects, then the day groups.
   const pinnedFirst = pin.pinnable && groups[0]?.label === pin.pinned ? groups[0] : null;
   const rest = pinnedFirst ? groups.slice(1) : groups;
   const renderGroup = (group: ThreadListGroup, leading?: React.ReactNode) => {
@@ -592,6 +622,12 @@ const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labe
   };
   return (
     <>
+      {attentionGroup ? (
+        <Fragment key="needs-you">
+          <div data-slot="aui_thread-list-group-label" data-group="needs-you" className={cn("px-2.5 pb-[var(--aui-thread-list-group-label-pb,0.25rem)] text-[length:var(--aui-thread-list-group-label-font-size,0.75rem)] leading-4 font-medium text-[color:var(--status-attention-ink)]", density === "compact" && "pt-2")}>{attentionGroup.label}</div>
+          {attentionGroup.indices.map(row)}
+        </Fragment>
+      ) : null}
       {pinnedFirst ? renderGroup(pinnedFirst, pinnedProjectRows) : pinnedProjectRows.length > 0 ? (
         <>
           {pinnedLabel}
@@ -1134,6 +1170,8 @@ export const ThreadListItem: FC = () => {
   const projects = useContext(ThreadListProjectsContext);
   const threadId = useAuiState((s) => s.threadListItem.id);
   const status = useContext(ThreadListItemStatusContext)?.[threadId];
+  const info = useContext(ThreadListRowInfoContext)?.[threadId];
+  const KindIcon = info ? getIcon(info.icon) : null;
   const pageRow = projects?.rowVariant === "page" ? projects.pageRows?.[threadId] : undefined;
   const draggable = Boolean(projects?.canMove && projects.folders.length > 0);
   const { pinnable } = useContext(ThreadListPinContext) ?? defaultPinConfig();
@@ -1163,7 +1201,7 @@ export const ThreadListItem: FC = () => {
       data-density={density}
       className={cn(
         "group hover:bg-muted focus-visible:bg-muted data-active:bg-muted has-focus-visible:bg-muted has-data-[state=open]:bg-muted relative flex items-center rounded-md transition-colors focus-visible:outline-none",
-        pageRow ? "min-h-16" : density === "compact" ? "h-9 min-h-9 rounded-lg" : "h-8",
+        pageRow ? "min-h-16" : info ? "min-h-12 rounded-lg" : density === "compact" ? "h-9 min-h-9 rounded-lg" : "h-8",
       )}
     >
       {isRenaming ? (
@@ -1193,14 +1231,27 @@ export const ThreadListItem: FC = () => {
               className="text-muted-foreground me-1.5 size-3 shrink-0"
             />
           )}
-          {isRunning && (
+          {info && KindIcon ? (
+            <span data-slot="aui_thread-list-item-kind" {...(info.kindLabel ? { role: "img", "aria-label": info.kindLabel } : {})} className="text-muted-foreground relative me-2.5 flex size-4 shrink-0 items-center justify-center">
+              {info.running ? <ActivityGlyph /> : <KindIcon aria-hidden className="size-4" strokeWidth={1.5} />}
+              {info.badge ? <span aria-hidden data-slot="aui_thread-list-item-badge" data-badge={info.badge} className="absolute -end-0.5 -top-0.5 size-2 rounded-full ring-2 ring-[var(--sidebar,var(--background))]" style={{ background: info.badge === "failed" ? "var(--status-error)" : "var(--status-attention-ink)" }} /> : null}
+            </span>
+          ) : null}
+          {!info && isRunning && (
             <Loader2Icon
               aria-hidden
               data-slot="aui_thread-list-item-running"
               className="text-muted-foreground me-1.5 size-3.5 shrink-0 animate-spin"
             />
           )}
-          {pageRow ? (
+          {info ? (
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span data-slot="aui_thread-list-item-title" className="truncate">
+                <ThreadListItemPrimitive.Title fallback={i18n._({ id: "ui.New Chat", message: "New Chat" })} />
+              </span>
+              {info.line ? <span data-slot="aui_thread-list-item-line" className="text-muted-foreground truncate text-xs leading-4">{info.line}</span> : null}
+            </span>
+          ) : pageRow ? (
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span data-slot="aui_thread-list-item-title" className="truncate font-medium">
                 <ThreadListItemPrimitive.Title fallback={i18n._({ id: "ui.New Chat", message: "New Chat" })} />
@@ -1213,7 +1264,8 @@ export const ThreadListItem: FC = () => {
             </span>
           )}
           {pageRow?.date ? <time data-slot="aui_thread-list-item-date" dateTime={pageRow.date} className="text-muted-foreground shrink-0 text-sm">{formatRelative(pageRow.date)}</time> : null}
-          {status ? <span data-slot="aui_thread-list-item-status" data-tone={status.tone ?? "neutral"} className={cn("min-w-0 max-w-[40%] truncate rounded-full bg-muted px-2 py-0.5 text-xs leading-4", status.tone === "working" && "text-muted-foreground", status.tone === "needs_you" && "bg-primary/12 text-primary", status.tone === "done" && "bg-status-ok/12 text-status-ok-ink", status.tone === "failed" && "bg-status-error/12 text-status-error-ink")}>{status.label}</span> : null}
+          {info?.waited ? <span data-slot="aui_thread-list-item-waited" className="ms-2 shrink-0 font-mono text-xs tabular-nums" style={{ color: info.badge === "needs_you" ? "var(--status-attention-ink)" : undefined }}>{info.waited}</span> : null}
+          {!info && status ? <span data-slot="aui_thread-list-item-status" data-tone={status.tone ?? "neutral"} className={cn("min-w-0 max-w-[40%] truncate rounded-full bg-muted px-2 py-0.5 text-xs leading-4", status.tone === "working" && "text-muted-foreground", status.tone === "needs_you" && "bg-primary/12 text-primary", status.tone === "done" && "bg-status-ok/12 text-status-ok-ink", status.tone === "failed" && "bg-status-error/12 text-status-error-ink")}>{status.label}</span> : null}
           {isRunning && <span className="sr-only">{i18n._({ id: "ui.Running", message: "Running" })}</span>}
         </ThreadListItemPrimitive.Trigger>
       )}

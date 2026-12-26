@@ -1,0 +1,58 @@
+import { afterEach, describe, expect, test } from "bun:test";
+import { cleanup, render } from "@testing-library/react";
+import { AssistantRuntimeProvider, useLocalRuntime, useRemoteThreadListRuntime, type ChatModelAdapter, type RemoteThreadListAdapter } from "@assistant-ui/react";
+import { ThreadListItems, ThreadListRoot, type ThreadListRowInfo } from "./thread-list.aui";
+
+afterEach(cleanup);
+
+const chat: ChatModelAdapter = { async *run() { yield { content: [] }; } };
+const useChatRuntime = () => useLocalRuntime(chat);
+const now = new Date();
+const adapter = (): RemoteThreadListAdapter => ({
+  list: async () => ({ threads: [
+    { status: "regular" as const, remoteId: "a", title: "Alpha", lastMessageAt: now },
+    { status: "regular" as const, remoteId: "b", title: "Beta", lastMessageAt: new Date(now.getTime() - 1000) },
+    { status: "regular" as const, remoteId: "c", title: "Gamma", lastMessageAt: new Date(now.getTime() - 2000) },
+  ] }),
+  rename: async () => {}, updateCustom: async () => {}, archive: async () => {}, unarchive: async () => {}, delete: async () => {},
+  initialize: async (threadId: string) => ({ remoteId: threadId, externalId: undefined }), generateTitle: async () => new ReadableStream(),
+}) as unknown as RemoteThreadListAdapter;
+
+function Harness({ rows, needsYouLabel }: { rows?: Record<string, ThreadListRowInfo>; needsYouLabel?: string }) {
+  const runtime = useRemoteThreadListRuntime({ runtimeHook: useChatRuntime, adapter: adapter() });
+  return <AssistantRuntimeProvider runtime={runtime}><ThreadListRoot><ThreadListItems density="compact" rows={rows} labels={needsYouLabel ? { needsYou: needsYouLabel } : undefined} /></ThreadListRoot></AssistantRuntimeProvider>;
+}
+
+describe("ThreadList rows", () => {
+  test("a row with details shows its kind icon, second line and waited time", async () => {
+    const view = render(<Harness rows={{ a: { icon: "code", line: "bramble-notes · Claude Code asks", badge: "needs_you", attention: true, waited: "11m" } }} />);
+    const title = await view.findByText("Alpha");
+    const item = title.closest("[data-slot=aui_thread-list-item]") as HTMLElement;
+    expect(item.querySelector("[data-slot=aui_thread-list-item-kind] svg")).toBeTruthy();
+    expect(item.querySelector("[data-slot=aui_thread-list-item-badge][data-badge=needs_you]")).toBeTruthy();
+    expect(item.querySelector("[data-slot=aui_thread-list-item-line]")?.textContent).toBe("bramble-notes · Claude Code asks");
+    expect(item.querySelector("[data-slot=aui_thread-list-item-waited]")?.textContent).toBe("11m");
+  });
+
+  test("attention rows lead under a Needs you heading and leave their day group", async () => {
+    const view = render(<Harness rows={{ b: { icon: "code", line: "x", badge: "needs_you", attention: true, waited: "5m" } }} needsYouLabel="Needs you" />);
+    await view.findByText("Alpha");
+    const labels = [...view.container.querySelectorAll("[data-slot=aui_thread-list-group-label]")].map((n) => n.textContent);
+    expect(labels).toEqual(["Needs you", "Today"]);
+    const titles = [...view.container.querySelectorAll("[data-slot=aui_thread-list-item-title]")].map((n) => n.textContent);
+    expect(titles).toEqual(["Beta", "Alpha", "Gamma"]);
+  });
+
+  test("a running row shows the activity glyph in the icon slot", async () => {
+    const view = render(<Harness rows={{ c: { icon: "code", line: "Working", running: true } }} />);
+    const item = (await view.findByText("Gamma")).closest("[data-slot=aui_thread-list-item]") as HTMLElement;
+    expect(item.querySelector("[data-slot=aui_thread-list-item-kind] [data-slot=activity-glyph]")).toBeTruthy();
+  });
+
+  test("without rows the list is unchanged", async () => {
+    const view = render(<Harness />);
+    await view.findByText("Alpha");
+    expect(view.container.querySelector("[data-slot=aui_thread-list-item-kind]")).toBeNull();
+    expect(view.container.querySelector("[data-slot=aui_thread-list-item-line]")).toBeNull();
+  });
+});
