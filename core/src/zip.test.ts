@@ -44,4 +44,16 @@ describe("createZipArchive", () => {
     const decoded = new TextDecoder().decode(bytes);
     expect(decoded).not.toContain("should-never-be-called-with-this-secret");
   });
+
+  test("a name with a non-ASCII character sets the UTF-8 flag (bit 11) in both headers", () => {
+    const view = (bytes: Uint8Array) => new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const bytes = createZipArchive([{ name: "caf\u00e9.txt", text: "x" }, { name: "plain.txt", text: "y" }]);
+    const v = view(bytes);
+    expect(v.getUint16(6, true)).toBe(0x0800);
+    let central = -1;
+    for (let i = 0; i < bytes.length - 4; i += 1) if (v.getUint32(i, true) === 0x02014b50) { central = i; break; }
+    expect(v.getUint16(central + 8, true)).toBe(0x0800);
+    const plainLocal = 30 + new TextEncoder().encode("caf\u00e9.txt").length + 1;
+    expect(v.getUint16(plainLocal + 6, true)).toBe(0);
+  });
 });

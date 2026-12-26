@@ -49,15 +49,17 @@ export function createZipArchive(entries: ZipEntry[]): Uint8Array {
     const name = encoder.encode(entry.name);
     const body = encoder.encode(entry.text);
     const crc = crc32(body);
+    // General purpose bit 11: tells unzip tools the name is UTF-8, not code page 437.
+    const flags = name.some((byte) => byte >= 0x80) ? 0x0800 : 0;
     const local = concat([
-      u32(0x04034b50), u16(20), u16(0), u16(0), u16(0), u16(0),
+      u32(0x04034b50), u16(20), u16(flags), u16(0), u16(0), u16(0),
       u32(crc), u32(body.length), u32(body.length), u16(name.length), u16(0),
       name, body,
     ]);
     locals.push(local);
     central.push(
       concat([
-        u32(0x02014b50), u16(20), u16(20), u16(0), u16(0), u16(0), u16(0),
+        u32(0x02014b50), u16(20), u16(20), u16(flags), u16(0), u16(0), u16(0),
         u32(crc), u32(body.length), u32(body.length), u16(name.length), u16(0),
         u16(0), u16(0), u16(0), u32(0), u32(offset), name,
       ]),
