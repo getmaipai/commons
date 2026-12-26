@@ -6,29 +6,22 @@ import { ALLOWED_VIEW_IDS, checkAreas, type AreasFile, type RegistryKey } from "
 const root = join(import.meta.dir, "../..");
 const file = JSON.parse(readFileSync(join(root, "settings/areas.json"), "utf8")) as AreasFile;
 const registry = JSON.parse(readFileSync(join(root, "settings/keys.json"), "utf8")) as RegistryKey[];
-const page = (id: string) => file.areas[0]!.sections.find((s) => s.id === id)!;
+const section = (id: string) => file.areas[0]!.sections.find((s) => s.id === id)!;
+const page = (sectionId: string, pageId: string) => section(sectionId).pages?.find((p) => p.id === pageId);
 
-test("the stub fails until the Connected accounts tab exists", () => {
+test("Connected accounts remains an adult-only Account page with its registered view", () => {
   expect(ALLOWED_VIEW_IDS).toContain("account.connected_accounts");
-  expect(checkAreas(file, registry)).toEqual([]);
-  expect(page("profile").tabs?.find((t) => t.id === "accounts")).toBeDefined();
+  expect(page("account", "connected-accounts")).toMatchObject({
+    view: "account.connected_accounts",
+    bands: ["adult"],
+  });
 });
 
-test("the profile accounts tab declares its view and bands", () => {
-  const tabs = page("profile").tabs ?? [];
-  const accounts = tabs.find((t) => t.id === "accounts");
-  expect(accounts?.view).toBe("account.connected_accounts");
-  expect(accounts?.bands).toEqual(["adult"]);
-  // Tabs are drawn in order: accounts comes after the profile tab.
-  expect(tabs.map((t) => t.id)).toEqual(["profile", "accounts"]);
-});
-
-test("the apps section has one account clients card in the integrations tab", () => {
-  const cards = (page("apps").cards ?? []).filter((c) => c.group === "household.account_clients");
-  expect(cards).toHaveLength(1);
-  expect(cards[0]).toMatchObject({ label: "Mail and calendar sign-in", scope: "household", tab: "integrations" });
-});
-
-test("checkAreas still returns no errors", () => {
+test("the Connections section places account clients once on Mail and calendar", () => {
+  const matches = file.areas.flatMap((a) => a.sections.flatMap((s) => (s.pages ?? []).flatMap((p) =>
+    (p.cards ?? []).filter((c) => c.group === "household.account_clients").map((c) => ({ section: s.id, page: p.id, card: c })),
+  )));
+  expect(matches).toHaveLength(1);
+  expect(matches[0]).toMatchObject({ section: "connections", page: "mail-calendar", card: { label: "Mail and calendar sign-in", scope: "household" } });
   expect(checkAreas(file, registry)).toEqual([]);
 });

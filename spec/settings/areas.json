@@ -8,247 +8,170 @@
       },
       "groups": [
         {
-          "label": "Yours",
+          "label": "You",
           "sections": [
-            "profile",
-            "appearance",
-            "chat",
+            "account",
+            "look",
+            "assistant",
             "notifications",
-            "data"
+            "privacy-memory"
           ]
         },
         {
-          "label": "Use",
+          "label": "Home",
           "sections": [
-            "voice",
-            "media",
-            "home-voice",
-            "search"
-          ]
-        },
-        {
-          "label": "The home",
-          "sections": [
-            "household",
-            "privacy",
-            "stack",
-            "apps"
-          ]
-        },
-        {
-          "label": "Maintenance",
-          "sections": [
-            "backups",
-            "advanced"
+            "people-safety",
+            "ai-media",
+            "devices",
+            "connections",
+            "system"
           ]
         }
       ],
       "sections": [
         {
-          "id": "profile",
-          "label": "Profile",
+          "id": "account",
+          "label": "Account",
           "icon": "user",
           "kind": "keys",
-          "cards": [
-            {
-              "label": "Face enrollment",
-              "group": "person.profile",
-              "scope": "person",
-              "tab": "profile"
-            },
-            {
-              "label": "Voice print enrollment",
-              "group": "person.voice_print",
-              "scope": "person",
-              "tab": "profile"
-            }
-          ],
-          "tabs": [
+          "scope": "person",
+          "pages": [
             {
               "id": "profile",
               "label": "Profile",
               "view": "account.profile"
             },
             {
-              "id": "accounts",
+              "id": "connected-accounts",
               "label": "Connected accounts",
+              "view": "account.connected_accounts",
               "bands": [
                 "adult"
-              ],
-              "view": "account.connected_accounts"
+              ]
+            },
+            {
+              "id": "coding",
+              "label": "Coding keys",
+              "view": "account.coding_keys",
+              "min_role": "child",
+              "needs": [
+                "coding.allowed_for_me"
+              ]
             }
-          ],
-          "scope": "person"
+          ]
         },
         {
-          "id": "appearance",
+          "id": "look",
           "label": "Look and ease",
           "icon": "palette",
           "kind": "keys",
+          "scope": "person",
+          "lead_view": "account.device_appearance",
           "cards": [
             {
               "label": "Appearance",
               "group": "profile.appearance",
-              "scope": "person",
-              "tab": "appearance"
-            },
+              "scope": "person"
+            }
+          ],
+          "pages": [
             {
+              "id": "ease",
               "label": "Ease of use",
-              "group": "profile.ease",
-              "scope": "person",
-              "tab": "appearance"
-            }
-          ],
-          "tabs": [
-            {
-              "id": "appearance",
-              "label": "Appearance",
-              "view": "account.device_appearance"
-            }
-          ],
-          "scope": "person"
-        },
-        {
-          "id": "chat",
-          "label": "Chat",
-          "icon": "settings",
-          "kind": "keys",
-          "cards": [
-            {
-              "label": "Chat",
-              "group": "person.chat",
-              "scope": "person",
-              "bands": [
-                "teen",
-                "adult"
-              ],
-              "tab": "general"
-            },
-            {
-              "label": "Search",
-              "group": "person.search",
-              "scope": "person",
-              "tab": "general"
-            },
-            {
-              "label": "Personality",
-              "group": "person.persona",
-              "scope": "person",
-              "tab": "personalization"
-            },
-            {
-              "label": "AI companions",
-              "group": "person.companions",
-              "scope": "person",
-              "tab": "personalization"
-            },
-            {
-              "label": "Synth controls",
-              "group": "synths",
-              "scope": "person",
-              "tab": "personalization"
-            }
-          ],
-          "tabs": [
-            {
-              "id": "general",
-              "label": "General"
-            },
-            {
-              "id": "personalization",
-              "label": "Personalization"
-            },
-            {
-              "id": "skills",
-              "label": "Skills",
-              "bands": [
-                "teen",
-                "adult"
-              ],
-              "view": "chat.skills"
+              "cards": [
+                {
+                  "label": "Ease of use",
+                  "group": "profile.ease",
+                  "scope": "person"
+                }
+              ]
             },
             {
               "id": "shortcuts",
               "label": "Keyboard shortcuts",
               "view": "chat.shortcuts"
-            },
-            {
-              "id": "coding",
-              "label": "Coding",
-              "min_role": "child",
-              "needs": [
-                "coding.allowed_for_me"
-              ],
-              "view": "account.coding_keys"
             }
-          ],
-          "scope": "person"
+          ]
         },
         {
-          "id": "voice",
-          "label": "Voice and robot",
+          "id": "assistant",
+          "label": "Assistant",
           "icon": "mic",
           "kind": "keys",
-          "cards": [
+          "scope": "person",
+          "pages": [
             {
-              "label": "Voice",
-              "group": "person.voice",
-              "scope": "person",
-              "tab": "voice"
-            },
-            {
-              "label": "Commands",
-              "min_role": "adult",
-              "links": [
+              "id": "chat",
+              "label": "Chat",
+              "cards": [
                 {
-                  "label": "Create a command",
-                  "href": "/commands"
+                  "label": "Chat",
+                  "group": "person.chat",
+                  "scope": "person",
+                  "bands": [
+                    "teen",
+                    "adult"
+                  ]
+                },
+                {
+                  "label": "Search",
+                  "group": "person.search",
+                  "scope": "person"
                 }
-              ],
-              "tab": "voice"
+              ]
             },
             {
-              "label": "Wake word",
-              "group": "device.voice",
-              "scope": "device",
-              "min_role": "adult",
-              "needs": [
-                "wakeword.assets"
-              ],
-              "tab": "device"
+              "id": "personality",
+              "label": "Personality",
+              "cards": [
+                {
+                  "label": "Personality",
+                  "group": "person.persona",
+                  "scope": "person"
+                },
+                {
+                  "label": "AI companions",
+                  "group": "person.companions",
+                  "scope": "person"
+                },
+                {
+                  "label": "Synth controls",
+                  "group": "synths",
+                  "scope": "person"
+                }
+              ]
             },
-            {
-              "label": "Robot",
-              "group": "person.robot",
-              "scope": "person",
-              "bands": [
-                "adult"
-              ],
-              "needs": [
-                "robot.paired",
-                "robots.enabled"
-              ],
-              "tab": "robot"
-            },
-            {
-              "label": "Music",
-              "group": "person.music",
-              "scope": "person",
-              "tab": "playback"
-            }
-          ],
-          "tabs": [
             {
               "id": "voice",
               "label": "Voice",
-              "view": "account.voice"
+              "view": "account.voice",
+              "cards": [
+                {
+                  "label": "Voice",
+                  "group": "person.voice",
+                  "scope": "person"
+                },
+                {
+                  "label": "Commands",
+                  "min_role": "adult",
+                  "links": [
+                    {
+                      "label": "Create a command",
+                      "href": "/commands"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "id": "device",
-              "label": "This device",
-              "min_role": "adult",
-              "needs": [
-                "wakeword.assets"
+              "id": "music",
+              "label": "Listening and playback",
+              "cards": [
+                {
+                  "label": "Music",
+                  "group": "person.music",
+                  "scope": "person"
+                }
               ]
             },
             {
@@ -260,48 +183,86 @@
               "needs": [
                 "robot.paired",
                 "robots.enabled"
+              ],
+              "cards": [
+                {
+                  "label": "Robot",
+                  "group": "person.robot",
+                  "scope": "person",
+                  "bands": [
+                    "adult"
+                  ],
+                  "needs": [
+                    "robot.paired",
+                    "robots.enabled"
+                  ]
+                }
               ]
             },
             {
-              "id": "playback",
-              "label": "Listening and playback"
+              "id": "this-device",
+              "label": "This device",
+              "min_role": "adult",
+              "needs": [
+                "wakeword.assets"
+              ],
+              "cards": [
+                {
+                  "label": "Wake word",
+                  "group": "device.voice",
+                  "scope": "device",
+                  "min_role": "adult",
+                  "needs": [
+                    "wakeword.assets"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "skills",
+              "label": "Skills",
+              "view": "chat.skills",
+              "bands": [
+                "teen",
+                "adult"
+              ]
             }
-          ],
-          "scope": "person"
+          ]
         },
         {
           "id": "notifications",
           "label": "Notifications",
           "icon": "bell",
           "kind": "keys",
+          "scope": "person",
           "cards": [
             {
               "label": "Alerts",
               "group": "person.notifications",
-              "scope": "person",
-              "tab": "notifications"
-            },
+              "scope": "person"
+            }
+          ],
+          "pages": [
             {
+              "id": "telegram",
               "label": "Telegram",
-              "group": "person.telegram",
-              "scope": "person",
-              "collapsed": true,
-              "tab": "notifications"
+              "cards": [
+                {
+                  "label": "Telegram",
+                  "group": "person.telegram",
+                  "scope": "person",
+                  "collapsed": true
+                }
+              ]
             }
-          ],
-          "tabs": [
-            {
-              "id": "notifications",
-              "label": "Notifications"
-            }
-          ],
-          "scope": "person"
+          ]
         },
         {
-          "id": "data",
-          "label": "Your data",
+          "id": "privacy-memory",
+          "label": "Privacy and memory",
           "icon": "lock",
           "kind": "keys",
+          "scope": "person",
           "cards": [
             {
               "label": "Your data",
@@ -318,44 +279,59 @@
                   "label": "What connects to the internet",
                   "href": "/privacy"
                 }
-              ],
-              "tab": "data"
-            },
-            {
-              "label": "Session lock",
-              "group": "person.security",
-              "scope": "person",
-              "levels": [
-                "expert"
-              ],
-              "tab": "developer"
+              ]
             }
           ],
-          "tabs": [
+          "pages": [
             {
-              "id": "data",
-              "label": "Data and privacy"
+              "id": "enrollment",
+              "label": "Face and voice",
+              "cards": [
+                {
+                  "label": "Face enrollment",
+                  "group": "person.profile",
+                  "scope": "person"
+                },
+                {
+                  "label": "Voice print enrollment",
+                  "group": "person.voice_print",
+                  "scope": "person"
+                }
+              ]
             },
             {
-              "id": "developer",
-              "label": "Developer tools",
-              "min_role": "admin"
+              "id": "advanced",
+              "label": "Advanced",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Session lock",
+                  "group": "person.security",
+                  "scope": "person",
+                  "levels": [
+                    "expert"
+                  ],
+                  "min_role": "admin"
+                }
+              ]
             }
-          ],
-          "scope": "person"
+          ]
         },
         {
-          "id": "household",
-          "label": "Household",
-          "icon": "settings",
+          "id": "people-safety",
+          "label": "People and safety",
+          "icon": "shield-check",
           "kind": "keys",
+          "scope": "household",
+          "min_role": "admin",
+          "keywords": [
+            "family name",
+            "place",
+            "language",
+            "retention",
+            "history"
+          ],
           "cards": [
-            {
-              "label": "Household",
-              "group": "household.system",
-              "scope": "household",
-              "tab": "general"
-            },
             {
               "label": "Manage",
               "links": [
@@ -367,461 +343,83 @@
                   "label": "Family",
                   "href": "/people"
                 }
-              ],
-              "tab": "people"
+              ]
             }
           ],
-          "tabs": [
+          "pages": [
             {
-              "id": "people",
-              "label": "Users"
-            },
-            {
-              "id": "general",
-              "label": "The home"
-            }
-          ],
-          "keywords": [
-            "family name",
-            "place",
-            "language",
-            "retention",
-            "history"
-          ],
-          "scope": "household",
-          "min_role": "admin"
-        },
-        {
-          "id": "privacy",
-          "label": "Privacy and safety",
-          "icon": "lock",
-          "kind": "keys",
-          "cards": [
-            {
-              "label": "Sensitive subjects with teen controls",
-              "group": "household.topics",
-              "scope": "household",
-              "tab": "privacy"
-            },
-            {
-              "label": "Household sounds",
-              "group": "household.ambient",
-              "scope": "household",
-              "min_role": "admin",
-              "tab": "privacy"
-            },
-            {
-              "label": "Manage",
-              "links": [
+              "id": "children",
+              "label": "Children and teens",
+              "cards": [
                 {
-                  "label": "What connects to the internet",
-                  "href": "/privacy"
+                  "label": "Sensitive subjects with teen controls",
+                  "group": "household.topics",
+                  "scope": "household",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Household sounds",
+                  "group": "household.ambient",
+                  "scope": "household",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Manage",
+                  "links": [
+                    {
+                      "label": "What connects to the internet",
+                      "href": "/privacy"
+                    }
+                  ],
+                  "min_role": "admin"
                 }
               ],
-              "tab": "privacy"
+              "min_role": "admin"
             },
             {
+              "id": "blocked-sites",
               "label": "Blocked sites",
-              "group": "household.blocked_sites",
-              "scope": "household",
-              "matrix": {
-                "rows": "search/blocklists",
-                "columns": [
-                  {
-                    "label": "Kids",
-                    "key": "search.blocklists.child",
-                    "band": "child"
+              "cards": [
+                {
+                  "label": "Blocked sites",
+                  "group": "household.blocked_sites",
+                  "scope": "household",
+                  "matrix": {
+                    "rows": "search/blocklists",
+                    "columns": [
+                      {
+                        "label": "Kids",
+                        "key": "search.blocklists.child",
+                        "band": "child"
+                      },
+                      {
+                        "label": "Teens",
+                        "key": "search.blocklists.teen",
+                        "band": "teen"
+                      },
+                      {
+                        "label": "Adults",
+                        "key": "search.blocklists.adult",
+                        "band": "adult"
+                      }
+                    ],
+                    "locked_note": "Adult sites are always blocked for Kids and Teens, so those boxes stay checked.",
+                    "save_error": "That change was not saved. Check your connection, then tick the box again."
                   },
-                  {
-                    "label": "Teens",
-                    "key": "search.blocklists.teen",
-                    "band": "teen"
-                  },
-                  {
-                    "label": "Adults",
-                    "key": "search.blocklists.adult",
-                    "band": "adult"
-                  }
-                ],
-                "locked_note": "Adult sites are always blocked for Kids and Teens, so those boxes stay checked.",
-                "save_error": "That change was not saved. Check your connection, then tick the box again."
-              },
-              "tab": "sites"
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
             }
-          ],
-          "tabs": [
-            {
-              "id": "privacy",
-              "label": "Children and teens"
-            },
-            {
-              "id": "sites",
-              "label": "Blocked sites"
-            }
-          ],
-          "scope": "household",
-          "min_role": "admin"
+          ]
         },
         {
-          "id": "stack",
-          "label": "Stack",
+          "id": "ai-media",
+          "label": "AI and media",
           "icon": "cpu",
           "kind": "keys",
-          "cards": [
-            {
-              "label": "Search and memory",
-              "tab": "general",
-              "links": [
-                {
-                  "label": "Web search and memory settings",
-                  "href": "/settings/search"
-                }
-              ]
-            },
-            {
-              "label": "AI and models",
-              "groups": [
-                "household.ai_chat",
-                "household.ai_pictures",
-                "household.ai_videos",
-                "household.ai_music",
-                "household.ai_voice",
-                "household.ai_wakeword",
-                "household.ai_vision",
-                "household.ai_coding"
-              ],
-              "scope": "household",
-              "view": "ai.glance",
-              "description": "A quick look at what's running on this computer.",
-              "choices": [
-                {
-                  "id": "chat",
-                  "label": "Chat",
-                  "description": "Talk with Home, and let it look at pictures you send."
-                },
-                {
-                  "id": "chat-standard",
-                  "label": "Standard chat AI",
-                  "description": "The AI that answers in chat."
-                },
-                {
-                  "id": "chat-mlx",
-                  "label": "Faster on Apple chips",
-                  "description": "Runs on the Apple chip for faster answers."
-                },
-                {
-                  "id": "chat-uncensored",
-                  "label": "Uncensored chat AI",
-                  "description": "An optional AI that does not refuse on its own. Home's age and safety rules still apply."
-                },
-                {
-                  "id": "chat-pictures",
-                  "label": "Chat can look at pictures",
-                  "description": "Lets Home see the pictures you send."
-                },
-                {
-                  "id": "pictures",
-                  "label": "Quick pictures",
-                  "description": "Make a picture in a few seconds. Used for most requests."
-                },
-                {
-                  "id": "pictures-ernie",
-                  "label": "ERNIE",
-                  "description": "Fast pictures that follow your words closely."
-                },
-                {
-                  "id": "pictures-klein",
-                  "label": "FLUX.2 Klein",
-                  "description": "Fast pictures, and the one that can also change a picture."
-                },
-                {
-                  "id": "picturesdetailed",
-                  "label": "Detailed pictures",
-                  "description": "Slower pictures with finer detail and more looks to add."
-                },
-                {
-                  "id": "picturesdetailed-zimage",
-                  "label": "Z-Image Turbo",
-                  "description": "Finer detail and more looks to choose from."
-                },
-                {
-                  "id": "picturesdetailed-qwen",
-                  "label": "Qwen-Image (best pictures)",
-                  "description": "The best pictures: clear words and fine detail. Slow, and a very large download."
-                },
-                {
-                  "id": "pictures-edit",
-                  "label": "Changing pictures",
-                  "description": "Needed to change a picture and as the backup."
-                },
-                {
-                  "id": "pictures-tools",
-                  "label": "Picture tools",
-                  "description": "Take out a background, erase something, make a picture bigger."
-                },
-                {
-                  "id": "pictures-look",
-                  "label": "Name things in a picture",
-                  "description": "Names the things in a picture, so you can find them."
-                },
-                {
-                  "id": "videos",
-                  "label": "Videos",
-                  "description": "Make short videos in chat."
-                },
-                {
-                  "id": "videos-ltx25",
-                  "label": "Videos with sound",
-                  "description": "Clips up to 10 seconds with a sound track and spoken words. A very large download."
-                },
-                {
-                  "id": "videos-ltx25max",
-                  "label": "Best videos with sound",
-                  "description": "The sharpest clips with sound. The largest download of all."
-                },
-                {
-                  "id": "music",
-                  "label": "Music",
-                  "description": "Make songs and tunes."
-                },
-                {
-                  "id": "music-boost",
-                  "label": "Clearer songs",
-                  "description": "A larger song model with clearer voices. About a minute per song."
-                },
-                {
-                  "id": "music-max",
-                  "label": "Best songs",
-                  "description": "The best song model. About three minutes per song."
-                },
-                {
-                  "id": "stems",
-                  "label": "Stems",
-                  "description": "Split a song into vocals, drums, bass and other."
-                },
-                {
-                  "id": "stems-standard",
-                  "label": "Split songs into stems",
-                  "description": "Splits a song into its parts. Stays on this computer."
-                },
-                {
-                  "id": "stems-finer",
-                  "label": "Finer stem splitter",
-                  "description": "Cleaner parts, a little slower."
-                },
-                {
-                  "id": "stems-more",
-                  "label": "Guitar and piano parts",
-                  "description": "Also pulls out guitar and piano."
-                },
-                {
-                  "id": "voice",
-                  "label": "Voice & speaking",
-                  "description": "Choose how Home sounds when it talks."
-                },
-                {
-                  "id": "voice-standard",
-                  "label": "Standard voice",
-                  "description": "The voice that always comes with Home."
-                },
-                {
-                  "id": "voice-better",
-                  "label": "Better voice",
-                  "description": "Warmer and more natural, uses more space."
-                },
-                {
-                  "id": "wakeword",
-                  "label": "Wake Word",
-                  "description": "Lets a device wake up when it hears its name."
-                },
-                {
-                  "id": "wakeword-detector",
-                  "label": "Hey Jarvis",
-                  "description": "The wake word detector and the two small files it shares with every wake word."
-                },
-                {
-                  "id": "vision",
-                  "label": "Describing pictures",
-                  "description": "Home uses it to check finished video clips and pictures for safety when the chat AI cannot read pictures. Without it, clips are held back."
-                },
-                {
-                  "id": "vision-reader",
-                  "label": "Picture reader",
-                  "description": "A small AI that describes what is in a picture. Used for safety checks."
-                },
-                {
-                  "id": "coding",
-                  "label": "Coding helper",
-                  "description": "Help with code in the Code app and in chat."
-                },
-                {
-                  "id": "coding-helper",
-                  "label": "Coding helper",
-                  "description": "Helps with code in the Code app and in chat."
-                }
-              ],
-              "copy": {
-                "eyebrow": "Your AI setup",
-                "title": "AI & Models",
-                "subtitle": "A quick look at what's running on this computer.",
-                "download_missing": "Download missing ({count})",
-                "missing_title": "{count} models not on this device",
-                "staged": "{count} changes staged. Nothing changes until applied.",
-                "discard": "Discard",
-                "apply": "Apply changes",
-                "memory": "Memory",
-                "memory_after": "After apply and download: {delta}",
-                "storage": "Storage",
-                "storage_after": "After apply and download: {total} models ({delta})",
-                "free_up": "Free up space · {size}",
-                "glance": "Model choices at a glance",
-                "counter": "{custom} custom · {recommended} recommended · {disabled} disabled",
-                "custom": "Custom",
-                "recommended": "Recommended",
-                "disabled": "Disabled",
-                "on": "On",
-                "off": "Off",
-                "ram_estimate": "about {size} RAM",
-                "fits": "Fits this device",
-                "not_offered": "Not offered on this computer",
-                "dialog_title": "Choose a model",
-                "dialog_note": "Choices are staged. Your current model stays in use until you apply changes.",
-                "use_recommended": "Use recommended",
-                "save_choice": "Save choice",
-                "disable_option": "Disable {name}",
-                "reset_eyebrow": "Reset category",
-                "reset_title": "Use recommended for {name}?",
-                "reset_body": "This stages Home's recommended model. Your current choice stays in use until you apply the change.",
-                "reset_confirm": "Reset to recommended",
-                "cancel": "Cancel",
-                "checked": "Last checked {when}",
-                "view_device": "View device",
-                "wakeword_note": "Keeps or removes the wake word files. Listening stays off until an adult turns it on for a device.",
-                "add_model_title": "Add a model from a link",
-                "add_model_note": "Paste a Hugging Face link to a GGUF file. Nothing downloads until you confirm.",
-                "add_model_read": "Read the link",
-                "add_model_reading": "Reading",
-                "add_model_failed": "That model was not added",
-                "add_model_fits": "A known design: MaiPai can size it.",
-                "add_model_estimate": "An estimate: the engine checks the fit before it loads.",
-                "add_model_confirm": "Download and use",
-                "add_model_started": "Downloading now. It appears in the list above while it downloads.",
-                "not_tested": "Not tested by MaiPai",
-                "added_description": "Not tested by MaiPai. An admin added it from a link; MaiPai checked its file but has not measured it."
-              },
-              "tab": "models"
-            },
-            {
-              "label": "Chat pause",
-              "group": "household.chat_pause",
-              "scope": "household",
-              "tab": "models"
-            },
-            {
-              "label": "Always on",
-              "view": "ai.always_on",
-              "description": "The parts Home needs, so they cannot be turned off.",
-              "tab": "models"
-            },
-            {
-              "label": "Model per job",
-              "group": "household.ai_models",
-              "scope": "household",
-              "tab": "models"
-            },
-            {
-              "label": "Engines",
-              "group": "household.ai_runtime",
-              "scope": "household",
-              "tab": "engines"
-            },
-            {
-              "label": "Styles",
-              "group": "household.media_styles",
-              "scope": "household",
-              "tab": "styles",
-              "view": "home.media_styles",
-              "description": "A style gives pictures and videos a look, like old film or clay. Only admins add styles. A new style is for admins only until you say who else can use it.",
-              "copy": {
-                "browse_button": "Browse styles",
-                "add_file_button": "Add from a file",
-                "empty": "No styles yet. Browse styles to find one, or add one from a file.",
-                "locked_note": "Adult-only styles stay locked until you enter your own passcode.",
-                "unlocked_note": "Unlocked on this page only. It locks again when you leave or after 2 minutes without a touch.",
-                "sources_title": "Where styles come from",
-                "huggingface_note": "On. Search and download styles from Hugging Face. A token is only needed for styles that ask you to accept terms: add it in AI and models, Advanced. Home sends it only for those files.",
-                "civitai_off_note": "On by default. This computer contacts civitai.com only when an admin searches or installs a style.",
-                "civitai_notice_title": "Turn on Civitai?",
-                "civitai_notice_body_1": "When you search or install, this computer contacts civitai.com. It sends what you typed and your key, nothing about your family.",
-                "civitai_notice_body_2": "Civitai has its own rules. Some styles there are for adults only, and some may show real people. You choose what to install.",
-                "civitai_notice_cancel": "Not now",
-                "civitai_notice_confirm": "Turn on",
-                "civitai_key_replace": "Replace",
-                "civitai_key_remove": "Remove",
-                "removed_title": "Recently removed",
-                "removed_line": "Removed {days} days ago. Deleted for good in {left} days.",
-                "restore_button": "Restore",
-                "delete_now_button": "Delete now"
-              }
-            },
-            {
-              "label": "AI settings",
-              "group": "household.ai_advanced",
-              "scope": "household",
-              "tab": "maintain"
-            },
-            {
-              "label": "Coding",
-              "group": "household.coding",
-              "scope": "household",
-              "tab": "maintain"
-            },
-            {
-              "label": "Who can code",
-              "group": "household.coding_people",
-              "scope": "household",
-              "tab": "maintain"
-            },
-            {
-              "label": "Sharing the computer",
-              "group": "household.coding_limits",
-              "scope": "household",
-              "tab": "maintain"
-            }
-          ],
-          "tabs": [
-            {
-              "id": "general",
-              "label": "General",
-              "view": "stack.general"
-            },
-            {
-              "id": "models",
-              "label": "Models",
-              "view": "home.engine_admin"
-            },
-            {
-              "id": "engines",
-              "label": "Engines",
-              "view": "stack.engines",
-              "min_role": "admin"
-            },
-            {
-              "id": "styles",
-              "label": "Styles"
-            },
-            {
-              "id": "monitor",
-              "label": "Monitor",
-              "view": "stack.monitor"
-            },
-            {
-              "id": "maintain",
-              "label": "Maintain",
-              "view": "stack.maintain",
-              "min_role": "admin"
-            }
-          ],
+          "scope": "household",
+          "min_role": "admin",
           "keywords": [
             "stack",
             "teen gate",
@@ -833,106 +431,7 @@
             "civitai",
             "updates",
             "health",
-            "connections"
-          ],
-          "scope": "household",
-          "min_role": "admin"
-        },
-        {
-          "id": "media",
-          "label": "Media",
-          "icon": "camera",
-          "kind": "keys",
-          "cards": [
-            {
-              "label": "Pictures",
-              "group": "household.media_pictures",
-              "scope": "household",
-              "tab": "pictures",
-              "view": "home.media_pictures",
-              "description": "Who can make pictures, and which models make them.",
-              "copy": {
-                "models_label": "Picture models",
-                "models_help": "Choose which models make Standard and Boost pictures.",
-                "models_button": "Choose models"
-              }
-            },
-            {
-              "label": "Children and teens",
-              "group": "household.media_kids",
-              "scope": "household",
-              "tab": "pictures",
-              "view": "home.media_kids",
-              "description": "Children make safe cartoons. Teens make pictures and videos with nothing adult in them. Neither sees styles."
-            },
-            {
-              "label": "Videos",
-              "group": "household.media_videos",
-              "scope": "household",
-              "tab": "videos",
-              "view": "home.media_videos",
-              "description": "Who can make videos, and how.",
-              "copy": {
-                "models_label": "Video models",
-                "models_help": "Choose which models make Standard, Boost and Max videos.",
-                "models_button": "Choose models",
-                "max_note": "Max is for the people you allow. Videos are never made on a spoken turn, a shared screen or for a guest.",
-                "styles_label": "Styles",
-                "styles_help": "Add, share and remove styles.",
-                "styles_button": "Open Styles"
-              }
-            },
-            {
-              "label": "Music",
-              "group": "household.media_music",
-              "scope": "household",
-              "tab": "music",
-              "view": "home.media_music",
-              "description": "Who can make songs, and how long they are.",
-              "copy": {
-                "models_label": "Song models",
-                "models_help": "Choose which models make songs.",
-                "models_button": "Choose models"
-              }
-            },
-            {
-              "label": "Online radio and podcasts",
-              "group": "household.media_online",
-              "scope": "household",
-              "tab": "music"
-            },
-            {
-              "label": "Looking up songs online",
-              "group": "household.media_lookups",
-              "scope": "household",
-              "tab": "music",
-              "collapsed": true
-            },
-            {
-              "label": "Synths",
-              "group": "synths",
-              "scope": "household",
-              "tab": "music"
-            }
-          ],
-          "tabs": [
-            {
-              "id": "pictures",
-              "label": "Pictures",
-              "min_role": "admin"
-            },
-            {
-              "id": "videos",
-              "label": "Videos",
-              "min_role": "admin"
-            },
-            {
-              "id": "music",
-              "label": "Music",
-              "min_role": "admin"
-            }
-          ],
-          "keywords": [
+            "connections",
             "images",
             "pictures",
             "generate",
@@ -945,93 +444,7 @@
             "shows",
             "levels",
             "standard",
-            "boost"
-          ],
-          "scope": "household",
-          "min_role": "admin"
-        },
-        {
-          "id": "home-voice",
-          "label": "Voices",
-          "icon": "volume-2",
-          "kind": "keys",
-          "tabs": [
-            {
-              "id": "voices",
-              "label": "Voices",
-              "min_role": "admin",
-              "view": "home.voice_catalog"
-            },
-            {
-              "id": "commands",
-              "label": "Commands",
-              "min_role": "admin",
-              "view": "home.commands"
-            }
-          ],
-          "scope": "household",
-          "min_role": "admin"
-        },
-        {
-          "id": "search",
-          "label": "Search and web",
-          "icon": "search",
-          "kind": "keys",
-          "cards": [
-            {
-              "label": "Web search",
-              "group": "household.search",
-              "scope": "household",
-              "tab": "search"
-            },
-            {
-              "label": "News shelf",
-              "group": "household.news",
-              "scope": "household",
-              "matrix": {
-                "rows": "news/feed-lists",
-                "rows_label": "News list",
-                "columns": [
-                  {
-                    "label": "Kids",
-                    "key": "news.lists.child",
-                    "band": "child"
-                  },
-                  {
-                    "label": "Teens",
-                    "key": "news.lists.teen",
-                    "band": "teen"
-                  },
-                  {
-                    "label": "Adults",
-                    "key": "news.lists.adult",
-                    "band": "adult"
-                  }
-                ],
-                "unavailable_note": "A dash means the list is not offered to that user type, so it can never appear for them.",
-                "save_error": "That change was not saved. Check your connection, then tick the box again."
-              },
-              "tab": "search"
-            },
-            {
-              "label": "Reference library",
-              "group": "household.reference",
-              "scope": "household",
-              "tab": "books"
-            }
-          ],
-          "tabs": [
-            {
-              "id": "search",
-              "label": "Search"
-            },
-            {
-              "id": "books",
-              "label": "Offline books",
-              "view": "home.reference_library"
-            }
-          ],
-          "keywords": [
+            "boost",
             "searxng",
             "wikipedia",
             "brave",
@@ -1040,79 +453,523 @@
             "kiwix",
             "reference",
             "medical",
-            "health",
             "books",
             "download",
             "library",
             "encyclopedia"
           ],
-          "scope": "household",
-          "min_role": "admin"
+          "pages": [
+            {
+              "id": "models",
+              "label": "AI and models",
+              "view": "home.engine_admin",
+              "cards": [
+                {
+                  "label": "AI and models",
+                  "groups": [
+                    "household.ai_chat",
+                    "household.ai_pictures",
+                    "household.ai_videos",
+                    "household.ai_music",
+                    "household.ai_voice",
+                    "household.ai_wakeword",
+                    "household.ai_vision",
+                    "household.ai_coding"
+                  ],
+                  "scope": "household",
+                  "view": "ai.glance",
+                  "description": "A quick look at what's running on this computer.",
+                  "choices": [
+                    {
+                      "id": "chat",
+                      "label": "Chat",
+                      "description": "Talk with Home, and let it look at pictures you send."
+                    },
+                    {
+                      "id": "chat-standard",
+                      "label": "Standard chat AI",
+                      "description": "The AI that answers in chat."
+                    },
+                    {
+                      "id": "chat-mlx",
+                      "label": "Faster on Apple chips",
+                      "description": "Runs on the Apple chip for faster answers."
+                    },
+                    {
+                      "id": "chat-uncensored",
+                      "label": "Uncensored chat AI",
+                      "description": "An optional AI that does not refuse on its own. Home's age and safety rules still apply."
+                    },
+                    {
+                      "id": "chat-pictures",
+                      "label": "Chat can look at pictures",
+                      "description": "Lets Home see the pictures you send."
+                    },
+                    {
+                      "id": "pictures",
+                      "label": "Quick pictures",
+                      "description": "Make a picture in a few seconds. Used for most requests."
+                    },
+                    {
+                      "id": "pictures-ernie",
+                      "label": "ERNIE",
+                      "description": "Fast pictures that follow your words closely."
+                    },
+                    {
+                      "id": "pictures-klein",
+                      "label": "FLUX.2 Klein",
+                      "description": "Fast pictures, and the one that can also change a picture."
+                    },
+                    {
+                      "id": "picturesdetailed",
+                      "label": "Detailed pictures",
+                      "description": "Slower pictures with finer detail and more looks to add."
+                    },
+                    {
+                      "id": "picturesdetailed-zimage",
+                      "label": "Z-Image Turbo",
+                      "description": "Finer detail and more looks to choose from."
+                    },
+                    {
+                      "id": "picturesdetailed-qwen",
+                      "label": "Qwen-Image (best pictures)",
+                      "description": "The best pictures: clear words and fine detail. Slow, and a very large download."
+                    },
+                    {
+                      "id": "pictures-edit",
+                      "label": "Changing pictures",
+                      "description": "Needed to change a picture and as the backup."
+                    },
+                    {
+                      "id": "pictures-tools",
+                      "label": "Picture tools",
+                      "description": "Take out a background, erase something, make a picture bigger."
+                    },
+                    {
+                      "id": "pictures-look",
+                      "label": "Name things in a picture",
+                      "description": "Names the things in a picture, so you can find them."
+                    },
+                    {
+                      "id": "videos",
+                      "label": "Videos",
+                      "description": "Make short videos in chat."
+                    },
+                    {
+                      "id": "videos-ltx25",
+                      "label": "Videos with sound",
+                      "description": "Clips up to 10 seconds with a sound track and spoken words. A very large download."
+                    },
+                    {
+                      "id": "videos-ltx25max",
+                      "label": "Best videos with sound",
+                      "description": "The sharpest clips with sound. The largest download of all."
+                    },
+                    {
+                      "id": "music",
+                      "label": "Music",
+                      "description": "Make songs and tunes."
+                    },
+                    {
+                      "id": "music-boost",
+                      "label": "Clearer songs",
+                      "description": "A larger song model with clearer voices. About a minute per song."
+                    },
+                    {
+                      "id": "music-max",
+                      "label": "Best songs",
+                      "description": "The best song model. About three minutes per song."
+                    },
+                    {
+                      "id": "stems",
+                      "label": "Stems",
+                      "description": "Split a song into vocals, drums, bass and other."
+                    },
+                    {
+                      "id": "stems-standard",
+                      "label": "Split songs into stems",
+                      "description": "Splits a song into its parts. Stays on this computer."
+                    },
+                    {
+                      "id": "stems-finer",
+                      "label": "Finer stem splitter",
+                      "description": "Cleaner parts, a little slower."
+                    },
+                    {
+                      "id": "stems-more",
+                      "label": "Guitar and piano parts",
+                      "description": "Also pulls out guitar and piano."
+                    },
+                    {
+                      "id": "voice",
+                      "label": "Voice & speaking",
+                      "description": "Choose how Home sounds when it talks."
+                    },
+                    {
+                      "id": "voice-standard",
+                      "label": "Standard voice",
+                      "description": "The voice that always comes with Home."
+                    },
+                    {
+                      "id": "voice-better",
+                      "label": "Better voice",
+                      "description": "Warmer and more natural, uses more space."
+                    },
+                    {
+                      "id": "wakeword",
+                      "label": "Wake Word",
+                      "description": "Lets a device wake up when it hears its name."
+                    },
+                    {
+                      "id": "wakeword-detector",
+                      "label": "Hey Jarvis",
+                      "description": "The wake word detector and the two small files it shares with every wake word."
+                    },
+                    {
+                      "id": "vision",
+                      "label": "Describing pictures",
+                      "description": "Home uses it to check finished video clips and pictures for safety when the chat AI cannot read pictures. Without it, clips are held back."
+                    },
+                    {
+                      "id": "vision-reader",
+                      "label": "Picture reader",
+                      "description": "A small AI that describes what is in a picture. Used for safety checks."
+                    },
+                    {
+                      "id": "coding",
+                      "label": "Coding helper",
+                      "description": "Help with code in the Code app and in chat."
+                    },
+                    {
+                      "id": "coding-helper",
+                      "label": "Coding helper",
+                      "description": "Helps with code in the Code app and in chat."
+                    }
+                  ],
+                  "copy": {
+                    "eyebrow": "Your AI setup",
+                    "title": "AI & Models",
+                    "subtitle": "A quick look at what's running on this computer.",
+                    "download_missing": "Download missing ({count})",
+                    "missing_title": "{count} models not on this device",
+                    "staged": "{count} changes staged. Nothing changes until applied.",
+                    "discard": "Discard",
+                    "apply": "Apply changes",
+                    "memory": "Memory",
+                    "memory_after": "After apply and download: {delta}",
+                    "storage": "Storage",
+                    "storage_after": "After apply and download: {total} models ({delta})",
+                    "free_up": "Free up space · {size}",
+                    "glance": "Model choices at a glance",
+                    "counter": "{custom} custom · {recommended} recommended · {disabled} disabled",
+                    "custom": "Custom",
+                    "recommended": "Recommended",
+                    "disabled": "Disabled",
+                    "on": "On",
+                    "off": "Off",
+                    "ram_estimate": "about {size} RAM",
+                    "fits": "Fits this device",
+                    "not_offered": "Not offered on this computer",
+                    "dialog_title": "Choose a model",
+                    "dialog_note": "Choices are staged. Your current model stays in use until you apply changes.",
+                    "use_recommended": "Use recommended",
+                    "save_choice": "Save choice",
+                    "disable_option": "Disable {name}",
+                    "reset_eyebrow": "Reset category",
+                    "reset_title": "Use recommended for {name}?",
+                    "reset_body": "This stages Home's recommended model. Your current choice stays in use until you apply the change.",
+                    "reset_confirm": "Reset to recommended",
+                    "cancel": "Cancel",
+                    "checked": "Last checked {when}",
+                    "view_device": "View device",
+                    "wakeword_note": "Keeps or removes the wake word files. Listening stays off until an adult turns it on for a device.",
+                    "add_model_title": "Add a model from a link",
+                    "add_model_note": "Paste a Hugging Face link to a GGUF file. Nothing downloads until you confirm.",
+                    "add_model_read": "Read the link",
+                    "add_model_reading": "Reading",
+                    "add_model_failed": "That model was not added",
+                    "add_model_fits": "A known design: MaiPai can size it.",
+                    "add_model_estimate": "An estimate: the engine checks the fit before it loads.",
+                    "add_model_confirm": "Download and use",
+                    "add_model_started": "Downloading now. It appears in the list above while it downloads.",
+                    "not_tested": "Not tested by MaiPai",
+                    "added_description": "Not tested by MaiPai. An admin added it from a link; MaiPai checked its file but has not measured it."
+                  },
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Chat pause",
+                  "group": "household.chat_pause",
+                  "scope": "household",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Always on",
+                  "view": "ai.always_on",
+                  "description": "The parts Home needs, so they cannot be turned off.",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Model per job",
+                  "group": "household.ai_models",
+                  "scope": "household",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Search and memory",
+                  "links": [
+                    {
+                      "label": "Web search and memory settings",
+                      "href": "/settings/search"
+                    }
+                  ],
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "advanced",
+              "label": "Advanced",
+              "cards": [
+                {
+                  "label": "AI settings",
+                  "group": "household.ai_advanced",
+                  "scope": "household",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Engines",
+                  "group": "household.ai_runtime",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "coding",
+              "label": "Coding",
+              "cards": [
+                {
+                  "label": "Coding",
+                  "group": "household.coding",
+                  "scope": "household",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Who can code",
+                  "group": "household.coding_people",
+                  "scope": "household",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Sharing the computer",
+                  "group": "household.coding_limits",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "pictures",
+              "label": "Pictures and styles",
+              "cards": [
+                {
+                  "label": "Pictures",
+                  "group": "household.media_pictures",
+                  "scope": "household",
+                  "view": "home.media_pictures",
+                  "description": "Who can make pictures, and which models make them.",
+                  "copy": {
+                    "models_label": "Picture models",
+                    "models_help": "Choose which models make Standard and Boost pictures.",
+                    "models_button": "Choose models"
+                  },
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Children and teens",
+                  "group": "household.media_kids",
+                  "scope": "household",
+                  "view": "home.media_kids",
+                  "description": "Children make safe cartoons. Teens make pictures and videos with nothing adult in them. Neither sees styles.",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Styles",
+                  "group": "household.media_styles",
+                  "scope": "household",
+                  "view": "home.media_styles",
+                  "description": "A style gives pictures and videos a look, like old film or clay. Only admins add styles. A new style is for admins only until you say who else can use it.",
+                  "copy": {
+                    "browse_button": "Browse styles",
+                    "add_file_button": "Add from a file",
+                    "empty": "No styles yet. Browse styles to find one, or add one from a file.",
+                    "locked_note": "Adult-only styles stay locked until you enter your own passcode.",
+                    "unlocked_note": "Unlocked on this page only. It locks again when you leave or after 2 minutes without a touch.",
+                    "sources_title": "Where styles come from",
+                    "huggingface_note": "On. Search and download styles from Hugging Face. A token is only needed for styles that ask you to accept terms: add it in AI and models, Advanced. Home sends it only for those files.",
+                    "civitai_off_note": "On by default. This computer contacts civitai.com only when an admin searches or installs a style.",
+                    "civitai_notice_title": "Turn on Civitai?",
+                    "civitai_notice_body_1": "When you search or install, this computer contacts civitai.com. It sends what you typed and your key, nothing about your family.",
+                    "civitai_notice_body_2": "Civitai has its own rules. Some styles there are for adults only, and some may show real people. You choose what to install.",
+                    "civitai_notice_cancel": "Not now",
+                    "civitai_notice_confirm": "Turn on",
+                    "civitai_key_replace": "Replace",
+                    "civitai_key_remove": "Remove",
+                    "removed_title": "Recently removed",
+                    "removed_line": "Removed {days} days ago. Deleted for good in {left} days.",
+                    "restore_button": "Restore",
+                    "delete_now_button": "Delete now"
+                  },
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "videos",
+              "label": "Videos",
+              "cards": [
+                {
+                  "label": "Videos",
+                  "group": "household.media_videos",
+                  "scope": "household",
+                  "view": "home.media_videos",
+                  "description": "Who can make videos, and how.",
+                  "copy": {
+                    "models_label": "Video models",
+                    "models_help": "Choose which models make Standard, Boost and Max videos.",
+                    "models_button": "Choose models",
+                    "max_note": "Max is for the people you allow. Videos are never made on a spoken turn, a shared screen or for a guest.",
+                    "styles_label": "Styles",
+                    "styles_help": "Add, share and remove styles.",
+                    "styles_button": "Open Styles"
+                  },
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "music",
+              "label": "Music",
+              "cards": [
+                {
+                  "label": "Music",
+                  "group": "household.media_music",
+                  "scope": "household",
+                  "view": "home.media_music",
+                  "description": "Who can make songs, and how long they are.",
+                  "copy": {
+                    "models_label": "Song models",
+                    "models_help": "Choose which models make songs.",
+                    "models_button": "Choose models"
+                  },
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Online radio and podcasts",
+                  "group": "household.media_online",
+                  "scope": "household",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Looking up songs online",
+                  "group": "household.media_lookups",
+                  "scope": "household",
+                  "collapsed": true,
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Synths",
+                  "group": "synths",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "voices",
+              "label": "Voices",
+              "view": "home.voice_catalog",
+              "min_role": "admin"
+            },
+            {
+              "id": "commands",
+              "label": "Voice commands",
+              "view": "home.commands",
+              "min_role": "admin"
+            },
+            {
+              "id": "search",
+              "label": "Search and web",
+              "cards": [
+                {
+                  "label": "Web search",
+                  "group": "household.search",
+                  "scope": "household",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "News shelf",
+                  "group": "household.news",
+                  "scope": "household",
+                  "matrix": {
+                    "rows": "news/feed-lists",
+                    "rows_label": "News list",
+                    "columns": [
+                      {
+                        "label": "Kids",
+                        "key": "news.lists.child",
+                        "band": "child"
+                      },
+                      {
+                        "label": "Teens",
+                        "key": "news.lists.teen",
+                        "band": "teen"
+                      },
+                      {
+                        "label": "Adults",
+                        "key": "news.lists.adult",
+                        "band": "adult"
+                      }
+                    ],
+                    "unavailable_note": "A dash means the list is not offered to that user type, so it can never appear for them.",
+                    "save_error": "That change was not saved. Check your connection, then tick the box again."
+                  },
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "books",
+              "label": "Offline books",
+              "view": "home.reference_library",
+              "cards": [
+                {
+                  "label": "Reference library",
+                  "group": "household.reference",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            }
+          ]
         },
         {
-          "id": "apps",
-          "label": "Apps and devices",
+          "id": "devices",
+          "label": "Devices",
           "icon": "bot",
           "kind": "keys",
-          "cards": [
-            {
-              "label": "Robots",
-              "group": "home.robots",
-              "scope": "household",
-              "tab": "robot"
-            },
-            {
-              "label": "Robot",
-              "group": "robot.settings",
-              "scope": "household",
-              "needs": [
-                "robot.paired",
-                "robots.enabled"
-              ],
-              "tab": "robot"
-            },
-            {
-              "label": "Home Assistant",
-              "group": "household.integrations",
-              "scope": "household",
-              "tab": "integrations"
-            },
-            {
-              "label": "Telegram",
-              "group": "household.notifications",
-              "scope": "household",
-              "tab": "integrations"
-            },
-            {
-              "label": "Mail and calendar sign-in",
-              "group": "household.account_clients",
-              "scope": "household",
-              "tab": "integrations"
-            }
-          ],
-          "tabs": [
-            {
-              "id": "robot",
-              "label": "Devices",
-              "view": "home.devices_admin"
-            },
-            {
-              "id": "integrations",
-              "label": "Connections"
-            }
-          ],
-          "keywords": [
-            "initiative",
-            "greetings",
-            "live view",
-            "alarm",
-            "home assistant",
-            "telegram",
-            "mail",
-            "calendar",
-            "google",
-            "microsoft"
-          ],
+          "scope": "household",
+          "min_role": "admin",
+          "lead_view": "home.devices_admin",
           "detail": {
             "param": "id",
             "view": "home.devices_admin",
@@ -1131,144 +988,232 @@
               }
             ]
           },
-          "scope": "household",
-          "min_role": "admin"
+          "cards": [
+            {
+              "label": "Robots",
+              "group": "home.robots",
+              "scope": "household"
+            },
+            {
+              "label": "Robot",
+              "group": "robot.settings",
+              "scope": "household",
+              "needs": [
+                "robot.paired",
+                "robots.enabled"
+              ]
+            }
+          ]
         },
         {
-          "id": "backups",
-          "label": "Backups and updates",
+          "id": "connections",
+          "label": "Connections",
+          "icon": "plug",
+          "kind": "keys",
+          "scope": "household",
+          "min_role": "admin",
+          "keywords": [
+            "initiative",
+            "greetings",
+            "live view",
+            "alarm",
+            "home assistant",
+            "telegram",
+            "mail",
+            "calendar",
+            "google",
+            "microsoft"
+          ],
+          "pages": [
+            {
+              "id": "home-assistant",
+              "label": "Home Assistant",
+              "cards": [
+                {
+                  "label": "Home Assistant",
+                  "group": "household.integrations",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "telegram",
+              "label": "Telegram",
+              "cards": [
+                {
+                  "label": "Telegram",
+                  "group": "household.notifications",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "mail-calendar",
+              "label": "Mail and calendar",
+              "cards": [
+                {
+                  "label": "Mail and calendar sign-in",
+                  "group": "household.account_clients",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            }
+          ]
+        },
+        {
+          "id": "system",
+          "label": "System",
           "icon": "hard-drive",
           "kind": "keys",
-          "cards": [
-            {
-              "label": "Limits",
-              "group": "household.storage",
-              "scope": "household",
-              "tab": "storage"
-            },
-            {
-              "label": "Manage",
-              "links": [
-                {
-                  "label": "Backups",
-                  "href": "/backups"
-                },
-                {
-                  "label": "Storage",
-                  "href": "/storage"
-                }
-              ],
-              "tab": "storage"
-            },
-            {
-              "label": "Manage",
-              "links": [
-                {
-                  "label": "Updates",
-                  "href": "/updates"
-                },
-                {
-                  "label": "Repairs",
-                  "href": "/repairs"
-                },
-                {
-                  "label": "Performance",
-                  "href": "/performance"
-                },
-                {
-                  "label": "Status",
-                  "href": "/status"
-                }
-              ],
-              "tab": "maintenance"
-            }
-          ],
-          "tabs": [
-            {
-              "id": "storage",
-              "label": "Storage and backups"
-            },
-            {
-              "id": "maintenance",
-              "label": "Updates and repairs"
-            }
-          ],
           "scope": "household",
-          "min_role": "admin"
-        },
-        {
-          "id": "advanced",
-          "label": "Advanced",
-          "icon": "terminal",
-          "kind": "keys",
-          "cards": [
-            {
-              "label": "Media minutes",
-              "group": "media.budget",
-              "scope": "household",
-              "levels": [
-                "expert"
-              ],
-              "tab": "developer"
-            },
-            {
-              "label": "AI developer settings",
-              "group": "household.ai_developer",
-              "scope": "household",
-              "levels": [
-                "expert"
-              ],
-              "tab": "developer"
-            },
-            {
-              "label": "Network",
-              "group": "household.network",
-              "scope": "household",
-              "levels": [
-                "basic",
-                "advanced"
-              ],
-              "tab": "network"
-            },
-            {
-              "label": "Port",
-              "group": "household.network_port",
-              "scope": "household",
-              "levels": [
-                "expert"
-              ],
-              "tab": "network"
-            },
-            {
-              "label": "Internet check",
-              "group": "household.status",
-              "scope": "household",
-              "tab": "checks"
-            }
-          ],
-          "tabs": [
-            {
-              "id": "network",
-              "label": "Network and access"
-            },
-            {
-              "id": "checks",
-              "label": "Checks"
-            },
-            {
-              "id": "developer",
-              "label": "Developer",
-              "view": "home.routing_stats"
-            }
-          ],
+          "min_role": "admin",
           "keywords": [
             "port",
             "local network",
             "tailnet",
-            "tailscale"
+            "tailscale",
+            "family name",
+            "place",
+            "language",
+            "retention",
+            "history"
           ],
-          "scope": "household",
-          "min_role": "admin"
+          "cards": [
+            {
+              "label": "Household",
+              "group": "household.system",
+              "scope": "household"
+            }
+          ],
+          "pages": [
+            {
+              "id": "updates",
+              "label": "Updates and repairs",
+              "cards": [
+                {
+                  "label": "Manage",
+                  "links": [
+                    {
+                      "label": "Updates",
+                      "href": "/updates"
+                    },
+                    {
+                      "label": "Repairs",
+                      "href": "/repairs"
+                    },
+                    {
+                      "label": "Performance",
+                      "href": "/performance"
+                    },
+                    {
+                      "label": "Status",
+                      "href": "/status"
+                    }
+                  ],
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "storage",
+              "label": "Storage and backups",
+              "cards": [
+                {
+                  "label": "Limits",
+                  "group": "household.storage",
+                  "scope": "household",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Manage",
+                  "links": [
+                    {
+                      "label": "Backups",
+                      "href": "/backups"
+                    },
+                    {
+                      "label": "Storage",
+                      "href": "/storage"
+                    }
+                  ],
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "network",
+              "label": "Network and access",
+              "cards": [
+                {
+                  "label": "Network",
+                  "group": "household.network",
+                  "scope": "household",
+                  "levels": [
+                    "basic",
+                    "advanced"
+                  ],
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Port",
+                  "group": "household.network_port",
+                  "scope": "household",
+                  "levels": [
+                    "expert"
+                  ],
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "checks",
+              "label": "Checks",
+              "cards": [
+                {
+                  "label": "Internet check",
+                  "group": "household.status",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "developer",
+              "label": "Developer",
+              "view": "home.routing_stats",
+              "cards": [
+                {
+                  "label": "Media minutes",
+                  "group": "media.budget",
+                  "scope": "household",
+                  "levels": [
+                    "expert"
+                  ],
+                  "min_role": "admin"
+                },
+                {
+                  "label": "AI developer settings",
+                  "group": "household.ai_developer",
+                  "scope": "household",
+                  "levels": [
+                    "expert"
+                  ],
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            }
+          ]
         }
       ]
     }

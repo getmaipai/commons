@@ -35,7 +35,7 @@ describe("ui.home_layout", () => {
 
   test("appears once in the Appearance group and describes the child lock", () => {
     const entry = SettingsKey.parse(matches[0]);
-    const appearance = areas.areas[0].sections.find((section: { id: string }) => section.id === "appearance");
+    const appearance = areas.areas[0].sections.find((section: { id: string }) => section.id === "look");
     const rows = registry.filter((row) => row.lives_in === "profile.appearance");
     expect(rows.filter((row) => row.key === "ui.home_layout")).toHaveLength(1);
     expect(appearance.cards.some((card: { group: string }) => card.group === "profile.appearance")).toBe(true);

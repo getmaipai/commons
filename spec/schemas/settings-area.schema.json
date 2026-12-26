@@ -608,11 +608,7 @@
                 }
               },
               {
-                "not": {
-                  "required": [
-                    "tabs"
-                  ]
-                }
+                "not": { "anyOf": [{ "required": ["tabs"] }, { "required": ["pages"] }] }
               }
             ]
           },

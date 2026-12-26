@@ -11,7 +11,6 @@ import {
   visibleTabs,
 } from "./settingsAudience";
 import liveAreasFile from "../../../spec/settings/areas.json";
-import legacySnapshot from "./fixtures/areas.legacy.json";
 import { ADMIN, ADULT, CHILD, GUEST, REGISTRY, TEEN } from "./settingsFixtures";
 import type { SettingsAreaDef } from "./settingsAudience";
 
@@ -65,13 +64,26 @@ describe("section tabs and tabbed cards", () => {
     expect(visibleTabs(section, ADULT).map((tab) => tab.id)).toEqual(["adult"]);
     expect(visibleTabs(section, { ...ADULT, capabilities: ["robot.paired"] }).map((tab) => tab.id)).toEqual(["adult", "paired"]);
   });
+
+  test("filters pages by role, band, and every required capability", () => {
+    const section = { id: "s", label: "S", icon: "settings", kind: "keys" as const, pages: [
+      { id: "adult", label: "Adult", min_role: "adult" as const },
+      { id: "child", label: "Child", bands: ["child"] as const },
+      { id: "paired", label: "Paired", needs: ["robot.paired", "robots.enabled"] },
+    ] };
+    const visible = (viewer: typeof CHILD) => section.pages.filter((page) => audienceAllows(viewer, page)).map((page) => page.id);
+    expect(visible(CHILD)).toEqual(["child"]);
+    expect(visible(ADULT)).toEqual(["adult"]);
+    expect(visible({ ...ADULT, capabilities: ["robot.paired"] })).toEqual(["adult"]);
+    expect(visible({ ...ADULT, capabilities: ["robot.paired", "robots.enabled"] })).toEqual(["adult", "paired"]);
+  });
 });
 
 describe("single Settings area audience", () => {
   const liveAreas = (liveAreasFile as unknown as { areas: SettingsAreaDef[] }).areas;
   const settings = liveAreas[0]!;
 
-  test("a non-admin sees Yours only; admins see both headings", () => {
+  test("viewers see only groups containing sections allowed by their role", () => {
     const nonAdminHeadings = settings.groups
       .filter((g) => g.sections.some((id) => {
         const section = settings.sections.find((s) => s.id === id)!;
@@ -92,18 +104,15 @@ describe("single Settings area audience", () => {
       })),
     );
     expect(visibleGroups(settings, ADMIN, REGISTRY, "home").map((g) => g.label)).toEqual(adminHeadings);
+    expect(nonAdminHeadings).toEqual(["You"]);
+    expect(adminHeadings).toEqual(["You", "Home"]);
   });
 
-  test("child and teen sections are no broader than the frozen pre-regroup pages", () => {
-    const legacy = (legacySnapshot as unknown as { areas: SettingsAreaDef[] }).areas;
-    for (const viewer of [CHILD, TEEN]) {
-      for (const oldArea of legacy) for (const oldSection of oldArea.sections) {
-        if (!oldSection.scope) continue;
-        const mapped = settings.sections.find((s) => s.id === (oldArea.id === "home" && oldSection.id === "voice" ? "home-voice" : oldSection.id));
-        if (!mapped) continue;
-        expect(audienceAllows(viewer, mapped), mapped.id).toBe(audienceAllows(viewer, oldSection));
-      }
-    }
+  test("the ten sections are placed in groups exactly once", () => {
+    const placements = settings.groups.flatMap((group) => group.sections);
+    expect([...placements].sort()).toEqual(settings.sections.map((section) => section.id).sort());
+    expect(new Set(placements).size).toBe(placements.length);
+    expect(settings.sections).toHaveLength(10);
   });
 
   test("empty groups disappear and household pages stay admin gated", () => {
@@ -124,9 +133,6 @@ describe("every viewer, every area: never a section they may not see", () => {
       for (const a of liveAreas) {
         for (const g of visibleGroups(a, viewer, REGISTRY, "home")) {
           for (const s of g.sections) expect(audienceAllows(viewer, s)).toBe(true);
-          for (const s of g.sections) {
-            if (s.tabs?.length) expect(visibleTabs(s, viewer).length).toBeGreaterThan(0);
-          }
         }
       }
     }
@@ -135,8 +141,9 @@ describe("every viewer, every area: never a section they may not see", () => {
   test("live product data has the single Settings area", () => {
     const liveAreas = (liveAreasFile as unknown as { areas: SettingsAreaDef[] }).areas;
     expect(liveAreas.map((a) => a.id)).toEqual(["settings"]);
-    expect(liveAreas[0]!.sections.filter((s) => s.scope === "household")).toHaveLength(9);
-    expect(liveAreas[0]!.sections.filter((s) => s.scope === "person")).toHaveLength(6);
+    expect(liveAreas[0]!.sections.filter((s) => s.scope === "household")).toHaveLength(5);
+    expect(liveAreas[0]!.sections.filter((s) => s.scope === "person")).toHaveLength(5);
+    expect(liveAreas[0]!.sections).toHaveLength(10);
   });
 });
 

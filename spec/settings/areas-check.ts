@@ -94,7 +94,7 @@ export function checkPageCount(area: SettingsArea): string[] {
   const errors: string[] = [];
   for (const scope of ["person", "household"] as const) {
     const count = area.sections.filter((s) => s.scope === scope).length;
-    if (count < 6 || count > 9) errors.push(`${area.id}: ${scope} pages must be 6 to 9 (found ${count})`);
+    if (count < 4 || count > 9) errors.push(`${area.id}: ${scope} pages must be 4 to 9 (found ${count})`);
   }
   return errors;
 }
@@ -223,13 +223,13 @@ export function checkAreas(file: AreasFile, registry: RegistryKey[]): string[] {
         }
         if (c.view && !!c.group !== !!c.scope) errors.push(`${where}: card "${c.label}" gives a group and a scope together, or neither`);
         if (!c.group || !c.scope) continue;
-        const deviceException = (c.scope === "device" && s.scope === "person" && s.id === "voice" && (c.tab === "device" || c.tab === "robot")) || (c.scope === "household" && s.scope === "household" && s.id === "apps" && c.group === "robot.settings");
+        const deviceException = (c.scope === "device" && s.scope === "person" && s.id === "assistant" && (page?.id === "this-device" || page?.id === "robot")) || (c.scope === "household" && s.scope === "household" && s.id === "devices" && c.group === "robot.settings");
         if (c.scope !== s.scope && !deviceException) errors.push(`${where}: card "${c.label}" scope ${c.scope} disagrees with section scope ${s.scope}`);
         const levels = c.levels ?? DEFAULT_LEVELS;
         const groupLevels = new Set(registry.filter((k) => k.scope === c.scope && k.lives_in === c.group).map((k) => k.level));
         const has = (lv: Level) => levels.includes(lv);
         const expertOutside = EXPERT_OUTSIDE_DEVELOPER.includes(c.group) && levels.length === 1 && has("expert");
-        const advancedTab = c.tab === "advanced" || c.tab === "developer";
+        const advancedTab = c.tab === "advanced" || c.tab === "developer" || page?.id === "advanced" || page?.id === "developer";
         if (groupLevels.has("expert") && !expertOutside && (!advancedTab || levels.length !== 1 || !has("expert"))) {
           errors.push(`${where}: card "${c.label}" contains expert keys outside an advanced/developer tab or mixes expert levels`);
         }

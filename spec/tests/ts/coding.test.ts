@@ -104,10 +104,8 @@ test("Home coding engine controls have their defaults, ranges and copy", () => {
 
 test("Coding sections follow the home and account audiences", () => {
   const areas = read("settings/areas.json").areas;
-  const home = areas.find((a: any) => a.id === "settings").sections.find((s: any) => s.id === "stack");
-  const account = areas.find((a: any) => a.id === "settings").sections.find((s: any) => s.id === "chat");
-  expect(home.tabs.find((t: any) => t.id === "maintain")).toMatchObject({ min_role: "admin" });
-  expect(account.tabs.find((t: any) => t.id === "coding")).toMatchObject({ min_role: "child", view: "account.coding_keys", needs: ["coding.allowed_for_me"] });
+  const account = areas.find((a: any) => a.id === "settings").sections.find((s: any) => s.id === "account");
+  expect(account.pages.find((p: any) => p.id === "coding")).toMatchObject({ min_role: "child", view: "account.coding_keys", needs: ["coding.allowed_for_me"] });
 });
 
 test("coding mode readiness validates the fixture and keeps its eight items in order", () => {
