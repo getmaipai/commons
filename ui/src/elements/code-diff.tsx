@@ -50,6 +50,7 @@ export function CodeDiff({
   deletions,
   lines,
   cycle = 0,
+  wrap = false,
   compareLabel,
   onLineComment,
   commentLabel = defaultCommentLabel,
@@ -57,7 +58,7 @@ export function CodeDiff({
   ...props
 }: Omit<
   ComponentProps<"div">,
-  "children" | "filename" | "additions" | "deletions" | "lines" | "cycle" | "compareLabel"
+  "children" | "filename" | "additions" | "deletions" | "lines" | "cycle" | "wrap" | "compareLabel"
 > & {
   filename: string;
   additions: number;
@@ -65,6 +66,8 @@ export function CodeDiff({
   lines: readonly DiffLine[];
   /** Restarts the reveal animation when it changes; off by default. */
   cycle?: number;
+  /** Fold long lines onto the next row instead of scrolling sideways (a narrow column). Off by default. */
+  wrap?: boolean;
   /** Names what the diff is compared against, for example "vs main". */
   compareLabel?: ReactNode;
   /** Hover a line to add a comment; receives the filename and line number. */
@@ -97,13 +100,15 @@ export function CodeDiff({
         </span>
       </div>
       <div className={codeScroll}>
-        <div className={codeSurface}>
+        <div className={wrap ? "w-full" : codeSurface}>
           {lines.map((line, i) => (
             <div
               key={`${cycle}-${i}-${line.text}`}
+              data-wrap={wrap ? "" : undefined}
               className={cn(
                 onLineComment && "group/line",
-                "fade-in animate-in fill-mode-both flex px-4 py-0.5 leading-relaxed whitespace-pre duration-300",
+                "fade-in animate-in fill-mode-both flex px-4 py-0.5 leading-relaxed duration-300",
+                wrap ? "break-words whitespace-pre-wrap" : "whitespace-pre",
                 line.kind === "context" && "text-muted-foreground",
                 line.kind === "added" &&
                   "bg-status-ok/10 text-status-ok-ink",
@@ -115,7 +120,7 @@ export function CodeDiff({
               <span className="w-4 shrink-0 select-none">
                 {GUTTER[line.kind]}
               </span>
-              <span>{line.text}</span>
+              <span className={wrap ? "min-w-0" : undefined}>{line.text}</span>
               {onLineComment ? (
                 <LineCommentButton
                   label={commentLabel(line.line ?? i + 1)}

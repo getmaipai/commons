@@ -1,3 +1,11 @@
+## [ui-v0.5.1020] - 2026-12-26
+
+- CodeDiff: optional `wrap` folds long lines onto the next row instead of scrolling sideways, for a narrow column (the Code pane). Off by default; nothing else changes.
+
+## [ui-v0.5.1019] - 2026-12-26
+
+- ChatHeader: `reserveEnd` accepts "compact" (room for the bell only, `pe-20`).
+
 ## [ui-v0.5.1018] - 2026-12-26
 
 - RightPane: optional `width` (a CSS length) sets `--right-pane-width` on the desktop pane; default stays 22rem (352px). The Code pane passes 25rem.
