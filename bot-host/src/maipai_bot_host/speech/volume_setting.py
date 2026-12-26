@@ -16,7 +16,10 @@ def clamp_level(value):
 def store(path, level, key="AGENT_VOLUME"):
     """Write KEY=<level> into the settings file, keeping every other line. False when it cannot be written."""
     try:
-        lines = open(path).read().splitlines() if os.path.exists(path) else []
+        lines = []
+        if os.path.exists(path):
+            with open(path) as handle:
+                lines = handle.read().splitlines()
         out, done = [], False
         for line in lines:
             if line.startswith(key + "="):
