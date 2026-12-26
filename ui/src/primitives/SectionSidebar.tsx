@@ -132,6 +132,9 @@ export interface SectionSidebarProps {
   /** Drawn below the column title and above search. */
   afterTitle?: ReactNode;
   search?: SectionSidebarSearch;
+  /** Compact columns: draws the search as a field row that is always open, with this node (a filter button) at the field's end,
+   *  instead of the header search icon. Unset, nothing changes. */
+  searchActions?: ReactNode;
   /** Placed under the search field (recent searches). */
   afterSearch?: ReactNode;
   /** The classes of the scrolling body; the default is `gap-0 px-2 pb-4`. */
@@ -169,6 +172,7 @@ export function SectionSidebar({
   title,
   afterTitle,
   search,
+  searchActions,
   afterSearch,
   footer,
   footerSlot,
@@ -362,7 +366,8 @@ export function SectionSidebar({
   }
   const menuGap = compact ? "gap-0" : "gap-[var(--settings-column-row-gap)]";
 
-  const hasHeaderRow = headerActions !== undefined || toggle !== null || (compact && !rail && search !== undefined);
+  const searchRow = compact && !rail && search !== undefined && searchActions !== undefined;
+  const hasHeaderRow = headerActions !== undefined || toggle !== null || (compact && !rail && search !== undefined && !searchRow);
   const titleNode = title ? <h2 className="px-2 text-[length:var(--settings-column-title-size)] leading-7 font-semibold">{title}</h2> : null;
 
   const column = (
@@ -386,7 +391,7 @@ export function SectionSidebar({
           <div data-slot="section-sidebar-header" className={cn("flex h-9 items-center gap-1", rail && "justify-center")}>
             {rail ? null : title ? <h2 className="min-w-0 flex-1 truncate px-2 text-[length:var(--settings-column-title-size)] leading-7 font-semibold">{title}</h2> : <span className="flex-1" />}
             {rail ? null : headerActions}
-            {compact && !rail && search ? (
+            {compact && !rail && search && !searchRow ? (
                     <button
                       ref={searchButtonRef}
                       type="button"
@@ -435,7 +440,8 @@ export function SectionSidebar({
             <SearchIcon aria-hidden className="size-4" />
           </button>
         ) : null}
-        {search && !rail && (!compact || searchOpen || search.value !== "") ? (
+        {search && !rail && (!compact || searchOpen || searchRow || search.value !== "") ? (
+          <div data-slot={searchRow ? "section-sidebar-search-row" : undefined} className={searchRow ? "relative" : "contents"}>
           <HitField pad={6} className="relative">
             <SearchIcon aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-settings-helper" />
             <SidebarInput
@@ -443,7 +449,7 @@ export function SectionSidebar({
               type="search"
               data-slot="section-sidebar-search-input"
               ref={searchInputRef}
-              className="pl-9"
+              className={cn("pl-9", searchRow && "pr-10")}
               aria-label={search.label}
               placeholder={search.label}
               value={search.value}
@@ -469,6 +475,8 @@ export function SectionSidebar({
               }}
             />
           </HitField>
+          {searchRow ? <span data-slot="section-sidebar-search-actions" className="absolute top-1/2 right-1.5 flex -translate-y-1/2 items-center">{searchActions}</span> : null}
+          </div>
         ) : null}
         {!rail && search?.recents && search.recents.length > 0 ? (
           <ul aria-label={i18n._({ id: "ui.Recent searches", message: "Recent searches" })} className="flex list-none flex-wrap gap-1 px-2">

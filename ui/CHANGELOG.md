@@ -1,3 +1,8 @@
+## [ui-v0.5.1017] - 2026-12-25
+
+- SectionSidebar: optional `searchActions` (compact density). The search becomes an always-open field row with the node (a filter button) at the field's end, in place of the header search icon. Unset, nothing changes.
+- ThreadListItems: rows that carry `rows` info get roomier Pro typography (title 13px regular via `--pro-text-body`, `min-h-14`, `py-2`, 2px between rows). Plain rows are unchanged.
+
 ## [ui-v0.5.1016] - 2026-12-26
 
 - `ComposerAgentPicker`: the closed control is the composer's quiet model label (`data-slot="model-selector-trigger"`), so the compact composer no longer squeezes it into a round icon that its neighbours overlap; the option rows in the right side are menu rows (`data-slot="composer-menu-item"`), so the compact composer does not resize them.

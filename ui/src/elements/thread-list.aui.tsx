@@ -1232,7 +1232,7 @@ export const ThreadListItem: FC = () => {
       data-density={density}
       className={cn(
         "group hover:bg-muted focus-visible:bg-muted data-active:bg-muted has-focus-visible:bg-muted has-data-[state=open]:bg-muted relative flex items-center rounded-md transition-colors focus-visible:outline-none",
-        pageRow ? "min-h-16" : info ? "min-h-12 rounded-lg" : density === "compact" ? "h-9 min-h-9 rounded-lg" : "h-8",
+        pageRow ? "min-h-16" : info ? "my-px min-h-14 rounded-lg" : density === "compact" ? "h-9 min-h-9 rounded-lg" : "h-8",
       )}
     >
       {isRenaming ? (
@@ -1251,6 +1251,7 @@ export const ThreadListItem: FC = () => {
             "focus-visible:ring-ring/50 flex h-full min-w-0 flex-1 items-center px-2.5 text-start text-sm outline-none group-hover:pe-9 group-has-focus-visible:pe-9 group-has-data-[state=open]:pe-9 group-data-active:pe-9 [@media(hover:none)]:pe-9 focus-visible:ring-1",
             density === "compact" ? "rounded-lg" : "rounded-md",
             pageRow && "gap-3 py-2",
+            info && "py-2",
             density === "compact" ? "before:inset-[min(0px,calc((100%-49px)/2))]" : hitArea(2),
           )}
         >
@@ -1277,7 +1278,7 @@ export const ThreadListItem: FC = () => {
           )}
           {info ? (
             <span className="flex min-w-0 flex-1 flex-col">
-              <span data-slot="aui_thread-list-item-title" className="truncate">
+              <span data-slot="aui_thread-list-item-title" className="truncate text-[length:var(--pro-text-body,0.875rem)] font-normal">
                 <ThreadListItemPrimitive.Title fallback={i18n._({ id: "ui.New Chat", message: "New Chat" })} />
               </span>
               {info.line ? <span data-slot="aui_thread-list-item-line" className="text-muted-foreground flex min-w-0 items-center gap-1 text-xs leading-4">

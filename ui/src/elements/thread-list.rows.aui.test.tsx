@@ -49,6 +49,21 @@ describe("ThreadList rows", () => {
     expect(item.querySelector("[data-slot=aui_thread-list-item-kind] [data-slot=activity-glyph]")).toBeTruthy();
   });
 
+  test("a row with details has the roomy Pro typography; a plain row keeps its size", async () => {
+    const view = render(<Harness rows={{ a: { icon: "code", line: "bramble-notes" } }} />);
+    const item = (await view.findByText("Alpha")).closest("[data-slot=aui_thread-list-item]") as HTMLElement;
+    expect(item.className).toContain("min-h-14");
+    expect(item.className).toContain("my-px");
+    expect(item.querySelector("[data-slot=aui_thread-list-item-trigger]")!.className).toContain("py-2");
+    const title = item.querySelector("[data-slot=aui_thread-list-item-title]") as HTMLElement;
+    expect(title.className).toContain("var(--pro-text-body");
+    expect(title.className).toContain("font-normal");
+    expect(item.querySelector("[data-slot=aui_thread-list-item-line]")!.className).toContain("text-xs");
+    const plain = (await view.findByText("Beta")).closest("[data-slot=aui_thread-list-item]") as HTMLElement;
+    expect(plain.className).not.toContain("min-h-14");
+    expect(plain.className).not.toContain("my-px");
+  });
+
   test("without rows the list is unchanged", async () => {
     const view = render(<Harness />);
     await view.findByText("Alpha");

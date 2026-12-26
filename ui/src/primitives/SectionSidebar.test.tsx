@@ -22,6 +22,25 @@ function column(over: Partial<SectionSidebarProps> = {}) {
   );
 }
 
+describe("SectionSidebar searchActions", () => {
+  const search = { value: "", onChange: () => {}, label: "Search sessions" };
+  test("in a compact column the search is a field row with the actions at its end, not two header icons", () => {
+    const view = column({ density: "compact", search, searchActions: <button type="button" aria-label="Filter">F</button> });
+    const input = view.getByRole("searchbox", { name: "Search sessions" });
+    expect(view.container.querySelector('[data-slot="section-sidebar-search"]')).toBeNull();
+    const row = input.closest('[data-slot="section-sidebar-search-row"]') as HTMLElement;
+    expect(row).toBeTruthy();
+    const actions = row.querySelector('[data-slot="section-sidebar-search-actions"]') as HTMLElement;
+    expect(within(actions).getByRole("button", { name: "Filter" })).toBeTruthy();
+  });
+  test("without searchActions the compact column keeps its header search icon", () => {
+    const view = column({ density: "compact", search });
+    expect(view.container.querySelector('[data-slot="section-sidebar-search"]')).toBeTruthy();
+    expect(view.container.querySelector('[data-slot="section-sidebar-search-row"]')).toBeNull();
+    expect(view.queryByRole("searchbox")).toBeNull();
+  });
+});
+
 describe("SectionSidebar", () => {
   test("wrapLabels wraps rows while the default keeps labels truncated", () => {
     const label = "Backups, storage and updates";
