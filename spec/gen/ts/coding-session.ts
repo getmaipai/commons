@@ -53,6 +53,7 @@ export const CodingSession = z
       "done",
       "failed",
       "archived",
+      "blocked",
     ]),
     /**The person's stored choice. Switching writes it at once and takes effect at the next turn, never in the middle of one. Reduced is applied by the system only and is never stored here.*/
     tier: z
@@ -122,6 +123,37 @@ export const CodingSession = z
             url: z.string().url(),
             number: z.number().int().gte(1),
             draft: z.boolean(),
+            state: z.enum(["open", "merged", "closed"]).optional(),
+            checks: z
+              .object({
+                state: z.enum([
+                  "none",
+                  "pending",
+                  "passing",
+                  "failing",
+                  "unknown",
+                ]),
+                items: z
+                  .array(
+                    z
+                      .object({
+                        name: z.string().min(1).max(200),
+                        state: z.enum([
+                          "pending",
+                          "passing",
+                          "failing",
+                          "skipped",
+                          "unknown",
+                        ]),
+                        link: z.string().url().max(2000).optional(),
+                      })
+                      .strict(),
+                  )
+                  .max(30),
+                checked_at: z.string().datetime({ offset: true }).optional(),
+              })
+              .strict()
+              .optional(),
           })
           .strict(),
         z.null(),

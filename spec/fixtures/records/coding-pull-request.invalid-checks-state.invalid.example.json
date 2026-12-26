@@ -1,0 +1,16 @@
+{
+  "id": "cpr-abc126",
+  "person_id": "person-sage01",
+  "connection_id": "gitc-abc123",
+  "host_kind": "github",
+  "number": 7,
+  "url": "https://github.com/example/repo/pull/7",
+  "draft": false,
+  "state": "open",
+  "head_sha": "0123456789abcdef0123456789abcdef01234567",
+  "checks": { "state": "green", "items": [] },
+  "fix_attempts": 0,
+  "created_at": "2026-12-25T11:00:00Z",
+  "provenance": "hub",
+  "hlc": "1766664000000:3:aaaaaa"
+}

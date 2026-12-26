@@ -389,7 +389,8 @@
                 "paused",
                 "done",
                 "failed",
-                "archived"
+                "archived",
+                "blocked"
               ],
               "description": "The same states as CodingSession.state."
             },

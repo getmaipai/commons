@@ -1,0 +1,26 @@
+{
+  "id": "cpr-abc123",
+  "person_id": "person-sage01",
+  "session_id": "csess-abc123",
+  "worktree_id": "cwt-abc123",
+  "connection_id": "gitc-abc123",
+  "host_kind": "github",
+  "number": 42,
+  "url": "https://github.com/example/repo/pull/42",
+  "draft": true,
+  "state": "open",
+  "head_sha": "0123456789abcdef0123456789abcdef01234567",
+  "checks": {
+    "state": "failing",
+    "items": [
+      { "name": "build", "state": "passing", "link": "https://github.com/example/repo/runs/1" },
+      { "name": "test", "state": "failing", "link": "https://github.com/example/repo/runs/2" },
+      { "name": "lint", "state": "pending" }
+    ],
+    "checked_at": "2026-12-25T12:00:00Z"
+  },
+  "fix_attempts": 1,
+  "created_at": "2026-12-25T11:00:00Z",
+  "provenance": "hub",
+  "hlc": "1766664000000:0:aaaaaa"
+}

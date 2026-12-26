@@ -105,7 +105,8 @@
         "paused",
         "done",
         "failed",
-        "archived"
+        "archived",
+        "blocked"
       ]
     },
     "tier": {
@@ -225,6 +226,72 @@
         },
         "draft": {
           "type": "boolean"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "open",
+            "merged",
+            "closed"
+          ]
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "items"
+          ],
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "none",
+                "pending",
+                "passing",
+                "failing",
+                "unknown"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "maxItems": 30,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "state"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "passing",
+                      "failing",
+                      "skipped",
+                      "unknown"
+                    ]
+                  },
+                  "link": {
+                    "type": "string",
+                    "format": "uri",
+                    "maxLength": 2000
+                  }
+                }
+              }
+            },
+            "checked_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
         }
       }
     },

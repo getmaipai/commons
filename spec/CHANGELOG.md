@@ -1,3 +1,8 @@
+## [spec-v0.1.618] - 2026-12-25
+
+- New `CodingPullRequest` (`cpr-` id, CODE-PR-01): the one record of a coding chat's pull request on the person's own git host: person, optional session and worktree, connection, host kind (`github`, `gitea`), number, link, draft, state (`open`, `merged`, `closed`), head commit, `checks` (summary state `none`, `pending`, `passing`, `failing`, `unknown`, up to 30 rows of name, state and link, and a checked-at stamp), fix attempts, provenance and clock stamp. Never a token.
+- `CodingEvent` gains kinds `pull_request_updated`, `checks_failed` and `checks_passed` (detail: an optional link only). `CodingSession.pull_request` gains optional `state` and `checks`. `CodingSession.state` and the `state` stream event gain `blocked`. Additive. The transcript part kinds are not defined in spec, so no `checks` part is added here.
+
 ## [spec-v0.1.617] - 2026-12-25
 
 - New household setting `coding.max_children_per_session` (number, default 4, minimum 1, advanced, group `household.coding_limits`): how many helper sessions one coding session may start. Additive.

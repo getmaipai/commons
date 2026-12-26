@@ -222,6 +222,7 @@ class Detail7(BaseModel):
         'done',
         'failed',
         'archived',
+        'blocked',
     ] = Field(..., description='The same states as CodingSession.state.')
     reason: constr(max_length=300) | None = None
 

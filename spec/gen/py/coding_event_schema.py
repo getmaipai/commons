@@ -44,6 +44,9 @@ class CodingEvent(BaseModel):
         'state',
         'helper_start',
         'helper_end',
+        'pull_request_updated',
+        'checks_failed',
+        'checks_passed',
     ]
     turn_id: constr(min_length=1, max_length=80) | None = Field(
         None,
@@ -55,7 +58,7 @@ class CodingEvent(BaseModel):
     )
     detail: dict[str, Any] = Field(
         ...,
-        description='The fields for the kind. command: command, exit_code, duration_ms. file_write: path. host_allowed and host_blocked: host. approval: what, answer. push: branch. pull_request: url. secret_found: path, line. checkpoint_restored: checkpoint_id. stopped: reason. folder_import: relative, files, bytes, skipped, scan. folder_import_refused: reason. folder_apply: files, added, deleted. folder_apply_refused: reason.',
+        description='The fields for the kind. command: command, exit_code, duration_ms. file_write: path. host_allowed and host_blocked: host. approval: what, answer. push: branch. pull_request: url. secret_found: path, line. checkpoint_restored: checkpoint_id. stopped: reason. folder_import: relative, files, bytes, skipped, scan. folder_import_refused: reason. folder_apply: files, added, deleted. folder_apply_refused: reason. pull_request_updated, checks_failed and checks_passed: an optional url, and nothing else (no repository, branch or check name).',
     )
     provenance: constr(min_length=1)
     hlc: constr(pattern=r'^[0-9]+:[0-9]+:[a-z0-9]{6,}$') = Field(

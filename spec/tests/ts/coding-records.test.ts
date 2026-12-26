@@ -16,6 +16,7 @@ import { ComputerAccess } from "../../gen/ts/computer-access.js";
 import { CodingUsage } from "../../gen/ts/coding-usage.js";
 import { CodingCredential } from "../../gen/ts/coding-credential.js";
 import { GitConnection } from "../../gen/ts/git-connection.js";
+import { CodingPullRequest } from "../../gen/ts/coding-pull-request.js";
 
 const root = join(import.meta.dir, "../..");
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -23,11 +24,12 @@ const ajv = new Ajv2020({ strict: false });
 addFormats(ajv);
 
 const cases = [
-  ["coding-session", CodingSession, ["coding-session", "coding-session.minimal"], ["coding-session.invalid-tier.invalid"]],
+  ["coding-session", CodingSession, ["coding-session", "coding-session.minimal", "coding-session.pull-request"], ["coding-session.invalid-tier.invalid", "coding-session.invalid-pr-state.invalid"]],
   ["coding-environment", CodingEnvironment, ["coding-environment", "coding-environment.household"], ["coding-environment.invalid-secret.invalid"]],
-  ["coding-event", CodingEvent, ["coding-event", "coding-event.secret-found"], ["coding-event.invalid-kind.invalid"]],
+  ["coding-event", CodingEvent, ["coding-event", "coding-event.secret-found", "coding-event.pull_request_updated", "coding-event.checks_failed", "coding-event.checks_passed"], ["coding-event.invalid-kind.invalid"]],
   ["coding-usage", CodingUsage, ["coding-usage"], ["coding-usage.invalid-negative-tokens.invalid"]],
   ["coding-credential", CodingCredential, ["coding-credential", "coding-credential.cli-login"], ["coding-credential.invalid-secret.invalid"]],
+  ["coding-pull-request", CodingPullRequest, ["coding-pull-request", "coding-pull-request.minimal"], ["coding-pull-request.invalid-state.invalid", "coding-pull-request.invalid-checks-state.invalid"]],
   ["git-connection", GitConnection, ["git-connection"], ["git-connection.invalid-token.invalid"]],
   ["coding-project-note", CodingProjectNote, ["coding-project-note"], ["coding-project-note.invalid-too-long.invalid"]],
   ["price-watch", PriceWatch, ["price-watch"], ["price-watch.invalid-zero-threshold.invalid"]],
@@ -72,4 +74,20 @@ describe("coding records", () => {
 test("a folder import and its refusal are audit kinds (HUB-FOLDER-PICKER-2026-12-16 rule 23)", () => {
   const base = { id: "cevt-abc123", session_id: "csess-abc123", at: "2026-12-16T00:00:00Z", detail: {}, provenance: "hub", hlc: "1:0:aaaaaa" };
   for (const kind of ["folder_import", "folder_import_refused", "folder_apply", "folder_apply_refused"]) expect(CodingEvent.safeParse({ ...base, kind }).success).toBe(true);
+});
+
+test("CODE-PR-01: the pull request record caps checks at 30 rows and holds no secret or host token field", () => {
+  const rec = read("fixtures/records/coding-pull-request.example.json");
+  const row = { name: "c", state: "passing" };
+  expect(CodingPullRequest.safeParse({ ...rec, checks: { ...rec.checks, items: Array(30).fill(row) } }).success).toBe(true);
+  expect(CodingPullRequest.safeParse({ ...rec, checks: { ...rec.checks, items: Array(31).fill(row) } }).success).toBe(false);
+  expect(CodingPullRequest.safeParse({ ...rec, token: "x" }).success).toBe(false);
+  expect(CodingPullRequest.safeParse({ ...rec, id: "csess-abc123" }).success).toBe(false);
+});
+
+test("CODE-PR-01: the session state list and the state event both gain blocked", () => {
+  const session = read("schemas/coding-session.schema.json");
+  expect(session.properties.state.enum).toContain("blocked");
+  const body = JSON.stringify(read("schemas/coding-event-body.schema.json"));
+  expect(body).toContain('"blocked"');
 });

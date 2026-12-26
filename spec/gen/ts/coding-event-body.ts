@@ -174,6 +174,7 @@ export const CodingEventBody = z
                   "done",
                   "failed",
                   "archived",
+                  "blocked",
                 ])
                 .describe("The same states as CodingSession.state."),
               reason: z.string().max(300).optional(),

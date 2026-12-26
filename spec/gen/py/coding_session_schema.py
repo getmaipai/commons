@@ -83,6 +83,24 @@ class Changes(BaseModel):
     deletions: conint(ge=0)
 
 
+class Item(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    name: constr(min_length=1, max_length=200)
+    state: Literal['pending', 'passing', 'failing', 'skipped', 'unknown']
+    link: AnyUrl | None = None
+
+
+class Checks(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    state: Literal['none', 'pending', 'passing', 'failing', 'unknown']
+    items: list[Item] = Field(..., max_length=30)
+    checked_at: AwareDatetime | None = None
+
+
 class PullRequest(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -90,6 +108,8 @@ class PullRequest(BaseModel):
     url: AnyUrl
     number: conint(ge=1)
     draft: bool
+    state: Literal['open', 'merged', 'closed'] | None = None
+    checks: Checks | None = None
 
 
 class Checkpoint(BaseModel):
@@ -141,6 +161,7 @@ class CodingSession(BaseModel):
         'done',
         'failed',
         'archived',
+        'blocked',
     ]
     tier: Literal['standard', 'boost', 'max'] = Field(
         'standard',

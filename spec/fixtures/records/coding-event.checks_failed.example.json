@@ -1,0 +1,9 @@
+{
+  "id": "cevt-cheabc",
+  "session_id": "csess-abc123",
+  "at": "2026-12-25T12:00:00Z",
+  "kind": "checks_failed",
+  "detail": { "url": "https://github.com/example/repo/pull/42" },
+  "provenance": "hub",
+  "hlc": "1766664000000:4:aaaaaa"
+}

@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/coding-pull-request.schema.json",
+  "title": "CodingPullRequest",
+  "description": "CODE-PR-01 (Home docs/design/code-pr-ci-loop-2026-12-25.md section 3.1). The one place a coding chat's pull request on the person's own git host lives: the pull request number and link, its state, the head commit, and the summary of its checks as the host reports them. Person scope, owner only, like the session it belongs to. A session with a worktree stores it against the worktree; an older hosted-repo session stores it against the session. `checks` is the same shape as `CodingSession.pull_request.checks`. No token or secret is ever in this record; the connection holds it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "person_id",
+    "connection_id",
+    "host_kind",
+    "number",
+    "url",
+    "draft",
+    "state",
+    "head_sha",
+    "checks",
+    "fix_attempts",
+    "created_at",
+    "provenance",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^cpr-[a-z0-9]{6,}$"
+    },
+    "person_id": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^csess-[a-z0-9]{6,}$"
+    },
+    "worktree_id": {
+      "type": "string",
+      "pattern": "^cwt-[a-z0-9]{6,}$",
+      "description": "The coding worktree the branch lives in, when the session has one."
+    },
+    "connection_id": {
+      "type": "string",
+      "pattern": "^gitc-[a-z0-9]{6,}$"
+    },
+    "host_kind": {
+      "type": "string",
+      "enum": [
+        "github",
+        "gitea"
+      ]
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "draft": {
+      "type": "boolean"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "open",
+        "merged",
+        "closed"
+      ]
+    },
+    "head_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,64}$"
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "items"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "none",
+            "pending",
+            "passing",
+            "failing",
+            "unknown"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "state"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "passing",
+                  "failing",
+                  "skipped",
+                  "unknown"
+                ]
+              },
+              "link": {
+                "type": "string",
+                "format": "uri",
+                "maxLength": 2000
+              }
+            }
+          }
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "fix_attempts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$",
+      "description": "Hybrid logical clock: wall_ms:counter:node."
+    }
+  }
+}
