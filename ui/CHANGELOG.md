@@ -1,3 +1,8 @@
+## [ui-v0.5.1030] - 2026-12-26
+
+- ComposerAgentPicker: optional `hideTitle` leaves out the detail panel's title row (an empty `detail.title` collapses it too), so a panel with no title leaves no gap.
+- ComposerAgentPicker: the icon column is `--composer-agent-icon-col` wide (default 1.5rem, was 1.25rem), so the icon is no longer flush against the name.
+
 ## [ui-v0.5.1029] - 2026-12-26
 
 - ComposerAgentPicker: optional `truncate`. The closed control stays on one line: the worker name (before the first " · ") is kept whole, the level or model gets the ellipsis. Default unchanged.

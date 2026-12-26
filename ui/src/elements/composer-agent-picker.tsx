@@ -63,6 +63,8 @@ export interface ComposerAgentPickerProps {
   align?: "start" | "end";
   /** Keep the closed control on one line: the worker name (before the first " · ") is always kept whole and the rest (level, model) gets the ellipsis first. Default draws the label as given. */
   truncate?: boolean;
+  /** Leave out the detail panel's title row (a panel whose title repeats the chosen row); an empty `detail.title` collapses it too. */
+  hideTitle?: boolean;
 }
 
 /** Room kept clear above the control for the page header, and below it for the screen edge. */
@@ -97,10 +99,10 @@ function Section({ section }: { section: ComposerPickerSection }) {
   );
 }
 
-function Detail({ detail }: { detail: ComposerPickerDetail }) {
+function Detail({ detail, hideTitle }: { detail: ComposerPickerDetail; hideTitle?: boolean }) {
   return (
     <div data-slot="composer-agent-detail" className="flex min-w-0 flex-col gap-0.5 p-2">
-      <p className="text-[13.5px] font-medium">{detail.title}</p>
+      {hideTitle || !detail.title ? null : <p className="text-[13.5px] font-medium">{detail.title}</p>}
       {detail.note ? <p className="text-muted-foreground text-[11px]">{detail.note}</p> : null}
       {detail.sections?.map((section) => <Section key={section.id} section={section} />)}
       {detail.meters?.length ? (
@@ -136,7 +138,7 @@ function splitLabel(label: string) {
   </>;
 }
 
-export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSelect, onAction, locked = false, lockedHint, open: openProp, onOpenChange, align = "end", truncate = false }: ComposerAgentPickerProps) {
+export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSelect, onAction, locked = false, lockedHint, open: openProp, onOpenChange, align = "end", truncate = false, hideTitle = false }: ComposerAgentPickerProps) {
   const root = useRef<HTMLDivElement>(null);
   const [inner, setInner] = useState(false);
   const [pointed, setPointed] = useState<string | undefined>();
@@ -204,7 +206,7 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
       <ComposerModelTrigger model={truncate ? splitLabel(label) : label} className={truncate ? "min-w-0 max-w-full whitespace-nowrap" : undefined} open={open} data-slot="model-selector-trigger" aria-label={ariaLabel} title={ariaLabel} aria-haspopup="menu" onClick={() => setOpen(!open)} />
       <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight } : undefined} className={cn("@container overflow-y-auto", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : "")}>
         <div className={cn("grid gap-1", detail ? "@xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]" : "")}>
-          <div className="grid grid-cols-[1.25rem_max-content_minmax(0,1fr)_auto] content-start gap-x-2 gap-y-0.5 @xl:border-border @xl:border-e @xl:pe-1" data-slot="composer-agent-workers">
+          <div className="grid grid-cols-[var(--composer-agent-icon-col,1.5rem)_max-content_minmax(0,1fr)_auto] content-start gap-x-2 gap-y-0.5 @xl:border-border @xl:border-e @xl:pe-1" data-slot="composer-agent-workers">
             {groups.map((group) => (
               <div key={group.id} data-group={group.id} className="col-span-4 grid grid-cols-subgrid gap-y-0.5">
                 {group.label ? <div className="col-span-4"><ComposerMenuLabel>{group.label}</ComposerMenuLabel></div> : null}
@@ -212,7 +214,7 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
               </div>
             ))}
           </div>
-          {detail ? <Detail detail={detail} /> : null}
+          {detail ? <Detail detail={detail} hideTitle={hideTitle} /> : null}
         </div>
       </ComposerMenu>
     </div>

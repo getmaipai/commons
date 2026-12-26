@@ -165,3 +165,29 @@ describe("ComposerAgentPicker truncate", () => {
     expect(trigger(view).querySelector("[data-slot=composer-agent-secondary]")).toBeNull();
   });
 });
+
+describe("ComposerAgentPicker title and icon gap", () => {
+  const open = (extra: object = {}) => { const view = mount(extra); fireEvent.click(trigger(view)); return view; };
+  const title = (view: ReturnType<typeof render>) => view.container.querySelector("[data-slot=composer-agent-detail] > p.font-medium");
+  test("the detail panel shows its title by default", () => {
+    expect(title(open())).toBeTruthy();
+  });
+  test("hideTitle leaves no title row and no gap", () => {
+    const view = open({ hideTitle: true });
+    expect(view.container.querySelector("[data-slot=composer-agent-detail]")).toBeTruthy();
+    expect(title(view)).toBeNull();
+  });
+  test("an empty title collapses its row too", () => {
+    const g = groups();
+    const first = g.flatMap((x) => [...x.items]).find((i) => i.selected && i.detail)!;
+    (first as { detail: { title: string } }).detail.title = "";
+    const view = mount({ groups: g });
+    fireEvent.click(trigger(view));
+    expect(title(view)).toBeNull();
+  });
+  test("the icon column has its own spacing token, so the icon never sits flush against the name", () => {
+    const view = open();
+    const grid = view.container.querySelector("[data-slot=composer-agent-workers]") as HTMLElement;
+    expect(grid.className).toContain("var(--composer-agent-icon-col,1.5rem)");
+  });
+});
