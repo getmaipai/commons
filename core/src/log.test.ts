@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, test } from "bun:test";
+import { afterEach, describe, expect, spyOn, test } from "bun:test";
+import * as fs from "node:fs";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -51,10 +52,8 @@ describe("createLogger", () => {
     expect(readFileSync(join(dir, "app.log"), "utf8")).toContain("after day boundary");
   });
 
-  test("prunes rotated files after seven days on an ordinary append", () => {
+  test("prunes rotated files after seven days when the logger first opens the file", () => {
     dir = mkdtempSync(join(tmpdir(), "maipai-core-log-"));
-    const logger = createLogger(dir, "app");
-    logger.appendLine("current");
     const staleRotation = join(dir, "app.log.stale");
     const recentRotation = join(dir, "app.log.recent");
     writeFileSync(staleRotation, "stale");
@@ -64,10 +63,23 @@ describe("createLogger", () => {
     utimesSync(staleRotation, staleDate, staleDate);
     utimesSync(recentRotation, recentDate, recentDate);
 
-    logger.appendLine("next");
+    createLogger(dir, "app").appendLine("current");
 
     expect(existsSync(staleRotation)).toBe(false);
     expect(existsSync(recentRotation)).toBe(true);
+  });
+
+  test("scans the log folder at most once for 100 appends with no rotation", () => {
+    dir = mkdtempSync(join(tmpdir(), "maipai-core-log-"));
+    const logger = createLogger(dir, "app");
+    const spy = spyOn(fs, "readdirSync");
+    try {
+      for (let i = 0; i < 100; i++) logger.appendLine(`line ${i}`);
+      expect(spy.mock.calls.length).toBeLessThanOrEqual(1);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(readFileSync(join(dir, "app.log"), "utf8").split("\n").length).toBe(101);
   });
 
   test("a write failure is swallowed, never thrown", () => {

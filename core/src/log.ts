@@ -44,6 +44,7 @@ export function createLogger(dir: string, name: string, options: LoggerOptions =
   const maxAgeDays = options.maxAgeDays ?? DEFAULT_MAX_AGE_DAYS;
   const secrets = new Set<string>();
   const fileName = `${name}.log`;
+  let prunedAtOpen = false;
 
   function filePath(): string {
     return join(dir, fileName);
@@ -99,7 +100,11 @@ export function createLogger(dir: string, name: string, options: LoggerOptions =
     try {
       ensureDataDir(dir);
       rotateIfNeeded();
-      pruneOldRotations();
+      if (!prunedAtOpen) {
+        // once at first open; later prunes happen only when a rotation starts a new file
+        prunedAtOpen = true;
+        pruneOldRotations();
+      }
       appendFileSync(filePath(), `${redact(line)}\n`, { mode: 0o600 });
     } catch {
       // best-effort - see this method's own doc comment
