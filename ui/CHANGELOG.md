@@ -1,5 +1,7 @@
 ## [ui-v0.5.1020] - 2026-12-26
 
+- EmptyStateGreeting: the entrance starts at 60 percent opacity and holds no start state (no fill mode), so the heading stays readable when the animation does not run (background tab). Reduced motion still turns it off.
+
 - CodeDiff: optional `wrap` folds long lines onto the next row instead of scrolling sideways, for a narrow column (the Code pane). Off by default; nothing else changes.
 
 ## [ui-v0.5.1019] - 2026-12-26

@@ -29,7 +29,7 @@ export function EmptyStateGreeting({
       data-slot="empty-state-greeting"
       data-size={size}
       className={cn(
-        "fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-center font-medium tracking-tight duration-500 motion-reduce:animate-none",
+        "fade-in-60 slide-in-from-bottom-1 animate-in text-center font-medium tracking-tight duration-500 motion-reduce:animate-none",
         size === "lg" ? "text-3xl" : "text-2xl",
         className,
       )}

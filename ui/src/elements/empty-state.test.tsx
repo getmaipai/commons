@@ -28,3 +28,17 @@ describe("EmptyStateSuggestion", () => {
     expect(chip.className).toContain("relative");
   });
 });
+
+describe("EmptyStateGreeting readability (G1)", () => {
+  test("the heading is readable when its entrance animation has not run", () => {
+    const { container } = render(<EmptyStateGreeting>Good evening</EmptyStateGreeting>);
+    const cls = (container.querySelector("[data-slot=empty-state-greeting]") as HTMLElement).className;
+    // No fill mode holds the start state, and the start state is a readable 60 percent, never 0.
+    expect(cls).not.toContain("fill-mode-both");
+    expect(cls).not.toContain("fill-mode-backwards");
+    expect(cls).toContain("fade-in-60");
+    expect(cls.split(/\s+/)).not.toContain("fade-in");
+    // Reduced motion turns the entrance off entirely.
+    expect(cls).toContain("motion-reduce:animate-none");
+  });
+});
