@@ -1,3 +1,10 @@
+## [ui-v0.5.1033] - 2026-12-26
+
+- FileTree: the changed-files heading is a proper plural ("1 file changed") and takes an optional `summary(files)` for a translated heading; the default wording goes through i18n (reusing the existing file changed / files changed messages), which also fixes the i18n baseline test that the plural change broke.
+- ComposerMenu: never wider than the screen (max-w calc(100vw-2rem)) and never taller than the room the host gives it (`--composer-menu-room`, default 32rem), scrolling inside.
+- SettingsShell: the docked shell sits at the rail's fixed 52px. Large touch targets keep the page header on one row tall enough for the buttons, so a phone title is no longer clipped.
+- Chart: optional `width="fill"` takes the whole container (an agent card) and `labelFace="ui"` sets the label in the interface font. Defaults unchanged.
+
 ## [ui-v0.5.1032] - 2026-12-26
 
 - ComposerAgentPicker: every description cell is one line (nowrap, ellipsis when cut). New `menuWidth="wide"` sizes a menu with no detail panel to its rows (icon, name, description, meta), up to the composer width; the default stays w-72 and the phone sheet is unchanged. New `anchor="composer"` lets the menu hang from the nearest positioned ancestor (the composer root) so its end edge matches the composer box.
