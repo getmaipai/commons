@@ -134,7 +134,14 @@ export async function detectHardware(options: DetectHardwareOptions = {}): Promi
   const totalRamGb = Math.round(os.totalmem() / 1_073_741_824);
   const isAppleSilicon = detectIsAppleSilicon();
   const cudaDevices = isAppleSilicon ? [] : await detectCudaDevices();
-  const disk = options.diskPath ? diskSpace(options.diskPath) : null;
+  let disk: ReturnType<typeof diskSpace> | null = null;
+  if (options.diskPath) {
+    try {
+      disk = diskSpace(options.diskPath);
+    } catch {
+      // A missing folder (an unplugged drive) must not sink the whole report.
+    }
+  }
   const info: HardwareInfo = {
     computerName: os.hostname().replace(/\.local$/i, ""),
     platform: process.platform,

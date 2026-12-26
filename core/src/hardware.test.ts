@@ -48,6 +48,12 @@ describe("detectHardware", () => {
     expect(info.totalDiskBytes).toBeGreaterThan(0);
   });
 
+  test("a missing diskPath leaves the disk fields undefined instead of throwing", async () => {
+    const info = await detectHardware({ diskPath: "/nonexistent-maipai-path" });
+    expect(info.totalDiskBytes).toBeUndefined();
+    expect(info.freeDiskBytes).toBeUndefined();
+  });
+
   test("a call without diskPath, then one with diskPath within the TTL, never returns the first call's cached (missing) disk fields", async () => {
     const first = await detectHardware();
     expect(first.freeDiskBytes).toBeUndefined();
