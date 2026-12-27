@@ -130,6 +130,8 @@ logging_setup.py
 measure/budget.py
 measure/stats.py
 mind.py
+mind_stream.py
+mind_tap.py
 model_assets.py
 motion_governor.py
 motion_plan.py

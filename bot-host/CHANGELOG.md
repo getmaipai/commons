@@ -1,3 +1,7 @@
+## [0.117.0] - 2026-12-27
+
+- `mind_tap` (the bot-side events of the Mind page, written to RAM only while watched) and `mind_stream` (`python -m maipai_bot_host.mind_stream`, run over ssh) are shared.
+
 ## [0.116.2] - 2026-12-27
 
 - The settings page's own sidebar shows Mind too.
