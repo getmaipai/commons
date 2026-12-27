@@ -9,7 +9,7 @@ import {
 } from "react";
 import { cn } from "cn";
 import { OptionList, type OptionListOption } from "./option-list";
-import { ghostButton, mono, paper } from "./surfaces";
+import { ghostButton, mono, paper, attentionPaper } from "./surfaces";
 import { i18n } from "@/kit/i18n"
 
 export interface QuestionFlowStep {
@@ -50,6 +50,8 @@ export interface QuestionFlowProps extends Omit<
   /** "steps" (default) lists the options under the question; "inline" is the compact ask pinned above a composer: the asker with a
    *  dot, a short title and the options side by side as numbered tiles (one short single-choice question). */
   layout?: "steps" | "inline" | undefined;
+  /** "attention" marks a question the person has to answer: the same stronger surface as the approval card. */
+  tone?: "default" | "attention" | undefined;
 }
 
 export function QuestionFlow({
@@ -68,6 +70,7 @@ export function QuestionFlow({
   width = "card",
   layout = "steps",
   className,
+  tone = "default",
   ...props
 }: QuestionFlowProps) {
   const inline = layout === "inline";
@@ -100,7 +103,7 @@ export function QuestionFlow({
   }, [currentStep?.id]);
 
   const root = cn(
-    paper,
+    tone === "attention" ? attentionPaper : paper,
     "flex w-full flex-col rounded-2xl p-2",
     width === "fill" ? "max-w-none" : "max-w-sm",
     className,

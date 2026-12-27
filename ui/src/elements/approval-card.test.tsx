@@ -262,3 +262,9 @@ describe("ApprovalCard editable fields", () => {
     expect(view.getByRole("textbox", { name: "Name" }).hasAttribute("disabled")).toBe(true);
   });
 });
+
+test("tone=attention marks the card with a dot and an accent Allow button", () => {
+  const view = render(<ApprovalCard state="request" tone="attention" title="The agent wants to run a command" subtitle="In its workspace" onDecide={() => {}} />);
+  expect(view.container.querySelector('[data-slot="approval-dot"]')).toBeTruthy();
+  expect(view.getByText("Allow once").closest("button")!.className).toContain("bg-primary");
+});

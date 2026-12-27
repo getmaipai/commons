@@ -4,7 +4,7 @@ import { i18n } from "@/kit/i18n"
 import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { CheckIcon, Loader2Icon, TerminalIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
-import { field, inkButton, paper } from "./surfaces";
+import { attentionPaper, field, inkButton, paper } from "./surfaces";
 
 export type ApprovalState = "request" | "running" | "done" | "denied";
 
@@ -61,6 +61,7 @@ export function ApprovalCard({
   onDeny,
   onDecide,
   width = "card",
+  tone = "default",
   className,
   ...props
 }: Omit<
@@ -83,6 +84,7 @@ export function ApprovalCard({
   | "onDeny"
   | "onDecide"
   | "width"
+  | "tone"
 > & {
   state: ApprovalState;
   command?: string | undefined;
@@ -105,6 +107,8 @@ export function ApprovalCard({
   onDecide?: ((decision: ApprovalDecision, scope: ApprovalScope) => void) | undefined;
   /** "card" keeps the small card; "fill" spans its column, for a request pinned above a composer. */
   width?: "card" | "fill" | undefined;
+  /** "attention" marks a request the person has to answer: stronger tinted surface, an attention dot on the title and Allow in the accent color. */
+  tone?: "default" | "attention" | undefined;
 }) {
   const hasActions = Boolean(onDeny || onAlwaysAllow || onAllowOnce || onDecide);
   const showSession = scopes?.includes("session") ?? false;
@@ -146,12 +150,13 @@ export function ApprovalCard({
     <div
       data-slot="approval-card"
       className={cn(
-        paper,
+        tone === "attention" ? attentionPaper : paper,
         "flex w-full flex-col gap-3.5 rounded-[20px] p-4",
         width === "fill" ? "max-w-none" : "max-w-sm",
         className,
       )}
       data-width={width}
+      data-tone={tone}
 
       {...props}
     >
@@ -160,7 +165,7 @@ export function ApprovalCard({
           {icon ?? <TerminalIcon className="size-4" />}
         </span>
         <div className="flex flex-col">
-          <p className="text-[13.5px] font-medium">{title}</p>
+          <p className="flex items-center gap-1.5 text-[13.5px] font-medium">{tone === "attention" ? <span aria-hidden data-slot="approval-dot" className="size-2 shrink-0 rounded-full bg-[var(--status-attention-ink)]" /> : null}{title}</p>
           <p className="text-muted-foreground text-xs">{subtitle}</p>
         </div>
       </div>
@@ -221,7 +226,7 @@ export function ApprovalCard({
                   type="button"
                   onClick={() => onDecide("allow", "once")}
                   className={cn(
-                    inkButton,
+                    tone === "attention" ? "bg-primary text-primary-foreground hover:opacity-90" : inkButton,
                     "flex h-8 items-center rounded-full px-3.5 text-xs font-medium",
                   )}
                 >
@@ -261,7 +266,7 @@ export function ApprovalCard({
                   type="button"
                   onClick={onAllowOnce}
                   className={cn(
-                    inkButton,
+                    tone === "attention" ? "bg-primary text-primary-foreground hover:opacity-90" : inkButton,
                     "flex h-8 items-center rounded-full px-3.5 text-xs font-medium",
                   )}
                 >
