@@ -168,3 +168,14 @@ def test_left_top_slot_absent_without_seam_or_when_empty():
     assert "data-left-top" not in dashboard_shell.apply(PAGE, "health")
     seams.left_top_html = lambda: ""
     assert "data-left-top" not in dashboard_shell.apply(PAGE, "health")
+
+
+def test_mind_nav_is_capability_gated_and_read_at_call_time(monkeypatch):
+    from maipai_bot_host import capabilities
+
+    monkeypatch.setattr(capabilities, "supports", lambda name: name == "mind_view")
+    out = dashboard_shell.apply(PAGE, "mind")
+    assert 'href="/mind" data-nav="mind" aria-current="page"' in out
+    assert out.index('data-nav="system"') < out.index('data-nav="mind"')
+    monkeypatch.setattr(capabilities, "supports", lambda _name: False)
+    assert all(item[0] != "mind" for item in dashboard_shell.tabs())

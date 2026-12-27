@@ -96,3 +96,43 @@ def test_mind_routes_return_403_for_nonlocal_and_404_without_capability(monkeypa
     assert not handler._local_admin()
     monkeypatch.setattr(capabilities, "supports", lambda name: False)
     assert not capabilities.supports("mind_view")
+
+
+def test_mind_routes_allow_settings_token_and_set_cookie(monkeypatch, tmp_path):
+    from maipai_bot_host import local_guard
+
+    monkeypatch.setattr(capabilities, "supports", lambda name: name == "mind_view")
+    monkeypatch.setattr(identity, "declared_capabilities", lambda: frozenset({"mind_view"}))
+    source = Source()
+    workers = []
+    renderers.register_renderer("arm", lambda *a, **k: None)
+    seams.set_expression_hooks("arm", ExpressionHooks(motion=_kit(workers)))
+    server = DashboardServer(object(), _profile("arm"), port=0, settings=SimpleNamespace(language="en"))
+    server.auth = local_guard.SettingsAuth(tmp_path / "settings-token")
+    from maipai_bot_host.dashboard.server import _Handler
+    monkeypatch.setattr(_Handler, "_local_admin", lambda _self: False)
+    seams.set_dashboard_hooks(DashboardHooks(mind_source=lambda _server: source))
+    server.hooks = seams.dashboard_hooks
+    server.start()
+    try:
+        for path in ("/mind?token=" + server.auth.token, "/mind/events?token=" + server.auth.token, "/mind/frame?token=" + server.auth.token):
+            conn = http.client.HTTPConnection("127.0.0.1", server.port, timeout=2)
+            conn.request("GET", path, headers={"Host": f"127.0.0.1:{server.port}"})
+            response = conn.getresponse()
+            assert response.status in {200, 404}
+            assert f"{local_guard.COOKIE}={server.auth.token}" in response.getheader("Set-Cookie", "")
+            response.close()
+            conn.close()
+    finally:
+        server.stop()
+        seams.set_dashboard_hooks(None)
+
+
+def test_mind_page_has_mode_body_picture_and_visibility_logic():
+    from maipai_bot_host.mind import page
+
+    html = page()
+    assert 'id="modeNow"' in html and 'id="bodyNow"' in html
+    assert "Mode not reported" in html
+    assert "setTransform" in html
+    assert "document.hidden" in html

@@ -9,19 +9,20 @@ from __future__ import annotations
 
 import html
 
-from maipai_bot_host import seams, shell_style
+from maipai_bot_host import capabilities, seams, shell_style
 
 # The tabs are the sidebar items of the settings page (``shell_style.nav()``: six by default, or the bot's own); a wrapped page names the
 # item it belongs to (Brain sits in AI; Status, On my robot, About and the legal page sit in System).
 ACTIVE = {"health": "system", "installed": "system", "brain": "ai", "settings": "home", "about": "system", "legal": "system"}
-if "mind_view" in __import__("maipai_bot_host.capabilities", fromlist=["declared"]).declared():
-    ACTIVE["mind"] = "mind"
 CSS = shell_style.CSS + shell_style.WRAPPED_CSS
 
 
 def tabs() -> tuple[tuple[str, str, str], ...]:
     """(id, label, path) of each nav item, read now."""
-    return tuple((ident, label, path) for ident, label, path, _icon in shell_style.nav())
+    items = tuple((ident, label, path) for ident, label, path, _icon in shell_style.nav())
+    if capabilities.supports("mind_view") and not any(ident == "mind" for ident, _, _ in items):
+        items += (("mind", "Mind", "/mind"),)
+    return items
 
 
 def nav_labels() -> dict[str, str]:
@@ -51,7 +52,7 @@ def wrapped_active() -> dict[str, str]:
 def resolve_active(key: str) -> str:
     """The nav id a page key lights up. The mapped id wins when this bot's nav has it (the bot's table first, then ``ACTIVE``); else the
     first item whose id equals the key; else "home". Never raises (a nav without "home" still returns "home", which then marks no item)."""
-    ids = [item[0] for item in shell_style.nav()]
+    ids = [item[0] for item in tabs()]
     if key in ids:  # a page that is a nav item lights itself, whatever the tables say
         return key
     mapped = wrapped_active().get(key) or ACTIVE.get(key, key)
@@ -62,7 +63,7 @@ def resolve_active(key: str) -> str:
 
 def parent_of(key: str) -> str | None:
     """The nav id a page with no item of its own sits under (the bot's table, then ``ACTIVE``), or None when the page is an item."""
-    ids = [item[0] for item in shell_style.nav()]
+    ids = [item[0] for item in tabs()]
     if key in ids:
         return None
     parent = wrapped_active().get(key) or ACTIVE.get(key)
@@ -74,7 +75,7 @@ def crumb_html(key: str) -> str:
     parent = parent_of(key)
     if parent is None:
         return ""
-    for ident, label, path, _icon in shell_style.nav():
+    for ident, label, path in tabs():
         if ident == parent:
             return f'<a class="crumb" href="{path}">\u2039 {html.escape(label)}</a>'
     return ""

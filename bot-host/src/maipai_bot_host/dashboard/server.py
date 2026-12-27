@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
-from maipai_bot_host import capabilities, dashboard_shell, health_record, identity, mind, power_panel, seams, wake_methods
+from maipai_bot_host import capabilities, dashboard_shell, health_record, identity, local_guard, mind, power_panel, seams, wake_methods
 from maipai_bot_host.cue import Cue, Phase
 from maipai_bot_host.dashboard.hooks import DashboardHooks
 from maipai_bot_host.dashboard.telemetry import TelemetryPump
@@ -75,10 +75,22 @@ class _Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _mind_send(self, status: int, body: bytes, content_type: str) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        if getattr(self, "_mind_set_cookie", False):
+            self.send_header("Set-Cookie", f"{local_guard.COOKIE}={self.server.auth.token}; Path=/; HttpOnly; SameSite=Strict")
+        self.end_headers()
+        self.wfile.write(body)
+
     def _json(self, status: int, payload: object) -> None:
         self._send(status, json.dumps(payload).encode(), "application/json")
 
     def _error(self, status: int, message: str) -> None:
+        if getattr(self, "_mind_set_cookie", False):
+            return self._mind_send(status, json.dumps({"error": message}).encode(), "application/json")
         self._json(status, {"error": message})
 
     def _same_origin(self) -> bool:
@@ -109,19 +121,22 @@ class _Handler(BaseHTTPRequestHandler):
         if path in {"/mind", "/mind/events", "/mind/frame"}:
             if not capabilities.supports("mind_view") or hooks.mind_source is None:
                 return self._error(HTTPStatus.NOT_FOUND, "not found")
-            if not self._local_admin():
-                return self._error(HTTPStatus.FORBIDDEN, "Open this page on the host computer.")
-            if not self._same_origin():
-                return self._error(HTTPStatus.FORBIDDEN, "Open this page from this dashboard.")
+            local = self._local_admin()
+            auth = self.server.auth
+            by_token = auth is not None and auth.valid(self.headers, urlsplit(self.path).query, self.client_address[0])
+            if not local and not by_token:
+                command = local_guard.token_command()
+                return self._error(HTTPStatus.FORBIDDEN, f"Open this page with the token from `{command}` on the host computer.")
+            self._mind_set_cookie = bool(by_token and not local and "token=" in urlsplit(self.path).query)
             hub = self.server.mind_hub()
             if path == "/mind":
                 page = dashboard_shell.apply(mind.page(), "mind")
-                return self._send(HTTPStatus.OK, page.encode(), "text/html; charset=utf-8")
+                return self._mind_send(HTTPStatus.OK, page.encode(), "text/html; charset=utf-8")
             if path == "/mind/frame":
                 frame = hub.frame()
                 if frame is None:
                     return self._error(HTTPStatus.NOT_FOUND, "No picture is available yet.")
-                return self._send(HTTPStatus.OK, frame, "image/jpeg")
+                return self._mind_send(HTTPStatus.OK, frame, "image/jpeg")
             return self._mind_stream(hub)
         if hooks.get_route is not None and hooks.get_route(self, path):
             return
@@ -187,11 +202,13 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Cache-Control", "no-store")
         self.send_header("Connection", "close")
+        if getattr(self, "_mind_set_cookie", False):
+            self.send_header("Set-Cookie", f"{local_guard.COOKIE}={self.server.auth.token}; Path=/; HttpOnly; SameSite=Strict")
         self.end_headers()
         self.close_connection = True
         try:
             initial = hub.snapshot()
-            data = {"senses": initial["senses"], "events": initial["events"]}
+            data = {"senses": initial["senses"], "events": initial["events"], "summary_changed": initial["summary_changed"]}
             self.wfile.write(f"data: {json.dumps(data)}\n\n".encode())
             self.wfile.flush()
             event_seq, frame_seq = initial["seq"], initial["frame_seq"]
@@ -199,7 +216,8 @@ class _Handler(BaseHTTPRequestHandler):
                 events, frame = hub.wait(event_seq, frame_seq, 5.0)
                 if events:
                     for event in events:
-                        self.wfile.write(f"data: {json.dumps({'event': event})}\n\n".encode())
+                        data = {"event": event, "summary_changed": hub.snapshot()["summary_changed"]}
+                        self.wfile.write(f"data: {json.dumps(data)}\n\n".encode())
                         event_seq = event["seq"]
                 if frame is not None:
                     self.wfile.write(f"data: {json.dumps({'frame': frame})}\n\n".encode())
@@ -356,6 +374,9 @@ class DashboardServer:
         self.client = client
         self.profile = profile
         self.hooks = _hooks()
+        from maipai_bot_host.service_cmd import _data_dir
+
+        self.auth = local_guard.SettingsAuth(_data_dir() / "settings-token")
         self._mind_hub: mind.MindHub | None = None
         self._mind_lock = threading.Lock()
         # the bot's own server parts (a pairing store, for example); its route hooks read them as ``handler.server.extras[...]``

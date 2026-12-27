@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import html
 
-from maipai_bot_host import identity, seams
+from maipai_bot_host import capabilities, identity, seams
 
 # The label of the second item. The one place to change it: the nav, the page title and the search path read this constant, and it is also the i18n key of
 # ``i18n_dash.py`` (one entry per language).
@@ -60,8 +60,11 @@ def nav() -> tuple[tuple[str, str, str, str], ...]:
     try:
         custom = identity.current().nav
     except RuntimeError:
-        return NAV
-    return tuple(_address(tuple(item)) for item in custom) if custom else NAV  # type: ignore[arg-type]
+        custom = None
+    items = tuple(_address(tuple(item)) for item in custom) if custom else NAV  # type: ignore[arg-type]
+    if capabilities.supports("mind_view") and not any(item[0] == "mind" for item in items):
+        items += (("mind", "Mind", "/mind", "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v5m0 3h.01"),)
+    return items
 
 
 SPONSOR_LINE = 'Support this project: <a href="https://github.com/sponsors/JesseWebDotCom">GitHub Sponsors</a>.'
