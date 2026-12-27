@@ -12,6 +12,8 @@ export interface StatusFooterProps {
   contextPercent?: number;
   repo?: string;
   branch?: string;
+  /** Drawn first in the row: a control such as the worker, model and effort picker. */
+  leading?: ReactNode;
   className?: string;
 }
 
@@ -19,11 +21,12 @@ function Fact({ id, children }: { id: string; children: ReactNode }) {
   return <span data-fact={id} className="inline-flex items-center gap-1.5 whitespace-nowrap">{children}</span>;
 }
 
-export function StatusFooter({ permissionMode, filesChanged, model, contextPercent, repo, branch, className }: StatusFooterProps) {
+export function StatusFooter({ permissionMode, filesChanged, model, contextPercent, repo, branch, leading, className }: StatusFooterProps) {
   const pct = contextPercent === undefined ? undefined : Math.round(Math.max(0, Math.min(100, contextPercent)));
   const level = pct !== undefined && pct >= 85 ? "high" : pct !== undefined && pct >= 65 ? "mid" : "ok";
   return (
     <div data-slot="status-footer" className={cn("flex min-h-6 flex-wrap items-center gap-x-4 gap-y-1 border-t border-[color:var(--pro-hairline,var(--border))] px-3 py-1 text-[11px] text-muted-foreground", className)}>
+      {leading ? <div data-slot="status-footer-leading" className="flex min-w-0 items-center">{leading}</div> : null}
       {permissionMode ? <Fact id="permission">{permissionMode}</Fact> : null}
       {filesChanged !== undefined ? <Fact id="files"><span className="font-mono tabular-nums">{filesChanged}</span>{filesChanged === 1 ? i18n._({ id: "ui.file changed", message: "file changed" }) : i18n._({ id: "ui.files changed", message: "files changed" })}</Fact> : null}
       {model ? <Fact id="model"><span className="font-mono">{model}</span></Fact> : null}

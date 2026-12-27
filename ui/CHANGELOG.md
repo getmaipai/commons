@@ -1,3 +1,8 @@
+## [ui-v0.5.1038] - 2026-12-27
+
+- Thread: `composerSuggestion` shows the thread's suggestion greyed in the composer (Right Arrow or a tap accepts, typing dismisses); `dictationNote`; Cancel and Send buttons while dictating; a two-row compact composer caps its corner radius.
+- StatusFooter: `leading` slot. ReadAloud sentences: `wordProgress` highlights the word being said.
+
 ## [ui-v0.5.1037] - 2026-12-27
 
 - Stack pages: American spelling for "license" in on-screen text.

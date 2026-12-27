@@ -52,6 +52,8 @@ type ReadAloudSentences = ReadAloudBase & {
   sentences: readonly string[];
   /** The sentence being read now. It carries the highlight. */
   index: number;
+  /** 0 to 1 through the current sentence's audio; set, it also highlights the word being said (spread by letters, so it is an estimate). */
+  wordProgress?: number;
   phase: ReadAloudPhase;
   placement?: ReadAloudPlacement;
   onPrevious?: () => void;
@@ -148,7 +150,22 @@ const ReadAloudWordPanel: FC<ReadAloudWords> = ({ words, spokenIndex, playing, r
   );
 };
 
-const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, phase, placement = "inline", onPrevious, onNext, onToggle, onStop, className, ...props }) => {
+/** The word being said, by the share of letters already played. */
+export function spokenWordAt(words: readonly string[], progress: number): number {
+  const total = words.reduce((sum, word) => sum + word.length, 0);
+  let seen = 0;
+  const target = Math.max(0, Math.min(1, progress)) * total;
+  const found = words.findIndex((word) => (seen += word.length) > target);
+  return found < 0 ? words.length - 1 : found;
+}
+
+const SpokenWords: FC<{ sentence: string; progress: number }> = ({ sentence, progress }) => {
+  const words = sentence.split(/\s+/).filter(Boolean);
+  const at = spokenWordAt(words, progress);
+  return <>{words.map((word, i) => <span key={`${i}-${word}`} data-spoken={i === at ? "true" : undefined} className={cn(i === at && "rounded bg-primary/30")}>{word}{" "}</span>)}</>;
+};
+
+const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wordProgress, phase, placement = "inline", onPrevious, onNext, onToggle, onStop, className, ...props }) => {
   const progress = pct(index, sentences.length);
 
   return (
@@ -180,7 +197,7 @@ const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, pha
                   : "text-foreground/70",
             )}
           >
-            {sentence}
+            {i === index && wordProgress !== undefined ? <SpokenWords sentence={sentence} progress={wordProgress} /> : sentence}
           </li>
         ))}
       </ol>

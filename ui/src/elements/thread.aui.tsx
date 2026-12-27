@@ -61,6 +61,7 @@ import {
 import {
   ArrowDownIcon,
   ArrowUpIcon,
+  XIcon,
   AudioLinesIcon,
   CheckIcon,
   ChevronLeftIcon,
@@ -364,6 +365,11 @@ export type ThreadComponents = {
   composerNoticeReserve?: boolean | undefined;
   /** PROJECTS-KIT-01: the composer's placeholder. Default "Send a message...". */
   composerPlaceholder?: string | undefined;
+  /** Show the thread's first suggestion greyed in the empty composer of a started thread. Right Arrow accepts it, as does a tap on it on a
+   * touch screen; typing dismisses it until a new suggestion arrives. Default off. */
+  composerSuggestion?: boolean | undefined;
+  /** A quiet line under the composer while dictation runs, for example where the speech is turned into text. */
+  dictationNote?: string | undefined;
   /** PROJECTS-KIT-01: drawn under the composer of an empty thread, in place
    * of the follow-up suggestions (a project page's Chats, Sources and
    * Artifacts tabs). */
@@ -1244,32 +1250,58 @@ function useMultiline(shell: RefObject<HTMLElement | null>, enabled: boolean): b
 export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Input>> = ({ className, placeholder, submitOnEnter: _submitOnEnter, ...props }) => {
   // ONE-COMPOSER: with `composerModes` the field is the unified panel's large borderless field, and the picked mode's placeholder wins
   // (also for a host `ComposerInputOverride` that renders this field, so the host never has to know the mode).
-  const { composerModes, composerVariant, composerDensity } = useContext(ThreadComponentsContext);
+  const { composerModes, composerVariant, composerDensity, composerSuggestion } = useContext(ThreadComponentsContext);
+  const aui = useAui();
+  const offered = useAuiState((s) => (composerSuggestion && !s.thread.isRunning && !s.thread.isEmpty ? s.thread.suggestions[0]?.prompt : undefined));
+  const typed = useAuiState((s) => s.composer.text !== "" || s.composer.dictation != null);
+  const [dismissed, setDismissed] = useState<string | undefined>(undefined);
+  useEffect(() => { if (typed && offered) setDismissed(offered); }, [typed, offered]);
+  const ghost = !typed && offered !== dismissed ? offered : undefined;
   const unified = Boolean(composerModes) && composerVariant !== "pill" && composerDensity !== "compact";
   const mode = composerModes && composerVariant !== "pill" ? (composerModes.modes.find((m) => m.id === composerModes.mode) ?? composerModes.modes[0]) : undefined;
   const shown = mode?.placeholder ?? placeholder;
   const fade = usePlaceholderFade(shown);
   const coarsePointer = useMediaQuery("(pointer: coarse)");
-  return (
+  const input = (
     <ComposerPrimitive.Input
       rows={1}
       enterKeyHint="send"
       submitMode={coarsePointer ? "none" : "enter"}
       aria-label={i18n._({ id: "ui.Message input", message: "Message input" })}
       {...props}
-      placeholder={shown}
+      placeholder={ghost ?? shown}
       data-placeholder-fade={fade}
+      data-suggestion={ghost ? "" : undefined}
+      onKeyDown={(event) => {
+        props.onKeyDown?.(event);
+        if (!ghost || event.defaultPrevented || event.key !== "ArrowRight" || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        aui.composer().setText(ghost);
+      }}
       className={cn(
+        composerSuggestion && "placeholder:overflow-hidden placeholder:text-ellipsis placeholder:whitespace-nowrap",
         "aui-composer-input caret-primary placeholder:text-muted-foreground max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-base leading-6 outline-none",
         unified && "min-h-[4.5rem] px-1 text-xl leading-8 md:text-xl",
         className,
       )}
     />
   );
+  if (!composerSuggestion) return input;
+  // The wrapper stays whether or not a suggestion shows, so the text field is never remounted under the person's cursor.
+  return (
+    <div data-slot="composer-field" className="relative flex min-w-0 flex-1">
+      {input}
+      {ghost && coarsePointer ? (
+        <button type="button" data-slot="composer-suggestion" aria-label={i18n._({ id: "ui.Use suggestion: {text}", message: "Use suggestion: {text}", values: { text: ghost } })}
+          className="absolute inset-y-0 left-0 max-w-full overflow-hidden px-2.5 text-base whitespace-nowrap opacity-0" onClick={() => aui.composer().setText(ghost)}>{ghost}</button>
+      ) : null}
+    </div>
+  );
 };
 
 const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCommand[] }> = ({ autoFocus, slashCommands }) => {
-  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes } = useContext(ThreadComponentsContext);
+  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes, dictationNote } = useContext(ThreadComponentsContext);
+  const dictating = useAuiState((st) => st.composer.dictation != null);
   const aui = useAui();
   const text = useAuiState((st) => st.composer.text);
   const currentMode = composerModes ? (composerModes.modes.find((m) => m.id === composerModes.mode) ?? composerModes.modes[0]) : undefined;
@@ -1356,6 +1388,7 @@ const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCom
           </div>
         </DraftRestoreRegionContext.Provider>
       </ComposerPrimitive.AttachmentDropzone>
+      {dictating && dictationNote ? <p data-slot="composer-dictation-note" role="status" className="text-muted-foreground px-2.5 pt-1 text-xs">{dictationNote}</p> : null}
       {composerModes?.placement === "footer" && composerModes.footerAlign === "split" ? (
         <div data-slot="aui_composer-footer" data-align="split" className="text-muted-foreground flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0 px-1.5 text-xs leading-6">
           <div data-slot="aui_composer-footer-start" className="flex min-w-0 flex-wrap items-center gap-x-3">{ComposerFooterStart ? <ComposerFooterStart /> : null}</div>
@@ -1447,10 +1480,28 @@ const ComposerModeLeading: FC<{ composerModes: ThreadComposerModes }> = ({ compo
   );
 };
 
+/** Cancel or send a running dictation. Both stop it first, so the last words arrive: cancel then puts the earlier text back, send then sends. */
+function useDictationFinish() {
+  const aui = useAui();
+  const dictating = useAuiState((s) => s.composer.dictation != null);
+  const before = useRef("");
+  const next = useRef<"cancel" | "send" | null>(null);
+  useEffect(() => {
+    if (dictating) { before.current = aui.composer().getState().text; next.current = null; return; }
+    const wanted = next.current;
+    next.current = null;
+    if (wanted === "cancel") aui.composer().setText(before.current);
+    else if (wanted === "send") aui.composer().send();
+  }, [dictating, aui]);
+  const finish = (how: "cancel" | "send") => () => { next.current = how; aui.composer().stopDictation(); };
+  return { cancel: finish("cancel"), send: finish("send") };
+}
+
 const ComposerAction: FC<{ pill?: boolean }> = ({ pill = false }) => {
   const { ComposerExtra, ComposerAddAttachmentOverride, ComposerExtraEnd, composerModes, sendHeld: sendHeldProp, sendButtonTourId } = useContext(ThreadComponentsContext);
   const engineDownNow = useEngineDown().down;
   const sendHeld = sendHeldProp || engineDownNow;
+  const dictation = useDictationFinish();
   if (pill) return <div className="flex shrink-0 items-center gap-1">
     <AuiIf condition={(s) => !s.thread.isRunning || s.thread.voice !== undefined}>
       {sendHeld ? <TooltipIconButton tooltip={i18n._({ id: "ui.Send message", message: "Send message" })} side="top" type="button" variant="default" size="icon" className="size-9 rounded-full" data-tour={sendButtonTourId} aria-label={i18n._({ id: "ui.Send message", message: "Send message" })} disabled><ArrowUpIcon aria-hidden="true" className="size-4" /></TooltipIconButton> : <ComposerPrimitive.Send asChild><TooltipIconButton tooltip={i18n._({ id: "ui.Send message", message: "Send message" })} side="top" type="button" variant="default" size="icon" className="size-9 rounded-full" data-tour={sendButtonTourId} aria-label={i18n._({ id: "ui.Send message", message: "Send message" })}><ArrowUpIcon aria-hidden="true" className="size-4" /></TooltipIconButton></ComposerPrimitive.Send>}
@@ -1486,6 +1537,9 @@ const ComposerAction: FC<{ pill?: boolean }> = ({ pill = false }) => {
             </ComposerPrimitive.Dictate>
           </AuiIf>
           <AuiIf condition={(s) => s.composer.dictation != null}>
+            <TooltipIconButton tooltip={i18n._({ id: "ui.Cancel dictation", message: "Cancel dictation" })} side="bottom" type="button" variant="ghost" size="icon" className="aui-composer-cancel-dictation text-muted-foreground size-7 rounded-full" aria-label={i18n._({ id: "ui.Cancel dictation", message: "Cancel dictation" })} onClick={dictation.cancel}>
+              <XIcon aria-hidden="true" className="size-4" />
+            </TooltipIconButton>
             <ComposerPrimitive.StopDictation asChild>
               <TooltipIconButton
                 tooltip={i18n._({ id: "ui.Stop dictation", message: "Stop dictation" })}
@@ -1502,8 +1556,13 @@ const ComposerAction: FC<{ pill?: boolean }> = ({ pill = false }) => {
             </ComposerPrimitive.StopDictation>
           </AuiIf>
         </AuiIf>
+        <AuiIf condition={(s) => s.composer.dictation != null && !s.thread.isRunning}>
+          <TooltipIconButton tooltip={i18n._({ id: "ui.Send dictation", message: "Send dictation" })} side="bottom" type="button" variant="default" size="icon" className="aui-composer-send size-7 rounded-full" aria-label={i18n._({ id: "ui.Send dictation", message: "Send dictation" })} disabled={sendHeld} onClick={dictation.send}>
+            <ArrowUpIcon aria-hidden="true" className="aui-composer-send-icon size-4" />
+          </TooltipIconButton>
+        </AuiIf>
         <AuiIf
-          condition={(s) => !s.thread.isRunning || s.thread.voice !== undefined}
+          condition={(s) => s.composer.dictation == null && (!s.thread.isRunning || s.thread.voice !== undefined)}
         >
           {sendHeld ? (
             <TooltipIconButton

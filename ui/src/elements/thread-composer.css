@@ -58,6 +58,8 @@
 
 [data-slot="aui_composer-shell"][data-density="compact"][data-multiline] {
   grid-template-areas: "att att att" "above above above" "input input input" "lead . trail";
+  /* Two rows: a pill radius turns into a huge oval, so it is capped. */
+  border-radius: min(var(--composer-compact-radius, 20px), 24px);
 }
 
 /* A phone row cannot hold the text beside the model label (the selector
@@ -67,6 +69,7 @@
   [data-slot="aui_composer-shell"][data-density="compact"]:has([data-slot="model-selector-trigger"], [data-slot="model-selector-value"]),
   [data-slot="aui_composer-shell"][data-density="compact"]:has([data-slot="composer-mode-pill"]) {
     grid-template-areas: "att att att" "above above above" "input input input" "lead . trail";
+    border-radius: min(var(--composer-compact-radius, 20px), 24px);
   }
 }
 
