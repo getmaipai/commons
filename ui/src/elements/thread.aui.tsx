@@ -1705,7 +1705,7 @@ const AssistantMessage: FC = () => {
       ) : null}
       <div
         data-slot="aui_assistant-message-content"
-        className="text-foreground px-2 leading-relaxed wrap-break-word"
+        className="text-foreground px-2 text-[length:var(--aui-message-font-size,inherit)] leading-[var(--aui-message-line-height,1.625)] wrap-break-word"
       >
         <MessagePrimitive.GroupedParts groupBy={groupBy}>
           {({ part, children }) => {
@@ -1788,7 +1788,7 @@ const AssistantMessage: FC = () => {
 
       <div
         data-slot="aui_assistant-message-footer"
-        className={cn("ms-2 flex items-center", ACTION_BAR_HEIGHT)}
+        className={cn("ms-2 flex items-center last:mb-[calc(-1*var(--aui-message-action-bar-overlap,0px))]", ACTION_BAR_HEIGHT)}
       >
         <BranchPicker />
         <AssistantListen />
@@ -1940,7 +1940,7 @@ const UserMessage: FC = () => {
   return (
     <MessagePrimitive.Root
       data-slot="aui_user-message-root"
-      className="fade-in slide-in-from-bottom-1 animate-in grid auto-rows-auto grid-cols-[minmax(72px,1fr)_auto] content-start gap-y-2 px-2 duration-150 [contain-intrinsic-size:auto_200px] [content-visibility:auto] [&:where(>*)]:col-start-2"
+      className="fade-in slide-in-from-bottom-1 animate-in grid auto-rows-auto grid-cols-[minmax(72px,1fr)_auto] content-start gap-y-2 px-2 duration-150 [contain-intrinsic-size:auto_200px] [content-visibility:auto] [&:where(>*)]:col-start-2 mb-[calc(-1*var(--aui-message-action-bar-overlap,0px))]"
       data-role="user"
     >
       <UserMessageAttachments />
@@ -1968,7 +1968,7 @@ const UserMessage: FC = () => {
         <div
           data-variant={userBubble}
           className={cn(
-            "aui-user-message-content peer rounded-(--composer-radius) w-fit px-4 py-2 wrap-break-word empty:hidden",
+            "aui-user-message-content peer rounded-(--composer-radius) w-fit px-4 py-2 text-[length:var(--aui-message-font-size,inherit)] leading-[var(--aui-message-line-height,inherit)] wrap-break-word empty:hidden",
             userBubble === "accent" ? "bg-primary text-primary-foreground ms-auto" : "bg-muted text-foreground",
           )}
         >

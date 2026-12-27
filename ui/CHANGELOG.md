@@ -4,6 +4,10 @@
 
 ## [ui-v0.5.1039] - 2026-12-27
 
+## [ui-v0.5.1040] - 2026-12-27
+
+- Thread type and spacing tokens, unset by default: `--aui-message-font-size`, `--aui-message-line-height`, `--aui-message-action-bar-overlap`; status footer `--status-footer-font-size` and `--status-footer-font-family`.
+
 - ThreadList: two host tokens, `--aui-thread-list-children-indent` (nested helper rows, default 1rem) and `--aui-thread-list-line-height` (a row's last line, default 1rem). Defaults unchanged.
 
 ## [ui-v0.5.1038] - 2026-12-27
