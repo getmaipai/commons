@@ -19,13 +19,15 @@ describe("host-settable spacing tokens keep the current look as their defaults",
     ["--aui-thread-list-group-label-first-pt,0.5rem", list],
     ["--aui-thread-list-group-label-pb,0.25rem", list],
     ["--aui-thread-list-group-label-font-size,0.75rem", list],
+    ["--aui-thread-list-children-indent,1rem", list],
+    ["--aui-thread-list-line-height,1rem", list],
     ["--aui-assistant-action-bar-min-height,auto", thread],
   ])("%s is read by the part", (needle, source) => {
     expect(source).toContain(needle);
   });
 
   test("tokens.css documents every token", () => {
-    for (const name of ["project-chevron-display", "project-items-indent", "project-note-padding-x", "project-show-more-height", "group-label-pt"]) {
+    for (const name of ["project-chevron-display", "project-items-indent", "project-note-padding-x", "project-show-more-height", "group-label-pt", "children-indent", "line-height"]) {
       expect(tokens).toContain(`-${name}`);
     }
     expect(tokens).toContain("--aui-assistant-action-bar-min-height");

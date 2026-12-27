@@ -583,7 +583,7 @@ const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labe
       <Fragment key={id}>
         <ThreadListPrimitive.ItemByIndex index={index} components={{ ThreadListItem }} />
         {kids && kids.length > 0 ? (
-          <div data-slot="aui_thread-list-children" role="group" className="border-border ms-4 flex flex-col border-s ps-1">
+          <div data-slot="aui_thread-list-children" role="group" className="border-border ms-[var(--aui-thread-list-children-indent,1rem)] flex flex-col border-s ps-1">
             {kids.map((kid) => row(threadIds.indexOf(kid)))}
           </div>
         ) : null}
@@ -1283,7 +1283,7 @@ export const ThreadListItem: FC = () => {
               <span data-slot="aui_thread-list-item-title" className="truncate text-[length:var(--pro-text-body,0.875rem)] font-normal">
                 <ThreadListItemPrimitive.Title fallback={i18n._({ id: "ui.New Chat", message: "New Chat" })} />
               </span>
-              {info.line ? <span data-slot="aui_thread-list-item-line" className="text-muted-foreground flex min-w-0 items-center gap-1 text-xs leading-4">
+              {info.line ? <span data-slot="aui_thread-list-item-line" className="text-muted-foreground flex min-w-0 items-center gap-1 text-xs leading-[var(--aui-thread-list-line-height,1rem)]">
                 {info.lineAvatar ? (info.lineAvatar.src ? <SafeImage data-slot="aui_thread-list-item-line-avatar" src={info.lineAvatar.src} alt="" className="size-3.5 shrink-0 rounded-full object-cover" /> : <span aria-hidden data-slot="aui_thread-list-item-line-avatar" className="bg-muted text-muted-foreground flex size-3.5 shrink-0 items-center justify-center rounded-full text-[9px] leading-none">{info.lineAvatar.initial}</span>) : null}
                 <span className="min-w-0 truncate">{info.line}</span>
               </span> : null}

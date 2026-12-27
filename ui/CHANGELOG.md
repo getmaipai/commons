@@ -1,5 +1,7 @@
 ## [ui-v0.5.1038] - 2026-12-27
 
+- ThreadList: two host tokens, `--aui-thread-list-children-indent` (nested helper rows, default 1rem) and `--aui-thread-list-line-height` (a row's last line, default 1rem). Defaults unchanged.
+
 - Thread: `composerSuggestion` shows the thread's suggestion greyed in the composer (Right Arrow or a tap accepts, typing dismisses); `dictationNote`; Cancel and Send buttons while dictating; a two-row compact composer caps its corner radius.
 - StatusFooter: `leading` slot. ReadAloud sentences: `wordProgress` highlights the word being said.
 

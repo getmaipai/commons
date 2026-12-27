@@ -622,7 +622,8 @@ body {
  * -project-items-indent (1rem), -project-note-padding-x (0.625rem) and -project-note-font-size (0.75rem)
  * for the empty note, -project-show-more-height (2rem) and -project-show-more-font-size (0.875rem),
  * -group-label-pt (1rem compact, 0.75rem default), -group-label-first-pt (0.5rem), -group-label-pb
- * (0.25rem) and -group-label-font-size (0.75rem); --aui-assistant-action-bar-min-height (auto).
+ * (0.25rem) and -group-label-font-size (0.75rem); --aui-assistant-action-bar-min-height (auto);
+ * --aui-thread-list-children-indent (1rem, nested helper rows) and -line-height (1rem, a row's last line).
  * The defaults are read in thread-list.aui.tsx and thread.aui.tsx, so an unset token changes nothing. */
 [data-slot="aui_thread-list-item"][data-active="true"] {
   background-color: var(--sidebar-accent);

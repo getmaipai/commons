@@ -166,7 +166,7 @@ describe("Add a style", () => {
     await click(screen.getByRole("button", { name: "Add style" }));
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toContain("Accept the licences in the Stack admin first");
-    await click(screen.getByRole("button", { name: "Accept the licences" }));
+    await click(screen.getByRole("button", { name: "Accept the licenses" }));
     expect(client.licences.snapshot().accepted).toBe(true);
     await click(screen.getByRole("button", { name: "Add style" }));
     await screen.findByText(/Adding Paper cut/);
