@@ -61,7 +61,12 @@ def nav() -> tuple[tuple[str, str, str, str], ...]:
         custom = identity.current().nav
     except RuntimeError:
         custom = None
-    items = tuple(_address(tuple(item)) for item in custom) if custom else NAV  # type: ignore[arg-type]
+    return tuple(_address(tuple(item)) for item in custom) if custom else NAV  # type: ignore[arg-type]
+
+
+def side_items() -> tuple[tuple[str, str, str, str], ...]:
+    """The sidebar's items: ``nav()``, then Mind when the bot has it. The phone bar keeps ``nav()`` alone: it has no room for one more."""
+    items = nav()
     if capabilities.supports("mind_view") and not any(item[0] == "mind" for item in items):
         items += (("mind", "Mind", "/mind", "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v5m0 3h.01"),)
     return items
@@ -210,7 +215,7 @@ def sidebar_html(active: str, *, buttons: bool = False) -> str:
     """The sidebar. ``buttons`` makes the items buttons (the settings page switches pages without a reload); otherwise they are links."""
     icon_url, title = brand_icon(), html.escape(brand_title())
     items = []
-    for ident, label, path, icon in nav():
+    for ident, label, path, icon in side_items():
         cur = ' aria-current="page"' if ident == active else ""
         svg = f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>'
         items.append(f'<a href="{path}" data-nav="{ident}"{cur}>{svg}{label}</a>')

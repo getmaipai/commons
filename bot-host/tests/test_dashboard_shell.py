@@ -177,5 +177,8 @@ def test_mind_nav_is_capability_gated_and_read_at_call_time(monkeypatch):
     out = dashboard_shell.apply(PAGE, "mind")
     assert 'href="/mind" data-nav="mind" aria-current="page"' in out
     assert out.index('data-nav="system"') < out.index('data-nav="mind"')
+    from maipai_bot_host import shell_style
+
+    assert 'data-nav="mind"' not in shell_style.bottom_html("mind")  # the phone bar has no room for it
     monkeypatch.setattr(capabilities, "supports", lambda _name: False)
     assert all(item[0] != "mind" for item in dashboard_shell.tabs())

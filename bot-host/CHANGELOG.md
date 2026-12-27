@@ -1,3 +1,7 @@
+## [0.116.1] - 2026-12-27
+
+- The Mind item is in the sidebar only; the phone bar keeps its items.
+
 ## [0.116.0] - 2026-12-27
 
 - Add the optional `mind_view` capability, an in-memory shared dashboard page for live sense, think and do events, optional picture boxes, and source availability. Local viewers only; no commands or disk storage. Bot sources register through `DashboardHooks.mind_source`; see `docs/dev/mind-view.md`.
