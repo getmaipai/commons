@@ -104,7 +104,8 @@ class HeadController:
         if lock.locked:
             if source in ALWAYS or source in ("sound", "look up"):
                 return None
-            if source in ("voice", "voice clear") and lock.lock_yaw is not None and abs(self.aim[0] + change_deg - lock.lock_yaw) <= HOLD_NEAR_DEG:
+            near = lock.lock_yaw is not None and abs(self.aim[0] + change_deg - lock.lock_yaw) <= HOLD_NEAR_DEG
+            if near and source in ("voice", "voice clear"):
                 return None
             if source in ("voice scan", "wake scan") and not lock.firm:
                 return None

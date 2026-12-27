@@ -108,7 +108,6 @@ def test_head_owner_keeps_a_face_and_lets_a_face_lock_move():
 
 
 def test_person_lock_refuses_turns_without_a_current_face_and_keeps_lock_yaw():
-    from maipai_bot_host.presence.head_owner import PersonLock
 
     class Hold:
         @staticmethod
