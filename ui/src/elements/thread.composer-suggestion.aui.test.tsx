@@ -10,7 +10,7 @@ afterEach(cleanup);
 const SUGGESTION = "What about the weekend?";
 const messages: ThreadMessageLike[] = [{ role: "user", content: "hi" }, { role: "assistant", content: "hello" }];
 
-function Harness({ sent, on = true, dictation }: { sent: string[]; on?: boolean; dictation?: DictationAdapter }) {
+function Harness({ sent, on = true, dictation }: { sent: string[]; on?: boolean | "only"; dictation?: DictationAdapter }) {
   const runtime = useExternalStoreRuntime<ThreadMessageLike>({
     messages, convertMessage: (m) => m, suggestions: [{ prompt: SUGGESTION }],
     onNew: async (m) => { sent.push(m.content[0]?.type === "text" ? m.content[0].text : ""); },
@@ -40,6 +40,11 @@ describe("composer suggestion", () => {
     await waitFor(() => expect(field(view).value).toBe(SUGGESTION));
     fireEvent.change(field(view), { target: { value: "" } });
     await waitFor(() => expect(field(view).placeholder).not.toBe(SUGGESTION));
+  });
+  test("\"only\" draws no follow-up chips", async () => {
+    const view = render(<Harness sent={[]} on="only" />);
+    await waitFor(() => expect(field(view).placeholder).toBe(SUGGESTION));
+    expect(view.queryByRole("button", { name: SUGGESTION })).toBeNull();
   });
   test("off by default", () => {
     const view = render(<Harness sent={[]} on={false} />);

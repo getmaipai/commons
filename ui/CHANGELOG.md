@@ -1,3 +1,7 @@
+## [ui-v0.5.1039] - 2026-12-27
+
+- Thread: `composerSuggestion: "only"` shows the suggestion in the composer without the follow-up chips.
+
 ## [ui-v0.5.1038] - 2026-12-27
 
 - ThreadList: two host tokens, `--aui-thread-list-children-indent` (nested helper rows, default 1rem) and `--aui-thread-list-line-height` (a row's last line, default 1rem). Defaults unchanged.

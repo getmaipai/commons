@@ -366,8 +366,8 @@ export type ThreadComponents = {
   /** PROJECTS-KIT-01: the composer's placeholder. Default "Send a message...". */
   composerPlaceholder?: string | undefined;
   /** Show the thread's first suggestion greyed in the empty composer of a started thread. Right Arrow accepts it, as does a tap on it on a
-   * touch screen; typing dismisses it until a new suggestion arrives. Default off. */
-  composerSuggestion?: boolean | undefined;
+   * touch screen; typing dismisses it until a new suggestion arrives. "only" also leaves out the follow-up chips, so the same words are not shown twice. Default off. */
+  composerSuggestion?: boolean | "only" | undefined;
   /** A quiet line under the composer while dictation runs, for example where the speech is turned into text. */
   dictationNote?: string | undefined;
   /** PROJECTS-KIT-01: drawn under the composer of an empty thread, in place
@@ -562,7 +562,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
   tourId,
   slashCommands,
 }) => {
-  const { Welcome = ThreadWelcome, WelcomeContent, viewport = {}, ThreadViewportExtra, ComposerQueue, composerDensity, composerVariant, engineDown, BelowComposer, BelowComposerContent, emptyLayout, find, earlier } = useContext(ThreadComponentsContext);
+  const { Welcome = ThreadWelcome, WelcomeContent, viewport = {}, ThreadViewportExtra, ComposerQueue, composerDensity, composerVariant, engineDown, BelowComposer, BelowComposerContent, emptyLayout, find, earlier, composerSuggestion } = useContext(ThreadComponentsContext);
   const { footerSpace = "measured", ...viewportProps } = viewport;
   const [viewportElement, setViewportElement] = useState<HTMLElement | null>(null);
   const [footerElement, setFooterElement] = useState<HTMLElement | null>(null);
@@ -656,7 +656,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
             )}
           >
             <ThreadScrollToBottom visible={follow.showJump} onJump={follow.jump} />
-            <ThreadFollowupSuggestions disabledReason={engineDown} />
+            {composerSuggestion === "only" ? null : <ThreadFollowupSuggestions disabledReason={engineDown} />}
             {ComposerQueue && (
               <div data-slot="aui_composer-queue" className="min-h-0 max-h-[40dvh] overflow-y-auto empty:hidden">
                 <ComposerQueue />
