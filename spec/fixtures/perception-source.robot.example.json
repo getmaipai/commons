@@ -8,8 +8,8 @@
     "over_time": false
   },
   "geometry": {
-    "hfov_deg": 87.6,
-    "vfov_deg": 58.0,
+    "hfov_deg": 75,
+    "vfov_deg": 44,
     "yaw_min_deg": -170,
     "yaw_max_deg": 170,
     "pitch_min_deg": -30,

@@ -45,6 +45,6 @@ def test_pose_query_and_picture_query() -> None:
 
 
 def test_geometry_hello() -> None:
-    assert geometry_hello(87.6, 58.0, LIMITS) == {
-        "geometry": {"hfov_deg": 87.6, "vfov_deg": 58.0, "yaw_min_deg": -170, "yaw_max_deg": 170, "pitch_min_deg": -30, "pitch_max_deg": 25}
+    assert geometry_hello(75, 58.0, LIMITS) == {
+        "geometry": {"hfov_deg": 75, "vfov_deg": 58.0, "yaw_min_deg": -170, "yaw_max_deg": 170, "pitch_min_deg": -30, "pitch_max_deg": 25}
     }
