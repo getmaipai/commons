@@ -1,3 +1,7 @@
+## [0.116.2] - 2026-12-27
+
+- The settings page's own sidebar shows Mind too.
+
 ## [0.116.1] - 2026-12-27
 
 - The Mind item is in the sidebar only; the phone bar keeps its items.

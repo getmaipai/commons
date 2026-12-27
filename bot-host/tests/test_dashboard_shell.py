@@ -182,3 +182,10 @@ def test_mind_nav_is_capability_gated_and_read_at_call_time(monkeypatch):
     assert 'data-nav="mind"' not in shell_style.bottom_html("mind")  # the phone bar has no room for it
     monkeypatch.setattr(capabilities, "supports", lambda _name: False)
     assert all(item[0] != "mind" for item in dashboard_shell.tabs())
+
+
+def test_settings_page_sidebar_gets_mind_from_the_same_list_as_wrapped_pages():
+    from pathlib import Path
+
+    source = (Path(__file__).parents[1] / "src/maipai_bot_host/settings_ui/shell.py").read_text()
+    assert "SIDE2.map" in source and "shell_style.side_items()" in source
