@@ -152,7 +152,14 @@ class MindHub:
             try:
                 senses = self.source.senses()
             except Exception as error:
-                senses = [{"id": "source", "label": "Mind source", "available": False, "why": f"Could not read senses: {error}. Fix the source and restart the host."}]
+                senses = [
+                    {
+                        "id": "source",
+                        "label": "Mind source",
+                        "available": False,
+                        "why": f"Could not read senses: {error}. Fix the source and restart the host.",
+                    }
+                ]
             if self._start_error:
                 senses = [{"id": "source", "label": "Mind source", "available": False, "why": self._start_error}]
             return {
@@ -173,7 +180,14 @@ class MindHub:
             try:
                 senses = self.source.senses()
             except Exception as error:
-                senses = [{"id": "source", "label": "Mind source", "available": False, "why": f"Could not read senses: {error}. Fix the source and restart the host."}]
+                senses = [
+                    {
+                        "id": "source",
+                        "label": "Mind source",
+                        "available": False,
+                        "why": f"Could not read senses: {error}. Fix the source and restart the host.",
+                    }
+                ]
             if self._start_error:
                 return [{"id": "source", "label": "Mind source", "available": False, "why": self._start_error}]
             return senses
@@ -192,7 +206,7 @@ class MindHub:
 
 def page() -> str:
     """Standalone page body, wrapped by the shared dashboard shell by the server."""
-    return '''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mind</title><style>
+    return """<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mind</title><style>
     body{margin:0;background:var(--bg,#f5f5f7);color:var(--ink,#202124);font:15px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:20px}h1{font-size:28px;margin:0 0 6px}.sub{color:#687078;margin:0 0 14px}.status{padding:10px 12px;border-radius:12px;border:1px solid #2e9e68;color:inherit;margin-bottom:14px}.status.off{border-color:#c4473a}.mode{font-size:24px;font-weight:650;margin-bottom:14px}.mode .muted{font-size:16px;font-weight:400;margin-top:8px}.picture{position:relative;width:100%;max-height:58vh;aspect-ratio:16/9;background:#17191b;border-radius:16px;overflow:hidden}.picture img,.picture canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.picture canvas{pointer-events:none}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.card{background:#fff;border:1px solid #e0e2e4;border-radius:14px;padding:14px}.card h2{font-size:16px;margin:0 0 10px}.item{border-top:1px solid #eceef0;padding:9px 0}.item:first-of-type{border:0}.muted,.meta{color:#69737b;font-size:13px}.timeline{margin-top:12px}.filters{display:flex;gap:8px;margin-bottom:10px}.filters button{border:1px solid #8a9299;background:transparent!important;color:inherit!important;border-radius:20px;padding:6px 12px}.filters button.on{background:#2f6fde!important;color:#fff!important;border-color:#2f6fde}.warn{border-color:#f0d29e;background:#fff8e9}@media(max-width:700px){main{padding:14px}.grid{grid-template-columns:1fr}.picture{aspect-ratio:4/3}}
     </style></head><body><main><h1>Mind</h1><p class="sub">A live view of what is sensed, considered, and done.</p><div id="status" class="status">Connecting…</div><div class="card mode"><div id="modeNow">Mode not reported</div><div id="bodyNow" class="muted">Body activity not reported</div></div><div class="picture"><img id="frame" alt="Live picture"><canvas id="boxes"></canvas></div><section class="grid"><div class="card"><h2>Senses</h2><div id="senseNow"></div></div><div class="card"><h2>Thinking</h2><div id="thinkNow"></div></div><div class="card"><h2>Doing</h2><div id="doNow"></div></div></section><section id="unavailable" class="card warn" hidden><h2>Not available</h2><div id="missing"></div></section><section class="card timeline"><h2>Timeline</h2><div class="filters"><button class="on" data-lane="all">All</button><button data-lane="sense">Senses</button><button data-lane="think">Thinking</button><button data-lane="do">Doing</button></div><div id="events"></div></section></main><script>
     const statusEl=document.getElementById('status'),img=document.getElementById('frame'),canvas=document.getElementById('boxes'),ctx=canvas.getContext('2d');let events=[],now={},lane='all',frameSeq=0,summaryChanged={};
@@ -206,4 +220,4 @@ def page() -> str:
     document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{lane=b.dataset.lane;render()});window.addEventListener('resize',draw);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});setInterval(render,1000);
     const stream=new EventSource('/mind/events');stream.onopen=()=>{statusEl.textContent='Connected';statusEl.classList.remove('off')};stream.onerror=()=>{statusEl.textContent='Disconnected. Reconnecting…';statusEl.classList.add('off')};stream.onmessage=ev=>{const d=JSON.parse(ev.data);if(d.summary_changed)summaryChanged={...summaryChanged,...d.summary_changed};if(d.senses){const missing=d.senses.filter(s=>s.available===false),box=document.getElementById('unavailable'),list=document.getElementById('missing');box.hidden=!missing.length;list.replaceChildren();missing.forEach(s=>{const n=document.createElement('div');n.className='item';n.append(el('strong',s.label+': '),el('span',s.why));list.append(n)})}(d.events||[]).forEach(add);if(d.event)add(d.event);if(d.frame&&d.frame!==frameSeq){frameSeq=d.frame;img.src='/mind/frame?seq='+d.frame}};
     function add(e){e.receivedAt=Date.now()/1000;events.push(e);now[e.kind]=e;if(events.length>200)events.shift();render()}
-    </script></body></html>'''
+    </script></body></html>"""

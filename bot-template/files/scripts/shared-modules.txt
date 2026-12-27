@@ -129,6 +129,7 @@ local_guard.py
 logging_setup.py
 measure/budget.py
 measure/stats.py
+mind.py
 model_assets.py
 motion_governor.py
 motion_plan.py

@@ -59,6 +59,7 @@ def test_capability_registry_has_the_agreed_names():
         "hub_pairing",
         "host_address",
         "lan_advert",
+        "mind_view",
         "network_page",
         "time_page",
         "brain_rediscovery",

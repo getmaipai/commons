@@ -34,21 +34,21 @@ class Source:
 
 
 def test_validation_drops_unknown_keys_and_rejects_bad_values():
-    event = validate_event({"lane": "think", "kind": "plan", "summary": "Ready", "extra": 1, "confidence": .5})
-    assert event == {"lane": "think", "kind": "plan", "summary": "Ready", "confidence": .5}
+    event = validate_event({"lane": "think", "kind": "plan", "summary": "Ready", "extra": 1, "confidence": 0.5})
+    assert event == {"lane": "think", "kind": "plan", "summary": "Ready", "confidence": 0.5}
     assert validate_event({"lane": "move", "kind": "x", "summary": "bad"}) is None
     assert validate_event({"lane": "sense", "kind": "x", "summary": "x", "boxes": [{"x": 2, "y": 0, "w": 1, "h": 1}]}) is None
 
 
 def test_hub_watcher_lifecycle_and_clear():
     source = Source()
-    hub = MindHub(source, grace_s=.02)
+    hub = MindHub(source, grace_s=0.02)
     hub.attach()
     assert source.started == 1
     source.publish({"lane": "sense", "kind": "seen", "summary": "Ready"})
     source.frame(b"\xff\xd8jpeg")
     hub.detach()
-    time.sleep(.06)
+    time.sleep(0.06)
     assert source.stopped == 1
     assert hub.snapshot()["events"] == []
     assert hub.frame() is None
@@ -111,12 +111,17 @@ def test_mind_routes_allow_settings_token_and_set_cookie(monkeypatch, tmp_path):
     server = DashboardServer(object(), _profile("arm"), port=0, settings=SimpleNamespace(language="en"))
     server.auth = local_guard.SettingsAuth(tmp_path / "settings-token")
     from maipai_bot_host.dashboard.server import _Handler
+
     monkeypatch.setattr(_Handler, "_local_admin", lambda _self: False)
     seams.set_dashboard_hooks(DashboardHooks(mind_source=lambda _server: source))
     server.hooks = seams.dashboard_hooks
     server.start()
     try:
-        for path in ("/mind?token=" + server.auth.token, "/mind/events?token=" + server.auth.token, "/mind/frame?token=" + server.auth.token):
+        for path in (
+            "/mind?token=" + server.auth.token,
+            "/mind/events?token=" + server.auth.token,
+            "/mind/frame?token=" + server.auth.token,
+        ):
             conn = http.client.HTTPConnection("127.0.0.1", server.port, timeout=2)
             conn.request("GET", path, headers={"Host": f"127.0.0.1:{server.port}"})
             response = conn.getresponse()
@@ -145,6 +150,7 @@ def test_summary_duration_uses_event_time_and_light_state_accessor():
     hub.publish({"lane": "think", "kind": "mode", "summary": "Ready", "t": 12.0})
     assert hub.summary_changed()["mode"] == 12.0
 
+
 def test_attach_during_stop_waits_for_clear_then_starts_fresh_run():
     entered, release = threading.Event(), threading.Event()
 
@@ -162,12 +168,13 @@ def test_attach_during_stop_waits_for_clear_then_starts_fresh_run():
     assert entered.wait(1)
     attached = threading.Thread(target=hub.attach)
     attached.start()
-    time.sleep(.02)
+    time.sleep(0.02)
     release.set()
     attached.join(1)
     assert source.started == 2
     source.publish({"lane": "sense", "kind": "seen", "summary": "new"})
     assert [event["summary"] for event in hub.snapshot()["events"]] == ["new"]
+
 
 def test_start_error_clears_after_successful_retry():
     class Retry(Source):
@@ -185,6 +192,7 @@ def test_start_error_clears_after_successful_retry():
     hub.attach()
     assert hub.snapshot()["senses"] == source.senses()
 
+
 def test_page_expires_boxes_from_browser_receive_time():
     from maipai_bot_host.mind import page
 
@@ -198,24 +206,40 @@ def test_sse_resends_changed_senses(monkeypatch):
     class FakeHub:
         def __init__(self):
             self.calls = 0
-        def attach(self): pass
-        def detach(self): pass
+
+        def attach(self):
+            pass
+
+        def detach(self):
+            pass
+
         def snapshot(self):
             return {"senses": [{"id": "x", "available": True}], "events": [], "summary_changed": {}, "seq": 0, "frame_seq": 0}
+
         def wait(self, event_seq, frame_seq, timeout):
             self.calls += 1
             return ([], None)
+
         def senses(self):
             return [{"id": "x", "available": self.calls == 0}]
-        def summary_changed(self): return {}
+
+        def summary_changed(self):
+            return {}
 
     class Writer:
-        def __init__(self): self.data = []
-        def write(self, data): self.data.append(data)
-        def flush(self): pass
+        def __init__(self):
+            self.data = []
+
+        def write(self, data):
+            self.data.append(data)
+
+        def flush(self):
+            pass
 
     class Stop:
-        def __init__(self): self.calls = 0
+        def __init__(self):
+            self.calls = 0
+
         def is_set(self):
             self.calls += 1
             return self.calls > 1
@@ -227,9 +251,15 @@ def test_sse_resends_changed_senses(monkeypatch):
         server = Server()
         wfile = Writer()
         close_connection = False
-        def send_response(self, status): pass
-        def send_header(self, *args): pass
-        def end_headers(self): pass
+
+        def send_response(self, status):
+            pass
+
+        def send_header(self, *args):
+            pass
+
+        def end_headers(self):
+            pass
 
     handler = Handler()
     dashboard_server._Handler._mind_stream(handler, FakeHub())
