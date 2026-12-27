@@ -100,6 +100,17 @@
       "maximum": 180,
       "description": "Where it was, as a head angle from the survey start."
     },
+    "elevation_deg": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90,
+      "description": "How far down (positive) or up the thing was from level, when the look reported it."
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^source-[a-z0-9-]+$",
+      "description": "The perception source that saw it. A fixed camera's bearings are in that camera's own frame."
+    },
     "stability": {
       "type": "number",
       "minimum": 0,

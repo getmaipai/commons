@@ -70,3 +70,7 @@ class PerceptionSource(BaseModel):
         None,
         description='Declared field of view and absolute aiming limits. Pitch is positive down.',
     )
+    place_id: str | None = Field(
+        None,
+        description='The place a source that never moves looks at, set by an admin.',
+    )

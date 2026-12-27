@@ -59,6 +59,13 @@ export const PerceptionSource = z
         "Declared field of view and absolute aiming limits. Pitch is positive down.",
       )
       .optional(),
+    /**The place a source that never moves looks at, set by an admin.*/
+    place_id: z
+      .string()
+      .describe(
+        "The place a source that never moves looks at, set by an admin.",
+      )
+      .optional(),
   })
   .strict()
   .describe(

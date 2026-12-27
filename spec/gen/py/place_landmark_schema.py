@@ -97,6 +97,14 @@ class PlaceLandmark(BaseModel):
     bearing_deg: confloat(ge=-180.0, le=180.0) = Field(
         ..., description='Where it was, as a head angle from the survey start.'
     )
+    elevation_deg: confloat(ge=-90.0, le=90.0) | None = Field(
+        None,
+        description='How far down (positive) or up the thing was from level, when the look reported it.',
+    )
+    source_id: constr(pattern=r'^source-[a-z0-9-]+$') | None = Field(
+        None,
+        description="The perception source that saw it. A fixed camera's bearings are in that camera's own frame.",
+    )
     stability: confloat(ge=0.0, le=1.0) = Field(
         ...,
         description='How often it is there when its bearing is in view. Rises when seen again, falls when missed.',

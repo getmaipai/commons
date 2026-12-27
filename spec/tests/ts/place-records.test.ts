@@ -70,3 +70,10 @@ describe("place records", () => {
     expect(checkLandmark({ ...landmark(), fingerprint: { ...fingerprint, embedding_b64: "not base64!" } })).toBe(false);
   });
 });
+
+test("a landmark may say how high the thing was and which source saw it; a source may name its room", async () => {
+  const landmark = JSON.parse(await Bun.file(new URL("../../schemas/place-landmark.schema.json", import.meta.url)).text());
+  const source = JSON.parse(await Bun.file(new URL("../../schemas/perception-source.schema.json", import.meta.url)).text());
+  expect(Object.keys(landmark.properties)).toEqual(expect.arrayContaining(["elevation_deg", "source_id"]));
+  expect(Object.keys(source.properties)).toContain("place_id");
+});

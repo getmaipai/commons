@@ -93,6 +93,10 @@
           "type": "number"
         }
       }
+    },
+    "place_id": {
+      "type": "string",
+      "description": "The place a source that never moves looks at, set by an admin."
     }
   },
   "allOf": [

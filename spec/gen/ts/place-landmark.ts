@@ -80,6 +80,23 @@ export const PlaceLandmark = z
       .gte(-180)
       .lte(180)
       .describe("Where it was, as a head angle from the survey start."),
+    /**How far down (positive) or up the thing was from level, when the look reported it.*/
+    elevation_deg: z
+      .number()
+      .gte(-90)
+      .lte(90)
+      .describe(
+        "How far down (positive) or up the thing was from level, when the look reported it.",
+      )
+      .optional(),
+    /**The perception source that saw it. A fixed camera's bearings are in that camera's own frame.*/
+    source_id: z
+      .string()
+      .regex(new RegExp("^source-[a-z0-9-]+$"))
+      .describe(
+        "The perception source that saw it. A fixed camera's bearings are in that camera's own frame.",
+      )
+      .optional(),
     /**How often it is there when its bearing is in view. Rises when seen again, falls when missed.*/
     stability: z
       .number()

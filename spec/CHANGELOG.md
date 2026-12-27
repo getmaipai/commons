@@ -1,3 +1,7 @@
+## [spec-v0.1.632] - 2026-12-27
+
+- A place landmark may carry `elevation_deg` and `source_id`; a perception source may carry `place_id`. Additive, for finding things across cameras and robots.
+
 ## [spec-v0.1.631] - 2026-12-26
 
 - Perception sources declare optional field-of-view and aiming geometry; captured inputs may include pose. Recognition requests add find queries and rivals, and result entries may include query, bearing, elevation and verification source. Additive.
