@@ -1,3 +1,7 @@
+## [0.115.0] - 2026-12-27
+
+- `presence.head_owner.PersonLock`: keep the head on the person who prompted across temporary face loss. Voice turns near the lock yaw remain allowed, search stays available until a face is found, and explicit spoken moves, face-lock moves, sound glances and look-up moves retain their existing allowance. Tests cover lock persistence, firm search refusal, allowed moves and release.
+
 ## [0.114.0] - 2026-12-26
 
 - Add bot-neutral aim command parsing, pose and picture query helpers, and declared camera geometry for hello frames.

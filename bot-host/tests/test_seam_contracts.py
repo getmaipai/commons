@@ -105,3 +105,44 @@ def test_head_owner_keeps_a_face_and_lets_a_face_lock_move():
     owner.move(None, None, 5.0, 0.0, 1.0, source="face lock")
     assert moved == ["face lock"]
     assert LiveFace().reading(None, 0.0) is None and NeverHolding.holding(0) is False
+
+
+def test_person_lock_refuses_turns_without_a_current_face_and_keeps_lock_yaw():
+    from maipai_bot_host.presence.head_owner import PersonLock
+
+    class Hold:
+        @staticmethod
+        def holding(now):
+            return False
+
+    moved = []
+    owner = HeadController(Hold, lambda *a, **k: moved.append((k["source"], a[2])) or (a[2], a[3]), (0.0, 0.0))
+    owner.lock(10.0)
+    assert owner.locked is True
+    owner.lock(15.0)
+    assert owner.lock_yaw == 15.0
+    assert owner.refusal("voice", 10.0, 50.0) == "locked on a person"
+    assert owner.refusal("voice clear", 10.0, 50.0) == "locked on a person"
+    assert owner.refusal("recenter", 10.0, 0.0) == "locked on a person"
+    for source in ("shared look", "idle", "glance"):
+        assert owner.refusal(source, 10.0, 0.0) == "locked on a person"
+    owner.move(None, None, 60.0, 0.0, 1.0, now=20.0, source="voice")
+    owner.move(None, None, 60.0, 0.0, 1.0, now=20.0, source="voice clear")
+    owner.move(None, None, 60.0, 0.0, 1.0, now=20.0, source="sound")
+    assert moved == [("sound", 60.0)]
+    assert owner.lock_yaw == 15.0
+    owner.move(None, None, -30.0, 0.0, 1.0, now=21.0, source="face lock")
+    assert owner.lock_yaw == -30.0
+    assert owner.refusal("voice scan", 22.0, 90.0) is None
+    assert owner.refusal("wake scan", 22.0, 90.0) is None
+    owner.saw_face()
+    assert owner.refusal("voice scan", 22.0, 90.0) == "locked on a person"
+    assert owner.refusal("wake scan", 22.0, 90.0) == "locked on a person"
+    assert owner.refusal("voice", 22.0, 15.0) is None
+    assert owner.refusal("voice", 22.0, 25.0) == "locked on a person"
+    assert owner.refusal("spoken", 22.0, 90.0) is None
+    assert owner.refusal("sound", 22.0, 90.0) is None
+    assert owner.refusal("look up", 22.0, 90.0) is None
+    owner.release_lock()
+    assert owner.locked is False
+    assert owner.refusal("recenter", 22.0, 0.0) is None

@@ -46,13 +46,70 @@ class LiveFace:
         return None if face is not None and now - self.since >= STALE_FACE_S else face
 
 
+class PersonLock:
+    """The person who prompted the conversation, kept as the head's target."""
+
+    def __init__(self):
+        self.locked = False
+        self.lock_yaw = None
+        self.firm = False
+
+    def lock(self, yaw_deg):
+        """Lock onto a person at yaw_deg, or re-aim an existing lock."""
+        self.locked = True
+        self.lock_yaw = yaw_deg
+        self.firm = False
+
+    def saw_face(self):
+        """Mark that a face has been found since this lock began."""
+        if self.locked:
+            self.firm = True
+
+    def release_lock(self):
+        """Release the person lock."""
+        self.locked = False
+        self.firm = False
+        self.lock_yaw = None
+
+
 class HeadController:
     def __init__(self, hold, mover, aim):
         self.hold, self.mover = hold, mover
         self.aim = aim  # what was last asked of the head, (yaw, pitch) in degrees
+        self.person_lock = PersonLock()
+
+    def lock(self, yaw_deg):
+        """Lock onto the person who prompted, at yaw_deg."""
+        self.person_lock.lock(yaw_deg)
+
+    def release_lock(self):
+        """Release the current person lock."""
+        self.person_lock.release_lock()
+
+    @property
+    def locked(self):
+        return self.person_lock.locked
+
+    @property
+    def lock_yaw(self):
+        return self.person_lock.lock_yaw
+
+    def saw_face(self):
+        """Mark that a face has been found since the person lock began."""
+        self.person_lock.saw_face()
 
     def refusal(self, source, now, change_deg):
         """Why source may not move the head now, or None when it may."""
+        lock = self.person_lock
+        if lock.locked:
+            if source in ALWAYS or source in ("sound", "look up"):
+                return None
+            if source in ("voice", "voice clear") and lock.lock_yaw is not None and abs(self.aim[0] + change_deg - lock.lock_yaw) <= HOLD_NEAR_DEG:
+                return None
+            if source in ("voice scan", "wake scan") and not lock.firm:
+                return None
+            if source in ("voice", "voice clear", "recenter", "shared look", "idle", "glance", "voice scan", "wake scan"):
+                return "locked on a person"
         if source in ALWAYS or not self.hold.holding(now):
             return None
         if source == "voice" and abs(change_deg) <= HOLD_NEAR_DEG:
@@ -77,6 +134,8 @@ class HeadController:
             return self.aim
         with _Asking():
             self.aim = self.mover(robot, manager, yaw, pitch, duration, source=source, **kwargs)
+        if source == "face lock" and self.person_lock.locked:
+            self.person_lock.lock_yaw = self.aim[0]
         return self.aim
 
     def run(self, source, step, now=None, change_deg=0.0):
@@ -90,6 +149,8 @@ class HeadController:
             return self.aim
         with _Asking():
             self.aim = step()
+        if source == "face lock" and self.person_lock.locked:
+            self.person_lock.lock_yaw = self.aim[0]
         return self.aim
 
 
