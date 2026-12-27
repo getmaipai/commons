@@ -1,3 +1,7 @@
+## [ui-v0.5.1037] - 2026-12-27
+
+- Stack pages: American spelling for "license" in on-screen text.
+
 ## [ui-v0.5.1036] - 2026-12-26
 
 - Settings: sub-pages (`parent`) in the shell; the phone back row names the step above; SettingsRenderer no longer folds advanced rows in place (`expandAdvanced` removed).

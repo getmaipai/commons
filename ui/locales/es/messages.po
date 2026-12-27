@@ -1142,7 +1142,7 @@ msgstr "Aceptar"
 
 #. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:62
-msgid "ui.Accept the licences"
+msgid "ui.Accept the licenses"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2058,7 +2058,7 @@ msgstr "Brillo"
 
 #. js-lingui-explicit-id
 #: src/stack/StackModelsPage.tsx:245
-msgid "ui.Bring your own from Hugging Face. The Stack checks its size and licence first."
+msgid "ui.Bring your own from Hugging Face. The Stack checks its size and license first."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -5065,7 +5065,7 @@ msgstr "No pude crear ese video."
 
 #. js-lingui-explicit-id
 #: src/stack/StackLicences.tsx:60
-msgid "ui.I have read and accept the licences of the models the Stack installs"
+msgid "ui.I have read and accept the licenses of the models the Stack installs"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -5599,22 +5599,22 @@ msgstr "Carpeta de Biblioteca"
 
 #. js-lingui-explicit-id
 #: src/stack/StackParts.tsx:100
-msgid "ui.Licence"
+msgid "ui.License"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackLoraAdd.tsx:59
-msgid "ui.Licence from the site: {licence}"
+msgid "ui.License from the site: {licence}"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackLicences.tsx:49
-msgid "ui.Licences"
+msgid "ui.Licenses"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackLicences.tsx:40
-msgid "ui.Licences accepted on {date}."
+msgid "ui.Licenses accepted on {date}."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -6297,7 +6297,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackLicences.tsx:47
-msgid "ui.Model licences"
+msgid "ui.Model licenses"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -6636,7 +6636,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackModelsPage.tsx:193
-msgid "ui.Name, version or licence"
+msgid "ui.Name, version or license"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -7002,7 +7002,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackModelsPage.tsx:109
-msgid "ui.No model matches \"{query}\". Try a name, a version such as 3.8, a licence or a feature."
+msgid "ui.No model matches \"{query}\". Try a name, a version such as 3.8, a license or a feature."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -8022,7 +8022,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackAddModel.tsx:41
-msgid "ui.Paste a link to a model on Hugging Face. The Stack checks its size and licence, downloads it and checks the file before it is used."
+msgid "ui.Paste a link to a model on Hugging Face. The Stack checks its size and license, downloads it and checks the file before it is used."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -10644,7 +10644,7 @@ msgstr "Solo {lane}"
 
 #. js-lingui-explicit-id
 #: src/stack/StackLicences.tsx:48
-msgid "ui.Some models come with the maker's licence. Read them once and accept, and every model can then be installed."
+msgid "ui.Some models come with the maker's license. Read them once and accept, and every model can then be installed."
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -13091,7 +13091,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/stack/StackLicences.tsx:53
-msgid "ui.What the {licence} licence says"
+msgid "ui.What the {licence} license says"
 msgstr ""
 
 #. js-lingui-explicit-id

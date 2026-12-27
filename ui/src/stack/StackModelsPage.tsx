@@ -106,7 +106,7 @@ function FeatureCard({ category, state, lock, onOpen, onNotice }: { category: St
 
 function SearchResults({ hits, query, onOpen }: { hits: SearchHit[]; query: string; onOpen: (hit: SearchHit) => void }) {
   if (hits.length === 0) {
-    return <p role="status" className="rounded-2xl border border-dashed p-6 text-center text-muted-foreground">{i18n._({ id: "ui.No model matches \"{query}\". Try a name, a version such as 3.8, a licence or a feature.", message: "No model matches \"{query}\". Try a name, a version such as 3.8, a licence or a feature.", values: { query: query.trim() } })}</p>;
+    return <p role="status" className="rounded-2xl border border-dashed p-6 text-center text-muted-foreground">{i18n._({ id: "ui.No model matches \"{query}\". Try a name, a version such as 3.8, a license or a feature.", message: "No model matches \"{query}\". Try a name, a version such as 3.8, a license or a feature.", values: { query: query.trim() } })}</p>;
   }
   return (
     <div className="flex flex-col gap-2">
@@ -190,7 +190,7 @@ export function StackModelsPage({ client, extraSections, featureTools, featureSe
               leading={<SearchIcon />}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={i18n._({ id: "ui.Name, version or licence", message: "Name, version or licence" })}
+              placeholder={i18n._({ id: "ui.Name, version or license", message: "Name, version or license" })}
               aria-label={i18n._({ id: "ui.Search models", message: "Search models" })}
               autoComplete="off"
               spellCheck={false}
@@ -242,7 +242,7 @@ export function StackModelsPage({ client, extraSections, featureTools, featureSe
               ))}
               <section aria-labelledby="add-heading" className="flex flex-col gap-2">
                 <h3 id="add-heading" className="text-base font-semibold">{i18n._({ id: "ui.Add a chat model", message: "Add a chat model" })}</h3>
-                <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Bring your own from Hugging Face. The Stack checks its size and licence first.", message: "Bring your own from Hugging Face. The Stack checks its size and licence first." })}</p>
+                <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Bring your own from Hugging Face. The Stack checks its size and license first.", message: "Bring your own from Hugging Face. The Stack checks its size and license first." })}</p>
                 {lockAdd && <p className="flex items-center gap-1.5 text-sm text-muted-foreground"><LockIcon aria-hidden="true" className="size-4" />{lockAdd}</p>}
                 <Button variant="outline" className="w-fit" disabled={Boolean(lockAdd)} onClick={() => setAddOpen(true)}><PlusIcon aria-hidden="true" />{i18n._({ id: "ui.Add a chat model", message: "Add a chat model" })}</Button>
               </section>

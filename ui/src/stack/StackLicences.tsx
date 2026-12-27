@@ -37,27 +37,27 @@ export function StackLicences({ client, onAccepted }: { client: StackLicencesCli
 
   // Accepted: one muted line, nothing else. The card does not come back until the Stack raises the terms version.
   if (data.accepted) {
-    return <p className="min-w-0 break-words text-sm text-muted-foreground" data-testid="licences-accepted">{i18n._({ id: "ui.Licences accepted on {date}.", message: "Licences accepted on {date}.", values: { date: acceptedOn(data.accepted_at) } })}</p>;
+    return <p className="min-w-0 break-words text-sm text-muted-foreground" data-testid="licences-accepted">{i18n._({ id: "ui.Licenses accepted on {date}.", message: "Licenses accepted on {date}.", values: { date: acceptedOn(data.accepted_at) } })}</p>;
   }
 
   return (
     <section aria-labelledby="stack-licences-heading" className="flex min-w-0 flex-col gap-3" data-testid="licences-card">
       <Card className="gap-0 py-0">
         <div className="flex min-w-0 flex-col gap-3 p-4">
-          <h3 id="stack-licences-heading" className="text-base font-semibold">{i18n._({ id: "ui.Model licences", message: "Model licences" })}</h3>
-          <p className="min-w-0 break-words text-sm text-muted-foreground">{i18n._({ id: "ui.Some models come with the maker's licence. Read them once and accept, and every model can then be installed.", message: "Some models come with the maker's licence. Read them once and accept, and every model can then be installed." })}</p>
-          <ul className="flex min-w-0 flex-col gap-2" aria-label={i18n._({ id: "ui.Licences", message: "Licences" })}>
+          <h3 id="stack-licences-heading" className="text-base font-semibold">{i18n._({ id: "ui.Model licenses", message: "Model licenses" })}</h3>
+          <p className="min-w-0 break-words text-sm text-muted-foreground">{i18n._({ id: "ui.Some models come with the maker's license. Read them once and accept, and every model can then be installed.", message: "Some models come with the maker's license. Read them once and accept, and every model can then be installed." })}</p>
+          <ul className="flex min-w-0 flex-col gap-2" aria-label={i18n._({ id: "ui.Licenses", message: "Licenses" })}>
             {data.licences.map((licence) => (
               <li key={licence.id} className="flex min-w-0 flex-col gap-0.5">
                 <a href={licence.url} target="_blank" rel="noopener noreferrer" className="w-fit break-words text-sm underline-offset-4 hover:underline">{licence.name}</a>
-                <ul className="flex min-w-0 flex-col gap-0.5" aria-label={i18n._({ id: "ui.What the {licence} licence says", message: "What the {licence} licence says", values: { licence: licence.name } })}>
+                <ul className="flex min-w-0 flex-col gap-0.5" aria-label={i18n._({ id: "ui.What the {licence} license says", message: "What the {licence} license says", values: { licence: licence.name } })}>
                   {licence.summary.map((point) => <li key={point} className="min-w-0 break-words text-sm text-muted-foreground">{point}</li>)}
                 </ul>
               </li>
             ))}
           </ul>
           {error && <p role="alert" className="min-w-0 break-words text-sm text-destructive">{error}</p>}
-          <Button className="w-fit" disabled={busy} onClick={() => { void accept(); }}>{busy ? i18n._({ id: "ui.Accepting", message: "Accepting" }) : i18n._({ id: "ui.I have read and accept the licences of the models the Stack installs", message: "I have read and accept the licences of the models the Stack installs" })}</Button>
+          <Button className="w-fit" disabled={busy} onClick={() => { void accept(); }}>{busy ? i18n._({ id: "ui.Accepting", message: "Accepting" }) : i18n._({ id: "ui.I have read and accept the licenses of the models the Stack installs", message: "I have read and accept the licenses of the models the Stack installs" })}</Button>
         </div>
       </Card>
     </section>

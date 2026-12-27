@@ -56,10 +56,10 @@ function AddDialog({ hit, drives, licences, locked, client, onStarted, onClose }
         <div className="flex flex-col gap-1.5"><Label htmlFor="lora-add-media">{i18n._({ id: "ui.Used for", message: "Used for" })}</Label>
           <Select value={media} onValueChange={(value) => setMedia(value as StackLoraMedia)}><SelectTrigger id="lora-add-media"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="picture">{i18n._({ id: "ui.Pictures", message: "Pictures" })}</SelectItem><SelectItem value="video">{i18n._({ id: "ui.Video", message: "Video" })}</SelectItem></SelectContent></Select></div>
         <div className="flex flex-col gap-1.5"><Label htmlFor="lora-add-drive">{i18n._({ id: "ui.Keep it on", message: "Keep it on" })}</Label><DrivePicker id="lora-add-drive" drives={drives} value={drive} onChange={setDrive} /></div>
-        {hit?.licence && <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.Licence from the site: {licence}", message: "Licence from the site: {licence}", values: { licence: hit.licence } })}</p>}
+        {hit?.licence && <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.License from the site: {licence}", message: "License from the site: {licence}", values: { licence: hit.licence } })}</p>}
         {hit?.audience_hint === "adult-only" && <p className="text-sm text-muted-foreground">{i18n._({ id: "ui.This style looks like it is for adults, so it is added as adults only.", message: "This style looks like it is for adults, so it is added as adults only." })}</p>}
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        {needsLicence && <Button size="sm" variant="outline" className="w-fit" disabled={busy} onClick={() => { void accept(); }}>{i18n._({ id: "ui.Accept the licences", message: "Accept the licences" })}</Button>}
+        {needsLicence && <Button size="sm" variant="outline" className="w-fit" disabled={busy} onClick={() => { void accept(); }}>{i18n._({ id: "ui.Accept the licenses", message: "Accept the licenses" })}</Button>}
       </div>
       <DialogFooter><Button variant="secondary" onClick={onClose}>{i18n._({ id: "ui.Cancel", message: "Cancel" })}</Button><Button disabled={busy || locked || !name.trim()} onClick={() => { void add(); }}>{i18n._({ id: "ui.Add style", message: "Add style" })}</Button></DialogFooter>
     </DialogContent>

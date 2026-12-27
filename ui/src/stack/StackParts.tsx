@@ -97,7 +97,7 @@ export function ModelDetails({ candidate }: { candidate: StackCandidate }) {
       {candidate.repo && <Fact term={i18n._({ id: "ui.Source", message: "Source" })}>{candidate.repo}</Fact>}
       {candidate.engine && <Fact term={i18n._({ id: "ui.Runs on", message: "Runs on" })}>{candidate.engine}</Fact>}
       {candidate.family && <Fact term={i18n._({ id: "ui.Family", message: "Family" })}>{candidate.family}{candidate.version ? ` ${candidate.version}` : ""}</Fact>}
-      {candidate.license && <Fact term={i18n._({ id: "ui.Licence", message: "Licence" })}>{candidate.license}</Fact>}
+      {candidate.license && <Fact term={i18n._({ id: "ui.License", message: "License" })}>{candidate.license}</Fact>}
       {candidate.quantization && <Fact term={i18n._({ id: "ui.Precision", message: "Precision" })}>{candidate.quantization}{candidate.quantization_raw ? ` (${candidate.quantization_raw})` : ""}</Fact>}
       {candidate.min_profile && <Fact term={i18n._({ id: "ui.Smallest computer", message: "Smallest computer" })}>{candidate.min_profile}</Fact>}
       <Fact term={i18n._({ id: "ui.Size", message: "Size" })}>{gb(candidate.size_bytes)}</Fact>

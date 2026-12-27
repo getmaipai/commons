@@ -38,7 +38,7 @@ export function StackAddModelDialog({ open, state, onClose }: { open: boolean; s
       <DialogContent className="sm:max-w-lg" aria-describedby="add-model-description">
         <DialogHeader>
           <DialogTitle>{i18n._({ id: "ui.Add a chat model", message: "Add a chat model" })}</DialogTitle>
-          <DialogDescription id="add-model-description">{i18n._({ id: "ui.Paste a link to a model on Hugging Face. The Stack checks its size and licence, downloads it and checks the file before it is used.", message: "Paste a link to a model on Hugging Face. The Stack checks its size and licence, downloads it and checks the file before it is used." })}</DialogDescription>
+          <DialogDescription id="add-model-description">{i18n._({ id: "ui.Paste a link to a model on Hugging Face. The Stack checks its size and license, downloads it and checks the file before it is used.", message: "Paste a link to a model on Hugging Face. The Stack checks its size and license, downloads it and checks the file before it is used." })}</DialogDescription>
         </DialogHeader>
         {added ? (
           <div className="flex flex-col gap-3">
