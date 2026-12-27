@@ -19,3 +19,7 @@ A page here is true for every robot; robot-only facts live in the robot repo. Wh
 The way a robot repo includes these pages is to be filled when the docs site sync is final. Do not copy them by hand until that process is set.
 
 Start at [the user page index](user/index.md).
+
+## Aim and find
+
+See [aim.md](aim.md) for the aim command, picture response and declared geometry.

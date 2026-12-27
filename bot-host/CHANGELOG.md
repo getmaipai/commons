@@ -1,3 +1,7 @@
+## [0.114.0] - 2026-12-26
+
+- Add bot-neutral aim command parsing, pose and picture query helpers, and declared camera geometry for hello frames.
+
 ## 0.113.0
 
 - Capability `urgent_cues`: `link/urgent_cues.py` is the one bot-neutral sender for urgent cues (smoke, a child with something dangerous, a fall, crying, a stranger, self-harm, injury). `Cue.to_wire()` refuses a kind outside the fixed list, a bad score or an unknown field, so a cue never carries words, pictures or sound; `send_cue`, `send_answer` and `send_adult_arrived` use any `pairing_flow.Send`. It decides nothing and keeps nothing: Home ranks, speaks the calm line and tells the adults. Needs spec 0.1.626 for a robot session to reach the routes. The robot-side detectors stay in each bot's repository.
