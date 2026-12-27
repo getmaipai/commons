@@ -99,7 +99,7 @@ input.tx{border:0;background:none;color:var(--fg);font:400 17px/1.2 var(--font);
 
 JS = r"""
 /* ---- the settings engine (settings_ui/shell.py) ---- */
-const NAV2=__NAV__,SIDE2=NAV2.concat(__SIDE_EXTRA__),HIDDEN=__HIDDEN__,FRONT=__FRONT__,ROUTES=__ROUTES__,WRAPPED=__WRAPPED__,GSTART=__GSTART__,PATHS=__PATHS__,BRAND=__BRAND__,SPONSOR='__SPONSOR__';
+const NAV2=__NAV__,SIDE2=NAV2.concat(__SIDEEXTRA__),HIDDEN=__HIDDEN__,FRONT=__FRONT__,ROUTES=__ROUTES__,WRAPPED=__WRAPPED__,GSTART=__GSTART__,PATHS=__PATHS__,BRAND=__BRAND__,SPONSOR='__SPONSOR__';
 const SECT='/settings/',HOME=__HOME__,NAVIDS=new Set(NAV2.map(n=>n[0]));
 const STOCK=__STOCK__;const STOCKNAME=()=>T(STOCK&&STOCK.label?STOCK.label:'Stock'); /* the bot's stock brain from its identity (null: it has none), shared by the AI pages */
 __RESOLVE__
@@ -330,7 +330,7 @@ def tokens(table: SettingsTable, code: str) -> dict[str, str]:
         "LANG": code,
         "API": prefix,
         "NAV": _json(nav_items(table)),
-        "SIDE_EXTRA": _json([list(item) for item in shell_style.side_items()[len(shell_style.nav()) :]]),  # sidebar only (Mind)
+        "SIDEEXTRA": _json([list(item) for item in shell_style.side_items()[len(shell_style.nav()) :]]),  # sidebar only (Mind)
         "HIDDEN": _json(hidden_pages(table)),
         "FRONT": _json(front_pages(table)),
         "ROUTES": _json(dict(table.routes)),
