@@ -61,11 +61,34 @@ OLD_IDS = {
 } | {"home/home", "account/account"}
 
 
+PERSON_PAGES = ["account", "look", "assistant", "notifications", "privacy-memory"]
+HOUSEHOLD_PAGES = ["people-safety", "ai-media", "devices", "connections", "system"]
+# Section ids of the fifteen-page menu. legacy-sections.json still points at
+# them; Home forwards each one to its place in the ten-page menu.
+RETIRED_PAGES = {
+    "profile",
+    "appearance",
+    "voice",
+    "data",
+    "chat",
+    "household",
+    "privacy",
+    "stack",
+    "media",
+    "home-voice",
+    "search",
+    "apps",
+    "backups",
+    "advanced",
+}
+
+
 def test_every_area_parses_and_page_counts_are_correct():
     assert [a["id"] for a in FILE["areas"]] == ["settings"]
-    assert len(FILE["areas"][0]["sections"]) == 15
-    assert sum(s["scope"] == "person" for s in FILE["areas"][0]["sections"]) == 6
-    assert sum(s["scope"] == "household" for s in FILE["areas"][0]["sections"]) == 9
+    sections = FILE["areas"][0]["sections"]
+    assert [s["id"] for s in sections if s["scope"] == "person"] == PERSON_PAGES
+    assert [s["id"] for s in sections if s["scope"] == "household"] == HOUSEHOLD_PAGES
+    assert len(sections) == 10
     for area in FILE["areas"]:
         SettingsArea.model_validate(area)
 
@@ -74,7 +97,9 @@ def test_registry_groups_are_once_or_not_placed():
     drawn = defaultdict(int)
     for area in FILE["areas"]:
         for section in area["sections"]:
-            for card in section.get("cards", []):
+            pages = section.get("pages", [])
+            paged = [card for page in pages for card in page.get("cards", [])]
+            for card in section.get("cards", []) + paged:
                 if card.get("group"):
                     drawn[(card["scope"], card["group"])] += 1
                 for group in card.get("groups", []):
@@ -87,41 +112,19 @@ def test_registry_groups_are_once_or_not_placed():
     assert all(drawn[g] + (g in parked) == 1 for g in groups)
 
 
-def test_tab_view_and_audience_constraints_and_robot_detail():
-    home = FILE["areas"][0]
-    assert [s["id"] for s in home["sections"] if s["scope"] == "household"] == [
-        "household",
-        "privacy",
-        "stack",
-        "media",
-        "home-voice",
-        "search",
-        "apps",
-        "backups",
-        "advanced",
-    ]
-    apps = next(s for s in home["sections"] if s["id"] == "apps")
-    assert apps["detail"]["param"] == "id"
-    assert [t["id"] for t in apps["detail"]["tabs"]] == [
+def test_no_page_has_tabs_and_a_device_has_a_detail_page():
+    sections = FILE["areas"][0]["sections"]
+    assert not any(s.get("tabs") for s in sections)
+    devices = next(s for s in sections if s["id"] == "devices")
+    assert devices["detail"]["param"] == "id"
+    assert [t["id"] for t in devices["detail"]["tabs"]] == [
         "overview",
         "behaviour",
         "access",
     ]
-    stack = next(s for s in home["sections"] if s["id"] == "stack")
-    assert [t["id"] for t in stack["tabs"]] == [
-        "general",
-        "models",
-        "engines",
-        "styles",
-        "monitor",
-        "maintain",
-    ]
-    media = next(s for s in home["sections"] if s["id"] == "media")
-    assert [t["id"] for t in media["tabs"]] == ["pictures", "videos", "music"]
-    assert "media-library" not in {t["id"] for t in media["tabs"]}
 
 
-def test_legacy_map_covers_every_old_section_and_targets_existing_page_tabs():
+def test_legacy_map_covers_every_old_section_and_targets_known_pages():
     ids = [f"{x['old']['area']}/{x['old']['section']}" for x in LEGACY]
     assert len(ids) == len(set(ids))
     assert set(ids) == OLD_IDS
@@ -130,7 +133,5 @@ def test_legacy_map_covers_every_old_section_and_targets_existing_page_tabs():
         if target is None:
             assert row.get("reason")
             continue
-        area = next(a for a in FILE["areas"] if a["id"] == target["area"])
-        page = next(s for s in area["sections"] if s["id"] == target["section"])
-        if "new" in row and "tab" in target:
-            assert target["tab"] in {t["id"] for t in page["tabs"]}
+        assert target["area"] == "settings"
+        assert target["section"] in RETIRED_PAGES | set(PERSON_PAGES + HOUSEHOLD_PAGES)
