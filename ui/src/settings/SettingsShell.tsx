@@ -11,7 +11,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator } from "../ui/breadcrumb";
-import { resolveHref, visibleGroups, visiblePages, type Section, type SettingsAreaDef, type SettingsViewer, type SettingsTab } from "./settingsAudience";
+import { resolveHref, childPages, pageChain, visibleGroups, type Section, type SettingsAreaDef, type SettingsViewer, type SettingsTab } from "./settingsAudience";
 import { Item, ItemContent, ItemDescription, ItemTitle } from "../dashboard/components/ui/item";
 import { i18n } from "@/kit/i18n";
 
@@ -136,6 +136,9 @@ export function SettingsShell({
   const groups = visibleGroups(area, viewer, registry, honouredBy);
   const active = groups.flatMap((g) => g.sections).find((s) => s.id === activeSection);
   const openPage = active?.pages?.find((p) => p.id === activePage);
+  // The phone back row names where it goes: the step above on a detail page, else the area.
+  const above = openPage && active ? (pageChain(active, openPage.id).at(-2)?.label ?? active.label) : undefined;
+  const backLabel = trail && trail.length > 1 ? trail[trail.length - 2]!.label : (above ?? area.title);
   const searchLabel = labels?.search ?? i18n._({ id: "ui.Search", message: "Search" });
   const title = searching ? (labels?.results ?? i18n._({ id: "ui.Results", message: "Results" })) : (openPage?.label ?? active?.label ?? area.title);
   const showColumn = !active || searching;
@@ -241,7 +244,7 @@ export function SettingsShell({
               data-slot="settings-back"
             >
               <ChevronLeft aria-hidden className="size-4" />
-              <span>{area.title}</span>
+              <span>{backLabel}</span>
             </SidebarMenuButton>
           ) : null}
           <div data-slot="settings-content-header" className="sticky top-0 z-10 -mx-6 mb-10 bg-settings-page px-6">
@@ -264,7 +267,7 @@ export function SettingsShell({
           ) : null}
           </div>
           <SettingsHeadingLevelContext.Provider value={2}>{children}</SettingsHeadingLevelContext.Provider>
-          {!searching && active && !openPage ? visiblePages(active, viewer).map((page) => (
+          {!searching && active ? childPages(active, viewer, openPage?.id, registry, honouredBy).map((page) => (
             <Item key={page.id} size="setting" render={<button type="button" onClick={() => onOpenPage?.(page.id)} aria-label={page.summary ? `${page.label}: ${page.summary}` : page.label} />} className="w-full text-left"><ItemContent><ItemTitle>{page.label}</ItemTitle>{page.summary ? <ItemDescription>{page.summary}</ItemDescription> : null}</ItemContent><ChevronRight aria-hidden className="size-4 shrink-0 text-settings-arrow" /></Item>
           )) : null}
         </div>

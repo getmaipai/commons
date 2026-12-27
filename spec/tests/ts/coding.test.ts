@@ -72,7 +72,7 @@ test("all seven person keys keep their band defaults and guardian controls", () 
 test("the thinking budget and admin ceiling are integer token settings and never enable minor thinking", () => {
   for (const name of ["thinking_budget", "thinking_budget_ceiling"]) {
     expect(key(name)).toMatchObject({ scope: "household", selector: "number", default: 2000,
-      range: { min: 0, step: 1 }, level: "advanced", lives_in: "household.coding_limits" });
+      range: { min: 0, step: 1 }, level: "advanced", lives_in: "household.coding_budgets" });
     expect(key(name).help).toMatch(/minor/i);
   }
   expect(key("thinking_budget").help).toContain("A client cannot raise it past that ceiling");
@@ -88,13 +88,13 @@ test("gateway limits and idle unload keep the design defaults", () => {
 
 test("Home coding engine controls have their defaults, ranges and copy", () => {
   expect(key("yield_to_chat")).toMatchObject({ scope: "household", selector: "boolean", default: true,
-    level: "advanced", lives_in: "household.coding_limits", honoured_by: ["home"],
+    level: "advanced", lives_in: "household.coding_budgets", honoured_by: ["home"],
     copy: { does: "Coding waits while chat is answering" } });
   expect(key("engine")).toMatchObject({ scope: "household", selector: "select", default: "auto",
     range: { options: ["auto", "splash", "llama-server"] }, level: "advanced",
-    lives_in: "household.coding", honoured_by: ["home"] });
+    lives_in: "household.coding_access", honoured_by: ["home"] });
   expect(key("splash_cache_gb")).toMatchObject({ scope: "household", selector: "number", default: 8,
-    range: { min: 1, max: 64, step: 1 }, level: "advanced", lives_in: "household.coding",
+    range: { min: 1, max: 64, step: 1 }, level: "advanced", lives_in: "household.coding_access",
     honoured_by: ["home"] });
   for (const name of ["engine", "splash_cache_gb"]) expect(key(name).copy.does.length).toBeGreaterThan(0);
   expect(SettingsKey.parse(read("fixtures/records/settings-key.coding-engine.example.json")))
@@ -159,5 +159,5 @@ test("the tool quiet limit is a household number, default 30 minutes, minimum 1"
 });
 
 test("full access for outside agents is a household switch, on by default", () => {
-  expect(key("allow_full_access")).toMatchObject({ scope: "household", selector: "boolean", default: true, level: "advanced", lives_in: "household.coding", honoured_by: ["home"] });
+  expect(key("allow_full_access")).toMatchObject({ scope: "household", selector: "boolean", default: true, level: "advanced", lives_in: "household.coding_access", honoured_by: ["home"] });
 });

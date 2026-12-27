@@ -429,6 +429,10 @@ class Page(BaseModel):
     )
     id: constr(pattern=r'^[a-z][a-z0-9-]{0,31}$')
     label: constr(min_length=1, max_length=40)
+    parent: constr(pattern=r'^[a-z][a-z0-9-]{0,31}$') | None = Field(
+        None,
+        description='The id of the page in the same section this page opens from. Absent: the page opens from the section.',
+    )
     summary: constr(min_length=1, max_length=160) | None = None
     cards: list[Card] | None = Field(None, min_length=1)
     view: (

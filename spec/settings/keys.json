@@ -143,7 +143,7 @@
     "help": "Once total backup storage passes this, the oldest backups are deleted first - checked after the normal seven-daily/four-weekly/three-monthly schedule. 0 means no extra limit.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.storage",
+    "lives_in": "household.storage_advanced",
     "honoured_by": [
       "home"
     ]
@@ -178,7 +178,7 @@
     "help": "0 lets the hub pick the largest context that fits this computer's memory. A higher number can run out of memory; a lower one leaves headroom but remembers less of the conversation.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.ai_advanced",
+    "lives_in": "household.ai_advanced_chat",
     "honoured_by": [
       "home"
     ]
@@ -199,7 +199,7 @@
     "help": "\"Auto\" lets the hub decide based on the model and the quantized-KV-cache setting. Flash attention speeds up longer conversations; a very old GPU may not support it.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.ai_advanced",
+    "lives_in": "household.ai_advanced_chat",
     "honoured_by": [
       "home"
     ]
@@ -220,7 +220,7 @@
     "help": "\"Auto\" quantizes the conversation cache to fit more context in the same memory, with a small quality tradeoff. \"Full\" uses full precision: more accurate, uses roughly twice the memory for the same context size.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.ai_advanced",
+    "lives_in": "household.ai_advanced_chat",
     "honoured_by": [
       "home"
     ]
@@ -586,7 +586,7 @@
       "adult": "standard"
     },
     "secret": false,
-    "lives_in": "profile.ease",
+    "lives_in": "profile.ease_reading",
     "honoured_by": [
       "home"
     ]
@@ -622,7 +622,7 @@
       }
     },
     "secret": false,
-    "lives_in": "profile.ease",
+    "lives_in": "profile.ease_reading",
     "honoured_by": [
       "home"
     ]
@@ -658,7 +658,7 @@
       }
     },
     "secret": false,
-    "lives_in": "profile.ease",
+    "lives_in": "profile.ease_reading",
     "honoured_by": [
       "home"
     ]
@@ -694,7 +694,7 @@
       }
     },
     "secret": false,
-    "lives_in": "profile.ease",
+    "lives_in": "profile.ease_reading",
     "honoured_by": [
       "home"
     ]
@@ -1102,7 +1102,7 @@
     "help": "The model decides when to search the web; this setting only chooses whether Home also counts the searches it skipped that looked needed (Shadow, the default), makes up for them (Rescue), or does neither (Off).",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.ai_advanced",
+    "lives_in": "household.ai_advanced_chat",
     "honoured_by": [
       "home"
     ]
@@ -1122,7 +1122,7 @@
     "help": "After an adult reply, Home can ask the Stack whether specific names, numbers, or dates lack a basis. Shadow only counts the result; it never changes the reply.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.ai_advanced",
+    "lives_in": "household.ai_advanced_chat",
     "honoured_by": [
       "home"
     ]
@@ -1716,7 +1716,7 @@
     "help": "How long chat history is kept before it's deleted. A safety-flagged conversation involving a teen or child is always kept for at least 90 days regardless of this setting.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.system",
+    "lives_in": "household.system_advanced",
     "honoured_by": [
       "home"
     ]
@@ -1819,7 +1819,7 @@
     "help": "How often Home checks enabled news feeds. At least 900 seconds.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.news",
+    "lives_in": "household.news_advanced",
     "honoured_by": [
       "home"
     ]
@@ -1836,7 +1836,7 @@
     "help": "How long Home keeps news items and stories.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.news",
+    "lives_in": "household.news_advanced",
     "honoured_by": [
       "home"
     ]
@@ -1850,7 +1850,7 @@
     "help": "Turn the household news shelf on or off.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.news",
+    "lives_in": "household.news_advanced",
     "honoured_by": [
       "home"
     ]
@@ -1960,7 +1960,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.news",
+    "lives_in": "household.news_advanced",
     "honoured_by": [
       "home"
     ]
@@ -1977,7 +1977,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.news",
+    "lives_in": "household.news_advanced",
     "honoured_by": [
       "home"
     ]
@@ -1994,7 +1994,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.news",
+    "lives_in": "household.news_advanced",
     "honoured_by": [
       "home"
     ]
@@ -2008,7 +2008,7 @@
     "help": "Keep full text ready for followed channels and the top stories in Today. On by default. Home tries each item only once, at most one every 30 seconds for each site (so no one site is flooded) and 150 per site in 24 hours. It follows each site's robots rules and pauses on the first block. Turn this off to load pages only when someone opens or saves a story.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.news",
+    "lives_in": "household.news_advanced",
     "honoured_by": [
       "home"
     ]
@@ -2022,7 +2022,7 @@
     "help": "Show the picture each news story came with. Home asks the publisher for a picture once, the first time a screen shows that story, and keeps a copy; it never fetches pictures in the background. Turn this off and News shows text only.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.news",
+    "lives_in": "household.news_advanced",
     "honoured_by": [
       "home"
     ]
@@ -2039,7 +2039,7 @@
     "help": "How much disk space News pictures may use. When it fills, Home removes the pictures nobody has looked at for the longest time. A picture nobody opens for 14 days is removed either way.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.news",
+    "lives_in": "household.news_advanced",
     "honoured_by": [
       "home"
     ]
@@ -2065,7 +2065,7 @@
     "label": "Telegram me when backups start failing",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_system",
     "honoured_by": [
       "home"
     ]
@@ -2109,7 +2109,7 @@
     "label": "Telegram me when a coding session needs me",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_coding",
     "honoured_by": [
       "home"
     ],
@@ -2125,7 +2125,7 @@
     "label": "Telegram me when a coding session finishes",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_coding",
     "honoured_by": [
       "home"
     ],
@@ -2141,7 +2141,7 @@
     "label": "Telegram me when a coding workspace is about to expire",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_coding",
     "honoured_by": [
       "home"
     ],
@@ -2157,7 +2157,7 @@
     "label": "Telegram me when a Stack engine reports an open warning or critical problem",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_system",
     "honoured_by": [
       "home"
     ]
@@ -2170,7 +2170,7 @@
     "label": "Telegram me when a Stack engine updates",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_system",
     "honoured_by": [
       "home"
     ]
@@ -2183,7 +2183,7 @@
     "label": "Telegram me when a Stack engine has an update available",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_system",
     "honoured_by": [
       "home"
     ]
@@ -2196,7 +2196,7 @@
     "label": "Telegram me when a Stack engine fails to update",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_system",
     "honoured_by": [
       "home"
     ]
@@ -2226,7 +2226,7 @@
     "label": "Telegram me when someone shares a file with the household",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_home",
     "honoured_by": [
       "home"
     ]
@@ -2239,7 +2239,7 @@
     "label": "Telegram me when someone shares a file with me",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_home",
     "honoured_by": [
       "home"
     ]
@@ -2252,7 +2252,7 @@
     "label": "Telegram me when I have trouble remembering something from our conversation",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_home",
     "honoured_by": [
       "home"
     ]
@@ -2265,7 +2265,7 @@
     "label": "Telegram me when I remember something from our conversation",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_home",
     "honoured_by": [
       "home"
     ]
@@ -2278,7 +2278,7 @@
     "label": "Telegram me when a model download fails",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_system",
     "honoured_by": [
       "home"
     ]
@@ -2291,7 +2291,7 @@
     "label": "Telegram me when a model finishes downloading",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_system",
     "honoured_by": [
       "home"
     ]
@@ -2304,7 +2304,7 @@
     "label": "Telegram me when a child or teen's profile band updates on a birthday",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_home",
     "honoured_by": [
       "home"
     ]
@@ -2317,7 +2317,7 @@
     "label": "Telegram me about new Repairs items",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_system",
     "honoured_by": [
       "home"
     ]
@@ -2376,7 +2376,7 @@
     "help": "Deliver time-sensitive notifications through a robot channel when one is configured. Private notification content is never spoken.",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.notifications",
+    "lives_in": "person.quiet_hours",
     "honoured_by": [
       "home"
     ]
@@ -2389,7 +2389,7 @@
     "label": "Telegram me when a MaiPai Home update is available",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_system",
     "honoured_by": [
       "home"
     ]
@@ -2403,7 +2403,7 @@
     "help": "Leave unset to inherit household quiet hours. A parent sets this for a child; teens can set their own.",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.notifications",
+    "lives_in": "person.quiet_hours",
     "honoured_by": [
       "home"
     ]
@@ -2417,7 +2417,7 @@
     "help": "Leave unset to inherit household quiet hours. A parent sets this for a child; teens can set their own.",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.notifications",
+    "lives_in": "person.quiet_hours",
     "honoured_by": [
       "home"
     ]
@@ -3409,7 +3409,7 @@
     "help": "Spoken after a mapped safety alarm for a child.",
     "level": "basic",
     "secret": false,
-    "lives_in": "robot.settings",
+    "lives_in": "robot.alarm",
     "honoured_by": [
       "home"
     ]
@@ -3427,7 +3427,7 @@
     "help": "Repeat between 10 and 60 seconds; 20 seconds by default.",
     "level": "basic",
     "secret": false,
-    "lives_in": "robot.settings",
+    "lives_in": "robot.alarm",
     "honoured_by": [
       "home"
     ]
@@ -3460,7 +3460,7 @@
     "help": "The fixed alarm voice; the deterministic alarm path does not use a model.",
     "level": "basic",
     "secret": false,
-    "lives_in": "robot.settings",
+    "lives_in": "robot.alarm",
     "honoured_by": [
       "home"
     ]
@@ -3478,7 +3478,7 @@
     "help": "Alarm volume has a hard floor of 70; Home enforces the floor.",
     "level": "basic",
     "secret": false,
-    "lives_in": "robot.settings",
+    "lives_in": "robot.alarm",
     "honoured_by": [
       "home"
     ]
@@ -3523,7 +3523,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.search",
+    "lives_in": "household.search_advanced",
     "honoured_by": [
       "home"
     ]
@@ -3540,7 +3540,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.search",
+    "lives_in": "household.search_advanced",
     "honoured_by": [
       "home"
     ]
@@ -3557,7 +3557,7 @@
     "help": "Maximum disk space used for cached search pages. The default is 2 GB on p16 and 10 GB on p64 and p128.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.search",
+    "lives_in": "household.search_advanced",
     "honoured_by": [
       "home"
     ]
@@ -3701,7 +3701,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.search",
+    "lives_in": "household.search_advanced",
     "honoured_by": [
       "home"
     ]
@@ -3732,7 +3732,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.search",
+    "lives_in": "household.search_advanced",
     "honoured_by": [
       "home"
     ]
@@ -4051,7 +4051,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.blocked_sites",
+    "lives_in": "household.blocked_sites_by_age",
     "honoured_by": [
       "home"
     ]
@@ -4068,7 +4068,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.blocked_sites",
+    "lives_in": "household.blocked_sites_by_age",
     "honoured_by": [
       "home"
     ]
@@ -4085,7 +4085,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.blocked_sites",
+    "lives_in": "household.blocked_sites_by_age",
     "honoured_by": [
       "home"
     ]
@@ -4102,7 +4102,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.blocked_sites",
+    "lives_in": "household.blocked_sites_by_age",
     "honoured_by": [
       "home"
     ]
@@ -4119,7 +4119,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.blocked_sites",
+    "lives_in": "household.blocked_sites_by_age",
     "honoured_by": [
       "home"
     ]
@@ -4136,7 +4136,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.blocked_sites",
+    "lives_in": "household.blocked_sites_by_age",
     "honoured_by": [
       "home"
     ]
@@ -4189,7 +4189,7 @@
     "help": "Check the Wayback Machine when a cited page returns not found.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.search",
+    "lives_in": "household.search_advanced",
     "honoured_by": [
       "home"
     ]
@@ -4249,7 +4249,7 @@
     "help": "The name MaiPai looks up once a minute to check whether internet name lookups work.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.status",
+    "lives_in": "household.status_advanced",
     "honoured_by": [
       "home"
     ]
@@ -4277,7 +4277,7 @@
     "help": "The public IP address MaiPai connects to once a minute without sending data.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.status",
+    "lives_in": "household.status_advanced",
     "honoured_by": [
       "home"
     ]
@@ -4295,7 +4295,7 @@
     "help": "The port MaiPai opens and immediately closes without sending data.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.status",
+    "lives_in": "household.status_advanced",
     "honoured_by": [
       "home"
     ]
@@ -4309,7 +4309,7 @@
     "help": "A Repairs item is raised below this. 0 uses the built-in rule: the larger of 30 GB and 10 percent of the drive.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.storage",
+    "lives_in": "household.storage_advanced",
     "honoured_by": [
       "home"
     ]
@@ -4323,7 +4323,7 @@
     "help": "Downloads, backups and picture, video and music making are refused below this. 0 uses the built-in rule: the larger of 10 GB and 3 percent of the drive.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.storage",
+    "lives_in": "household.storage_advanced",
     "honoured_by": [
       "home"
     ]
@@ -4919,7 +4919,7 @@
     "help": "Allows a requested camera turn. Frames are never kept for a child.",
     "level": "basic",
     "secret": false,
-    "lives_in": "robot.settings",
+    "lives_in": "robot.alarm",
     "honoured_by": [
       "home"
     ]
@@ -4953,7 +4953,7 @@
     },
     "level": "basic",
     "secret": false,
-    "lives_in": "household.ai_advanced",
+    "lives_in": "household.ai_advanced_voice",
     "honoured_by": [
       "home"
     ]
@@ -4967,7 +4967,7 @@
     "help": "Needed to clone a voice from a recording and to download styles that ask you to accept terms. Create a read token at huggingface.co/settings/tokens and paste it here. Voice cloning also needs the terms accepted at huggingface.co/kyutai/pocket-tts.",
     "level": "advanced",
     "secret": true,
-    "lives_in": "household.ai_advanced",
+    "lives_in": "household.ai_advanced_voice",
     "honoured_by": [
       "home"
     ]
@@ -4981,7 +4981,7 @@
     "help": "While you are still finishing a sentence, Home begins working out its answer from what it has heard so far. If the words change, the early start is thrown away and nothing is kept. Adults only. Off until it is measured.",
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.ai_advanced",
+    "lives_in": "household.ai_advanced_voice",
     "honoured_by": [
       "home"
     ]
@@ -5709,7 +5709,7 @@
     },
     "level": "basic",
     "secret": false,
-    "lives_in": "household.ai_advanced",
+    "lives_in": "household.ai_advanced_chat",
     "honoured_by": [
       "home"
     ]
@@ -5889,7 +5889,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.coding",
+    "lives_in": "household.coding_access",
     "honoured_by": [
       "home"
     ]
@@ -6091,7 +6091,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.coding",
+    "lives_in": "household.coding_access",
     "honoured_by": [
       "home"
     ]
@@ -6108,7 +6108,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.coding_limits",
+    "lives_in": "household.coding_budgets",
     "honoured_by": [
       "home"
     ],
@@ -6129,7 +6129,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.coding_limits",
+    "lives_in": "household.coding_budgets",
     "honoured_by": [
       "home"
     ],
@@ -6150,7 +6150,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.coding_limits",
+    "lives_in": "household.coding_budgets",
     "honoured_by": [
       "home"
     ],
@@ -6171,7 +6171,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.coding_limits",
+    "lives_in": "household.coding_budgets",
     "honoured_by": [
       "home"
     ],
@@ -6192,7 +6192,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.coding_limits",
+    "lives_in": "household.coding_budgets",
     "honoured_by": [
       "home"
     ],
@@ -6213,7 +6213,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.coding_limits",
+    "lives_in": "household.coding_budgets",
     "honoured_by": [
       "home"
     ]
@@ -6235,7 +6235,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.coding",
+    "lives_in": "household.coding_access",
     "honoured_by": [
       "home"
     ],
@@ -6259,7 +6259,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.coding",
+    "lives_in": "household.coding_access",
     "honoured_by": [
       "home"
     ],
@@ -9053,7 +9053,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.ai_advanced",
+    "lives_in": "household.ai_advanced_chat",
     "honoured_by": [
       "home"
     ]
@@ -9070,7 +9070,7 @@
     },
     "level": "advanced",
     "secret": false,
-    "lives_in": "household.ai_advanced",
+    "lives_in": "household.ai_advanced_chat",
     "honoured_by": [
       "home"
     ]

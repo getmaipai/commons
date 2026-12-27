@@ -40,7 +40,7 @@ describe("groupSettings", () => {
     expect(groups[0]?.advanced).toHaveLength(0);
   });
 
-  test("an advanced key goes to the advanced list, unfolded under three", () => {
+  test("an advanced key goes to the advanced list, after the basic ones", () => {
     const groups = groupSettings(
       [key({ key: "household.retention", level: "advanced" })],
       [value({ key: "household.retention" })],
@@ -48,15 +48,6 @@ describe("groupSettings", () => {
       "home",
     );
     expect(groups[0]?.advanced).toHaveLength(1);
-    expect(groups[0]?.foldAdvanced).toBe(false);
-  });
-
-  test("three or more advanced keys in one section fold", () => {
-    const keys = ["a", "b", "c"].map((k) => key({ key: `household.${k}`, level: "advanced" }));
-    const values = ["a", "b", "c"].map((k) => value({ key: `household.${k}` }));
-    const groups = groupSettings(keys, values, "household", "home");
-    expect(groups[0]?.advanced).toHaveLength(3);
-    expect(groups[0]?.foldAdvanced).toBe(true);
   });
 
   test("expert-level keys are filtered out entirely", () => {

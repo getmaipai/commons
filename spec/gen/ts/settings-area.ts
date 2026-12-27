@@ -698,6 +698,14 @@ export const SettingsArea = z
                   .object({
                     id: z.string().regex(new RegExp("^[a-z][a-z0-9-]{0,31}$")),
                     label: z.string().min(1).max(40),
+                    /**The id of the page in the same section this page opens from. Absent: the page opens from the section.*/
+                    parent: z
+                      .string()
+                      .regex(new RegExp("^[a-z][a-z0-9-]{0,31}$"))
+                      .describe(
+                        "The id of the page in the same section this page opens from. Absent: the page opens from the section.",
+                      )
+                      .optional(),
                     summary: z.string().min(1).max(160).optional(),
                     cards: z
                       .array(

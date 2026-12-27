@@ -34,7 +34,7 @@ export interface AreaCard {
   tab?: string;
 }
 export interface AreaTab { id: string; label: string; view?: string; min_role?: Role; bands?: Band[]; needs?: string[] }
-export interface AreaPage { id: string; label: string; cards?: AreaCard[]; view?: string; min_role?: Role; bands?: Band[]; needs?: string[]; summary?: string }
+export interface AreaPage { id: string; label: string; parent?: string; cards?: AreaCard[]; view?: string; min_role?: Role; bands?: Band[]; needs?: string[]; summary?: string }
 export interface AreaDetail { param: string; view: string; tabs?: AreaTab[] }
 export interface AreaMatrixColumn { label: string; key: string; band: Band }
 export interface AreaMatrix { rows: string; rows_label?: string; columns: AreaMatrixColumn[]; locked_note?: string; unavailable_note?: string; save_error?: string }
@@ -193,6 +193,23 @@ export function checkAreas(file: AreasFile, registry: RegistryKey[]): string[] {
         if (s.bands && page.bands?.some((band) => !s.bands!.includes(band))) errors.push(`${pageWhere}: audience bands are broader than its section`);
         if (s.needs && s.needs.some((need) => !page.needs?.includes(need))) errors.push(`${pageWhere}: audience needs are broader than its section`);
         if (page.view !== undefined && !ALLOWED_VIEW_IDS.includes(page.view)) errors.push(`${pageWhere}: unknown view "${page.view}"`);
+      }
+      // A page that opens from another page (`parent`) is never broader than it, and the chain ends at the section.
+      for (const page of s.pages ?? []) {
+        if (page.parent === undefined) continue;
+        const pageWhere = `${where}/${page.id}`;
+        const seen = new Set([page.id]);
+        let up: AreaPage | undefined = page;
+        while (up?.parent !== undefined) {
+          const id: string = up.parent;
+          if (seen.has(id)) { errors.push(`${pageWhere}: parent pages loop at "${id}"`); break; }
+          seen.add(id);
+          up = (s.pages ?? []).find((candidate) => candidate.id === id);
+          if (!up) { errors.push(`${pageWhere}: unknown parent page "${id}"`); break; }
+          if (up.min_role && (!page.min_role || rank(page.min_role) > rank(up.min_role))) errors.push(`${pageWhere}: audience is broader than its parent page min_role ${up.min_role}`);
+          if (up.bands && page.bands?.some((band) => !up!.bands!.includes(band))) errors.push(`${pageWhere}: audience bands are broader than its parent page`);
+          if (up.needs && up.needs.some((need) => !page.needs?.includes(need))) errors.push(`${pageWhere}: audience needs are broader than its parent page`);
+        }
       }
       const allCards = [...(s.cards ?? []).map((card) => ({ card, page: undefined as AreaPage | undefined })), ...(s.pages ?? []).flatMap((page) => (page.cards ?? []).map((card) => ({ card, page })))];
       for (const { card: c, page } of allCards) {

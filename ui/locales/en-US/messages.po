@@ -754,7 +754,7 @@ msgid "ui.{title} progress"
 msgstr "{title} progress"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:259
+#: src/settings/SettingsShell.tsx:262
 msgid "ui.{title} sections"
 msgstr "{title} sections"
 
@@ -1369,7 +1369,7 @@ msgid "ui.AI budget in use"
 msgstr "AI budget in use"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:34
+#: src/settings/groupSettings.ts:31
 msgid "ui.AI model tuning"
 msgstr "AI model tuning"
 
@@ -1459,7 +1459,7 @@ msgid "ui.Allow once"
 msgstr "Allow once"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:62
+#: src/settings/groupSettings.ts:59
 msgid "ui.Allowance"
 msgstr "Allowance"
 
@@ -1541,7 +1541,7 @@ msgid "ui.App menu"
 msgstr "App menu"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:61
+#: src/settings/groupSettings.ts:58
 #: src/settings/SettingsShellShowcase.tsx:23
 msgid "ui.Appearance"
 msgstr "Appearance"
@@ -1812,7 +1812,7 @@ msgid "ui.Blends or wipes the two pictures where they meet. 0.3 to 1 second; 0 i
 msgstr "Blends or wipes the two pictures where they meet. 0.3 to 1 second; 0 is a cut. The preview cuts the picture; the export shows the effect."
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:25
+#: src/settings/groupSettings.ts:22
 msgid "ui.Blocked sites"
 msgstr "Blocked sites"
 
@@ -2149,7 +2149,7 @@ msgstr "Character: {name}"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/sidebar/sidebaritems.ts:73
-#: src/settings/groupSettings.ts:50
+#: src/settings/groupSettings.ts:47
 #: src/settings/SettingsShellShowcase.tsx:20
 #: src/settings/SettingsShellShowcase.tsx:47
 #: src/settings/SettingsShowcase.tsx:73
@@ -2757,7 +2757,7 @@ msgid "ui.Could not find your location just now. Try again, or choose a saved pl
 msgstr "Could not find your location just now. Try again, or choose a saved place."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:308
+#: src/settings/SettingsRenderer.tsx:299
 msgid "ui.Could not load settings."
 msgstr "Could not load settings."
 
@@ -2872,12 +2872,12 @@ msgid "ui.Could not play this on the other screen. Make sure it is on and signed
 msgstr "Could not play this on the other screen. Make sure it is on and signed in, then try again."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:207
+#: src/settings/SettingsRenderer.tsx:198
 msgid "ui.Could not reset that setting."
 msgstr "Could not reset that setting."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:31
+#: src/settings/SettingsRenderer.tsx:29
 msgid "ui.Could not save that change."
 msgstr "Could not save that change."
 
@@ -4452,11 +4452,6 @@ msgid "ui.Hidden for a day. It comes back if it is still true."
 msgstr "Hidden for a day. It comes back if it is still true."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:369
-msgid "ui.Hide {count} advanced settings"
-msgstr "Hide {count} advanced settings"
-
-#. js-lingui-explicit-id
 #: src/elements/adult-lock.tsx:352
 msgid "ui.Hide {word}"
 msgstr "Hide {word}"
@@ -4467,7 +4462,7 @@ msgid "ui.Hide reader toolbar"
 msgstr "Hide reader toolbar"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:278
+#: src/settings/SettingsShell.tsx:281
 msgid "ui.Hide settings sidebar"
 msgstr "Hide settings sidebar"
 
@@ -4782,7 +4777,7 @@ msgid "ui.Instrumental, no singing"
 msgstr "Instrumental, no singing"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:35
+#: src/settings/groupSettings.ts:32
 #: src/settings/SettingsShellShowcase.tsx:17
 msgid "ui.Integrations"
 msgstr "Integrations"
@@ -4910,7 +4905,7 @@ msgid "ui.Keep proportions"
 msgstr "Keep proportions"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:278
+#: src/settings/SettingsShell.tsx:281
 msgid "ui.Keep settings sidebar open"
 msgstr "Keep settings sidebar open"
 
@@ -4957,7 +4952,7 @@ msgid "ui.Kind of channel"
 msgstr "Kind of channel"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:262
+#: src/settings/SettingsRenderer.tsx:253
 msgid "ui.Kind of site"
 msgstr "Kind of site"
 
@@ -5224,7 +5219,7 @@ msgid "ui.Loading conversation"
 msgstr "Loading conversation"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:309
+#: src/settings/SettingsRenderer.tsx:300
 msgid "ui.Loading settings"
 msgstr "Loading settings"
 
@@ -5393,7 +5388,7 @@ msgid "ui.Made at home"
 msgstr "Made at home"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:38
+#: src/settings/groupSettings.ts:35
 msgid "ui.Mail checks"
 msgstr "Mail checks"
 
@@ -6020,12 +6015,12 @@ msgid "ui.My Location"
 msgstr "My Location"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:56
+#: src/settings/groupSettings.ts:53
 msgid "ui.My notifications"
 msgstr "My notifications"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:42
+#: src/settings/groupSettings.ts:39
 msgid "ui.My storage"
 msgstr "My storage"
 
@@ -6448,12 +6443,12 @@ msgid "ui.No selection. Drag on the ruler or a track to pick a range, or press [
 msgstr "No selection. Drag on the ruler or a track to pick a range, or press [ and ] at the playhead."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:343
+#: src/settings/SettingsRenderer.tsx:333
 msgid "ui.No settings match that search."
 msgstr "No settings match that search."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:343
+#: src/settings/SettingsRenderer.tsx:333
 msgid "ui.No settings yet."
 msgstr "No settings yet."
 
@@ -6614,6 +6609,7 @@ msgstr "Not seen lately"
 
 #. js-lingui-explicit-id
 #: src/settings/LocationField.tsx:247
+#: src/settings/SettingRow.tsx:188
 #: src/settings/SettingRow.tsx:190
 #: src/settings/SettingRow.tsx:192
 #: src/settings/SettingRow.tsx:331
@@ -6835,7 +6831,7 @@ msgstr "Notification sections"
 #: src/dashboard/layouts/full/vertical/header/Notifications.tsx:37
 #: src/dashboard/layouts/full/vertical/header/Notifications.tsx:55
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:190
-#: src/settings/groupSettings.ts:40
+#: src/settings/groupSettings.ts:37
 #: src/settings/SettingsShellShowcase.tsx:21
 msgid "ui.Notifications"
 msgstr "Notifications"
@@ -7120,7 +7116,7 @@ msgid "ui.Opening the mic"
 msgstr "Opening the mic"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:173
+#: src/settings/SettingsShell.tsx:176
 msgid "ui.Opens another page"
 msgstr "Opens another page"
 
@@ -7193,7 +7189,7 @@ msgid "ui.Other computer sizes"
 msgstr "Other computer sizes"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:37
+#: src/settings/groupSettings.ts:34
 msgid "ui.Other services"
 msgstr "Other services"
 
@@ -7424,7 +7420,7 @@ msgid "ui.Personal"
 msgstr "Personal"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:27
+#: src/settings/groupSettings.ts:24
 msgid "ui.Personality"
 msgstr "Personality"
 
@@ -8154,7 +8150,7 @@ msgid "ui.Reduced"
 msgstr "Reduced"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:46
+#: src/settings/groupSettings.ts:43
 msgid "ui.Reference library"
 msgstr "Reference library"
 
@@ -8584,7 +8580,7 @@ msgstr "Result:"
 #. js-lingui-explicit-id
 #: src/elements/result-feed.tsx:200
 #: src/primitives/AppDirectory.tsx:123
-#: src/settings/SettingsShell.tsx:140
+#: src/settings/SettingsShell.tsx:143
 msgid "ui.Results"
 msgstr "Results"
 
@@ -8889,7 +8885,7 @@ msgid "ui.Saved to your Library behind your Adult lock. Unlock it there to keep 
 msgstr "Saved to your Library behind your Adult lock. Unlock it there to keep editing it."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:296
+#: src/settings/SettingsRenderer.tsx:287
 #: src/stack/StackNotificationsPage.tsx:163
 msgid "ui.Saved."
 msgstr "Saved."
@@ -8954,8 +8950,8 @@ msgstr "scroll the page"
 #: src/elements/shortcut-sheet.tsx:44
 #: src/elements/weather-forecast-page.tsx:256
 #: src/schema/NodeRenderer.tsx:707
-#: src/settings/groupSettings.ts:48
-#: src/settings/SettingsShell.tsx:139
+#: src/settings/groupSettings.ts:45
+#: src/settings/SettingsShell.tsx:142
 #: src/stack/StackLoraAdd.tsx:92
 msgid "ui.Search"
 msgstr "Search"
@@ -9446,11 +9442,6 @@ msgid "ui.Shots"
 msgstr "Shots"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:369
-msgid "ui.Show {count} advanced settings"
-msgstr "Show {count} advanced settings"
-
-#. js-lingui-explicit-id
 #: src/stack/StackActivityPage.tsx:217
 msgid "ui.Show {count} more"
 msgstr "Show {count} more"
@@ -9531,7 +9522,7 @@ msgid "ui.Show reader toolbar"
 msgstr "Show reader toolbar"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:278
+#: src/settings/SettingsShell.tsx:281
 msgid "ui.Show settings sidebar"
 msgstr "Show settings sidebar"
 
@@ -10033,12 +10024,12 @@ msgid "ui.Stops while unplugged: {features}."
 msgstr "Stops while unplugged: {features}."
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:41
+#: src/settings/groupSettings.ts:38
 msgid "ui.Storage"
 msgstr "Storage"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:36
+#: src/settings/groupSettings.ts:33
 msgid "ui.Storage and files"
 msgstr "Storage and files"
 
@@ -10182,7 +10173,7 @@ msgstr "Switching to {name} restarts the browser and closes this page."
 
 #. js-lingui-explicit-id
 #: src/elements/composer.tsx:508
-#: src/settings/groupSettings.ts:24
+#: src/settings/groupSettings.ts:21
 msgid "ui.System"
 msgstr "System"
 
@@ -11758,7 +11749,7 @@ msgstr "Vocals"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio.tsx:135
-#: src/settings/groupSettings.ts:26
+#: src/settings/groupSettings.ts:23
 #: src/stack/activityWords.ts:40
 msgid "ui.Voice"
 msgstr "Voice"
@@ -11915,7 +11906,7 @@ msgid "ui.What happened to each model"
 msgstr "What happened to each model"
 
 #. js-lingui-explicit-id
-#: src/settings/groupSettings.ts:39
+#: src/settings/groupSettings.ts:36
 msgid "ui.What Home may notice"
 msgstr "What Home may notice"
 

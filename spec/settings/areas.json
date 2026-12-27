@@ -90,6 +90,18 @@
               "id": "shortcuts",
               "label": "Keyboard shortcuts",
               "view": "chat.shortcuts"
+            },
+            {
+              "id": "ease-reading",
+              "label": "Reading help",
+              "parent": "ease",
+              "cards": [
+                {
+                  "label": "Reading help",
+                  "group": "profile.ease_reading",
+                  "scope": "person"
+                }
+              ]
             }
           ]
         },
@@ -132,11 +144,6 @@
                 {
                   "label": "AI companions",
                   "group": "person.companions",
-                  "scope": "person"
-                },
-                {
-                  "label": "Synth controls",
-                  "group": "synths",
                   "scope": "person"
                 }
               ]
@@ -226,6 +233,18 @@
                 "teen",
                 "adult"
               ]
+            },
+            {
+              "id": "synths",
+              "label": "Synths",
+              "parent": "personality",
+              "cards": [
+                {
+                  "label": "Synth controls",
+                  "group": "synths",
+                  "scope": "person"
+                }
+              ]
             }
           ]
         },
@@ -250,8 +269,54 @@
                 {
                   "label": "Telegram",
                   "group": "person.telegram",
-                  "scope": "person",
-                  "collapsed": true
+                  "scope": "person"
+                }
+              ]
+            },
+            {
+              "id": "quiet",
+              "label": "Quiet hours",
+              "cards": [
+                {
+                  "label": "Quiet hours",
+                  "group": "person.quiet_hours",
+                  "scope": "person"
+                }
+              ]
+            },
+            {
+              "id": "telegram-home",
+              "label": "Home and files",
+              "parent": "telegram",
+              "cards": [
+                {
+                  "label": "Home and files",
+                  "group": "person.telegram_home",
+                  "scope": "person"
+                }
+              ]
+            },
+            {
+              "id": "telegram-coding",
+              "label": "Coding",
+              "parent": "telegram",
+              "cards": [
+                {
+                  "label": "Coding",
+                  "group": "person.telegram_coding",
+                  "scope": "person"
+                }
+              ]
+            },
+            {
+              "id": "telegram-system",
+              "label": "System",
+              "parent": "telegram",
+              "cards": [
+                {
+                  "label": "System",
+                  "group": "person.telegram_system",
+                  "scope": "person"
                 }
               ]
             }
@@ -410,6 +475,20 @@
                 }
               ],
               "min_role": "admin"
+            },
+            {
+              "id": "blocked-by-age",
+              "label": "By age group",
+              "parent": "blocked-sites",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "By age group",
+                  "group": "household.blocked_sites_by_age",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
             }
           ]
         },
@@ -710,12 +789,6 @@
                   "min_role": "admin"
                 },
                 {
-                  "label": "Model per job",
-                  "group": "household.ai_models",
-                  "scope": "household",
-                  "min_role": "admin"
-                },
-                {
                   "label": "Search and memory",
                   "links": [
                     {
@@ -760,12 +833,6 @@
                 {
                   "label": "Who can code",
                   "group": "household.coding_people",
-                  "scope": "household",
-                  "min_role": "admin"
-                },
-                {
-                  "label": "Sharing the computer",
-                  "group": "household.coding_limits",
                   "scope": "household",
                   "min_role": "admin"
                 }
@@ -875,19 +942,6 @@
                   "group": "household.media_online",
                   "scope": "household",
                   "min_role": "admin"
-                },
-                {
-                  "label": "Looking up songs online",
-                  "group": "household.media_lookups",
-                  "scope": "household",
-                  "collapsed": true,
-                  "min_role": "admin"
-                },
-                {
-                  "label": "Synths",
-                  "group": "synths",
-                  "scope": "household",
-                  "min_role": "admin"
                 }
               ],
               "min_role": "admin"
@@ -913,7 +967,142 @@
                   "group": "household.search",
                   "scope": "household",
                   "min_role": "admin"
-                },
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "books",
+              "label": "Offline books",
+              "view": "home.reference_library",
+              "cards": [
+                {
+                  "label": "Reference library",
+                  "group": "household.reference",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ],
+              "min_role": "admin"
+            },
+            {
+              "id": "per-job",
+              "label": "Model per job",
+              "parent": "models",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Model per job",
+                  "group": "household.ai_models",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
+            },
+            {
+              "id": "advanced-chat",
+              "label": "Chat tuning",
+              "parent": "advanced",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Chat tuning",
+                  "group": "household.ai_advanced_chat",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
+            },
+            {
+              "id": "advanced-voice",
+              "label": "Voice tuning",
+              "parent": "advanced",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Voice tuning",
+                  "group": "household.ai_advanced_voice",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
+            },
+            {
+              "id": "coding-access",
+              "label": "Access and engine",
+              "parent": "coding",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Access and engine",
+                  "group": "household.coding_access",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
+            },
+            {
+              "id": "coding-limits",
+              "label": "Session limits",
+              "parent": "coding",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Session limits",
+                  "group": "household.coding_limits",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
+            },
+            {
+              "id": "coding-budgets",
+              "label": "Usage and sharing",
+              "parent": "coding",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Usage and sharing",
+                  "group": "household.coding_budgets",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
+            },
+            {
+              "id": "music-synths",
+              "label": "Synths",
+              "parent": "music",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Synths",
+                  "group": "synths",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
+            },
+            {
+              "id": "lookups",
+              "label": "Looking up songs online",
+              "parent": "music",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Looking up songs online",
+                  "group": "household.media_lookups",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
+            },
+            {
+              "id": "news",
+              "label": "News",
+              "parent": "search",
+              "min_role": "admin",
+              "cards": [
                 {
                   "label": "News shelf",
                   "group": "household.news",
@@ -943,22 +1132,35 @@
                   },
                   "min_role": "admin"
                 }
-              ],
-              "min_role": "admin"
+              ]
             },
             {
-              "id": "books",
-              "label": "Offline books",
-              "view": "home.reference_library",
+              "id": "news-advanced",
+              "label": "Advanced",
+              "parent": "news",
+              "min_role": "admin",
               "cards": [
                 {
-                  "label": "Reference library",
-                  "group": "household.reference",
+                  "label": "News advanced",
+                  "group": "household.news_advanced",
                   "scope": "household",
                   "min_role": "admin"
                 }
-              ],
-              "min_role": "admin"
+              ]
+            },
+            {
+              "id": "search-advanced",
+              "label": "Advanced",
+              "parent": "search",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Search advanced",
+                  "group": "household.search_advanced",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
             }
           ]
         },
@@ -988,19 +1190,50 @@
               }
             ]
           },
-          "cards": [
+          "pages": [
             {
-              "label": "Robots",
-              "group": "home.robots",
-              "scope": "household"
+              "id": "robot-settings",
+              "label": "Robot settings",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Robots",
+                  "group": "home.robots",
+                  "scope": "household",
+                  "min_role": "admin"
+                },
+                {
+                  "label": "Robot",
+                  "group": "robot.settings",
+                  "scope": "household",
+                  "needs": [
+                    "robot.paired",
+                    "robots.enabled"
+                  ],
+                  "min_role": "admin"
+                }
+              ]
             },
             {
-              "label": "Robot",
-              "group": "robot.settings",
-              "scope": "household",
+              "id": "robot-alarm",
+              "label": "Alarm and camera",
+              "parent": "robot-settings",
               "needs": [
                 "robot.paired",
                 "robots.enabled"
+              ],
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Alarm and camera",
+                  "group": "robot.alarm",
+                  "scope": "household",
+                  "needs": [
+                    "robot.paired",
+                    "robots.enabled"
+                  ],
+                  "min_role": "admin"
+                }
               ]
             }
           ]
@@ -1212,6 +1445,47 @@
                 }
               ],
               "min_role": "admin"
+            },
+            {
+              "id": "advanced",
+              "label": "Advanced",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Advanced",
+                  "group": "household.system_advanced",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
+            },
+            {
+              "id": "storage-advanced",
+              "label": "Advanced",
+              "parent": "storage",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Storage limits",
+                  "group": "household.storage_advanced",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
+            },
+            {
+              "id": "checks-advanced",
+              "label": "Advanced",
+              "parent": "checks",
+              "min_role": "admin",
+              "cards": [
+                {
+                  "label": "Check addresses",
+                  "group": "household.status_advanced",
+                  "scope": "household",
+                  "min_role": "admin"
+                }
+              ]
             }
           ]
         }

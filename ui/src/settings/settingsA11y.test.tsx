@@ -3,7 +3,7 @@
 // axe-core on the real rendered shell (happy-dom has no layout, so the
 // colour and size rules are asserted from tokens and class contracts).
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
+import { cleanup, waitFor } from "@testing-library/react";
 import axe from "axe-core";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -65,14 +65,8 @@ async function violations(container: HTMLElement, rules: string[]) {
 }
 
 describe("KIT-SET-05 structure (axe)", () => {
-  test("1 aria-required-children: a card's separators and fold sit in a valid structure", async () => {
+  test("1 aria-required-children: a card's separators sit in a valid structure", async () => {
     const { container } = await renderShell("section");
-    // open the fold so the collapsible, its trigger and separators exist
-    const trigger = container.querySelector("[data-slot=collapsible-trigger]");
-    expect(trigger).not.toBeNull();
-    await act(async () => {
-      fireEvent.click(trigger!);
-    });
     expect(await violations(container, ["aria-required-children", "aria-required-parent"])).toEqual([]);
   });
 
@@ -135,9 +129,6 @@ describe("KIT-SET-05 touch targets and layout contracts", () => {
 
   test("6b a non-switch control stacks under the helper text on a phone; a switch stays beside it", async () => {
     const { container } = await renderShell("section");
-    await act(async () => {
-      fireEvent.click(container.querySelector("[data-slot=collapsible-trigger]")!);
-    });
     const rows = [...container.querySelectorAll("[data-slot=item][data-size=setting]")] as HTMLElement[];
     const text = rows.find((r) => r.getAttribute("data-setting-key") === "a.two")!;
     const toggle = rows.find((r) => r.getAttribute("data-setting-key") === "a.one")!;

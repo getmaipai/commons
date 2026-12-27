@@ -65,7 +65,8 @@ export interface Section {
   detail?: { param: string; view: string; tabs?: SettingsTab[] };
   pages?: AreaPage[];
 }
-export interface AreaPage extends Gated { id: string; label: string; summary?: string; cards?: AreaCard[]; view?: string }
+/** A detail page of a section. With `parent` it opens from that page instead of from the section. */
+export interface AreaPage extends Gated { id: string; label: string; parent?: string; summary?: string; cards?: AreaCard[]; view?: string }
 export type Card = AreaCard;
 export type SettingsTab = Gated & { id: string; label: string; view?: string };
 
@@ -169,7 +170,32 @@ export function visibleCards(section: Section, viewer: SettingsViewer, registry?
 }
 
 export function visiblePages(section: Section, viewer: SettingsViewer): AreaPage[] {
-  return (section.pages ?? []).filter((page) => audienceAllows(viewer, page));
+  return (section.pages ?? []).filter((page) => pageChain(section, page.id).every((step) => audienceAllows(viewer, step)));
+}
+
+/** The pages from the section down to `pageId`, that page last: the trail a host draws. Empty for an unknown id. */
+export function pageChain(section: Section, pageId: string): AreaPage[] {
+  const chain: AreaPage[] = [];
+  let next: string | undefined = pageId;
+  while (next !== undefined) {
+    const found: AreaPage | undefined = section.pages?.find((page) => page.id === next);
+    if (!found || chain.includes(found)) break;
+    chain.unshift(found);
+    next = found.parent;
+  }
+  return chain;
+}
+
+/** The page rows a section (no `parentId`) or a detail page lists. A sub-page with nothing this viewer may see is left out, so
+ * no row opens onto an empty page. */
+export function childPages(section: Section, viewer: SettingsViewer, parentId?: string, registry?: readonly SettingsKey[], honouredBy?: string): AreaPage[] {
+  return visiblePages(section, viewer).filter((page) => page.parent === parentId && pageHasContent(section, page, viewer, registry, honouredBy));
+}
+
+function pageHasContent(section: Section, page: AreaPage, viewer: SettingsViewer, registry?: readonly SettingsKey[], honouredBy?: string): boolean {
+  if (!page.parent || page.view || !page.cards) return true;
+  if (visibleCards({ ...section, cards: page.cards }, viewer, registry, honouredBy).length > 0) return true;
+  return childPages(section, viewer, page.id, registry, honouredBy).length > 0;
 }
 
 export function sectionVisible(section: Section, viewer: SettingsViewer, registry?: readonly SettingsKey[], honouredBy?: string): boolean {

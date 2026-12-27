@@ -106,7 +106,7 @@ describe("SettingsRenderer - cards and rows", () => {
 
   test("a secret key shows Set and never its value", async () => {
     mockApi(DEFS, { "search.brave_api_key": "BSA-secret-value" });
-    const { findByText, container } = renderWithQueryClient(<SettingsRenderer {...props} expandAdvanced />);
+    const { findByText, container } = renderWithQueryClient(<SettingsRenderer {...props} />);
     await findByText("Brave key");
     expect(container.innerHTML).not.toContain("BSA-secret-value");
   });
@@ -119,7 +119,7 @@ describe("SettingsRenderer - cards and rows", () => {
   });
 });
 
-describe("SettingsRenderer - advanced fold", () => {
+describe("SettingsRenderer - advanced rows", () => {
   const advanced: Def[] = [
     { key: "a.one", selector: "boolean", label: "Basic one", lives_in: "person.chat" },
     { key: "a.two", selector: "boolean", label: "Adv two", level: "advanced", lives_in: "person.chat" },
@@ -128,33 +128,18 @@ describe("SettingsRenderer - advanced fold", () => {
   ];
   beforeEach(() => mockApi(advanced));
 
-  test("three advanced keys fold behind a Show 3 advanced settings row that opens them", async () => {
-    const { findByRole, queryByText, getByText } = renderWithQueryClient(<SettingsRenderer {...props} />);
-    const trigger = await findByRole("button", { name: /Show 3 advanced settings/ });
-    expect(queryByText("Adv two")).toBeNull();
-    fireEvent.click(trigger);
-    await waitFor(() => expect(getByText("Adv two")).toBeTruthy());
+  test("advanced rows show after the basic ones, with no in-place fold", async () => {
+    const { findByText, getByText, queryByRole } = renderWithQueryClient(<SettingsRenderer {...props} />);
+    await findByText("Adv two");
     expect(getByText("Adv four")).toBeTruthy();
+    expect(queryByRole("button", { name: /advanced settings/ })).toBeNull();
   });
 
-  test("a focusKey inside the fold opens it and focuses that row", async () => {
+  test("a focusKey on an advanced row focuses it", async () => {
     Element.prototype.scrollIntoView = function () {};
     const view = renderWithQueryClient(<SettingsRenderer {...props} focusKey="a.three" />);
     await view.findByText("Adv three");
     await waitFor(() => expect(document.activeElement?.getAttribute("aria-label")).toBe("Adv three"));
-  });
-
-  test("expandAdvanced shows them with no fold", async () => {
-    const { findByText, queryByRole } = renderWithQueryClient(<SettingsRenderer {...props} expandAdvanced />);
-    await findByText("Adv two");
-    expect(queryByRole("button", { name: /advanced settings/ })).toBeNull();
-  });
-
-  test("a search match inside the fold surfaces directly", async () => {
-    const { findByText, queryByText, queryByRole } = renderWithQueryClient(<SettingsRenderer {...props} filter="adv three" />);
-    await findByText("Adv three");
-    expect(queryByText("Adv two")).toBeNull();
-    expect(queryByRole("button", { name: /advanced settings/ })).toBeNull();
   });
 });
 

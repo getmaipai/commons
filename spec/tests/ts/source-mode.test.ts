@@ -51,7 +51,7 @@ describe("KS-MODE-00 search source mode", () => {
       expect(() => SettingsKey.parse(e), key).not.toThrow();
       expect(e.scope, key).toBe("household");
       expect(e.selector, key).toBe("select");
-      expect(e.lives_in, key).toBe("household.search");
+      expect(e.lives_in, key).toBe(key.startsWith("search.source_mode.") ? "household.search_advanced" : "household.search");
       expect(e.honoured_by, key).toEqual(["home"]);
     }
     expect(find("search.source_mode").default).toBe(vocab.default);

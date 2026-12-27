@@ -11,9 +11,6 @@ export interface SettingsGroup {
   id: string;
   basic: MergedSetting[];
   advanced: MergedSetting[];
-  /** docs/SETTINGS.md Rule 4: advanced keys fold into one collapsed group
-   * only once there are three or more in a section; fewer show inline. */
-  foldAdvanced: boolean;
 }
 
 // No `section` is populated on any real registry key yet (both entries in
@@ -100,15 +97,12 @@ export function groupSettings(
     if (!resolved) continue;
     let group = groups.get(def.lives_in);
     if (!group) {
-      group = { id: def.lives_in, basic: [], advanced: [], foldAdvanced: false };
+      group = { id: def.lives_in, basic: [], advanced: [] };
       groups.set(def.lives_in, group);
     }
     const merged: MergedSetting = { def, resolved };
     if (def.level === "advanced" || def.level === "expert") group.advanced.push(merged);
     else group.basic.push(merged);
-  }
-  for (const group of groups.values()) {
-    group.foldAdvanced = group.advanced.length >= 3;
   }
   return [...groups.values()];
 }

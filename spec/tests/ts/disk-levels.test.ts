@@ -36,6 +36,6 @@ test("the two disk keys are numbers that default to 0 (use the rule) and live wi
   for (const name of ["storage.warn_free_gb", "storage.critical_free_gb"]) {
     const key = keys.find((k) => k.key === name);
     expect(key, name).toBeDefined();
-    expect(key).toMatchObject({ selector: "number", default: 0, lives_in: "household.storage", scope: "household" });
+    expect(key).toMatchObject({ selector: "number", default: 0, lives_in: "household.storage_advanced", scope: "household" });
   }
 });

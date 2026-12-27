@@ -5,11 +5,9 @@ import type { SettingsKey } from "@maipai/spec/gen/ts/settings-key.js";
 import type { ResolvedSetting } from "@/kit/settings/resolvedSetting";
 import { groupSettings, sectionTitle, type SettingsGroup, type MergedSetting } from "@/kit/settings/groupSettings";
 import { AsyncState } from "@/kit/primitives/AsyncState";
-import { getIcon } from "@/kit/icons";
 import { Alert, AlertDescription } from "../dashboard/components/ui/alert";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../dashboard/components/ui/collapsible";
 import { Empty, EmptyDescription, EmptyHeader } from "../dashboard/components/ui/empty";
-import { Item, ItemContent, ItemGroup, ItemSeparator, ItemTitle } from "../dashboard/components/ui/item";
+import { ItemGroup, ItemSeparator } from "../dashboard/components/ui/item";
 import { SettingRow, type BeforeChange, type SettingRowProps } from "./SettingRow";
 import type { PersonOption } from "./PersonMultiSelect";
 import type { PlaceAdapter } from "./LocationField";
@@ -40,9 +38,7 @@ interface SettingsRendererProps {
    * this product is never shown, regardless of scope. */
   honouredBy: string;
   /** Case-insensitive substring match over label and help text. A group
-   * with nothing matching renders nothing, and a match inside a folded
-   * advanced key surfaces directly rather than hiding behind "Show N
-   * advanced settings". */
+   * with nothing matching renders nothing. */
   filter?: string;
   /** Render only the named `lives_in` group(s) (a second page embedding
    * just its own group, such as Storage). Omitted: every eligible group. */
@@ -51,8 +47,6 @@ interface SettingsRendererProps {
    * `includeKeysByGroup`, which wins for a group it names. */
   includeKeys?: readonly string[];
   includeKeysByGroup?: Readonly<Record<string, readonly string[]>>;
-  /** Show advanced keys without the "Show N advanced settings" fold. */
-  expandAdvanced?: boolean;
   /** Include expert keys on a host-approved section. Omitted, expert keys
    * remain hidden, preserving the default settings surface. */
   includeExpert?: boolean;
@@ -95,14 +89,13 @@ interface SettingsRendererProps {
 // time (spec/settings/keys.json) and never changes while a household looks
 // at the page.
 const REGISTRY_QUERY_KEY = ["settings-registry"];
-const ChevronDown = getIcon("chevron-down");
 
 /** docs/SETTINGS.md's generic renderer, pointed at a scope: one card per
  * registry group (`lives_in`), one `SettingRow` per key, separated by
- * inset dividers, with a folded "Show N advanced settings" row once a
- * group has three or more advanced keys. Built from the shipped kit parts
- * only (Item, ItemGroup card, Switch, Select, Input, Button, Collapsible,
- * Alert, Empty). */
+ * inset dividers, advanced keys after the basic ones. Nothing folds in
+ * place: a long advanced set is its own detail page, declared in the area.
+ * Built from the shipped kit parts only (ItemGroup card, Switch, Select,
+ * Input, Button, Alert, Empty). */
 export function SettingsRenderer({
   scope,
   scopeValue,
@@ -111,7 +104,6 @@ export function SettingsRenderer({
   only,
   includeKeys,
   includeKeysByGroup,
-  expandAdvanced = false,
   includeExpert = false,
   titleOverrides = {},
   plainRows = false,
@@ -156,7 +148,6 @@ export function SettingsRenderer({
     });
   const [writeSaved, setWriteSaved] = useState(false);
   const [pendingKey, setPendingKey] = useState<string | null>(null);
-  const [advancedOpen, setAdvancedOpen] = useState<Record<string, boolean>>({});
   const rootRef = useRef<HTMLDivElement>(null);
   const focusedRef = useRef<string | null>(null);
 
@@ -332,7 +323,6 @@ export function SettingsRenderer({
                 ...first,
                 basic: groups.flatMap((g) => g.basic),
                 advanced: groups.flatMap((g) => g.advanced),
-                foldAdvanced: false,
               },
             ];
           }
@@ -348,41 +338,14 @@ export function SettingsRenderer({
           return (
             <div className="flex flex-col gap-14">
               {groups.map((group) => {
-                const folded = group.foldAdvanced && !expandAdvanced && !needle;
-                // A `#<key>` deep link to a folded advanced key opens its fold.
-                const open = Boolean(advancedOpen[group.id]) || (focusKey !== undefined && group.advanced.some((a) => a.def.key === focusKey));
                 const showMatrix = matrix !== undefined && only?.[0] === group.id && !needle;
                 const card = (
                   <ItemGroup variant={plainRows ? undefined : "card"}>
                     {showMatrix ? renderMatrix(matrix, values) : null}
                     {showMatrix && group.basic.length > 0 ? <ItemSeparator variant="inset" /> : null}
                     {renderRows(group.basic)}
-                    {group.advanced.length > 0 ? (
-                      folded ? (
-                        <Collapsible open={open} onOpenChange={(next) => setAdvancedOpen((prev) => ({ ...prev, [group.id]: next }))}>
-                          {group.basic.length > 0 ? <ItemSeparator variant="inset" /> : null}
-                          <CollapsibleTrigger
-                            render={<Item size="setting" render={<button type="button" />} className="w-full cursor-pointer text-left" />}
-                          >
-                            <ItemContent>
-                              <ItemTitle className="text-muted-foreground">
-                                {open ? i18n._({ id: "ui.Hide {count} advanced settings", message: "Hide {count} advanced settings", values: { count: group.advanced.length } }) : i18n._({ id: "ui.Show {count} advanced settings", message: "Show {count} advanced settings", values: { count: group.advanced.length } })}
-                              </ItemTitle>
-                            </ItemContent>
-                            <ChevronDown aria-hidden className={`size-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
-                          </CollapsibleTrigger>
-                          <CollapsibleContent>
-                            <ItemSeparator variant="inset" />
-                            {renderRows(group.advanced)}
-                          </CollapsibleContent>
-                        </Collapsible>
-                      ) : (
-                        <>
-                          {group.basic.length > 0 ? <ItemSeparator variant="inset" /> : null}
-                          {renderRows(group.advanced)}
-                        </>
-                      )
-                    ) : null}
+                    {group.advanced.length > 0 && (group.basic.length > 0 || showMatrix) ? <ItemSeparator variant="inset" /> : null}
+                    {renderRows(group.advanced)}
                   </ItemGroup>
                 );
                 return (

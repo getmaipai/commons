@@ -1,3 +1,7 @@
+## [spec-v0.1.630] - 2026-12-26
+
+- Settings pages hold at most ten rows: a detail page may open from another (`parent`), long groups are split into new `lives_in` groups, and no card folds its advanced keys in place. Every card keeps its access gates.
+
 ## [spec-v0.1.626] - 2026-12-26
 
 - `vocab/robot-network.json` gains the three routes of the urgent tier, so a paired robot can send an urgent cue and answer it: `POST /api/urgent/cues`, `POST /api/urgent/events/:eventId/answer` and `POST /api/urgent/events/:eventId/adult-arrived` (grant `control`, pairingGroup `core`). Additive. The routes do nothing until the household turns on `urgent.enabled` in Home.

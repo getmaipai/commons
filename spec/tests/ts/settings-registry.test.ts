@@ -405,7 +405,7 @@ describe("EASE-OF-USE-01 ease keys", () => {
       expect(e!.layers, n).toEqual(["band", "household", "person"]);
       expect(e!.merge, n).toBe("override");
       expect(e!.self_service, n).toBe(true);
-      expect(e!.lives_in, n).toBe("profile.ease");
+      expect(e!.lives_in, n).toBe(["reading_level", "explainers", "word_help", "read_aloud"].includes(n) ? "profile.ease_reading" : "profile.ease");
     }
   });
 

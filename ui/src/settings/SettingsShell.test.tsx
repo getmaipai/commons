@@ -142,6 +142,42 @@ describe("SettingsShell navigation", () => {
     expect(onOpenPage).toHaveBeenCalledWith("privacy");
   });
 
+  const nested = () => {
+    const base = area("chat");
+    return { ...base, sections: base.sections.map((s) => s.id !== "general" ? s : { ...s, pages: [
+      { id: "search", label: "Search" },
+      { id: "advanced", label: "Advanced", parent: "search" },
+      { id: "locked", label: "Locked", parent: "search", min_role: "admin" as const },
+      { id: "empty", label: "Empty", parent: "search", cards: [{ label: "Nothing", group: "household.none", scope: "household" as const }] },
+    ] }) };
+  };
+
+  test("a sub-page is listed on its parent page only, behind its gate, and never when it would be empty", () => {
+    const top = shell({ area: nested() }).view;
+    expect(within(content(top.container)).queryByRole("button", { name: "Advanced" })).toBeNull();
+    cleanup();
+    const onOpenPage = mock((_id: string) => {});
+    const { view } = shell({ area: nested(), activePage: "search", onOpenPage });
+    const pane = within(content(view.container));
+    expect(pane.queryByRole("button", { name: "Locked" })).toBeNull();
+    expect(pane.queryByRole("button", { name: "Empty" })).toBeNull();
+    fireEvent.click(pane.getByRole("button", { name: "Advanced" }));
+    expect(onOpenPage).toHaveBeenCalledWith("advanced");
+  });
+
+  test("the phone back row on a detail page names the step above it", () => {
+    const back = (over: Partial<SettingsShellProps>) => {
+      cleanup();
+      const { view } = shell({ area: nested(), onBack: () => {}, ...over });
+      return view.container.ownerDocument.body.querySelector("[data-slot=settings-back]")!.textContent;
+    };
+    const section = nested().sections.find((s) => s.id === "general")!.label;
+    expect(back({})).toBe("Chat settings");
+    expect(back({ activePage: "search" })).toBe(section);
+    expect(back({ activePage: "advanced" })).toBe("Search");
+    expect(back({ trail: [{ label: "Devices" }, { label: "Kitchen robot" }] })).toBe("Devices");
+  });
+
   test("a click on a section asks the host to open it, with the real href", () => {
     const { view, onNavigate } = shell();
     const link = view.getByText("Personalization").closest("a")!;
