@@ -1,3 +1,8 @@
+## [ui-v0.5.1041] - 2026-12-27
+
+- `InlineDiff` sits on the card surface, so it reads as a card against the thread.
+- Carries the thread tokens and `tone="attention"` listed under 0.5.1040, whose tag has a mismatched package version: pin this one.
+
 ## [ui-v0.5.1040] - 2026-12-27
 
 - Thread: `composerSuggestion: "only"` shows the suggestion in the composer without the follow-up chips.
