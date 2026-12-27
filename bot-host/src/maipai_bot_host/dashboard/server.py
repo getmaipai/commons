@@ -81,7 +81,7 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         if getattr(self, "_mind_set_cookie", False):
-            self.send_header("Set-Cookie", f"{local_guard.COOKIE}={self.server.auth.token}; Path=/; HttpOnly; SameSite=Strict")
+            self.send_header("Set-Cookie", f"{local_guard.COOKIE}={self.server.mind_auth().token}; Path=/; HttpOnly; SameSite=Strict")
         self.end_headers()
         self.wfile.write(body)
 
@@ -123,7 +123,7 @@ class _Handler(BaseHTTPRequestHandler):
             if not capabilities.supports("mind_view") or hooks.mind_source is None:
                 return self._error(HTTPStatus.NOT_FOUND, "not found")
             local = self._local_admin()
-            auth = self.server.auth
+            auth = self.server.mind_auth()
             by_token = auth is not None and auth.valid(self.headers, urlsplit(self.path).query, self.client_address[0])
             if not local and not by_token:
                 command = local_guard.token_command()
@@ -204,7 +204,7 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("Connection", "close")
         if getattr(self, "_mind_set_cookie", False):
-            self.send_header("Set-Cookie", f"{local_guard.COOKIE}={self.server.auth.token}; Path=/; HttpOnly; SameSite=Strict")
+            self.send_header("Set-Cookie", f"{local_guard.COOKIE}={self.server.mind_auth().token}; Path=/; HttpOnly; SameSite=Strict")
         self.end_headers()
         self.close_connection = True
         try:
@@ -213,13 +213,20 @@ class _Handler(BaseHTTPRequestHandler):
             self.wfile.write(f"data: {json.dumps(data)}\n\n".encode())
             self.wfile.flush()
             event_seq, frame_seq = initial["seq"], initial["frame_seq"]
+            last_senses = initial["senses"]
             while not self.server.stopping.is_set():
-                events, frame = hub.wait(event_seq, frame_seq, 5.0)
+                events, frame = hub.wait(event_seq, frame_seq, 1.0)
+                senses = hub.senses()
+                data = {}
+                if senses != last_senses:
+                    data["senses"] = senses
+                    last_senses = senses
                 if events:
-                    for event in events:
-                        data = {"event": event, "summary_changed": hub.snapshot()["summary_changed"]}
-                        self.wfile.write(f"data: {json.dumps(data)}\n\n".encode())
-                        event_seq = event["seq"]
+                    data["events"] = events
+                    data["summary_changed"] = hub.summary_changed()
+                    event_seq = events[-1]["seq"]
+                if data:
+                    self.wfile.write(f"data: {json.dumps(data)}\n\n".encode())
                 if frame is not None:
                     self.wfile.write(f"data: {json.dumps({'frame': frame})}\n\n".encode())
                     frame_seq = frame
@@ -375,9 +382,8 @@ class DashboardServer:
         self.client = client
         self.profile = profile
         self.hooks = _hooks()
-        from maipai_bot_host.service_cmd import _data_dir
-
-        self.auth = local_guard.SettingsAuth(_data_dir() / "settings-token")
+        self._auth: local_guard.SettingsAuth | None = None
+        self._auth_lock = threading.Lock()
         self._mind_hub: mind.MindHub | None = None
         self._mind_lock = threading.Lock()
         # the bot's own server parts (a pairing store, for example); its route hooks read them as ``handler.server.extras[...]``
@@ -418,6 +424,22 @@ class DashboardServer:
     @property
     def port(self) -> int:
         return self._httpd.server_address[1]
+
+    @property
+    def auth(self) -> local_guard.SettingsAuth | None:
+        return self._auth
+
+    @auth.setter
+    def auth(self, value: local_guard.SettingsAuth | None) -> None:
+        self._auth = value
+
+    def mind_auth(self) -> local_guard.SettingsAuth:
+        with self._auth_lock:
+            if self._auth is None:
+                from maipai_bot_host.service_cmd import _data_dir
+
+                self._auth = local_guard.SettingsAuth(_data_dir() / "settings-token")
+            return self._auth
 
     def mind_hub(self) -> mind.MindHub:
         with self._mind_lock:

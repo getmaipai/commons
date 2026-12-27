@@ -3,6 +3,7 @@
 # ruff: noqa: E501
 
 import http.client
+import threading
 import time
 from types import SimpleNamespace
 
@@ -136,3 +137,112 @@ def test_mind_page_has_mode_body_picture_and_visibility_logic():
     assert "Mode not reported" in html
     assert "setTransform" in html
     assert "document.hidden" in html
+
+
+def test_summary_duration_uses_event_time_and_light_state_accessor():
+    source = Source()
+    hub = MindHub(source)
+    hub.publish({"lane": "think", "kind": "mode", "summary": "Ready", "t": 12.0})
+    assert hub.summary_changed()["mode"] == 12.0
+
+def test_attach_during_stop_waits_for_clear_then_starts_fresh_run():
+    entered, release = threading.Event(), threading.Event()
+
+    class SlowStop(Source):
+        def stop(self):
+            entered.set()
+            release.wait(1)
+            super().stop()
+
+    source = SlowStop()
+    hub = MindHub(source, grace_s=0)
+    hub.attach()
+    source.publish({"lane": "sense", "kind": "seen", "summary": "old"})
+    hub.detach()
+    assert entered.wait(1)
+    attached = threading.Thread(target=hub.attach)
+    attached.start()
+    time.sleep(.02)
+    release.set()
+    attached.join(1)
+    assert source.started == 2
+    source.publish({"lane": "sense", "kind": "seen", "summary": "new"})
+    assert [event["summary"] for event in hub.snapshot()["events"]] == ["new"]
+
+def test_start_error_clears_after_successful_retry():
+    class Retry(Source):
+        def start(self, publish, frame):
+            self.started += 1
+            if self.started == 1:
+                raise RuntimeError("temporarily unavailable")
+            self.publish, self.frame = publish, frame
+
+    source = Retry()
+    hub = MindHub(source)
+    hub.attach()
+    assert "temporarily unavailable" in hub.snapshot()["senses"][0]["why"]
+    hub.detach()
+    hub.attach()
+    assert hub.snapshot()["senses"] == source.senses()
+
+def test_page_expires_boxes_from_browser_receive_time():
+    from maipai_bot_host.mind import page
+
+    html = page()
+    assert "receivedAt" in html and "Date.now()/1000-e.receivedAt" in html
+
+
+def test_sse_resends_changed_senses(monkeypatch):
+    from maipai_bot_host.dashboard import server as dashboard_server
+
+    class FakeHub:
+        def __init__(self):
+            self.calls = 0
+        def attach(self): pass
+        def detach(self): pass
+        def snapshot(self):
+            return {"senses": [{"id": "x", "available": True}], "events": [], "summary_changed": {}, "seq": 0, "frame_seq": 0}
+        def wait(self, event_seq, frame_seq, timeout):
+            self.calls += 1
+            return ([], None)
+        def senses(self):
+            return [{"id": "x", "available": self.calls == 0}]
+        def summary_changed(self): return {}
+
+    class Writer:
+        def __init__(self): self.data = []
+        def write(self, data): self.data.append(data)
+        def flush(self): pass
+
+    class Stop:
+        def __init__(self): self.calls = 0
+        def is_set(self):
+            self.calls += 1
+            return self.calls > 1
+
+    class Server:
+        stopping = Stop()
+
+    class Handler:
+        server = Server()
+        wfile = Writer()
+        close_connection = False
+        def send_response(self, status): pass
+        def send_header(self, *args): pass
+        def end_headers(self): pass
+
+    handler = Handler()
+    dashboard_server._Handler._mind_stream(handler, FakeHub())
+    assert b"".join(handler.wfile.data).count(b'"senses"') == 2
+
+
+def test_dashboard_auth_is_created_only_for_mind_request(monkeypatch):
+    from maipai_bot_host import local_guard
+    from maipai_bot_host.dashboard.server import DashboardServer
+
+    calls = []
+    monkeypatch.setattr(local_guard, "SettingsAuth", lambda path: calls.append(path) or object())
+    server = DashboardServer(object(), _profile("arm"), settings=SimpleNamespace(language="en"), port=0)
+    assert server.auth is None and calls == []
+    assert server.mind_auth() is not None and len(calls) == 1
+    server._httpd.server_close()

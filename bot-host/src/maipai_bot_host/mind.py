@@ -67,6 +67,7 @@ class MindHub:
     def __init__(self, source: MindSource, grace_s: float = 3.0) -> None:
         self.source, self.grace_s = source, max(0.0, grace_s)
         self._lock = threading.RLock()
+        self._lifecycle_lock = threading.Lock()
         self._changed = threading.Condition(self._lock)
         self._events: deque[dict[str, Any]] = deque(maxlen=200)
         self._now: dict[str, dict[str, Any]] = {}
@@ -79,20 +80,24 @@ class MindHub:
         self._start_error: str | None = None
 
     def attach(self) -> None:
-        with self._lock:
-            self._viewers += 1
-            if self._stop_timer:
-                self._stop_timer.cancel()
-                self._stop_timer = None
-            if self._running:
-                return
-            self._running = True
-        try:
-            self.source.start(self.publish, self.publish_frame)
-        except Exception as error:
+        with self._lifecycle_lock:
             with self._lock:
-                self._start_error = f"Mind source could not start: {error}. Fix the source and restart the host."
-                self._running = False
+                self._viewers += 1
+                if self._stop_timer:
+                    self._stop_timer.cancel()
+                    self._stop_timer = None
+                if self._running:
+                    return
+                self._running = True
+            try:
+                self.source.start(self.publish, self.publish_frame)
+            except Exception as error:
+                with self._lock:
+                    self._start_error = f"Mind source could not start: {error}. Fix the source and restart the host."
+                    self._running = False
+            else:
+                with self._lock:
+                    self._start_error = None
 
     def detach(self) -> None:
         with self._lock:
@@ -103,19 +108,20 @@ class MindHub:
                 self._stop_timer.start()
 
     def _stop_if_idle(self) -> None:
-        with self._lock:
-            if self._viewers or not self._running:
-                return
-            self._running = False
-        try:
-            self.source.stop()
-        finally:
-            with self._changed:
-                self._events.clear()
-                self._now.clear()
-                self._summary_changed.clear()
-                self._jpeg = None
-                self._changed.notify_all()
+        with self._lifecycle_lock:
+            with self._lock:
+                if self._viewers or not self._running:
+                    return
+                self._running = False
+            try:
+                self.source.stop()
+            finally:
+                with self._changed:
+                    self._events.clear()
+                    self._now.clear()
+                    self._summary_changed.clear()
+                    self._jpeg = None
+                    self._changed.notify_all()
 
     def publish(self, raw: dict[str, Any]) -> None:
         event = validate_event(raw)
@@ -123,11 +129,11 @@ class MindHub:
             return
         with self._changed:
             previous = self._now.get(event["kind"])
+            event.setdefault("t", time.time())
             if previous is None or previous.get("summary") != event["summary"]:
-                self._summary_changed[event["kind"]] = time.time()
+                self._summary_changed[event["kind"]] = event["t"]
             self._seq += 1
             event["seq"] = self._seq
-            event.setdefault("t", time.time())
             self._events.append(event)
             self._now[event["kind"]] = event
             self._changed.notify_all()
@@ -158,6 +164,20 @@ class MindHub:
                 "frame_seq": self._frame_seq,
             }
 
+    def summary_changed(self) -> dict[str, float]:
+        with self._lock:
+            return dict(self._summary_changed)
+
+    def senses(self) -> list[dict[str, Any]]:
+        with self._lock:
+            try:
+                senses = self.source.senses()
+            except Exception as error:
+                senses = [{"id": "source", "label": "Mind source", "available": False, "why": f"Could not read senses: {error}. Fix the source and restart the host."}]
+            if self._start_error:
+                return [{"id": "source", "label": "Mind source", "available": False, "why": self._start_error}]
+            return senses
+
     def wait(self, event_seq: int, frame_seq: int, timeout: float) -> tuple[list[dict[str, Any]], int | None]:
         with self._changed:
             self._changed.wait_for(lambda: self._seq > event_seq or self._frame_seq > frame_seq, timeout)
@@ -181,8 +201,8 @@ def page() -> str:
     function card(e){const n=document.createElement('div');n.className='item';n.append(el('div',e.summary));let meta=age(e.t);if(e.reason)meta+=' · '+e.reason;if(e.confidence!==undefined)meta+=' · '+Math.round(e.confidence*100)+'%';n.append(el('div',meta,'meta'));return n}
     function render(){if(document.hidden)return;showMode();for(const [id,l] of [['senseNow','sense'],['thinkNow','think'],['doNow','do']]){const n=document.getElementById(id);n.replaceChildren();const list=Object.values(now).filter(e=>e.lane===l);if(!list.length)n.append(el('div','Nothing reported yet.','muted'));list.sort((a,b)=>b.t-a.t).forEach(e=>n.append(card(e)))}const list=document.getElementById('events');list.replaceChildren();const shown=events.filter(e=>lane==='all'||e.lane===lane).slice().reverse();if(!shown.length)list.append(el('div','No events yet.','muted'));shown.forEach(e=>list.append(card(e)));document.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('on',b.dataset.lane===lane));draw()}
     function showMode(){for(const [kind,id,label] of [['mode','modeNow','Mode not reported'],['body_activity','bodyNow','Body activity not reported']]){const e=now[kind],n=document.getElementById(id);if(!e){n.textContent=label;continue}const since=summaryChanged[kind]||e.t;n.textContent=e.summary+' · for '+Math.max(0,Math.floor(Date.now()/1000-since))+'s'+(e.reason?' · because '+e.reason:'')}}
-    function draw(){if(!img.naturalWidth)return;const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);const e=events.slice().reverse().find(x=>Array.isArray(x.boxes));if(!e||Date.now()/1000-e.t>=3)return;const scale=Math.min(r.width/img.naturalWidth,r.height/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale,left=(r.width-w)/2,top=(r.height-h)/2;e.boxes.forEach(b=>{const x=left+b.x*w,y=top+b.y*h,bw=b.w*w,bh=b.h*h;ctx.strokeStyle='#49e3a0';ctx.lineWidth=2;ctx.strokeRect(x,y,bw,bh);ctx.fillStyle='#49e3a0';ctx.font='13px system-ui';ctx.fillText(b.label,x+3,y+16)})}
+    function draw(){if(!img.naturalWidth)return;const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);const e=events.slice().reverse().find(x=>Array.isArray(x.boxes));if(!e||Date.now()/1000-e.receivedAt>=3)return;const scale=Math.min(r.width/img.naturalWidth,r.height/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale,left=(r.width-w)/2,top=(r.height-h)/2;e.boxes.forEach(b=>{const x=left+b.x*w,y=top+b.y*h,bw=b.w*w,bh=b.h*h;ctx.strokeStyle='#49e3a0';ctx.lineWidth=2;ctx.strokeRect(x,y,bw,bh);ctx.fillStyle='#49e3a0';ctx.font='13px system-ui';ctx.fillText(b.label,x+3,y+16)})}
     document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{lane=b.dataset.lane;render()});window.addEventListener('resize',draw);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});setInterval(render,1000);
     const stream=new EventSource('/mind/events');stream.onopen=()=>{statusEl.textContent='Connected';statusEl.classList.remove('off')};stream.onerror=()=>{statusEl.textContent='Disconnected. Reconnecting…';statusEl.classList.add('off')};stream.onmessage=ev=>{const d=JSON.parse(ev.data);if(d.summary_changed)summaryChanged={...summaryChanged,...d.summary_changed};if(d.senses){const missing=d.senses.filter(s=>s.available===false),box=document.getElementById('unavailable'),list=document.getElementById('missing');box.hidden=!missing.length;list.replaceChildren();missing.forEach(s=>{const n=document.createElement('div');n.className='item';n.append(el('strong',s.label+': '),el('span',s.why));list.append(n)})}(d.events||[]).forEach(add);if(d.event)add(d.event);if(d.frame&&d.frame!==frameSeq){frameSeq=d.frame;img.src='/mind/frame?seq='+d.frame}};
-    function add(e){events.push(e);now[e.kind]=e;if(events.length>200)events.shift();render()}
+    function add(e){e.receivedAt=Date.now()/1000;events.push(e);now[e.kind]=e;if(events.length>200)events.shift();render()}
     </script></body></html>'''
