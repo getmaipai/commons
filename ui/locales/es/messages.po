@@ -2173,6 +2173,7 @@ msgstr "Cancelar"
 #. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:1540
 #: src/elements/thread.aui.tsx:1540
+#, needs-review
 msgid "ui.Cancel dictation"
 msgstr "Cancelar el dictado"
 
@@ -10111,6 +10112,7 @@ msgstr "Enviar un mensaje..."
 #. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:1560
 #: src/elements/thread.aui.tsx:1560
+#, needs-review
 msgid "ui.Send dictation"
 msgstr "Enviar el dictado"
 
@@ -12735,6 +12737,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:1295
+#, needs-review
 msgid "ui.Use suggestion: {text}"
 msgstr "Usar la sugerencia: {text}"
 
