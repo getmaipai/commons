@@ -10,6 +10,7 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    RootModel,
     confloat,
     conint,
     constr,
@@ -80,6 +81,7 @@ class Context(BaseModel):
                 'carriers',
                 'packages',
                 'narration',
+                'find',
             ]
         ]
         | None
@@ -132,6 +134,26 @@ class Hints(BaseModel):
     plate: Plate | None = None
 
 
+class Query(RootModel[constr(min_length=1, max_length=80)]):
+    root: constr(min_length=1, max_length=80)
+
+
+class Rival(RootModel[constr(min_length=1, max_length=80)]):
+    root: constr(min_length=1, max_length=80)
+
+
+class Find(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    queries: list[constr(min_length=1, max_length=80)] = Field(
+        ..., max_length=8, min_length=1
+    )
+    rivals: list[constr(min_length=1, max_length=80)] | None = Field(
+        None, max_length=8, min_length=0
+    )
+
+
 class RecognitionRequest(BaseModel):
     """
     One ask to the recognition service: which picture, from which source, for whom and how much to check. Design: home docs/design/recognition-service-2026-12-22.md. The shape never carries pixels: inline bytes travel beside it (a multipart part or the in-process call's buffer), or Home fetches the picture from a frame or a Frigate event reference.
@@ -149,3 +171,4 @@ class RecognitionRequest(BaseModel):
         None,
         description='What the source already knows. Home trusts a hint as tier 0 and does not run that check again.',
     )
+    find: Find | None = None

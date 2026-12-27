@@ -6,6 +6,18 @@
   "context": {
     "surface": "robot",
     "asker_id": null,
-    "learn": false
+    "learn": false,
+    "want": [
+      "find"
+    ]
+  },
+  "find": {
+    "queries": [
+      "red ball",
+      "small blue cup"
+    ],
+    "rivals": [
+      "red balloon"
+    ]
   }
 }

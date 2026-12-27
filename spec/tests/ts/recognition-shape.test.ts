@@ -14,6 +14,8 @@ describe("recognition shapes", () => {
     expect(frigateReq.media.kind).toBe("frigate_event");
     expect(frigateReq.hints?.plate?.text).toBe("ABC1234");
     expect(chatReq.context.learn).toBe(false);
+    expect(robotReq.find?.queries).toHaveLength(2);
+    expect(RecognitionRequest.safeParse({ ...robotReq, find: { queries: [] } }).success).toBe(false);
   });
   test("a request needs a source and refuses unknown fields", () => {
     expect(RecognitionRequest.safeParse({ ...chatReq, source_id: undefined }).success).toBe(false);

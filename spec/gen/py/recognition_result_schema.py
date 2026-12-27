@@ -33,6 +33,10 @@ class Object(BaseModel):
         min_length=4,
     )
     score: confloat(ge=0.0, le=1.0)
+    query: str | None = None
+    bearing_deg: float | None = None
+    elevation_deg: float | None = None
+    verified_by: Literal['detector', 'vision'] | None = None
 
 
 class Known(BaseModel):
@@ -68,6 +72,10 @@ class Person(BaseModel):
     seen_before: bool = Field(
         False, description='True when an unnamed face print matched (rule I13).'
     )
+    query: str | None = None
+    bearing_deg: float | None = None
+    elevation_deg: float | None = None
+    verified_by: Literal['detector', 'vision'] | None = None
 
 
 class Plate(BaseModel):
@@ -98,6 +106,10 @@ class Vehicle(BaseModel):
     score: confloat(ge=0.0, le=1.0)
     carrier: str | None = None
     plate: Plate | None = None
+    query: str | None = None
+    bearing_deg: float | None = None
+    elevation_deg: float | None = None
+    verified_by: Literal['detector', 'vision'] | None = None
 
 
 class Package(BaseModel):
@@ -112,6 +124,10 @@ class Package(BaseModel):
     )
     score: confloat(ge=0.0, le=1.0)
     state: Literal['carried', 'left', 'taken', 'seen']
+    query: str | None = None
+    bearing_deg: float | None = None
+    elevation_deg: float | None = None
+    verified_by: Literal['detector', 'vision'] | None = None
 
 
 class Carrier(BaseModel):
@@ -125,6 +141,10 @@ class Carrier(BaseModel):
     on: Literal['uniform', 'vehicle', 'package']
     score: confloat(ge=0.0, le=1.0)
     via: Literal['hint', 'vision_question', 'logo_memory']
+    query: str | None = None
+    bearing_deg: float | None = None
+    elevation_deg: float | None = None
+    verified_by: Literal['detector', 'vision'] | None = None
 
 
 class Tier(BaseModel):

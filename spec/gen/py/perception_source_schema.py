@@ -28,6 +28,22 @@ class Can(BaseModel):
     )
 
 
+class Geometry(BaseModel):
+    """
+    Declared field of view and absolute aiming limits. Pitch is positive down.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    hfov_deg: float
+    vfov_deg: float
+    yaw_min_deg: float
+    yaw_max_deg: float
+    pitch_min_deg: float
+    pitch_max_deg: float
+
+
 class PerceptionSource(BaseModel):
     """
     PERCEPT-07: one thing in the household that can perceive - a robot, a pan-tilt-zoom camera, a fixed camera, a still camera, or the chat's own upload box. A source is registered once and then named by every PerceptionInput it produces, so a fact learned from the hallway camera and a fact learned from the robot's eyes stay traceable to different hardware with different limits. `can` is the honest capability list, not a wish: it says whether this source sees, hears, can aim itself, and whether it watches over time or only takes single pictures. Nothing here carries pixels or audio bytes - a source is a description of hardware, the bytes travel with the input.
@@ -49,4 +65,8 @@ class PerceptionSource(BaseModel):
     can: Can = Field(
         ...,
         description='What this source can actually do. A reader branches on these four, never on `kind` alone, because two `fixed_camera` installs in different rooms may not share the same list.',
+    )
+    geometry: Geometry | None = Field(
+        None,
+        description='Declared field of view and absolute aiming limits. Pitch is positive down.',
     )

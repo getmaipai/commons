@@ -1,3 +1,7 @@
+## [spec-v0.1.631] - 2026-12-26
+
+- Perception sources declare optional field-of-view and aiming geometry; captured inputs may include pose. Recognition requests add find queries and rivals, and result entries may include query, bearing, elevation and verification source. Additive.
+
 ## [spec-v0.1.630] - 2026-12-26
 
 - Settings pages hold at most ten rows: a detail page may open from another (`parent`), long groups are split into new `lives_in` groups, and no card folds its advanced keys in place. Every card keeps its access gates.

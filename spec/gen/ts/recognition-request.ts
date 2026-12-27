@@ -126,6 +126,7 @@ export const RecognitionRequest = z
               "carriers",
               "packages",
               "narration",
+              "find",
             ]),
           )
           .refine(
@@ -214,6 +215,13 @@ export const RecognitionRequest = z
       .describe(
         "What the source already knows. Home trusts a hint as tier 0 and does not run that check again.",
       )
+      .optional(),
+    find: z
+      .object({
+        queries: z.array(z.string().min(1).max(80)).min(1).max(8),
+        rivals: z.array(z.string().min(1).max(80)).min(0).max(8).optional(),
+      })
+      .strict()
       .optional(),
   })
   .strict()

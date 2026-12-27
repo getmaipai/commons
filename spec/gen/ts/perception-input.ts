@@ -46,6 +46,17 @@ export const PerceptionInput = z
         'BCP-47 tag of the language heard in this input ("es", "es-MX"). Null for a picture, and for a sound whose language was not determined; the household\'s own language is a setting, never baked in here.',
       )
       .default(null),
+    /**Pose at capture time. Pitch is positive down.*/
+    pose: z
+      .object({
+        yaw_deg: z.number(),
+        pitch_deg: z.number(),
+        body_yaw_deg: z.number(),
+        settled: z.boolean(),
+      })
+      .strict()
+      .describe("Pose at capture time. Pitch is positive down.")
+      .optional(),
   })
   .strict()
   .describe(

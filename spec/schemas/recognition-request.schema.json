@@ -109,7 +109,8 @@
               "plates",
               "carriers",
               "packages",
-              "narration"
+              "narration",
+              "find"
             ]
           },
           "description": "Which checks to run. Empty or missing means all the source may run."
@@ -186,6 +187,35 @@
               "default": null,
               "description": "The plate memory label (rule I20), or null when the plate is not remembered or the asker may not see it."
             }
+          }
+        }
+      }
+    },
+    "find": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queries"
+      ],
+      "properties": {
+        "queries": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "rivals": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
           }
         }
       }

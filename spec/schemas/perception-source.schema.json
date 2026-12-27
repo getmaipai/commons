@@ -60,6 +60,39 @@
           "description": "True when this source watches a scene continuously rather than taking single pictures. A robot sees one picture at a time, so its over_time is false even though it moves; a fixed camera and a PTZ camera on a live feed are true."
         }
       }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hfov_deg",
+        "vfov_deg",
+        "yaw_min_deg",
+        "yaw_max_deg",
+        "pitch_min_deg",
+        "pitch_max_deg"
+      ],
+      "description": "Declared field of view and absolute aiming limits. Pitch is positive down.",
+      "properties": {
+        "hfov_deg": {
+          "type": "number"
+        },
+        "vfov_deg": {
+          "type": "number"
+        },
+        "yaw_min_deg": {
+          "type": "number"
+        },
+        "yaw_max_deg": {
+          "type": "number"
+        },
+        "pitch_min_deg": {
+          "type": "number"
+        },
+        "pitch_max_deg": {
+          "type": "number"
+        }
+      }
     }
   },
   "allOf": [

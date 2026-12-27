@@ -30,6 +30,10 @@ export const RecognitionResult = z
               "x1, y1, x2, y2 as fractions of the picture's width and height.",
             ),
           score: z.number().gte(0).lte(1),
+          query: z.string().optional(),
+          bearing_deg: z.number().optional(),
+          elevation_deg: z.number().optional(),
+          verified_by: z.enum(["detector", "vision"]).optional(),
         })
         .strict(),
     ),
@@ -81,6 +85,10 @@ export const RecognitionResult = z
             .boolean()
             .describe("True when an unnamed face print matched (rule I13).")
             .default(false),
+          query: z.string().optional(),
+          bearing_deg: z.number().optional(),
+          elevation_deg: z.number().optional(),
+          verified_by: z.enum(["detector", "vision"]).optional(),
         })
         .strict(),
     ),
@@ -179,6 +187,10 @@ export const RecognitionResult = z
               }
             })
             .default(null),
+          query: z.string().optional(),
+          bearing_deg: z.number().optional(),
+          elevation_deg: z.number().optional(),
+          verified_by: z.enum(["detector", "vision"]).optional(),
         })
         .strict(),
     ),
@@ -196,6 +208,10 @@ export const RecognitionResult = z
             .optional(),
           score: z.number().gte(0).lte(1),
           state: z.enum(["carried", "left", "taken", "seen"]),
+          query: z.string().optional(),
+          bearing_deg: z.number().optional(),
+          elevation_deg: z.number().optional(),
+          verified_by: z.enum(["detector", "vision"]).optional(),
         })
         .strict(),
     ),
@@ -212,6 +228,10 @@ export const RecognitionResult = z
           on: z.enum(["uniform", "vehicle", "package"]),
           score: z.number().gte(0).lte(1),
           via: z.enum(["hint", "vision_question", "logo_memory"]),
+          query: z.string().optional(),
+          bearing_deg: z.number().optional(),
+          elevation_deg: z.number().optional(),
+          verified_by: z.enum(["detector", "vision"]).optional(),
         })
         .strict(),
     ),

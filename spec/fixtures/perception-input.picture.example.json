@@ -2,5 +2,11 @@
   "source_id": "source-hallway-ptz",
   "media": "picture",
   "at": "2026-11-27T18:42:10Z",
-  "language": null
+  "language": null,
+  "pose": {
+    "yaw_deg": 12.3,
+    "pitch_deg": -4.5,
+    "body_yaw_deg": 0.0,
+    "settled": true
+  }
 }

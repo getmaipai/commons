@@ -44,6 +44,21 @@ export const PerceptionSource = z
       .describe(
         "What this source can actually do. A reader branches on these four, never on `kind` alone, because two `fixed_camera` installs in different rooms may not share the same list.",
       ),
+    /**Declared field of view and absolute aiming limits. Pitch is positive down.*/
+    geometry: z
+      .object({
+        hfov_deg: z.number(),
+        vfov_deg: z.number(),
+        yaw_min_deg: z.number(),
+        yaw_max_deg: z.number(),
+        pitch_min_deg: z.number(),
+        pitch_max_deg: z.number(),
+      })
+      .strict()
+      .describe(
+        "Declared field of view and absolute aiming limits. Pitch is positive down.",
+      )
+      .optional(),
   })
   .strict()
   .describe(

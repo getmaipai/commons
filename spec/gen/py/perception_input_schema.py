@@ -8,6 +8,20 @@ from typing import Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, constr
 
 
+class Pose(BaseModel):
+    """
+    Pose at capture time. Pitch is positive down.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    yaw_deg: float
+    pitch_deg: float
+    body_yaw_deg: float
+    settled: bool
+
+
 class PerceptionInput(BaseModel):
     """
     PERCEPT-08: one thing a perception source took in - a picture or a sound, from one named source, at one moment. This is the pointer a fact is learned from: source_id says which hardware saw it, `at` says when, and `language` says what speech in it was heard as. The bytes themselves live with the media file the source produced; neither this shape nor PerceptionSource ever holds pixel or audio data, only where to find it.
@@ -31,4 +45,7 @@ class PerceptionInput(BaseModel):
     language: constr(pattern=r'^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$') | None = Field(
         None,
         description='BCP-47 tag of the language heard in this input ("es", "es-MX"). Null for a picture, and for a sound whose language was not determined; the household\'s own language is a setting, never baked in here.',
+    )
+    pose: Pose | None = Field(
+        None, description='Pose at capture time. Pitch is positive down.'
     )
