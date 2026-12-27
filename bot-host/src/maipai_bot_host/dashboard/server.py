@@ -117,6 +117,7 @@ class _Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         path = urlsplit(self.path).path
+        self._mind_set_cookie = False  # one handler serves many requests on a kept-alive connection
         hooks = self.server.hooks
         if path in {"/mind", "/mind/events", "/mind/frame"}:
             if not capabilities.supports("mind_view") or hooks.mind_source is None:
