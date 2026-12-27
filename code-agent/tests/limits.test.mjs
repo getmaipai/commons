@@ -14,7 +14,10 @@ function load(env = {}) {
   return {
     call: (command, cwd) => hooks.tool_call({ toolName: "bash", input: { command } }, { cwd }),
     read: (path) => hooks.tool_call({ toolName: "read", input: { path } }, {}),
-    newTurn: () => hooks.before_agent_start?.({}, {}),
+    newTurn: () => hooks.message_start?.({ message: { role: "user" } }, {}),
+    reply: () => hooks.message_start?.({ message: { role: "assistant" } }, {}),
+    done: (toolCallId) => hooks.tool_execution_end?.({ toolCallId }, {}),
+    copy: (toolCallId, command, cwd) => hooks.tool_call({ toolCallId, toolName: "bash", input: { command } }, { cwd }),
   };
 }
 
@@ -75,7 +78,7 @@ describe("cp and mv inside the workspace", () => {
   });
   afterAll(() => rmSync(base, { recursive: true, force: true }));
 
-  const allowed = () => ["cp a c", "mv a c", "cp a b dir", "mv b dir/", "cp -R src copy", "cp -r src/ copy2", "mv src moved", "cp -p -- a c", `cp ${ws}/a ${ws}/c`];
+  const allowed = () => ["cp a c", "mv a c", "cp a b dir", "mv b dir/", "cp -R src copy", "cp -R src/ copy2", "mv src moved", "cp -p -- a c", `cp ${ws}/a ${ws}/c`];
   test("allows plain copies and moves in the workspace", async () => {
     const g = load();
     for (const command of allowed()) {
@@ -88,13 +91,43 @@ describe("cp and mv inside the workspace", () => {
     const refused = [
       "cp a ../outside/x", "mv a ../x", `cp a ${base}/outside/x`, `mv ${base}/outside/secret c`, "cp ../outside/secret c",
       "cp a out/x", "cp a out", "mv out/secret c", "cp secretlink c", "cp a secretlink", "cp a dangling", "cp a linked", "cp a linked/",
-      "cp -R src dir/../../outside", "cp -R src dir", "cp -RL src copy", "cp -s a c", "cp -l a c", "cp -t .. a", "cp --target-directory=.. a",
+      "cp -R src dir/../../outside", "cp -R src dir", "cp -r src copy", "cp -RL src copy", "cp -s a c", "cp -l a c", "cp -t .. a", "cp --target-directory=.. a",
       "cp a ~/x", "cp a $HOME/x", "cp a `pwd`/../x", "cp a {..,dir}/x", "cp * dir", 'cp a "../x"', "cp a\\ b c",
       "cd .. && cp a b", "cp a c && cp a ../x", "cp a c; rm b", "cp a c\ncp a ../x", "sudo cp a c", "env cp a c", "/bin/cp a c",
       "cp a .git/hooks/pre-commit", "mv .git x", "mv . x", `mv ${ws} x`, "cp a", "rsync a c", "ln -s .. up", "install a c", "patch -p1",
       "cp a /tmp/../etc/x", "mv ../outside/secret /tmp/x", "cp -t /etc /tmp/x",
+      'cp a /tmp/"../etc/x"', "cp a /tmp/\\.\\./etc/x", 'mv "$HOME/.zshrc" /tmp/x', "mv ~/.ssh/key /tmp/x", "cp a /etc/x > /tmp/log", "cp --target=/etc /tmp/x",
     ];
     for (const command of refused) expect([command, shellWrites(command, undefined, ws)]).toEqual([command, true]);
+  });
+
+  test("an agent message does not reset a stopped run", async () => {
+    const g = load({ MAIPAI_GUARD_MAX_STEPS: "1" });
+    await g.read("a"); await g.read("b");
+    await g.reply();
+    expect((await g.read("c")).terminate).toBe(true);
+  });
+
+  test("a second copy waits until the first has run", async () => {
+    const g = load();
+    expect(await g.copy("1", "cp a c", ws)).toBeUndefined();
+    expect(await g.copy("2", "cp a d", ws)).toMatchObject({ block: true });
+    await g.done("1");
+    expect(await g.copy("3", "cp a d", ws)).toBeUndefined();
+  });
+
+  test("a link moved into /tmp cannot carry a later write outside", () => {
+    const link = `/tmp/guard-link-${process.pid}`;
+    symlinkSync(join(ws, "a"), link + "-ok"); symlinkSync("/etc/hosts", link);
+    try {
+      expect(shellWrites(`cp a ${link}`, undefined, ws)).toBe(true);
+    } finally { rmSync(link); rmSync(link + "-ok"); }
+  });
+
+  test("where commands are allowed but writes are not, no copy is allowed", async () => {
+    process.env.MAIPAI_APPROVAL = JSON.stringify({ mode: "ask", allowCommands: true, allowWrites: false, grants: [] });
+    try { expect(await load().call("cp a c", ws)).toMatchObject({ block: true }); }
+    finally { delete process.env.MAIPAI_APPROVAL; }
   });
 
   test("no workspace, or the filesystem root as one, allows nothing new", () => {

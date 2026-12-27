@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 // Shell commands that write files: the edit and write tools are the only way to change files.
-const SHELL_WRITE_MSG = "Do not change files from the shell (sed -i, perl -i, tee, dd, patch, rsync, install, > or >> redirects, heredocs, or a script in /tmp that writes). Use the edit or write tool so the checks run (this includes python, node or bun one-liners that write files). cp and mv are allowed inside the workspace only, one per command, with plain unquoted paths, no .. and nothing under .git; a recursive copy needs a target that does not exist yet. Writing under /tmp is fine.";
+const SHELL_WRITE_MSG = "Do not change files from the shell (sed -i, perl -i, tee, dd, patch, rsync, install, > or >> redirects, heredocs, or a script in /tmp that writes). Use the edit or write tool so the checks run (this includes python, node or bun one-liners that write files). cp and mv are allowed inside the workspace only, one per command, with plain unquoted paths, no .. and nothing under .git; a recursive copy uses -R and needs a target that does not exist yet. Writing under /tmp is fine.";
 const INTERP = /\b(python3?|node|bun|deno|ruby)\b/;
 const INTERP_WRITE = /(write_text|write_bytes|open\([^)]*['"][wax]\+?['"]|writeFile|appendFile|Bun\.write|fs\.(write|append|rm|unlink|rename|copy)|shutil\.(copy|move|rmtree)|os\.(remove|rename|unlink)|File\.write)/;
 const COPY_CMDS = new Set(["cp", "mv", "patch", "rsync", "install", "ln", "truncate"]);
@@ -10,7 +10,7 @@ const SCRIPT_RUN = /^(?:(?:bash|sh|zsh|python3?|node|bun|deno|ruby|perl)\s+)?(\/
 // The one command shape that may change the workspace from the shell: a single plain cp or mv.
 // Anything the guard cannot read exactly as the shell will (quotes, globs, variables, chaining) is refused.
 const PLAIN_TOKEN = /^[A-Za-z0-9_.\/@%+=:,-]+$/;
-const PLAIN_FLAGS = { cp: /^-[rRfpavn]+$/, mv: /^-[fnv]+$/ };
+const PLAIN_FLAGS = { cp: /^-[Rfpavn]+$/, mv: /^-[fnv]+$/ };
 
 // The path with every symlink followed, for a path that may not exist yet; null when it cannot be known.
 function realTarget(abs) {
@@ -47,9 +47,33 @@ function workspaceCopy(cmd, workspace) {
   if (!operands.every((p) => inside(p)) || !inside(dest, true)) return false;
   const stat = fs.statSync(path.resolve(root, dest), { throwIfNoEntry: false });
   // A recursive copy into an existing folder writes through whatever links already sit in it.
-  if (/[rRa]/.test(flags)) return operands.length === 1 && !stat;
+  if (/[Ra]/.test(flags)) return operands.length === 1 && !stat;
   if (!stat?.isDirectory()) return operands.length === 1;
   return operands.every((p) => inside(path.join(dest, path.basename(p))));
+}
+
+// Outside the workspace allowance, a cp or mv passes only into /tmp or /dev, with arguments the guard can read.
+function scratchCopy(head, toks) {
+  const rest = toks.join(" ").replace(/(^| )\d?>>? ?\/dev\/null(?= |$)/g, "").split(" ").filter(Boolean);
+  if (rest.some((t) => /^--target/.test(t) || /^-[a-zA-Z]*t/.test(t))) return false;
+  const args = rest.filter((t) => !t.startsWith("-"));
+  if (args.length < 2 || !args.every((a) => PLAIN_TOKEN.test(a) && !a.split("/").includes(".."))) return false;
+  const dest = args.pop();
+  // Moving removes the source, so it may not name anything elsewhere on the machine.
+  if (head === "mv" && args.some((a) => a.startsWith("/") && !a.startsWith("/tmp/") && !a.startsWith("/dev/"))) return false;
+  if (!dest.startsWith("/tmp/") && !dest.startsWith("/dev/")) return false;
+  // A link already under /tmp must not carry the write somewhere else.
+  const scratch = (p) => { const real = realTarget(p); return !!real && [realTarget("/tmp") + "/", "/dev/"].some((d) => real.startsWith(d)); };
+  if (!scratch(dest)) return dest === "/tmp/";
+  if (!fs.statSync(dest, { throwIfNoEntry: false })?.isDirectory()) return true;
+  return args.every((a) => scratch(path.join(dest, path.basename(a))));
+}
+
+// With commands allowed and writes not, approval.mjs would pass a cp or mv unasked, so it stays refused.
+function writesNeedAsking() {
+  const value = process.env.MAIPAI_APPROVAL;
+  if (value === undefined) return false;
+  try { const c = JSON.parse(value); return c.allowCommands === true && c.allowWrites !== true; } catch { return true; }
 }
 
 function segmentWrites(seg, readFile) {
@@ -62,9 +86,8 @@ function segmentWrites(seg, readFile) {
     const args = toks.slice(1).filter((t) => !t.startsWith("-") && !/^[<>]/.test(t));
     if (head === "patch" || head === "truncate") return true;
     const last = args[args.length - 1] || "";
-    // Outside the workspace allowance, only a copy or move into /tmp or /dev passes, and nothing may climb out of it.
-    if (toks.some((t) => t.startsWith("--target-directory") || /^-[a-zA-Z]*t/.test(t)) || args.some((a) => a.split("/").includes(".."))) return true;
-    if (head === "mv" && args.some((a) => a.startsWith("/") && !a.startsWith("/tmp/") && !a.startsWith("/dev/"))) return true;
+    if (head === "cp" || head === "mv") return !scratchCopy(head, toks.slice(1));
+    if (args.some((a) => a.split("/").includes("..")) || (head !== "rsync" && toks.some((t) => t.startsWith("--target") || /^-[a-zA-Z]*t/.test(t)))) return true;
     return !(last.startsWith("/tmp/") || last.startsWith("/dev/"));
   }
   const m = SCRIPT_RUN.exec(seg.trim());
@@ -101,14 +124,19 @@ const MAX_STEPS = 200;
 const MAX_REPEATS = 6;
 
 export default function (pi) {
-  let steps = 0, last = "", repeats = 0, stopped = "";
+  let steps = 0, last = "", repeats = 0, stopped = "", copying = "";
   const refused = new Map();
   const set = process.env.MAIPAI_GUARD_MAX_STEPS;
   // 0 turns the budget off; an unset or unreadable value keeps the default.
   const max = set && Number.isFinite(Number(set)) ? Number(set) : MAX_STEPS;
   // Pi ends a run only when every call in a batch asks it to, so once stopped every later call is refused too.
   const stop = (reason) => ({ block: true, terminate: true, reason: (stopped = reason) });
-  pi.on("before_agent_start", async () => { steps = 0; last = ""; repeats = 0; stopped = ""; refused.clear(); });
+  // A new message from the person starts a new turn, including one queued while the agent was working.
+  pi.on("message_start", async (event) => {
+    if (event.message?.role !== "user") return;
+    steps = 0; last = ""; repeats = 0; stopped = ""; refused.clear(); copying = "";
+  });
+  pi.on("tool_execution_end", async (event) => { if (event.toolCallId === copying) copying = ""; });
   pi.on("tool_call", async (event, ctx) => {
     if (stopped) return stop(stopped);
     steps++;
@@ -124,8 +152,14 @@ export default function (pi) {
     };
     if (event.toolName !== "bash") return undefined;
     const cmd = String(event.input?.command || "");
-    if (shellWrites(cmd, undefined, ctx?.cwd || process.cwd())) return refuse(SHELL_WRITE_MSG);
+    const workspace = writesNeedAsking() ? undefined : ctx?.cwd || process.cwd();
+    if (shellWrites(cmd, undefined, workspace)) return refuse(SHELL_WRITE_MSG);
     if (gitWrite(cmd, process.env.MAIPAI_GUARD_ALLOW_COMMIT === "1")) return refuse("Git writes are not allowed in this run. Leave changes in the working tree; the dispatcher commits.");
+    // Calls in one batch are all checked before any runs, so a second copy would be checked against stale files.
+    if (workspaceCopy(cmd, workspace)) {
+      if (copying) return { block: true, reason: "One cp or mv at a time. Send this one after the other has finished." };
+      copying = event.toolCallId || key;
+    }
     return undefined;
   });
 }
