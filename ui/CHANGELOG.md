@@ -1,5 +1,11 @@
 ## [ui-v0.5.1041] - 2026-12-27
 
+- Thread type and spacing tokens, unset by default: `--aui-message-font-size`, `--aui-message-line-height`, `--aui-message-action-bar-overlap`; status footer `--status-footer-font-size` and `--status-footer-font-family`.
+- `ApprovalCard` and `QuestionFlow` take `tone="attention"`: stronger surface in the attention color, a dot on the approval title and Allow in the accent color.
+- `InlineDiff` sits on the card surface, so it reads as a card against the thread.
+
+## [ui-v0.5.1041] - 2026-12-27
+
 - `InlineDiff` sits on the card surface, so it reads as a card against the thread.
 - Carries the thread tokens and `tone="attention"` listed under 0.5.1040, whose tag has a mismatched package version: pin this one.
 
