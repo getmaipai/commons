@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from maipai_bot_host.hal.seam import BodyProfile
+from maipai_bot_host.mind import MindSource
 
 
 @dataclass(frozen=True)
@@ -50,3 +51,5 @@ class DashboardHooks:
     make_settings: Callable[[dict[str, Any]], Any] | None = None
     # (args) -> DashboardBody for ``python -m <package>.dashboard``; args has fake, daemon_host, daemon_port, host and port.
     body_factory: Callable[[argparse.Namespace], DashboardBody] | None = None
+    # (server) -> optional bot-neutral live mind source.
+    mind_source: Callable[[Any], MindSource] | None = None

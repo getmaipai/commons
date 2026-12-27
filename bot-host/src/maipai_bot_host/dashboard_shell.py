@@ -14,6 +14,8 @@ from maipai_bot_host import seams, shell_style
 # The tabs are the sidebar items of the settings page (``shell_style.nav()``: six by default, or the bot's own); a wrapped page names the
 # item it belongs to (Brain sits in AI; Status, On my robot, About and the legal page sit in System).
 ACTIVE = {"health": "system", "installed": "system", "brain": "ai", "settings": "home", "about": "system", "legal": "system"}
+if "mind_view" in __import__("maipai_bot_host.capabilities", fromlist=["declared"]).declared():
+    ACTIVE["mind"] = "mind"
 CSS = shell_style.CSS + shell_style.WRAPPED_CSS
 
 

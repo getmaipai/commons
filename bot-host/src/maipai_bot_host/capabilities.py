@@ -71,6 +71,7 @@ KNOWN: dict[str, str] = {
     "reply_window": "The bot keeps listening, with no wake word, after it says a question (speech/reply_window.py).",
     "urgent_cues": "The bot sends urgent cues from its own detectors to Home, which tells the adults (link/urgent_cues.py).",
     "quiet_sound": "The bot plays a sound it cannot turn down itself at a lower volume, then restores it (speech/quiet_action.py).",
+    "mind_view": "The bot exposes a local live view of what it senses, thinks and does.",
 }
 
 

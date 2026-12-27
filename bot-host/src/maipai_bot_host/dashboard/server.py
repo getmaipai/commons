@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
-from maipai_bot_host import capabilities, health_record, identity, power_panel, seams, wake_methods
+from maipai_bot_host import capabilities, dashboard_shell, health_record, identity, mind, power_panel, seams, wake_methods
 from maipai_bot_host.cue import Cue, Phase
 from maipai_bot_host.dashboard.hooks import DashboardHooks
 from maipai_bot_host.dashboard.telemetry import TelemetryPump
@@ -106,6 +106,23 @@ class _Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         path = urlsplit(self.path).path
         hooks = self.server.hooks
+        if path in {"/mind", "/mind/events", "/mind/frame"}:
+            if not capabilities.supports("mind_view") or hooks.mind_source is None:
+                return self._error(HTTPStatus.NOT_FOUND, "not found")
+            if not self._local_admin():
+                return self._error(HTTPStatus.FORBIDDEN, "Open this page on the host computer.")
+            if not self._same_origin():
+                return self._error(HTTPStatus.FORBIDDEN, "Open this page from this dashboard.")
+            hub = self.server.mind_hub()
+            if path == "/mind":
+                page = dashboard_shell.apply(mind.page(), "mind")
+                return self._send(HTTPStatus.OK, page.encode(), "text/html; charset=utf-8")
+            if path == "/mind/frame":
+                frame = hub.frame()
+                if frame is None:
+                    return self._error(HTTPStatus.NOT_FOUND, "No picture is available yet.")
+                return self._send(HTTPStatus.OK, frame, "image/jpeg")
+            return self._mind_stream(hub)
         if hooks.get_route is not None and hooks.get_route(self, path):
             return
         settings_prefixes = ("/settings/", f"{identity.current().api_prefix}/settings", *hooks.settings_prefixes)
@@ -163,6 +180,37 @@ class _Handler(BaseHTTPRequestHandler):
             self._stream()
         else:
             self._error(HTTPStatus.NOT_FOUND, "not found")
+
+    def _mind_stream(self, hub: mind.MindHub) -> None:
+        hub.attach()
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.close_connection = True
+        try:
+            initial = hub.snapshot()
+            data = {"senses": initial["senses"], "events": initial["events"]}
+            self.wfile.write(f"data: {json.dumps(data)}\n\n".encode())
+            self.wfile.flush()
+            event_seq, frame_seq = initial["seq"], initial["frame_seq"]
+            while not self.server.stopping.is_set():
+                events, frame = hub.wait(event_seq, frame_seq, 5.0)
+                if events:
+                    for event in events:
+                        self.wfile.write(f"data: {json.dumps({'event': event})}\n\n".encode())
+                        event_seq = event["seq"]
+                if frame is not None:
+                    self.wfile.write(f"data: {json.dumps({'frame': frame})}\n\n".encode())
+                    frame_seq = frame
+                if not events and frame is None:
+                    self.wfile.write(b": keepalive\n\n")
+                self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, OSError):
+            pass
+        finally:
+            hub.detach()
 
     def _lang(self) -> str:
         query = parse_qs(urlsplit(self.path).query)
@@ -308,6 +356,8 @@ class DashboardServer:
         self.client = client
         self.profile = profile
         self.hooks = _hooks()
+        self._mind_hub: mind.MindHub | None = None
+        self._mind_lock = threading.Lock()
         # the bot's own server parts (a pairing store, for example); its route hooks read them as ``handler.server.extras[...]``
         self.extras: dict[str, Any] = dict(extras) if extras is not None else (self.hooks.make_extras() if self.hooks.make_extras else {})
         self.settings = settings or self._default_settings()
@@ -346,6 +396,14 @@ class DashboardServer:
     @property
     def port(self) -> int:
         return self._httpd.server_address[1]
+
+    def mind_hub(self) -> mind.MindHub:
+        with self._mind_lock:
+            if self._mind_hub is None:
+                if self.hooks.mind_source is None:
+                    raise RuntimeError("mind source is not configured")
+                self._mind_hub = mind.MindHub(self.hooks.mind_source(self))
+            return self._mind_hub
 
     def start(self) -> None:
         self.pump.start()
