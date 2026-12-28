@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/money-budget.schema.json",
+  "title": "MoneyBudget",
+  "description": "One person's monthly limit for one category, kept on the hub only. No bank connection feeds it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "person",
+    "category",
+    "currency",
+    "monthly_cents",
+    "updated_at",
+    "provenance",
+    "created_at",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^budget-[a-z0-9-]{6,}$",
+      "description": "Stable id, never reused."
+    },
+    "person": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$",
+      "description": "Whose money this is. Never shared with another person."
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 code."
+    },
+    "monthly_cents": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The monthly limit in whole cents."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "How the record was made, for example chat."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "default": null,
+      "description": "A tombstone, not a removal."
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$",
+      "description": "Hybrid logical clock."
+    }
+  }
+}

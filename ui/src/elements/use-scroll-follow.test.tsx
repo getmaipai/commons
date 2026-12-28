@@ -108,3 +108,44 @@ describe("Thread follow rules", () => {
     expect(jumpButton().className).toMatch(/\bborder\b/);
   });
 });
+
+// A long reply: following stops with its first line at the top, while it streams and when it finishes.
+describe("Thread followLimit reply-start", () => {
+  const run: ChatModelAdapter = { async *run() { yield { content: [{ type: "text" as const, text: "A long reply" }] }; await new Promise(() => {}); } };
+  function Held() {
+    const runtime = useLocalRuntime(run);
+    return <AssistantRuntimeProvider runtime={runtime}><Thread autoFocus={false} components={{ viewport: { turnAnchor: "bottom", followLimit: "reply-start" } }} /></AssistantRuntimeProvider>;
+  }
+  const REPLY_AT = 900; // where the reply's first line sits in the scrolled content
+  async function setup() {
+    render(<Held />);
+    const el = document.querySelector('[data-slot="aui_thread-viewport"]') as HTMLElement;
+    const g = geometry(el);
+    g.height = 700; g.top = 100;
+    const input = document.querySelector("textarea")!;
+    await act(async () => { fireEvent.change(input, { target: { value: "Tell me a lot" } }); });
+    await act(async () => { fireEvent.keyDown(input, { key: "Enter" }); await new Promise((r) => setTimeout(r, 20)); });
+    const reply = document.querySelector('[data-slot="aui_assistant-message-root"]') as HTMLElement;
+    el.getBoundingClientRect = () => ({ top: 0 }) as DOMRect;
+    reply.getBoundingClientRect = () => ({ top: REPLY_AT - g.top }) as DOMRect;
+    return { el, g };
+  }
+  test("follows while the reply fits, then holds its first line at the top", async () => {
+    const { el, g } = await setup();
+    await grow(el, g, 300);
+    expect(g.top).toBe(400);
+    await grow(el, g, 800);
+    expect(g.top).toBe(REPLY_AT - 8);
+    expect(jumpButton().hidden).toBe(false);
+    await grow(el, g, 800);
+    expect(g.top).toBe(REPLY_AT - 8);
+  });
+  test("a reader who goes to the end is not pulled back up", async () => {
+    const { el, g } = await setup();
+    await grow(el, g, 1300);
+    g.top = g.height - 600;
+    act(() => { fireEvent.scroll(el); });
+    await grow(el, g, 100);
+    expect(g.top).toBe(g.height - 600);
+  });
+});

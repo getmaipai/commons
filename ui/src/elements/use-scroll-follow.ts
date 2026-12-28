@@ -6,6 +6,22 @@ import { INITIAL_FOLLOW, nextFollow, type FollowEvent, type FollowState } from "
 
 const distanceFromBottom = (el: HTMLElement) => el.scrollHeight - el.clientHeight - el.scrollTop;
 const MESSAGE_SELECTOR = "[data-message-id]";
+const ROLE_SELECTOR = '[data-slot="aui_user-message-root"], [data-slot="aui_assistant-message-root"]';
+/** Room left above a held reply's first line, on top of the viewport's scroll padding. */
+const HOLD_GAP_PX = 8;
+
+/** The scrollTop that puts the current reply's first line at the top: the first assistant message after the last user message. */
+function replyStart(viewport: HTMLElement): number | null {
+  const messages = [...viewport.querySelectorAll(ROLE_SELECTOR)];
+  let reply: Element | null = null;
+  for (let i = messages.length - 1; i >= 0; i--) {
+    if (messages[i]!.getAttribute("data-slot") === "aui_user-message-root") break;
+    reply = messages[i]!;
+  }
+  if (!reply) return null;
+  const padding = Number.parseFloat(getComputedStyle(viewport).scrollPaddingTop) || 0;
+  return reply.getBoundingClientRect().top - viewport.getBoundingClientRect().top + viewport.scrollTop - padding - HOLD_GAP_PX;
+}
 
 /**
  * CHAT-10: the Thread's follow rules (see `scroll-follow.ts`). Follows the end
@@ -13,7 +29,9 @@ const MESSAGE_SELECTOR = "[data-message-id]";
  * the scroll anchor when older messages are prepended. Returns the state and
  * `jump`, which the "Jump to latest" button calls.
  */
-export function useScrollFollow(viewport: HTMLElement | null): FollowState & { jump: () => void } {
+export function useScrollFollow(viewport: HTMLElement | null, { holdAtReplyStart = false }: { holdAtReplyStart?: boolean } = {}): FollowState & { jump: () => void } {
+  // Set by a run, so opening a saved thread still lands on its end.
+  const replying = useRef(false);
   const [state, setState] = useState<FollowState>(INITIAL_FOLLOW);
   const stateRef = useRef<FollowState>(INITIAL_FOLLOW);
   const apply = useCallback((event: FollowEvent) => {
@@ -55,8 +73,17 @@ export function useScrollFollow(viewport: HTMLElement | null): FollowState & { j
       }
       const before = lastDistance;
       apply({ type: "grew", distance: before });
-      if (stateRef.current.following) toBottom();
-      else lastDistance = distanceFromBottom(viewport);
+      if (!stateRef.current.following) {
+        lastDistance = distanceFromBottom(viewport);
+        return;
+      }
+      const limit = holdAtReplyStart && replying.current ? replyStart(viewport) : null;
+      // Only while still above the reply's start: a reader who went further down is not pulled back up.
+      if (limit !== null && viewport.scrollTop <= limit + 2 && viewport.scrollHeight - viewport.clientHeight > limit) {
+        viewport.scrollTop = limit;
+        lastDistance = distanceFromBottom(viewport);
+        apply({ type: "hold" });
+      } else toBottom();
     };
 
     viewport.addEventListener("scroll", onScroll, { passive: true });
@@ -70,7 +97,7 @@ export function useScrollFollow(viewport: HTMLElement | null): FollowState & { j
       mutations.disconnect();
       resizes?.disconnect();
     };
-  }, [viewport, apply]);
+  }, [viewport, apply, holdAtReplyStart]);
 
   const timers = useRef<{ raf: number | null; recheck: ReturnType<typeof setTimeout> | null }>({ raf: null, recheck: null });
   useEffect(() => () => {
@@ -96,7 +123,7 @@ export function useScrollFollow(viewport: HTMLElement | null): FollowState & { j
     if (typeof requestAnimationFrame === "undefined") run();
     else t.raf = requestAnimationFrame(() => { t.raf = null; run(); });
   }, [apply, viewport]);
-  useAuiEvent("thread.runStart", () => apply({ type: "send" }));
-  useAuiEvent("threads.selectionChanged", () => apply({ type: "open" }));
+  useAuiEvent("thread.runStart", () => { replying.current = true; apply({ type: "send" }); });
+  useAuiEvent("threads.selectionChanged", () => { replying.current = false; apply({ type: "open" }); });
   return { ...state, jump };
 }

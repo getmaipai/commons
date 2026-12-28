@@ -1,5 +1,6 @@
 "use client";
 
+import { i18n } from "@/kit/i18n";
 import { Button } from "../ui/button";
 
 export type EmailMessageAction = "reply" | "draft" | "archive" | "vip" | "add_contact" | "unsubscribe";
@@ -11,7 +12,14 @@ export type EmailMessageCardProps = {
   onAction?: (messageId: string, action: EmailMessageAction, accountId: string) => void;
 };
 
-const labels: Record<EmailMessageAction, string> = { reply: "Reply", draft: "Draft", archive: "Archive", vip: "VIP", add_contact: "Add contact", unsubscribe: "Unsubscribe" };
+const label = (action: EmailMessageAction): string => ({
+  reply: i18n._({ id: "ui.Reply", message: "Reply" }),
+  draft: i18n._({ id: "ui.Draft", message: "Draft" }),
+  archive: i18n._({ id: "ui.Archive", message: "Archive" }),
+  vip: i18n._({ id: "ui.VIP", message: "VIP" }),
+  add_contact: i18n._({ id: "ui.Add contact", message: "Add contact" }),
+  unsubscribe: i18n._({ id: "ui.Unsubscribe", message: "Unsubscribe" }),
+})[action];
 
 export function EmailMessageCard({ messageId, accountId, senderName, senderAddress, subject, date, preview, originalLink, actions = [], onView, onAction }: EmailMessageCardProps) {
   return (
@@ -23,9 +31,9 @@ export function EmailMessageCard({ messageId, accountId, senderName, senderAddre
       </header>
       <p className="text-sm leading-relaxed">{preview}</p>
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" size="sm" onClick={() => onView?.(messageId, accountId)}>View in Home</Button>
-        {originalLink ? <a className="text-primary text-sm underline underline-offset-4" href={originalLink} target="_blank" rel="noreferrer">Open original</a> : null}
-        {actions.map((action) => <Button key={action} type="button" size="sm" variant="outline" onClick={() => onAction?.(messageId, action, accountId)}>{labels[action]}</Button>)}
+        <Button type="button" size="sm" onClick={() => onView?.(messageId, accountId)}>{i18n._({ id: "ui.View in Home", message: "View in Home" })}</Button>
+        {originalLink ? <a className="text-primary text-sm underline underline-offset-4" href={originalLink} target="_blank" rel="noreferrer">{i18n._({ id: "ui.Open original", message: "Open original" })}</a> : null}
+        {actions.map((action) => <Button key={action} type="button" size="sm" variant="outline" onClick={() => onAction?.(messageId, action, accountId)}>{label(action)}</Button>)}
       </div>
     </article>
   );

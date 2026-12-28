@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/money-expense.schema.json",
+  "title": "MoneyExpense",
+  "description": "One expense a person confirmed, kept on the hub only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "person",
+    "category",
+    "currency",
+    "amount_cents",
+    "spent_on",
+    "provenance",
+    "created_at",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^expense-[a-z0-9-]{6,}$",
+      "description": "Stable id, never reused."
+    },
+    "person": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$",
+      "description": "Whose money this is. Never shared with another person."
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 code."
+    },
+    "amount_cents": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Whole cents."
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120,
+      "default": null
+    },
+    "spent_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "How the record was made, for example chat."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "default": null,
+      "description": "A tombstone, not a removal."
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$",
+      "description": "Hybrid logical clock."
+    }
+  }
+}

@@ -1,6 +1,18 @@
+## [ui-v0.5.1045] - 2026-12-28
+
+- Thread: `viewport.followLimit: "reply-start"` stops following once a reply's first line reaches the top, so a long answer is read from its start.
+
 ## [ui-v0.5.1044] - 2026-12-28
 
 - `EmailMessageCard`: the `email_message` answer block shows one message with its actions.
+
+## [ui-v0.5.1043] - 2026-12-27
+
+- `ApprovalCard` takes `change` (old and new text, or the files a delete removes and which are unsaved; no allow buttons when it is not whole), `onInstead` ("No, do this instead"), `armMs` and `markLookalikes`. A handler that returns a promise keeps the answers off until it settles, and `"lost"` says the answer did not arrive.
+
+## [ui-v0.5.1042] - 2026-12-27
+
+- SettingsShell: `phoneLead` puts host content above the menu rows below `lg`, where the content pane is hidden until a section is open.
 
 ## [ui-v0.5.1040] - 2026-12-27
 

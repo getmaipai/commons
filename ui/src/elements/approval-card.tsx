@@ -1,10 +1,12 @@
 "use client";
 
 import { i18n } from "@/kit/i18n"
-import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { CheckIcon, Loader2Icon, TerminalIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
 import { field, inkButton, paper } from "./surfaces";
+import { InlineDiff } from "./inline-diff";
+import { hasLookalikes, markLookalikeText } from "./lookalikes";
 
 export type ApprovalState = "request" | "running" | "done" | "denied";
 
@@ -21,6 +23,17 @@ export type ApprovalScope = "once" | "session";
 
 /** What the person chose: let it run, or not. */
 export type ApprovalDecision = "allow" | "deny";
+
+/** What an ask would change. `complete: false` means it cannot be shown whole, so the card offers no Allow. */
+export type ApprovalChange = {
+  kind: "edit" | "write" | "delete";
+  complete: boolean;
+  /** Old and new text of each replaced piece (edit), or of the whole file (write). */
+  edits?: readonly { before: string; after: string }[] | undefined;
+  /** How many files a delete removes, and which of them are unsaved. */
+  count?: number | undefined;
+  unsaved?: readonly string[] | undefined;
+};
 
 export type ApprovalField = {
   key: string;
@@ -40,8 +53,15 @@ export type ApprovalField = {
  * command, path or host in a wrapped monospace block under the command; `scopes`
  * swaps the allow buttons for "Allow once" and, when it lists "session", "Allow
  * for this session", reported through `onDecide(decision, scope)`; `numbered`
- * lets keys 1 to 3 pick those buttons in order.
+ * lets keys 1 to 3 pick those buttons in order. `change` shows what would change
+ * and, when it is not complete, takes the allow buttons away; `onInstead` adds
+ * "No, do this instead" with a text box; `armMs` keeps every answer off (keys
+ * too) for that long after the request appears. When `onDecide` or `onInstead`
+ * returns a promise, answers are off until it settles, and "lost" is said;
+ * `markLookalikes` marks hidden and look-alike characters in `command` and `detail`.
  */
+
+const quiet = "text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96] disabled:opacity-50";
 
 export function ApprovalCard({
   state,
@@ -61,6 +81,10 @@ export function ApprovalCard({
   onDeny,
   onDecide,
   width = "card",
+  change,
+  onInstead,
+  armMs = 0,
+  markLookalikes,
   className,
   ...props
 }: Omit<
@@ -83,6 +107,10 @@ export function ApprovalCard({
   | "onDeny"
   | "onDecide"
   | "width"
+  | "change"
+  | "onInstead"
+  | "armMs"
+  | "markLookalikes"
 > & {
   state: ApprovalState;
   command?: string | undefined;
@@ -102,24 +130,56 @@ export function ApprovalCard({
   onAllowOnce?: () => void;
   onAlwaysAllow?: () => void;
   onDeny?: () => void;
-  onDecide?: ((decision: ApprovalDecision, scope: ApprovalScope) => void) | undefined;
+  onDecide?: ((decision: ApprovalDecision, scope: ApprovalScope) => unknown) | undefined;
   /** "card" keeps the small card; "fill" spans its column, for a request pinned above a composer. */
   width?: "card" | "fill" | undefined;
+  change?: ApprovalChange | undefined;
+  onInstead?: ((text: string) => unknown) | undefined;
+  armMs?: number | undefined;
+  markLookalikes?: boolean | undefined;
 }) {
   const hasActions = Boolean(onDeny || onAlwaysAllow || onAllowOnce || onDecide);
   const showSession = scopes?.includes("session") ?? false;
 
+  const blocked = change?.complete === false;
+  // A card that appears under a moving hand or a held key takes no answer for a moment.
+  const armKey = `${state} ${command ?? ""} ${detail ?? ""}`;
+  const [armedKey, setArmedKey] = useState<string | null>(null);
+  const armed = armMs <= 0 || armedKey === armKey;
+  useEffect(() => {
+    if (armMs <= 0) return;
+    const timer = setTimeout(() => setArmedKey(armKey), armMs);
+    return () => clearTimeout(timer);
+  }, [armKey, armMs]);
+  const [busy, setBusy] = useState(false);
+  const [lost, setLost] = useState(false);
+  const off = !armed || busy;
+  /* A handler may return a promise of "sent" or "lost": answers are off until it settles, and "lost" is said. */
+  const send = (answer: () => unknown): void => {
+    const reply = answer();
+    if (!(reply instanceof Promise)) { setLost(reply === "lost"); return; }
+    setBusy(true);
+    setLost(false);
+    void reply.then((outcome) => setLost(outcome === "lost"), () => {}).finally(() => setBusy(false));
+  };
+  const decide = onDecide ? (decision: ApprovalDecision, scope: ApprovalScope) => send(() => onDecide(decision, scope)) : undefined;
+  const offRef = useRef(off);
+  offRef.current = off;
+  const [instead, setInstead] = useState<string | null>(null);
+  const marked = (text: string): ReactNode => (markLookalikes ? markLookalikeText(text) : text);
+  const lookalike = markLookalikes === true && hasLookalikes(`${command ?? ""}${detail ?? ""}`);
+
   // Keys belong to the card only while nobody types somewhere else.
   const decideRef = useRef<((index: number) => void) | null>(null);
-  decideRef.current = onDecide
+  decideRef.current = decide
     ? (index) => {
-        if (index === 0) onDecide("allow", "once");
-        else if (showSession && index === 1) onDecide("allow", "session");
-        else if (showSession ? index === 2 : index === 1) onDecide("deny", "once");
+        if (index === 0) { if (!blocked) decide?.("allow", "once"); }
+        else if (showSession && index === 1) { if (!blocked) decide?.("allow", "session"); }
+        else if (showSession ? index === 2 : index === 1) decide?.("deny", "once");
       }
     : onAllowOnce || onAlwaysAllow || onDeny
       ? (index) => {
-          const buttons = [onAllowOnce, onAlwaysAllow, onDeny];
+          const buttons = [blocked ? undefined : onAllowOnce, blocked ? undefined : onAlwaysAllow, onDeny];
           buttons[index]?.();
         }
       : null;
@@ -128,6 +188,7 @@ export function ApprovalCard({
     if (!numbered || state !== "request") return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.repeat || offRef.current) return;
       if (!/^[1-9]$/.test(event.key)) return;
       const active = document.activeElement as HTMLElement | null;
       if (
@@ -172,7 +233,7 @@ export function ApprovalCard({
             "text-foreground/70 rounded-xl px-3.5 py-2.5 font-mono text-xs",
           )}
         >
-          {command}
+          {marked(command)}
         </div>
       )}
 
@@ -184,7 +245,78 @@ export function ApprovalCard({
             "text-foreground/70 rounded-xl px-3.5 py-2.5 font-mono text-xs whitespace-pre-wrap break-words",
           )}
         >
-          {detail}
+          {marked(detail)}
+        </div>
+      )}
+
+      {change?.complete && change.edits && (
+        <div data-slot="approval-change" className="flex max-h-72 flex-col gap-2 overflow-y-auto">
+          {change.edits.map((edit, index) => (
+            <InlineDiff
+              key={index}
+              path={change.kind === "write" && edit.before === "" ? i18n._({ id: "ui.New file", message: "New file" }) : i18n._({ id: "ui.Change", message: "Change" })}
+              patch={[...(edit.before === "" ? [] : edit.before.split("\n").map((line) => `-${line}`)), ...(edit.after === "" ? [] : edit.after.split("\n").map((line) => `+${line}`))].join("\n")}
+              className="shrink-0"
+            />
+          ))}
+        </div>
+      )}
+
+      {change?.complete && change.kind === "delete" && (
+        <div data-slot="approval-change" className="flex flex-col gap-1.5 text-xs">
+          <p className="font-medium">{i18n._({ id: "ui.{count, plural, one {# file will be deleted} other {# files will be deleted}}", message: "{count, plural, one {# file will be deleted} other {# files will be deleted}}", values: { count: change.count ?? 0 } })}</p>
+          {change.unsaved && change.unsaved.length > 0 ? (
+            <>
+              <p className="text-muted-foreground">{i18n._({ id: "ui.Not saved in git, so they cannot be brought back:", message: "Not saved in git, so they cannot be brought back:" })}</p>
+              <ul className={cn(field, "max-h-40 overflow-y-auto rounded-xl px-3.5 py-2.5 font-mono break-all")}>
+                {change.unsaved.map((file) => <li key={file}>{file}</li>)}
+              </ul>
+            </>
+          ) : (
+            <p className="text-muted-foreground">{i18n._({ id: "ui.Every one of them is saved in git.", message: "Every one of them is saved in git." })}</p>
+          )}
+        </div>
+      )}
+
+      {blocked && state === "request" && (
+        <p data-slot="approval-blocked" className="text-muted-foreground text-xs">
+          {i18n._({ id: "ui.This change cannot be shown in full, so it cannot be allowed. Say no, or say what to do instead.", message: "This change cannot be shown in full, so it cannot be allowed. Say no, or say what to do instead." })}
+        </p>
+      )}
+
+      {lookalike && (
+        <p className="text-status-warning text-xs">
+          {i18n._({ id: "ui.Marked characters look like others or are hidden. Check them before you allow this.", message: "Marked characters look like others or are hidden. Check them before you allow this." })}
+        </p>
+      )}
+
+      {lost && state === "request" && (
+        <p role="status" className="text-muted-foreground text-xs">
+          {i18n._({ id: "ui.Your answer did not arrive. Check your connection, then choose again.", message: "Your answer did not arrive. Check your connection, then choose again." })}
+        </p>
+      )}
+
+      {instead !== null && state === "request" && onInstead && (
+        <div className="flex flex-col gap-2">
+          <label className="text-muted-foreground flex flex-col gap-1 text-xs">
+            {i18n._({ id: "ui.What to do instead", message: "What to do instead" })}
+            <textarea
+              autoFocus
+              rows={2}
+              maxLength={2000}
+              value={instead}
+              onChange={(event) => setInstead(event.currentTarget.value)}
+              className={cn(field, "text-foreground rounded-xl px-3.5 py-2 text-sm")}
+            />
+          </label>
+          <div className="flex justify-end gap-2">
+            <button type="button" onClick={() => setInstead(null)} className={quiet}>
+              {i18n._({ id: "ui.Cancel", message: "Cancel" })}
+            </button>
+            <button type="button" disabled={off || !instead.trim()} onClick={() => send(() => onInstead(instead.trim()))} className={cn(inkButton, "flex h-8 items-center rounded-full px-3.5 text-xs font-medium disabled:opacity-50")}>
+              {i18n._({ id: "ui.Send", message: "Send" })}
+            </button>
+          </div>
         </div>
       )}
 
@@ -213,27 +345,29 @@ export function ApprovalCard({
       )}
 
       {(state !== "request" || hasActions) && (
-        <div className="flex h-8 items-center justify-end gap-2">
+        <div className={cn("flex min-h-8 flex-wrap items-center justify-end gap-2", instead !== null && "hidden")}>
           {state === "request" ? (
             <>
-              {onDecide && (
+              {onDecide && !blocked && (
                 <button
                   type="button"
-                  onClick={() => onDecide("allow", "once")}
+                  disabled={off}
+                  onClick={() => decide?.("allow", "once")}
                   className={cn(
                     inkButton,
-                    "flex h-8 items-center rounded-full px-3.5 text-xs font-medium",
+                    "flex h-8 items-center rounded-full px-3.5 text-xs font-medium disabled:opacity-50",
                   )}
                 >
                   {i18n._({ id: "ui.Allow once", message: "Allow once" })}
                   {allowHint}
                 </button>
               )}
-              {onDecide && showSession && (
+              {onDecide && showSession && !blocked && (
                 <button
                   type="button"
-                  onClick={() => onDecide("allow", "session")}
-                  className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96]"
+                  disabled={off}
+                  onClick={() => decide?.("allow", "session")}
+                  className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96] disabled:opacity-50"
                 >
                   {i18n._({ id: "ui.Allow for this session", message: "Allow for this session" })}
                 </button>
@@ -241,28 +375,36 @@ export function ApprovalCard({
               {onDeny || onDecide ? (
                 <button
                   type="button"
-                  onClick={() => (onDecide ? onDecide("deny", "once") : onDeny?.())}
-                  className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96]"
+                  disabled={off}
+                  onClick={() => (decide ? decide("deny", "once") : onDeny?.())}
+                  className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96] disabled:opacity-50"
                 >
                   {i18n._({ id: "ui.Deny", message: "Deny" })}
                 </button>
               ) : null}
-              {onAlwaysAllow && (
+              {onInstead && (
+                <button type="button" disabled={off} onClick={() => setInstead("")} className={quiet}>
+                  {i18n._({ id: "ui.No, do this instead", message: "No, do this instead" })}
+                </button>
+              )}
+              {onAlwaysAllow && !blocked && (
                 <button
                   type="button"
+                  disabled={off}
                   onClick={onAlwaysAllow}
-                  className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96]"
+                  className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96] disabled:opacity-50"
                 >
                   {i18n._({ id: "ui.Always allow", message: "Always allow" })}
                 </button>
               )}
-              {onAllowOnce && (
+              {onAllowOnce && !blocked && (
                 <button
                   type="button"
+                  disabled={off}
                   onClick={onAllowOnce}
                   className={cn(
                     inkButton,
-                    "flex h-8 items-center rounded-full px-3.5 text-xs font-medium",
+                    "flex h-8 items-center rounded-full px-3.5 text-xs font-medium disabled:opacity-50",
                   )}
                 >
                   {i18n._({ id: "ui.Allow once", message: "Allow once" })}

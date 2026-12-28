@@ -1,3 +1,7 @@
+## [spec-v0.1.634] - 2026-12-28
+
+- `money-budget` and `money-expense` records: a person's own monthly category limit and confirmed expense, in whole cents, kept on the hub only. Additive.
+
 ## [spec-v0.1.633] - 2026-12-28
 
 - Answer block `email_message`: one mail message with sender, subject, date, preview, links and actions. Additive.

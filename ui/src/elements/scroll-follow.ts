@@ -20,6 +20,8 @@ export type FollowEvent =
   | { type: "grew"; distance: number }
   /** A message was sent, the jump button was pressed, or a thread opened. */
   | { type: "send" | "jump" | "open" }
+  /** The reply's first line reached the top and the view stays there (`followLimit`). */
+  | { type: "hold" }
   /** Older messages were added above: nothing changes. */
   | { type: "prepend" };
 
@@ -31,6 +33,8 @@ export function nextFollow(state: FollowState, event: FollowEvent): FollowState 
     case "jump":
     case "open":
       return INITIAL_FOLLOW;
+    case "hold":
+      return { following: false, showJump: true };
     case "prepend":
       return state;
     case "scroll":
