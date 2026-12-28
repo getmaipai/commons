@@ -74,6 +74,11 @@ msgid "ui.{count, plural, one {# failed} other {# failed}}"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:262
+msgid "ui.{count, plural, one {# file will be deleted} other {# files will be deleted}}"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/stack/activityWords.ts:30
 msgid "ui.{count, plural, one {# job running} other {# jobs running}}"
 msgstr ""
@@ -1448,13 +1453,13 @@ msgid "ui.Allow"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:238
+#: src/elements/approval-card.tsx:365
 msgid "ui.Allow for this session"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:228
-#: src/elements/approval-card.tsx:268
+#: src/elements/approval-card.tsx:354
+#: src/elements/approval-card.tsx:403
 msgid "ui.Allow once"
 msgstr ""
 
@@ -1486,7 +1491,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:323
-#: src/elements/approval-card.tsx:256
+#: src/elements/approval-card.tsx:390
 #: src/elements/tool-fallback.aui.tsx:327
 msgid "ui.Always allow"
 msgstr ""
@@ -1557,7 +1562,7 @@ msgid "ui.Approve"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:281
+#: src/elements/approval-card.tsx:416
 msgid "ui.Approved, running"
 msgstr ""
 
@@ -1928,6 +1933,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:65
 #: src/elements/adult-lock.tsx:376
+#: src/elements/approval-card.tsx:307
 #: src/elements/feedback-dialog.tsx:174
 #: src/elements/image-editor.tsx:1740
 #: src/elements/image-editor.tsx:1767
@@ -2024,6 +2030,7 @@ msgid "ui.Card size"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:252
 #: src/elements/prompt-bar.tsx:1043
 #: src/settings/LocationField.tsx:249
 #: src/settings/SettingRow.tsx:192
@@ -3089,7 +3096,7 @@ msgid "ui.Delete this project? Its chats stay."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:286
+#: src/elements/approval-card.tsx:421
 msgid "ui.Denied"
 msgstr ""
 
@@ -3097,7 +3104,7 @@ msgstr ""
 #: src/assistant-ui/tool-fallback.aui.tsx:324
 #: src/assistant-ui/tool-fallback.aui.tsx:620
 #: src/assistant-ui/tool-fallback.aui.tsx:676
-#: src/elements/approval-card.tsx:247
+#: src/elements/approval-card.tsx:375
 #: src/elements/tool-fallback.aui.tsx:328
 #: src/elements/tool-fallback.aui.tsx:613
 #: src/elements/tool-fallback.aui.tsx:668
@@ -3795,6 +3802,11 @@ msgid "ui.Events"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:271
+msgid "ui.Every one of them is saved in git."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/share-dialog.tsx:128
 msgid "ui.Everyone in the home"
 msgstr ""
@@ -4082,7 +4094,7 @@ msgid "ui.Finished lately"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:291
+#: src/elements/approval-card.tsx:426
 msgid "ui.Finished with exit 0"
 msgstr ""
 
@@ -5550,6 +5562,11 @@ msgid "ui.Marked as read."
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:284
+msgid "ui.Marked characters look like others or are hidden. Check them before you allow this."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:300
 msgid "ui.Markup"
 msgstr ""
@@ -6157,6 +6174,11 @@ msgid "ui.New cover"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:252
+msgid "ui.New file"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/band.tsx:63
 msgid "ui.New logo"
 msgstr ""
@@ -6514,6 +6536,11 @@ msgid "ui.No web results found."
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:380
+msgid "ui.No, do this instead"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:194
 msgid "ui.None"
 msgstr ""
@@ -6606,6 +6633,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/format.ts:7
 msgid "ui.Not reported"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:265
+msgid "ui.Not saved in git, so they cannot be brought back:"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -9184,6 +9216,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:514
+#: src/elements/approval-card.tsx:310
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/empty-state.tsx:101
 #: src/elements/tool-fallback.aui.tsx:512
@@ -10820,6 +10853,11 @@ msgid "ui.This browser cannot share its location. Choose a saved place instead."
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:278
+msgid "ui.This change cannot be shown in full, so it cannot be allowed. Say no, or say what to do instead."
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/track-studio.tsx:897
 msgid "ui.this clip"
 msgstr ""
@@ -11960,6 +11998,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/stack/StackNotificationsPage.tsx:167
 msgid "ui.What the Stack sent in the last 30 days. The message text is not kept."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:295
+msgid "ui.What to do instead"
 msgstr ""
 
 #. js-lingui-explicit-id
