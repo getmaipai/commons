@@ -1,3 +1,7 @@
+## [spec-v0.1.633] - 2026-12-28
+
+- Answer block `email_message`: one mail message with sender, subject, date, preview, links and actions. Additive.
+
 ## [spec-v0.1.632] - 2026-12-27
 
 - A place landmark may carry `elevation_deg` and `source_id`; a perception source may carry `place_id`. Additive, for finding things across cameras and robots.

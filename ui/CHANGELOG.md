@@ -1,3 +1,7 @@
+## [ui-v0.5.1044] - 2026-12-28
+
+- `EmailMessageCard`: the `email_message` answer block shows one message with its actions.
+
 ## [ui-v0.5.1040] - 2026-12-27
 
 - Thread: `composerSuggestion: "only"` shows the suggestion in the composer without the follow-up chips.
