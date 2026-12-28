@@ -1,3 +1,7 @@
+## [ui-v0.5.1047] - 2026-12-28
+
+- StoppedRun: `hideWords` draws only the reason and buttons, for a host that already shows the partial reply above (it was shown twice).
+
 ## [ui-v0.5.1046] - 2026-12-28
 
 - Thread type and spacing tokens, unset by default: `--aui-message-font-size`, `--aui-message-line-height`, `--aui-message-action-bar-overlap`; status footer `--status-footer-font-size` and `--status-footer-font-family`.

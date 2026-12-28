@@ -11,6 +11,7 @@ export function StoppedRun({
   reason,
   onContinue,
   onDiscard,
+  hideWords = false,
   className,
   ...props
 }: Omit<
@@ -21,6 +22,8 @@ export function StoppedRun({
   reason: string;
   onContinue?: () => void;
   onDiscard?: () => void;
+  /** The host already shows the partial text as the message above: draw only the reason and the buttons. */
+  hideWords?: boolean | undefined;
 }) {
   return (
     <div
@@ -29,13 +32,15 @@ export function StoppedRun({
 
       {...props}
     >
-      <p className="text-foreground/80 text-[13.5px] leading-relaxed">
-        {words.join(" ")}
-        <span
-          aria-hidden
-          className="bg-foreground/20 ms-1 inline-block h-[1em] w-[2px] translate-y-[0.15em] rounded-full"
-        />
-      </p>
+      {hideWords ? null : (
+        <p className="text-foreground/80 text-[13.5px] leading-relaxed">
+          {words.join(" ")}
+          <span
+            aria-hidden
+            className="bg-foreground/20 ms-1 inline-block h-[1em] w-[2px] translate-y-[0.15em] rounded-full"
+          />
+        </p>
+      )}
 
       <div className="flex items-center gap-2">
         <span

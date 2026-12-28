@@ -20,4 +20,11 @@ describe("StoppedRun", () => {
 
     expect(view.getByRole("button", { name: "Discard" })).toBeTruthy();
   });
+
+  test("hideWords leaves the reply's text to the message above, so it is not shown twice", () => {
+    const view = render(<StoppedRun words={["Partial", "answer"]} reason="Stopped" hideWords />);
+
+    expect(view.queryByText("Partial answer")).toBeNull();
+    expect(view.getByRole("button", { name: "Continue" })).toBeTruthy();
+  });
 });
