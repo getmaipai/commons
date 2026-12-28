@@ -1,3 +1,7 @@
+## [ui-v0.5.1048] - 2026-12-28
+
+- Thread: the composer queue keeps room for its buttons' 48px hit areas, so an always-visible scrollbar no longer covers Send now and the remove buttons.
+
 ## [ui-v0.5.1047] - 2026-12-28
 
 - StoppedRun: `hideWords` draws only the reason and buttons, for a host that already shows the partial reply above (it was shown twice).
