@@ -124,7 +124,7 @@ export function ApprovalCard({
   onAllowOnce?: () => void;
   onAlwaysAllow?: () => void;
   onDeny?: () => void;
-  onDecide?: ((decision: ApprovalDecision, scope: ApprovalScope) => void | Promise<unknown>) | undefined;
+  onDecide?: ((decision: ApprovalDecision, scope: ApprovalScope) => unknown) | undefined;
   /** "card" keeps the small card; "fill" spans its column, for a request pinned above a composer. */
   width?: "card" | "fill" | undefined;
   /** "attention" marks a request the person has to answer: stronger tinted surface, an attention dot on the title and Allow in the accent color. */
