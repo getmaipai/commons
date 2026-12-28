@@ -1350,6 +1350,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/email-message-card.tsx:20
+#, needs-review
 msgid "ui.Add contact"
 msgstr "Añadir contacto"
 
@@ -3787,6 +3788,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/email-message-card.tsx:17
+#, needs-review
 msgid "ui.Draft"
 msgstr "Borrador"
 
@@ -9365,6 +9367,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/email-message-card.tsx:16
+#, needs-review
 msgid "ui.Reply"
 msgstr "Responder"
 
@@ -12630,6 +12633,7 @@ msgstr "borrador sin enviar · {savedAt}"
 
 #. js-lingui-explicit-id
 #: src/elements/email-message-card.tsx:21
+#, needs-review
 msgid "ui.Unsubscribe"
 msgstr "Cancelar suscripción"
 
@@ -12961,6 +12965,7 @@ msgstr "Ver"
 
 #. js-lingui-explicit-id
 #: src/elements/email-message-card.tsx:34
+#, needs-review
 msgid "ui.View in Home"
 msgstr "Ver en Home"
 
@@ -12973,6 +12978,7 @@ msgstr "Violeta"
 
 #. js-lingui-explicit-id
 #: src/elements/email-message-card.tsx:19
+#, needs-review
 msgid "ui.VIP"
 msgstr "VIP"
 
