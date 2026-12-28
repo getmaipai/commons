@@ -27,3 +27,8 @@ describe("InlineDiff", () => {
     expect(container.querySelector('[data-slot="inline-diff-more"]')!.textContent).toContain("2")
   })
 })
+
+test("the diff sits on the card surface", () => {
+  const { container } = render(<InlineDiff path="a.ts" patch={"@@ -1 +1 @@\n-a\n+b"} />);
+  expect(container.querySelector("[data-slot=inline-diff]")?.className).toContain("bg-card");
+});

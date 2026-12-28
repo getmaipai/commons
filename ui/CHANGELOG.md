@@ -1,3 +1,11 @@
+## [ui-v0.5.1046] - 2026-12-28
+
+- Thread type and spacing tokens, unset by default: `--aui-message-font-size`, `--aui-message-line-height`, `--aui-message-action-bar-overlap`; status footer `--status-footer-font-size` and `--status-footer-font-family`.
+- `ApprovalCard` and `QuestionFlow` take `tone="attention"`: stronger surface in the attention color, a dot on the approval title and Allow in the accent color.
+- `InlineDiff` sits on the card surface, so it reads as a card against the thread.
+- `ApprovalCard`: `reason`, a three-line `detail` with More, `onShowScreen` ("Show the agent's screen") and `sending`.
+- `RunningLine`: `action` (what it is doing now) and `waiting`. Thread: `welcomeGreeting` replaces the empty chat's stock question.
+
 ## [ui-v0.5.1045] - 2026-12-28
 
 - Thread: `viewport.followLimit: "reply-start"` stops following once a reply's first line reaches the top, so a long answer is read from its start.

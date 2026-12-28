@@ -36,7 +36,7 @@ export function InlineDiff({ path, patch, maxLines, className }: InlineDiffProps
   const shown = maxLines === undefined ? lines : lines.slice(0, maxLines);
   const hidden = lines.length - shown.length;
   return (
-    <figure data-slot="inline-diff" className={cn("m-0 overflow-hidden rounded-[var(--pro-radius,8px)] border border-[color:var(--pro-hairline,var(--border))] font-mono text-[12px] leading-5", className)}>
+    <figure data-slot="inline-diff" className={cn("m-0 overflow-hidden rounded-[var(--pro-radius,8px)] bg-card border border-[color:var(--pro-hairline,var(--border))] font-mono text-[12px] leading-5", className)}>
       <figcaption className="flex items-center justify-between gap-3 border-b border-[color:var(--pro-hairline,var(--border))] px-3 py-1 text-muted-foreground">
         <span className="truncate">{path}</span>
         <span data-slot="inline-diff-stat" className="tabular-nums">{`+${additions} -${deletions}`}</span>

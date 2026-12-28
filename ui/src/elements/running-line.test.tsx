@@ -25,3 +25,9 @@ describe("RunningLine", () => {
     expect(container.querySelector('[data-slot="running-line-timer"]')!.textContent).toBe("1:05")
   })
 })
+
+test("shows the current action, and a waiting line holds a still dot", () => {
+  const view = render(<RunningLine word="Waiting for you" action="bun test" waiting elapsedSeconds={5} />);
+  expect(view.getByText("bun test")).toBeTruthy();
+  expect(view.container.querySelector("[data-slot=running-line-dot]")).toBeTruthy();
+});
