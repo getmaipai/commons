@@ -1,3 +1,9 @@
+## [0.118.0] - 2026-12-28
+
+### Added
+
+- `BotIdentity.hfov_deg` declares the camera's horizontal field of view once. Geometry hello, look bearings, shared gaze and face watch use that value; bots that omit it keep the 68.75 degree default.
+
 ## [0.117.2] - 2026-12-28
 
 - `DuplexPlayer.take_gap()` reports reply audio gaps over 50 ms and identifies whether the speaker was waiting for audio or the machine wrote queued audio late.

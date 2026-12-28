@@ -115,6 +115,13 @@ def geometry_hello(hfov_deg: float, vfov_deg: float, limits: AimLimits) -> dict[
     }
 
 
+def bot_geometry_hello(vfov_deg: float, limits: AimLimits) -> dict[str, dict[str, float]]:
+    """Declare the configured bot camera geometry without repeating its HFOV at the call site."""
+    from maipai_bot_host.camera import hfov_deg as declared_hfov_deg
+
+    return geometry_hello(declared_hfov_deg(), vfov_deg, limits)
+
+
 def merge_geometry_hello(hello: dict[str, object], hfov_deg: float, vfov_deg: float, limits: AimLimits) -> dict[str, object]:
     """Return a hello dictionary with declared geometry merged into its extra keys."""
     return {**hello, **geometry_hello(hfov_deg, vfov_deg, limits)}

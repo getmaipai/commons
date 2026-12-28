@@ -38,6 +38,7 @@ from typing import Any, Literal, Protocol
 import numpy as np
 import numpy.typing as npt
 
+from maipai_bot_host.camera import hfov_deg
 from maipai_bot_host.presence.mutual_gaze import FacingFace
 from maipai_bot_host.vision.align import align_crop
 from maipai_bot_host.vision.gallery import FaceGallery, FaceVerdict
@@ -50,7 +51,6 @@ WatchLevel = Literal["off", "presence", "identify"]
 _ORDER: dict[str, int] = {"off": 0, "presence": 1, "identify": 2}
 
 FRAME_SIZE = (320, 240)  # (width, height) the detector sees
-_HFOV_DEG = 68.75  # the gaze feed's camera field of view (1.2 rad); UNMEASURED
 _FACING_FRESH_S = 0.6  # a head direction older than this says nothing about now
 RATE_HZ = 5.0
 HOT_RATE_HZ = 2.0
@@ -253,7 +253,7 @@ class VisionWatch:
                 else:
                     free.remove(best)
                     best.cx, best.cy, best.size, best.last_seen = cx, cy, size, now
-                solved = head_pose(face, FRAME_SIZE[0], FRAME_SIZE[1], _HFOV_DEG)
+                solved = head_pose(face, FRAME_SIZE[0], FRAME_SIZE[1], hfov_deg())
                 best.pose = None if solved is None else (solved.yaw_deg, solved.pitch_deg)
                 best.landmarks = face
                 best.box = (

@@ -12,8 +12,9 @@ from __future__ import annotations
 import random
 from collections.abc import Callable
 
+from maipai_bot_host.camera import hfov_rad
 from maipai_bot_host.presence.gaze_interest import GazeChooser, GazeDecision, SceneObject
-from maipai_bot_host.presence.look_feed import CAMERA_HFOV_RAD, LookFeed
+from maipai_bot_host.presence.look_feed import LookFeed
 
 MOVING_FULL_RAD_S = 0.5  # a face drifting this fast reads as fully moving
 FORGET_STATIC_S = 300.0
@@ -27,7 +28,7 @@ class GazeInterest:
         *,
         enabled: Callable[[], bool] | None = None,
         rng: random.Random | None = None,
-        hfov_rad: float = CAMERA_HFOV_RAD,
+        hfov_rad: float | None = None,
     ) -> None:
         self._flag = False
         self._enabled = enabled or (lambda: self._flag)
@@ -74,7 +75,7 @@ class GazeInterest:
         seen_now = set()
         for i, (x, _y) in enumerate(faces):
             ident = f"person:{i}"
-            bearing = head_yaw - x * self._hfov / 2.0
+            bearing = head_yaw - x * (self._hfov if self._hfov is not None else hfov_rad()) / 2.0
             moving = 0.0
             prev = self._last_person.get(ident)
             if prev is not None and now > prev[1]:

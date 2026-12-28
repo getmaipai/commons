@@ -16,9 +16,10 @@ from __future__ import annotations
 
 import math
 
+from maipai_bot_host.camera import DEFAULT_HFOV_DEG, hfov_rad
 from maipai_bot_host.presence.gaze_interest import SceneObject
 
-CAMERA_HFOV_RAD = 1.2  # horizontal field of view; UNMEASURED
+CAMERA_HFOV_RAD = math.radians(DEFAULT_HFOV_DEG)  # legacy default for callers that explicitly request the old constant
 
 PET_LABELS = frozenset({"cat", "dog", "bird", "horse", "sheep", "cow", "bear"})
 SCREEN_LABELS = frozenset({"tv", "laptop", "computer monitor", "monitor", "cell phone", "tablet", "computer"})
@@ -36,7 +37,7 @@ FORGET_S = 300.0
 class LookFeed:
     """Remember detected things by world bearing and offer them as gaze candidates."""
 
-    def __init__(self, *, hfov_rad: float = CAMERA_HFOV_RAD) -> None:
+    def __init__(self, *, hfov_rad: float | None = None) -> None:
         self._hfov = hfov_rad
         self._seen: dict[str, SceneObject] = {}
 
@@ -50,7 +51,7 @@ class LookFeed:
             if kind is None or not box or len(box) != 4:
                 continue
             cx = box[0] + box[2] / 2.0  # the Stack's box is [x, y, width, height], all 0 to 1
-            bearing = head_yaw - (cx - 0.5) * self._hfov
+            bearing = head_yaw - (cx - 0.5) * (self._hfov if self._hfov is not None else hfov_rad())
             prev = self._seen.get(label)
             moving = 0.0
             if prev is not None and now - prev.seen_at <= MOVED_WITHIN_S and abs(bearing - prev.bearing_rad) >= MOVED_RAD:

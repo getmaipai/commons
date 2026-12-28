@@ -19,12 +19,12 @@ import time
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any, Protocol
 
+from maipai_bot_host.camera import hfov_deg
 from maipai_bot_host.presence import shared_look
 from maipai_bot_host.presence.sleep_auto import QuietHours
 
 logger = logging.getLogger("maipai_bot_host.presence.shared_look_runner")
 
-HFOV_DEG = 68.75  # the camera's picture width in degrees, as the shared loop uses
 MIN_FACE_PX = 40.0  # in the picture as it is read (READ_WIDTH): smaller is too coarse to read a head turn
 EVERY_S = 0.25  # at most four reads a second
 GLANCE_DEG = 30.0  # how far the head turns toward what they look at
@@ -115,7 +115,7 @@ def head_turn(face: Face, width: float) -> tuple[float, float] | None:
         return None
     mid_x, mid_y = (face.left_eye[0] + face.right_eye[0]) / 2, (face.left_eye[1] + face.right_eye[1]) / 2
     off = ((face.nose[0] - mid_x) * ax + (face.nose[1] - mid_y) * ay) / (span * span)
-    focal = (width / 2.0) / math.tan(math.radians(HFOV_DEG) / 2.0)
+    focal = (width / 2.0) / math.tan(math.radians(hfov_deg()) / 2.0)
     bearing = math.atan((face.bbox[0] + face.bbox[2] / 2.0 - width / 2.0) / focal)
     return math.atan(off * 64.0 / 30.0) + bearing, bearing
 

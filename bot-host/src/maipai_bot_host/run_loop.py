@@ -1654,13 +1654,16 @@ class ConversationLoop:
                 self._shared_look_next_at = now + 0.25
                 snapshot = self._vision_watch.current()
                 landmarks = snapshot.attended_landmarks
-                pose = head_pose(landmarks, 320, 240, 68.75) if landmarks is not None else None
+                from maipai_bot_host.camera import hfov_deg
+
+                camera_hfov = hfov_deg()
+                pose = head_pose(landmarks, 320, 240, camera_hfov) if landmarks is not None else None
                 others = tuple(face for face in self._vision_watch.landmarks() if face is not landmarks)
                 sample, company = look_sample_and_company(
                     landmarks,
                     pose,
                     others,
-                    lambda face: head_pose(face, 320, 240, 68.75),
+                    lambda face: head_pose(face, 320, 240, camera_hfov),
                 )
                 busy = self._current_funnel() in (FunnelState.SPEAKING, FunnelState.LISTENING) and observation.speech_detected
                 shared = self._shared_look.step(now, sample, busy, company)

@@ -57,6 +57,8 @@ class BotIdentity:
     service_task: str = ""  # the Windows task name and the service description ("<task> host"); default "MaiPai <display name>"
     dist_name: str = ""  # the installed distribution name, for version lookups; default "maipai-<command>"
     package: str = "maipai_body"  # the bot's importable Python package: `python -m <package>.cli`, and the install check of an update
+    # Camera horizontal field of view in degrees. None uses the shared camera default.
+    hfov_deg: float | None = None
 
     def __post_init__(self) -> None:
         # frozen dataclass: fill the derived defaults once, at construction
@@ -105,6 +107,11 @@ def current() -> BotIdentity:
         raise RuntimeError(
             "No bot identity is set. The bot's package must call maipai_bot_host.identity.configure(BotIdentity(...)) when it is imported."
         )
+    return _current
+
+
+def current_or_none() -> BotIdentity | None:
+    """Configured identity, if any; shared defaults may be used before a bot configures itself."""
     return _current
 
 
