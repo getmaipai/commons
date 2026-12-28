@@ -559,6 +559,10 @@ export function validateSubjectRef(ref: SubjectRef): Problems {
 export function validateList(list: List): Problems {
   const problems: Problems = [];
   problems.push(...scopeProblems(list.scope, list.person));
+  if (list.shared_with?.length) {
+    if (list.scope !== "person" || list.kind !== "custom") problems.push("shared_with is only for a person's own custom list");
+    if (list.person && list.shared_with.includes(list.person)) problems.push("shared_with must not name the list's owner");
+  }
   if (list.kind !== "todo") {
     for (const item of list.items) {
       if (item.due_at) problems.push(`due_at is only meaningful on a todo list item, not a ${list.kind} one ("${item.text}")`);

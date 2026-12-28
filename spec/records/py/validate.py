@@ -288,6 +288,11 @@ def validate_grant(grant: Grant) -> Problems:
 def validate_list(lst: List) -> Problems:
     problems: Problems = []
     problems.extend(_scope_problems(lst.scope, lst.person))
+    if lst.shared_with:
+        if lst.scope != "person" or lst.kind != "custom":
+            problems.append("shared_with is only for a person's own custom list")
+        if lst.person and lst.person in lst.shared_with:
+            problems.append("shared_with must not name the list's owner")
     if lst.kind != "todo":
         for item in lst.items:
             if item.due_at:

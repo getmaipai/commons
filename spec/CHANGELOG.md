@@ -1,3 +1,7 @@
+## [spec-v0.1.635] - 2026-12-28
+
+- A list may carry `shared_with`, the other people who may view and edit a person's own custom list. Additive.
+
 ## [spec-v0.1.634] - 2026-12-28
 
 - `money-budget` and `money-expense` records: a person's own monthly category limit and confirmed expense, in whole cents, kept on the hub only. Additive.

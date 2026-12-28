@@ -38,6 +38,18 @@ export const List = z
         "Required when scope is person; null for household scope. Same field and same rule as Entity and MemoryRecord. Enforced in validate.ts.",
       )
       .default(null),
+    /**HOUSEHOLD-02: the other people who may view, add, tick and edit items. Only on a person-scoped custom list, never naming its owner (validate.ts). Only the owner changes this, renames or deletes the list.*/
+    shared_with: z
+      .array(z.string().regex(new RegExp("^person-[a-z0-9]{6,}$")))
+      .max(50)
+      .refine(
+        (arr) => arr.every((item, i) => arr.indexOf(item) == i),
+        "All items must be unique!",
+      )
+      .describe(
+        "HOUSEHOLD-02: the other people who may view, add, tick and edit items. Only on a person-scoped custom list, never naming its owner (validate.ts). Only the owner changes this, renames or deletes the list.",
+      )
+      .default([]),
     /**shopping and todo are each a household's one standing list of that kind (lib/lists.ts finds-or-creates rather than letting a second one exist); custom is a named list a person creates deliberately and may have several of.*/
     kind: z
       .enum(["shopping", "todo", "custom"])

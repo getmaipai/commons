@@ -5,7 +5,11 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, constr
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, RootModel, constr
+
+
+class SharedWithItem(RootModel[constr(pattern=r'^person-[a-z0-9]{6,}$')]):
+    root: constr(pattern=r'^person-[a-z0-9]{6,}$')
 
 
 class Item(BaseModel):
@@ -40,6 +44,11 @@ class List(BaseModel):
     person: constr(pattern=r'^person-[a-z0-9]{6,}$') | None = Field(
         None,
         description='Required when scope is person; null for household scope. Same field and same rule as Entity and MemoryRecord. Enforced in validate.ts.',
+    )
+    shared_with: list[constr(pattern=r'^person-[a-z0-9]{6,}$')] = Field(
+        [],
+        description='HOUSEHOLD-02: the other people who may view, add, tick and edit items. Only on a person-scoped custom list, never naming its owner (validate.ts). Only the owner changes this, renames or deletes the list.',
+        max_length=50,
     )
     kind: Literal['shopping', 'todo', 'custom'] = Field(
         ...,
