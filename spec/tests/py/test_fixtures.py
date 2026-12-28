@@ -1164,6 +1164,7 @@ V1_KINDS = [
     "band",
     "album",
     "song_style",
+    "email_message",
 ]
 
 
