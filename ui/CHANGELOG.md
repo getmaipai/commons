@@ -2,6 +2,14 @@
 
 - SettingsShell: `phoneLead` puts host content above the menu rows below `lg`, where the content pane is hidden until a section is open.
 
+## [ui-v0.5.1044] - 2026-12-28
+
+- Thread type and spacing tokens, unset by default: `--aui-message-font-size`, `--aui-message-line-height`, `--aui-message-action-bar-overlap`; status footer `--status-footer-font-size` and `--status-footer-font-family`.
+- `ApprovalCard` and `QuestionFlow` take `tone="attention"`: stronger surface in the attention color, a dot on the approval title and Allow in the accent color.
+- `InlineDiff` sits on the card surface, so it reads as a card against the thread.
+- `ApprovalCard`: `reason`, a three-line `detail` with More, `onShowScreen` ("Show the agent's screen") and `sending`.
+- `RunningLine`: `action` (what it is doing now) and `waiting`. Thread: `welcomeGreeting` replaces the empty chat's stock question.
+
 ## ui-v0.5.1043
 
 - `ApprovalCard` takes `change` (old and new text, or the files a delete removes and which are unsaved; no allow buttons when it is not whole), `onInstead` ("No, do this instead"), `armMs` and `markLookalikes`. A handler that returns a promise keeps the answers off until it settles, and `"lost"` says the answer did not arrive.

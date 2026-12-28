@@ -4,7 +4,7 @@ import { i18n } from "@/kit/i18n"
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { CheckIcon, Loader2Icon, TerminalIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
-import { field, inkButton, paper } from "./surfaces";
+import { attentionPaper, field, inkButton, paper } from "./surfaces";
 import { InlineDiff } from "./inline-diff";
 import { hasLookalikes, markLookalikeText } from "./lookalikes";
 
@@ -59,6 +59,9 @@ export type ApprovalField = {
  * too) for that long after the request appears. When `onDecide` or `onInstead`
  * returns a promise, answers are off until it settles, and "lost" is said;
  * `markLookalikes` marks hidden and look-alike characters in `command` and `detail`.
+ * `reason` says why it asks; a long `detail` is cut to three lines with a More
+ * button; `onShowScreen` offers "Show the agent's screen"; `sending` holds the
+ * answers while the caller's answer goes.
  */
 
 const quiet = "text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96] disabled:opacity-50";
@@ -72,6 +75,10 @@ export function ApprovalCard({
   statusLabels,
   allowHint,
   detail,
+  reason,
+  onInstead,
+  onShowScreen,
+  sending: sendingProp = false,
   scopes,
   numbered,
   fields,
@@ -82,9 +89,9 @@ export function ApprovalCard({
   onDecide,
   width = "card",
   change,
-  onInstead,
   armMs = 0,
   markLookalikes,
+  tone = "default",
   className,
   ...props
 }: Omit<
@@ -98,6 +105,10 @@ export function ApprovalCard({
   | "statusLabels"
   | "allowHint"
   | "detail"
+  | "reason"
+  | "onInstead"
+  | "onShowScreen"
+  | "sending"
   | "scopes"
   | "numbered"
   | "fields"
@@ -108,9 +119,9 @@ export function ApprovalCard({
   | "onDecide"
   | "width"
   | "change"
-  | "onInstead"
   | "armMs"
   | "markLookalikes"
+  | "tone"
 > & {
   state: ApprovalState;
   command?: string | undefined;
@@ -121,6 +132,14 @@ export function ApprovalCard({
   allowHint?: ReactNode;
   /** The exact command, path or host behind the ask. */
   detail?: string | undefined;
+  /** Why it is asking, in a sentence. */
+  reason?: string | undefined;
+  /** "No, do this instead": gets the person's words. */
+  onInstead?: ((text: string) => unknown) | undefined;
+  /** Opens what the agent is looking at. */
+  onShowScreen?: (() => void) | undefined;
+  /** The answer is on its way: buttons and keys are held. */
+  sending?: boolean | undefined;
   /** Which allowances the buttons offer. */
   scopes?: readonly ApprovalScope[] | undefined;
   /** Keys 1 to 3 pick the request's buttons in order. */
@@ -134,12 +153,16 @@ export function ApprovalCard({
   /** "card" keeps the small card; "fill" spans its column, for a request pinned above a composer. */
   width?: "card" | "fill" | undefined;
   change?: ApprovalChange | undefined;
-  onInstead?: ((text: string) => unknown) | undefined;
   armMs?: number | undefined;
   markLookalikes?: boolean | undefined;
+  /** "attention" marks a request the person has to answer: stronger tinted surface, an attention dot on the title and Allow in the accent color. */
+  tone?: "default" | "attention" | undefined;
 }) {
-  const hasActions = Boolean(onDeny || onAlwaysAllow || onAllowOnce || onDecide);
+  const hasActions = Boolean(onDeny || onAlwaysAllow || onAllowOnce || onDecide || onInstead || onShowScreen);
   const showSession = scopes?.includes("session") ?? false;
+  const [more, setMore] = useState(false);
+  const [instead, setInstead] = useState<string | null>(null);
+  const long = detail !== undefined && (detail.length > 200 || detail.split("\n").length > 3);
 
   const blocked = change?.complete === false;
   // A card that appears under a moving hand or a held key takes no answer for a moment.
@@ -153,7 +176,7 @@ export function ApprovalCard({
   }, [armKey, armMs]);
   const [busy, setBusy] = useState(false);
   const [lost, setLost] = useState(false);
-  const off = !armed || busy;
+  const off = !armed || busy || sendingProp;
   /* A handler may return a promise of "sent" or "lost": answers are off until it settles, and "lost" is said. */
   const send = (answer: () => unknown): void => {
     const reply = answer();
@@ -165,7 +188,6 @@ export function ApprovalCard({
   const decide = onDecide ? (decision: ApprovalDecision, scope: ApprovalScope) => send(() => onDecide(decision, scope)) : undefined;
   const offRef = useRef(off);
   offRef.current = off;
-  const [instead, setInstead] = useState<string | null>(null);
   const marked = (text: string): ReactNode => (markLookalikes ? markLookalikeText(text) : text);
   const lookalike = markLookalikes === true && hasLookalikes(`${command ?? ""}${detail ?? ""}`);
 
@@ -207,12 +229,13 @@ export function ApprovalCard({
     <div
       data-slot="approval-card"
       className={cn(
-        paper,
+        tone === "attention" ? attentionPaper : paper,
         "flex w-full flex-col gap-3.5 rounded-[20px] p-4",
         width === "fill" ? "max-w-none" : "max-w-sm",
         className,
       )}
       data-width={width}
+      data-tone={tone}
 
       {...props}
     >
@@ -221,10 +244,12 @@ export function ApprovalCard({
           {icon ?? <TerminalIcon className="size-4" />}
         </span>
         <div className="flex flex-col">
-          <p className="text-[13.5px] font-medium">{title}</p>
+          <p className="flex items-center gap-1.5 text-[13.5px] font-medium">{tone === "attention" ? <span aria-hidden data-slot="approval-dot" className="size-2 shrink-0 rounded-full bg-[var(--status-attention-ink)]" /> : null}{title}</p>
           <p className="text-muted-foreground text-xs">{subtitle}</p>
         </div>
       </div>
+
+      {reason !== undefined && <p data-slot="approval-reason" className="text-[13px] leading-5">{reason}</p>}
 
       {command !== undefined && (
         <div
@@ -245,7 +270,12 @@ export function ApprovalCard({
             "text-foreground/70 rounded-xl px-3.5 py-2.5 font-mono text-xs whitespace-pre-wrap break-words",
           )}
         >
-          {marked(detail)}
+          <span className={cn("block", long && !more && "line-clamp-3")}>{marked(detail)}</span>
+          {long ? (
+            <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="text-muted-foreground hover:text-foreground mt-1 font-sans text-xs font-medium underline underline-offset-2">
+              {more ? i18n._({ id: "ui.Less", message: "Less" }) : i18n._({ id: "ui.More", message: "More" })}
+            </button>
+          ) : null}
         </div>
       )}
 
@@ -346,7 +376,12 @@ export function ApprovalCard({
 
       {(state !== "request" || hasActions) && (
         <div className={cn("flex min-h-8 flex-wrap items-center justify-end gap-2", instead !== null && "hidden")}>
-          {state === "request" ? (
+          {state === "request" && sendingProp ? (
+            <div role="status" className="text-muted-foreground flex items-center gap-2 text-xs">
+              <Loader2Icon className="text-foreground/45 size-3.5 animate-spin" />
+              {i18n._({ id: "ui.Sending", message: "Sending" })}
+            </div>
+          ) : state === "request" ? (
             <>
               {onDecide && !blocked && (
                 <button
@@ -354,7 +389,7 @@ export function ApprovalCard({
                   disabled={off}
                   onClick={() => decide?.("allow", "once")}
                   className={cn(
-                    inkButton,
+                    tone === "attention" ? "bg-primary text-primary-foreground hover:opacity-90" : inkButton,
                     "flex h-8 items-center rounded-full px-3.5 text-xs font-medium disabled:opacity-50",
                   )}
                 >
@@ -387,6 +422,11 @@ export function ApprovalCard({
                   {i18n._({ id: "ui.No, do this instead", message: "No, do this instead" })}
                 </button>
               )}
+              {onShowScreen && (
+                <button type="button" onClick={onShowScreen} className={quiet}>
+                  {i18n._({ id: "ui.Show the agent's screen", message: "Show the agent's screen" })}
+                </button>
+              )}
               {onAlwaysAllow && !blocked && (
                 <button
                   type="button"
@@ -403,7 +443,7 @@ export function ApprovalCard({
                   disabled={off}
                   onClick={onAllowOnce}
                   className={cn(
-                    inkButton,
+                    tone === "attention" ? "bg-primary text-primary-foreground hover:opacity-90" : inkButton,
                     "flex h-8 items-center rounded-full px-3.5 text-xs font-medium disabled:opacity-50",
                   )}
                 >
@@ -437,6 +477,7 @@ export function ApprovalCard({
           )}
         </div>
       )}
+
     </div>
   );
 }

@@ -8,6 +8,10 @@ export const paper = "bg-background border border-border/60 dark:bg-popover";
 
 export const floating = "surface-float";
 
+/** A card that waits on the person: one step stronger than the thread, bordered in the attention ink. */
+export const attentionPaper =
+  "bg-[color-mix(in_srgb,var(--status-attention-wash)_35%,var(--card))] border border-[color:var(--status-attention-ink)]/45";
+
 export const field = "bg-foreground/[0.04] dark:bg-foreground/[0.06]";
 
 export const fieldInteractive =
