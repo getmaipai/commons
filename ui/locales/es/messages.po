@@ -5585,6 +5585,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/approval-card.tsx:276
+#, needs-review
 msgid "ui.Less"
 msgstr "Menos"
 
@@ -10221,6 +10222,7 @@ msgstr "Enviar a {name}"
 
 #. js-lingui-explicit-id
 #: src/elements/approval-card.tsx:382
+#, needs-review
 msgid "ui.Sending"
 msgstr "Enviando"
 
@@ -10573,6 +10575,7 @@ msgstr "Mostrar barra lateral"
 
 #. js-lingui-explicit-id
 #: src/elements/approval-card.tsx:427
+#, needs-review
 msgid "ui.Show the agent's screen"
 msgstr "Ver la pantalla del agente"
 
