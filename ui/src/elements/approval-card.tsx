@@ -56,8 +56,8 @@ export type ApprovalField = {
  * lets keys 1 to 3 pick those buttons in order. `change` shows what would change
  * and, when it is not complete, takes the allow buttons away; `onInstead` adds
  * "No, do this instead" with a text box; `armMs` keeps every answer off (keys
- * too) for that long after the request appears; `busy` keeps them off while an
- * answer is on its way; `note` is a status line under the request;
+ * too) for that long after the request appears. When `onDecide` or `onInstead`
+ * returns a promise, answers are off until it settles, and "lost" is said;
  * `markLookalikes` marks hidden and look-alike characters in `command` and `detail`.
  */
 
@@ -84,8 +84,6 @@ export function ApprovalCard({
   change,
   onInstead,
   armMs = 0,
-  busy,
-  note,
   markLookalikes,
   className,
   ...props
@@ -112,8 +110,6 @@ export function ApprovalCard({
   | "change"
   | "onInstead"
   | "armMs"
-  | "busy"
-  | "note"
   | "markLookalikes"
 > & {
   state: ApprovalState;
@@ -134,14 +130,12 @@ export function ApprovalCard({
   onAllowOnce?: () => void;
   onAlwaysAllow?: () => void;
   onDeny?: () => void;
-  onDecide?: ((decision: ApprovalDecision, scope: ApprovalScope) => void) | undefined;
+  onDecide?: ((decision: ApprovalDecision, scope: ApprovalScope) => unknown) | undefined;
   /** "card" keeps the small card; "fill" spans its column, for a request pinned above a composer. */
   width?: "card" | "fill" | undefined;
   change?: ApprovalChange | undefined;
-  onInstead?: ((text: string) => void) | undefined;
+  onInstead?: ((text: string) => unknown) | undefined;
   armMs?: number | undefined;
-  busy?: boolean | undefined;
-  note?: ReactNode;
   markLookalikes?: boolean | undefined;
 }) {
   const hasActions = Boolean(onDeny || onAlwaysAllow || onAllowOnce || onDecide);
@@ -157,7 +151,18 @@ export function ApprovalCard({
     const timer = setTimeout(() => setArmedKey(armKey), armMs);
     return () => clearTimeout(timer);
   }, [armKey, armMs]);
-  const off = !armed || busy === true;
+  const [busy, setBusy] = useState(false);
+  const [lost, setLost] = useState(false);
+  const off = !armed || busy;
+  /* A handler may return a promise of "sent" or "lost": answers are off until it settles, and "lost" is said. */
+  const send = (answer: () => unknown): void => {
+    const reply = answer();
+    if (!(reply instanceof Promise)) { setLost(reply === "lost"); return; }
+    setBusy(true);
+    setLost(false);
+    void reply.then((outcome) => setLost(outcome === "lost"), () => {}).finally(() => setBusy(false));
+  };
+  const decide = onDecide ? (decision: ApprovalDecision, scope: ApprovalScope) => send(() => onDecide(decision, scope)) : undefined;
   const offRef = useRef(off);
   offRef.current = off;
   const [instead, setInstead] = useState<string | null>(null);
@@ -166,11 +171,11 @@ export function ApprovalCard({
 
   // Keys belong to the card only while nobody types somewhere else.
   const decideRef = useRef<((index: number) => void) | null>(null);
-  decideRef.current = onDecide
+  decideRef.current = decide
     ? (index) => {
-        if (index === 0) { if (!blocked) onDecide("allow", "once"); }
-        else if (showSession && index === 1) { if (!blocked) onDecide("allow", "session"); }
-        else if (showSession ? index === 2 : index === 1) onDecide("deny", "once");
+        if (index === 0) { if (!blocked) decide?.("allow", "once"); }
+        else if (showSession && index === 1) { if (!blocked) decide?.("allow", "session"); }
+        else if (showSession ? index === 2 : index === 1) decide?.("deny", "once");
       }
     : onAllowOnce || onAlwaysAllow || onDeny
       ? (index) => {
@@ -285,8 +290,10 @@ export function ApprovalCard({
         </p>
       )}
 
-      {note !== undefined && note !== null && state === "request" && (
-        <p role="status" className="text-muted-foreground text-xs">{note}</p>
+      {lost && state === "request" && (
+        <p role="status" className="text-muted-foreground text-xs">
+          {i18n._({ id: "ui.Your answer did not arrive. Check your connection, then choose again.", message: "Your answer did not arrive. Check your connection, then choose again." })}
+        </p>
       )}
 
       {instead !== null && state === "request" && onInstead && (
@@ -306,7 +313,7 @@ export function ApprovalCard({
             <button type="button" onClick={() => setInstead(null)} className={quiet}>
               {i18n._({ id: "ui.Cancel", message: "Cancel" })}
             </button>
-            <button type="button" disabled={off || !instead.trim()} onClick={() => onInstead(instead.trim())} className={cn(inkButton, "flex h-8 items-center rounded-full px-3.5 text-xs font-medium disabled:opacity-50")}>
+            <button type="button" disabled={off || !instead.trim()} onClick={() => send(() => onInstead(instead.trim()))} className={cn(inkButton, "flex h-8 items-center rounded-full px-3.5 text-xs font-medium disabled:opacity-50")}>
               {i18n._({ id: "ui.Send", message: "Send" })}
             </button>
           </div>
@@ -345,7 +352,7 @@ export function ApprovalCard({
                 <button
                   type="button"
                   disabled={off}
-                  onClick={() => onDecide("allow", "once")}
+                  onClick={() => decide?.("allow", "once")}
                   className={cn(
                     inkButton,
                     "flex h-8 items-center rounded-full px-3.5 text-xs font-medium disabled:opacity-50",
@@ -359,7 +366,7 @@ export function ApprovalCard({
                 <button
                   type="button"
                   disabled={off}
-                  onClick={() => onDecide("allow", "session")}
+                  onClick={() => decide?.("allow", "session")}
                   className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96] disabled:opacity-50"
                 >
                   {i18n._({ id: "ui.Allow for this session", message: "Allow for this session" })}
@@ -369,7 +376,7 @@ export function ApprovalCard({
                 <button
                   type="button"
                   disabled={off}
-                  onClick={() => (onDecide ? onDecide("deny", "once") : onDeny?.())}
+                  onClick={() => (decide ? decide("deny", "once") : onDeny?.())}
                   className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96] disabled:opacity-50"
                 >
                   {i18n._({ id: "ui.Deny", message: "Deny" })}

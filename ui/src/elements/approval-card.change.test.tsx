@@ -51,10 +51,19 @@ describe("ApprovalCard changes", () => {
     expect(said).toEqual(["use bun"]);
   });
 
-  test("busy disables the answers and a note is said", () => {
-    const view = render(<ApprovalCard {...base} busy note="Your answer did not arrive." onDecide={() => {}} />);
-    expect((view.getByRole("button", { name: "Allow once" }) as HTMLButtonElement).disabled).toBe(true);
-    expect(view.getByRole("status").textContent).toContain("did not arrive");
+  test("answers are off while one is on its way, and a lost one is said and can be chosen again", async () => {
+    let settle: (outcome: "sent" | "lost") => void = () => {};
+    const calls: string[] = [];
+    const view = render(<ApprovalCard {...base} onDecide={(d) => { calls.push(d); return new Promise<"sent" | "lost">((r) => { settle = r; }); }} />);
+    const allow = () => view.getByRole("button", { name: "Allow once" }) as HTMLButtonElement;
+    fireEvent.click(allow());
+    expect(allow().disabled).toBe(true);
+    settle("lost");
+    await waitFor(() => expect(view.getByRole("status").textContent).toContain("did not arrive"));
+    fireEvent.click(allow());
+    expect(calls).toEqual(["allow", "allow"]);
+    settle("sent");
+    await waitFor(() => expect(view.queryByRole("status")).toBeNull());
   });
 
   test("look-alike and hidden characters in a command are marked", () => {
