@@ -2,6 +2,10 @@
 
 - SettingsShell: `phoneLead` puts host content above the menu rows below `lg`, where the content pane is hidden until a section is open.
 
+## ui-v0.5.1043
+
+- `ApprovalCard` takes `change` (old and new text, or the files a delete removes and which are unsaved; no allow buttons when it is not whole), `onInstead` ("No, do this instead"), `armMs` and `markLookalikes`. A handler that returns a promise keeps the answers off until it settles, and `"lost"` says the answer did not arrive.
+
 ## [ui-v0.5.1040] - 2026-12-27
 
 - Thread: `composerSuggestion: "only"` shows the suggestion in the composer without the follow-up chips.

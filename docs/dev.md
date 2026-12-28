@@ -1635,11 +1635,3 @@ enforces the page count, known tab views, audience narrowing, and the rule that
 a tabbed section owns its views on its tabs. `SETTINGS_CAP_ENFORCED` remains
 off; the current largest tab is Account > Notifications at 21 basic settings.
 
-
-## ui-v0.5.1041: ApprovalCard shows the change and arms late (2026-12-27)
-
-`ApprovalCard` takes `change` (old and new text, or the files a delete removes and which are unsaved; no allow buttons when it is not whole), `onInstead` ("No, do this instead"), `armMs` and `markLookalikes`. All optional.
-
-## ui-v0.5.1042: a slow or lost approval answer (2026-12-27)
-
-When `onDecide` or `onInstead` returns a promise, the answers are off until it settles; resolving `"lost"` says the answer did not arrive and takes another.
