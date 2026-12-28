@@ -43,7 +43,8 @@ export type ApprovalField = {
  * lets keys 1 to 3 pick those buttons in order. `reason` says why it asks;
  * a long `detail` is cut to three lines with a More button; `onInstead`
  * offers "Say what to do instead" with a text box; `onShowScreen` offers
- * "Show the agent's screen"; `sending` holds the buttons while the answer goes.
+ * "Show the agent's screen"; `sending` holds the buttons while the answer goes,
+ * and so does an `onDecide` that returns a promise, until it settles.
  */
 
 export function ApprovalCard({
@@ -58,7 +59,7 @@ export function ApprovalCard({
   reason,
   onInstead,
   onShowScreen,
-  sending = false,
+  sending: sendingProp = false,
   scopes,
   numbered,
   fields,
@@ -66,7 +67,7 @@ export function ApprovalCard({
   onAllowOnce,
   onAlwaysAllow,
   onDeny,
-  onDecide,
+  onDecide: decide,
   width = "card",
   tone = "default",
   className,
@@ -123,12 +124,23 @@ export function ApprovalCard({
   onAllowOnce?: () => void;
   onAlwaysAllow?: () => void;
   onDeny?: () => void;
-  onDecide?: ((decision: ApprovalDecision, scope: ApprovalScope) => void) | undefined;
+  onDecide?: ((decision: ApprovalDecision, scope: ApprovalScope) => void | Promise<unknown>) | undefined;
   /** "card" keeps the small card; "fill" spans its column, for a request pinned above a composer. */
   width?: "card" | "fill" | undefined;
   /** "attention" marks a request the person has to answer: stronger tinted surface, an attention dot on the title and Allow in the accent color. */
   tone?: "default" | "attention" | undefined;
 }) {
+  const [pending, setPending] = useState(false);
+  const sending = sendingProp || pending;
+  const onDecide = decide
+    ? (decision: ApprovalDecision, scope: ApprovalScope) => {
+        const result = decide(decision, scope);
+        if (result instanceof Promise) {
+          setPending(true);
+          void result.finally(() => setPending(false));
+        }
+      }
+    : undefined;
   const hasActions = Boolean(onDeny || onAlwaysAllow || onAllowOnce || onDecide);
   const showSession = scopes?.includes("session") ?? false;
   const [more, setMore] = useState(false);

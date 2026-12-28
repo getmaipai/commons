@@ -296,3 +296,12 @@ describe("ApprovalCard, what it asks and what else to say", () => {
     expect(view.queryByRole("button")).toBeNull();
   });
 });
+
+test("an answer that returns a promise shows Sending until it settles", async () => {
+  let done = () => {};
+  const view = render(<ApprovalCard state="request" title="Run" subtitle="x" onDecide={() => new Promise<void>((resolve) => { done = resolve; })} />);
+  fireEvent.click(view.getByRole("button", { name: "Allow once" }));
+  expect(view.getByText("Sending")).toBeTruthy();
+  done();
+  await waitFor(() => expect(view.getByRole("button", { name: "Allow once" })).toBeTruthy());
+});

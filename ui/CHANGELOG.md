@@ -3,7 +3,7 @@
 - Thread type and spacing tokens, unset by default: `--aui-message-font-size`, `--aui-message-line-height`, `--aui-message-action-bar-overlap`; status footer `--status-footer-font-size` and `--status-footer-font-family`.
 - `ApprovalCard` and `QuestionFlow` take `tone="attention"`: stronger surface in the attention color, a dot on the approval title and Allow in the accent color.
 - `InlineDiff` sits on the card surface, so it reads as a card against the thread.
-- `ApprovalCard`: `reason`, a three-line `detail` with More, `onInstead` ("Say what to do instead"), `onShowScreen` and `sending`.
+- `ApprovalCard`: `reason`, a three-line `detail` with More, `onInstead` ("Say what to do instead"), `onShowScreen` and `sending`; an `onDecide` that returns a promise shows Sending until it settles.
 - `RunningLine`: `action` (what it is doing now) and `waiting`. Thread: `welcomeGreeting` replaces the empty chat's stock question.
 
 ## [ui-v0.5.1041] - 2026-12-27
