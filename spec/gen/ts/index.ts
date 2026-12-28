@@ -74,6 +74,8 @@ export * from "./media-subject.js";
 export * from "./media-template.js";
 export * from "./memory-record.js";
 export * from "./model-capabilities.js";
+export * from "./money-budget.js";
+export * from "./money-expense.js";
 export * from "./news-interest.js";
 export * from "./news-item.js";
 export * from "./news-read.js";

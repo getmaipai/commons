@@ -1,3 +1,7 @@
+## [Unreleased]
+
+- `money-budget` and `money-expense` records: a person's own monthly category limit and confirmed expense, in whole cents, kept on the hub only. Additive.
+
 ## [spec-v0.1.632] - 2026-12-27
 
 - A place landmark may carry `elevation_deg` and `source_id`; a perception source may carry `place_id`. Additive, for finding things across cameras and robots.
