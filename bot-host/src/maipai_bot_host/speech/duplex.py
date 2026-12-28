@@ -86,6 +86,8 @@ class DuplexPlayer:
         self.written = 0
         self.ends_at = 0.0
         self.taken_from: int | None = None
+        self._gap: tuple[float, str] | None = None
+        self._waiting_since: float | None = None
 
     def start(self, generation: int) -> None:
         """A new reply begins: forget the previous one and its clock."""
@@ -101,8 +103,15 @@ class DuplexPlayer:
         """The next block to play, or None when nothing waits."""
         with self.lock:
             if not self.pending.size:
+                if self.written and self.clock() >= self.ends_at and self._waiting_since is None:
+                    self._waiting_since = self.clock()
                 return None
             chunk, self.pending = self.pending[: self.block_samples], self.pending[self.block_samples :]
+            now = self.clock()
+            if self.written and now - self.ends_at > 0.05:
+                cause = "waiting" if self._waiting_since is not None else "late"
+                self._gap = (now - self.ends_at, cause)
+            self._waiting_since = None
             self.taken_from = self.generation
             return chunk
 
@@ -118,6 +127,12 @@ class DuplexPlayer:
         with self.lock:
             return max(0.0, self.ends_at - self.clock())
 
+    def take_gap(self) -> tuple[float, str] | None:
+        """Return the next reply audio gap and whether Home or this machine caused it."""
+        with self.lock:
+            gap, self._gap = self._gap, None
+            return gap
+
     def position_ms(self) -> float:
         with self.lock:
             ahead = max(0.0, self.ends_at - self.clock())
@@ -126,6 +141,8 @@ class DuplexPlayer:
     def flush(self, fade_ms: int = 120) -> None:
         """Fade what waits to silence over ``fade_ms`` and drop the rest."""
         with self.lock:
+            self._gap = None
+            self._waiting_since = None
             steps = max(1, fade_ms * self.rate // 1000)
             tail = self.pending[:steps].astype("float32")
             ramp = 1.0 - np.arange(tail.size, dtype="float32") / steps

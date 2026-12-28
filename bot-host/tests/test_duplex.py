@@ -141,6 +141,50 @@ def test_player_tracks_what_was_heard_and_flush_fades():
     assert p.pending.size == 0 and p.position_ms() == 0
 
 
+def test_player_reports_waiting_gap():
+    clock = [0.0]
+    p = DuplexPlayer(clock=lambda: clock[0])
+    p.start(1)
+    p.push(block())
+    p.wrote(p.take())
+    clock[0] = 0.08  # audio ended at 0.02; take found nothing for 60 ms
+    assert p.take() is None
+    p.push(block())
+    p.wrote(p.take())
+    assert p.take_gap() == pytest.approx((0.06, "waiting"))
+    assert p.take_gap() is None
+
+
+def test_player_reports_late_gap_when_audio_was_waiting():
+    clock = [0.0]
+    p = DuplexPlayer(clock=lambda: clock[0])
+    p.start(1)
+    p.push(block())
+    p.wrote(p.take())
+    clock[0] = 0.08
+    p.push(block())
+    chunk = p.take()
+    assert chunk is not None
+    p.wrote(chunk)
+    assert p.take_gap() == pytest.approx((0.06, "late"))
+
+
+def test_player_does_not_report_normal_pacing_or_first_block_of_new_reply():
+    clock = [0.0]
+    p = DuplexPlayer(clock=lambda: clock[0])
+    p.start(1)
+    p.push(block() * 2)
+    p.wrote(p.take())
+    clock[0] = 0.02
+    p.wrote(p.take())
+    assert p.take_gap() is None
+    clock[0] = 2.0
+    p.start(2)
+    p.push(block())
+    p.wrote(p.take())
+    assert p.take_gap() is None
+
+
 def test_a_conversation_end_to_end():
     async def go():
         script = [
