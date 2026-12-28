@@ -39,6 +39,7 @@ class Kind(
             'band',
             'album',
             'song_style',
+            'email_message',
         ]
     ]
 ):
@@ -60,6 +61,7 @@ class Kind(
         'band',
         'album',
         'song_style',
+        'email_message',
     ] = Field(
         ...,
         description='The v1 answer-block kinds. Closed and additive: a later kind (series_chart, stat, split_bar, media_list, place_cards, map, swatches, tabs, filter_chips, calculator) lands with its kit Element and is appended here.',
@@ -1602,6 +1604,63 @@ class SongStyle(BaseModel):
     props: Props16
 
 
+class Props17(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    messageId: constr(min_length=1)
+    accountId: constr(min_length=1)
+    senderName: str
+    senderAddress: constr(min_length=1)
+    subject: str
+    date: AwareDatetime
+    preview: constr(max_length=300)
+    providerKind: constr(min_length=1)
+    messageIdHeader: str | None = None
+    originalLink: AnyUrl | None = None
+    actions: (
+        list[Literal['reply', 'draft', 'archive', 'vip', 'add_contact', 'unsubscribe']]
+        | None
+    ) = None
+
+
+class EmailMessage(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: constr(pattern=r'^blk-[a-z0-9]{6,}$') = Field(
+        ...,
+        description="Stable identity of this block. Unique within a turn's block list.",
+    )
+    kind: Literal['email_message']
+    schema_version: Literal[1]
+    producer: constr(min_length=1) = Field(
+        ..., description='The id of the package that returned the block.'
+    )
+    alt: constr(min_length=1, max_length=300) = Field(
+        ...,
+        description="One plain sentence that says what the block shows, for a screen reader, a client with no renderer for this kind, or the robot's voice.",
+    )
+    min_band: Literal['child', 'teen', 'adult'] | None = Field(
+        None,
+        description='Optional. The youngest age band that may be shown this block; absent means every band. The output floor still applies to each string.',
+    )
+    provenance: constr(min_length=1) = Field(
+        ...,
+        description='Free-text provenance for the block, such as the producing call or the data it was built from (the same shape TurnArtifact uses).',
+    )
+    created_at: AwareDatetime
+    hlc: constr(pattern=r'^[0-9]+:[0-9]+:[a-z0-9]{6,}$') = Field(
+        ...,
+        description='Hybrid logical clock: wall_ms:counter:node (7.3), the same shape every other synced record type uses.',
+    )
+    after_paragraph: conint(ge=0) | None = Field(
+        None,
+        description="GENUI-13a: where the block sits in the released reply text, the same meaning as `AnswerImageSet.after_paragraph`: how many paragraphs of released text come before it. 0 is before any text; absent means after the whole reply, so a record written before this field renders as it always did. Stamped by the hub only (a package returns blocks before any prose exists and never sets it; the host drops a value a package sends). Paragraphs are counted and split by `paragraphCount` and `splitAfterParagraph` in `spec/interpreters` (TS and Python), so the hub and every client count alike. Placement is by readiness and paragraph boundary, never by matching the block's words to the prose.",
+    )
+    props: Props17
+
+
 class ArticleQuote(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -1824,6 +1883,7 @@ class AnswerBlock(
         | Band
         | Album
         | SongStyle
+        | EmailMessage
     ]
 ):
     root: (
@@ -1844,6 +1904,7 @@ class AnswerBlock(
         | Band
         | Album
         | SongStyle
+        | EmailMessage
     ) = Field(
         ...,
         description="GENUI-01: one typed, renderable part of an answer, defined once here. A package returns blocks on `PluginResult.blocks`; the hub validates them, applies the output floor to each string by band, streams each as a `block` turn-stream event and stores them on the turn's `blocks`. Every client renders the same record: the web kit dispatches `kind` to the Element of the same name, Go renders it natively, the robot says `alt` when it has no screen. A client that does not know a `kind` falls back to `alt`. Envelope: `id`, `kind`, `schema_version`, `producer` (package id), `alt` (one plain sentence a screen reader, a TV fallback or the robot can say), optional `min_band`, `provenance`, `created_at`, `hlc` (the clock stamp every synced record carries) and `after_paragraph` (hub-stamped placement in the reply text), and the kind's `props`. Each kind's `props` mirror the props of the kit Element of the same name, so the web render is a pass-through; render-only Element props (visible counts, animation flags, callbacks, nodes) are not part of the record. Prop names are the Element's own (camelCase). Flat, never recursive: no block holds another block. The v1 kinds are a closed, additive list; a later kind is a new enum value and a new `props` shape, never a change to an existing one.",

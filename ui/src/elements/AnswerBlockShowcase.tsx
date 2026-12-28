@@ -21,6 +21,7 @@ import confirmation from "@maipai/spec/fixtures/answer-block/valid-confirmation.
 import band from "@maipai/spec/fixtures/answer-block/valid-band.json";
 import album from "@maipai/spec/fixtures/answer-block/valid-album.json";
 import songStyle from "@maipai/spec/fixtures/answer-block/valid-song_style.json";
+import emailMessage from "@maipai/spec/fixtures/answer-block/valid-email_message.json";
 import countdown from "@maipai/spec/fixtures/answer-block/valid-countdown.json";
 import { AnswerBlockView } from "./answer-block";
 import { ImageGallery } from "./image-gallery";
@@ -42,6 +43,7 @@ export const ANSWER_BLOCK_FIXTURES = {
   band,
   album,
   song_style: songStyle,
+  email_message: emailMessage,
   countdown,
 } as const;
 

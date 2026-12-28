@@ -1380,6 +1380,7 @@ class PackageManifest(BaseModel):
                 'band',
                 'album',
                 'song_style',
+                'email_message',
             ]
         ]
         | None

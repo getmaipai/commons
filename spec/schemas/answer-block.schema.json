@@ -20,12 +20,13 @@
     { "$ref": "#/$defs/countdown" },
     { "$ref": "#/$defs/band" },
     { "$ref": "#/$defs/album" },
-    { "$ref": "#/$defs/song_style" }
+      { "$ref": "#/$defs/song_style" },
+      { "$ref": "#/$defs/email_message" }
   ],
   "$defs": {
     "kind": {
       "type": "string",
-      "enum": ["spec_sheet", "data_table", "chart", "timeline", "todo_list", "image_gallery", "schedule_card", "comparison", "weather_card", "story_feed", "article", "media_card", "confirmation", "countdown", "band", "album", "song_style"],
+      "enum": ["spec_sheet", "data_table", "chart", "timeline", "todo_list", "image_gallery", "schedule_card", "comparison", "weather_card", "story_feed", "article", "media_card", "confirmation", "countdown", "band", "album", "song_style", "email_message"],
       "description": "The v1 answer-block kinds. Closed and additive: a later kind (series_chart, stat, split_bar, media_list, place_cards, map, swatches, tabs, filter_chips, calculator) lands with its kit Element and is appended here."
     },
     "block_id": {
@@ -1565,6 +1566,29 @@
           "editable": { "type": "boolean", "description": "True when the card may be edited inline. Saving emits the `edit_song_style` action with only the changed fields." },
           "actions": { "type": "array", "items": { "type": "string", "enum": ["make_song", "save", "discard", "open_app"] }, "uniqueItems": true, "maxItems": 4 }
         } }
+      }
+    },
+    "email_message": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "schema_version", "producer", "alt", "provenance", "created_at", "hlc", "props"],
+      "properties": {
+        "id": { "$ref": "#/$defs/block_id" }, "kind": { "const": "email_message" },
+        "schema_version": { "$ref": "#/$defs/schema_version" }, "producer": { "$ref": "#/$defs/producer" },
+        "alt": { "$ref": "#/$defs/alt" }, "min_band": { "$ref": "#/$defs/min_band" },
+        "provenance": { "$ref": "#/$defs/provenance" }, "created_at": { "$ref": "#/$defs/created_at" },
+        "hlc": { "$ref": "#/$defs/hlc" }, "after_paragraph": { "$ref": "#/$defs/after_paragraph" },
+        "props": {
+          "type": "object", "additionalProperties": false,
+          "required": ["messageId", "accountId", "senderName", "senderAddress", "subject", "date", "preview", "providerKind"],
+          "properties": {
+            "messageId": { "type": "string", "minLength": 1 }, "accountId": { "type": "string", "minLength": 1 },
+            "senderName": { "type": "string" }, "senderAddress": { "type": "string", "minLength": 1 },
+            "subject": { "type": "string" }, "date": { "type": "string", "format": "date-time" },
+            "preview": { "type": "string", "maxLength": 300 }, "providerKind": { "type": "string", "minLength": 1 },
+            "messageIdHeader": { "type": "string" }, "originalLink": { "type": "string", "format": "uri" },
+            "actions": { "type": "array", "uniqueItems": true, "items": { "type": "string", "enum": ["reply", "draft", "archive", "vip", "add_contact", "unsubscribe"] } }
+          }
+        }
       }
     },
     "article_quote": {

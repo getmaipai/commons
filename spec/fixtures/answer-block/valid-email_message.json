@@ -1,0 +1,21 @@
+{
+  "id": "blk-email0001",
+  "kind": "email_message",
+  "schema_version": 1,
+  "producer": "mail",
+  "alt": "Email from Maya Chen: Project update.",
+  "provenance": "selected message in current conversation",
+  "created_at": "2026-12-27T12:00:00Z",
+  "hlc": "1798372800000:0:hub001",
+  "props": {
+    "messageId": "msg-123",
+    "accountId": "acct-456",
+    "senderName": "Maya Chen",
+    "senderAddress": "maya@example.com",
+    "subject": "Project update",
+    "date": "2026-12-27T11:00:00Z",
+    "preview": "The revised schedule is ready.",
+    "providerKind": "imap",
+    "actions": ["reply", "draft", "archive", "vip", "add_contact", "unsubscribe"]
+  }
+}

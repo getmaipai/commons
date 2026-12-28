@@ -20,6 +20,7 @@ import { Album } from "./album";
 import { SongStyleCard } from "./song-style";
 import { Confirmation } from "./confirmation";
 import { Countdown } from "./countdown";
+import { EmailMessageCard, type EmailMessageAction } from "./email-message-card";
 
 /**
  * GENUI-03a: the web renderer for a spec `AnswerBlock`. It validates the
@@ -48,6 +49,8 @@ export interface AnswerBlockHandlers {
   /** `story_feed` and `article` (NEWS-01): the actions the page declared and the one handler they fire. A block fires
    * an action with the story's own ids and never names a route; with no handler the block is read-only. */
   news?: { available: readonly string[]; onAction: (action: string, ids: Record<string, unknown>) => void };
+  /** Grounded mail message actions, bound to the selected message and account ids. */
+  emailMessage?: { onView?: (messageId: string, accountId: string) => void; onAction?: (messageId: string, action: EmailMessageAction, accountId: string) => void };
   /** `article`: the toolbar's back button. The page owns where back goes; unset, the button is not drawn. */
   onBack?: () => void;
 }
@@ -104,7 +107,7 @@ class Guard extends Component<
 // inferred type is `any`; `kind` selects which props shape the cast names.
 function renderKind(
   block: any,
-  { resolveImageSrc, onImageOpen, onImageEdit, onScheduleToggle, onAction, compact, wide, news, onBack }: AnswerBlockHandlers,
+  { resolveImageSrc, onImageOpen, onImageEdit, onScheduleToggle, onAction, compact, wide, news, onBack, emailMessage }: AnswerBlockHandlers,
 ): ReactNode {
   const props = block.props;
   switch (block.kind) {
@@ -167,6 +170,8 @@ function renderKind(
       return <Confirmation {...props} onUndo={onAction && (() => onAction(block.id, "undo"))} />;
     case "countdown":
       return <Countdown {...props} />;
+    case "email_message":
+      return <EmailMessageCard {...props} onView={emailMessage?.onView} onAction={emailMessage?.onAction} />;
     default:
       return null;
   }
@@ -183,6 +188,7 @@ export function AnswerBlockView({
   wide,
   news,
   onBack,
+  emailMessage,
   className,
   ...props
 }: AnswerBlockViewProps) {
@@ -211,7 +217,7 @@ export function AnswerBlockView({
         className={className}
         {...props}
       >
-        {renderKind(valid, { resolveImageSrc, onImageOpen, onImageEdit, onScheduleToggle, onAction, compact, wide, news, onBack })}
+        {renderKind(valid, { resolveImageSrc, onImageOpen, onImageEdit, onScheduleToggle, onAction, compact, wide, news, onBack, emailMessage })}
       </div>
     </Guard>
   );

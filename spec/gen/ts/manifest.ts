@@ -1373,6 +1373,7 @@ export const PackageManifest = z
             "band",
             "album",
             "song_style",
+            "email_message",
           ])
           .describe(
             "The v1 answer-block kinds. Closed and additive: a later kind (series_chart, stat, split_bar, media_list, place_cards, map, swatches, tabs, filter_chips, calculator) lands with its kit Element and is appended here.",

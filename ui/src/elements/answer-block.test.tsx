@@ -336,3 +336,36 @@ describe("AnswerBlockView story_feed and article (NEWS-01)", () => {
     expect(layout.getByText(block.alt)).toBeTruthy();
   });
 });
+
+describe("email_message AnswerBlock", () => {
+  test("renders grounded message metadata and binds actions to its message id", () => {
+    const block = {
+      id: "blk-mail0001", kind: "email_message", schema_version: 1, producer: "mail",
+      alt: "Email from Maya Chen: Project update", provenance: "selected mail message",
+      created_at: "2026-12-27T12:00:00Z", hlc: "1798372800000:0:hub001",
+      props: { messageId: "m-123", accountId: "a-1", senderName: "Maya Chen", senderAddress: "maya@example.com", subject: "Project update", date: "2026-12-27T11:00:00Z", preview: "The revised schedule is ready.", providerKind: "imap", actions: ["archive"] }
+    };
+    const fired: string[] = [];
+    const view = render(<AnswerBlockView block={block} emailMessage={{ onView: (id) => fired.push(id), onAction: (id, action) => fired.push(`${id}:${action}`) }} />);
+    expect(view.container.querySelector('[data-slot="email-message-card"]')).not.toBeNull();
+    expect(view.getByText("Project update")).toBeTruthy();
+    expect(view.getByText("Maya Chen <maya@example.com>")).toBeTruthy();
+    expect(view.getByText("The revised schedule is ready.")).toBeTruthy();
+    expect(view.container.querySelector("time")?.getAttribute("datetime")).toBe("2026-12-27T11:00:00Z");
+    expect(view.queryByText("Open original")).toBeNull();
+    fireEvent.click(view.getByText("View in Home"));
+    fireEvent.click(view.getByText("Archive"));
+    expect(fired).toEqual(["m-123", "m-123:archive"]);
+  });
+
+  test("shows an original link only when supplied", () => {
+    const block = {
+      id: "blk-mail0001", kind: "email_message", schema_version: 1, producer: "mail",
+      alt: "Email from Maya Chen: Project update", provenance: "selected mail message",
+      created_at: "2026-12-27T12:00:00Z", hlc: "1798372800000:0:hub001",
+      props: { messageId: "m-123", accountId: "a-1", senderName: "Maya Chen", senderAddress: "maya@example.com", subject: "Project update", date: "2026-12-27T11:00:00Z", preview: "The revised schedule is ready.", providerKind: "imap", originalLink: "https://mail.example.com/m-123" }
+    };
+    const view = render(<AnswerBlockView block={block} />);
+    expect(view.getByRole("link", { name: "Open original" }).getAttribute("href")).toBe("https://mail.example.com/m-123");
+  });
+});
