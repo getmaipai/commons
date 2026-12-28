@@ -23,7 +23,7 @@ function harness(replies) {
   process.env.MAIPAI_GATEWAY_URL = `http://127.0.0.1:${server.port}/code/v1`;
   process.env.MAIPAI_KEY = "test-key";
   process.env.MAIPAI_APPROVAL = JSON.stringify({ mode: "ask", wait: true, allowWrites: false, allowCommands: false, grants: [] });
-  const hooks = {}; setup({ on: (event, fn) => { hooks[event] = fn; } });
+  const hooks = {}; setup({ on: (event, fn) => { hooks[event] = fn; }, registerTool: () => {} });
   return { call: hooks.tool_call, asked };
 }
 const work = () => { const dir = mkdtempSync(path.join(tmpdir(), "approval-")); dirs.push(dir); return dir; };
