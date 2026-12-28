@@ -210,6 +210,8 @@ class _Handler(BaseHTTPRequestHandler):
         try:
             initial = hub.snapshot()
             data = {"senses": initial["senses"], "events": initial["events"], "summary_changed": initial["summary_changed"]}
+            if initial["frame_seq"] and hub.frame() is not None:  # a picture that already exists; the loop below sends only newer ones
+                data["frame"] = initial["frame_seq"]
             self.wfile.write(f"data: {json.dumps(data)}\n\n".encode())
             self.wfile.flush()
             event_seq, frame_seq = initial["seq"], initial["frame_seq"]

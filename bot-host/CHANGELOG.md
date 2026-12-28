@@ -1,3 +1,9 @@
+## [0.117.1] - 2026-12-27
+
+### Fixed
+
+- The Mind page shows a picture that already exists when you open it, not only the next new one.
+
 ## [0.117.0] - 2026-12-27
 
 - `mind_tap` (the bot-side events of the Mind page, written to RAM only while watched) and `mind_stream` (`python -m maipai_bot_host.mind_stream`, run over ssh) are shared.

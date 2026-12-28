@@ -83,6 +83,14 @@ def test_dashboard_mind_routes_local_access_and_backlog(monkeypatch):
         frame = conn.getresponse()
         assert frame.status == 200 and frame.read() == b"\xff\xd8jpeg"
         conn.close()
+        # A viewer who arrives after the picture is told about it at once; a sleeping bot sends no new one.
+        first_viewer = http.client.HTTPConnection("127.0.0.1", server.port, timeout=2)
+        first_viewer.request("GET", "/mind/events")
+        stream = first_viewer.getresponse()
+        opening = stream.readline() + stream.readline()
+        assert b'"frame"' in opening
+        stream.close()
+        first_viewer.close()
     finally:
         server.stop()
         seams.set_dashboard_hooks(None)
