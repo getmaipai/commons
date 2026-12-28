@@ -1,3 +1,7 @@
+## [ui-v0.5.1041] - 2026-12-27
+
+- Thread: `viewport.followLimit: "reply-start"` stops following once a reply's first line reaches the top, so a long answer is read from its start.
+
 ## [ui-v0.5.1040] - 2026-12-27
 
 - Thread: `composerSuggestion: "only"` shows the suggestion in the composer without the follow-up chips.

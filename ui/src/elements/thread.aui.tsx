@@ -124,6 +124,9 @@ export type ThreadViewportOptions = Pick<
   /** "measured" (default) reserves the composer footer's height under the last message. "none" reserves nothing extra: for a
    *  bottom-anchored thread with a tall footer (cards pinned above the composer), where the reserve shows as a blank band. */
   footerSpace?: "measured" | "none" | undefined;
+  /** "reply-start": stop following once a reply's first line reaches the top, so a long answer is read from its start.
+   *  Unset follows the end for as long as the reader stays there. */
+  followLimit?: "reply-start" | undefined;
 };
 
 /**
@@ -563,10 +566,11 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
   slashCommands,
 }) => {
   const { Welcome = ThreadWelcome, WelcomeContent, viewport = {}, ThreadViewportExtra, ComposerQueue, composerDensity, composerVariant, engineDown, BelowComposer, BelowComposerContent, emptyLayout, find, earlier, composerSuggestion } = useContext(ThreadComponentsContext);
-  const { footerSpace = "measured", ...viewportProps } = viewport;
+  const { footerSpace = "measured", followLimit, ...viewportProps } = viewport;
+  const holdAtReplyStart = followLimit === "reply-start";
   const [viewportElement, setViewportElement] = useState<HTMLElement | null>(null);
   const [footerElement, setFooterElement] = useState<HTMLElement | null>(null);
-  const follow = useScrollFollow(viewportElement);
+  const follow = useScrollFollow(viewportElement, { holdAtReplyStart });
   const [messageGroup, setMessageGroup] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -615,7 +619,9 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
         ref={setViewportElement}
         turnAnchor={viewport.turnAnchor ?? "top"}
         data-slot="aui_thread-viewport"
-        autoScroll={follow.following}
+        // With a reply-start limit the kit's own follow does all the scrolling: assistant-ui's scroll to the end would pass the limit.
+        autoScroll={holdAtReplyStart ? false : follow.following}
+        {...(holdAtReplyStart ? { scrollToBottomOnRunStart: false } : {})}
         className="relative flex flex-1 flex-col overflow-x-auto overflow-y-scroll scroll-smooth"
       >
         <div
