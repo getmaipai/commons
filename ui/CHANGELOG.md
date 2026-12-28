@@ -1,3 +1,7 @@
+## [ui-v0.5.1042] - 2026-12-27
+
+- SettingsShell: `phoneLead` puts host content above the menu rows below `lg`, where the content pane is hidden until a section is open.
+
 ## [ui-v0.5.1040] - 2026-12-27
 
 - Thread: `composerSuggestion: "only"` shows the suggestion in the composer without the follow-up chips.

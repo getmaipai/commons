@@ -72,6 +72,10 @@ export interface SettingsShellProps {
   onBack?: () => void;
   /** A host-provided destination row at the top of the column. */
   backLink?: ReactNode;
+  /** Host content at the top of the column, above the menu rows, shown only
+   * below `lg` (where the content pane is hidden until a section is open).
+   * It scrolls with the menu and hides while searching. */
+  phoneLead?: ReactNode;
   /** Place this shell flush beside a permanent 56 px app rail. */
   layout?: "default" | "docked";
   /** Controlled desktop column visibility; phone drill-in ignores it. */
@@ -119,6 +123,7 @@ export function SettingsShell({
   onSearchChange,
   onBack,
   backLink,
+  phoneLead,
   layout = "default",
   collapsible,
   labels,
@@ -212,6 +217,7 @@ export function SettingsShell({
         ) : undefined}
         search={{ value: searchQuery, onChange: onSearchChange, label: searchLabel }}
         contentClassName={cn(searching && "hidden lg:flex")}
+        body={phoneLead ? <div data-slot="settings-phone-lead" className="px-2 pt-2 lg:hidden">{phoneLead}</div> : undefined}
         groups={groups.map((group) => ({
           id: group.label,
           label: group.label,

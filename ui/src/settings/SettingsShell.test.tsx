@@ -49,6 +49,16 @@ describe("SettingsShell column", () => {
     expect(generalLabel.className).toContain("truncate");
   });
 
+  test("phoneLead sits in the column above the menu, and only below lg", () => {
+    const { view } = shell({ activeSection: undefined, phoneLead: <div data-testid="lead">Warnings</div> });
+    const lead = view.getByTestId("lead");
+    const col = column(view.container);
+    expect(col.contains(lead)).toBe(true);
+    expect(lead.parentElement!.className).toContain("lg:hidden");
+    const firstRow = col.querySelector("[data-slot=sidebar-menu-button]")!;
+    expect(lead.compareDocumentPosition(firstRow) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   test("hides a one-row group heading and keeps a two-row heading", () => {
     const custom = { ...area("chat"), groups: [{ label: "One", sections: ["general"] }, { label: "Two", sections: ["personalization", "voice"] }] };
     const { view } = shell({ area: custom });
