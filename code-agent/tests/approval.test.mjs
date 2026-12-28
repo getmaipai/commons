@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import setup from "../extensions/approval.mjs";
 function harness(value) {
   process.env.MAIPAI_APPROVAL = value;
-  const hooks = {}; setup({ on: (event, fn) => hooks[event] = fn }); return hooks.tool_call;
+  const hooks = {}; setup({ on: (event, fn) => hooks[event] = fn, registerTool: () => {} }); return hooks.tool_call;
 }
 test("grant is single use and resolves paths against ctx.cwd", async () => {
   const call = harness(JSON.stringify({ mode: "ask", allowWrites: false, allowCommands: false, grants: [{ tool: "edit", key: "/workspace/a" }] }));
@@ -32,4 +32,18 @@ test("interactive asks on screen: yes runs, no blocks, no screen blocks, plan ne
   const plan = harness(JSON.stringify({ mode: "plan", interactive: true, allowWrites: false, allowCommands: false, grants: [] }));
   expect(await plan(run, ctx(true))).toMatchObject({ block: true });
   expect(asked.length).toBe(2);
+});
+
+test("local helper tool emits the Home marker and is absent in plan mode", async () => {
+  process.env.MAIPAI_APPROVAL = JSON.stringify({ mode: "ask", allowWrites: false, allowCommands: false, grants: [] });
+  let tool;
+  setup({ on: () => {}, registerTool: (value) => { if (value.name === "start_local_helper") tool = value; } });
+  expect(tool).toBeDefined();
+  const result = await tool.execute("call", { brief: "Inspect parser", title: "Parser review" });
+  expect(result.content[0].text).toBe(JSON.stringify({ type: "helper_request", marker: "MAIPAI_START_HELPER", brief: "Inspect parser", title: "Parser review" }));
+
+  process.env.MAIPAI_APPROVAL = JSON.stringify({ mode: "plan", allowWrites: false, allowCommands: false, grants: [] });
+  let planTool;
+  setup({ on: () => {}, registerTool: (value) => { if (value.name === "start_local_helper") planTool = value; } });
+  expect(planTool).toBeUndefined();
 });

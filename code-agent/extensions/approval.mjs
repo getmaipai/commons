@@ -15,6 +15,13 @@ function parseConfig() {
 export default function (pi) {
   const config = parseConfig();
   if (config.disabled) return;
+  if (config.mode !== "plan") pi.registerTool({
+    name: "start_local_helper",
+    label: "Start local helper",
+    description: "Ask Home to start a separate local coding helper for a focused task, then wait for its answer.",
+    parameters: { type: "object", properties: { brief: { type: "string", minLength: 1, maxLength: 20000 }, title: { type: "string", minLength: 1, maxLength: 120 } }, required: ["brief"], additionalProperties: false },
+    execute: async (_id, input) => ({ content: [{ type: "text", text: JSON.stringify({ type: "helper_request", marker: "MAIPAI_START_HELPER", brief: input.brief.trim(), ...(input.title?.trim() ? { title: input.title.trim() } : {}) }) }] }),
+  });
   const grants = [...(config.grants || [])];
   pi.on("tool_call", async (event, ctx) => {
     if (!["bash", "write", "edit"].includes(event.toolName)) return undefined;
