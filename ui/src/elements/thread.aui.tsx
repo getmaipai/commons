@@ -301,6 +301,8 @@ export type ThreadComponents = {
   /** Direct kit Element content for a host page welcome; lets pages use a
    * shipped page composition at its use site without a Home wrapper. */
   WelcomeContent?: ReactNode | undefined;
+  /** The host's line for an empty chat (for example a greeting by name), in place of the stock question. */
+  welcomeGreeting?: string | undefined;
   ToolFallback?: ToolCallMessagePartComponent | undefined;
   ToolGroup?:
     | ComponentType<PropsWithChildren<{ group: ThreadGroupPart }>>
@@ -1127,10 +1129,11 @@ const ThreadScrollToBottom: FC<{ visible: boolean; onJump: () => void }> = ({ vi
 };
 
 const ThreadWelcome: FC = () => {
+  const { welcomeGreeting } = useContext(ThreadComponentsContext);
   return (
     <div className="aui-thread-welcome-root mb-6 flex flex-col px-2">
       <p className="aui-thread-welcome-message-inner fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-2xl font-medium tracking-tight duration-200">
-        {i18n._({ id: "ui.How can I help you today?", message: "How can I help you today?" })}
+        {welcomeGreeting ?? i18n._({ id: "ui.How can I help you today?", message: "How can I help you today?" })}
       </p>
     </div>
   );

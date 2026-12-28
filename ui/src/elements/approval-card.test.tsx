@@ -268,3 +268,31 @@ test("tone=attention marks the card with a dot and an accent Allow button", () =
   expect(view.container.querySelector('[data-slot="approval-dot"]')).toBeTruthy();
   expect(view.getByText("Allow once").closest("button")!.className).toContain("bg-primary");
 });
+
+describe("ApprovalCard, what it asks and what else to say", () => {
+  const long = "one\ntwo\nthree\nfour";
+  test("says why, cuts a long command to three lines and opens it with More", () => {
+    const view = render(<ApprovalCard state="request" title="Run" subtitle="x" reason="It writes outside the project." detail={long} />);
+    expect(view.getByText("It writes outside the project.")).toBeTruthy();
+    expect(view.container.querySelector(".line-clamp-3")).toBeTruthy();
+    fireEvent.click(view.getByRole("button", { name: "More" }));
+    expect(view.container.querySelector(".line-clamp-3")).toBeNull();
+    expect(view.getByRole("button", { name: "Less" })).toBeTruthy();
+  });
+  test("say what to do instead sends the words; show the screen calls out", () => {
+    const sent: string[] = [];
+    let shown = 0;
+    const view = render(<ApprovalCard state="request" title="Run" subtitle="x" onInstead={(t) => sent.push(t)} onShowScreen={() => { shown += 1; }} />);
+    fireEvent.click(view.getByRole("button", { name: "Show the agent's screen" }));
+    fireEvent.click(view.getByRole("button", { name: "Say what to do instead" }));
+    fireEvent.change(view.getByRole("textbox"), { target: { value: " use the test folder " } });
+    fireEvent.click(view.getByRole("button", { name: "Send" }));
+    expect(sent).toEqual(["use the test folder"]);
+    expect(shown).toBe(1);
+  });
+  test("sending holds the buttons", () => {
+    const view = render(<ApprovalCard state="request" title="Run" subtitle="x" sending onAllowOnce={() => {}} onDeny={() => {}} />);
+    expect(view.getByText("Sending")).toBeTruthy();
+    expect(view.queryByRole("button")).toBeNull();
+  });
+});

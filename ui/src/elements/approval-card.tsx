@@ -1,7 +1,7 @@
 "use client";
 
 import { i18n } from "@/kit/i18n"
-import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { CheckIcon, Loader2Icon, TerminalIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
 import { attentionPaper, field, inkButton, paper } from "./surfaces";
@@ -40,7 +40,10 @@ export type ApprovalField = {
  * command, path or host in a wrapped monospace block under the command; `scopes`
  * swaps the allow buttons for "Allow once" and, when it lists "session", "Allow
  * for this session", reported through `onDecide(decision, scope)`; `numbered`
- * lets keys 1 to 3 pick those buttons in order.
+ * lets keys 1 to 3 pick those buttons in order. `reason` says why it asks;
+ * a long `detail` is cut to three lines with a More button; `onInstead`
+ * offers "Say what to do instead" with a text box; `onShowScreen` offers
+ * "Show the agent's screen"; `sending` holds the buttons while the answer goes.
  */
 
 export function ApprovalCard({
@@ -52,6 +55,10 @@ export function ApprovalCard({
   statusLabels,
   allowHint,
   detail,
+  reason,
+  onInstead,
+  onShowScreen,
+  sending = false,
   scopes,
   numbered,
   fields,
@@ -75,6 +82,10 @@ export function ApprovalCard({
   | "statusLabels"
   | "allowHint"
   | "detail"
+  | "reason"
+  | "onInstead"
+  | "onShowScreen"
+  | "sending"
   | "scopes"
   | "numbered"
   | "fields"
@@ -95,6 +106,14 @@ export function ApprovalCard({
   allowHint?: ReactNode;
   /** The exact command, path or host behind the ask. */
   detail?: string | undefined;
+  /** Why it is asking, in a sentence. */
+  reason?: string | undefined;
+  /** "Say what to do instead": gets the person's words. */
+  onInstead?: ((text: string) => void) | undefined;
+  /** Opens what the agent is looking at. */
+  onShowScreen?: (() => void) | undefined;
+  /** The answer is on its way: buttons and keys are held. */
+  sending?: boolean | undefined;
   /** Which allowances the buttons offer. */
   scopes?: readonly ApprovalScope[] | undefined;
   /** Keys 1 to 3 pick the request's buttons in order. */
@@ -112,6 +131,9 @@ export function ApprovalCard({
 }) {
   const hasActions = Boolean(onDeny || onAlwaysAllow || onAllowOnce || onDecide);
   const showSession = scopes?.includes("session") ?? false;
+  const [more, setMore] = useState(false);
+  const [instead, setInstead] = useState<string | null>(null);
+  const long = detail !== undefined && (detail.length > 200 || detail.split("\n").length > 3);
 
   // Keys belong to the card only while nobody types somewhere else.
   const decideRef = useRef<((index: number) => void) | null>(null);
@@ -129,7 +151,7 @@ export function ApprovalCard({
       : null;
 
   useEffect(() => {
-    if (!numbered || state !== "request") return;
+    if (!numbered || sending || state !== "request") return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (!/^[1-9]$/.test(event.key)) return;
@@ -145,7 +167,7 @@ export function ApprovalCard({
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [numbered, state]);
+  }, [numbered, sending, state]);
   return (
     <div
       data-slot="approval-card"
@@ -170,6 +192,8 @@ export function ApprovalCard({
         </div>
       </div>
 
+      {reason !== undefined && <p data-slot="approval-reason" className="text-[13px] leading-5">{reason}</p>}
+
       {command !== undefined && (
         <div
           className={cn(
@@ -189,7 +213,12 @@ export function ApprovalCard({
             "text-foreground/70 rounded-xl px-3.5 py-2.5 font-mono text-xs whitespace-pre-wrap break-words",
           )}
         >
-          {detail}
+          <span className={cn("block", long && !more && "line-clamp-3")}>{detail}</span>
+          {long ? (
+            <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="text-muted-foreground hover:text-foreground mt-1 font-sans text-xs font-medium underline underline-offset-2">
+              {more ? i18n._({ id: "ui.Less", message: "Less" }) : i18n._({ id: "ui.More", message: "More" })}
+            </button>
+          ) : null}
         </div>
       )}
 
@@ -218,8 +247,13 @@ export function ApprovalCard({
       )}
 
       {(state !== "request" || hasActions) && (
-        <div className="flex h-8 items-center justify-end gap-2">
-          {state === "request" ? (
+        <div className="flex min-h-8 flex-wrap items-center justify-end gap-2">
+          {state === "request" && sending ? (
+            <div role="status" className="text-muted-foreground flex items-center gap-2 text-xs">
+              <Loader2Icon className="text-foreground/45 size-3.5 animate-spin" />
+              {i18n._({ id: "ui.Sending", message: "Sending" })}
+            </div>
+          ) : state === "request" ? (
             <>
               {onDecide && (
                 <button
@@ -300,6 +334,36 @@ export function ApprovalCard({
           )}
         </div>
       )}
+
+      {state === "request" && !sending && (onInstead || onShowScreen) ? (
+        instead !== null && onInstead ? (
+          <form
+            className="flex items-center gap-2"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const text = instead.trim();
+              if (!text) return;
+              setInstead(null);
+              onInstead(text);
+            }}
+          >
+            <input
+              autoFocus
+              value={instead}
+              aria-label={i18n._({ id: "ui.Say what to do instead", message: "Say what to do instead" })}
+              onChange={(event) => setInstead(event.currentTarget.value)}
+              onKeyDown={(event) => { if (event.key === "Escape") setInstead(null); }}
+              className={cn(field, "text-foreground min-w-0 flex-1 rounded-full px-3.5 py-1.5 text-sm")}
+            />
+            <button type="submit" className={cn(inkButton, "h-8 rounded-full px-3.5 text-xs font-medium")}>{i18n._({ id: "ui.Send", message: "Send" })}</button>
+          </form>
+        ) : (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            {onInstead ? <button type="button" onClick={() => setInstead("")} className="text-muted-foreground hover:text-foreground text-xs font-medium underline underline-offset-2">{i18n._({ id: "ui.Say what to do instead", message: "Say what to do instead" })}</button> : null}
+            {onShowScreen ? <button type="button" onClick={onShowScreen} className="text-muted-foreground hover:text-foreground text-xs font-medium underline underline-offset-2">{i18n._({ id: "ui.Show the agent's screen", message: "Show the agent's screen" })}</button> : null}
+          </div>
+        )
+      ) : null}
     </div>
   );
 }
