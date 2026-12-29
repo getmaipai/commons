@@ -112,6 +112,35 @@ export const List = z
               )
               .default(null),
             created_at: z.string().datetime({ offset: true }),
+            /**Only meaningful for kind: shopping. The store section the item is shown under. Null until it is sorted.*/
+            aisle: z
+              .union([
+                z.literal("produce"),
+                z.literal("bakery"),
+                z.literal("meat_seafood"),
+                z.literal("dairy_eggs"),
+                z.literal("frozen"),
+                z.literal("pantry"),
+                z.literal("snacks"),
+                z.literal("drinks"),
+                z.literal("household"),
+                z.literal("personal_care"),
+                z.literal("baby"),
+                z.literal("pets"),
+                z.literal("other"),
+                z.literal(null),
+              ])
+              .describe(
+                "Only meaningful for kind: shopping. The store section the item is shown under. Null until it is sorted.",
+              )
+              .default(null),
+            /**Who set aisle. A person's choice is never replaced by the model's.*/
+            aisle_by: z
+              .union([z.literal("model"), z.literal("person"), z.literal(null)])
+              .describe(
+                "Who set aisle. A person's choice is never replaced by the model's.",
+              )
+              .default(null),
           })
           .strict(),
       )

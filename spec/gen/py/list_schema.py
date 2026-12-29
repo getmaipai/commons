@@ -24,6 +24,31 @@ class Item(BaseModel):
         description="Only meaningful for kind: todo. Not how a reminder or timer is tracked (those are scheduler jobs, session-d-packages-and-store.md step 8's own remind/timer packages, not List records) - this is a plain to-do due date with no notification behavior of its own.",
     )
     created_at: AwareDatetime
+    aisle: (
+        Literal[
+            'produce',
+            'bakery',
+            'meat_seafood',
+            'dairy_eggs',
+            'frozen',
+            'pantry',
+            'snacks',
+            'drinks',
+            'household',
+            'personal_care',
+            'baby',
+            'pets',
+            'other',
+        ]
+        | None
+    ) = Field(
+        None,
+        description='Only meaningful for kind: shopping. The store section the item is shown under. Null until it is sorted.',
+    )
+    aisle_by: Literal['model', 'person'] | None = Field(
+        None,
+        description="Who set aisle. A person's choice is never replaced by the model's.",
+    )
 
 
 class List(BaseModel):

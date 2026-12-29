@@ -1,3 +1,7 @@
+## [spec-v0.1.637] - 2026-12-29
+
+- A list item may carry `aisle` and `aisle_by`, the store section of a shopping item and who set it. Additive.
+
 ## [spec-v0.1.636] - 2026-12-28
 
 - `care-card` record: the emergency and allergy card of a person or pet entity, typed by people, kept on the hub only. Additive.

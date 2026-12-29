@@ -79,6 +79,18 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "aisle": {
+            "type": ["string", "null"],
+            "enum": ["produce", "bakery", "meat_seafood", "dairy_eggs", "frozen", "pantry", "snacks", "drinks", "household", "personal_care", "baby", "pets", "other", null],
+            "default": null,
+            "description": "Only meaningful for kind: shopping. The store section the item is shown under. Null until it is sorted."
+          },
+          "aisle_by": {
+            "type": ["string", "null"],
+            "enum": ["model", "person", null],
+            "default": null,
+            "description": "Who set aisle. A person's choice is never replaced by the model's."
           }
         }
       }
