@@ -57,6 +57,8 @@ export interface SettingsShellProps {
   /** The registry, when the host has it: lets the shell hide a keys section
    * whose cards have no key to draw. Optional; audience rules apply either way. */
   registry?: readonly SettingsKey[];
+  /** Optional current values for child page rows, keyed by page id. */
+  pageValues?: Record<string, string>;
   honouredBy?: string;
   /** The open section's id. Absent: on a phone the column is shown on its own. */
   activeSection?: string;
@@ -113,6 +115,7 @@ export function SettingsShell({
   area,
   viewer,
   registry,
+  pageValues,
   honouredBy,
   activeSection,
   activePage,
@@ -274,7 +277,7 @@ export function SettingsShell({
           </div>
           <SettingsHeadingLevelContext.Provider value={2}>{children}</SettingsHeadingLevelContext.Provider>
           {!searching && active ? childPages(active, viewer, openPage?.id, registry, honouredBy).map((page) => (
-            <Item key={page.id} size="setting" render={<button type="button" onClick={() => onOpenPage?.(page.id)} aria-label={page.summary ? `${page.label}: ${page.summary}` : page.label} />} className="w-full text-left"><ItemContent><ItemTitle>{page.label}</ItemTitle>{page.summary ? <ItemDescription>{page.summary}</ItemDescription> : null}</ItemContent><ChevronRight aria-hidden className="size-4 shrink-0 text-settings-arrow" /></Item>
+            <Item key={page.id} size="setting" render={<button type="button" onClick={() => onOpenPage?.(page.id)} aria-label={[page.label, page.summary, pageValues?.[page.id]].filter(Boolean).join(": ")} />} className="w-full text-left"><ItemContent><ItemTitle>{page.label}</ItemTitle>{page.summary ? <ItemDescription>{page.summary}</ItemDescription> : null}</ItemContent>{pageValues?.[page.id] ? <span className="max-w-40 truncate text-sm text-settings-helper">{pageValues[page.id]}</span> : null}<ChevronRight aria-hidden className="size-4 shrink-0 text-settings-arrow" /></Item>
           )) : null}
         </div>
       </Content>

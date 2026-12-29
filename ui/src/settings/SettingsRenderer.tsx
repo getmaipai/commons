@@ -82,6 +82,8 @@ interface SettingsRendererProps {
    * (control disabled) and one extra button. Data and handlers from the host;
    * additive, absent means unchanged. */
   rowExtras?: Readonly<Record<string, Pick<SettingRowProps, "note" | "lockedReason" | "action">>>;
+  /** Use dialog editors for writable secret rows. */
+  secretInDialog?: boolean;
 }
 
 // The registry never varies by which renderer is asking, so every instance
@@ -117,6 +119,7 @@ export function SettingsRenderer({
   matrix,
   matrixRowSources,
   rowExtras,
+  secretInDialog = false,
 }: SettingsRendererProps) {
   const Heading = `h${useSettingsHeadingLevel(headingLevel)}` as "h2" | "h3";
   const queryClient = useQueryClient();
@@ -230,6 +233,7 @@ export function SettingsRenderer({
         people={people}
         optionsFrom={optionsFrom}
         places={places}
+        secretInDialog={secretInDialog}
         beforeChange={beforeChange}
         {...rowExtras?.[s.def.key]}
       />

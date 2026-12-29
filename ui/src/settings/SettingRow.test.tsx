@@ -598,6 +598,20 @@ describe("SettingRow - text selector reads as a value plus Change", () => {
 });
 
 describe("SettingRow - a secret is never echoed", () => {
+  test("secretInDialog opens an empty masked editor, saves, and clears the draft on close", async () => {
+    const onChange = mock(() => Promise.resolve(true));
+    const setting = makeSetting({ selector: "text", key: "search.brave_api_key", value: "s3cr3t-token-value", secret: true, isSet: true });
+    const { getByRole, getByPlaceholderText, queryByPlaceholderText } = render(<SettingRow setting={setting} secretInDialog onChange={onChange} onReset={() => {}} />);
+    fireEvent.click(getByRole("button", { name: "Change" }));
+    const input = getByPlaceholderText("Paste the new value") as HTMLInputElement;
+    expect(input.type).toBe("password");
+    expect(input.value).toBe("");
+    fireEvent.change(input, { target: { value: "new-secret" } });
+    await act(async () => { fireEvent.click(getByRole("button", { name: "Save" })); });
+    expect(onChange).toHaveBeenCalledWith("new-secret");
+    expect(queryByPlaceholderText("Paste the new value")).toBeNull();
+  });
+
   test("even a value that wrongly arrives on the wire is never drawn, only Set", () => {
     const setting = makeSetting({ selector: "text", key: "search.brave_api_key", value: "s3cr3t-token-value", secret: true, isSet: true });
     const { container } = render(<SettingRow setting={setting} onChange={async () => true} onReset={() => {}} />);

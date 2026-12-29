@@ -67,6 +67,8 @@ export interface SettingRowProps {
   error?: string;
   /** Called when the person starts a new edit, so the host can clear `error`. */
   onEdit?: () => void;
+  /** Put the write-only secret editor in a dialog instead of inline. */
+  secretInDialog?: boolean;
 }
 
 /** One settings row: the title and helper text on the left, the control for
@@ -74,7 +76,7 @@ export interface SettingRowProps {
  * from its default. Drawn as the kit's `Item size="setting"`; it goes
  * inside an `ItemGroup variant="card"` (see SettingsRenderer). A secret
  * never shows its value, only Set or Not set. */
-export function SettingRow({ setting, onChange, onReset, disabled: disabledProp, selfPersonId, people, optionsFrom, places, beforeChange, note: summary, lockedReason, action, showReset = false, error, onEdit }: SettingRowProps) {
+export function SettingRow({ setting, onChange, onReset, disabled: disabledProp, selfPersonId, people, optionsFrom, places, beforeChange, note: summary, lockedReason, action, showReset = false, error, onEdit, secretInDialog = false }: SettingRowProps) {
   const disabled = disabledProp || Boolean(lockedReason);
   const { def, resolved } = setting;
   const displayScale = (def as typeof def & { display_scale?: number }).display_scale ?? 1;
@@ -95,6 +97,7 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
   const [secretEditing, setSecretEditing] = useState(false);
   const [secretDraft, setSecretDraft] = useState("");
   const [secretSaving, setSecretSaving] = useState(false);
+  function closeSecretEditor() { if (secretSaving) return; setSecretDraft(""); setSecretEditing(false); }
   const [confirmingOff, setConfirmingOff] = useState(false);
   const [choiceOpen, setChoiceOpen] = useState(false);
   const [choiceDraft, setChoiceDraft] = useState(String(resolved.value ?? ""));
@@ -188,6 +191,8 @@ export function SettingRow({ setting, onChange, onReset, disabled: disabledProp,
   let rowSummary = summary ?? (displayScale !== 1 ? (resolved.value == null || resolved.value === 0 ? i18n._({ id: "ui.Not set", message: "Not set" }) : `${displayValue} GB`) : undefined);
   if (resolved.secret && SECRETS_WITH_DEDICATED_FLOWS.has(def.key)) {
     control = <span className="text-sm text-settings-helper">{resolved.isSet ? i18n._({ id: "ui.Set", message: "Set" }) : i18n._({ id: "ui.Not set", message: "Not set" })}</span>;
+  } else if (resolved.secret && secretInDialog) {
+    control = <><span className="text-sm text-settings-helper">{resolved.isSet ? i18n._({ id: "ui.Set", message: "Set" }) : i18n._({ id: "ui.Not set", message: "Not set" })}</span><Button type="button" size="row" variant="secondary" disabled={disabled} aria-describedby={titleId} onClick={() => setSecretEditing(true)}>{resolved.isSet ? i18n._({ id: "ui.Change", message: "Change" }) : i18n._({ id: "ui.Set (verb)", message: "Set" })}</Button><Dialog open={secretEditing} onOpenChange={(open) => { if (!open) closeSecretEditor(); }}><DialogContent><DialogHeader><DialogTitle>{def.label}</DialogTitle>{def.help ? <DialogDescription>{def.help}</DialogDescription> : null}</DialogHeader><Input size="row" type="password" placeholder={i18n._({ id: "ui.Paste the new value", message: "Paste the new value" })} value={secretDraft} disabled={secretSaving} onChange={(e) => setSecretDraft(e.target.value)} aria-label={def.label} autoComplete="off" /><DialogFooter><Button type="button" variant="outline" size="row" disabled={secretSaving} onClick={closeSecretEditor}>{i18n._({ id: "ui.Cancel", message: "Cancel" })}</Button><Button type="button" size="row" disabled={secretSaving || !secretDraft} onClick={commitSecret}>{secretSaving ? i18n._({ id: "ui.Saving…", message: "Saving…" }) : i18n._({ id: "ui.Save", message: "Save" })}</Button></DialogFooter></DialogContent></Dialog></>;
   } else if (resolved.secret) {
     control = secretEditing ? <><HitField pad={10}><Input size="row" type="password" className="w-56" placeholder={i18n._({ id: "ui.Paste the new value", message: "Paste the new value" })} value={secretDraft} disabled={secretSaving} onChange={(e) => setSecretDraft(e.target.value)} aria-label={def.label} autoComplete="off" /></HitField><Button type="button" size="row" disabled={secretSaving || !secretDraft} onClick={commitSecret}>{secretSaving ? i18n._({ id: "ui.Saving…", message: "Saving…" }) : i18n._({ id: "ui.Save", message: "Save" })}</Button><Button type="button" size="row" variant="secondary" disabled={secretSaving} onClick={() => { setSecretDraft(""); setSecretEditing(false); }}>{i18n._({ id: "ui.Cancel", message: "Cancel" })}</Button></> : <><span className="text-sm text-settings-helper">{resolved.isSet ? i18n._({ id: "ui.Set", message: "Set" }) : i18n._({ id: "ui.Not set", message: "Not set" })}</span><Button type="button" size="row" variant="secondary" disabled={disabled} aria-describedby={titleId} onClick={() => setSecretEditing(true)}>{resolved.isSet ? i18n._({ id: "ui.Change", message: "Change" }) : i18n._({ id: "ui.Set (verb)", message: "Set" })}</Button></>;
   } else if (def.selector === "boolean") {
