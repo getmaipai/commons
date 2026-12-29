@@ -2052,7 +2052,7 @@
     "label": "Telegram me when someone is asking for approval",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram",
+    "lives_in": "person.telegram_adults",
     "honoured_by": [
       "home"
     ]
@@ -2304,7 +2304,7 @@
     "label": "Telegram me when a child or teen's profile band updates on a birthday",
     "level": "basic",
     "secret": false,
-    "lives_in": "person.telegram_home",
+    "lives_in": "person.telegram_adults",
     "honoured_by": [
       "home"
     ]

@@ -319,6 +319,20 @@
                   "scope": "person"
                 }
               ]
+            },
+            {
+              "id": "telegram-adults",
+              "label": "Approvals and family changes",
+              "parent": "telegram",
+              "min_role": "adult",
+              "cards": [
+                {
+                  "label": "Approvals and family changes",
+                  "group": "person.telegram_adults",
+                  "scope": "person",
+                  "min_role": "adult"
+                }
+              ]
             }
           ]
         },
