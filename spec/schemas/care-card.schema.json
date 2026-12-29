@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/care-card.schema.json",
+  "title": "CareCard",
+  "description": "The emergency and allergy card for one person or pet entity. Every value is typed by a person, never filled from memory or a model. Hub only, stored encrypted, never logged. Private to the person (or, for a child or a pet, the adults who manage it) until `shared` is true.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "entity_id",
+    "shared",
+    "source",
+    "created_at",
+    "updated_at",
+    "hlc"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^card-[a-z0-9]{6,}$"
+    },
+    "entity_id": {
+      "type": "string",
+      "pattern": "^ent-[a-z0-9]{6,}$",
+      "description": "A person or pet entity. One live card per entity."
+    },
+    "shared": {
+      "type": "boolean",
+      "default": false,
+      "description": "Everyone signed in to the household may read it."
+    },
+    "allergies": {
+      "type": "array",
+      "default": [],
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "description": "What this person or pet is allergic to."
+    },
+    "conditions": {
+      "type": "array",
+      "default": [],
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "description": "Medical conditions."
+    },
+    "medicines": {
+      "type": "array",
+      "default": [],
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "description": "Medicines, with the dose if wanted."
+    },
+    "contacts": {
+      "type": "array",
+      "default": [],
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "phone"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "relation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100,
+            "default": null
+          }
+        }
+      },
+      "description": "Who to call."
+    },
+    "clinician": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "default": null,
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 60,
+          "default": null
+        }
+      },
+      "description": "Doctor or vet."
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2000,
+      "default": null
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "hub",
+        "local"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "default": null
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$"
+    }
+  }
+}

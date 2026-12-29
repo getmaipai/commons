@@ -1,3 +1,7 @@
+## [spec-v0.1.636] - 2026-12-28
+
+- `care-card` record: the emergency and allergy card of a person or pet entity, typed by people, kept on the hub only. Additive.
+
 ## [spec-v0.1.635] - 2026-12-28
 
 - A list may carry `shared_with`, the other people who may view and edit a person's own custom list. Additive.

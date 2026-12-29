@@ -10,6 +10,7 @@ export * from "./biometric-print.js";
 export * from "./blocklists.js";
 export * from "./camera-alert-rule.js";
 export * from "./caption-track.js";
+export * from "./care-card.js";
 export * from "./chat-folder.js";
 export * from "./coding-credential.js";
 export * from "./coding-environment.js";
