@@ -1,3 +1,7 @@
+## [ui-v0.5.1068] - 2026-12-30
+
+- The compact composer's text field stays 48px tall (the hit floor) in a shorter row: it overhangs the row by equal margins, so the box keeps its height.
+
 ## [ui-v0.5.1066] - 2026-12-30
 
 - `AgentPlan` takes `items` (`id`, `text`, `state`, optional `about`, `group` and children) instead of `steps` plus `activeIndex`: each row carries its own state, a row with children opens to show its explanation, and the count and bar follow the done rows.

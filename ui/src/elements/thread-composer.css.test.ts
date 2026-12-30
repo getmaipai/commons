@@ -15,3 +15,11 @@ test("the compact composer lead and trail wrappers grow with large text: min-hei
     expect(rule?.[0]).not.toMatch(/(^|[^-])height: (48px|var)/);
   }
 });
+
+test("the compact text field is at least the 48px hit target and overhangs a shorter row instead of growing the box", () => {
+  const css = readFileSync(new URL("./thread-composer.css", import.meta.url), "utf8");
+  expect(css).toContain("--_field: max(var(--_field-min), var(--_hit));");
+  expect(css).toContain("min-height: var(--_field);");
+  expect(css).toContain("margin-block: calc((var(--_field-min) - var(--_field)) / 2);");
+  expect(css).toContain("max-height: var(--_field) !important;");
+});

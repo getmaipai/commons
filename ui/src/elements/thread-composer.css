@@ -41,6 +41,9 @@
   --_inset-y: var(--composer-compact-inset-y, 3px);
   --_field-min: calc(var(--_row) - 2 * var(--_inset-y) - 2px);
   --_hit: 48px;
+  /* The text field is its own hit area and a textarea takes no pseudo-element, so in a row shorter than the floor it stays 48px tall and
+   * overhangs the row by equal negative margins: the box keeps its height and the text its place. */
+  --_field: max(var(--_field-min), var(--_hit));
   box-sizing: border-box;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -98,9 +101,10 @@
 [data-slot="aui_composer-shell"][data-density="compact"] textarea {
   box-sizing: border-box;
   display: block; /* an inline textarea leaves a descender gap under it that lifts the text off the controls' centre line */
-  min-height: var(--_field-min);
+  min-height: var(--_field);
   max-height: var(--composer-compact-max-height, 160px);
-  padding: calc((var(--_field-min) - var(--composer-compact-text-line, 22px)) / 2) 8px;
+  margin-block: calc((var(--_field-min) - var(--_field)) / 2);
+  padding: calc((var(--_field) - var(--composer-compact-text-line, 22px)) / 2) 8px;
   font-size: var(--composer-compact-text-size, 15px);
   line-height: var(--composer-compact-text-line, 22px);
 }
@@ -111,7 +115,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
-  max-height: var(--_field-min) !important;
+  max-height: var(--_field) !important;
 }
 
 [data-slot="aui_composer-shell"][data-density="compact"] .aui-composer-action-wrapper {
