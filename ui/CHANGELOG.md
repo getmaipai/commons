@@ -1,3 +1,7 @@
+## [ui-v0.5.1066] - 2026-12-30
+
+- `AgentPlan` takes `items` (`id`, `text`, `state`, optional `about`, `group` and children) instead of `steps` plus `activeIndex`: each row carries its own state, a row with children opens to show its explanation, and the count and bar follow the done rows.
+
 ## [ui-v0.5.1064] - 2026-12-30
 
 - The rail profile menu row is named "System health" (was "System status").
