@@ -1,3 +1,7 @@
+## [ui-v0.5.1052] - 2026-12-30
+
+- The `console` look now covers the whole screen while the chat is shown (history rail and headers too), not only the chat pane.
+
 ## [ui-v0.5.1051] - 2026-12-29
 
 - New `console` Look (not offered in the `ui.look` setting yet): warm light and dark colors, rounded type, 22 px cards, chat message type and motion tokens. It applies to `body.style-console` and to the chat pane (`[data-slot="chat-pane"]`); more contrast keeps the person's colors there.

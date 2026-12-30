@@ -1,3 +1,7 @@
+## [spec-v0.1.642] - 2026-12-30
+
+- `ui/looks.json`: the `console` scope also matches the page while a chat shell is shown.
+
 ## [spec-v0.1.641] - 2026-12-29
 
 - `ui/looks.json`: a bundle may carry `colors` (light and dark), `extra` custom properties and a `scope` selector; adds the `console` bundle and Look. Additive.

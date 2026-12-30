@@ -133,7 +133,7 @@ describe("console Look", () => {
     if (at < 0) throw new Error(`Missing ${selector}`);
     return block.slice(at, block.indexOf("\n}", at));
   };
-  const pane = '[data-slot="chat-pane"]';
+  const pane = ':is([data-slot="chat-pane"], body:has([data-slot="chat-shell"]))';
   const selectors = {
     light: [":root:not(.dark) body.style-console", `html:not([data-ease-contrast="more"]) ${pane}`],
     dark: [":root.dark body.style-console", `html.dark:not([data-ease-contrast="more"]) ${pane}`],

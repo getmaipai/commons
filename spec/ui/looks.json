@@ -104,7 +104,7 @@
       "nav_active": null,
       "motion_pill_ms": null,
       "hover_lift": null,
-      "scope": "[data-slot=\"chat-pane\"]",
+      "scope": ":is([data-slot=\"chat-pane\"], body:has([data-slot=\"chat-shell\"]))",
       "colors": {
         "light": {
           "background": "#fbf3ea",
