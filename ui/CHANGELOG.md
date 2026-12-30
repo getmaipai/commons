@@ -1,3 +1,10 @@
+## [ui-v0.5.1053] - 2026-12-30
+
+- `ToolFallback` takes `variant="row"`: one folded line with a glyph for the kind of tool, its name in words, monospace for commands and "Failed" in red.
+- `ReasoningRoot` takes `variant="line"` (a quiet summary line with a rule beside its open body), with `thoughtProcessLabel`.
+- `RunningLine` takes `tone="accent"` (accent mark and word, a fade on each new word) and `announce`.
+- `InlineDiff` takes `wrap` for long lines.
+
 ## [ui-v0.5.1052] - 2026-12-30
 
 - The `console` look now covers the whole screen while the chat is shown (history rail and headers too), not only the chat pane.

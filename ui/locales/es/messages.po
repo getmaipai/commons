@@ -381,7 +381,7 @@ msgid "ui.{label} ({detail})"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/reasoning.tsx:205
+#: src/elements/reasoning.tsx:217
 #, needs-review
 msgid "ui.{label} ({duration}s)"
 msgstr "{label} ({duration}s)"
@@ -441,7 +441,7 @@ msgstr "{label}: {temp} {unit}, {pop} por ciento de probabilidad de lluvia"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:535
-#: src/elements/tool-fallback.aui.tsx:533
+#: src/elements/tool-fallback.aui.tsx:590
 #, needs-review
 msgid "ui.{label}?"
 msgstr "{label}?"
@@ -563,7 +563,7 @@ msgid "ui.{n} min"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/inline-diff.tsx:52
+#: src/elements/inline-diff.tsx:54
 msgid "ui.{n} more lines"
 msgstr ""
 
@@ -837,10 +837,22 @@ msgid "ui.{title} progress"
 msgstr "Progreso de {title}"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:268
+#: src/settings/SettingsShell.tsx:271
 #, needs-review
 msgid "ui.{title} sections"
 msgstr "Secciones de {title}"
+
+#, needs-review
+#. js-lingui-explicit-id
+#: src/elements/reasoning.tsx:174
+msgid "ui.{title}, {m} min"
+msgstr "{title}, {m} min"
+
+#, needs-review
+#. js-lingui-explicit-id
+#: src/elements/reasoning.tsx:173
+msgid "ui.{title}, {s}s"
+msgstr "{title}, {s} s"
 
 #. js-lingui-explicit-id
 #: src/primitives/ReadingSettings.tsx:72
@@ -1272,7 +1284,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:504
-#: src/elements/tool-fallback.aui.tsx:502
+#: src/elements/tool-fallback.aui.tsx:559
 #, needs-review
 msgid "ui.Add a note to your decision"
 msgstr "Añade una nota a tu decisión"
@@ -1595,8 +1607,8 @@ msgstr "Todo en {name}"
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:322
 #: src/assistant-ui/tool-fallback.aui.tsx:666
-#: src/elements/tool-fallback.aui.tsx:326
-#: src/elements/tool-fallback.aui.tsx:659
+#: src/elements/tool-fallback.aui.tsx:383
+#: src/elements/tool-fallback.aui.tsx:716
 #, needs-review
 msgid "ui.Allow"
 msgstr "Permitir"
@@ -1646,14 +1658,14 @@ msgstr "Alternativas"
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:323
 #: src/elements/approval-card.tsx:437
-#: src/elements/tool-fallback.aui.tsx:327
+#: src/elements/tool-fallback.aui.tsx:384
 #, needs-review
 msgid "ui.Always allow"
 msgstr "Siempre permitir"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:325
-#: src/elements/tool-fallback.aui.tsx:329
+#: src/elements/tool-fallback.aui.tsx:386
 #, needs-review
 msgid "ui.Always deny"
 msgstr "Siempre denegar"
@@ -1677,7 +1689,7 @@ msgstr "Otra imagen fija"
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:502
 #: src/elements/question-flow.tsx:145
-#: src/elements/tool-fallback.aui.tsx:500
+#: src/elements/tool-fallback.aui.tsx:557
 #, needs-review
 msgid "ui.Answer"
 msgstr "Responder"
@@ -1899,7 +1911,7 @@ msgstr "Bebé"
 #: src/elements/composer-trigger-popover.aui.tsx:202
 #: src/elements/question-flow.tsx:63
 #: src/elements/thread-list.aui.tsx:192
-#: src/elements/tool-fallback.aui.tsx:567
+#: src/elements/tool-fallback.aui.tsx:624
 #: src/elements/track-studio.tsx:683
 #: src/primitives/ArticleView.tsx:468
 #: src/primitives/DetailPane.tsx:31
@@ -2159,10 +2171,11 @@ msgstr "Puede ver"
 #: src/schema/NodeRenderer.tsx:1688
 #: src/schema/NodeRenderer.tsx:2625
 #: src/settings/LocationField.tsx:179
-#: src/settings/SettingRow.tsx:192
-#: src/settings/SettingRow.tsx:208
-#: src/settings/SettingRow.tsx:261
-#: src/settings/SettingRow.tsx:391
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
+#: src/settings/SettingRow.tsx:213
+#: src/settings/SettingRow.tsx:266
+#: src/settings/SettingRow.tsx:396
 #: src/stack/StackAddModel.tsx:73
 #: src/stack/StackBrowserPage.tsx:573
 #: src/stack/StackConnectionsPage.tsx:74
@@ -2210,14 +2223,14 @@ msgstr "cancelada"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:300
-#: src/elements/tool-fallback.aui.tsx:304
+#: src/elements/tool-fallback.aui.tsx:361
 #, needs-review
 msgid "ui.Cancelled reason:"
 msgstr "Motivo de cancelación:"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:148
-#: src/elements/tool-fallback.aui.tsx:146
+#: src/elements/tool-fallback.aui.tsx:175
 #, needs-review
 msgid "ui.Cancelled tool"
 msgstr "Herramienta cancelada"
@@ -2249,9 +2262,10 @@ msgstr "Tamaño de la tarjeta"
 #: src/elements/approval-card.tsx:287
 #: src/elements/prompt-bar.tsx:1043
 #: src/settings/LocationField.tsx:249
-#: src/settings/SettingRow.tsx:192
-#: src/settings/SettingRow.tsx:247
-#: src/settings/SettingRow.tsx:331
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
+#: src/settings/SettingRow.tsx:252
+#: src/settings/SettingRow.tsx:336
 #: src/settings/SettingsShowcase.tsx:62
 #: src/stack/StackCategorySheet.tsx:70
 #: src/stack/StackFitAllocation.tsx:94
@@ -2260,7 +2274,7 @@ msgid "ui.Change"
 msgstr "Cambiar"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:247
+#: src/settings/SettingRow.tsx:252
 #, needs-review
 msgid "ui.Change {label}"
 msgstr "Cambiar {label}"
@@ -2874,7 +2888,7 @@ msgstr "Condiciones"
 #: src/elements/lock-tile.tsx:7
 #: src/elements/lock-tile.tsx:7
 #: src/elements/option-list.tsx:104
-#: src/elements/tool-fallback.aui.tsx:558
+#: src/elements/tool-fallback.aui.tsx:615
 #: src/schema/ConfirmDialog.tsx:86
 #: src/stack/StackOsUpdatesPage.tsx:101
 #: src/stack/StackSelfUpdate.tsx:84
@@ -2955,7 +2969,7 @@ msgid "ui.Context used"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/stopped-run.tsx:57
+#: src/elements/stopped-run.tsx:62
 #: src/elements/tier-segment.tsx:55
 #: src/primitives/Wizard.tsx:89
 #: src/schema/ClipFeedNodeView.tsx:25
@@ -3042,7 +3056,7 @@ msgid "ui.Could not find your location just now. Try again, or choose a saved pl
 msgstr "No pudimos encontrar tu ubicación ahora mismo. Inténtalo de nuevo o elige un lugar guardado."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:299
+#: src/settings/SettingsRenderer.tsx:303
 #, needs-review
 msgid "ui.Could not load settings."
 msgstr "No se pudieron cargar los ajustes."
@@ -3177,7 +3191,7 @@ msgid "ui.Could not play this on the other screen. Make sure it is on and signed
 msgstr "No se pudo reproducir esto en la otra pantalla. Asegúrate de que está encendida y con sesión iniciada, y luego inténtalo de nuevo."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:198
+#: src/settings/SettingsRenderer.tsx:201
 #, needs-review
 msgid "ui.Could not reset that setting."
 msgstr "No se pudo restablecer ese ajuste."
@@ -3421,9 +3435,9 @@ msgstr "Denegado"
 #: src/assistant-ui/tool-fallback.aui.tsx:620
 #: src/assistant-ui/tool-fallback.aui.tsx:676
 #: src/elements/approval-card.tsx:417
-#: src/elements/tool-fallback.aui.tsx:328
-#: src/elements/tool-fallback.aui.tsx:613
-#: src/elements/tool-fallback.aui.tsx:668
+#: src/elements/tool-fallback.aui.tsx:385
+#: src/elements/tool-fallback.aui.tsx:670
+#: src/elements/tool-fallback.aui.tsx:725
 #, needs-review
 msgid "ui.Deny"
 msgstr "Denegar"
@@ -3553,7 +3567,7 @@ msgstr "descartar"
 
 #. js-lingui-explicit-id
 #: src/elements/proposal-card.tsx:103
-#: src/elements/stopped-run.tsx:66
+#: src/elements/stopped-run.tsx:71
 #, needs-review
 msgid "ui.Discard"
 msgstr "Descartar"
@@ -4157,7 +4171,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:300
-#: src/elements/tool-fallback.aui.tsx:304
+#: src/elements/tool-fallback.aui.tsx:361
 #, needs-review
 msgid "ui.Error:"
 msgstr "Error:"
@@ -4333,12 +4347,14 @@ msgstr "Fundidos"
 msgid "ui.failed"
 msgstr "fallida"
 
+#, needs-review
 #. js-lingui-explicit-id
+#: src/elements/tool-fallback.aui.tsx:195
 #: src/stack/StackActivityPage.tsx:47
 #: src/stack/StackActivityPage.tsx:209
 #: src/stack/StackLoraRow.tsx:53
 msgid "ui.Failed"
-msgstr ""
+msgstr "Falló"
 
 #. js-lingui-explicit-id
 #: src/stack/StackNotificationsPage.tsx:40
@@ -4934,7 +4950,7 @@ msgid "ui.Hide reader toolbar"
 msgstr "Ocultar barra de herramientas del lector"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:287
+#: src/settings/SettingsShell.tsx:290
 #, needs-review
 msgid "ui.Hide settings sidebar"
 msgstr "Ocultar barra lateral de ajustes"
@@ -5225,7 +5241,7 @@ msgid "ui.Incognito On"
 msgstr "Incógnito activado"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:319
+#: src/settings/SettingRow.tsx:324
 #, needs-review
 msgid "ui.Inheriting household hours"
 msgstr "Usando las horas del hogar"
@@ -5427,7 +5443,7 @@ msgid "ui.Keep proportions"
 msgstr "Mantener proporciones"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:287
+#: src/settings/SettingsShell.tsx:290
 #, needs-review
 msgid "ui.Keep settings sidebar open"
 msgstr "Mantener abierta la barra lateral de ajustes"
@@ -5478,7 +5494,7 @@ msgid "ui.Kind of channel"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:253
+#: src/settings/SettingsRenderer.tsx:257
 #, needs-review
 msgid "ui.Kind of site"
 msgstr "Tipo de sitio"
@@ -5777,7 +5793,7 @@ msgid "ui.Loading conversation"
 msgstr "Cargando conversación"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:300
+#: src/settings/SettingsRenderer.tsx:304
 #, needs-review
 msgid "ui.Loading settings"
 msgstr "Cargando ajustes"
@@ -7137,13 +7153,13 @@ msgid "ui.No selection. Drag on the ruler or a track to pick a range, or press [
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:333
+#: src/settings/SettingsRenderer.tsx:337
 #, needs-review
 msgid "ui.No settings match that search."
 msgstr "Ningún ajuste coincide con esa búsqueda."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:333
+#: src/settings/SettingsRenderer.tsx:337
 #, needs-review
 msgid "ui.No settings yet."
 msgstr "Aún no hay ajustes."
@@ -7330,10 +7346,11 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/settings/LocationField.tsx:247
-#: src/settings/SettingRow.tsx:188
-#: src/settings/SettingRow.tsx:190
-#: src/settings/SettingRow.tsx:192
-#: src/settings/SettingRow.tsx:331
+#: src/settings/SettingRow.tsx:191
+#: src/settings/SettingRow.tsx:193
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
+#: src/settings/SettingRow.tsx:336
 #, needs-review
 msgid "ui.Not set"
 msgstr "Sin configurar"
@@ -7371,7 +7388,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:502
-#: src/elements/tool-fallback.aui.tsx:500
+#: src/elements/tool-fallback.aui.tsx:557
 #, needs-review
 msgid "ui.Note"
 msgstr "Nota"
@@ -7877,7 +7894,7 @@ msgid "ui.Opening the mic"
 msgstr "Abriendo el micrófono"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:181
+#: src/settings/SettingsShell.tsx:184
 #, needs-review
 msgid "ui.Opens another page"
 msgstr "Abre otra página"
@@ -7900,7 +7917,7 @@ msgid "ui.Options"
 msgstr "Opciones"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:289
+#: src/settings/SettingRow.tsx:294
 #, needs-review
 msgid "ui.Options are not available here."
 msgstr "Las opciones no están disponibles aquí."
@@ -8097,7 +8114,8 @@ msgid "ui.Paste the access token first."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:192
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
 #, needs-review
 msgid "ui.Paste the new value"
 msgstr "Pega el nuevo valor"
@@ -8937,7 +8955,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/context-display.tsx:211
-#: src/elements/reasoning.tsx:200
+#: src/elements/reasoning.tsx:212
 #, needs-review
 msgid "ui.Reasoning"
 msgstr "Razonamiento"
@@ -9418,8 +9436,8 @@ msgstr "Reiniciar Mi Mezcla"
 
 #. js-lingui-explicit-id
 #: src/primitives/ReadingSettings.tsx:90
-#: src/settings/SettingRow.tsx:385
-#: src/settings/SettingRow.tsx:386
+#: src/settings/SettingRow.tsx:390
+#: src/settings/SettingRow.tsx:391
 #, needs-review
 msgid "ui.Reset to default"
 msgstr "Restablecer valores predeterminados"
@@ -9505,7 +9523,7 @@ msgstr "Tipo de resultado"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:272
-#: src/elements/tool-fallback.aui.tsx:279
+#: src/elements/tool-fallback.aui.tsx:336
 #, needs-review
 msgid "ui.Result:"
 msgstr "Resultado:"
@@ -9513,7 +9531,7 @@ msgstr "Resultado:"
 #. js-lingui-explicit-id
 #: src/elements/result-feed.tsx:200
 #: src/primitives/AppDirectory.tsx:123
-#: src/settings/SettingsShell.tsx:148
+#: src/settings/SettingsShell.tsx:151
 #, needs-review
 msgid "ui.Results"
 msgstr "Resultados"
@@ -9765,9 +9783,10 @@ msgstr "guardar"
 #: src/primitives/StoryFeed.tsx:90
 #: src/schema/NodeRenderer.tsx:2625
 #: src/settings/LocationField.tsx:176
-#: src/settings/SettingRow.tsx:192
-#: src/settings/SettingRow.tsx:262
-#: src/settings/SettingRow.tsx:391
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
+#: src/settings/SettingRow.tsx:267
+#: src/settings/SettingRow.tsx:396
 #: src/stack/StackBrowserPage.tsx:651
 #: src/stack/StackLoraDialogs.tsx:55
 #: src/stack/StackLoraDialogs.tsx:127
@@ -9837,7 +9856,7 @@ msgid "ui.Saved to your Library behind your Adult lock. Unlock it there to keep 
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:287
+#: src/settings/SettingsRenderer.tsx:291
 #: src/stack/StackNotificationsPage.tsx:163
 #, needs-review
 msgid "ui.Saved."
@@ -9872,7 +9891,8 @@ msgid "ui.Saving..."
 msgstr "Guardando..."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:192
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
 #, needs-review
 msgid "ui.Saving…"
 msgstr "Guardando…"
@@ -9908,7 +9928,7 @@ msgstr ""
 #: src/elements/weather-forecast-page.tsx:256
 #: src/schema/NodeRenderer.tsx:707
 #: src/settings/groupSettings.ts:45
-#: src/settings/SettingsShell.tsx:147
+#: src/settings/SettingsShell.tsx:150
 #: src/stack/StackLoraAdd.tsx:92
 #, needs-review
 msgid "ui.Search"
@@ -10163,7 +10183,7 @@ msgstr ""
 #: src/elements/approval-card.tsx:347
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/empty-state.tsx:101
-#: src/elements/tool-fallback.aui.tsx:512
+#: src/elements/tool-fallback.aui.tsx:569
 #, needs-review
 msgid "ui.Send"
 msgstr "Enviar"
@@ -10279,14 +10299,16 @@ msgid "ui.Server address"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:190
-#: src/settings/SettingRow.tsx:192
+#: src/settings/SettingRow.tsx:193
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
 #, needs-review
 msgid "ui.Set"
 msgstr "Fijar"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:192
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
 #, needs-review
 msgid "ui.Set (verb)"
 msgstr "Fijar"
@@ -10559,7 +10581,7 @@ msgid "ui.Show reader toolbar"
 msgstr "Mostrar barra de herramientas del lector"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:287
+#: src/settings/SettingsShell.tsx:290
 #, needs-review
 msgid "ui.Show settings sidebar"
 msgstr "Mostrar barra lateral de ajustes"
@@ -12111,10 +12133,16 @@ msgid "ui.This style looks like it is for adults, so it is added as adults only.
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/reasoning.tsx:167
+#: src/elements/reasoning.tsx:179
 #, needs-review
 msgid "ui.Thought for {seconds}s"
 msgstr "Pensé durante {seconds}s"
+
+#, needs-review
+#. js-lingui-explicit-id
+#: src/elements/reasoning.tsx:169
+msgid "ui.Thought process"
+msgstr "Proceso de pensamiento"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-edit.ts:64
@@ -12504,7 +12532,7 @@ msgstr "Escribe para buscar {label}."
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:504
-#: src/elements/tool-fallback.aui.tsx:502
+#: src/elements/tool-fallback.aui.tsx:559
 #, needs-review
 msgid "ui.Type your answer"
 msgstr "Escribe tu respuesta"
@@ -12799,7 +12827,7 @@ msgid "ui.Use current location"
 msgstr "Usar ubicación actual"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:321
+#: src/settings/SettingRow.tsx:326
 #, needs-review
 msgid "ui.Use household hours"
 msgstr "Usar las horas del hogar"
@@ -12880,7 +12908,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:148
-#: src/elements/tool-fallback.aui.tsx:146
+#: src/elements/tool-fallback.aui.tsx:175
 #, needs-review
 msgid "ui.Used tool"
 msgstr "Herramienta usada"

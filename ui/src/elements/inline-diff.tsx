@@ -26,12 +26,14 @@ export interface InlineDiffProps {
   patch: string;
   /** Show at most this many lines; the rest is counted, not hidden silently. */
   maxLines?: number;
+  /** Fold long lines onto the next row instead of scrolling sideways. */
+  wrap?: boolean;
   className?: string;
 }
 
 const mark: Record<InlineDiffLineKind, string> = { hunk: "", context: " ", add: "+", del: "-" };
 
-export function InlineDiff({ path, patch, maxLines, className }: InlineDiffProps) {
+export function InlineDiff({ path, patch, maxLines, wrap = false, className }: InlineDiffProps) {
   const { lines, additions, deletions } = parseInlineDiff(patch);
   const shown = maxLines === undefined ? lines : lines.slice(0, maxLines);
   const hidden = lines.length - shown.length;
@@ -43,9 +45,9 @@ export function InlineDiff({ path, patch, maxLines, className }: InlineDiffProps
       </figcaption>
       <div className="overflow-x-auto overflow-y-hidden">
         {shown.map((line, i) => (
-          <div key={i} data-slot="inline-diff-line" data-kind={line.kind} className={cn("flex whitespace-pre px-3", line.kind === "add" && "bg-[color:color-mix(in_srgb,var(--pro-add,var(--status-ok))_14%,transparent)]", line.kind === "del" && "bg-[color:color-mix(in_srgb,var(--pro-del,var(--status-error))_14%,transparent)]", line.kind === "hunk" && "text-muted-foreground")}>
+          <div key={i} data-slot="inline-diff-line" data-kind={line.kind} className={cn("flex px-3", wrap ? "whitespace-pre-wrap break-words" : "whitespace-pre", line.kind === "add" && "bg-[color:color-mix(in_srgb,var(--pro-add,var(--status-ok))_14%,transparent)]", line.kind === "del" && "bg-[color:color-mix(in_srgb,var(--pro-del,var(--status-error))_14%,transparent)]", line.kind === "hunk" && "text-muted-foreground")}>
             <span aria-hidden className="w-4 shrink-0 select-none text-muted-foreground">{mark[line.kind]}</span>
-            <span>{line.kind === "hunk" ? line.text : line.text}</span>
+            <span className={wrap ? "min-w-0" : undefined}>{line.text}</span>
           </div>
         ))}
       </div>

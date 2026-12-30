@@ -29,6 +29,8 @@ const reasoningVariants = cva("aui-reasoning-root mb-4 w-full", {
       outline: "rounded-lg border px-3 py-2",
       ghost: "",
       muted: "bg-muted/50 rounded-lg px-3 py-2",
+      // A quiet one-line summary; its open body sits behind a 2px rule. Arrives with the look's own motion.
+      line: "mb-3 animate-in fade-in-0 slide-in-from-bottom-2 duration-[var(--motion-duration-slow,300ms)] ease-[var(--motion-ease-enter,ease-out)] motion-reduce:animate-none",
     },
   },
   defaultVariants: {
@@ -162,6 +164,16 @@ function ReasoningFade({
   );
 }
 
+/** "Thought process", with the measured time when there is one: "Thought process, 2 min". */
+export function thoughtProcessLabel(seconds?: number): string {
+  const title = i18n._({ id: "ui.Thought process", message: "Thought process" });
+  if (seconds === undefined) return title;
+  const s = Math.max(1, Math.round(seconds));
+  return s < 60
+    ? i18n._({ id: "ui.{title}, {s}s", message: "{title}, {s}s", values: { title, s } })
+    : i18n._({ id: "ui.{title}, {m} min", message: "{title}, {m} min", values: { title, m: Math.round(s / 60) } });
+}
+
 /** "Thought for 4s": whole seconds, never below 1. Pass your own function as `doneLabel` to localize. */
 export function thoughtForLabel(seconds: number): string {
   return i18n._({ id: "ui.Thought for {seconds}s", message: "Thought for {seconds}s", values: { seconds: Math.max(1, Math.round(seconds)) } });
@@ -216,7 +228,7 @@ function ReasoningTrigger({
     >
       <BrainIcon
         data-slot="reasoning-trigger-icon"
-        className="aui-reasoning-trigger-icon size-4 shrink-0"
+        className="aui-reasoning-trigger-icon size-4 shrink-0 group-data-[variant=line]/reasoning-root:hidden"
       />
       <span
         data-slot="reasoning-trigger-label"
@@ -340,6 +352,7 @@ function ReasoningText({
       data-slot="reasoning-text"
       className={cn(
         "aui-reasoning-text relative z-0 max-h-64 overflow-y-auto ps-6 pt-2 pb-2 leading-relaxed text-pretty",
+        "group-data-[variant=line]/reasoning-root:border-s-2 group-data-[variant=line]/reasoning-root:border-[color:var(--hairline,var(--border))] group-data-[variant=line]/reasoning-root:ps-3",
         "transform-gpu transition-[transform,opacity] ease-(--motion-ease-slide)",
         "motion-reduce:animate-none",
         "group-data-open/collapsible-content:animate-in",

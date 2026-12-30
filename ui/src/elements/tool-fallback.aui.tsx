@@ -8,6 +8,14 @@ import {
   ChevronDownIcon,
   LoaderIcon,
   XCircleIcon,
+  TerminalIcon,
+  GlobeIcon,
+  SearchIcon,
+  PencilIcon,
+  SquarePenIcon,
+  FileTextIcon,
+  UsersIcon,
+  EllipsisIcon,
 } from "lucide-react";
 import {
   toolApprovalAcceptsText,
@@ -18,7 +26,6 @@ import {
   type ToolCallMessagePart,
   type ToolCallMessagePartProps,
   type ToolCallMessagePartStatus,
-  type ToolCallMessagePartComponent,
 } from "@assistant-ui/react";
 import {
   Collapsible,
@@ -128,14 +135,36 @@ function ToolFallbackDuration({
   );
 }
 
+// The row variant's glyph follows what the tool does, read from its name.
+const rowKinds = [
+  ["command", /run|shell|bash|command|exec/, TerminalIcon],
+  ["web", /web|http|fetch|browse/, GlobeIcon],
+  ["search", /search|find|grep|lookup/, SearchIcon],
+  ["edit", /edit|patch|update/, PencilIcon],
+  ["write", /write|create|save/, SquarePenIcon],
+  ["read", /read|open|view|list/, FileTextIcon],
+  ["agent", /agent|task/, UsersIcon],
+  ["other", /./, EllipsisIcon],
+] as const;
+
+const rowLabel = (name: string) => {
+  const words = name.replace(/[_-]+/g, " ").trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
+
+export type ToolFallbackVariant = "default" | "row";
+
 function ToolFallbackTrigger({
   toolName,
   status,
+  variant = "default",
   className,
   ...props
 }: React.ComponentProps<typeof CollapsibleTrigger> & {
   toolName: string;
   status?: ToolCallMessagePartStatus;
+  /** "row" is one quiet line: a glyph for the kind of tool, its name in words, "Failed" when it failed. */
+  variant?: ToolFallbackVariant;
 }) {
   const statusType = status?.type ?? "complete";
   const isRunning = statusType === "running";
@@ -144,6 +173,34 @@ function ToolFallbackTrigger({
 
   const Icon = statusIconMap[statusType];
   const label = isCancelled ? i18n._({ id: "ui.Cancelled tool", message: "Cancelled tool" }) : i18n._({ id: "ui.Used tool", message: "Used tool" });
+
+  if (variant === "row") {
+    const [kind, , Glyph] = rowKinds.find(([, pattern]) => pattern.test(toolName.toLowerCase())) ?? rowKinds[rowKinds.length - 1]!;
+    const failed = status?.type === "incomplete" && !isCancelled;
+    return (
+      <CollapsibleTrigger
+        data-slot="tool-fallback-trigger"
+        data-variant="row"
+        data-kind={kind}
+        className={cn(
+          "aui-tool-fallback-trigger group/trigger text-muted-foreground hover:text-foreground flex max-w-full items-center gap-2 py-0.5 text-start text-[13px] leading-[1.38] animate-in fade-in-0 slide-in-from-bottom-2 duration-[var(--motion-duration-slow,300ms)] ease-[var(--motion-ease-enter,ease-out)] motion-reduce:animate-none",
+          className,
+        )}
+        {...props}
+      >
+        <Glyph aria-hidden data-slot="tool-fallback-trigger-icon" className={cn("size-4 shrink-0", failed && "text-destructive")} />
+        <span data-slot="tool-fallback-trigger-label" className={cn("line-clamp-3 min-w-0 break-words", kind === "command" && "font-mono", isCancelled && "line-through", isRunning && "shimmer motion-reduce:animate-none")}>
+          {rowLabel(toolName)}
+        </span>
+        {failed ? <span data-slot="tool-fallback-failed" className="text-destructive shrink-0">{i18n._({ id: "ui.Failed", message: "Failed" })}</span> : null}
+        <ChevronDownIcon
+          aria-hidden
+          data-slot="tool-fallback-trigger-chevron"
+          className="size-4 shrink-0 -rotate-90 transition-transform duration-(--animation-duration) ease-(--motion-ease-slide) group-data-open/trigger:rotate-0 group-data-panel-open/trigger:rotate-0 motion-reduce:transition-none"
+        />
+      </CollapsibleTrigger>
+    );
+  }
 
   return (
     <CollapsibleTrigger
@@ -674,7 +731,8 @@ function ToolFallbackApproval({
   );
 }
 
-const ToolFallbackImpl: ToolCallMessagePartComponent = ({
+const ToolFallbackImpl = ({
+  variant,
   toolName,
   argsText,
   result,
@@ -684,7 +742,7 @@ const ToolFallbackImpl: ToolCallMessagePartComponent = ({
   interrupt,
   approval,
   respondToApproval,
-}) => {
+}: ToolCallMessagePartProps & { variant?: ToolFallbackVariant }) => {
   const isCancelled =
     status?.type === "incomplete" && status.reason === "cancelled";
   const isRequiresAction = status?.type === "requires-action";
@@ -701,7 +759,7 @@ const ToolFallbackImpl: ToolCallMessagePartComponent = ({
 
   return (
     <ToolFallbackRoot open={open} onOpenChange={setOpen}>
-      <ToolFallbackTrigger toolName={toolName} status={status} />
+      <ToolFallbackTrigger variant={variant} toolName={toolName} status={status} />
       <ToolFallbackContent>
         <ToolFallbackError status={status} />
         <ToolFallbackArgs
@@ -726,7 +784,7 @@ const ToolFallbackImpl: ToolCallMessagePartComponent = ({
 
 const ToolFallback = memo(
   ToolFallbackImpl,
-) as unknown as ToolCallMessagePartComponent & {
+) as unknown as React.FC<ToolCallMessagePartProps & { variant?: ToolFallbackVariant }> & {
   Root: typeof ToolFallbackRoot;
   Trigger: typeof ToolFallbackTrigger;
   Content: typeof ToolFallbackContent;

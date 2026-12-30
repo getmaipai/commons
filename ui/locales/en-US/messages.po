@@ -350,7 +350,7 @@ msgid "ui.{label} ({detail})"
 msgstr "{label} ({detail})"
 
 #. js-lingui-explicit-id
-#: src/elements/reasoning.tsx:205
+#: src/elements/reasoning.tsx:217
 msgid "ui.{label} ({duration}s)"
 msgstr "{label} ({duration}s)"
 
@@ -402,7 +402,7 @@ msgstr "{label}: {temp} {unit}, {pop} percent chance of rain"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:535
-#: src/elements/tool-fallback.aui.tsx:533
+#: src/elements/tool-fallback.aui.tsx:590
 msgid "ui.{label}?"
 msgstr "{label}?"
 
@@ -512,7 +512,7 @@ msgid "ui.{n} min"
 msgstr "{n} min"
 
 #. js-lingui-explicit-id
-#: src/elements/inline-diff.tsx:52
+#: src/elements/inline-diff.tsx:54
 msgid "ui.{n} more lines"
 msgstr "{n} more lines"
 
@@ -759,9 +759,19 @@ msgid "ui.{title} progress"
 msgstr "{title} progress"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:268
+#: src/settings/SettingsShell.tsx:271
 msgid "ui.{title} sections"
 msgstr "{title} sections"
+
+#. js-lingui-explicit-id
+#: src/elements/reasoning.tsx:174
+msgid "ui.{title}, {m} min"
+msgstr "{title}, {m} min"
+
+#. js-lingui-explicit-id
+#: src/elements/reasoning.tsx:173
+msgid "ui.{title}, {s}s"
+msgstr "{title}, {s}s"
 
 #. js-lingui-explicit-id
 #: src/primitives/ReadingSettings.tsx:72
@@ -1153,7 +1163,7 @@ msgstr "Add a key"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:504
-#: src/elements/tool-fallback.aui.tsx:502
+#: src/elements/tool-fallback.aui.tsx:559
 msgid "ui.Add a note to your decision"
 msgstr "Add a note to your decision"
 
@@ -1452,8 +1462,8 @@ msgstr "All of {name}"
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:322
 #: src/assistant-ui/tool-fallback.aui.tsx:666
-#: src/elements/tool-fallback.aui.tsx:326
-#: src/elements/tool-fallback.aui.tsx:659
+#: src/elements/tool-fallback.aui.tsx:383
+#: src/elements/tool-fallback.aui.tsx:716
 msgid "ui.Allow"
 msgstr "Allow"
 
@@ -1497,13 +1507,13 @@ msgstr "Alternatives"
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:323
 #: src/elements/approval-card.tsx:437
-#: src/elements/tool-fallback.aui.tsx:327
+#: src/elements/tool-fallback.aui.tsx:384
 msgid "ui.Always allow"
 msgstr "Always allow"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:325
-#: src/elements/tool-fallback.aui.tsx:329
+#: src/elements/tool-fallback.aui.tsx:386
 msgid "ui.Always deny"
 msgstr "Always deny"
 
@@ -1525,7 +1535,7 @@ msgstr "Another still"
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:502
 #: src/elements/question-flow.tsx:145
-#: src/elements/tool-fallback.aui.tsx:500
+#: src/elements/tool-fallback.aui.tsx:557
 msgid "ui.Answer"
 msgstr "Answer"
 
@@ -1721,7 +1731,7 @@ msgstr "Baby"
 #: src/elements/composer-trigger-popover.aui.tsx:202
 #: src/elements/question-flow.tsx:63
 #: src/elements/thread-list.aui.tsx:192
-#: src/elements/tool-fallback.aui.tsx:567
+#: src/elements/tool-fallback.aui.tsx:624
 #: src/elements/track-studio.tsx:683
 #: src/primitives/ArticleView.tsx:468
 #: src/primitives/DetailPane.tsx:31
@@ -1958,10 +1968,11 @@ msgstr "Can view"
 #: src/schema/NodeRenderer.tsx:1688
 #: src/schema/NodeRenderer.tsx:2625
 #: src/settings/LocationField.tsx:179
-#: src/settings/SettingRow.tsx:192
-#: src/settings/SettingRow.tsx:208
-#: src/settings/SettingRow.tsx:261
-#: src/settings/SettingRow.tsx:391
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
+#: src/settings/SettingRow.tsx:213
+#: src/settings/SettingRow.tsx:266
+#: src/settings/SettingRow.tsx:396
 #: src/stack/StackAddModel.tsx:73
 #: src/stack/StackBrowserPage.tsx:573
 #: src/stack/StackConnectionsPage.tsx:74
@@ -2005,13 +2016,13 @@ msgstr "cancelled"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:300
-#: src/elements/tool-fallback.aui.tsx:304
+#: src/elements/tool-fallback.aui.tsx:361
 msgid "ui.Cancelled reason:"
 msgstr "Cancelled reason:"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:148
-#: src/elements/tool-fallback.aui.tsx:146
+#: src/elements/tool-fallback.aui.tsx:175
 msgid "ui.Cancelled tool"
 msgstr "Cancelled tool"
 
@@ -2039,9 +2050,10 @@ msgstr "Card size"
 #: src/elements/approval-card.tsx:287
 #: src/elements/prompt-bar.tsx:1043
 #: src/settings/LocationField.tsx:249
-#: src/settings/SettingRow.tsx:192
-#: src/settings/SettingRow.tsx:247
-#: src/settings/SettingRow.tsx:331
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
+#: src/settings/SettingRow.tsx:252
+#: src/settings/SettingRow.tsx:336
 #: src/settings/SettingsShowcase.tsx:62
 #: src/stack/StackCategorySheet.tsx:70
 #: src/stack/StackFitAllocation.tsx:94
@@ -2049,7 +2061,7 @@ msgid "ui.Change"
 msgstr "Change"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:247
+#: src/settings/SettingRow.tsx:252
 msgid "ui.Change {label}"
 msgstr "Change {label}"
 
@@ -2624,7 +2636,7 @@ msgstr "Conditions"
 #: src/elements/lock-tile.tsx:7
 #: src/elements/lock-tile.tsx:7
 #: src/elements/option-list.tsx:104
-#: src/elements/tool-fallback.aui.tsx:558
+#: src/elements/tool-fallback.aui.tsx:615
 #: src/schema/ConfirmDialog.tsx:86
 #: src/stack/StackOsUpdatesPage.tsx:101
 #: src/stack/StackSelfUpdate.tsx:84
@@ -2698,7 +2710,7 @@ msgid "ui.Context used"
 msgstr "Context used"
 
 #. js-lingui-explicit-id
-#: src/elements/stopped-run.tsx:57
+#: src/elements/stopped-run.tsx:62
 #: src/elements/tier-segment.tsx:55
 #: src/primitives/Wizard.tsx:89
 #: src/schema/ClipFeedNodeView.tsx:25
@@ -2776,7 +2788,7 @@ msgid "ui.Could not find your location just now. Try again, or choose a saved pl
 msgstr "Could not find your location just now. Try again, or choose a saved place."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:299
+#: src/settings/SettingsRenderer.tsx:303
 msgid "ui.Could not load settings."
 msgstr "Could not load settings."
 
@@ -2891,7 +2903,7 @@ msgid "ui.Could not play this on the other screen. Make sure it is on and signed
 msgstr "Could not play this on the other screen. Make sure it is on and signed in, then try again."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:198
+#: src/settings/SettingsRenderer.tsx:201
 msgid "ui.Could not reset that setting."
 msgstr "Could not reset that setting."
 
@@ -3111,9 +3123,9 @@ msgstr "Denied"
 #: src/assistant-ui/tool-fallback.aui.tsx:620
 #: src/assistant-ui/tool-fallback.aui.tsx:676
 #: src/elements/approval-card.tsx:417
-#: src/elements/tool-fallback.aui.tsx:328
-#: src/elements/tool-fallback.aui.tsx:613
-#: src/elements/tool-fallback.aui.tsx:668
+#: src/elements/tool-fallback.aui.tsx:385
+#: src/elements/tool-fallback.aui.tsx:670
+#: src/elements/tool-fallback.aui.tsx:725
 msgid "ui.Deny"
 msgstr "Deny"
 
@@ -3230,7 +3242,7 @@ msgstr "discard"
 
 #. js-lingui-explicit-id
 #: src/elements/proposal-card.tsx:103
-#: src/elements/stopped-run.tsx:66
+#: src/elements/stopped-run.tsx:71
 msgid "ui.Discard"
 msgstr "Discard"
 
@@ -3786,7 +3798,7 @@ msgstr "Error"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:300
-#: src/elements/tool-fallback.aui.tsx:304
+#: src/elements/tool-fallback.aui.tsx:361
 msgid "ui.Error:"
 msgstr "Error:"
 
@@ -3950,6 +3962,7 @@ msgid "ui.failed"
 msgstr "failed"
 
 #. js-lingui-explicit-id
+#: src/elements/tool-fallback.aui.tsx:195
 #: src/stack/StackActivityPage.tsx:47
 #: src/stack/StackActivityPage.tsx:209
 #: src/stack/StackLoraRow.tsx:53
@@ -4491,7 +4504,7 @@ msgid "ui.Hide reader toolbar"
 msgstr "Hide reader toolbar"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:287
+#: src/settings/SettingsShell.tsx:290
 msgid "ui.Hide settings sidebar"
 msgstr "Hide settings sidebar"
 
@@ -4749,7 +4762,7 @@ msgid "ui.Incognito On"
 msgstr "Incognito On"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:319
+#: src/settings/SettingRow.tsx:324
 msgid "ui.Inheriting household hours"
 msgstr "Inheriting household hours"
 
@@ -4934,7 +4947,7 @@ msgid "ui.Keep proportions"
 msgstr "Keep proportions"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:287
+#: src/settings/SettingsShell.tsx:290
 msgid "ui.Keep settings sidebar open"
 msgstr "Keep settings sidebar open"
 
@@ -4981,7 +4994,7 @@ msgid "ui.Kind of channel"
 msgstr "Kind of channel"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:253
+#: src/settings/SettingsRenderer.tsx:257
 msgid "ui.Kind of site"
 msgstr "Kind of site"
 
@@ -5253,7 +5266,7 @@ msgid "ui.Loading conversation"
 msgstr "Loading conversation"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:300
+#: src/settings/SettingsRenderer.tsx:304
 msgid "ui.Loading settings"
 msgstr "Loading settings"
 
@@ -6488,12 +6501,12 @@ msgid "ui.No selection. Drag on the ruler or a track to pick a range, or press [
 msgstr "No selection. Drag on the ruler or a track to pick a range, or press [ and ] at the playhead."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:333
+#: src/settings/SettingsRenderer.tsx:337
 msgid "ui.No settings match that search."
 msgstr "No settings match that search."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:333
+#: src/settings/SettingsRenderer.tsx:337
 msgid "ui.No settings yet."
 msgstr "No settings yet."
 
@@ -6664,10 +6677,11 @@ msgstr "Not seen lately"
 
 #. js-lingui-explicit-id
 #: src/settings/LocationField.tsx:247
-#: src/settings/SettingRow.tsx:188
-#: src/settings/SettingRow.tsx:190
-#: src/settings/SettingRow.tsx:192
-#: src/settings/SettingRow.tsx:331
+#: src/settings/SettingRow.tsx:191
+#: src/settings/SettingRow.tsx:193
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
+#: src/settings/SettingRow.tsx:336
 msgid "ui.Not set"
 msgstr "Not set"
 
@@ -6704,7 +6718,7 @@ msgstr "Not working"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:502
-#: src/elements/tool-fallback.aui.tsx:500
+#: src/elements/tool-fallback.aui.tsx:557
 msgid "ui.Note"
 msgstr "Note"
 
@@ -7172,7 +7186,7 @@ msgid "ui.Opening the mic"
 msgstr "Opening the mic"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:181
+#: src/settings/SettingsShell.tsx:184
 msgid "ui.Opens another page"
 msgstr "Opens another page"
 
@@ -7192,7 +7206,7 @@ msgid "ui.Options"
 msgstr "Options"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:289
+#: src/settings/SettingRow.tsx:294
 msgid "ui.Options are not available here."
 msgstr "Options are not available here."
 
@@ -7373,7 +7387,8 @@ msgid "ui.Paste the access token first."
 msgstr "Paste the access token first."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:192
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
 msgid "ui.Paste the new value"
 msgstr "Paste the new value"
 
@@ -8125,7 +8140,7 @@ msgstr "Ready, with an editable description"
 
 #. js-lingui-explicit-id
 #: src/elements/context-display.tsx:211
-#: src/elements/reasoning.tsx:200
+#: src/elements/reasoning.tsx:212
 msgid "ui.Reasoning"
 msgstr "Reasoning"
 
@@ -8556,8 +8571,8 @@ msgstr "Reset My Mix"
 
 #. js-lingui-explicit-id
 #: src/primitives/ReadingSettings.tsx:90
-#: src/settings/SettingRow.tsx:385
-#: src/settings/SettingRow.tsx:386
+#: src/settings/SettingRow.tsx:390
+#: src/settings/SettingRow.tsx:391
 msgid "ui.Reset to default"
 msgstr "Reset to default"
 
@@ -8634,14 +8649,14 @@ msgstr "Result type"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:272
-#: src/elements/tool-fallback.aui.tsx:279
+#: src/elements/tool-fallback.aui.tsx:336
 msgid "ui.Result:"
 msgstr "Result:"
 
 #. js-lingui-explicit-id
 #: src/elements/result-feed.tsx:200
 #: src/primitives/AppDirectory.tsx:123
-#: src/settings/SettingsShell.tsx:148
+#: src/settings/SettingsShell.tsx:151
 msgid "ui.Results"
 msgstr "Results"
 
@@ -8878,9 +8893,10 @@ msgstr "save"
 #: src/primitives/StoryFeed.tsx:90
 #: src/schema/NodeRenderer.tsx:2625
 #: src/settings/LocationField.tsx:176
-#: src/settings/SettingRow.tsx:192
-#: src/settings/SettingRow.tsx:262
-#: src/settings/SettingRow.tsx:391
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
+#: src/settings/SettingRow.tsx:267
+#: src/settings/SettingRow.tsx:396
 #: src/stack/StackBrowserPage.tsx:651
 #: src/stack/StackLoraDialogs.tsx:55
 #: src/stack/StackLoraDialogs.tsx:127
@@ -8946,7 +8962,7 @@ msgid "ui.Saved to your Library behind your Adult lock. Unlock it there to keep 
 msgstr "Saved to your Library behind your Adult lock. Unlock it there to keep editing it."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:287
+#: src/settings/SettingsRenderer.tsx:291
 #: src/stack/StackNotificationsPage.tsx:163
 msgid "ui.Saved."
 msgstr "Saved."
@@ -8977,7 +8993,8 @@ msgid "ui.Saving..."
 msgstr "Saving..."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:192
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
 msgid "ui.Saving…"
 msgstr "Saving…"
 
@@ -9012,7 +9029,7 @@ msgstr "scroll the page"
 #: src/elements/weather-forecast-page.tsx:256
 #: src/schema/NodeRenderer.tsx:707
 #: src/settings/groupSettings.ts:45
-#: src/settings/SettingsShell.tsx:147
+#: src/settings/SettingsShell.tsx:150
 #: src/stack/StackLoraAdd.tsx:92
 msgid "ui.Search"
 msgstr "Search"
@@ -9242,7 +9259,7 @@ msgstr "Selection: {start} to {end}, {length}."
 #: src/elements/approval-card.tsx:347
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/empty-state.tsx:101
-#: src/elements/tool-fallback.aui.tsx:512
+#: src/elements/tool-fallback.aui.tsx:569
 msgid "ui.Send"
 msgstr "Send"
 
@@ -9343,13 +9360,15 @@ msgid "ui.Server address"
 msgstr "Server address"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:190
-#: src/settings/SettingRow.tsx:192
+#: src/settings/SettingRow.tsx:193
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
 msgid "ui.Set"
 msgstr "Set"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:192
+#: src/settings/SettingRow.tsx:195
+#: src/settings/SettingRow.tsx:197
 msgid "ui.Set (verb)"
 msgstr "Set"
 
@@ -9595,7 +9614,7 @@ msgid "ui.Show reader toolbar"
 msgstr "Show reader toolbar"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:287
+#: src/settings/SettingsShell.tsx:290
 msgid "ui.Show settings sidebar"
 msgstr "Show settings sidebar"
 
@@ -11028,9 +11047,14 @@ msgid "ui.This style looks like it is for adults, so it is added as adults only.
 msgstr "This style looks like it is for adults, so it is added as adults only."
 
 #. js-lingui-explicit-id
-#: src/elements/reasoning.tsx:167
+#: src/elements/reasoning.tsx:179
 msgid "ui.Thought for {seconds}s"
 msgstr "Thought for {seconds}s"
+
+#. js-lingui-explicit-id
+#: src/elements/reasoning.tsx:169
+msgid "ui.Thought process"
+msgstr "Thought process"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-edit.ts:64
@@ -11389,7 +11413,7 @@ msgstr "Type to search {label}."
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:504
-#: src/elements/tool-fallback.aui.tsx:502
+#: src/elements/tool-fallback.aui.tsx:559
 msgid "ui.Type your answer"
 msgstr "Type your answer"
 
@@ -11655,7 +11679,7 @@ msgid "ui.Use current location"
 msgstr "Use current location"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingRow.tsx:321
+#: src/settings/SettingRow.tsx:326
 msgid "ui.Use household hours"
 msgstr "Use household hours"
 
@@ -11731,7 +11755,7 @@ msgstr "Used on all drives"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:148
-#: src/elements/tool-fallback.aui.tsx:146
+#: src/elements/tool-fallback.aui.tsx:175
 msgid "ui.Used tool"
 msgstr "Used tool"
 
