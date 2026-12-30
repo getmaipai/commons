@@ -111,7 +111,7 @@ describe("ActivityPopover", () => {
     await waitFor(() => expect(view.getByText("Run")).toBeTruthy());
     fireEvent.keyDown(document.activeElement ?? trigger, { key: "Escape" });
     await waitFor(() => expect(document.activeElement).toBe(trigger));
-  });
+  }, 20_000); // Passes in seconds alone; the full suite on a busy machine passed the 5 s default.
 
   test("shows at most limit rows (default 5) then a See all row that calls onSeeAll", async () => {
     const many: ActivityPopoverItem[] = Array.from({ length: 8 }, (_, i) => ({ id: `n${i}`, state: "done" as const, title: `Item ${i}`, at: `2026-11-1${i}T10:00:00Z` }));
