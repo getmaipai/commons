@@ -212,6 +212,27 @@ export const RobotState = z
             })
             .strict(),
         ),
+        /**Optional motor temperatures, present only when the bot declares motor_temperature.*/
+        motor_temperatures: z
+          .array(
+            z
+              .object({
+                name: z.string(),
+                celsius: z.number(),
+                hot_threshold_c: z.number(),
+                /**True when celsius meets or exceeds hot_threshold_c.*/
+                hot: z
+                  .boolean()
+                  .describe(
+                    "True when celsius meets or exceeds hot_threshold_c.",
+                  ),
+              })
+              .strict(),
+          )
+          .describe(
+            "Optional motor temperatures, present only when the bot declares motor_temperature.",
+          )
+          .optional(),
         fan: z
           .object({
             state: z.enum(["ok", "warn", "failed", "unknown"]),

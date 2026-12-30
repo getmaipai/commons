@@ -145,6 +145,18 @@ class Temperature(BaseModel):
     state: Literal['ok', 'warn', 'failed', 'unknown']
 
 
+class MotorTemperature(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    name: str
+    celsius: float
+    hot_threshold_c: float
+    hot: bool = Field(
+        ..., description='True when celsius meets or exceeds hot_threshold_c.'
+    )
+
+
 class Fan(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -171,6 +183,10 @@ class Health(BaseModel):
     state: Literal['ok', 'warn', 'failed', 'unknown']
     power: Power
     temperatures: list[Temperature]
+    motor_temperatures: list[MotorTemperature] | None = Field(
+        None,
+        description='Optional motor temperatures, present only when the bot declares motor_temperature.',
+    )
     fan: Fan | None = None
     cpu_percent: confloat(ge=0.0, le=100.0) | None = None
     memory_percent: confloat(ge=0.0, le=100.0) | None = None

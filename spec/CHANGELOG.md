@@ -1,3 +1,7 @@
+## [spec-v0.1.639] - 2026-12-29
+
+- Health record may carry `motor_temperatures` (name, celsius, hot_threshold_c, hot). Additive.
+
 ## [spec-v0.1.637] - 2026-12-29
 
 - A list item may carry `aisle` and `aisle_by`, the store section of a shopping item and who set it. Additive.
