@@ -12,6 +12,7 @@ import { MarkdownText } from "./markdown-text";
 import "./thread-composer.css";
 import "./thread-composer-disc.css";
 import "./thread-composer-under.css";
+import { ContextBar } from "@/elements/context-bar";
 import type { MarkdownTextProps } from "./markdown-text";
 import {
   Reasoning,
@@ -356,6 +357,8 @@ export type ThreadComponents = {
   /** The box holds only Add, the field, the mic, voice and Send; every other control sits in a bare row under it: `ComposerFooterStart` on
    * the left, then `ComposerFooterLead`, the mode pill and `ComposerFooterEnd` on the right. `ComposerNotice` moves above the box. */
   composerUnderRow?: boolean | undefined;
+  /** With `composerUnderRow`: the context window's fill, drawn as a `ContextBar` at the right end of the row. Data only; omit when nothing measured it. */
+  composerContext?: { used: number; window?: number | null | undefined } | undefined;
   /** Compact talk pill using the same assistant-ui composer primitives and state. */
   composerVariant?: ComposerVariant | undefined;
   ComposerInputOverride?: ComponentType | undefined;
@@ -1317,7 +1320,7 @@ export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Inpu
 };
 
 const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCommand[] }> = ({ autoFocus, slashCommands }) => {
-  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerControls, composerUnderRow, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes, dictationNote } = useContext(ThreadComponentsContext);
+  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerControls, composerUnderRow, composerContext, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes, dictationNote } = useContext(ThreadComponentsContext);
   const dictating = useAuiState((st) => st.composer.dictation != null);
   const aui = useAui();
   const text = useAuiState((st) => st.composer.text);
@@ -1414,6 +1417,7 @@ const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCom
             {ComposerFooterLead ? <ComposerFooterLead /> : null}
             {composerModes ? <ComposerFooterControls composerModes={composerModes} split /> : null}
             {ComposerFooterEnd ? <ComposerFooterEnd /> : null}
+            {composerUnderRow && composerContext ? <ContextBar used={composerContext.used} window={composerContext.window} /> : null}
           </div>
         </div>
       ) : composerModes?.placement === "footer" && composerModes.footerAlign === "center" ? (
