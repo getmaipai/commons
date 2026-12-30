@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import queue
 import threading
 import time
 from collections import deque
@@ -22,6 +23,7 @@ Handler = Callable[[dict], dict | None]
 SILENCE_LIMIT_S = 45.0
 STABLE_CONNECTION_S = 60.0
 SEEN_ID_LIMIT = 4096
+STOP_DRAIN_S = 5.0  # how long run() waits at stop for commands already received
 
 
 def _refused_sign_in(exc: Exception) -> bool:
@@ -181,7 +183,8 @@ class CommandChannel:
         hub_time, heard_at = self._hub_clock
         return expires <= hub_time + (self._clock() - heard_at)
 
-    def _handle_text(self, raw: str, ws: ClientConnection) -> None:
+    def _handle_text(self, raw: str, ws: ClientConnection, commands: queue.Queue | None = None) -> None:
+        """One frame from the hub. A command goes to ``commands`` when given, so this thread stays free for heartbeats."""
         try:
             message = json.loads(raw)
         except (json.JSONDecodeError, TypeError):
@@ -204,6 +207,23 @@ class CommandChannel:
                 except Exception:
                     logger.warning("command channel reply handler failed", exc_info=True)
             return
+        if commands is None:
+            self._run_command(message, ws)
+        else:
+            commands.put((message, ws))
+
+    def _command_worker(self, commands: queue.Queue) -> None:
+        """Run commands one at a time in the order received, which also keeps the once-per-id rule."""
+        while (item := commands.get()) is not None:
+            message, ws = item
+            try:
+                self._run_command(message, ws)
+            except (ConnectionClosed, OSError):
+                logger.info("hub command ack not sent; the link dropped")
+            except Exception:
+                logger.warning("hub command failed", exc_info=True)
+
+    def _run_command(self, message: dict, ws: ClientConnection) -> None:
         event_id = message.get("id")
         kind = message.get("kind")
         payload = message.get("payload", {})
@@ -214,8 +234,7 @@ class CommandChannel:
         if event_id not in self._processed_ids:
             if self._expired(message):
                 logger.info("hub command %s expired before it could run", kind)
-                ws.send(json.dumps({"type": "ack", "id": event_id, "result": "expired"}))
-                self.last_event_id = event_id
+                self._send_ack(ws, {"type": "ack", "id": event_id, "result": "expired"})
                 return
             handler = self.handlers.get(kind)
             if handler is None and self._default_handler is not None:
@@ -242,10 +261,15 @@ class CommandChannel:
             ack.update(self._ack_fields(response_state if isinstance(response_state, dict) else None))
         elif response_state:
             ack["state"] = response_state
-        ws.send(json.dumps(ack))
-        self.last_event_id = event_id
+        self._send_ack(ws, ack)
 
-    def _receive(self, ws: ClientConnection, stop_event: threading.Event) -> None:
+    def _send_ack(self, ws: ClientConnection, ack: dict) -> None:
+        with self._ws_lock:
+            ws = self._ws or ws  # the link may have reconnected while the handler ran
+        ws.send(json.dumps(ack))
+        self.last_event_id = ack["id"]
+
+    def _receive(self, ws: ClientConnection, stop_event: threading.Event, commands: queue.Queue) -> None:
         heard = self._clock()
         beat_at = heard
         while not stop_event.is_set():
@@ -261,9 +285,19 @@ class CommandChannel:
             heard = self._clock()
             if not isinstance(message, str):
                 continue
-            self._handle_text(message, ws)
+            self._handle_text(message, ws, commands)
 
     def run(self, stop_event: threading.Event) -> None:
+        commands: queue.Queue = queue.Queue()
+        worker = threading.Thread(target=self._command_worker, args=(commands,), daemon=True, name="hub-commands")
+        worker.start()
+        try:
+            self._run_link(stop_event, commands)
+        finally:
+            commands.put(None)
+            worker.join(STOP_DRAIN_S)
+
+    def _run_link(self, stop_event: threading.Event, commands: queue.Queue) -> None:
         delay = self._reconnect_delay_s
         while not stop_event.is_set():
             try:
@@ -281,7 +315,7 @@ class CommandChannel:
                     opened_at = self._clock()
                     self._set_ws(ws)
                     try:
-                        self._receive(ws, stop_event)
+                        self._receive(ws, stop_event, commands)
                     finally:
                         if self._clock() - opened_at >= STABLE_CONNECTION_S:
                             delay = self._reconnect_delay_s

@@ -1,3 +1,8 @@
+## [0.123.0] - 2026-12-30
+- Command channel: the reconnect delay resets only after a connection that lasted a minute, non-command frames reach an optional `reply_handler`, and remembered command ids are capped.
+- Command channel: a command past its `expires_at` is not run; it is acknowledged with `result: "expired"`.
+- Command channel: handlers run one at a time on their own thread, so a slow one no longer stops heartbeats. A handler may now run off the channel thread.
+
 ## [0.122.0] - 2026-12-30
 - Motion governor: `take_stalled()` reports only pulled-back joints that were not following (standing or moving away for 0.2 s), so a log can say "held" without counting a motor that merely trails a move. Motion itself is unchanged.
 

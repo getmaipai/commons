@@ -4,7 +4,7 @@ import json
 import threading
 
 from maipai_bot_host.link.channel import CommandChannel
-from tests.test_link_channel_options import _Ws, _cmd, _run
+from tests.test_link_channel_options import _cmd, _run, _Ws
 
 
 def test_plan_f19_backoff_resets_only_after_a_stable_connection():
