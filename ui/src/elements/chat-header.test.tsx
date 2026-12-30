@@ -215,4 +215,11 @@ describe("ChatHeader stacked identity", () => {
     expect(getByText("Trip plans")).toBeTruthy();
     expect(pill.textContent).not.toContain("Trip plans");
   });
+
+  test("keeps both sides equal and reserves the shell's room inside the end side", () => {
+    const { container } = render(<ChatHeader identityLayout="stacked" reserveEnd name="Marlow" media={<span />} actions={<span>more</span>} />);
+    const header = container.querySelector("header")!;
+    expect(header.className).not.toContain("pe-28");
+    expect(header.lastElementChild!.className).toContain("pe-24");
+  });
 });
