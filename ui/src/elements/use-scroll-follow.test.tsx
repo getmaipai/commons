@@ -33,6 +33,11 @@ describe("Thread follow rules", () => {
     render(<Harness />);
     expect(jumpButton().hidden).toBe(true);
   });
+  test("Jump to latest fades in and out, and not when motion is reduced", () => {
+    render(<Harness />);
+    const c = jumpButton().className;
+    for (const part of ["transition-[opacity,display]", "transition-discrete", "starting:opacity-0", "[&[hidden]]:opacity-0", "motion-reduce:transition-none"]) expect(c).toContain(part);
+  });
   test("scrolling up more than 48 px shows Jump to latest, within 12 px hides it", () => {
     render(<Harness />);
     const el = document.querySelector('[data-slot="aui_thread-viewport"]') as HTMLElement;

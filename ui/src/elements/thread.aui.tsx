@@ -1128,7 +1128,7 @@ const ThreadScrollToBottom: FC<{ visible: boolean; onJump: () => void }> = ({ vi
       data-slot="aui_jump-to-latest"
       hidden={!visible}
       onClick={onJump}
-      className="aui-thread-scroll-to-bottom border-border bg-background text-foreground hover:bg-accent absolute z-10 inline-flex min-h-11 max-w-[calc(100%-1.5rem)] items-center gap-2 self-center rounded-full border px-4 text-sm font-medium shadow-md"
+      className="aui-thread-scroll-to-bottom border-border bg-background text-foreground hover:bg-accent absolute z-10 inline-flex min-h-11 max-w-[calc(100%-1.5rem)] items-center gap-2 self-center rounded-full border px-4 text-sm font-medium shadow-md transition-[opacity,display] transition-discrete duration-(--motion-duration-base) ease-(--motion-ease-enter,ease-out) starting:opacity-0 [&[hidden]]:opacity-0 motion-reduce:transition-none"
       style={{ top: `calc(-3.5rem - var(--thread-scroll-to-bottom-offset, 0px))` }}
     >
       <ArrowDownIcon className="size-4 shrink-0" aria-hidden />
