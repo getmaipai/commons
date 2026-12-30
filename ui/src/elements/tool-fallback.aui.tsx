@@ -158,10 +158,16 @@ function ToolFallbackTrigger({
   toolName,
   status,
   variant = "default",
+  label: given,
+  expandable = true,
   className,
   ...props
 }: React.ComponentProps<typeof CollapsibleTrigger> & {
   toolName: string;
+  /** Row variant only: the host's own words for this step, drawn in place of the tool name. */
+  label?: string | undefined;
+  /** Row variant only: false draws a plain line, for a step with nothing to open. */
+  expandable?: boolean | undefined;
   status?: ToolCallMessagePartStatus;
   /** "row" is one quiet line: a glyph for the kind of tool, its name in words, "Failed" when it failed. */
   variant?: ToolFallbackVariant;
@@ -177,22 +183,32 @@ function ToolFallbackTrigger({
   if (variant === "row") {
     const [kind, , Glyph] = rowKinds.find(([, pattern]) => pattern.test(toolName.toLowerCase())) ?? rowKinds[rowKinds.length - 1]!;
     const failed = status?.type === "incomplete" && !isCancelled;
+    const line = "aui-tool-fallback-trigger group/trigger text-muted-foreground hover:text-foreground flex max-w-full items-center gap-2 py-0.5 text-start text-[13px] leading-[1.38] animate-in fade-in-0 slide-in-from-bottom-2 duration-[var(--motion-duration-slow,300ms)] ease-[var(--motion-ease-enter,ease-out)] motion-reduce:animate-none";
+    const content = (
+      <>
+      <Glyph aria-hidden data-slot="tool-fallback-trigger-icon" className={cn("size-4 shrink-0", failed && "text-destructive")} />
+      <span data-slot="tool-fallback-trigger-label" className={cn("line-clamp-3 min-w-0 break-words", kind === "command" && "font-mono", isCancelled && "line-through", isRunning && "shimmer motion-reduce:animate-none")}>
+        {given ?? rowLabel(toolName)}
+      </span>
+      {failed ? <span data-slot="tool-fallback-failed" className="text-destructive shrink-0">{i18n._({ id: "ui.Failed", message: "Failed" })}</span> : null}
+      </>
+    );
+    if (!expandable) {
+      return (
+        <div data-slot="tool-fallback-trigger" data-variant="row" data-kind={kind} className={cn(line.replace("hover:text-foreground ", ""), className)}>
+          {content}
+        </div>
+      );
+    }
     return (
       <CollapsibleTrigger
         data-slot="tool-fallback-trigger"
         data-variant="row"
         data-kind={kind}
-        className={cn(
-          "aui-tool-fallback-trigger group/trigger text-muted-foreground hover:text-foreground flex max-w-full items-center gap-2 py-0.5 text-start text-[13px] leading-[1.38] animate-in fade-in-0 slide-in-from-bottom-2 duration-[var(--motion-duration-slow,300ms)] ease-[var(--motion-ease-enter,ease-out)] motion-reduce:animate-none",
-          className,
-        )}
+        className={cn(line, className)}
         {...props}
       >
-        <Glyph aria-hidden data-slot="tool-fallback-trigger-icon" className={cn("size-4 shrink-0", failed && "text-destructive")} />
-        <span data-slot="tool-fallback-trigger-label" className={cn("line-clamp-3 min-w-0 break-words", kind === "command" && "font-mono", isCancelled && "line-through", isRunning && "shimmer motion-reduce:animate-none")}>
-          {rowLabel(toolName)}
-        </span>
-        {failed ? <span data-slot="tool-fallback-failed" className="text-destructive shrink-0">{i18n._({ id: "ui.Failed", message: "Failed" })}</span> : null}
+        {content}
         <ChevronDownIcon
           aria-hidden
           data-slot="tool-fallback-trigger-chevron"

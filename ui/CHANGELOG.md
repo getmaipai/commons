@@ -1,3 +1,7 @@
+## [ui-v0.5.1058] - 2026-12-30
+
+- `ToolFallback.Trigger` row variant takes `label` (the host's own words) and `expandable={false}` (a plain line).
+
 ## [ui-v0.5.1054] - 2026-12-30
 
 - Thread: `composerControls: "disc"` draws round flat composer buttons; the unified panel's radius is `--composer-unified-radius`.
