@@ -68,6 +68,8 @@ function SidebarProvider({
   defaultOpen = true,
   open: openProp,
   onOpenChange: setOpenProp,
+  // Inside a sheet or panel, take the parent's height instead of being the fixed full-viewport shell.
+  contained = false,
   className,
   style,
   children,
@@ -76,6 +78,7 @@ function SidebarProvider({
   defaultOpen?: boolean
   open?: boolean
   onOpenChange?: (open: boolean) => void
+  contained?: boolean
 }) {
   const isMobile = useBreakpoint().tier === "phone"
   const visualViewportHeight = useVisualViewportHeight()
@@ -160,12 +163,14 @@ function SidebarProvider({
               // bar that may have appeared. The fallback (`h-svh` +
               // `top-0`) applies on desktop, `far`/TV, when the keyboard
               // is closed, or when the API doesn't exist.
-              ...(visualViewportHeight
-                ? {
-                    height: visualViewportHeight.height,
-                    top: visualViewportHeight.offsetTop,
-                  }
-                : {}),
+              ...(contained
+                ? {}
+                : visualViewportHeight
+                  ? {
+                      height: visualViewportHeight.height,
+                      top: visualViewportHeight.offsetTop,
+                    }
+                  : {}),
               ...style,
             } as React.CSSProperties
           }
@@ -177,7 +182,10 @@ function SidebarProvider({
             // built assuming this is a hard height. Keep the shell
             // anchored like a phone nav bar when keyboard focus pans the
             // document; pages own their own internal scrolling.
-            "group/sidebar-wrapper fixed inset-x-0 top-0 flex h-svh w-full overflow-visible has-data-[variant=inset]:bg-sidebar",
+            "group/sidebar-wrapper flex w-full overflow-visible has-data-[variant=inset]:bg-sidebar",
+            contained
+              ? "relative h-full min-h-0"
+              : "fixed inset-x-0 top-0 h-svh",
             className
           )}
           {...props}
