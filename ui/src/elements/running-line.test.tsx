@@ -5,6 +5,13 @@ import { RunningLine, formatElapsed } from "./running-line"
 afterEach(cleanup)
 
 describe("RunningLine", () => {
+  test("draws what the run is about when told, and nothing otherwise", () => {
+    const plain = render(<RunningLine word="Thinking" />)
+    expect(plain.container.querySelector('[data-slot="typing-indicator-icon"]')).toBeNull()
+    cleanup()
+    const about = render(<RunningLine word="Thinking" icon="weather" />)
+    expect(about.container.querySelector('[data-slot="typing-indicator-icon"]')?.getAttribute("data-icon")).toBe("weather")
+  })
   test("formats elapsed seconds as mm:ss and hh:mm:ss", () => {
     expect(formatElapsed(0)).toBe("0:00")
     expect(formatElapsed(65)).toBe("1:05")

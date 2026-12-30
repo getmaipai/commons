@@ -52,6 +52,20 @@ const ICONS = {
   idea: LightbulbIcon,
 } satisfies Record<TypingIndicatorIcon, typeof CreditCardIcon>;
 
+/** The small mark for what the person asked about, shared by the dots and the status line. */
+export function TopicIcon({ icon }: { icon: TypingIndicatorIcon }) {
+  const Icon = TYPING_INDICATOR_ICONS.includes(icon) ? ICONS[icon] : undefined;
+  return Icon ? (
+    <Icon
+      data-slot="typing-indicator-icon"
+      data-icon={icon}
+      aria-hidden
+      size={16}
+      className="text-muted-foreground size-4 shrink-0 animate-in fade-in motion-reduce:animate-none"
+    />
+  ) : null;
+}
+
 export function TypingIndicator({
   variant = "bubble",
   label = "Assistant is typing",
@@ -67,18 +81,7 @@ export function TypingIndicator({
   label?: string;
   icon?: TypingIndicatorIcon;
 }) {
-  const Icon = TYPING_INDICATOR_ICONS.includes(icon as TypingIndicatorIcon)
-    ? ICONS[icon as TypingIndicatorIcon]
-    : undefined;
-  const topicIcon = Icon ? (
-    <Icon
-      data-slot="typing-indicator-icon"
-      data-icon={icon}
-      aria-hidden
-      size={16}
-      className="text-muted-foreground size-4 animate-in fade-in motion-reduce:animate-none"
-    />
-  ) : null;
+  const topicIcon = icon ? <TopicIcon icon={icon} /> : null;
   const dots = DOT_DELAYS.map((delay) => (
     <span
       key={delay}

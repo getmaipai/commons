@@ -795,8 +795,8 @@ describe("Thread's userBubble option", () => {
     const { findByText } = render(<SeededHarness components={{ userBubble: "accent" }} />);
     await findByText("second answer");
     const bubble = userBubbles()[0]!;
-    expect(bubble.className).toContain("bg-primary");
-    expect(bubble.className).toContain("text-primary-foreground");
+    expect(bubble.className).toContain("bg-(--user-bubble-bg,var(--primary))");
+    expect(bubble.className).toContain("text-(--user-bubble-fg,var(--primary-foreground))");
     expect(bubble.className).not.toContain("bg-muted");
     expect(bubble.getAttribute("data-variant")).toBe("accent");
     expect(bubble.className).toContain("ms-auto");

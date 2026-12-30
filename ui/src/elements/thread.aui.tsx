@@ -1982,7 +1982,7 @@ const UserMessage: FC = () => {
           data-variant={userBubble}
           className={cn(
             "aui-user-message-content peer rounded-(--composer-radius) w-fit px-4 py-2 text-[length:var(--aui-message-font-size,inherit)] leading-[var(--aui-message-line-height,inherit)] wrap-break-word empty:hidden",
-            userBubble === "accent" ? "bg-primary text-primary-foreground ms-auto" : "bg-muted text-foreground",
+            userBubble === "accent" ? "bg-(--user-bubble-bg,var(--primary)) text-(--user-bubble-fg,var(--primary-foreground)) ms-auto" : "bg-muted text-foreground",
           )}
         >
           <MessagePrimitive.Parts
