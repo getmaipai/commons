@@ -9,6 +9,8 @@
  *   --composer-compact-row-height   empty or one-line composer     56px
  *   --composer-compact-control-size round controls (Add, mic, ...)  32px
  *   --composer-compact-send-size    Send and Stop                   36px
+ *   --composer-compact-group-height the two control groups          48px
+ *   --composer-compact-icon-size    icons in the box                18px
  *   --composer-compact-inset-start  left padding                    12px
  *   --composer-compact-inset-end    right padding                   10px
  *   --composer-compact-inset-y      top and bottom padding           3px
@@ -118,14 +120,14 @@
 
 [data-slot="aui_composer-shell"][data-density="compact"] .aui-composer-action-wrapper > :first-child {
   grid-area: lead;
-  min-height: 48px;
+  min-height: var(--composer-compact-group-height, 48px);
   align-items: center;
   gap: 2px;
 }
 
 [data-slot="aui_composer-shell"][data-density="compact"] .aui-composer-action-wrapper > :last-child {
   grid-area: trail;
-  min-height: 48px;
+  min-height: var(--composer-compact-group-height, 48px);
   align-items: center;
   gap: 2px;
   min-width: 0;
@@ -162,8 +164,8 @@
 }
 
 [data-slot="aui_composer-shell"][data-density="compact"] .aui-composer-action-wrapper svg {
-  width: 18px;
-  height: 18px;
+  width: var(--composer-compact-icon-size, 18px);
+  height: var(--composer-compact-icon-size, 18px);
 }
 
 /* The model label reads quiet: small type, no border, a small chevron, and

@@ -1465,7 +1465,7 @@ const ComposerFooterControls: FC<{ composerModes: ThreadComposerModes; dots?: bo
     return (
       <>
         {single ? <span data-slot="composer-quality-text" className="px-1.5">{single.label}</span> : quality ? <ComposerChips quiet chips={mode?.chips ?? []} quality={qualityChipFor(quality)} /> : <ComposerChips quiet chips={mode?.chips ?? []} />}
-        {pill ? <ComposerModePill quiet modes={composerModes.modes} mode={composerModes.mode} onModeChange={composerModes.onModeChange} /> : mode ? <span data-slot="composer-mode-text" className="px-1.5">{mode.label}</span> : null}
+        {pill ? <ComposerModePill quiet modes={composerModes.modes} mode={composerModes.mode} onModeChange={composerModes.onModeChange} /> : mode?.label ? <span data-slot="composer-mode-text" className="px-1.5">{mode.label}</span> : null}
       </>
     );
   }
