@@ -133,6 +133,10 @@ class Goal(BaseModel):
     text: constr(min_length=1, max_length=120)
     source: Literal['title', 'first_message', 'generated']
     at: AwareDatetime
+    about: constr(max_length=200) | None = Field(
+        None,
+        description='One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.',
+    )
 
 
 class Item4(BaseModel):
@@ -146,6 +150,11 @@ class Item4(BaseModel):
     started_at: AwareDatetime | None
     ended_at: AwareDatetime | None
     assignee_session_id: constr(pattern=r'^csess-[a-z0-9]{6,}$') | None
+    about: constr(max_length=200) | None = Field(
+        None,
+        description='One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.',
+    )
+    group: constr(max_length=80) | None = None
 
 
 class Plan(BaseModel):
@@ -161,7 +170,7 @@ class Plan(BaseModel):
     hlc: constr(pattern=r'^[0-9]+:[0-9]+:[a-z0-9]{6,}$')
     source: Literal['todo_tool', 'acp_plan']
     tool_calls_since_update: conint(ge=0)
-    items: list[Item4] = Field(..., max_length=50)
+    items: list[Item4] = Field(..., max_length=500)
 
 
 class Tests(BaseModel):

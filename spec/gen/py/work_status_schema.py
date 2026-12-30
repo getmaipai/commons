@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, conint, constr
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, conint, constr
 
 
 class Ref(BaseModel):
@@ -22,6 +22,10 @@ class Goal(BaseModel):
     )
     text: constr(min_length=1, max_length=120)
     source: Literal['title', 'first_message', 'generated']
+    about: constr(max_length=200) | None = Field(
+        None,
+        description='One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.',
+    )
 
 
 class Progress(BaseModel):
@@ -68,6 +72,33 @@ class Task(BaseModel):
     state: Literal['pending', 'running', 'done', 'failed', 'skipped']
     steps: conint(ge=0)
     helper: Helper | None
+    about: constr(max_length=200) | None = Field(
+        None,
+        description='One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.',
+    )
+    group: constr(max_length=80) | None = None
+
+
+class TaskCounts(BaseModel):
+    """
+    Every task of the record, never the loaded page. left is what is not done or skipped.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    total: conint(ge=0)
+    done: conint(ge=0)
+    left: conint(ge=0)
+
+
+class Group(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    name: constr(min_length=1, max_length=80)
+    done: conint(ge=0)
+    total: conint(ge=0)
 
 
 class Helper1(BaseModel):
@@ -88,6 +119,10 @@ class Helper1(BaseModel):
     ]
     line: constr(min_length=1, max_length=300) | None
     progress: Progress | None
+    about: constr(max_length=200) | None = Field(
+        None,
+        description='One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.',
+    )
 
 
 class Result(BaseModel):
@@ -127,7 +162,19 @@ class WorkStatus(BaseModel):
     progress: Progress | None
     own_progress: OwnProgress | None
     needs_you: list[NeedsYouItem]
-    tasks: list[Task]
+    tasks: list[Task] = Field(
+        ..., description='One page of the tasks, in order. task_counts counts them all.'
+    )
+    task_counts: TaskCounts | None = Field(
+        None,
+        description='Every task of the record, never the loaded page. left is what is not done or skipped.',
+    )
+    groups: list[Group] | None = Field(
+        None, description='Every group, in order of first appearance.'
+    )
+    next_task_offset: conint(ge=0) | None = Field(
+        None, description='Where Show more starts, or null when this page is the last.'
+    )
     helpers: list[Helper1]
     results: list[Result]
     claim_gap: constr(min_length=1, max_length=300) | None

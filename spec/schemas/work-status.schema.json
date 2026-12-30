@@ -64,6 +64,14 @@
             "first_message",
             "generated"
           ]
+        },
+        "about": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "description": "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone."
         }
       }
     },
@@ -249,9 +257,85 @@
                 "type": "null"
               }
             ]
+          },
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "description": "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone."
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80
           }
         }
-      }
+      },
+      "description": "One page of the tasks, in order. task_counts counts them all."
+    },
+    "task_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "done",
+        "left"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "done": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "left": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Every task of the record, never the loaded page. left is what is not done or skipped."
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "done",
+          "total"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "done": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "description": "Every group, in order of first appearance."
+    },
+    "next_task_offset": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Where Show more starts, or null when this page is the last."
     },
     "helpers": {
       "type": "array",
@@ -336,6 +420,14 @@
                 "type": "boolean"
               }
             }
+          },
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200,
+            "description": "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone."
           }
         }
       }

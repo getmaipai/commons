@@ -18,6 +18,25 @@ export const WorkStatus = z
         .object({
           text: z.string().min(1).max(120),
           source: z.enum(["title", "first_message", "generated"]),
+          /**One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.*/
+          about: z
+            .union([
+              z
+                .string()
+                .max(200)
+                .describe(
+                  "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+                ),
+              z
+                .null()
+                .describe(
+                  "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+                ),
+            ])
+            .describe(
+              "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+            )
+            .optional(),
         })
         .strict(),
       z.null(),
@@ -67,63 +86,131 @@ export const WorkStatus = z
         })
         .strict(),
     ),
-    tasks: z.array(
-      z
-        .object({
-          id: z.string().min(1).max(200),
-          text: z.string().min(1).max(200),
-          state: z.enum(["pending", "running", "done", "failed", "skipped"]),
-          steps: z.number().int().gte(0),
-          helper: z.any().superRefine((x, ctx) => {
-            const schemas = [
-              z
-                .object({
-                  kind: z.string().min(1).max(40),
-                  id: z.string().min(1).max(200),
-                })
-                .strict(),
-              z.null(),
-            ];
-            const { errors, failed } = schemas.reduce<{
-              errors: z.core.$ZodIssue[];
-              failed: number;
-            }>(
-              ({ errors, failed }, schema) =>
-                ((result) =>
-                  result.error
-                    ? {
-                        errors: [...errors, ...result.error.issues],
-                        failed: failed + 1,
-                      }
-                    : { errors, failed })(schema.safeParse(x)),
-              { errors: [], failed: 0 },
-            );
-            const passed = schemas.length - failed;
-            if (passed !== 1) {
-              ctx.addIssue(
-                errors.length
-                  ? {
-                      path: [],
-                      code: "invalid_union",
-                      errors: [errors],
-                      message:
-                        "Invalid input: Should pass single schema. Passed " +
-                        passed,
-                    }
-                  : {
-                      path: [],
-                      code: "custom",
-                      errors: [errors],
-                      message:
-                        "Invalid input: Should pass single schema. Passed " +
-                        passed,
-                    },
+    /**One page of the tasks, in order. task_counts counts them all.*/
+    tasks: z
+      .array(
+        z
+          .object({
+            id: z.string().min(1).max(200),
+            text: z.string().min(1).max(200),
+            state: z.enum(["pending", "running", "done", "failed", "skipped"]),
+            steps: z.number().int().gte(0),
+            helper: z.any().superRefine((x, ctx) => {
+              const schemas = [
+                z
+                  .object({
+                    kind: z.string().min(1).max(40),
+                    id: z.string().min(1).max(200),
+                  })
+                  .strict(),
+                z.null(),
+              ];
+              const { errors, failed } = schemas.reduce<{
+                errors: z.core.$ZodIssue[];
+                failed: number;
+              }>(
+                ({ errors, failed }, schema) =>
+                  ((result) =>
+                    result.error
+                      ? {
+                          errors: [...errors, ...result.error.issues],
+                          failed: failed + 1,
+                        }
+                      : { errors, failed })(schema.safeParse(x)),
+                { errors: [], failed: 0 },
               );
-            }
-          }),
-        })
-        .strict(),
-    ),
+              const passed = schemas.length - failed;
+              if (passed !== 1) {
+                ctx.addIssue(
+                  errors.length
+                    ? {
+                        path: [],
+                        code: "invalid_union",
+                        errors: [errors],
+                        message:
+                          "Invalid input: Should pass single schema. Passed " +
+                          passed,
+                      }
+                    : {
+                        path: [],
+                        code: "custom",
+                        errors: [errors],
+                        message:
+                          "Invalid input: Should pass single schema. Passed " +
+                          passed,
+                      },
+                );
+              }
+            }),
+            /**One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.*/
+            about: z
+              .union([
+                z
+                  .string()
+                  .max(200)
+                  .describe(
+                    "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+                  ),
+                z
+                  .null()
+                  .describe(
+                    "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+                  ),
+              ])
+              .describe(
+                "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+              )
+              .optional(),
+            group: z.union([z.string().max(80), z.null()]).optional(),
+          })
+          .strict(),
+      )
+      .describe(
+        "One page of the tasks, in order. task_counts counts them all.",
+      ),
+    /**Every task of the record, never the loaded page. left is what is not done or skipped.*/
+    task_counts: z
+      .object({
+        total: z.number().int().gte(0),
+        done: z.number().int().gte(0),
+        left: z.number().int().gte(0),
+      })
+      .strict()
+      .describe(
+        "Every task of the record, never the loaded page. left is what is not done or skipped.",
+      )
+      .optional(),
+    /**Every group, in order of first appearance.*/
+    groups: z
+      .array(
+        z
+          .object({
+            name: z.string().min(1).max(80),
+            done: z.number().int().gte(0),
+            total: z.number().int().gte(0),
+          })
+          .strict(),
+      )
+      .describe("Every group, in order of first appearance.")
+      .optional(),
+    /**Where Show more starts, or null when this page is the last.*/
+    next_task_offset: z
+      .union([
+        z
+          .number()
+          .int()
+          .gte(0)
+          .describe(
+            "Where Show more starts, or null when this page is the last.",
+          ),
+        z
+          .null()
+          .describe(
+            "Where Show more starts, or null when this page is the last.",
+          ),
+      ])
+      .describe("Where Show more starts, or null when this page is the last.")
+      .optional(),
     helpers: z.array(
       z
         .object({
@@ -155,6 +242,25 @@ export const WorkStatus = z
               .strict(),
             z.null(),
           ]),
+          /**One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.*/
+          about: z
+            .union([
+              z
+                .string()
+                .max(200)
+                .describe(
+                  "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+                ),
+              z
+                .null()
+                .describe(
+                  "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+                ),
+            ])
+            .describe(
+              "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+            )
+            .optional(),
         })
         .strict(),
     ),

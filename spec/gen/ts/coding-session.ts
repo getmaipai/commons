@@ -179,6 +179,25 @@ export const CodingSession = z
             text: z.string().min(1).max(120),
             source: z.enum(["title", "first_message", "generated"]),
             at: z.string().datetime({ offset: true }),
+            /**One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.*/
+            about: z
+              .union([
+                z
+                  .string()
+                  .max(200)
+                  .describe(
+                    "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+                  ),
+                z
+                  .null()
+                  .describe(
+                    "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+                  ),
+              ])
+              .describe(
+                "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+              )
+              .optional(),
           })
           .strict()
           .describe("PREP-29. What this session is for, in one line."),
@@ -222,10 +241,30 @@ export const CodingSession = z
                       z.string().regex(new RegExp("^csess-[a-z0-9]{6,}$")),
                       z.null(),
                     ]),
+                    /**One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.*/
+                    about: z
+                      .union([
+                        z
+                          .string()
+                          .max(200)
+                          .describe(
+                            "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+                          ),
+                        z
+                          .null()
+                          .describe(
+                            "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+                          ),
+                      ])
+                      .describe(
+                        "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone.",
+                      )
+                      .optional(),
+                    group: z.union([z.string().max(80), z.null()]).optional(),
                   })
                   .strict(),
               )
-              .max(50),
+              .max(500),
           })
           .strict()
           .describe(

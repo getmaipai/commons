@@ -356,6 +356,14 @@
         "at": {
           "type": "string",
           "format": "date-time"
+        },
+        "about": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "description": "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone."
         }
       },
       "description": "PREP-29. What this session is for, in one line."
@@ -400,7 +408,7 @@
         },
         "items": {
           "type": "array",
-          "maxItems": 50,
+          "maxItems": 500,
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -460,6 +468,21 @@
                   "null"
                 ],
                 "pattern": "^csess-[a-z0-9]{6,}$"
+              },
+              "about": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 200,
+                "description": "One plain sentence saying what it is and why. Written when the item is made, redacted like its label. Absent: show the label alone."
+              },
+              "group": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 80
               }
             }
           }

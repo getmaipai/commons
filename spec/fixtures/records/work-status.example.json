@@ -5,7 +5,8 @@
   },
   "goal": {
     "text": "Plan the garden",
-    "source": "title"
+    "source": "title",
+    "about": "The plan for this year's beds."
   },
   "state": "needs_you",
   "line": "Add milk to the list?",
@@ -22,7 +23,17 @@
       "action": "show"
     }
   ],
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Pick the beds",
+      "state": "pending",
+      "steps": 0,
+      "helper": null,
+      "about": "Choose where the vegetables go.",
+      "group": "Planning"
+    }
+  ],
   "helpers": [],
   "results": [
     {
@@ -37,5 +48,18 @@
   ],
   "claim_gap": null,
   "provenance": "Read from the chat",
-  "hlc": "1795255560000:0:sage01"
+  "hlc": "1795255560000:0:sage01",
+  "task_counts": {
+    "total": 1,
+    "done": 0,
+    "left": 1
+  },
+  "groups": [
+    {
+      "name": "Planning",
+      "done": 0,
+      "total": 1
+    }
+  ],
+  "next_task_offset": null
 }
