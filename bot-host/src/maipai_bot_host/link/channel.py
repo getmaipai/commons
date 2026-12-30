@@ -30,6 +30,16 @@ def _refused_sign_in(exc: Exception) -> bool:
     return status in (401, 403) or "HTTP 401" in str(exc) or "HTTP 403" in str(exc)
 
 
+def _epoch(value: object) -> float | None:
+    """An ISO 8601 wire time as epoch seconds; None when absent or unreadable."""
+    if not isinstance(value, str):
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
 class CommandChannel:
     """Reconnect, replay and dispatch durable hub commands once per id."""
 
@@ -89,6 +99,7 @@ class CommandChannel:
         self._processed_ids: set[str] = set()
         self._processed_order: deque[str] = deque()
         self.last_event_id: str | None = None
+        self._hub_clock: tuple[float, float] | None = None  # (hub epoch seconds, our monotonic time when heard)
         self._ws_lock = threading.Lock()
         self._ws: ClientConnection | None = None
         self._drop_listeners: list[Callable[[], None]] = []
@@ -154,6 +165,22 @@ class CommandChannel:
         device_time = datetime.fromtimestamp(self._wall_clock(), UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
         ws.send(json.dumps({"type": "heartbeat", "device_time": device_time}))
 
+    def _observe_hub_clock(self, message: dict) -> None:
+        """Heartbeats are live, so their ``hub_time`` is safe to keep; a replayed ``time`` command can be hours old."""
+        heard = _epoch(message.get("hub_time"))
+        if heard is not None:
+            self._hub_clock = (heard, self._clock())
+
+    def _expired(self, message: dict) -> bool:
+        """Judged on the hub's clock once heard, because a robot's own clock can be wrong after boot."""
+        expires = _epoch(message.get("expires_at"))
+        if expires is None:
+            return False
+        if self._hub_clock is None:
+            return expires <= self._wall_clock()
+        hub_time, heard_at = self._hub_clock
+        return expires <= hub_time + (self._clock() - heard_at)
+
     def _handle_text(self, raw: str, ws: ClientConnection) -> None:
         try:
             message = json.loads(raw)
@@ -164,6 +191,8 @@ class CommandChannel:
             logger.warning("ignored non-object hub channel message")
             return
         message_type = message.get("type")
+        if message_type in ("heartbeat", "heartbeat_ack"):
+            self._observe_hub_clock(message)
         if message_type == "heartbeat":
             device_time = datetime.fromtimestamp(self._wall_clock(), UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
             ws.send(json.dumps({"type": "heartbeat", "device_time": device_time}))
@@ -183,6 +212,11 @@ class CommandChannel:
             return
         response_state = None
         if event_id not in self._processed_ids:
+            if self._expired(message):
+                logger.info("hub command %s expired before it could run", kind)
+                ws.send(json.dumps({"type": "ack", "id": event_id, "result": "expired"}))
+                self.last_event_id = event_id
+                return
             handler = self.handlers.get(kind)
             if handler is None and self._default_handler is not None:
                 default = self._default_handler
