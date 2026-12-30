@@ -69,6 +69,8 @@ export interface ComposerAgentPickerProps {
   anchor?: "trigger" | "composer";
   /** Width of the menu when there is no detail panel. "default" keeps w-72; "wide" is as wide as its rows need (icon, name, one-line description, meta), up to the composer width. A phone sheet is unchanged. */
   menuWidth?: "default" | "wide";
+  /** "below" opens under the control when at least 160px fit there, so it leaves what is above (a greeting) uncovered; else as "auto". A phone sheet is unchanged. */
+  side?: "auto" | "below";
 }
 
 /** Room kept clear above the control for the page header, and below it for the screen edge. */
@@ -142,7 +144,7 @@ function splitLabel(label: string) {
   </>;
 }
 
-export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSelect, onAction, locked = false, lockedHint, open: openProp, onOpenChange, align = "end", truncate = false, hideTitle = false, anchor = "trigger", menuWidth = "default" }: ComposerAgentPickerProps) {
+export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSelect, onAction, locked = false, lockedHint, open: openProp, onOpenChange, align = "end", truncate = false, hideTitle = false, anchor = "trigger", menuWidth = "default", side = "auto" }: ComposerAgentPickerProps) {
   const root = useRef<HTMLDivElement>(null);
   const [inner, setInner] = useState(false);
   const [pointed, setPointed] = useState<string | undefined>();
@@ -159,13 +161,13 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
       const above = rect.top - HEADER_ROOM;
       const below = window.innerHeight - rect.bottom - EDGE_ROOM;
       const wanted = 18 * 16;
-      const down = above < wanted && below > above;
+      const down = (above < wanted && below > above) || (side === "below" && below >= 160);
       setFit({ below: down, maxHeight: Math.max(160, Math.floor(down ? below : above)) });
     };
     place();
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
-  }, [open]);
+  }, [open, side]);
   useEffect(() => {
     if (!open) return;
     const away = (event: Event) => { if (root.current && event.target instanceof Node && !root.current.contains(event.target)) { setInner(false); onOpenChange?.(false); } };

@@ -234,4 +234,28 @@ describe("ComposerAgentPicker effort strip fits its pane", () => {
     for (const b of buttons) { expect(b.className).toContain("min-w-0"); expect(b.className).toContain("flex-auto"); expect(b.className).toContain("truncate"); }
     expect(view.container.querySelector("[data-slot=composer-menu]")!.className).toContain("overflow-x-hidden");
   });
+
+  test("side=below opens downward under the control even with room above, and falls back to upward when there is no room below", () => {
+    const rectAt = (top: number) => () => ({ top, bottom: top + 28, left: 0, right: 100, width: 100, height: 28, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
+    const proto = HTMLElement.prototype;
+    const original = proto.getBoundingClientRect;
+    try {
+      proto.getBoundingClientRect = rectAt(window.innerHeight - 300);
+      const middle = mount({ side: "below" });
+      fireEvent.click(trigger(middle));
+      const down = middle.container.querySelector('[data-slot="composer-menu"]') as HTMLElement;
+      expect(down.className).toContain("top-full");
+      expect(down.className).not.toContain("bottom-full");
+      expect(parseInt(down.style.maxHeight, 10)).toBe(300 - 28 - 12);
+      cleanup();
+      proto.getBoundingClientRect = rectAt(window.innerHeight - 60);
+      const bottom = mount({ side: "below" });
+      fireEvent.click(trigger(bottom));
+      const up = bottom.container.querySelector('[data-slot="composer-menu"]') as HTMLElement;
+      expect(up.className).toContain("bottom-full");
+      expect(up.className).not.toContain("top-full");
+    } finally {
+      proto.getBoundingClientRect = original;
+    }
+  });
 });
