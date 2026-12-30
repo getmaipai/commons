@@ -17,6 +17,9 @@ from dataclasses import dataclass
 
 TINY = 1e-9
 FOLLOW_WINDOW_S = 0.06  # the measured speed is averaged over this long, to tell a motor that follows its command from one a hand holds
+STANDING_S = 0.2  # standing this long at the allowed lead, a joint is stalled, not starting: the allowance for motor lag goes
+HOLD_AFTER_S = 1.0  # a joint must stand at its allowed lead this long before it earns more, so a short grab earns nothing
+AT_LEAD = 0.05  # as a part of max_lead: this close to the allowed lead counts as standing at it
 
 # The one vocabulary of standing conditions for every bot, with the speed scale each gets unless the bot passes its own.
 # 0 holds every actuator where it is. A bot that limits motion in firmware reports its limiter states under these names.
@@ -45,6 +48,12 @@ class Actuator:
     group: str | None = None
     max_lead: float | None = None  # how far the commanded position may run ahead of the measured one; None: not watched
     lead_lag: float = 0.0  # seconds a healthy motor trails its command: max_lead grows by speed times this while it moves
+    # A position-only motor makes torque from the lead alone, so a joint that carries a load needs more of it than is safe to give
+    # every joint. hold_max is how much further than max_lead this joint may stand, grown only while it stands there (hold_rate units
+    # a second, after HOLD_AFTER_S) and nothing holds it; a release can then move it at most max_lead plus what it learned (hold_max
+    # at most). 0 learns nothing and changes nothing. Each joint is judged alone: a blocked one does not stop the rest of its group.
+    hold_max: float = 0.0
+    hold_rate: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -78,7 +87,7 @@ def _non_negative(what: str, value: float) -> float:
 
 
 class _State:
-    __slots__ = ("position", "velocity", "stamp", "peak", "dt", "asked", "seen", "seen_at", "measured_velocity")
+    __slots__ = ("position", "velocity", "stamp", "peak", "dt", "asked", "seen", "seen_at", "measured_velocity", "hold", "stalled")
 
     def __init__(self, position: float):
         self.position = position
@@ -89,6 +98,8 @@ class _State:
         self.seen: float | None = None  # a measured position and when, for the speed the motor really moves at
         self.seen_at = 0.0
         self.measured_velocity = 0.0
+        self.hold = 0.0  # the learned holding error, signed by the direction it was needed in
+        self.stalled = 0.0  # seconds spent standing at the allowed lead
         self.asked = position  # the target of the last step, to see how fast the caller's own target moves
 
 
@@ -106,6 +117,8 @@ class MotionGovernor:
                 a.group,
                 None if a.max_lead is None else _positive(f"Actuator '{a.name}' max_lead", a.max_lead),
                 _non_negative(f"Actuator '{a.name}' lead_lag", a.lead_lag),
+                _non_negative(f"Actuator '{a.name}' hold_max", a.hold_max),
+                _non_negative(f"Actuator '{a.name}' hold_rate", a.hold_rate),
             )
         self._coupled = tuple(coupled)
         for c in self._coupled:
@@ -156,6 +169,9 @@ class MotionGovernor:
         if not math.isfinite(scale) or not 0.0 <= scale <= 1.0:
             raise ValueError(f"Motion condition '{name}' needs a scale from 0 to 1, got {scale!r}; 0 holds still, 1 changes nothing.")
         self._conditions[name] = float(scale)
+        if name == "held" or scale <= 0.0:  # held on purpose: nothing learned is carried into the release, commanded this tick or not
+            for state in self._state.values():
+                state.hold, state.stalled = 0.0, 0.0
 
     def clear_condition(self, name: str) -> None:
         _condition(name)
@@ -214,6 +230,44 @@ class MotionGovernor:
         out, self._rebased = self._rebased, {}
         return out
 
+    def _learn_hold(self, name: str, limits: Actuator, state: _State, seen: float, now: float) -> None:
+        """Grow the holding error of a joint that stands at its allowed lead, and let it fall when the joint no longer needs it."""
+        if self._scale() <= 0.0 or "held" in self._conditions:
+            state.hold, state.stalled = 0.0, 0.0
+            return
+        dt = 0.0 if state.stamp is None else min(now - state.stamp, self._max_tick)
+        gap = state.position - seen
+        direction = math.copysign(1.0, gap)
+        extra = abs(state.hold) if state.hold * gap > 0.0 else 0.0
+        stands = abs(gap) >= limits.max_lead * (1.0 - AT_LEAD) + extra
+        if stands and abs(state.measured_velocity) < limits.hold_rate:
+            state.stalled += dt
+            if state.stalled >= HOLD_AFTER_S:
+                state.hold = direction * min(limits.hold_max, extra + limits.hold_rate * dt)
+            return
+        state.stalled = 0.0
+        floor = abs(gap) if state.hold * gap > 0.0 else 0.0
+        if abs(state.hold) > floor:
+            state.hold = math.copysign(max(floor, abs(state.hold) - limits.hold_rate * dt), state.hold)
+
+    def _stop_at_lead(self, allowed: dict, before: dict, measured: dict) -> None:
+        """Do not let this step carry a stalled joint past its allowed lead only for the next tick to pull it back (a sawing command).
+        It only ever shortens the joint's own step; no other joint is touched."""
+        for name, (lead, hold) in allowed.items():
+            state = self._state[name]
+            if abs(state.measured_velocity) >= self._limits(name).hold_rate:
+                continue
+            seen = float(measured[name])
+            gap = state.position - seen
+            direction = math.copysign(1.0, gap)
+            lead += abs(hold) if hold * gap > 0.0 else 0.0
+            if abs(gap) <= lead + TINY or (state.position - before[name]) * direction <= 0.0:
+                continue
+            self._rebased[name] = max(self._rebased.get(name, 0.0), abs(gap))
+            stop = seen + direction * lead
+            state.position = stop if (stop - before[name]) * direction > 0.0 else before[name]
+            state.velocity = 0.0
+
     def step(self, targets: dict[str, float], measured: dict[str, float]) -> dict[str, float]:
         """Move every commanded actuator toward its target and return the new positions."""
         seeds = {}
@@ -229,6 +283,7 @@ class MotionGovernor:
             self._state[name] = _State(start)
 
         now = self._clock()
+        allowed: dict[str, tuple[float, float]] = {}  # for joints with hold_max: the lead without the learned part, and that part
         for name in targets:
             limits = self._limits(name)
             lead = limits.max_lead
@@ -247,6 +302,13 @@ class MotionGovernor:
                 floor = limits.max_accel * limits.lead_lag * 0.5
                 along = max(0.0, state.measured_velocity * math.copysign(1.0, state.velocity))
                 lead += min(abs(state.velocity), max(along, floor)) * limits.lead_lag
+            if lead is not None and limits.hold_max > 0.0 and seen is not None and math.isfinite(seen):
+                self._learn_hold(name, limits, state, float(seen), now)
+                if state.stalled >= STANDING_S or (state.hold != 0.0 and abs(state.measured_velocity) < limits.hold_rate):
+                    lead = limits.max_lead
+                allowed[name] = (lead, state.hold)
+                if state.hold * (state.position - seen) > 0.0:
+                    lead += abs(state.hold)
             if lead is not None and seen is not None and math.isfinite(seen) and abs(seen - state.position) > lead:
                 # The command is too far ahead of the motor, a hand holds it or the motor cannot keep up: it comes back to `lead` ahead of
                 # the motor, so it cannot run on and whip when let go. Its speed is cut to the speed the motor really makes toward it: a
@@ -334,6 +396,8 @@ class MotionGovernor:
                     state = self._state[n]
                     state.position = old[n]
                     state.velocity = 0.0
+
+        self._stop_at_lead(allowed, before, measured)
 
         for name in targets:
             state = self._state[name]
