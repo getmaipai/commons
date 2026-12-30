@@ -1,3 +1,6 @@
+## [0.121.0] - 2026-12-30
+- Offline lines: `OutageSpeech` (silent when the brain is lost, a line only when someone talks, "back" only for someone who was told) and `SEARCH_WAVE`, a small antenna wave while reconnecting.
+
 ## [0.120.0] - 2026-12-30
 - Motion governor: an actuator may set `hold_max` and `hold_rate`. A joint standing at its allowed lead earns more, up to that cap, so a position-only motor carrying a load gets the torque it needs; a release moves it at most `max_lead` plus what it learned. Nothing is learned while held. Actuators without the two fields behave as before.
 

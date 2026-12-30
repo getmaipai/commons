@@ -15,6 +15,28 @@ LOST, BACK, RETRY, NO_REPLY = "brain.lost", "brain.back", "brain.retry", "error.
 LOOKS = {LOST: "STARTLE", RETRY: "STARTLE", NO_REPLY: "STARTLE", BACK: "ACK"}
 
 
+# A small antenna wave while a robot keeps trying to reach its brain: (right, left) radians from where each antenna already was,
+# and the seconds to get there. It ends where it began, so no new angle is held.
+SEARCH_WAVE = ((0.35, 0.0, 0.8), (0.0, -0.35, 0.8), (0.0, 0.0, 0.8))
+
+
+class OutageSpeech:
+    """When to talk about a lost brain (owner rule, 2026-12-30): never on its own. A person who talks to the robot is told, and
+    only someone who was told hears that it is back."""
+
+    told = False
+
+    def asked(self):
+        """Somebody talked to the robot while the brain is away: the line to say."""
+        line, self.told = RETRY if self.told else LOST, True
+        return line
+
+    def returned(self):
+        """The brain answers again: the line to say, or None."""
+        told, self.told = self.told, False
+        return BACK if told else None
+
+
 def load_pack(directory):
     """The clip ids in the manifest, mapped to their wav paths."""
     with open(os.path.join(directory, "manifest.json")) as f:

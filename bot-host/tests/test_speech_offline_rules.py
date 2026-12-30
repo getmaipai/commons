@@ -77,3 +77,17 @@ def test_every_event_names_a_clip_the_pack_has(tmp_path):
     pack = clip_rules.load_pack(str(tmp_path))
     for clip_id in ids_:
         assert pack[clip_id].endswith(clip_id + ".wav")
+
+
+def test_an_outage_is_silent_until_someone_asks_and_back_is_only_for_those_told():
+    outage = clip_rules.OutageSpeech()
+    assert outage.returned() is None  # nobody was told, so nothing is announced
+    assert outage.asked() == clip_rules.LOST
+    assert outage.asked() == clip_rules.RETRY
+    assert outage.returned() == clip_rules.BACK
+    assert outage.returned() is None
+
+
+def test_the_searching_wave_ends_where_it_started():
+    assert clip_rules.SEARCH_WAVE[-1][:2] == (0.0, 0.0)
+    assert all(abs(r) <= 0.4 and abs(left) <= 0.4 and seconds >= 0.5 for r, left, seconds in clip_rules.SEARCH_WAVE)
