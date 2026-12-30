@@ -1,3 +1,6 @@
+## [0.122.0] - 2026-12-30
+- Motion governor: `take_stalled()` reports only pulled-back joints that were not following (standing or moving away for 0.2 s), so a log can say "held" without counting a motor that merely trails a move. Motion itself is unchanged.
+
 ## [0.121.0] - 2026-12-30
 - Offline lines: `OutageSpeech` (silent when the brain is lost, a line only when someone talks, "back" only for someone who was told) and `SEARCH_WAVE`, a small antenna wave while reconnecting.
 

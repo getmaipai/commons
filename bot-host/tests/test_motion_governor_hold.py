@@ -149,3 +149,31 @@ def test_hold_is_dropped_when_held_even_for_a_joint_not_commanded_then():
     rig.run(10.0)
     rig.gov.set_condition("held")
     assert all(state.hold == 0.0 for state in rig.gov._state.values())
+
+
+def test_only_a_joint_that_is_not_following_is_reported_as_stalled():
+    """A late position read makes a healthy motor look far behind: the command is pulled back, but nobody is holding the joint."""
+    rig = Rig()
+    reads = [0.0] * 7  # 0.12 s old
+    for _ in range(100):
+        rig.now += TICK
+        out = rig.gov.step({"a": 60.0}, {"a": reads[-7]})["a"]
+        reads.append(reads[-1] + (out - reads[-1]) * TICK / 0.08)
+    assert rig.gov.take_rebased(), "this motor is pulled back, or the test proves nothing"
+    assert rig.gov.take_stalled() == {}
+
+
+def test_a_held_joint_is_reported_as_stalled_and_taken_once():
+    _, rig = _caught_up_after_hold(2.0)
+    assert rig.gov.take_stalled()["a"] >= SPARE
+    assert rig.gov.take_stalled() == {}
+
+
+def test_a_joint_pushed_back_is_reported_as_stalled():
+    rig = Rig()
+    rig.run(0.3)
+    rig.held = {"a"}  # the hand moves it; the motor itself does not
+    for _ in range(50):
+        rig.pos["a"] -= 1.0
+        rig.tick(40.0)
+    assert rig.gov.take_stalled()["a"] >= SPARE

@@ -20,6 +20,7 @@ FOLLOW_WINDOW_S = 0.06  # the measured speed is averaged over this long, to tell
 STANDING_S = 0.2  # standing this long at the allowed lead, a joint is stalled, not starting: the allowance for motor lag goes
 HOLD_AFTER_S = 1.0  # a joint must stand at its allowed lead this long before it earns more, so a short grab earns nothing
 AT_LEAD = 0.05  # as a part of max_lead: this close to the allowed lead counts as standing at it
+STILL = 0.05  # as a part of max_speed: a joint coming toward its command slower than this is not following it
 
 # The one vocabulary of standing conditions for every bot, with the speed scale each gets unless the bot passes its own.
 # 0 holds every actuator where it is. A bot that limits motion in firmware reports its limiter states under these names.
@@ -87,7 +88,7 @@ def _non_negative(what: str, value: float) -> float:
 
 
 class _State:
-    __slots__ = ("position", "velocity", "stamp", "peak", "dt", "asked", "seen", "seen_at", "measured_velocity", "hold", "stalled")
+    __slots__ = ("position", "velocity", "stamp", "peak", "dt", "asked", "seen", "seen_at", "measured_velocity", "hold", "stalled", "still")
 
     def __init__(self, position: float):
         self.position = position
@@ -101,6 +102,7 @@ class _State:
         self.hold = 0.0  # the learned holding error, signed by the direction it was needed in
         self.stalled = 0.0  # seconds spent standing at the allowed lead
         self.asked = position  # the target of the last step, to see how fast the caller's own target moves
+        self.still = 0.0  # seconds the joint has not been coming toward its command
 
 
 class MotionGovernor:
@@ -143,6 +145,7 @@ class MotionGovernor:
         self._settled = False
         self._limited: dict[str, tuple[float, float]] = {}
         self._rebased: dict[str, float] = {}
+        self._stalled: dict[str, float] = {}
 
     def enter(self, name: str, seconds: float | None = None) -> None:
         """Turn a declared exception on. It ends after `seconds`, never later than its max_seconds."""
@@ -230,6 +233,17 @@ class MotionGovernor:
         out, self._rebased = self._rebased, {}
         return out
 
+    def take_stalled(self) -> dict[str, float]:
+        """take_rebased(), only for joints that were not following: standing still or moving away for STANDING_S (a hand or a jam).
+        A healthy motor that merely trails a move is in take_rebased() and not here."""
+        out, self._stalled = self._stalled, {}
+        return out
+
+    def _note_rebase(self, name: str, state: _State, gap: float) -> None:
+        self._rebased[name] = max(self._rebased.get(name, 0.0), abs(gap))
+        if state.still >= STANDING_S:
+            self._stalled[name] = max(self._stalled.get(name, 0.0), abs(gap))
+
     def _learn_hold(self, name: str, limits: Actuator, state: _State, seen: float, now: float) -> None:
         """Grow the holding error of a joint that stands at its allowed lead, and let it fall when the joint no longer needs it."""
         if self._scale() <= 0.0 or "held" in self._conditions:
@@ -263,7 +277,7 @@ class MotionGovernor:
             lead += abs(hold) if hold * gap > 0.0 else 0.0
             if abs(gap) <= lead + TINY or (state.position - before[name]) * direction <= 0.0:
                 continue
-            self._rebased[name] = max(self._rebased.get(name, 0.0), abs(gap))
+            self._note_rebase(name, state, gap)
             stop = seen + direction * lead
             state.position = stop if (stop - before[name]) * direction > 0.0 else before[name]
             state.velocity = 0.0
@@ -295,6 +309,9 @@ class MotionGovernor:
                 elif now - state.seen_at >= FOLLOW_WINDOW_S:
                     state.measured_velocity = (seen - state.seen) / (now - state.seen_at)
                     state.seen, state.seen_at = float(seen), now
+                toward = state.measured_velocity * math.copysign(1.0, state.position - float(seen))
+                dt = 0.0 if state.stamp is None else min(now - state.stamp, self._max_tick)
+                state.still = state.still + dt if toward < STILL * limits.max_speed else 0.0
             if lead is not None and limits.lead_lag > 0.0:
                 # A motor that follows trails its command by about speed times lag. Only the speed it moves at, along the command, counts
                 # (never more than the command's): a hand that holds or pushes it back earns none. A floor covers the first moment
@@ -315,7 +332,7 @@ class MotionGovernor:
                 # motor that is saturated keeps running at its own best (the command waits `lead` ahead), a held one makes none, and the
                 # command stops with it. Snapping the command all the way to the motor and zeroing its speed made a move crawl.
                 gap = state.position - seen
-                self._rebased[name] = max(self._rebased.get(name, 0.0), abs(gap))
+                self._note_rebase(name, state, gap)
                 direction = math.copysign(1.0, gap)
                 toward = max(0.0, state.measured_velocity * direction)
                 state.position = float(seen) + direction * lead
