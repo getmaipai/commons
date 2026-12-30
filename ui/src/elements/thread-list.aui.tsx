@@ -220,9 +220,9 @@ export type ThreadListItemStatus = { label: string; tone?: "neutral" | "working"
 const ThreadListItemStatusContext = createContext<Readonly<Record<string, ThreadListItemStatus>> | undefined>(undefined);
 export type ThreadListSection = { label: string; icon: string; order: number };
 /** What a host knows about one row beyond its title: `icon` is a kit icon name for the kind of the last activity, `line` the second line
- * (where and what now, or the last thing said), `running` swaps the icon for the activity glyph, `badge` marks needs-you or failed on the icon,
+ * (where and what now, or the last thing said), `running` swaps the icon for the activity glyph, `badge` marks needs-you, failed or done (finished) on the icon,
  * `attention` lifts the row into the "Needs you" group and `waited` is the time it has waited. */
-export type ThreadListRowInfo = { icon: string; line?: string; running?: boolean; badge?: "needs_you" | "failed"; attention?: boolean; waited?: string; kindLabel?: string;
+export type ThreadListRowInfo = { icon: string; line?: string; running?: boolean; badge?: "needs_you" | "failed" | "done"; attention?: boolean; waited?: string; kindLabel?: string;
   /** The thread id of the row this one is a sub-session of: it draws indented right under that row and never in a group of its own (unless searching). */
   parentId?: string;
   /** A labeled section the row is listed under instead of its day group; sections draw in `order`, after Needs you and Pinned. */
@@ -544,9 +544,19 @@ const SectionIcon: FC<{ name: string }> = ({ name }) => {
 };
 
 /** Each state has its own shape, so it does not rest on color alone. */
-const RowBadge: FC<{ badge: "needs_you" | "failed" }> = ({ badge }) => {
-  const Icon = getIcon(badge === "failed" ? "x" : "circle-alert");
-  return <span aria-hidden data-slot="aui_thread-list-item-badge" data-badge={badge} className="absolute -end-1 -top-1 flex size-2.5 items-center justify-center rounded-full bg-[var(--sidebar,var(--background))]" style={{ color: badge === "failed" ? "var(--status-error)" : "var(--status-attention-ink)" }}><Icon className="size-2.5" strokeWidth={2.5} /></span>;
+const ROW_BADGES = {
+  needs_you: { icon: "circle-alert", color: "var(--status-attention-ink)" },
+  failed: { icon: "x", color: "var(--status-error)" },
+  done: { icon: "check", color: "var(--status-ok)" },
+} as const;
+
+const RowBadge: FC<{ badge: keyof typeof ROW_BADGES }> = ({ badge }) => {
+  const Icon = getIcon(ROW_BADGES[badge].icon);
+  // "Needs you" and "Failed" are already said in words by the group heading and line two; a finished row has no such words.
+  return <>
+    <span aria-hidden data-slot="aui_thread-list-item-badge" data-badge={badge} className="absolute -end-1 -top-1 flex size-2.5 items-center justify-center rounded-full bg-[var(--sidebar,var(--background))]" style={{ color: ROW_BADGES[badge].color }}><Icon className="size-2.5" strokeWidth={2.5} /></span>
+    {badge === "done" ? <span className="sr-only">{i18n._({ id: "ui.Done", message: "Done" })}</span> : null}
+  </>;
 };
 
 const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labels?: ThreadListLabels; visibleIds?: ReadonlySet<string> | null }> = ({

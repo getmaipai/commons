@@ -11,6 +11,11 @@ describe("DayDivider", () => {
     expect(divider.textContent).toBe("Today 1:53 AM");
   });
 
+  test("the plain variant is the label alone, with no hairlines", () => {
+    const { getByRole } = render(<DayDivider label="Today 1:53 AM" variant="plain" />);
+    expect(getByRole("separator").querySelectorAll("span")).toHaveLength(1);
+  });
+
   test("DaySeparator draws one divider per new day", () => {
     const { getAllByRole } = render(
       <DaySeparator

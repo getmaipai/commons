@@ -16,23 +16,27 @@ export interface DatedMessage {
  * The day line on its own: a centred label between two hairlines. Exported
  * so a host that already renders its messages (the kit Thread, through its
  * `MessageBefore` slot) can draw the same divider without a second list.
+ * `variant="plain"` is the label alone, no hairlines, for a transcript whose
+ * sections are set apart by space.
  */
 export function DayDivider({
   label,
+  variant = "rule",
   className,
   ...props
-}: Omit<ComponentProps<"div">, "children"> & { label: string }) {
+}: Omit<ComponentProps<"div">, "children"> & { label: string; variant?: "rule" | "plain" }) {
   return (
     <div
       data-slot="day-divider"
       role="separator"
       aria-label={label}
-      className={cn("flex items-center gap-2.5 py-1", className)}
+      data-variant={variant}
+      className={cn("flex items-center gap-2.5", variant === "plain" ? "justify-center py-2.5" : "py-1", className)}
       {...props}
     >
-      <span className="bg-foreground/[0.08] h-px flex-1" />
-      <span className={cn(mono, "text-muted-foreground")}>{label}</span>
-      <span className="bg-foreground/[0.08] h-px flex-1" />
+      {variant === "rule" ? <span className="bg-foreground/[0.08] h-px flex-1" /> : null}
+      <span className={cn(variant === "plain" ? "text-xs" : mono, "text-muted-foreground")}>{label}</span>
+      {variant === "rule" ? <span className="bg-foreground/[0.08] h-px flex-1" /> : null}
     </div>
   );
 }

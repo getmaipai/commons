@@ -33,6 +33,12 @@ describe("ThreadList sections", () => {
     expect(titles).toEqual(["Beta", "Alpha", "Gamma"]);
   });
 
+  test("a finished row has its own mark and says so in words", async () => {
+    const view = render(<Harness rows={{ a: { icon: "code", badge: "done" } }} />);
+    expect(await view.findByText("Done")).toBeTruthy();
+    expect(view.container.querySelector('[data-badge="done"]')).not.toBeNull();
+  });
+
   test("a needs-you or failed mark is a shape, not only a color", async () => {
     const view = render(<Harness rows={{ a: { icon: "code", badge: "needs_you" }, b: { icon: "code", badge: "failed" } }} />);
     await view.findByText("Alpha");
