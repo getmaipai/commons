@@ -13,6 +13,8 @@ export type TierId = "standard" | "boost" | "max";
 export interface TierOptionDef {
   id: TierId;
   label: string;
+  /** Kit icon name drawn beside the word in the segment control. */
+  icon?: string;
   /** One line under the control for this tier (for example "Fast", "More detail"). */
   hint?: string;
   /** K2: a short server-supplied time ("About 8 minutes for 5 seconds"), drawn with the hint as one line in every presentation. Wins over `details`. */
@@ -49,6 +51,11 @@ export interface TierSegmentProps {
   density?: "default" | "compact";
   /** One server-supplied line under the control in the mono face, muted ("Full HD · 5 s · 1920×1088 · about 8 min"): one line on a desktop, wraps on a phone. Draws nothing when empty. */
   facts?: string;
+}
+
+function TierIcon({ name }: { name: string }) {
+  const Icon = getIcon(name);
+  return <Icon aria-hidden className="me-1 inline size-3 align-[-0.125em]" strokeWidth={1.5} />;
 }
 
 /** The Standard, Boost, Max choice on a picture, video or song card, beside Make another. A tier with a `confirm` line asks once before it applies. */
@@ -154,7 +161,7 @@ export function TierSegment({ value, onValueChange, tiers = defaultTiers(), conf
               )}
               onClick={() => choose(tier)}
             >
-              {tier.label}
+              {tier.icon ? <TierIcon name={tier.icon} /> : null}{tier.label}
             </button>
           );
         })}

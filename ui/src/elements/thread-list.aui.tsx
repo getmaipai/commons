@@ -218,12 +218,15 @@ export type ThreadListDensity = "default" | "compact";
 const ThreadListDensityContext = createContext<ThreadListDensity>("default");
 export type ThreadListItemStatus = { label: string; tone?: "neutral" | "working" | "needs_you" | "done" | "failed" };
 const ThreadListItemStatusContext = createContext<Readonly<Record<string, ThreadListItemStatus>> | undefined>(undefined);
+export type ThreadListSection = { label: string; icon: string; order: number };
 /** What a host knows about one row beyond its title: `icon` is a kit icon name for the kind of the last activity, `line` the second line
  * (where and what now, or the last thing said), `running` swaps the icon for the activity glyph, `badge` marks needs-you or failed on the icon,
  * `attention` lifts the row into the "Needs you" group and `waited` is the time it has waited. */
 export type ThreadListRowInfo = { icon: string; line?: string; running?: boolean; badge?: "needs_you" | "failed"; attention?: boolean; waited?: string; kindLabel?: string;
   /** The thread id of the row this one is a sub-session of: it draws indented right under that row and never in a group of its own (unless searching). */
   parentId?: string;
+  /** A labeled section the row is listed under instead of its day group; sections draw in `order`, after Needs you and Pinned. */
+  section?: ThreadListSection;
   /** The companion who spoke: its own picture (small) before the second line; `initial` stands in only when it has no picture. */
   lineAvatar?: { src?: string | undefined; initial: string } };
 const ThreadListRowInfoContext = createContext<Readonly<Record<string, ThreadListRowInfo>> | undefined>(undefined);
@@ -420,7 +423,7 @@ export const dateGroupLabel = (
   return i18n._({ id: "ui.Earlier", message: "Earlier" });
 };
 
-export type ThreadListGroup = { label: string; indices: number[] };
+export type ThreadListGroup = { label: string; indices: number[]; icon?: string | undefined };
 
 /**
  * Filters the thread list by title and buckets the matches by last activity
@@ -432,8 +435,9 @@ export type ThreadListGroup = { label: string; indices: number[] };
  */
 export const useThreadListGroups = (
   searchQuery = "",
-  options: { pinnable?: boolean; pinnedLabel?: string; folderIds?: ReadonlySet<string> | null; attentionIds?: ReadonlySet<string> | null; attentionLabel?: string; nestedIds?: ReadonlySet<string> | null; visibleIds?: ReadonlySet<string> | null } = {},
+  options: { pinnable?: boolean; pinnedLabel?: string; folderIds?: ReadonlySet<string> | null; attentionIds?: ReadonlySet<string> | null; attentionLabel?: string; nestedIds?: ReadonlySet<string> | null; visibleIds?: ReadonlySet<string> | null; sections?: ReadonlyMap<string, ThreadListSection> | null } = {},
 ) => {
+  const sections = options.sections ?? null;
   const attentionIds = options.attentionIds ?? null;
   const attentionLabel = options.attentionLabel ?? "";
   const nestedIds = options.nestedIds ?? null;
@@ -483,7 +487,8 @@ export const useThreadListGroups = (
     const attentionIndices = attentionIds ? filteredIndices.filter((index) => !nested(index) && attentionIds.has(threadIds[index] ?? "")) : [];
     const isAttention = (index: number) => attentionIndices.includes(index);
     const looseIndices = filteredIndices.filter((index) => !nested(index) && !isAttention(index) && inFolder(index) === null);
-    if (attentionIndices.length === 0 && !looseIndices.some((index) => dates[index])) {
+    const sectionOf = (index: number) => sections?.get(threadIds[index] ?? "");
+    if (attentionIndices.length === 0 && !looseIndices.some((index) => dates[index] || sectionOf(index))) {
       return { threadIds, filteredIndices, groups: null, looseIndices, byFolder };
     }
 
@@ -509,6 +514,7 @@ export const useThreadListGroups = (
       ) {
         continue;
       }
+      if (sectionOf(index)) continue;
       const label = dateGroupLabel(dates[index], startOfToday);
       const lastGroup = result[result.length - 1];
       if (lastGroup?.label === label) {
@@ -517,8 +523,30 @@ export const useThreadListGroups = (
         result.push({ label, indices: [index] });
       }
     }
+    const bySection = new Map<string, { section: ThreadListSection; indices: number[] }>();
+    for (const index of sorted) {
+      const section = sectionOf(index);
+      if (!section || (pinnable && isThreadPinned(itemsById.get(threadIds[index] ?? "")?.custom))) continue;
+      const entry = bySection.get(section.label) ?? { section, indices: [] };
+      entry.indices.push(index);
+      bySection.set(section.label, entry);
+    }
+    for (const { section, indices } of [...bySection.values()].sort((a, b) => a.section.order - b.section.order)) {
+      result.push({ label: section.label, icon: section.icon, indices });
+    }
     return { threadIds, filteredIndices, groups: result, looseIndices, byFolder };
-  }, [threadIds, threadItems, query, pinnable, pinnedLabel, folderIds, attentionIds, attentionLabel, nestedIds, visibleIds, lang]);
+  }, [threadIds, threadItems, query, pinnable, pinnedLabel, folderIds, attentionIds, attentionLabel, nestedIds, visibleIds, sections, lang]);
+};
+
+const SectionIcon: FC<{ name: string }> = ({ name }) => {
+  const Icon = getIcon(name);
+  return <Icon aria-hidden className="me-1.5 inline size-3 align-[-0.125em]" strokeWidth={1.5} />;
+};
+
+/** Each state has its own shape, so it does not rest on color alone. */
+const RowBadge: FC<{ badge: "needs_you" | "failed" }> = ({ badge }) => {
+  const Icon = getIcon(badge === "failed" ? "x" : "circle-alert");
+  return <span aria-hidden data-slot="aui_thread-list-item-badge" data-badge={badge} className="absolute -end-1 -top-1 flex size-2.5 items-center justify-center rounded-full bg-[var(--sidebar,var(--background))]" style={{ color: badge === "failed" ? "var(--status-error)" : "var(--status-attention-ink)" }}><Icon className="size-2.5" strokeWidth={2.5} /></span>;
 };
 
 const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labels?: ThreadListLabels; visibleIds?: ReadonlySet<string> | null }> = ({
@@ -540,6 +568,11 @@ const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labe
     const ids = Object.keys(rowInfo).filter((id) => rowInfo[id]?.attention === true);
     return ids.length > 0 ? new Set(ids) : null;
   }, [rowInfo]);
+  const sections = useMemo(() => {
+    const map = new Map<string, ThreadListSection>();
+    for (const [id, info] of Object.entries(rowInfo ?? {})) if (info.section) map.set(id, info.section);
+    return map.size > 0 ? map : null;
+  }, [rowInfo]);
   const attentionLabel = labels?.needsYou ?? i18n._({ id: "ui.Needs you", message: "Needs you" });
   // Sub-sessions: a row whose parent is in the list nests under it (not while searching).
   const allThreadIds = useAuiState((st) => st.threads.threadIds);
@@ -556,7 +589,7 @@ const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labe
   const nestedIds = useMemo(() => (kidsOf.size > 0 ? new Set([...kidsOf.values()].flat()) : null), [kidsOf]);
   const { threadIds, filteredIndices, groups: allGroups, looseIndices, byFolder } = useThreadListGroups(
     searchQuery,
-    { pinnable: pin.pinnable, pinnedLabel: pin.pinned, folderIds, attentionIds, attentionLabel, nestedIds, visibleIds },
+    { pinnable: pin.pinnable, pinnedLabel: pin.pinned, folderIds, attentionIds, attentionLabel, nestedIds, visibleIds, sections },
   );
   const attentionGroup = allGroups && attentionIds && allGroups[0]?.label === attentionLabel ? allGroups[0] : null;
   const groups = attentionGroup && allGroups ? allGroups.slice(1) : allGroups;
@@ -638,7 +671,7 @@ const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labe
         data-slot="aui_thread-list-group-label"
         className={cn("text-muted-foreground px-2.5 pb-[var(--aui-thread-list-group-label-pb,0.25rem)] text-[length:var(--aui-thread-list-group-label-font-size,0.75rem)] leading-4 font-medium", density === "compact" ? "pt-[var(--aui-thread-list-group-label-pt,1rem)] first:pt-[var(--aui-thread-list-group-label-first-pt,0.5rem)]" : "pt-[var(--aui-thread-list-group-label-pt,0.75rem)]")}
       >
-        {group.label}
+        {group.icon ? <SectionIcon name={group.icon} /> : null}{group.label}
       </div>
       {leading}
       {shown.map(row)}
@@ -1268,7 +1301,7 @@ export const ThreadListItem: FC = () => {
           {info && KindIcon ? (
             <span data-slot="aui_thread-list-item-kind" {...(info.kindLabel ? { role: "img", "aria-label": info.kindLabel } : {})} className="text-muted-foreground relative me-2.5 flex size-4 shrink-0 items-center justify-center">
               {info.running ? <ActivityGlyph /> : <KindIcon aria-hidden className="size-4" strokeWidth={1.5} />}
-              {info.badge ? <span aria-hidden data-slot="aui_thread-list-item-badge" data-badge={info.badge} className="absolute -end-0.5 -top-0.5 size-2 rounded-full ring-2 ring-[var(--sidebar,var(--background))]" style={{ background: info.badge === "failed" ? "var(--status-error)" : "var(--status-attention-ink)" }} /> : null}
+              {info.badge ? <RowBadge badge={info.badge} /> : null}
             </span>
           ) : null}
           {!info && isRunning && (

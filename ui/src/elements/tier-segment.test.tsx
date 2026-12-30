@@ -132,3 +132,10 @@ describe("TierSegment presentation cards (VIDEO-UI-12)", () => {
     expect(cards.getByText("Not on this home yet. Ask an admin.")).toBeTruthy();
   });
 });
+
+test("a level with an icon draws it beside its word", () => {
+  const view = render(<TierSegment value="boost" onValueChange={() => {}} tiers={[{ id: "standard", label: "Standard" }, { id: "boost", label: "Boost", icon: "zap" }]} />);
+  expect(view.getByRole("radio", { name: "Boost" }).querySelector("svg")).toBeTruthy();
+  expect(view.getByRole("radio", { name: "Standard" }).querySelector("svg")).toBeNull();
+  view.unmount();
+});
