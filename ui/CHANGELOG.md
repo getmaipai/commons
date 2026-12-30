@@ -1,4 +1,4 @@
-## [ui-v0.5.1062] - 2026-12-30
+## [ui-v0.5.1063] - 2026-12-30
 
 - `ChatHeader` stacked: `reserveEnd` pads the end side only, so the picture stays in the true middle.
 
