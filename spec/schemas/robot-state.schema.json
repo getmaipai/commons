@@ -188,6 +188,7 @@
         "state": { "type": "string", "enum": ["ok", "warn", "failed", "unknown"] },
         "power": { "$ref": "#/$defs/power" },
         "temperatures": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "celsius", "state"], "properties": { "name": { "type": "string" }, "celsius": { "type": "number" }, "state": { "type": "string", "enum": ["ok", "warn", "failed", "unknown"] } } } },
+        "motor_temperatures": { "type": "array", "description": "Optional motor temperatures, present only when the bot declares motor_temperature.", "items": { "type": "object", "additionalProperties": false, "required": ["name", "celsius", "hot_threshold_c", "hot"], "properties": { "name": { "type": "string" }, "celsius": { "type": "number" }, "hot_threshold_c": { "type": "number" }, "hot": { "type": "boolean", "description": "True when celsius meets or exceeds hot_threshold_c." } } } },
         "fan": { "type": "object", "additionalProperties": false, "required": ["state"], "properties": { "state": { "type": "string", "enum": ["ok", "warn", "failed", "unknown"] }, "rpm": { "type": "number", "minimum": 0 }, "percent": { "type": "number", "minimum": 0, "maximum": 100 } } },
         "cpu_percent": { "type": "number", "minimum": 0, "maximum": 100 },
         "memory_percent": { "type": "number", "minimum": 0, "maximum": 100 },

@@ -94,6 +94,22 @@ def record_from(
                 else:
                     result["updated_at"] = datetime.fromtimestamp(epoch, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
             if fresh:
+                if capabilities.supports("motor_temperature"):
+                    motor_temps = []
+                    for item in raw.get("motor_temperatures", ()):
+                        if not isinstance(item, Mapping) or not isinstance(item.get("name"), str):
+                            continue
+                        celsius = item.get("celsius")
+                        if isinstance(celsius, bool) or not isinstance(celsius, int | float) or not math.isfinite(celsius):
+                            continue
+                        threshold = item.get("hot_threshold_c")
+                        if isinstance(threshold, bool) or not isinstance(threshold, int | float) or not math.isfinite(threshold):
+                            continue
+                        motor_temps.append(
+                            {"name": item["name"], "celsius": float(celsius), "hot_threshold_c": float(threshold), "hot": celsius >= threshold}
+                        )
+                    if motor_temps:
+                        result["motor_temperatures"] = motor_temps
                 temps = []
                 for item in raw.get("temperatures", ()):
                     if not isinstance(item, Mapping) or not isinstance(item.get("name"), str):
@@ -152,6 +168,7 @@ def record_from(
         result["temperatures"] = []
     states = [
         *(t["state"] for t in result["temperatures"]),
+        *("warn" if t["hot"] else "ok" for t in result.get("motor_temperatures", [])),
         *([result["fan"]["state"]] if "fan" in result else []),
         *(c["state"] for c in result["checks"]),
     ]
@@ -165,6 +182,7 @@ def record_from(
         states.append(power_state)
     measured = (power_measured and result["power"].get("state") != "unknown") or bool(
         result["temperatures"]
+        or result.get("motor_temperatures")
         or "fan" in result
         or any(k in result for k in ("cpu_percent", "memory_percent", "disk_percent"))
         or result["checks"]
@@ -237,6 +255,21 @@ def measurements_raw(
                 "" if level == "ok" else "Move it out of the sun and give it room to breathe.",
             )
         )
+    motor_temps = [
+        item
+        for item in system.get("motor_temperatures") or ()
+        if isinstance(item, Mapping)
+        and isinstance(item.get("name"), str)
+        and not isinstance(item.get("celsius"), bool)
+        and isinstance(item.get("celsius"), int | float)
+        and not isinstance(item.get("hot_threshold_c"), bool)
+        and isinstance(item.get("hot_threshold_c"), int | float)
+    ]
+    if motor_temps:
+        raw["motor_temperatures"] = [
+            {"name": item["name"], "celsius": float(item["celsius"]), "hot_threshold_c": float(item["hot_threshold_c"])}
+            for item in motor_temps
+        ]
     for name, (warn, failed), advice in (
         ("disk", disk, "Remove old logs or files from the robot."),
         ("memory", memory, "Restart the robot."),
@@ -305,6 +338,7 @@ _PANEL = """<section id="resources" hidden>
   function show(r) {
     list.replaceChildren(); add(labels[r.state] || labels.unknown, r.state, "", "");
     (r.temperatures || []).forEach(function (t) { part(t.name, t.state, t.celsius + " °C", ""); });
+    (r.motor_temperatures || []).forEach(function (t) { part(t.name + " motor temperature", t.hot ? "warn" : "ok", t.celsius + " °C" + (t.hot ? " (hot)" : ""), ""); });
     if (r.fan) {
       var fanText = (r.fan.rpm != null ? r.fan.rpm + " rpm" : "") + (r.fan.percent != null ? " " + r.fan.percent + "%" : "");
       part("Fan", r.fan.state, fanText.trim(), "");

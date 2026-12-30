@@ -30,6 +30,7 @@ KNOWN: dict[str, str] = {
     "egress_guard": "The bot proves and enforces that nothing leaves the home network except what the owner allowed.",
     "hand_gestures": "The bot answers a wave and holds still for an open palm (presence/hand_feed.py; Home reads the hand points).",
     "health_panel": "The bot reports its health on the shared health panel.",
+    "motor_temperature": "The bot measures and reports temperatures for its motors.",
     "overheard": "The bot keeps what was said just before its wake and Home gets it with the wake (presence/overheard_wire.py).",
     "speaker_evidence_feed": "The bot tells Home where a voice came from and sends a clip when asked (presence/source_feed.py).",
     "wake_first": "The bot never speaks asleep: it wakes and confirms before any alert or announce (speech/wake_first.py).",

@@ -134,9 +134,17 @@ def test_the_record_matches_the_spec_shape(bot):
     shape = schema["$defs"]["health"]
     assert schema["properties"]["health"] == {"$ref": "#/$defs/health"}
     bot(
-        health={"updated_at": NOW, "fan": {"state": "ok", "percent": 30}, "cpu_percent": 1, "memory_percent": 2, "disk_percent": 3},
+        health={
+            "updated_at": NOW,
+            "fan": {"state": "ok", "percent": 30},
+            "cpu_percent": 1,
+            "memory_percent": 2,
+            "disk_percent": 3,
+            "motor_temperatures": [{"name": "left wheel", "celsius": 44.0, "hot_threshold_c": 75.0}],
+        },
         power={"state": "battery", "volts": 6.5, "updated_at": NOW},
         curve=CURVE,
+        caps=("health_panel", "power", "motor_temperature"),
     )
     record = health_record.record(now=NOW)
     assert set(record) == set(shape["properties"])
@@ -219,3 +227,17 @@ def test_a_failing_power_reader_is_logged_not_swallowed(bot, monkeypatch, caplog
         record = health_record.record()
     assert record["power"] == {"state": "unknown"}
     assert "power" in caplog.text.lower()
+
+
+def test_h10_hot_motor_temperature_is_recorded_and_shown_only_with_capability(bot):
+    bot(
+        health={"updated_at": NOW, "motor_temperatures": [{"name": "left wheel", "celsius": 81.0, "hot_threshold_c": 75.0}]},
+        caps=("health_panel", "motor_temperature"),
+    )
+    record = health_record.record(now=NOW)
+    assert record["motor_temperatures"] == [{"name": "left wheel", "celsius": 81.0, "hot_threshold_c": 75.0, "hot": True}]
+    panel = health_record.panel()
+    assert "motor_temperatures" in panel and "motor temperature" in panel.lower()
+
+    bot(health={"updated_at": NOW, "motor_temperatures": [{"name": "left wheel", "celsius": 81.0, "hot_threshold_c": 75.0}]}, caps=("health_panel",))
+    assert "motor_temperatures" not in health_record.record(now=NOW)

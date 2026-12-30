@@ -1,3 +1,9 @@
+## [0.119.0] - 2026-12-29
+
+### Added
+
+- A bot that declares `motor_temperature` reports motor temperatures on the shared health record and panel, flagged hot at the bot's own threshold. Additive: other bots are unchanged.
+
 ## [0.118.0] - 2026-12-28
 
 ### Added

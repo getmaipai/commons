@@ -6,6 +6,8 @@ A reading the computer does not offer is left out, never filled in. Feed ``Syste
 from __future__ import annotations
 
 import shutil
+from collections.abc import Callable, Mapping, Sequence
+from typing import Any
 
 TEMP_FILE = "/sys/class/thermal/thermal_zone0/temp"
 MEMINFO, STAT = "/proc/meminfo", "/proc/stat"
@@ -14,12 +16,20 @@ MEMINFO, STAT = "/proc/meminfo", "/proc/stat"
 class System:
     """Processor temperature and load, memory and disk of a Linux computer. A reading it does not offer is left out."""
 
-    def __init__(self, temp: str = TEMP_FILE, meminfo: str = MEMINFO, stat: str = STAT, disk: str = "/") -> None:
+    def __init__(
+        self,
+        temp: str = TEMP_FILE,
+        meminfo: str = MEMINFO,
+        stat: str = STAT,
+        disk: str = "/",
+        motor_temperature_reader: Callable[[], Sequence[Mapping[str, Any]] | None] | None = None,
+    ) -> None:
         self.temp, self.meminfo, self.stat, self.disk = temp, meminfo, stat, disk
+        self.motor_temperature_reader = motor_temperature_reader
         self.seen: tuple[int, int] | None = None  # (busy, total) processor ticks at the last read
 
-    def read(self) -> dict[str, float]:
-        found: dict[str, float] = {}
+    def read(self) -> dict[str, Any]:
+        found: dict[str, Any] = {}
         for key, fn in (("cpu_temp", self._temp), ("cpu", self._cpu), ("memory", self._memory), ("disk", self._disk)):
             try:
                 value = fn()
@@ -27,6 +37,23 @@ class System:
                 continue
             if value is not None:
                 found[key] = round(value, 1)
+        if self.motor_temperature_reader is not None:
+            try:
+                readings = self.motor_temperature_reader() or ()
+            except (OSError, ValueError, TypeError):
+                readings = ()
+            valid: list[dict[str, Any]] = []
+            for item in readings:
+                if not isinstance(item, Mapping) or not isinstance(item.get("name"), str):
+                    continue
+                celsius, threshold = item.get("celsius"), item.get("hot_threshold_c")
+                if isinstance(celsius, bool) or not isinstance(celsius, int | float):
+                    continue
+                if isinstance(threshold, bool) or not isinstance(threshold, int | float):
+                    continue
+                valid.append({"name": item["name"], "celsius": float(celsius), "hot_threshold_c": float(threshold)})
+            if valid:
+                found["motor_temperatures"] = valid
         return found
 
     def _temp(self) -> float:

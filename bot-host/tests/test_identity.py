@@ -52,6 +52,7 @@ def test_capability_registry_has_the_agreed_names():
         "egress_guard",
         "hand_gestures",
         "health_panel",
+        "motor_temperature",
         "link_watchdog",
         "motors_off_held",
         "announce_speech",
