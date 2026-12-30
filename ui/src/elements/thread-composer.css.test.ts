@@ -11,7 +11,7 @@ test("the compact composer lead and trail wrappers grow with large text: min-hei
   const css = readFileSync(new URL("./thread-composer.css", import.meta.url), "utf8");
   for (const child of ["first-child", "last-child"]) {
     const rule = css.match(new RegExp(`\\.aui-composer-action-wrapper > :${child} \\{[^}]*\\}`));
-    expect(rule?.[0]).toContain("min-height: 48px");
-    expect(rule?.[0]).not.toMatch(/(^|[^-])height: 48px/);
+    expect(rule?.[0]).toContain("min-height: var(--composer-compact-group-height, 48px)");
+    expect(rule?.[0]).not.toMatch(/(^|[^-])height: (48px|var)/);
   }
 });
