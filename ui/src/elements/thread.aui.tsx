@@ -11,6 +11,7 @@ import { Image } from "./image";
 import { MarkdownText } from "./markdown-text";
 import "./thread-composer.css";
 import "./thread-composer-disc.css";
+import "./thread-composer-under.css";
 import type { MarkdownTextProps } from "./markdown-text";
 import {
   Reasoning,

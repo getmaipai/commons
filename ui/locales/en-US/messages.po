@@ -84,7 +84,7 @@ msgid "ui.{count, plural, one {# job running} other {# jobs running}}"
 msgstr "{count, plural, one {# job running} other {# jobs running}}"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:929
+#: src/elements/thread.aui.tsx:934
 msgid "ui.{count, plural, one {# match} other {# matches}}"
 msgstr "{count, plural, one {# match} other {# matches}}"
 
@@ -205,7 +205,7 @@ msgstr "{creatorName}, open profile"
 
 #. js-lingui-explicit-id
 #: src/elements/question-flow.tsx:64
-#: src/elements/thread.aui.tsx:930
+#: src/elements/thread.aui.tsx:935
 #: src/elements/track-studio.tsx:985
 #: src/elements/track-studio.tsx:1039
 #: src/elements/video-player.tsx:568
@@ -402,7 +402,7 @@ msgstr "{label}: {temp} {unit}, {pop} percent chance of rain"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:535
-#: src/elements/tool-fallback.aui.tsx:590
+#: src/elements/tool-fallback.aui.tsx:606
 msgid "ui.{label}?"
 msgstr "{label}?"
 
@@ -593,7 +593,7 @@ msgid "ui.{name}: {summary}"
 msgstr "{name}: {summary}"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:485
+#: src/elements/thread.aui.tsx:490
 msgid "ui.{name}. {reason}"
 msgstr "{name}. {reason}"
 
@@ -664,7 +664,7 @@ msgid "ui.{ready} ready"
 msgstr "{ready} ready"
 
 #. js-lingui-explicit-id
-#: src/elements/tier-segment.tsx:187
+#: src/elements/tier-segment.tsx:194
 msgid "ui.{releaseLabel}: {words}"
 msgstr "{releaseLabel}: {words}"
 
@@ -1173,7 +1173,7 @@ msgstr "Add a key"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:504
-#: src/elements/tool-fallback.aui.tsx:559
+#: src/elements/tool-fallback.aui.tsx:575
 msgid "ui.Add a note to your decision"
 msgstr "Add a note to your decision"
 
@@ -1472,8 +1472,8 @@ msgstr "All of {name}"
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:322
 #: src/assistant-ui/tool-fallback.aui.tsx:666
-#: src/elements/tool-fallback.aui.tsx:383
-#: src/elements/tool-fallback.aui.tsx:716
+#: src/elements/tool-fallback.aui.tsx:399
+#: src/elements/tool-fallback.aui.tsx:732
 msgid "ui.Allow"
 msgstr "Allow"
 
@@ -1517,13 +1517,13 @@ msgstr "Alternatives"
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:323
 #: src/elements/approval-card.tsx:437
-#: src/elements/tool-fallback.aui.tsx:384
+#: src/elements/tool-fallback.aui.tsx:400
 msgid "ui.Always allow"
 msgstr "Always allow"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:325
-#: src/elements/tool-fallback.aui.tsx:386
+#: src/elements/tool-fallback.aui.tsx:402
 msgid "ui.Always deny"
 msgstr "Always deny"
 
@@ -1545,7 +1545,7 @@ msgstr "Another still"
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:502
 #: src/elements/question-flow.tsx:145
-#: src/elements/tool-fallback.aui.tsx:557
+#: src/elements/tool-fallback.aui.tsx:573
 msgid "ui.Answer"
 msgstr "Answer"
 
@@ -1598,7 +1598,7 @@ msgstr "AQI {aqi}: {category}"
 
 #. js-lingui-explicit-id
 #: src/elements/email-message-card.tsx:18
-#: src/elements/thread-list.aui.tsx:1497
+#: src/elements/thread-list.aui.tsx:1540
 msgid "ui.Archive"
 msgstr "Archive"
 
@@ -1653,12 +1653,12 @@ msgid "ui.asking"
 msgstr "asking"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1080
+#: src/elements/thread.aui.tsx:1085
 msgid "ui.Assistant is speaking"
 msgstr "Assistant is speaking"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1071
+#: src/elements/thread.aui.tsx:1076
 msgid "ui.Assistant said"
 msgstr "Assistant said"
 
@@ -1741,7 +1741,7 @@ msgstr "Baby"
 #: src/elements/composer-trigger-popover.aui.tsx:202
 #: src/elements/question-flow.tsx:63
 #: src/elements/thread-list.aui.tsx:192
-#: src/elements/tool-fallback.aui.tsx:624
+#: src/elements/tool-fallback.aui.tsx:640
 #: src/elements/track-studio.tsx:683
 #: src/primitives/ArticleView.tsx:468
 #: src/primitives/DetailPane.tsx:31
@@ -1859,8 +1859,8 @@ msgid "ui.Book"
 msgstr "Book"
 
 #. js-lingui-explicit-id
-#: src/elements/tier-segment.tsx:28
-#: src/elements/tier-segment.tsx:184
+#: src/elements/tier-segment.tsx:30
+#: src/elements/tier-segment.tsx:191
 #: src/stack/stackWords.ts:12
 msgid "ui.Boost"
 msgstr "Boost"
@@ -1969,8 +1969,8 @@ msgstr "Can view"
 #: src/elements/project-settings.tsx:72
 #: src/elements/quick-confirm.tsx:80
 #: src/elements/thread-list.aui.tsx:197
-#: src/elements/thread.aui.tsx:2137
-#: src/elements/tier-segment.tsx:55
+#: src/elements/thread.aui.tsx:2142
+#: src/elements/tier-segment.tsx:62
 #: src/elements/video-player.tsx:125
 #: src/primitives/Player.tsx:200
 #: src/schema/ConfirmDialog.tsx:83
@@ -2004,8 +2004,8 @@ msgid "ui.Cancel"
 msgstr "Cancel"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1552
-#: src/elements/thread.aui.tsx:1552
+#: src/elements/thread.aui.tsx:1557
+#: src/elements/thread.aui.tsx:1557
 msgid "ui.Cancel dictation"
 msgstr "Cancel dictation"
 
@@ -2026,13 +2026,13 @@ msgstr "cancelled"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:300
-#: src/elements/tool-fallback.aui.tsx:361
+#: src/elements/tool-fallback.aui.tsx:377
 msgid "ui.Cancelled reason:"
 msgstr "Cancelled reason:"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:148
-#: src/elements/tool-fallback.aui.tsx:175
+#: src/elements/tool-fallback.aui.tsx:181
 msgid "ui.Cancelled tool"
 msgstr "Cancelled tool"
 
@@ -2646,7 +2646,7 @@ msgstr "Conditions"
 #: src/elements/lock-tile.tsx:7
 #: src/elements/lock-tile.tsx:7
 #: src/elements/option-list.tsx:104
-#: src/elements/tool-fallback.aui.tsx:615
+#: src/elements/tool-fallback.aui.tsx:631
 #: src/schema/ConfirmDialog.tsx:86
 #: src/stack/StackOsUpdatesPage.tsx:101
 #: src/stack/StackSelfUpdate.tsx:84
@@ -2654,7 +2654,7 @@ msgid "ui.Confirm"
 msgstr "Confirm"
 
 #. js-lingui-explicit-id
-#: src/elements/tier-segment.tsx:66
+#: src/elements/tier-segment.tsx:73
 msgid "ui.Confirm {label}"
 msgstr "Confirm {label}"
 
@@ -2702,6 +2702,16 @@ msgid "ui.Context"
 msgstr "Context"
 
 #. js-lingui-explicit-id
+#: src/elements/context-bar.tsx:20
+msgid "ui.Context {used}"
+msgstr "Context {used}"
+
+#. js-lingui-explicit-id
+#: src/elements/context-bar.tsx:19
+msgid "ui.Context {used} / {window} ({percent}%)"
+msgstr "Context {used} / {window} ({percent}%)"
+
+#. js-lingui-explicit-id
 #: src/elements/KitGalleryShowcase.tsx:117
 msgid "ui.Context menu and shortcut keys"
 msgstr "Context menu and shortcut keys"
@@ -2722,7 +2732,7 @@ msgstr "Context used"
 
 #. js-lingui-explicit-id
 #: src/elements/stopped-run.tsx:62
-#: src/elements/tier-segment.tsx:55
+#: src/elements/tier-segment.tsx:62
 #: src/primitives/Wizard.tsx:89
 #: src/schema/ClipFeedNodeView.tsx:25
 #: src/schema/ImageEditorNodeView.tsx:201
@@ -2755,9 +2765,9 @@ msgstr "Cooling"
 #. js-lingui-explicit-id
 #: src/elements/error-state.tsx:96
 #: src/elements/markdown-text.tsx:415
-#: src/elements/thread.aui.tsx:1114
-#: src/elements/thread.aui.tsx:1852
-#: src/elements/thread.aui.tsx:2091
+#: src/elements/thread.aui.tsx:1119
+#: src/elements/thread.aui.tsx:1857
+#: src/elements/thread.aui.tsx:2096
 #: src/stack/StackBrowserPage.tsx:564
 msgid "ui.Copy"
 msgstr "Copy"
@@ -3065,7 +3075,7 @@ msgstr "degrees Fahrenheit"
 
 #. js-lingui-explicit-id
 #: src/elements/thread-list.aui.tsx:195
-#: src/elements/thread-list.aui.tsx:1506
+#: src/elements/thread-list.aui.tsx:1549
 #: src/stack/StackNetworkRoutes.tsx:169
 msgid "ui.Delete"
 msgstr "Delete"
@@ -3134,9 +3144,9 @@ msgstr "Denied"
 #: src/assistant-ui/tool-fallback.aui.tsx:620
 #: src/assistant-ui/tool-fallback.aui.tsx:676
 #: src/elements/approval-card.tsx:417
-#: src/elements/tool-fallback.aui.tsx:385
-#: src/elements/tool-fallback.aui.tsx:670
-#: src/elements/tool-fallback.aui.tsx:725
+#: src/elements/tool-fallback.aui.tsx:401
+#: src/elements/tool-fallback.aui.tsx:686
+#: src/elements/tool-fallback.aui.tsx:741
 msgid "ui.Deny"
 msgstr "Deny"
 
@@ -3341,7 +3351,8 @@ msgstr "done"
 #: src/elements/proposal-card.tsx:76
 #: src/elements/share-dialog.tsx:130
 #: src/elements/task-float.tsx:30
-#: src/elements/thread.aui.tsx:945
+#: src/elements/thread-list.aui.tsx:558
+#: src/elements/thread.aui.tsx:950
 #: src/primitives/BatchBar.tsx:41
 #: src/primitives/reorder.tsx:155
 #: src/primitives/Tour.tsx:56
@@ -3553,7 +3564,7 @@ msgid "ui.Each side can be at most {max} pixels."
 msgstr "Each side can be at most {max} pixels."
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:420
+#: src/elements/thread-list.aui.tsx:423
 #: src/schema/NodeRenderer.tsx:1682
 msgid "ui.Earlier"
 msgstr "Earlier"
@@ -3570,7 +3581,7 @@ msgstr "Earlier in {label}"
 #: src/elements/music-track.tsx:68
 #: src/elements/proposal-card.tsx:74
 #: src/elements/song-style.tsx:67
-#: src/elements/thread.aui.tsx:2086
+#: src/elements/thread.aui.tsx:2091
 #: src/elements/track-studio.tsx:478
 #: src/elements/track-studio.tsx:741
 #: src/stack/StackLoraRow.tsx:68
@@ -3809,7 +3820,7 @@ msgstr "Error"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:300
-#: src/elements/tool-fallback.aui.tsx:361
+#: src/elements/tool-fallback.aui.tsx:377
 msgid "ui.Error:"
 msgstr "Error:"
 
@@ -3906,7 +3917,7 @@ msgid "ui.Export as a new clip"
 msgstr "Export as a new clip"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1927
+#: src/elements/thread.aui.tsx:1932
 msgid "ui.Export as Markdown"
 msgstr "Export as Markdown"
 
@@ -3973,7 +3984,7 @@ msgid "ui.failed"
 msgstr "failed"
 
 #. js-lingui-explicit-id
-#: src/elements/tool-fallback.aui.tsx:195
+#: src/elements/tool-fallback.aui.tsx:193
 #: src/stack/StackActivityPage.tsx:47
 #: src/stack/StackActivityPage.tsx:209
 #: src/stack/StackLoraRow.tsx:53
@@ -4113,8 +4124,8 @@ msgstr "Filter stories"
 #. js-lingui-explicit-id
 #: src/elements/conversation-search.tsx:89
 #: src/elements/conversation-search.tsx:90
-#: src/elements/thread.aui.tsx:923
-#: src/elements/thread.aui.tsx:924
+#: src/elements/thread.aui.tsx:928
+#: src/elements/thread.aui.tsx:929
 msgid "ui.Find in conversation"
 msgstr "Find in conversation"
 
@@ -4495,7 +4506,7 @@ msgid "ui.Help"
 msgstr "Help"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1889
+#: src/elements/thread.aui.tsx:1894
 msgid "ui.Helpful"
 msgstr "Helpful"
 
@@ -4609,7 +4620,7 @@ msgid "ui.Household"
 msgstr "Household"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1144
+#: src/elements/thread.aui.tsx:1149
 msgid "ui.How can I help you today?"
 msgstr "How can I help you today?"
 
@@ -4906,7 +4917,7 @@ msgid "ui.J cut"
 msgstr "J cut"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1134
+#: src/elements/thread.aui.tsx:1139
 msgid "ui.Jump to latest"
 msgstr "Jump to latest"
 
@@ -5202,8 +5213,8 @@ msgid "ui.Link or owner/name"
 msgstr "Link or owner/name"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1823
-#: src/elements/thread.aui.tsx:1860
+#: src/elements/thread.aui.tsx:1828
+#: src/elements/thread.aui.tsx:1865
 #: src/primitives/ArticleView.tsx:438
 #: src/primitives/ArticleView.tsx:537
 msgid "ui.Listen"
@@ -5272,7 +5283,7 @@ msgid "ui.Loading choices"
 msgstr "Loading choices"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:510
+#: src/elements/thread.aui.tsx:515
 msgid "ui.Loading conversation"
 msgstr "Loading conversation"
 
@@ -5292,7 +5303,7 @@ msgid "ui.Loading the storyboard"
 msgstr "Loading the storyboard"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:1185
+#: src/elements/thread-list.aui.tsx:1228
 msgid "ui.Loading threads"
 msgstr "Loading threads"
 
@@ -5617,7 +5628,7 @@ msgid "ui.Markup tool"
 msgstr "Markup tool"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:935
+#: src/elements/thread.aui.tsx:940
 msgid "ui.Match {current} of {total}"
 msgstr "Match {current} of {total}"
 
@@ -5632,8 +5643,8 @@ msgid "ui.max"
 msgstr "max"
 
 #. js-lingui-explicit-id
-#: src/elements/tier-segment.tsx:29
-#: src/elements/tier-segment.tsx:184
+#: src/elements/tier-segment.tsx:31
+#: src/elements/tier-segment.tsx:191
 #: src/stack/stackWords.ts:13
 msgid "ui.Max"
 msgstr "Max"
@@ -5737,7 +5748,7 @@ msgid "ui.Menu"
 msgstr "Menu"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1281
+#: src/elements/thread.aui.tsx:1286
 msgid "ui.Message input"
 msgstr "Message input"
 
@@ -5853,8 +5864,8 @@ msgstr "Moon Phase"
 #: src/elements/media-stage.tsx:60
 #: src/elements/prompt-bar.tsx:371
 #: src/elements/right-pane.tsx:65
-#: src/elements/thread.aui.tsx:1912
-#: src/elements/thread.aui.tsx:2099
+#: src/elements/thread.aui.tsx:1917
+#: src/elements/thread.aui.tsx:2104
 #: src/elements/video-player-actions.tsx:191
 #: src/elements/video-player.tsx:127
 #: src/PhoneNav.tsx:132
@@ -5903,7 +5914,7 @@ msgstr "More like this"
 #. js-lingui-explicit-id
 #: src/elements/ContextMenuShowcase.tsx:14
 #: src/elements/prompt-bar.tsx:900
-#: src/elements/thread-list.aui.tsx:1407
+#: src/elements/thread-list.aui.tsx:1450
 msgid "ui.More options"
 msgstr "More options"
 
@@ -6147,7 +6158,7 @@ msgstr "Needs login"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:39
-#: src/elements/thread-list.aui.tsx:543
+#: src/elements/thread-list.aui.tsx:586
 #: src/stack/StackActivityPage.tsx:46
 msgid "ui.Needs you"
 msgstr "Needs you"
@@ -6190,16 +6201,16 @@ msgid "ui.New band picture"
 msgstr "New band picture"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:272
-#: src/elements/thread-list.aui.tsx:1138
+#: src/elements/thread-list.aui.tsx:275
+#: src/elements/thread-list.aui.tsx:1181
 msgid "ui.New chat"
 msgstr "New chat"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:459
-#: src/elements/thread-list.aui.tsx:1284
-#: src/elements/thread-list.aui.tsx:1294
-#: src/elements/thread-list.aui.tsx:1300
+#: src/elements/thread-list.aui.tsx:463
+#: src/elements/thread-list.aui.tsx:1327
+#: src/elements/thread-list.aui.tsx:1337
+#: src/elements/thread-list.aui.tsx:1343
 msgid "ui.New Chat"
 msgstr "New Chat"
 
@@ -6261,7 +6272,7 @@ msgstr "next"
 #: src/elements/media-viewer.tsx:113
 #: src/elements/music-track.tsx:36
 #: src/elements/question-flow.tsx:62
-#: src/elements/thread.aui.tsx:2177
+#: src/elements/thread.aui.tsx:2182
 #: src/primitives/Player.tsx:191
 #: src/primitives/Tour.tsx:56
 msgid "ui.Next"
@@ -6284,7 +6295,7 @@ msgstr "Next image"
 
 #. js-lingui-explicit-id
 #: src/elements/conversation-search.tsx:110
-#: src/elements/thread.aui.tsx:940
+#: src/elements/thread.aui.tsx:945
 msgid "ui.Next match"
 msgstr "Next match"
 
@@ -6417,7 +6428,7 @@ msgid "ui.No makers yet. Ask an admin to add one."
 msgstr "No makers yet. Ask an admin to add one."
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:934
+#: src/elements/thread.aui.tsx:939
 msgid "ui.No matches"
 msgstr "No matches"
 
@@ -6547,7 +6558,7 @@ msgid "ui.No thread matches “{query}”"
 msgstr "No thread matches “{query}”"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:574
+#: src/elements/thread-list.aui.tsx:617
 msgid "ui.No threads found"
 msgstr "No threads found"
 
@@ -6641,7 +6652,7 @@ msgid "ui.Not downloaded yet"
 msgstr "Not downloaded yet"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1897
+#: src/elements/thread.aui.tsx:1902
 msgid "ui.Not helpful"
 msgstr "Not helpful"
 
@@ -6729,7 +6740,7 @@ msgstr "Not working"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:502
-#: src/elements/tool-fallback.aui.tsx:557
+#: src/elements/tool-fallback.aui.tsx:573
 msgid "ui.Note"
 msgstr "Note"
 
@@ -7882,7 +7893,7 @@ msgstr "Preview: {label}"
 #. js-lingui-explicit-id
 #: src/elements/media-viewer.tsx:112
 #: src/elements/music-track.tsx:36
-#: src/elements/thread.aui.tsx:2169
+#: src/elements/thread.aui.tsx:2174
 #: src/primitives/Player.tsx:190
 msgid "ui.Previous"
 msgstr "Previous"
@@ -7894,7 +7905,7 @@ msgstr "Previous image"
 
 #. js-lingui-explicit-id
 #: src/elements/conversation-search.tsx:102
-#: src/elements/thread.aui.tsx:937
+#: src/elements/thread.aui.tsx:942
 msgid "ui.Previous match"
 msgstr "Previous match"
 
@@ -8016,7 +8027,7 @@ msgstr "Purpose"
 
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:143
-#: src/elements/tier-segment.tsx:55
+#: src/elements/tier-segment.tsx:62
 msgid "ui.Quality"
 msgstr "Quality"
 
@@ -8093,7 +8104,7 @@ msgid "ui.Read {n} files"
 msgstr "Read {n} files"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1873
+#: src/elements/thread.aui.tsx:1878
 msgid "ui.Read aloud"
 msgstr "Read aloud"
 
@@ -8242,7 +8253,7 @@ msgid "ui.References"
 msgstr "References"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1905
+#: src/elements/thread.aui.tsx:1910
 msgid "ui.Refresh"
 msgstr "Refresh"
 
@@ -8271,7 +8282,7 @@ msgid "ui.Release"
 msgstr "Release"
 
 #. js-lingui-explicit-id
-#: src/elements/tier-segment.tsx:182
+#: src/elements/tier-segment.tsx:189
 msgid "ui.Release Max"
 msgstr "Release Max"
 
@@ -8496,7 +8507,7 @@ msgstr "Removing"
 
 #. js-lingui-explicit-id
 #: src/elements/thread-list.aui.tsx:194
-#: src/elements/thread-list.aui.tsx:1452
+#: src/elements/thread-list.aui.tsx:1495
 #: src/settings/LocationField.tsx:298
 msgid "ui.Rename"
 msgstr "Rename"
@@ -8507,7 +8518,7 @@ msgid "ui.Rename place"
 msgstr "Rename place"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:1360
+#: src/elements/thread-list.aui.tsx:1403
 msgid "ui.Rename thread"
 msgstr "Rename thread"
 
@@ -8660,7 +8671,7 @@ msgstr "Result type"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:272
-#: src/elements/tool-fallback.aui.tsx:336
+#: src/elements/tool-fallback.aui.tsx:352
 msgid "ui.Result:"
 msgstr "Result:"
 
@@ -8715,7 +8726,7 @@ msgstr "Retake point {time}"
 #: src/elements/error-state.tsx:47
 #: src/elements/job-progress.tsx:302
 #: src/elements/job-progress.tsx:376
-#: src/elements/thread.aui.tsx:2061
+#: src/elements/thread.aui.tsx:2066
 msgid "ui.Retry"
 msgstr "Retry"
 
@@ -8824,7 +8835,7 @@ msgid "ui.running"
 msgstr "running"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:1306
+#: src/elements/thread-list.aui.tsx:1349
 #: src/stack/StackActivityPage.tsx:142
 msgid "ui.Running"
 msgstr "Running"
@@ -9074,8 +9085,8 @@ msgid "ui.Search apps"
 msgstr "Search apps"
 
 #. js-lingui-explicit-id
-#: src/elements/thread-list.aui.tsx:273
-#: src/elements/thread-list.aui.tsx:299
+#: src/elements/thread-list.aui.tsx:276
+#: src/elements/thread-list.aui.tsx:302
 msgid "ui.Search chats"
 msgstr "Search chats"
 
@@ -9270,19 +9281,19 @@ msgstr "Selection: {start} to {end}, {length}."
 #: src/elements/approval-card.tsx:347
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/empty-state.tsx:101
-#: src/elements/tool-fallback.aui.tsx:569
+#: src/elements/tool-fallback.aui.tsx:585
 msgid "ui.Send"
 msgstr "Send"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1381
-#: src/elements/thread.aui.tsx:1393
+#: src/elements/thread.aui.tsx:1386
+#: src/elements/thread.aui.tsx:1398
 msgid "ui.Send a message..."
 msgstr "Send a message..."
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1572
-#: src/elements/thread.aui.tsx:1572
+#: src/elements/thread.aui.tsx:1577
+#: src/elements/thread.aui.tsx:1577
 msgid "ui.Send dictation"
 msgstr "Send dictation"
 
@@ -9293,14 +9304,14 @@ msgstr "Send feedback"
 
 #. js-lingui-explicit-id
 #: src/elements/composer.tsx:655
-#: src/elements/thread.aui.tsx:1519
-#: src/elements/thread.aui.tsx:1519
-#: src/elements/thread.aui.tsx:1519
-#: src/elements/thread.aui.tsx:1519
-#: src/elements/thread.aui.tsx:1581
-#: src/elements/thread.aui.tsx:1588
-#: src/elements/thread.aui.tsx:1596
-#: src/elements/thread.aui.tsx:1603
+#: src/elements/thread.aui.tsx:1524
+#: src/elements/thread.aui.tsx:1524
+#: src/elements/thread.aui.tsx:1524
+#: src/elements/thread.aui.tsx:1524
+#: src/elements/thread.aui.tsx:1586
+#: src/elements/thread.aui.tsx:1593
+#: src/elements/thread.aui.tsx:1601
+#: src/elements/thread.aui.tsx:1608
 msgid "ui.Send message"
 msgstr "Send message"
 
@@ -9575,7 +9586,7 @@ msgid "ui.Show chapters"
 msgstr "Show chapters"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:983
+#: src/elements/thread.aui.tsx:988
 msgid "ui.Show earlier messages"
 msgstr "Show earlier messages"
 
@@ -9595,7 +9606,7 @@ msgstr "Show it with everything plugged in"
 #: src/elements/creation-header.tsx:178
 #: src/elements/shiki-highlighter.tsx:116
 #: src/elements/thread-list.aui.tsx:199
-#: src/elements/thread-list.aui.tsx:566
+#: src/elements/thread-list.aui.tsx:609
 #: src/schema/NodeRenderer.tsx:2520
 msgid "ui.Show less"
 msgstr "Show less"
@@ -9605,7 +9616,7 @@ msgstr "Show less"
 #: src/elements/creation-header.tsx:139
 #: src/elements/creation-header.tsx:178
 #: src/elements/thread-list.aui.tsx:198
-#: src/elements/thread-list.aui.tsx:565
+#: src/elements/thread-list.aui.tsx:608
 msgid "ui.Show more"
 msgstr "Show more"
 
@@ -9919,7 +9930,7 @@ msgid "ui.stalled"
 msgstr "stalled"
 
 #. js-lingui-explicit-id
-#: src/elements/tier-segment.tsx:27
+#: src/elements/tier-segment.tsx:29
 #: src/stack/stackWords.ts:11
 msgid "ui.Standard"
 msgstr "Standard"
@@ -9968,8 +9979,8 @@ msgstr "Start using it as soon as it is ready"
 #. js-lingui-explicit-id
 #: src/elements/composer-voice.aui.tsx:18
 #: src/elements/composer.tsx:621
-#: src/elements/thread.aui.tsx:1361
-#: src/elements/thread.aui.tsx:1544
+#: src/elements/thread.aui.tsx:1366
+#: src/elements/thread.aui.tsx:1549
 msgid "ui.Start voice input"
 msgstr "Start voice input"
 
@@ -10064,22 +10075,22 @@ msgid "ui.Stop {title}"
 msgstr "Stop {title}"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1365
-#: src/elements/thread.aui.tsx:1365
-#: src/elements/thread.aui.tsx:1557
+#: src/elements/thread.aui.tsx:1370
+#: src/elements/thread.aui.tsx:1370
+#: src/elements/thread.aui.tsx:1562
 msgid "ui.Stop dictation"
 msgstr "Stop dictation"
 
 #. js-lingui-explicit-id
 #: src/elements/composer.tsx:655
-#: src/elements/thread.aui.tsx:1522
-#: src/elements/thread.aui.tsx:1619
+#: src/elements/thread.aui.tsx:1527
+#: src/elements/thread.aui.tsx:1624
 msgid "ui.Stop generating"
 msgstr "Stop generating"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1828
-#: src/elements/thread.aui.tsx:1865
+#: src/elements/thread.aui.tsx:1833
+#: src/elements/thread.aui.tsx:1870
 msgid "ui.Stop listening"
 msgstr "Stop listening"
 
@@ -10089,7 +10100,7 @@ msgid "ui.Stop loading"
 msgstr "Stop loading"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1880
+#: src/elements/thread.aui.tsx:1885
 msgid "ui.Stop reading"
 msgstr "Stop reading"
 
@@ -10105,7 +10116,7 @@ msgstr "Stop this task?"
 
 #. js-lingui-explicit-id
 #: src/elements/composer-voice.aui.tsx:19
-#: src/elements/thread.aui.tsx:1563
+#: src/elements/thread.aui.tsx:1568
 msgid "ui.Stop voice input"
 msgstr "Stop voice input"
 
@@ -10311,7 +10322,7 @@ msgid "ui.Take over to save a file."
 msgstr "Take over to save a file."
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:702
+#: src/elements/thread.aui.tsx:707
 msgid "ui.Talk..."
 msgstr "Talk..."
 
@@ -10901,7 +10912,7 @@ msgid "ui.Thinking"
 msgstr "Thinking"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1790
+#: src/elements/thread.aui.tsx:1795
 msgid "ui.Thinking…"
 msgstr "Thinking…"
 
@@ -11155,7 +11166,7 @@ msgstr "To, seconds"
 
 #. js-lingui-explicit-id
 #: src/elements/result-feed.tsx:61
-#: src/elements/thread-list.aui.tsx:418
+#: src/elements/thread-list.aui.tsx:421
 #: src/elements/weather-forecast-page.tsx:237
 #: src/elements/weather-forecast-page.tsx:239
 #: src/relativeTime.ts:58
@@ -11424,7 +11435,7 @@ msgstr "Type to search {label}."
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:504
-#: src/elements/tool-fallback.aui.tsx:559
+#: src/elements/tool-fallback.aui.tsx:575
 msgid "ui.Type your answer"
 msgstr "Type your answer"
 
@@ -11451,7 +11462,7 @@ msgstr "typically replies in a minute"
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:252
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:258
-#: src/elements/thread.aui.tsx:1229
+#: src/elements/thread.aui.tsx:1234
 msgid "ui.Unavailable"
 msgstr "Unavailable"
 
@@ -11595,7 +11606,7 @@ msgid "ui.Up to date"
 msgstr "Up to date"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:2146
+#: src/elements/thread.aui.tsx:2151
 msgid "ui.Update"
 msgstr "Update"
 
@@ -11715,7 +11726,7 @@ msgid "ui.Use rules"
 msgstr "Use rules"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1306
+#: src/elements/thread.aui.tsx:1311
 msgid "ui.Use suggestion: {text}"
 msgstr "Use suggestion: {text}"
 
@@ -11766,7 +11777,7 @@ msgstr "Used on all drives"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:148
-#: src/elements/tool-fallback.aui.tsx:175
+#: src/elements/tool-fallback.aui.tsx:181
 msgid "ui.Used tool"
 msgstr "Used tool"
 
@@ -11893,13 +11904,13 @@ msgid "ui.Voice"
 msgstr "Voice"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1056
+#: src/elements/thread.aui.tsx:1061
 msgid "ui.Voice conversation"
 msgstr "Voice conversation"
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1361
-#: src/elements/thread.aui.tsx:1538
+#: src/elements/thread.aui.tsx:1366
+#: src/elements/thread.aui.tsx:1543
 msgid "ui.Voice input"
 msgstr "Voice input"
 
@@ -12327,7 +12338,7 @@ msgstr "Yes"
 
 #. js-lingui-explicit-id
 #: src/elements/result-feed.tsx:62
-#: src/elements/thread-list.aui.tsx:419
+#: src/elements/thread-list.aui.tsx:422
 #: src/relativeTime.ts:15
 #: src/relativeTime.ts:59
 msgid "ui.Yesterday"
@@ -12355,7 +12366,7 @@ msgid "ui.You hear this in the preview. The saved song changes when you apply it
 msgstr "You hear this in the preview. The saved song changes when you apply it."
 
 #. js-lingui-explicit-id
-#: src/elements/thread.aui.tsx:1071
+#: src/elements/thread.aui.tsx:1076
 msgid "ui.You said"
 msgstr "You said"
 
