@@ -105,9 +105,8 @@ def record_from(
                         threshold = item.get("hot_threshold_c")
                         if isinstance(threshold, bool) or not isinstance(threshold, int | float) or not math.isfinite(threshold):
                             continue
-                        motor_temps.append(
-                            {"name": item["name"], "celsius": float(celsius), "hot_threshold_c": float(threshold), "hot": celsius >= threshold}
-                        )
+                        reading = {"name": item["name"], "celsius": float(celsius), "hot_threshold_c": float(threshold)}
+                        motor_temps.append({**reading, "hot": celsius >= threshold})
                     if motor_temps:
                         result["motor_temperatures"] = motor_temps
                 temps = []
@@ -338,7 +337,9 @@ _PANEL = """<section id="resources" hidden>
   function show(r) {
     list.replaceChildren(); add(labels[r.state] || labels.unknown, r.state, "", "");
     (r.temperatures || []).forEach(function (t) { part(t.name, t.state, t.celsius + " °C", ""); });
-    (r.motor_temperatures || []).forEach(function (t) { part(t.name + " motor temperature", t.hot ? "warn" : "ok", t.celsius + " °C" + (t.hot ? " (hot)" : ""), ""); });
+    (r.motor_temperatures || []).forEach(function (t) {
+      part(t.name + " motor temperature", t.hot ? "warn" : "ok", t.celsius + " °C" + (t.hot ? " (hot)" : ""), "");
+    });
     if (r.fan) {
       var fanText = (r.fan.rpm != null ? r.fan.rpm + " rpm" : "") + (r.fan.percent != null ? " " + r.fan.percent + "%" : "");
       part("Fan", r.fan.state, fanText.trim(), "");
