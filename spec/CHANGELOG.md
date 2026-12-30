@@ -1,3 +1,7 @@
+## [spec-v0.1.647] - 2026-12-30
+
+- `settings/key-families.json`: `companion.language.<id>`, a person's reply language for one companion (`auto` by default, else a tag from the closed list). Existing keys unchanged.
+
 ## [spec-v0.1.646] - 2026-12-30
 
 - `work-status` and the coding plan: `about` on goals, tasks and helpers; `group` on tasks; `task_counts`, `groups` and `next_task_offset` for long lists. A plan holds up to 500 items. Additive.

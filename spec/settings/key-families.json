@@ -60,5 +60,88 @@
       "home"
     ],
     "key_template": "companion.speech_rate.<id>"
+  },
+  {
+    "family": "companion.language",
+    "scope": "person",
+    "selector": "select",
+    "range": {
+      "options": [
+        "auto",
+        "en-US",
+        "en-GB",
+        "es",
+        "pt-BR",
+        "fr",
+        "de",
+        "it",
+        "nl",
+        "ja",
+        "ko",
+        "zh-CN",
+        "ar",
+        "hi",
+        "ru",
+        "pl",
+        "tr",
+        "vi",
+        "sv"
+      ]
+    },
+    "default": "auto",
+    "label": "Language",
+    "help": "The language {name} replies and speaks in for you. \"Auto\" replies in the language you write or say. Adults only.",
+    "copy": {
+      "does": "Sets the language {name} replies in for you.",
+      "options": {
+        "auto": "Replies in the language you use.",
+        "en-US": "Replies in American English.",
+        "en-GB": "Replies in British English.",
+        "es": "Replies in Spanish.",
+        "pt-BR": "Replies in Brazilian Portuguese.",
+        "fr": "Replies in French.",
+        "de": "Replies in German.",
+        "it": "Replies in Italian.",
+        "nl": "Replies in Dutch.",
+        "ja": "Replies in Japanese.",
+        "ko": "Replies in Korean.",
+        "zh-CN": "Replies in Simplified Chinese.",
+        "ar": "Replies in Arabic.",
+        "hi": "Replies in Hindi.",
+        "ru": "Replies in Russian.",
+        "pl": "Replies in Polish.",
+        "tr": "Replies in Turkish.",
+        "vi": "Replies in Vietnamese.",
+        "sv": "Replies in Swedish."
+      },
+      "option_labels": {
+        "auto": "Auto",
+        "en-US": "American English",
+        "en-GB": "British English",
+        "es": "Spanish",
+        "pt-BR": "Brazilian Portuguese",
+        "fr": "French",
+        "de": "German",
+        "it": "Italian",
+        "nl": "Dutch",
+        "ja": "Japanese",
+        "ko": "Korean",
+        "zh-CN": "Simplified Chinese",
+        "ar": "Arabic",
+        "hi": "Hindi",
+        "ru": "Russian",
+        "pl": "Polish",
+        "tr": "Turkish",
+        "vi": "Vietnamese",
+        "sv": "Swedish"
+      }
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "companions",
+    "honoured_by": [
+      "home"
+    ],
+    "key_template": "companion.language.<id>"
   }
 ]

@@ -117,9 +117,9 @@ describe("speech_style on the companion manifest", () => {
 });
 
 describe("the per-companion key families", () => {
-  test("companion.voice.<id> and companion.speech_rate.<id> are both declared by the spec", () => {
+  test("the voice, speech rate and language families are declared by the spec", () => {
     const families = companionKeyFamilies().map((f) => f.family).sort();
-    expect(families).toEqual(["companion.speech_rate", "companion.voice"]);
+    expect(families).toEqual(["companion.language", "companion.speech_rate", "companion.voice"]);
   });
 
   test("a family renders a valid settings key for a companion id (a hyphen becomes an underscore)", () => {
