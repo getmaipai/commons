@@ -171,6 +171,101 @@ export const CodingSession = z
           .strict(),
       )
       .optional(),
+    /**PREP-29. What this session is for, in one line.*/
+    goal: z
+      .union([
+        z
+          .object({
+            text: z.string().min(1).max(120),
+            source: z.enum(["title", "first_message", "generated"]),
+            at: z.string().datetime({ offset: true }),
+          })
+          .strict()
+          .describe("PREP-29. What this session is for, in one line."),
+        z.null().describe("PREP-29. What this session is for, in one line."),
+      ])
+      .describe("PREP-29. What this session is for, in one line.")
+      .optional(),
+    /**PREP-29. The agent's plan, written only by Home. A task's state is the agent's claim.*/
+    plan: z
+      .union([
+        z
+          .object({
+            rev: z.number().int().gte(1),
+            updated_at: z.string().datetime({ offset: true }),
+            hlc: z.string().regex(new RegExp("^[0-9]+:[0-9]+:[a-z0-9]{6,}$")),
+            source: z.enum(["todo_tool", "acp_plan"]),
+            tool_calls_since_update: z.number().int().gte(0),
+            items: z
+              .array(
+                z
+                  .object({
+                    id: z.string().regex(new RegExp("^cplan-[a-z0-9]{6,}$")),
+                    text: z.string().min(1).max(120),
+                    state: z.enum([
+                      "pending",
+                      "running",
+                      "done",
+                      "failed",
+                      "skipped",
+                    ]),
+                    set_by: z.enum(["agent", "hub"]),
+                    started_at: z.union([
+                      z.string().datetime({ offset: true }),
+                      z.null(),
+                    ]),
+                    ended_at: z.union([
+                      z.string().datetime({ offset: true }),
+                      z.null(),
+                    ]),
+                    assignee_session_id: z.union([
+                      z.string().regex(new RegExp("^csess-[a-z0-9]{6,}$")),
+                      z.null(),
+                    ]),
+                  })
+                  .strict(),
+              )
+              .max(50),
+          })
+          .strict()
+          .describe(
+            "PREP-29. The agent's plan, written only by Home. A task's state is the agent's claim.",
+          ),
+        z
+          .null()
+          .describe(
+            "PREP-29. The agent's plan, written only by Home. A task's state is the agent's claim.",
+          ),
+      ])
+      .describe(
+        "PREP-29. The agent's plan, written only by Home. A task's state is the agent's claim.",
+      )
+      .optional(),
+    /**PREP-29. The last run of the project's own tests by the hub. at and tree say when and on what; a stamp without them is older.*/
+    tests: z
+      .union([
+        z
+          .object({
+            exit: z.number().int(),
+            summary: z.string().max(200),
+            command: z.string().max(500),
+            at: z.string().datetime({ offset: true }).optional(),
+            tree: z.string().min(1).max(100).optional(),
+          })
+          .strict()
+          .describe(
+            "PREP-29. The last run of the project's own tests by the hub. at and tree say when and on what; a stamp without them is older.",
+          ),
+        z
+          .null()
+          .describe(
+            "PREP-29. The last run of the project's own tests by the hub. at and tree say when and on what; a stamp without them is older.",
+          ),
+      ])
+      .describe(
+        "PREP-29. The last run of the project's own tests by the hub. at and tree say when and on what; a stamp without them is older.",
+      )
+      .optional(),
     created_at: z.string().datetime({ offset: true }),
     last_activity_at: z.string().datetime({ offset: true }),
     deleted_at: z

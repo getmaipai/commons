@@ -1,0 +1,41 @@
+{
+  "ref": {
+    "kind": "chat",
+    "id": "conv-marlow1"
+  },
+  "goal": {
+    "text": "Plan the garden",
+    "source": "title"
+  },
+  "state": "done",
+  "line": "Add milk to the list?",
+  "progress": null,
+  "own_progress": null,
+  "needs_you": [
+    {
+      "id": "ask:conv-marlow1",
+      "line": "Add milk to the list?",
+      "ref": {
+        "kind": "chat",
+        "id": "conv-marlow1"
+      },
+      "action": "show"
+    }
+  ],
+  "tasks": [],
+  "helpers": [],
+  "results": [
+    {
+      "id": "art-marlow1",
+      "label": "Garden plan",
+      "state": "ready",
+      "line": null,
+      "at": "2026-12-30T10:00:00Z",
+      "open": null,
+      "thumb": null
+    }
+  ],
+  "claim_gap": null,
+  "provenance": "Read from the chat",
+  "hlc": "1795255560000:0:sage01"
+}

@@ -1,0 +1,21 @@
+{
+  "ref": {
+    "kind": "chat",
+    "id": "conv-marlow1"
+  },
+  "goal": {
+    "text": "Plan the garden",
+    "source": "title"
+  },
+  "state": "quiet",
+  "line": null,
+  "progress": null,
+  "own_progress": null,
+  "needs_you": [],
+  "tasks": [],
+  "helpers": [],
+  "results": [],
+  "claim_gap": null,
+  "provenance": "Read from the chat",
+  "hlc": "1795255560000:0:sage01"
+}

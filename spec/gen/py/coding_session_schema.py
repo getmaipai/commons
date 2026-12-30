@@ -122,6 +122,63 @@ class Checkpoint(BaseModel):
     files: conint(ge=0)
 
 
+class Goal(BaseModel):
+    """
+    PREP-29. What this session is for, in one line.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    text: constr(min_length=1, max_length=120)
+    source: Literal['title', 'first_message', 'generated']
+    at: AwareDatetime
+
+
+class Item4(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    id: constr(pattern=r'^cplan-[a-z0-9]{6,}$')
+    text: constr(min_length=1, max_length=120)
+    state: Literal['pending', 'running', 'done', 'failed', 'skipped']
+    set_by: Literal['agent', 'hub']
+    started_at: AwareDatetime | None
+    ended_at: AwareDatetime | None
+    assignee_session_id: constr(pattern=r'^csess-[a-z0-9]{6,}$') | None
+
+
+class Plan(BaseModel):
+    """
+    PREP-29. The agent's plan, written only by Home. A task's state is the agent's claim.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    rev: conint(ge=1)
+    updated_at: AwareDatetime
+    hlc: constr(pattern=r'^[0-9]+:[0-9]+:[a-z0-9]{6,}$')
+    source: Literal['todo_tool', 'acp_plan']
+    tool_calls_since_update: conint(ge=0)
+    items: list[Item4] = Field(..., max_length=50)
+
+
+class Tests(BaseModel):
+    """
+    PREP-29. The last run of the project's own tests by the hub. at and tree say when and on what; a stamp without them is older.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    exit: int
+    summary: constr(max_length=200)
+    command: constr(max_length=500)
+    at: AwareDatetime | None = None
+    tree: constr(min_length=1, max_length=100) | None = None
+
+
 class Parent(BaseModel):
     """
     PHASE2-STREAM. Set on a sub-session: the session that started it. Absent or null on a top-level session. A child's state shows on the parent's card and its usage rolls up to the parent.
@@ -182,6 +239,17 @@ class CodingSession(BaseModel):
     changes: Changes
     pull_request: PullRequest | None = None
     checkpoints: list[Checkpoint] | None = None
+    goal: Goal | None = Field(
+        None, description='PREP-29. What this session is for, in one line.'
+    )
+    plan: Plan | None = Field(
+        None,
+        description="PREP-29. The agent's plan, written only by Home. A task's state is the agent's claim.",
+    )
+    tests: Tests | None = Field(
+        None,
+        description="PREP-29. The last run of the project's own tests by the hub. at and tree say when and on what; a stamp without them is older.",
+    )
     created_at: AwareDatetime
     last_activity_at: AwareDatetime
     deleted_at: AwareDatetime | None = None

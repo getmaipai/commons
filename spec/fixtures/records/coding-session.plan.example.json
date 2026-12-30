@@ -1,0 +1,63 @@
+{
+  "id": "csess-marlow1",
+  "person_id": "person-marlow1",
+  "title": "Add a dark mode switch",
+  "repo": {
+    "kind": "none",
+    "base_branch": "main",
+    "work_branch": "code/practice"
+  },
+  "environment_id": "cenv-sage001",
+  "mode": "ask",
+  "state": "queued",
+  "network": {
+    "policy": "none",
+    "hosts": []
+  },
+  "usage": {
+    "input_tokens": 12000,
+    "output_tokens": 3400
+  },
+  "changes": {
+    "files": 3,
+    "additions": 42,
+    "deletions": 7
+  },
+  "pull_request": null,
+  "created_at": "2026-11-21T10:00:00Z",
+  "last_activity_at": "2026-11-21T10:06:00Z",
+  "deleted_at": null,
+  "trash_until": null,
+  "provenance": "Started in the Code app",
+  "hlc": "1795255560000:0:sage01",
+  "goal": {
+    "text": "Add a dark mode switch",
+    "source": "first_message",
+    "at": "2026-11-21T10:00:00Z"
+  },
+  "plan": {
+    "rev": 1,
+    "updated_at": "2026-11-21T10:01:00Z",
+    "hlc": "1795255560000:0:sage01",
+    "source": "todo_tool",
+    "tool_calls_since_update": 0,
+    "items": [
+      {
+        "id": "cplan-marlow1",
+        "text": "Add the switch",
+        "state": "running",
+        "set_by": "agent",
+        "started_at": "2026-11-21T10:01:00Z",
+        "ended_at": null,
+        "assignee_session_id": null
+      }
+    ]
+  },
+  "tests": {
+    "exit": 0,
+    "summary": "3 pass",
+    "command": "bun test",
+    "at": "2026-11-21T10:05:00Z",
+    "tree": "abc1234"
+  }
+}

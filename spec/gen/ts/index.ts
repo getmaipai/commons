@@ -163,5 +163,7 @@ export * from "./turn-signal.js";
 export * from "./turn-trace.js";
 export * from "./voice-library-entry.js";
 export * from "./voice-tone.js";
+export * from "./work-status-step.js";
+export * from "./work-status.js";
 export * from "./world-place.js";
 export * from "../../records/robot.js";

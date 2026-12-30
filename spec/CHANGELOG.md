@@ -1,3 +1,7 @@
+## [spec-v0.1.645] - 2026-12-30
+
+- `work-status` and `work-status-step`: the read shape for where a piece of work stands. `coding-session` may carry `goal`, `plan` and `tests` (with `at` and `tree`). Additive.
+
 ## [spec-v0.1.643] - 2026-12-30
 
 - `ui/looks.json`, `console`: a capsule one-row composer and a 24 px unified composer.

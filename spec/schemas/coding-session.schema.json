@@ -328,6 +328,180 @@
         }
       }
     },
+    "goal": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "source",
+        "at"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "title",
+            "first_message",
+            "generated"
+          ]
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "description": "PREP-29. What this session is for, in one line."
+    },
+    "plan": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "rev",
+        "updated_at",
+        "hlc",
+        "source",
+        "tool_calls_since_update",
+        "items"
+      ],
+      "properties": {
+        "rev": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "hlc": {
+          "type": "string",
+          "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "todo_tool",
+            "acp_plan"
+          ]
+        },
+        "tool_calls_since_update": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text",
+              "state",
+              "set_by",
+              "started_at",
+              "ended_at",
+              "assignee_session_id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^cplan-[a-z0-9]{6,}$"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "running",
+                  "done",
+                  "failed",
+                  "skipped"
+                ]
+              },
+              "set_by": {
+                "type": "string",
+                "enum": [
+                  "agent",
+                  "hub"
+                ]
+              },
+              "started_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "ended_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "assignee_session_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^csess-[a-z0-9]{6,}$"
+              }
+            }
+          }
+        }
+      },
+      "description": "PREP-29. The agent's plan, written only by Home. A task's state is the agent's claim."
+    },
+    "tests": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "exit",
+        "summary",
+        "command"
+      ],
+      "properties": {
+        "exit": {
+          "type": "integer"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "command": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tree": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      },
+      "description": "PREP-29. The last run of the project's own tests by the hub. at and tree say when and on what; a stamp without them is older."
+    },
     "created_at": {
       "type": "string",
       "format": "date-time"
