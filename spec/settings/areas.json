@@ -492,12 +492,12 @@
             },
             {
               "id": "blocked-by-age",
-              "label": "By age group",
+              "label": "By role",
               "parent": "blocked-sites",
               "min_role": "admin",
               "cards": [
                 {
-                  "label": "By age group",
+                  "label": "By role",
                   "group": "household.blocked_sites_by_age",
                   "scope": "household",
                   "min_role": "admin"

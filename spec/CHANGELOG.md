@@ -1,3 +1,7 @@
+## [spec-v0.1.640] - 2026-12-29
+
+- Settings wording names roles instead of ages: the blocked-sites page is "By role", and style copy no longer speaks of an age limit. No keys, defaults or behavior changed.
+
 ## [spec-v0.1.639] - 2026-12-29
 
 - Health record may carry `motor_temperatures` (name, celsius, hot_threshold_c, hot). Additive.

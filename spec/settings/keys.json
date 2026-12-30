@@ -1227,7 +1227,7 @@
       "does": "Decides whether every saved style can be picked in chat.",
       "options": {
         "allowed": "Every saved style can be picked.",
-        "restricted": "Styles with an age limit are left out of the choices."
+        "restricted": "Restricted styles are left out of the choices."
       }
     },
     "level": "basic",
@@ -1325,7 +1325,7 @@
       "does": "Decides whether every saved video style can be picked in chat.",
       "options": {
         "allowed": "Every saved video style can be picked.",
-        "restricted": "Video styles with an age limit are left out of the choices."
+        "restricted": "Restricted video styles are left out of the choices."
       }
     },
     "level": "basic",
@@ -7838,10 +7838,10 @@
     "label": "Adult-only styles",
     "help": "Hidden removes every adult-only style for all adults, admins too, until you switch it back. Nothing is deleted.",
     "copy": {
-      "does": "Decides if styles with an age limit can be used at all.",
+      "does": "Decides if those styles can be used at all.",
       "options": {
-        "allowed": "Styles with an age limit can be picked.",
-        "restricted": "Styles with an age limit stay hidden."
+        "allowed": "Those styles can be picked.",
+        "restricted": "Those styles stay hidden."
       }
     },
     "level": "basic",
