@@ -239,5 +239,8 @@ def test_h10_hot_motor_temperature_is_recorded_and_shown_only_with_capability(bo
     panel = health_record.panel()
     assert "motor_temperatures" in panel and "motor temperature" in panel.lower()
 
-    bot(health={"updated_at": NOW, "motor_temperatures": [{"name": "left wheel", "celsius": 81.0, "hot_threshold_c": 75.0}]}, caps=("health_panel",))
+    bot(
+        health={"updated_at": NOW, "motor_temperatures": [{"name": "left wheel", "celsius": 81.0, "hot_threshold_c": 75.0}]},
+        caps=("health_panel",),
+    )
     assert "motor_temperatures" not in health_record.record(now=NOW)
