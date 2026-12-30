@@ -164,9 +164,10 @@ function ReasoningFade({
   );
 }
 
-/** "Thought process", with the measured time when there is one: "Thought process, 2 min". */
-export function thoughtProcessLabel(seconds?: number): string {
-  const title = i18n._({ id: "ui.Thought process", message: "Thought process" });
+/** "Thought process", with the step count and the measured time when there are any: "Thought process, 12 steps, 2 min". One step is not counted. */
+export function thoughtProcessLabel(seconds?: number, steps?: number): string {
+  let title = i18n._({ id: "ui.Thought process", message: "Thought process" });
+  if (steps !== undefined && steps > 1) title = i18n._({ id: "ui.{title}, {steps} steps", message: "{title}, {steps} steps", values: { title, steps } });
   if (seconds === undefined) return title;
   const s = Math.max(1, Math.round(seconds));
   return s < 60

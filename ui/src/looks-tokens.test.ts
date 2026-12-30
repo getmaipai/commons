@@ -144,7 +144,7 @@ describe("console Look", () => {
     for (const selector of [":root body.style-console", pane]) {
       const body = bodyOf(selector);
       for (const declaration of [
-        '--font-sans: ui-rounded,', "--radius-card: 22px;", "--composer-radius: 24px;", "--composer-compact-radius: 24px;",
+        '--font-sans: ui-rounded,', "--radius-card: 22px;", "--composer-radius: 24px;", "--composer-compact-radius: 28px;",
         "--aui-message-font-size: 1.0625rem;", "--aui-message-line-height: 1.6;",
         "--motion-duration-quick: 150ms;", "--motion-duration-base: 200ms;", "--motion-duration-move: 260ms;", "--motion-duration-slow: 300ms;",
         "--motion-ease-enter: cubic-bezier(0.215, 0.61, 0.355, 1);", "--motion-ease-leave: cubic-bezier(0.55, 0.055, 0.675, 0.19);", "--motion-ease-move: cubic-bezier(0.645, 0.045, 0.355, 1);",

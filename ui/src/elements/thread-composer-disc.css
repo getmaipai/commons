@@ -1,0 +1,26 @@
+/* `composerControls: "disc"`: round flat controls in either density. Add and the
+ * mic are quiet discs; the mic takes the accent while the box is empty; Send is
+ * a muted disc until there is something to send. Colors are the Look's own. */
+[data-slot="aui_composer-shell"][data-controls="disc"] :where(.aui-composer-add-attachment, [data-slot="composer-attach"], .aui-composer-dictate) {
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+  color: var(--foreground);
+}
+
+[data-slot="aui_composer-shell"][data-controls="disc"]:has(textarea:placeholder-shown) .aui-composer-dictate {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+[data-slot="aui_composer-shell"][data-controls="disc"] .aui-composer-send:disabled {
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+/* A phone's row has no room for the wider gap. */
+@media (min-width: 640px) {
+  [data-slot="aui_composer-shell"][data-controls="disc"] .aui-composer-action-wrapper > :is(:first-child, :last-child) {
+    gap: 8px;
+  }
+}

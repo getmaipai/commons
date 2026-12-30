@@ -3610,7 +3610,8 @@ html[data-skin="pro"] [data-slot="activity-glyph"][data-idle="true"] > i { anima
   --radius-3xl: calc(var(--radius-card) + 12px);
   --radius-4xl: calc(var(--radius-card) + 16px);
   --composer-radius: 24px;
-  --composer-compact-radius: 24px;
+  --composer-compact-radius: 28px;
+  --composer-unified-radius: 24px;
   --aui-message-font-size: 1.0625rem;
   --aui-message-line-height: 1.6;
   --motion-duration-quick: 150ms;
@@ -3633,7 +3634,8 @@ html[data-skin="pro"] [data-slot="activity-glyph"][data-idle="true"] > i { anima
   --radius-3xl: calc(var(--radius-card) + 12px);
   --radius-4xl: calc(var(--radius-card) + 16px);
   --composer-radius: 24px;
-  --composer-compact-radius: 24px;
+  --composer-compact-radius: 28px;
+  --composer-unified-radius: 24px;
   --aui-message-font-size: 1.0625rem;
   --aui-message-line-height: 1.6;
   --motion-duration-quick: 150ms;

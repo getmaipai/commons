@@ -1,3 +1,9 @@
+## [ui-v0.5.1054] - 2026-12-30
+
+- Thread: `composerControls: "disc"` draws round flat composer buttons; the unified panel's radius is `--composer-unified-radius`.
+- `StatusFooter` takes `variant="line"` (a dot-separated footnote).
+- `thoughtProcessLabel` takes a step count.
+
 ## [ui-v0.5.1053] - 2026-12-30
 
 - `ToolFallback` takes `variant="row"`: one folded line with a glyph for the kind of tool, its name in words, monospace for commands and "Failed" in red.

@@ -10,6 +10,7 @@ import { ThreadFollowupSuggestions } from "./follow-up-suggestions.aui";
 import { Image } from "./image";
 import { MarkdownText } from "./markdown-text";
 import "./thread-composer.css";
+import "./thread-composer-disc.css";
 import type { MarkdownTextProps } from "./markdown-text";
 import {
   Reasoning,
@@ -349,6 +350,8 @@ export type ThreadComponents = {
    * slim single-row composer (thread-composer.css), tuned only through the
    * `--composer-compact-*` custom properties. */
   composerDensity?: ComposerDensity | undefined;
+  /** "disc" draws Add and the mic as quiet round discs, the mic in the accent while the box is empty and Send muted while it cannot send. */
+  composerControls?: "disc" | undefined;
   /** Compact talk pill using the same assistant-ui composer primitives and state. */
   composerVariant?: ComposerVariant | undefined;
   ComposerInputOverride?: ComponentType | undefined;
@@ -1309,7 +1312,7 @@ export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Inpu
 };
 
 const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCommand[] }> = ({ autoFocus, slashCommands }) => {
-  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes, dictationNote } = useContext(ThreadComponentsContext);
+  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerControls, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes, dictationNote } = useContext(ThreadComponentsContext);
   const dictating = useAuiState((st) => st.composer.dictation != null);
   const aui = useAui();
   const text = useAuiState((st) => st.composer.text);
@@ -1339,11 +1342,12 @@ const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCom
             ref={shellRef}
             data-slot="aui_composer-shell"
             data-density={composerDensity}
+            data-controls={composerControls}
             data-composer-variant={composerVariant}
             data-unified={unified ? "true" : undefined}
-            style={unified ? ({ "--composer-radius": "30px", "--composer-padding": "20px" } as CSSProperties) : undefined}
+            style={unified ? ({ "--composer-radius": "var(--composer-unified-radius, 30px)", "--composer-padding": "20px" } as CSSProperties) : undefined}
             data-multiline={multiline ? "" : undefined}
-            className={cn(unified ? "surface-float [--elev-2-radius:30px] flex w-full cursor-text flex-col gap-2 p-(--composer-padding) transition-[border-color] data-[dragging=true]:border-ring" : cn("border-foreground/10 focus-within:border-foreground/25 data-[dragging=true]:border-ring flex w-full cursor-text border bg-(--composer-bg) transition-[border-color]", composerVariant === "pill" ? "items-center gap-1 rounded-full p-1" : "flex-col gap-2 rounded-(--composer-radius) p-(--composer-padding)"), "data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))]")}
+            className={cn(unified ? "surface-float [--elev-2-radius:var(--composer-unified-radius,30px)] flex w-full cursor-text flex-col gap-2 p-(--composer-padding) transition-[border-color] data-[dragging=true]:border-ring" : cn("border-foreground/10 focus-within:border-foreground/25 data-[dragging=true]:border-ring flex w-full cursor-text border bg-(--composer-bg) transition-[border-color]", composerVariant === "pill" ? "items-center gap-1 rounded-full p-1" : "flex-col gap-2 rounded-(--composer-radius) p-(--composer-padding)"), "data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))]")}
           >
             {composerVariant !== "pill" ? <ComposerAttachments /> : null}
             {composerVariant !== "pill" && ComposerQuotePreview ? <ComposerQuotePreview /> : null}

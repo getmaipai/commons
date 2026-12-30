@@ -1,3 +1,7 @@
+## [spec-v0.1.643] - 2026-12-30
+
+- `ui/looks.json`, `console`: a capsule one-row composer and a 24 px unified composer.
+
 ## [spec-v0.1.642] - 2026-12-30
 
 - `ui/looks.json`: the `console` scope also matches the page while a chat shell is shown.
