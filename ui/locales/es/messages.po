@@ -2961,11 +2961,13 @@ msgstr "Contenido"
 msgid "ui.Context"
 msgstr "Contexto"
 
+#, needs-review
 #. js-lingui-explicit-id
 #: src/elements/context-bar.tsx:20
 msgid "ui.Context {used}"
 msgstr "Contexto {used}"
 
+#, needs-review
 #. js-lingui-explicit-id
 #: src/elements/context-bar.tsx:19
 msgid "ui.Context {used} / {window} ({percent}%)"
