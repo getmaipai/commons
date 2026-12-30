@@ -10,8 +10,8 @@ export default function (pi) {
   };
   pi.on("session_start", async (_e, ctx) => rebuild(ctx));
   pi.registerTool({
-    name: "todo", label: "Todo", description: "Keep the task list. Actions: list, add (text), toggle (id), clear.",
-    parameters: { type: "object", properties: { action: { type: "string", enum: ["list", "add", "toggle", "clear"] }, text: { type: "string" }, id: { type: "number" } }, required: ["action"] },
+    name: "todo", label: "Todo", description: "Keep the task list. Actions: list, add (text; about: one sentence on what it is and why; group: optional heading for long lists), toggle (id), clear.",
+    parameters: { type: "object", properties: { action: { type: "string", enum: ["list", "add", "toggle", "clear"] }, text: { type: "string" }, about: { type: "string" }, group: { type: "string" }, id: { type: "number" } }, required: ["action"] },
     async execute(_id, params) {
       const render = () => todos.length
         ? todos.map((t) => `${t.done ? "[x]" : "[ ]"} ${t.id}. ${t.text}`).join("\n")
@@ -20,6 +20,7 @@ export default function (pi) {
       if (params.action === "add") {
         if (!params.text || !params.text.trim()) return { content: [{ type: "text", text: "add needs text. Call todo again with action \"add\" and a non-empty text." }], details: { todos: [...todos], nextId } };
         const t = { id: nextId++, text: params.text.trim(), done: false };
+        for (const key of ["about", "group"]) if (params[key]?.trim()) t[key] = params[key].trim();
         todos.push(t); note = `added #${t.id}: ${t.text}`;
       } else if (params.action === "toggle") {
         const t = todos.find((x) => x.id === params.id);
