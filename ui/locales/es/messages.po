@@ -11335,6 +11335,7 @@ msgstr "Sistema"
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/rail/RailProfileMenu.tsx:201
+#, needs-review
 msgid "ui.System health"
 msgstr "Estado del sistema"
 
