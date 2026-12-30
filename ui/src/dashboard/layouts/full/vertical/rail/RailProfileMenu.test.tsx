@@ -44,12 +44,12 @@ describe("KIT-SET-04 homeSettings row", () => {
   test("no homeSettings prop draws no Home settings row", async () => {
     const view = await openMenu({});
     expect(rowNames(view).some((n) => n.includes("Home settings"))).toBe(false);
-    expect(rowNames(view)).toEqual(["NotificationsNone", "System statusAll good", "IncognitoOff", "Settings", "Help", "Log out"]);
+    expect(rowNames(view)).toEqual(["NotificationsNone", "System healthAll good", "IncognitoOff", "Settings", "Help", "Log out"]);
   });
 
   test("the prop draws the row straight after Settings, linking to its href with the host's copy", async () => {
     const view = await openMenu({ homeSettings: { href: "/settings/home", label: "Home settings" } });
-    expect(rowNames(view)).toEqual(["NotificationsNone", "System statusAll good", "IncognitoOff", "Settings", "Home settings", "Help", "Log out"]);
+    expect(rowNames(view)).toEqual(["NotificationsNone", "System healthAll good", "IncognitoOff", "Settings", "Home settings", "Help", "Log out"]);
     const row = view.getByRole("menuitem", { name: "Home settings" });
     expect(row.getAttribute("href")).toBe("/settings/home");
   });

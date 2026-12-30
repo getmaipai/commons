@@ -1,3 +1,7 @@
+## [spec-v0.1.648] - 2026-12-30
+
+- `settings/areas.json`: the `/status` link is labelled "System health" (was "Status"). The address is unchanged.
+
 ## [spec-v0.1.647] - 2026-12-30
 
 - `settings/key-families.json`: `companion.language.<id>`, a person's reply language for one companion (`auto` by default, else a tag from the closed list). Existing keys unchanged.

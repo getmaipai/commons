@@ -187,7 +187,7 @@ describe("RAIL-01 app rail", () => {
     expect(view.container.querySelector('[data-slot="rail-profile-badge"]')?.textContent).toBe("2");
     fireEvent.click(trigger);
     await waitFor(() => expect(view.getByRole("menuitem", { name: /Notifications/ })).toBeTruthy());
-    expect(view.getByRole("menuitem", { name: /System status/ }).textContent).toContain("Degraded");
+    expect(view.getByRole("menuitem", { name: /System health/ }).textContent).toContain("Degraded");
     expect(view.getByRole("menuitem", { name: /Settings/ })).toBeTruthy();
     expect(view.getByRole("menuitem", { name: /Help/ })).toBeTruthy();
     expect(view.getByRole("menuitem", { name: /Log out/ })).toBeTruthy();

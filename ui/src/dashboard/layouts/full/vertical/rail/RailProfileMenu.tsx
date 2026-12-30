@@ -26,7 +26,7 @@ export interface RailProfileMenuProps {
   /** Pending notifications. A count shows on the menu row and on the
    * avatar's badge. Undefined hides the row. */
   notifications?: { count: number; urgent?: boolean; showCount?: boolean; onOpen: () => void };
-  /** System status for the menu row, the avatar's tooltip and its
+  /** System health for the menu row, the avatar's tooltip and its
    * accessible name. Degraded puts an amber dot on the avatar's lower
    * right, offline a red one; online and maintenance show none. Undefined
    * hides the row and the dot. */
@@ -73,7 +73,7 @@ const rowClass = "h-10 gap-3 rounded-md px-2.5 text-sm [&_svg:not([class*='size-
 
 /** RAIL-01 (owner's layout, 2026-10-06): the one profile entry point, at
  * the bottom of the app rail. The avatar opens the global utility menu
- * (identity, Notifications, System status, Incognito, Settings, Help, Log
+ * (identity, Notifications, System health, Incognito, Settings, Help, Log
  * out), the shipped DropdownMenu restyled by classes only. A count badge
  * on the avatar's upper right counts notifications; a dot on its lower
  * right says the system needs attention; the matching row shows why. */
@@ -140,7 +140,7 @@ export default function RailProfileMenu({
                   {count > 99 ? "99+" : count}
                 </span>
               ) : null}
-              {/* System status as a presence dot, cut out of the avatar's
+              {/* System health as a presence dot, cut out of the avatar's
                   lower right corner the way Slack and Discord place theirs.
                   Calm by default: no dot while all is well (or under planned
                   maintenance), amber while something is degraded or paused,
@@ -198,7 +198,7 @@ export default function RailProfileMenu({
           {status ? (
             <DropdownMenuItem className={rowClass} render={<Link to={status.href} />}>
               <Activity aria-hidden />
-              <span className="flex-1">{i18n._({ id: "ui.System status", message: "System status" })}</span>
+              <span className="flex-1">{i18n._({ id: "ui.System health", message: "System health" })}</span>
               <span className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
                 <span aria-hidden className={cn("size-2 rounded-full", STATUS_DOT[status.level])} />
                 {status.label}
