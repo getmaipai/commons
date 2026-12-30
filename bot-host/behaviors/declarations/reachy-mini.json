@@ -141,7 +141,7 @@
  ],
  "thermal-load-shed": [
   "partial",
-  "temperature reported, no load shedding"
+  "agent sheds camera rate, then gestures, then idle looks; no voice step; not yet proven on a hot robot"
  ],
  "sleep-auto": [
   "partial",
