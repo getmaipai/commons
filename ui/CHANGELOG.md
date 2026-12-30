@@ -1,3 +1,7 @@
+## [ui-v0.5.1051] - 2026-12-29
+
+- New `console` Look (not offered in the `ui.look` setting yet): warm light and dark colors, rounded type, 22 px cards, chat message type and motion tokens. It applies to `body.style-console` and to the chat pane (`[data-slot="chat-pane"]`); more contrast keeps the person's colors there.
+
 ## [ui-v0.5.1048] - 2026-12-28
 
 - Thread: the composer queue keeps room for its buttons' 48px hit areas, so an always-visible scrollbar no longer covers Send now and the remove buttons.

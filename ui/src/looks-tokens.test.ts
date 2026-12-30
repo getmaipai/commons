@@ -22,11 +22,19 @@ describe("Look bundles", () => {
   });
   test("generated block matches its source", () => expect(css).toBe(render()));
   test("each Look maps to a declared bundle", () => {
-    expect(Object.keys(spec.looks).sort()).toEqual(["mauve", "mist", "navy", "neutral", "olive", "stone", "taupe", "zinc"]);
+    expect(Object.keys(spec.looks).sort()).toEqual(["console", "mauve", "mist", "navy", "neutral", "olive", "stone", "taupe", "zinc"]);
     for (const bundle of Object.values(spec.looks)) expect(spec.bundles[bundle]).toBeDefined();
   });
-  test("generated block contains no color literals", () => {
-    expect(block).not.toMatch(/#|\brgb\s*\(|\bhsl\s*\(|\boklch\s*\(/i);
+  test("generated block contains no color literals outside a bundle that declares colors", () => {
+    const colored = Object.entries(spec.looks).filter(([, bundle]) => spec.bundles[bundle]?.colors);
+    expect(colored.map(([look]) => look)).toEqual(["console"]);
+    const literal = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\s*\(/i;
+    for (const match of block.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
+      const [, selector = "", body = ""] = match;
+      if (!literal.test(body)) continue;
+      expect(selector).toMatch(/style-console|data-slot="chat-pane"/);
+      for (const line of body.split("\n").filter((entry) => literal.test(entry))) expect(line.trim()).toStartWith("--");
+    }
   });
   test("standard emits only density and type scale, with all new typography keys deferred", () => {
     expect(Object.entries(spec.bundles.standard ?? {}).filter(([, value]) => value !== null && !String(value === null ? "" : "").length && true).map(([k]) => k).filter((k) => !k.startsWith("rail_"))).toEqual(["type_scale", "density_scale"]);
@@ -115,5 +123,61 @@ describe("Look bundles", () => {
     const look = specificity(":root body.style-neutral");
     expect(greater(look, specificity("html[data-pro-look] body"))).toBe(true);
     expect(greater(look, specificity("html[data-pro-look] body"))).toBe(true); // same selector in the 720px media rule
+  });
+});
+
+describe("console Look", () => {
+  const bundle = spec.bundles.console as unknown as { scope: string; colors: Record<"light" | "dark", Record<string, string>> };
+  const bodyOf = (selector: string) => {
+    const at = block.indexOf(`\n${selector} {\n`);
+    if (at < 0) throw new Error(`Missing ${selector}`);
+    return block.slice(at, block.indexOf("\n}", at));
+  };
+  const pane = '[data-slot="chat-pane"]';
+  const selectors = {
+    light: [":root:not(.dark) body.style-console", `html:not([data-ease-contrast="more"]) ${pane}`],
+    dark: [":root.dark body.style-console", `html.dark:not([data-ease-contrast="more"]) ${pane}`],
+  };
+
+  test("the chat pane takes type, radius and motion tokens at every contrast setting", () => {
+    expect(bundle.scope).toBe(pane);
+    for (const selector of [":root body.style-console", pane]) {
+      const body = bodyOf(selector);
+      for (const declaration of [
+        '--font-sans: ui-rounded,', "--radius-card: 22px;", "--composer-radius: 24px;", "--composer-compact-radius: 24px;",
+        "--aui-message-font-size: 1.0625rem;", "--aui-message-line-height: 1.6;",
+        "--motion-duration-quick: 150ms;", "--motion-duration-base: 200ms;", "--motion-duration-move: 260ms;", "--motion-duration-slow: 300ms;",
+        "--motion-ease-enter: cubic-bezier(0.215, 0.61, 0.355, 1);", "--motion-ease-leave: cubic-bezier(0.55, 0.055, 0.675, 0.19);", "--motion-ease-move: cubic-bezier(0.645, 0.045, 0.355, 1);",
+      ]) expect(body).toContain(declaration);
+      expect(body).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    }
+    expect(bodyOf(pane)).toContain("font-family: var(--font-sans);");
+    expect(bodyOf(pane)).not.toMatch(/--(rail|density|type-scale)/);
+    expect(block).not.toContain("light-dark(#");
+  });
+
+  test("colors are explicit light and dark rules, and the chat scope yields to more contrast", () => {
+    for (const scheme of ["light", "dark"] as const) for (const selector of selectors[scheme]) {
+      const body = bodyOf(selector);
+      for (const [name, value] of Object.entries(bundle.colors[scheme])) expect(body).toContain(`--${name}: ${value};`);
+      if (selector.includes(pane)) for (const declaration of ["background: var(--background);", "color: var(--foreground);", "--surface-card: var(--card);"]) expect(body).toContain(declaration);
+    }
+    for (const match of block.matchAll(/([^{}\n]+) \{[^}]*--background:[^}]*\}/g)) {
+      if (match[1]!.includes(pane)) expect(match[1]).toContain(':not([data-ease-contrast="more"])');
+    }
+  });
+
+  test("text pairs pass WCAG AA in both themes", () => {
+    const luminance = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    for (const scheme of ["light", "dark"] as const) {
+      const c = bundle.colors[scheme];
+      for (const [text, surface] of [["foreground", "background"], ["muted-foreground", "background"], ["primary-foreground", "primary"], ["card-foreground", "card"]] as const) {
+        const [hi, lo] = [luminance(c[text]!), luminance(c[surface]!)].sort((a, b) => b - a);
+        expect((hi! + 0.05) / (lo! + 0.05), `${scheme} ${text}/${surface}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   });
 });

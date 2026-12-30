@@ -10,7 +10,31 @@ export const TOKENS_PATH = join(UI, "src", "tokens.css");
 const vars = [["--font-sans", "font_sans"], ["--font-display", "font_display"], ["--font-weight-title", "font_weight_title"], ["--font-weight-body", "font_weight_body"], ["--letter-spacing-title", "letter_spacing_title"], ["--type-scale", "type_scale"], ["--density-scale", "density_scale"], ["--radius-card", "radius_card"], ["--radius-thumb", "radius_thumb"], ["--radius-pill", "radius_pill"], ["--tile-aspect", "tile_aspect"], ["--surface-step", "surface_step"], ["--hairline-alpha", "hairline_alpha"], ["--card-edge", "card_edge"], ["--header-edge", "header_edge"], ["--rail-width", "rail_width"], ["--rail-icon-size", "rail_icon"], ["--rail-width-expanded", "rail_width_expanded"], ["--rail-row-height", "rail_row_height"], ["--rail-label-size", "rail_label_size"], ["--rail-group-heading-size", "rail_group_heading_size"], ["--rail-padding", "rail_padding"], ["--glass-blur", "glass_blur"], ["--nav-active", "nav_active"], ["--motion-pill", "motion_pill_ms"], ["--hover-lift", "hover_lift"]] as const;
 const typeVars = [["--look-weight-title", "title_weight"], ["--look-tracking-title", "title_tracking"], ["--look-weight-hero", "hero_weight"], ["--look-tracking-hero", "hero_tracking"], ["--look-weight-section", "section_weight"], ["--look-tracking-section", "section_tracking"]] as const;
 type Bundle = Record<string, string | number | { light: number; dark: number } | null>;
-type Looks = { bundles: Record<string, Bundle>; looks: Record<string, string> };
+/** Optional on a bundle: its own colors, extra custom properties and a second CSS scope that wears the Look without the body class. */
+type Skin = { scope?: string; colors?: Record<"light" | "dark", Record<string, string>>; extra?: Record<string, string> };
+type Looks = { bundles: Record<string, Bundle & Skin>; looks: Record<string, string> };
+
+/** The roles tokens.css derives on the body; a narrower scope derives them again from its own colors. */
+const surfaces = ["--surface-page: var(--background);", "--surface-card: var(--card);", "--surface-pane: color-mix(in oklab, var(--card) 68%, var(--muted));", "--surface-sidebar: var(--sidebar);", "--surface-stage: color-mix(in oklab, var(--background), var(--foreground) 6%);", "--surface-0: var(--surface-page);", "--surface-1: var(--surface-card);", "--surface-2: var(--surface-pane);", "--surface-glass: color-mix(in srgb, var(--surface-card) 84%, transparent);", "--accent-create: var(--primary);"].map((line) => `  ${line}`);
+
+function skinRules(look: string, { scope, colors }: Skin, emitted: string[]): string[] {
+  const rules: string[] = [];
+  const rule = (selector: string, body: string[]) => rules.push(`${selector} {\n${body.join("\n")}\n}`);
+  if (scope) {
+    // Layout scale and rail sizing belong to the whole app, not to one pane.
+    const own = emitted.filter((line) => !/^\s*--(rail-|type-scale|density-scale)/.test(line));
+    rule(scope, [...own, "  font-family: var(--font-sans);"]);
+  }
+  if (!colors) return rules;
+  for (const scheme of ["light", "dark"] as const) {
+    const body = Object.entries(colors[scheme]).map(([name, value]) => `  --${name}: ${value};`);
+    const mode = scheme === "light" ? ":not(.dark)" : ".dark";
+    rule(`:root${mode} body.style-${look}`, body);
+    // More contrast keeps the person's own colors in the scope.
+    if (scope) rule(`html${mode === ".dark" ? ".dark" : ""}:not([data-ease-contrast="more"]) ${scope}`, [...body, ...surfaces, ...(scheme === "dark" ? ["  --surface-stage: color-mix(in srgb, var(--background), black 34%);"] : []), "  background: var(--background);", "  color: var(--foreground);"]);
+  }
+  return rules;
+}
 
 export function stripBlock(css: string): string {
   let base = css;
@@ -57,7 +81,9 @@ export function renderLookBlock(data: Looks): string {
     if (bundleName !== "standard") {
       emitted.push("  --radius: var(--radius-card);", "  --radius-sm: calc(var(--radius-card) - 4px);", "  --radius-md: var(--radius-card);", "  --radius-lg: var(--radius-card);", "  --radius-xl: calc(var(--radius-card) + 4px);", "  --radius-2xl: calc(var(--radius-card) + 8px);", "  --radius-3xl: calc(var(--radius-card) + 12px);", "  --radius-4xl: calc(var(--radius-card) + 16px);");
     }
+    for (const [variable, value] of Object.entries(b.extra ?? {})) emitted.push(`  ${variable}: ${value};`);
     lines.push(`:root body.style-${look} {\n${emitted.join("\n")}\n}`);
+    lines.push(...skinRules(look, b, emitted));
     if (b.card_edge !== null) {
       lines.push(`:root body.style-${look} {\n  --elev-1-border: var(--card-edge-border);\n  --elev-1-shadow: var(--card-edge-shadow);\n}\n:root body.style-${look} [data-slot="kit-card"] {\n  border-color: var(--card-edge-border);\n}`);
     }

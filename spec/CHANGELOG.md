@@ -1,3 +1,7 @@
+## [spec-v0.1.641] - 2026-12-29
+
+- `ui/looks.json`: a bundle may carry `colors` (light and dark), `extra` custom properties and a `scope` selector; adds the `console` bundle and Look. Additive.
+
 ## [spec-v0.1.640] - 2026-12-29
 
 - Settings wording names roles instead of ages: the blocked-sites page is "By role", and style copy no longer speaks of an age limit. No keys, defaults or behavior changed.
