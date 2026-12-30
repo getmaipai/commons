@@ -6,6 +6,7 @@ import json
 import logging
 import threading
 import time
+from collections import deque
 from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from urllib.parse import urlparse
@@ -19,6 +20,8 @@ Handler = Callable[[dict], dict | None]
 
 # Home sends a heartbeat every 15 s; three missed ones mean the link is dead even though the socket still looks open.
 SILENCE_LIMIT_S = 45.0
+STABLE_CONNECTION_S = 60.0
+SEEN_ID_LIMIT = 4096
 
 
 def _refused_sign_in(exc: Exception) -> bool:
@@ -52,6 +55,7 @@ class CommandChannel:
         ssl_context: object | None = None,
         heartbeat_s: float | None = None,
         on_auth_failure: Callable[[], None] | None = None,
+        reply_handler: Callable[[dict], None] | None = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.session_cookie = session_cookie
@@ -81,7 +85,9 @@ class CommandChannel:
         self._ssl_context = ssl_context
         self._heartbeat_s = heartbeat_s
         self._on_auth_failure = on_auth_failure
+        self._reply_handler = reply_handler
         self._processed_ids: set[str] = set()
+        self._processed_order: deque[str] = deque()
         self.last_event_id: str | None = None
         self._ws_lock = threading.Lock()
         self._ws: ClientConnection | None = None
@@ -163,6 +169,11 @@ class CommandChannel:
             ws.send(json.dumps({"type": "heartbeat", "device_time": device_time}))
             return
         if message_type != "device-command":
+            if self._reply_handler is not None:
+                try:
+                    self._reply_handler(message)
+                except Exception:
+                    logger.warning("command channel reply handler failed", exc_info=True)
             return
         event_id = message.get("id")
         kind = message.get("kind")
@@ -189,6 +200,9 @@ class CommandChannel:
             # Record before sending the ack so an interrupted ack cannot
             # repeat a successful side effect when the event is replayed.
             self._processed_ids.add(event_id)
+            self._processed_order.append(event_id)
+            if len(self._processed_order) > SEEN_ID_LIMIT:
+                self._processed_ids.remove(self._processed_order.popleft())
         ack: dict = {"type": "ack", "id": event_id}
         if self._ack_fields is not None:
             ack.update(self._ack_fields(response_state if isinstance(response_state, dict) else None))
@@ -230,11 +244,13 @@ class CommandChannel:
                     ping_interval=None,
                     **extra,
                 ) as ws:
-                    delay = self._reconnect_delay_s
+                    opened_at = self._clock()
                     self._set_ws(ws)
                     try:
                         self._receive(ws, stop_event)
                     finally:
+                        if self._clock() - opened_at >= STABLE_CONNECTION_S:
+                            delay = self._reconnect_delay_s
                         self._set_ws(None)
             except (ConnectionClosed, OSError, TimeoutError, ValueError) as exc:
                 if not stop_event.is_set():
