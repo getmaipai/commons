@@ -93,3 +93,18 @@ test("split: one level on offer shows as plain words, and a risky mode is drawn 
   expect(pill.getAttribute("data-tone")).toBe("risky");
   expect(pill.className).toContain("status-attention-ink");
 });
+
+test("composerUnderRow: the notice sits above the box and every chooser sits in the row under it, with no modes at all", () => {
+  function Under() {
+    const runtime = useLocalRuntime(adapter);
+    return <AssistantRuntimeProvider runtime={runtime}><Thread components={{ composerDensity: "compact", composerUnderRow: true, ComposerNotice: () => <span>waiting</span>, ComposerFooterStart: () => <span data-slot="folder">folder</span>, ComposerFooterLead: () => <span data-slot="model">model</span>, ComposerFooterEnd: () => <span data-slot="ring">ring</span> }} /></AssistantRuntimeProvider>;
+  }
+  const view = render(<Under />);
+  const footer = view.container.querySelector('[data-slot="aui_composer-footer"]')!;
+  expect(footer.getAttribute("data-row")).toBe("under");
+  expect(Array.from(footer.querySelectorAll('[data-slot="folder"], [data-slot="model"], [data-slot="ring"]')).map((el) => el.getAttribute("data-slot"))).toEqual(["folder", "model", "ring"]);
+  const shell = view.container.querySelector('[data-slot="aui_composer-shell"]')!;
+  const notice = view.container.querySelector('[data-slot="aui_composer-notice"]')!;
+  expect(notice.compareDocumentPosition(shell) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(shell.querySelector('[data-slot="model"]')).toBeNull();
+});

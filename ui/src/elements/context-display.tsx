@@ -56,7 +56,7 @@ const getStrokeColor = (percent: number): string => {
   return "stroke-foreground";
 };
 
-const getBarColor = (percent: number): string => {
+export const getBarColor = (percent: number): string => {
   const severity = getUsageSeverity(percent);
   if (severity === "critical") return "bg-destructive";
   if (severity === "warning") return "bg-status-warning";

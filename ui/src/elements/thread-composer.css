@@ -238,3 +238,30 @@
   align-items: center;
   gap: 0;
 }
+
+/* `composerUnderRow`: the bare row under the box. No box of its own; sizes are the caller's `--composer-under-*`. A phone keeps 44px targets. */
+[data-slot="aui_composer-footer"][data-row="under"] {
+  margin-top: var(--composer-under-gap, 8px);
+  column-gap: var(--composer-under-spacing, 14px);
+  font-size: var(--composer-under-text-size, 13px);
+  line-height: 1.5;
+}
+
+[data-slot="aui_composer-footer"][data-row="under"] > [data-slot] {
+  column-gap: var(--composer-under-spacing, 14px);
+}
+
+[data-slot="aui_composer-footer"][data-row="under"] :where(button) {
+  font-size: inherit;
+}
+
+[data-slot="aui_composer-footer"][data-row="under"] :where(svg) {
+  width: var(--composer-under-icon-size, 15px);
+  height: var(--composer-under-icon-size, 15px);
+}
+
+@media (max-width: 639px) {
+  [data-slot="aui_composer-footer"][data-row="under"] :where(button) {
+    min-height: 44px;
+  }
+}

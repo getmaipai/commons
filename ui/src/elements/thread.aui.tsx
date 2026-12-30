@@ -352,6 +352,9 @@ export type ThreadComponents = {
   composerDensity?: ComposerDensity | undefined;
   /** "disc" draws Add and the mic as quiet round discs, the mic in the accent while the box is empty and Send muted while it cannot send. */
   composerControls?: "disc" | undefined;
+  /** The box holds only Add, the field, the mic, voice and Send; every other control sits in a bare row under it: `ComposerFooterStart` on
+   * the left, then `ComposerFooterLead`, the mode pill and `ComposerFooterEnd` on the right. `ComposerNotice` moves above the box. */
+  composerUnderRow?: boolean | undefined;
   /** Compact talk pill using the same assistant-ui composer primitives and state. */
   composerVariant?: ComposerVariant | undefined;
   ComposerInputOverride?: ComponentType | undefined;
@@ -1312,7 +1315,7 @@ export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Inpu
 };
 
 const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCommand[] }> = ({ autoFocus, slashCommands }) => {
-  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerControls, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes, dictationNote } = useContext(ThreadComponentsContext);
+  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerControls, composerUnderRow, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes, dictationNote } = useContext(ThreadComponentsContext);
   const dictating = useAuiState((st) => st.composer.dictation != null);
   const aui = useAui();
   const text = useAuiState((st) => st.composer.text);
@@ -1333,7 +1336,7 @@ const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCom
     <ComposerPrimitive.Unstable_TriggerPopoverRoot>
     <ComposerPrimitive.Root data-tour={composerTourId} className="aui-composer-root relative flex w-full flex-col">
       {slashCommands?.length ? <ComposerSlashCommands commands={slashCommands} removeOnExecute /> : null}
-      {composerModes?.placement === "footer" && composerModes.footerAlign === "split" && ComposerNotice ? (
+      {(composerUnderRow || (composerModes?.placement === "footer" && composerModes.footerAlign === "split")) && ComposerNotice ? (
         <div data-slot="aui_composer-notice" data-place="above" className="text-muted-foreground w-full whitespace-normal px-2.5 pb-1.5 text-xs leading-5 empty:hidden"><ComposerNotice /></div>
       ) : null}
       <ComposerPrimitive.AttachmentDropzone asChild>
@@ -1402,12 +1405,12 @@ const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCom
         </DraftRestoreRegionContext.Provider>
       </ComposerPrimitive.AttachmentDropzone>
       {dictating && dictationNote ? <p data-slot="composer-dictation-note" role="status" className="text-muted-foreground px-2.5 pt-1 text-xs">{dictationNote}</p> : null}
-      {composerModes?.placement === "footer" && composerModes.footerAlign === "split" ? (
-        <div data-slot="aui_composer-footer" data-align="split" className="text-muted-foreground flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0 px-1.5 text-xs leading-6">
+      {composerUnderRow || (composerModes?.placement === "footer" && composerModes.footerAlign === "split") ? (
+        <div data-slot="aui_composer-footer" data-align="split" data-row={composerUnderRow ? "under" : undefined} className="text-muted-foreground flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0 px-1.5 text-xs leading-6">
           <div data-slot="aui_composer-footer-start" className="flex min-w-0 flex-wrap items-center gap-x-3">{ComposerFooterStart ? <ComposerFooterStart /> : null}</div>
           <div data-slot="aui_composer-footer-end" className="flex min-w-0 flex-wrap items-center justify-end gap-x-2">
             {ComposerFooterLead ? <ComposerFooterLead /> : null}
-            <ComposerFooterControls composerModes={composerModes} split />
+            {composerModes ? <ComposerFooterControls composerModes={composerModes} split /> : null}
             {ComposerFooterEnd ? <ComposerFooterEnd /> : null}
           </div>
         </div>
@@ -1511,7 +1514,7 @@ function useDictationFinish() {
 }
 
 const ComposerAction: FC<{ pill?: boolean }> = ({ pill = false }) => {
-  const { ComposerExtra, ComposerAddAttachmentOverride, ComposerExtraEnd, composerModes, sendHeld: sendHeldProp, sendButtonTourId } = useContext(ThreadComponentsContext);
+  const { ComposerExtra, ComposerAddAttachmentOverride, ComposerExtraEnd, composerModes, sendHeld: sendHeldProp, sendButtonTourId, composerUnderRow } = useContext(ThreadComponentsContext);
   const engineDownNow = useEngineDown().down;
   const sendHeld = sendHeldProp || engineDownNow;
   const dictation = useDictationFinish();
@@ -1527,7 +1530,7 @@ const ComposerAction: FC<{ pill?: boolean }> = ({ pill = false }) => {
     <div className="aui-composer-action-wrapper relative flex min-w-0 items-center justify-between gap-2">
       <div className={cn("flex items-center gap-1.5", composerModes && "min-w-0 flex-1")}>
         {ComposerAddAttachmentOverride ? <ComposerAddAttachmentOverride /> : <ComposerAddAttachment />}
-        {composerModes && composerModes.placement !== "footer" ? <ComposerModeLeading composerModes={composerModes} /> : null}
+        {composerModes && composerModes.placement !== "footer" && !composerUnderRow ? <ComposerModeLeading composerModes={composerModes} /> : null}
         {ComposerExtra && <ComposerExtra />}
       </div>
       <div className="flex items-center gap-1.5">
