@@ -205,3 +205,14 @@ describe("ChatHeader reserveEnd", () => {
     expect(without.container.querySelector("header")?.className).not.toContain("pe-28");
   });
 });
+
+describe("ChatHeader stacked identity", () => {
+  test("puts the name under the picture, centered, with the start slot at the left", () => {
+    const { getByRole, getByText } = render(<ChatHeader identityLayout="stacked" name="Marlow" media={<span>portrait</span>} start={<span>Trip plans</span>} onOpenCompanionPane={() => {}} />);
+    const pill = getByRole("button", { name: "Companion settings" });
+    expect(pill.className.split(/\s+/)).toContain("flex-col");
+    expect(pill.textContent).toContain("Marlow");
+    expect(getByText("Trip plans")).toBeTruthy();
+    expect(pill.textContent).not.toContain("Trip plans");
+  });
+});

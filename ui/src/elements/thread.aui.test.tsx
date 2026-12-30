@@ -10,9 +10,9 @@ import type { CompanionClips } from "./companion-avatar-machine";
 afterEach(cleanup);
 
 const speakerMessages = (speakers: Array<{ companion_id: string; name: string; via?: string }>) => speakers.map((speaker) => ({ role: "assistant" as const, content: [{ type: "text" as const, text: "Hello" }], metadata: { custom: { answered_by: speaker } } }));
-function SpeakerHarness({ speakers, enabled = true }: { speakers: Array<{ companion_id: string; name: string; via?: string }>; enabled?: boolean }) {
+function SpeakerHarness({ speakers, enabled = true, changesOnly }: { speakers: Array<{ companion_id: string; name: string; via?: string }>; enabled?: boolean; changesOnly?: boolean }) {
   const runtime = useLocalRuntime(adapter, { initialMessages: speakerMessages(speakers) });
-  return <AssistantRuntimeProvider runtime={runtime}><Thread components={enabled ? { speakerMarker: { joinedLabel: (name) => `${name} joined for one question` } } : undefined} /></AssistantRuntimeProvider>;
+  return <AssistantRuntimeProvider runtime={runtime}><Thread components={enabled ? { speakerMarker: { joinedLabel: (name) => `${name} joined for one question`, changesOnly } } : undefined} /></AssistantRuntimeProvider>;
 }
 
 describe("Thread speaker marker", () => {
@@ -35,6 +35,23 @@ describe("Thread speaker marker", () => {
   test("does nothing when the prop is absent", () => {
     render(<SpeakerHarness speakers={[{ companion_id: "a", name: "Ari" }]} enabled={false} />);
     expect(document.querySelector('[data-slot="aui_speaker-marker"]')).toBeNull();
+  });
+});
+
+describe("Thread speaker marker, changes only", () => {
+  const marks = () => document.querySelectorAll('[data-slot="aui_speaker-marker"]');
+  const show = (speakers: Array<{ companion_id: string; name: string; via?: string }>) => render(<SpeakerHarness speakers={speakers} changesOnly />);
+  test("leaves a one-speaker thread unmarked", () => {
+    show([{ companion_id: "a", name: "Ari" }, { companion_id: "a", name: "Ari" }]);
+    expect(marks()).toHaveLength(0);
+  });
+  test("marks only the reply where the speaker changes", () => {
+    show([{ companion_id: "a", name: "Ari" }, { companion_id: "b", name: "Bo" }, { companion_id: "b", name: "Bo" }]);
+    expect(marks()).toHaveLength(1);
+  });
+  test("still marks a mention", () => {
+    show([{ companion_id: "a", name: "Ari", via: "mention" }]);
+    expect(marks()).toHaveLength(1);
   });
 });
 

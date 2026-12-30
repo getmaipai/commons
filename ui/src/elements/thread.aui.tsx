@@ -404,8 +404,9 @@ export type ThreadComponents = {
    * aloud, feedback, the More menu, the branch picker and typing stay
    * as they are. Unset, nothing changes. */
   engineDown?: string | undefined;
-  /** Draws a marker when an assistant turn is attributed to a new companion. */
-  speakerMarker?: { joinedLabel: (name: string) => string; fallbackPoster?: (speaker: SpeakerMarkerAnsweredBy) => string | undefined } | undefined;
+  /** Draws a marker when an assistant turn is attributed to a new companion. With `changesOnly` the first reply is never marked
+   * (the chat's own header already names the speaker): only a reply whose speaker differs from the one before it, or a mention. */
+  speakerMarker?: { joinedLabel: (name: string) => string; fallbackPoster?: (speaker: SpeakerMarkerAnsweredBy) => string | undefined; changesOnly?: boolean | undefined } | undefined;
   /** Draws a face beside every attributed reply, with an optional live player for the running reply. */
   replyFace?: {
     portrait: (speaker: SpeakerMarkerAnsweredBy) => string | undefined;
@@ -1667,7 +1668,7 @@ const AssistantMessage: FC = () => {
     const current = s.message.metadata.custom?.answered_by as SpeakerMarkerAnsweredBy | null | undefined;
     if ((!speakerMarker && !replyFace) || !current) return false;
     const previous = s.thread.messages.slice(0, s.message.index).reverse().find((message) => message.role === "assistant")?.metadata.custom?.answered_by as SpeakerMarkerAnsweredBy | null | undefined;
-    return current.via === "mention" || (previous ? previous.companion_id !== current.companion_id : current.companion_id !== "default");
+    return current.via === "mention" || (previous ? previous.companion_id !== current.companion_id : !speakerMarker?.changesOnly && current.companion_id !== "default");
   });
   const messageStatus = useAuiState((s) => s.message.status);
   const messageId = useAuiState((s) => s.message.id);

@@ -1,3 +1,8 @@
+## [ui-v0.5.1061] - 2026-12-30
+
+- `ChatHeader` takes `identityLayout="stacked"` (picture over name, true center) and `start` (left slot).
+- Thread: `speakerMarker.changesOnly` marks only a reply whose speaker changes, or a mention.
+
 ## [ui-v0.5.1058] - 2026-12-30
 
 - `ToolFallback.Trigger` row variant takes `label` (the host's own words) and `expandable={false}` (a plain line).
