@@ -1,6 +1,6 @@
 """What a bot tells Home about who is speaking and where: the ``direction`` and ``evidence`` messages and the clip Home may ask for.
 
-Commons defines the behavior (capability ``speaker_evidence_feed``): the messages, the shape of one ``source_evidence`` v1 sample,
+Commons defines the behavior (capability ``speaker_evidence_feed``): the messages, the shape of one ``source_evidence`` sample,
 the ``send_clip`` and ``send_evidence`` commands Home sends, and ``ClipCapture``. A bot implements only the seams: where the voice
 came from (``VoiceBearing``) and where a face is (``FaceBearing``), in degrees for its own body. A bot with one microphone and no
 direction sends no ``direction`` and a sample without a bearing is not built; a bot that cannot hear a direction leaves the
@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from typing import Any, Protocol, runtime_checkable
+
+from maipai_bot_host import capabilities
 
 SEND_CLIP = "send_clip"
 SEND_EVIDENCE = "send_evidence"
@@ -33,6 +35,15 @@ class FaceBearing(Protocol):
     def faces(self) -> Sequence[tuple[float, float]] | None: ...
 
 
+@runtime_checkable
+class MicArray(Protocol):
+    """Seam: microphone array beam readings and raw microphone levels, or ``None`` when unavailable."""
+
+    def beams(self) -> Sequence[dict[str, Any]] | None: ...
+
+    def mic_levels_dbfs(self) -> Sequence[float] | None: ...
+
+
 def direction_message(rad: float) -> dict[str, Any]:
     """Home's voice-direction hint, in radians."""
     return {"type": "direction", "rad": rad}
@@ -51,8 +62,9 @@ def source_sample(
     t_ns: int,
     self_voice: bool = False,
     loudspeaker: bool = False,
+    mic_array: MicArray | None = None,
 ) -> dict[str, Any]:
-    """One ``source_evidence`` v1 sample. ``faces`` is ``None`` when there is no picture, ``[]`` when a picture shows no face.
+    """One ``source_evidence`` sample. ``faces`` is ``None`` when there is no picture, ``[]`` when a picture shows no face.
 
     The bot's own voice or a replay of it is never a person: no face and no look, and Home gets a plain no. A loudspeaker with no
     face at the voice is flagged ``replay_suspect``.
@@ -72,6 +84,15 @@ def source_sample(
         out.update(faces=[], looked=False, self_voice=True)
     elif loudspeaker and not shown:
         out.update(looked=False, replay_suspect=True)
+    if mic_array is not None and capabilities.supports("mic_array"):
+        beams = mic_array.beams()
+        levels = mic_array.mic_levels_dbfs()
+        if beams is not None or levels is not None:
+            out["v"] = 2
+            if beams is not None:
+                out["beams"] = [dict(beam) for beam in beams]
+            if levels is not None:
+                out["mic_levels_dbfs"] = list(levels)
     return out
 
 

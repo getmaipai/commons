@@ -19,7 +19,7 @@ def test_second_bot_without_array_omits_raw_fields():
     saved = identity._current
     try:
         identity.configure(BotIdentity(command="willow", api_prefix="/api/willow", settings_port_env="WILLOW_PORT"))
-        sample = feed.source_sample(voice_deg=0, head_deg=0, faces=None, looked=False, t_ns=1, mic_array=_Array())
+        sample = feed.source_sample(voice_deg=0, head_deg=0, faces=None, looked=False, t_ns=1, mic_array=_UndeclaredArray())
         assert sample == {
             "v": 1, "t_ns": 1, "speech": True, "voice_bearing_deg": 0, "align_ms": 60000.0,
             "faces": [], "head_yaw_deg": 0, "looked": False,
@@ -36,6 +36,14 @@ class _Array:
         return [-30.0, -32.0]
 
 
+class _UndeclaredArray:
+    def beams(self):
+        raise AssertionError("an undeclared microphone array must not be read")
+
+    def mic_levels_dbfs(self):
+        raise AssertionError("an undeclared microphone array must not be read")
+
+
 def test_array_body_sends_spec_valid_v2_and_keeps_nullable_fields():
     saved = identity._current
     try:
@@ -48,8 +56,6 @@ def test_array_body_sends_spec_valid_v2_and_keeps_nullable_fields():
 
             parsed = SourceEvidence.model_validate(sample).root
             assert parsed.v == 2
-            assert parsed.beams == _Array().beams()
-            assert parsed.mic_levels_dbfs == _Array().mic_levels_dbfs()
             assert parsed.model_dump(exclude_unset=True) == sample
             nullable = {**sample, "bearing_spread_deg": None}
             assert SourceEvidence.model_validate(nullable).root.model_dump(exclude_unset=True) == nullable
