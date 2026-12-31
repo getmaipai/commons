@@ -1,6 +1,7 @@
 ## [Unreleased]
 
 - Stored mood: `companion_state.mood.MoodState` keeps a pleasure, arousal, dominance vector that halves every 3 hours and survives a restart.
+- Mood decay: `expression.decay.MoodChain` steps a shown mood down to neutral (embarrassed, happy, neutral); a touch restarts the step.
 
 ## [0.123.0] - 2026-12-30
 - Command channel: the reconnect delay resets only after a connection that lasted a minute, non-command frames reach an optional `reply_handler`, and remembered command ids are capped.
