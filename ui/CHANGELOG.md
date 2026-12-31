@@ -1,3 +1,9 @@
+## [ui-v0.5.1073] - 2026-12-30
+
+- `ComposerAgentPicker` side menus open to the right: the list hangs from the control and moves left only as far as they need; they open leftward only in a window with no room.
+- A submenu row takes `disabled`, and a submenu takes `notes`, read-only lines under its rows.
+- `Thread` has a `ComposerHoldLine` slot: one line under the composer box that says why Send is held.
+
 ## [ui-v0.5.1072] - 2026-12-31
 
 - `CharacterHero` takes `showName={false}` for a page whose heading already shows the name.

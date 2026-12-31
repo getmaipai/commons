@@ -397,6 +397,8 @@ export type ThreadComponents = {
   emptyLayout?: "center" | "top" | undefined;
   ComposerQueue?: ComponentType | undefined;
   sendHeld?: boolean | undefined;
+  /** One muted line under the composer box, in every layout: why Send is held. Draws nothing when the component returns null. */
+  ComposerHoldLine?: ComponentType | undefined;
   onEditSend?: ((messageId: string, turnId?: string) => void) | undefined;
   /** ENGINE-DOWN-UI-01: set (to a short reason such as "Chat is paused")
    * while the engine behind the thread cannot answer. Every part that
@@ -1320,7 +1322,7 @@ export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Inpu
 };
 
 const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCommand[] }> = ({ autoFocus, slashCommands }) => {
-  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerControls, composerUnderRow, composerContext, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes, dictationNote } = useContext(ThreadComponentsContext);
+  const { ComposerInputOverride, ComposerQuotePreview, ComposerNotice, ComposerFooterEnd, ComposerFooterStart, ComposerFooterLead, sendHeld: sendHeldProp, composerDensity, composerControls, composerUnderRow, composerContext, composerVariant, composerNoticeLayout, composerNoticeReserve, composerPlaceholder, composerTourId, composerModes, dictationNote, ComposerHoldLine } = useContext(ThreadComponentsContext);
   const dictating = useAuiState((st) => st.composer.dictation != null);
   const aui = useAui();
   const text = useAuiState((st) => st.composer.text);
@@ -1449,6 +1451,7 @@ const Composer: FC<{ autoFocus: boolean; slashCommands?: readonly ThreadSlashCom
           {ComposerNotice && <ComposerNotice />}
         </div>
       )}
+      {ComposerHoldLine ? <div data-slot="aui_composer-hold" className="text-muted-foreground w-full px-2.5 pt-1 text-center text-xs leading-5 empty:hidden"><ComposerHoldLine /></div> : null}
     </ComposerPrimitive.Root>
     </ComposerPrimitive.Unstable_TriggerPopoverRoot>
   );

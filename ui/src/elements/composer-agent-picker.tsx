@@ -12,8 +12,10 @@ const BackIcon = getIcon("chevron-left");
 const CheckIcon = getIcon("check-plain");
 
 /** One row of a submenu. A leaf is a choice (checked when `selected`); a row with `rows` shows `value` and opens one level more. */
-export interface ComposerPickerRow { id: string; label: string; detail?: string; selected?: boolean; value?: string; rows?: readonly ComposerPickerRow[]; onSelect?: () => void }
-export interface ComposerPickerSubmenu { rows: readonly ComposerPickerRow[] }
+export interface ComposerPickerRow { id: string; label: string; detail?: string; selected?: boolean; value?: string; rows?: readonly ComposerPickerRow[]; onSelect?: () => void; /** Shown, but cannot be chosen (for example a provider that is out of usage). */ disabled?: boolean }
+/** One read-only line under a side menu's rows, for example "5 hour limit" and "100% used, resets 3:40 PM". */
+export interface ComposerPickerNote { id: string; label: string; value?: string }
+export interface ComposerPickerSubmenu { rows: readonly ComposerPickerRow[]; notes?: readonly ComposerPickerNote[] }
 
 export interface ComposerPickerOption { value: string; label: string; /** A short phrase at the end of the row, for example "most capable". */ detail?: string }
 
@@ -87,6 +89,12 @@ const HEADER_ROOM = 72;
 /** Below this viewport width (the `sm` breakpoint) the menu is a full-width bottom sheet. */
 const PHONE_WIDTH = 640;
 const EDGE_ROOM = 12;
+/** Widths of a side menu (w-56), a level under it (w-44), and the list's own width when it cannot be measured (w-60). */
+const SIDE_WIDTH = 224;
+const DEEP_WIDTH = 176;
+const LIST_WIDTH = 240;
+/** Menu padding and borders around the columns. */
+const CHROME = 16;
 
 function Section({ section }: { section: ComposerPickerSection }) {
   return (
@@ -142,25 +150,35 @@ function Detail({ detail, hideTitle }: { detail: ComposerPickerDetail; hideTitle
 const COMPACT = "min-h-7 gap-2 py-0.5 text-[13px] max-sm:min-h-11";
 
 /** One open level of a submenu: its own menu of rows. */
-function Level({ label, rows, onLeaf, onOpen, onBack, wide }: { label: string; rows: readonly ComposerPickerRow[]; onLeaf: (row: ComposerPickerRow) => void; onOpen: (row: ComposerPickerRow | null) => void; onBack?: () => void; wide: boolean }) {
+function Level({ label, rows, notes, deep, onLeaf, onOpen, onBack, wide }: { label: string; rows: readonly ComposerPickerRow[]; notes?: readonly ComposerPickerNote[] | undefined; deep: boolean; onLeaf: (row: ComposerPickerRow) => void; onOpen: (row: ComposerPickerRow | null) => void; onBack?: () => void; wide: boolean }) {
   return (
-    <div role="menu" aria-label={label} data-slot="composer-agent-submenu" className="flex min-w-0 flex-col content-start gap-0.5 sm:w-60 sm:border-border sm:border-e sm:px-1">
+    <div role="menu" aria-label={label} data-slot="composer-agent-submenu" className={cn("flex min-w-0 flex-col content-start gap-0.5 sm:shrink-0 sm:px-1", deep ? "sm:w-44" : "sm:w-56")}>
       {onBack ? (
         <ComposerMenuItem role="menuitem" className={COMPACT} onClick={onBack}><BackIcon aria-hidden="true" className="size-4" />{i18n._({ id: "ui.Back", message: "Back" })}</ComposerMenuItem>
       ) : null}
       {rows.map((row) => row.rows ? (
-        <ComposerMenuItem key={row.id} role="menuitem" aria-haspopup="menu" className={COMPACT} onMouseEnter={() => { if (wide) onOpen(row); }} onClick={() => onOpen(row)} onKeyDown={(event) => { if (event.key === "ArrowRight") onOpen(row); }}>
+        <ComposerMenuItem key={row.id} role="menuitem" aria-haspopup="menu" disabled={row.disabled} className={cn(COMPACT, row.disabled && "opacity-50")} onMouseEnter={() => { if (wide) onOpen(row); }} onClick={() => onOpen(row)} onKeyDown={(event) => { if (event.key === "ArrowRight") onOpen(row); }}>
           <span className="flex-1 text-start">{row.label}</span>
           {row.value ? <span className="text-muted-foreground text-[11px]">{row.value}</span> : null}
           <SubmenuIcon aria-hidden="true" className="text-muted-foreground size-4" />
         </ComposerMenuItem>
       ) : (
-        <ComposerMenuItem key={row.id} role="menuitemradio" aria-checked={Boolean(row.selected)} className={COMPACT} onMouseEnter={() => { if (wide) onOpen(null); }} onClick={() => onLeaf(row)}>
+        <ComposerMenuItem key={row.id} role="menuitemradio" aria-checked={Boolean(row.selected)} disabled={row.disabled} className={cn(COMPACT, row.disabled && "opacity-50")} onMouseEnter={() => { if (wide) onOpen(null); }} onClick={() => onLeaf(row)}>
           <span className="flex-1 text-start">{row.label}</span>
           {row.detail ? <span className="text-muted-foreground text-[11px]">{row.detail}</span> : null}
           <span className="flex size-4 items-center">{row.selected ? <CheckIcon aria-hidden="true" className="size-4" /> : null}</span>
         </ComposerMenuItem>
       ))}
+      {notes?.length ? (
+        <dl data-slot="composer-agent-notes" className="border-border text-muted-foreground mt-1 flex flex-col gap-1 border-t px-2.5 pt-2 pb-1 text-[11px]">
+          {notes.map((note) => (
+            <div key={note.id} className="flex flex-col">
+              <dt>{note.label}</dt>
+              {note.value ? <dd className="tabular-nums">{note.value}</dd> : null}
+            </div>
+          ))}
+        </dl>
+      ) : null}
     </div>
   );
 }
@@ -184,13 +202,16 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   const root = useRef<HTMLDivElement>(null);
   const [inner, setInner] = useState(false);
   const [pointed, setPointed] = useState<string | undefined>();
-  const [fit, setFit] = useState<{ below: boolean; maxHeight: number } | null>(null);
+  // `left` is set where the side menus fit to the right of the list; null keeps the align anchoring, and `flip` opens them leftward.
+  const [fit, setFit] = useState<{ below: boolean; maxHeight: number; left: number | null; maxWidth: number; flip: boolean } | null>(null);
   // The open submenu levels, outermost first: an item id, then row ids.
   const [path, setPath] = useState<readonly string[]>([]);
   const depth = useRef(0);
   depth.current = path.length;
   const open = openProp ?? inner;
   useEffect(() => { if (!open) setPath([]); }, [open]);
+  const hasSide = groups.some((group) => group.items.some((item) => item.submenu));
+  const hasDeep = groups.some((group) => group.items.some((item) => item.submenu?.rows.some((row) => row.rows)));
   const setOpen = (next: boolean) => { setInner(next); onOpenChange?.(next); };
   // Stay inside the viewport: open upward when there is room above the control (below the header), else downward; the menu scrolls inside what is left.
   useEffect(() => {
@@ -203,12 +224,28 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
       const below = window.innerHeight - rect.bottom - EDGE_ROOM;
       const wanted = 18 * 16;
       const down = (above < wanted && below > above) || (side === "below" && below >= 160);
-      setFit({ below: down, maxHeight: Math.max(160, Math.floor(down ? below : above)) });
+      // A cascading menu opens to the right: hang the list from the control's start edge, moved left only as far as the side menus need.
+      let left: number | null = null;
+      let maxWidth = 0;
+      let flip = false;
+      if (hasSide) {
+        const list = root.current!.querySelector('[data-slot="composer-agent-workers"]')?.getBoundingClientRect().width || LIST_WIDTH;
+        const room = list + SIDE_WIDTH + (hasDeep ? DEEP_WIDTH : 0) + CHROME;
+        if (room > window.innerWidth - 2 * EDGE_ROOM) flip = true;
+        else {
+          const trigger = root.current!.querySelector('[data-slot="model-selector-trigger"]')?.getBoundingClientRect() ?? rect;
+          const x = Math.max(EDGE_ROOM, Math.min(trigger.left, window.innerWidth - EDGE_ROOM - room));
+          const menu = root.current!.querySelector<HTMLElement>('[data-slot="composer-menu"]');
+          left = x - (menu?.offsetParent?.getBoundingClientRect().left ?? 0);
+          maxWidth = window.innerWidth - EDGE_ROOM - x;
+        }
+      }
+      setFit({ below: down, maxHeight: Math.max(160, Math.floor(down ? below : above)), left, maxWidth, flip });
     };
     place();
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
-  }, [open, side]);
+  }, [open, side, hasSide, hasDeep]);
   useEffect(() => {
     if (!open) return;
     const away = (event: Event) => { if (root.current && event.target instanceof Node && !root.current.contains(event.target)) { setInner(false); onOpenChange?.(false); } };
@@ -227,10 +264,10 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   const detail = shown?.detail;
   const nested = all.some((item) => item.submenu);
   const wide = typeof window === "undefined" || window.innerWidth >= PHONE_WIDTH;
-  const levels: { key: string; label: string; rows: readonly ComposerPickerRow[] }[] = [];
+  const levels: { key: string; label: string; rows: readonly ComposerPickerRow[]; notes?: readonly ComposerPickerNote[] | undefined }[] = [];
   const top = all.find((item) => item.id === path[0]);
   if (top?.submenu) {
-    levels.push({ key: top.id, label: top.name, rows: top.submenu.rows });
+    levels.push({ key: top.id, label: top.name, rows: top.submenu.rows, notes: top.submenu.notes });
     for (const id of path.slice(1)) {
       const next = levels[levels.length - 1]!.rows.find((row) => row.id === id);
       if (!next?.rows) break;
@@ -277,10 +314,10 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   return (
     <div ref={root} data-slot="composer-agent-picker" data-anchor={anchor} className={anchor === "composer" ? "static" : undefined}>
       <ComposerModelTrigger model={truncate ? splitLabel(label) : label} className={truncate ? "min-w-0 max-w-full whitespace-nowrap" : undefined} open={open} data-slot="model-selector-trigger" aria-label={ariaLabel} title={ariaLabel} aria-haspopup="menu" onClick={() => setOpen(!open)} />
-      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight } : undefined} className={cn("overflow-y-auto overflow-x-hidden", !nested && "@container", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : nested ? "w-max max-w-full" : menuWidth === "wide" && "sm:w-max sm:min-w-72 sm:max-w-full")}>
-        {/* Submenus open beside the list, on the side away from the menu's anchored edge, so the list itself never moves. */}
-        <div className={cn(nested ? cn("flex items-start gap-1 max-sm:flex-col max-sm:items-stretch", align === "end" && "sm:flex-row-reverse") : "grid gap-1", detail ? "@xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]" : "")}>
-          <div className={cn("grid grid-cols-[var(--composer-agent-icon-col,1.5rem)_max-content_minmax(0,1fr)_auto] content-start gap-x-2 gap-y-0.5 @xl:border-border @xl:border-e @xl:pe-1", nested && "sm:w-60 sm:shrink-0", nested && !wide && levels.length > 0 && "hidden")} data-slot="composer-agent-workers">
+      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight, ...(fit.left === null ? {} : { left: fit.left, right: "auto", maxWidth: fit.maxWidth }) } : undefined} className={cn("overflow-y-auto overflow-x-hidden", !nested && "@container", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : nested ? "w-max max-w-full" : menuWidth === "wide" && "sm:w-max sm:min-w-72 sm:max-w-full")}>
+        {/* Side menus open to the right of the list; leftward only when the window has no room for them. */}
+        <div className={cn(nested ? cn("flex items-start gap-1 max-sm:flex-col max-sm:items-stretch", fit?.flip && "sm:flex-row-reverse") : "grid gap-1", detail ? "@xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]" : "")}>
+          <div className={cn(nested && levels.length > 0 && "sm:border-border sm:border-e sm:pe-1", "grid grid-cols-[var(--composer-agent-icon-col,1.5rem)_max-content_minmax(0,1fr)_auto] content-start gap-x-2 gap-y-0.5 @xl:border-border @xl:border-e @xl:pe-1", nested && "sm:w-60 sm:shrink-0", nested && !wide && levels.length > 0 && "hidden")} data-slot="composer-agent-workers">
             {(nested && !wide && levels.length > 0 ? [] : groups).map((group) => (
               <div key={group.id} data-group={group.id} className="col-span-4 grid grid-cols-subgrid gap-y-0.5">
                 {group.label ? <div className="col-span-4"><ComposerMenuLabel>{group.label}</ComposerMenuLabel></div> : null}
@@ -291,7 +328,7 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
           {detail ? <Detail detail={detail} hideTitle={hideTitle} /> : null}
           {(wide ? levels : levels.slice(-1)).map((level) => {
             const at = levels.indexOf(level);
-            return <Level key={level.key} label={level.label} rows={level.rows} wide={wide} onLeaf={leaf} onBack={wide ? undefined : () => setPath(path.slice(0, at))}
+            return <Level key={level.key} label={level.label} rows={level.rows} notes={level.notes} deep={at > 0} wide={wide} onLeaf={leaf} onBack={wide ? undefined : () => setPath(path.slice(0, at))}
               onOpen={(row) => setPath(row ? [...path.slice(0, at + 1), row.id] : path.slice(0, at + 1))} />;
           })}
         </div>
