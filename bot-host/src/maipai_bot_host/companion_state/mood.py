@@ -12,6 +12,7 @@ from collections.abc import Callable
 
 from maipai_bot_host.companion_state import store
 from maipai_bot_host.presence.petting import CONTENT, ENOUGH
+from maipai_bot_host.speech.pitch import clamp_speed
 
 HALF_LIFE_S = 3 * 3600.0
 PET_PLEASURE = 0.2
@@ -22,6 +23,8 @@ TIRED_AROUSAL = -0.4
 TIRED_PLEASURE = -0.2
 LOUD_AROUSAL = 0.3
 SLEEPY_AROUSAL = -0.3
+PLEASURE_SPEED = 0.12
+AROUSAL_SPEED = 0.08
 
 
 def _clamp(value: float) -> float:
@@ -60,6 +63,12 @@ class MoodState:
                 arousal = max(arousal, LOUD_AROUSAL)
             store.save(self.path, {"pleasure": pleasure, "arousal": arousal, "dominance": dominance, "at": self._clock()})
         return pleasure, arousal, dominance
+
+    def speech_speed(self, base: float = 1.0) -> float:
+        """The speaking speed to hand ``speech.pitch.shape_voice``: the voice's own speed, slower when the mood is low and
+        a little faster when it is up."""
+        pleasure, arousal, _ = self.read()
+        return clamp_speed(base * (1.0 + PLEASURE_SPEED * pleasure + AROUSAL_SPEED * arousal))
 
     def sleepy(self) -> bool:
         return self.read()[1] <= SLEEPY_AROUSAL
