@@ -1,3 +1,9 @@
+## [ui-v0.5.1072] - 2026-12-31
+
+- `CharacterHero` takes `showName={false}` for a page whose heading already shows the name.
+- `AgentPlan` takes the record's counts, folds task groups, and can filter and page.
+- `TaskBrowser` has a `stacked` layout for a narrow pane.
+
 ## [ui-v0.5.1071] - 2026-12-30
 
 - `package.json` carries the tag's version again (the 0.5.1069 and 0.5.1070 tags still said 0.5.1068, so a consumer's full check refused them).
