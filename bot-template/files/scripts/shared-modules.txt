@@ -45,6 +45,7 @@ dashboard/telemetry.py
 dashboard_languages.py
 dashboard_shell.py
 drift_guard.py
+envvars.py
 expression/curves.py
 expression/decay.py
 expression/engine.py
@@ -123,6 +124,7 @@ link/replay.py
 link/role_ports.py
 link/roster.py
 link/rung0.py
+link/signed_request.py
 link/state.py
 link/state_frame.py
 link/state_machine.py
@@ -216,6 +218,7 @@ presence/thermal.py
 presence/touch.py
 presence/voice_face_tie.py
 presence/wake_bearing.py
+private_file.py
 pulse.py
 qr.py
 reply_tags.py

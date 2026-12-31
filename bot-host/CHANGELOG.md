@@ -1,3 +1,10 @@
+## [0.127.0] - 2026-12-30
+Building blocks for a bot to switch to; nothing changes until it calls them.
+- Signed-in calls to Home: `link.signed_request` renews the sign-in once on a 401 and never follows a redirect.
+- Secret files: `private_file.write_private` and `keep_backup` create a `0600` file from its first byte. The pairing file now uses it.
+- Route table: `link.role_ports` carries the `robot-network` table (checked against `spec`), so `HubPorts` no longer needs one from the body.
+- Settings and poses: `envvars.env_str`, `env_value`, `env_flag`, and `expression.humane_move.pose_yaw_pitch`.
+
 ## [0.126.0] - 2026-12-30
 - Voice: with two or more other voices heard lately, talk-over needs a louder voice. A greeting heard in a partial transcript now sends a listening nod cue.
 - Mood: `MoodState.speech_speed()` gives the speaking speed for the current mood.
