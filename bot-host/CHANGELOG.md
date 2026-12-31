@@ -1,3 +1,6 @@
+## [0.132.0] - 2026-12-31
+- Voice: `DuplexPlayer` can buffer reply audio (capability `playout_buffer`): it starts when 400 ms waits or no more arrives, waits once after a gap, and raises the target to 600 then 800 ms. A bot switches it on.
+
 ## [0.131.0] - 2026-12-31
 - Touch and sound: `speech.ringing_phone` finds a phone ringing on a steady beat. A bot switches it on. Thresholds are not yet measured on a robot.
 

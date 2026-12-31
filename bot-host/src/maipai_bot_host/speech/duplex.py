@@ -34,6 +34,11 @@ REPORT_S = 0.1
 HELD_BLOCKS = 250  # microphone blocks kept while Home connects (5 s), so the first words are not lost
 PING_S = 10.0  # a half-open link (no answer to a ping for this long) closes the session within about 20 s
 PLAYOUT_DRAIN_S = 0.12  # after "sleep": let the last block leave the speaker
+# A buffering player (capability ``playout_buffer``): audio it holds before it starts a reply, raised after a gap.
+TARGETS_MS = (400, 600, 800)
+CLEAN_REPLIES = 5  # replies without a gap before the target steps down again
+RELEASE_IDLE_S = 0.15  # nothing more arrived for this long: the reply (or sentence) is all here, so play what waits
+GAP_S = 0.05  # silence shorter than this is not heard as a gap
 
 
 class DuplexFault(Exception):
@@ -71,9 +76,18 @@ class DuplexPlayer:
     Blocks go to the sound device at most a short lead ahead of real time, so the played position is what was written
     minus what is still ahead. A body with its own pacing (a unit that plays from its own queue) may use any object with
     ``generation`` and ``position_ms()`` instead.
+
+    ``buffered`` (None: the bot declares ``playout_buffer``) holds the start of a reply until the target is waiting, or until
+    no more arrives. After a gap it waits for the target once, instead of playing each late block alone, and the target goes
+    up for the rest of the session; it steps down after ``CLEAN_REPLIES`` replies without a gap.
     """
 
-    def __init__(self, clock: Callable[[], float] = time.monotonic, rate: int = RATE, block_samples: int = BLOCK_SAMPLES) -> None:
+    def __init__(self, clock: Callable[[], float] = time.monotonic, rate: int = RATE, block_samples: int = BLOCK_SAMPLES, buffered: bool | None = None) -> None:
+        self.buffered = "playout_buffer" in declared_capabilities() if buffered is None else buffered
+        self.level = 0
+        self.clean = 0
+        self.written = 0
+        self.gapped = False
         self.clock = clock
         self.rate = rate
         self.block_samples = block_samples
@@ -88,29 +102,54 @@ class DuplexPlayer:
         self.taken_from: int | None = None
         self._gap: tuple[float, str] | None = None
         self._waiting_since: float | None = None
+        self.holding = self.buffered
+        self.gapped = False
+        self.pushed_at = 0.0
+
+    @property
+    def target_ms(self) -> int:
+        """Audio a buffering player waits for before it starts, or starts again after a gap."""
+        return TARGETS_MS[self.level]
+
+    def _count_clean_reply(self) -> None:
+        if not self.written or self.gapped:
+            return
+        self.clean += 1
+        if self.clean >= CLEAN_REPLIES:
+            self.level, self.clean = max(0, self.level - 1), 0
 
     def start(self, generation: int) -> None:
         """A new reply begins: forget the previous one and its clock."""
         with self.lock:
+            self._count_clean_reply()
             self.generation = generation
             self._reset()
 
     def push(self, payload: bytes) -> None:
         with self.lock:
             self.pending = np.concatenate([self.pending, np.frombuffer(payload[: len(payload) // 2 * 2], "<i2")])
+            self.pushed_at = self.clock()
 
     def take(self) -> np.ndarray | None:
-        """The next block to play, or None when nothing waits."""
+        """The next block to play, or None when nothing waits (or a buffering player is still filling up)."""
         with self.lock:
-            if not self.pending.size:
-                if self.written and self.clock() >= self.ends_at and self._waiting_since is None:
-                    self._waiting_since = self.clock()
-                return None
-            chunk, self.pending = self.pending[: self.block_samples], self.pending[self.block_samples :]
             now = self.clock()
-            if self.written and now - self.ends_at > 0.05:
+            if not self.pending.size:
+                if self.written and now >= self.ends_at and self._waiting_since is None:
+                    self._waiting_since = now
+                if self.buffered and self.written and now - self.ends_at > GAP_S:
+                    self.holding = True
+                return None
+            if self.holding:
+                if self.pending.size * 1000 < self.target_ms * self.rate and now - self.pushed_at < RELEASE_IDLE_S:
+                    return None
+                self.holding = False
+            chunk, self.pending = self.pending[: self.block_samples], self.pending[self.block_samples :]
+            if self.written and now - self.ends_at > GAP_S:
                 cause = "waiting" if self._waiting_since is not None else "late"
                 self._gap = (now - self.ends_at, cause)
+                if self.buffered and cause == "waiting":  # a slow speaker thread is not Home's delivery: no longer wait helps it
+                    self.level, self.clean, self.gapped = min(len(TARGETS_MS) - 1, self.level + 1), 0, True
             self._waiting_since = None
             self.taken_from = self.generation
             return chunk
@@ -139,10 +178,14 @@ class DuplexPlayer:
             return max(0.0, self.written / self.rate - ahead) * 1000
 
     def flush(self, fade_ms: int = 120) -> None:
-        """Fade what waits to silence over ``fade_ms`` and drop the rest."""
+        """Fade what waits to silence over ``fade_ms`` and drop the rest. Audio still held back is dropped whole: nothing of
+        it is being heard, so there is nothing to fade."""
         with self.lock:
             self._gap = None
             self._waiting_since = None
+            if self.holding:
+                self.pending = self.pending[:0]
+                return
             steps = max(1, fade_ms * self.rate // 1000)
             tail = self.pending[:steps].astype("float32")
             ramp = 1.0 - np.arange(tail.size, dtype="float32") / steps

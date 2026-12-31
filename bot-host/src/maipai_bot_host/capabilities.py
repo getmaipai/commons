@@ -40,6 +40,7 @@ KNOWN: dict[str, str] = {
     "reply_mood": "The bot shows the mood of a reply as it speaks, from the mood cue Home sends (speech/duplex_wire.py mood_cue).",
     "face_display": "The bot has a face on a screen that shows how it feels.",
     "touch": "The bot feels touch on its body.",
+    "playout_buffer": "The bot holds a little reply audio before it plays, so Home may send further ahead (speech/duplex.py).",
     "own_brain": "The bot can run its own small model without the Home hub.",
     "persistent_journal": "The bot keeps a crash-safe journal of what it did, readable after a restart.",
     "power": "The bot measures its own power and shows plugged in, on battery or low on the shared power panel.",
