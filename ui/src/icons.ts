@@ -71,6 +71,7 @@ import {
   Brain,
   Calendar,
   Camera,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -239,6 +240,7 @@ export const icons = {
   calendar: Calendar,
   camera: Camera,
   check: CheckCircle2,
+  "check-plain": Check,
   // MEDIA-POLISH-01: Watch later on the watch page's actions row.
   clock: Clock,
   "chevron-down": ChevronDown,

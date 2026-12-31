@@ -9,7 +9,7 @@ import { ComposerMenu, ComposerMenuItem, ComposerMenuLabel, ComposerModelTrigger
 const LockIcon = getIcon("lock");
 const SubmenuIcon = getIcon("chevron-right");
 const BackIcon = getIcon("chevron-left");
-const CheckIcon = getIcon("check");
+const CheckIcon = getIcon("check-plain");
 
 /** One row of a submenu. A leaf is a choice (checked when `selected`); a row with `rows` shows `value` and opens one level more. */
 export interface ComposerPickerRow { id: string; label: string; detail?: string; selected?: boolean; value?: string; rows?: readonly ComposerPickerRow[]; onSelect?: () => void }
@@ -270,14 +270,14 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
     return (
       <ComposerMenuItem key={item.id} role="menuitemradio" aria-checked={Boolean(item.selected)} active={Boolean(item.selected) && !locked} disabled={fixed} aria-label={item.metaHint ? `${item.name}, ${item.metaHint}` : undefined} className={cn(rowClass, fixed && "opacity-50")}
         onMouseEnter={() => { if (!locked) setPointed(item.id); }} onClick={() => { onSelect(item.id); setPointed(item.id); }}>
-        {cells(lock ?? item.meta)}
+        {cells(lock ?? item.meta ?? (nested && item.selected ? <CheckIcon aria-hidden="true" className="size-4" /> : null))}
       </ComposerMenuItem>
     );
   };
   return (
     <div ref={root} data-slot="composer-agent-picker" data-anchor={anchor} className={anchor === "composer" ? "static" : undefined}>
       <ComposerModelTrigger model={truncate ? splitLabel(label) : label} className={truncate ? "min-w-0 max-w-full whitespace-nowrap" : undefined} open={open} data-slot="model-selector-trigger" aria-label={ariaLabel} title={ariaLabel} aria-haspopup="menu" onClick={() => setOpen(!open)} />
-      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight } : undefined} className={cn("@container overflow-y-auto overflow-x-hidden", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : nested ? "w-max max-w-full" : menuWidth === "wide" && "sm:w-max sm:min-w-72 sm:max-w-full")}>
+      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight } : undefined} className={cn("overflow-y-auto overflow-x-hidden", !nested && "@container", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", detail ? "w-full max-w-[44rem]" : nested ? "w-max max-w-full" : menuWidth === "wide" && "sm:w-max sm:min-w-72 sm:max-w-full")}>
         {/* Submenus open beside the list, on the side away from the menu's anchored edge, so the list itself never moves. */}
         <div className={cn(nested ? cn("flex items-start gap-1 max-sm:flex-col max-sm:items-stretch", align === "end" && "sm:flex-row-reverse") : "grid gap-1", detail ? "@xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]" : "")}>
           <div className={cn("grid grid-cols-[var(--composer-agent-icon-col,1.5rem)_max-content_minmax(0,1fr)_auto] content-start gap-x-2 gap-y-0.5 @xl:border-border @xl:border-e @xl:pe-1", nested && "sm:w-60 sm:shrink-0", nested && !wide && levels.length > 0 && "hidden")} data-slot="composer-agent-workers">

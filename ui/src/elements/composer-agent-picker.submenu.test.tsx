@@ -72,4 +72,9 @@ describe("ComposerAgentPicker submenus", () => {
     fireEvent.click(view.getByRole("menuitem", { name: "Back" }));
     expect(row(view, /Claude API/)).toBeTruthy();
   });
+
+  test("a menu with submenus is as wide as its rows: it is not a size container, which would make that width zero", () => {
+    const view = mount();
+    expect(view.getByRole("menu", { name: "Who answers" }).className.split(/\s+/)).not.toContain("@container");
+  });
 });
