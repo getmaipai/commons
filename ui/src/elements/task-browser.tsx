@@ -17,9 +17,11 @@ export interface TaskBrowserProps {
   empty: ReactNode;
   backLabel: string;
   label: string;
+  /** One column at every screen width (list, then detail with a back control), for a narrow pane. */
+  stacked?: boolean;
 }
 
-export function TaskBrowser({ tabs, activeTab, onTabChange, items, selectedId, onSelect, detail, empty, backLabel, label }: TaskBrowserProps) {
+export function TaskBrowser({ tabs, activeTab, onTabChange, items, selectedId, onSelect, detail, empty, backLabel, label, stacked = false }: TaskBrowserProps) {
   const [showDetailOnPhone, setShowDetailOnPhone] = useState(false);
 
   // Changing tab or clearing the selection returns to the list. Selecting an item must not: it changes `selectedId` too.
@@ -47,8 +49,8 @@ export function TaskBrowser({ tabs, activeTab, onTabChange, items, selectedId, o
           ))}
         </TabsList>
       </Tabs>
-      <div className="grid min-w-0 gap-6 md:grid-cols-[18rem_minmax(0,1fr)]">
-        <div className={cn("min-w-0", showDetailOnPhone && "hidden md:block")}>
+      <div className={cn("grid min-w-0 gap-6", !stacked && "md:grid-cols-[18rem_minmax(0,1fr)]")}>
+        <div className={cn("min-w-0", showDetailOnPhone && "hidden", showDetailOnPhone && !stacked && "md:block")}>
           {items.length === 0 ? empty : (
             <ul aria-label={`${label} items`} className="divide-y divide-border">
               {items.map((item) => (
@@ -69,8 +71,8 @@ export function TaskBrowser({ tabs, activeTab, onTabChange, items, selectedId, o
             </ul>
           )}
         </div>
-        <div className={cn("min-w-0", !showDetailOnPhone && "hidden md:block")}>
-          {showDetailOnPhone ? <Button type="button" variant="ghost" className="mb-3 md:hidden" onClick={() => setShowDetailOnPhone(false)}>{backLabel}</Button> : null}
+        <div className={cn("min-w-0", !showDetailOnPhone && "hidden", !showDetailOnPhone && !stacked && "md:block")}>
+          {showDetailOnPhone ? <Button type="button" variant="ghost" className={cn("mb-3", !stacked && "md:hidden")} onClick={() => setShowDetailOnPhone(false)}>{backLabel}</Button> : null}
           {detail}
         </div>
       </div>

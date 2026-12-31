@@ -44,4 +44,19 @@ describe("TaskBrowser", () => {
     const { getByText } = render(<TaskBrowser label="Tasks" tabs={[]} activeTab="" onTabChange={() => {}} items={[]} selectedId={null} onSelect={() => {}} detail={<div>Detail</div>} empty={<div>No tasks</div>} backLabel="Back" />);
     expect(getByText("No tasks")).toBeTruthy();
   });
+
+  test("stacked draws one column at any width: the list, then the detail with a back control", () => {
+    const view = render(<TaskBrowser stacked label="Tasks" tabs={[{ id: "open", label: "Open" }]} activeTab="open" onTabChange={() => {}} items={[{ id: "task-a", title: "Review request" }]} selectedId={null} onSelect={() => {}} detail={<div>Selected detail</div>} empty={<div>No tasks</div>} backLabel="Back to tasks" />);
+    const root = view.container.querySelector('[data-slot="task-browser"]')!;
+    const list = view.getByRole("list", { name: "Tasks items" }).parentElement!;
+    const detail = view.getByText("Selected detail").parentElement!;
+    expect(root.innerHTML).not.toContain("md:");
+    expect(list.classList.contains("hidden")).toBe(false);
+    expect(detail.classList.contains("hidden")).toBe(true);
+    fireEvent.click(view.getByRole("button", { name: /Review request/ }));
+    expect(list.classList.contains("hidden")).toBe(true);
+    expect(detail.classList.contains("hidden")).toBe(false);
+    fireEvent.click(view.getByRole("button", { name: "Back to tasks" }));
+    expect(list.classList.contains("hidden")).toBe(false);
+  });
 });
