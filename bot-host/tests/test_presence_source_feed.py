@@ -21,8 +21,14 @@ def test_second_bot_without_array_omits_raw_fields():
         identity.configure(BotIdentity(command="willow", api_prefix="/api/willow", settings_port_env="WILLOW_PORT"))
         sample = feed.source_sample(voice_deg=0, head_deg=0, faces=None, looked=False, t_ns=1, mic_array=_UndeclaredArray())
         assert sample == {
-            "v": 1, "t_ns": 1, "speech": True, "voice_bearing_deg": 0, "align_ms": 60000.0,
-            "faces": [], "head_yaw_deg": 0, "looked": False,
+            "v": 1,
+            "t_ns": 1,
+            "speech": True,
+            "voice_bearing_deg": 0,
+            "align_ms": 60000.0,
+            "faces": [],
+            "head_yaw_deg": 0,
+            "looked": False,
         }
     finally:
         identity._current = saved
@@ -47,7 +53,9 @@ class _UndeclaredArray:
 def test_array_body_sends_spec_valid_v2_and_keeps_nullable_fields():
     saved = identity._current
     try:
-        identity.configure(BotIdentity(command="oliver", api_prefix="/api/oliver", settings_port_env="OLIVER_PORT", capabilities=frozenset({"mic_array"})))
+        identity.configure(
+            BotIdentity(command="oliver", api_prefix="/api/oliver", settings_port_env="OLIVER_PORT", capabilities=frozenset({"mic_array"}))
+        )
         sample = feed.source_sample(voice_deg=0, head_deg=0, faces=None, looked=False, t_ns=2, mic_array=_Array())
         spec_root = Path(__file__).resolve().parents[2] / "spec"
         sys.path.insert(0, str(spec_root))
