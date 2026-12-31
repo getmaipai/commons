@@ -1,3 +1,7 @@
+## [unreleased]
+
+- `ComposerAgentPicker` items take a `submenu`: compact rows that open beside the list (one level at a time on a phone), with rows that can open one level more.
+
 ## [ui-v0.5.1068] - 2026-12-30
 
 - The compact composer's text field stays 48px tall (the hit floor) in a shorter row: it overhangs the row by equal margins, so the box keeps its height.
