@@ -166,6 +166,10 @@ class TtsHttpServer:
 # -- STT over WebSocket --------------------------------------------------------
 
 
+# A detector that has only heard room noise for this long is started fresh, so its state cannot drift before someone speaks.
+VAD_IDLE_RESET_S = 30.0
+
+
 class SttSession:
     """VAD, pre-roll, endpointing and transcription for one streamed utterance.
 
@@ -186,6 +190,7 @@ class SttSession:
         self._speaking = False
         self._silence_s = 0.0
         self._elapsed_s = 0.0
+        self._idle_s = 0.0
         self._vad.reset()
 
     def feed(self, pcm: npt.NDArray[np.float32]) -> None:
@@ -200,13 +205,21 @@ class SttSession:
         self._elapsed_s += BLOCK_DURATION_S
         if self._vad.is_speech(block):
             self._silence_s = 0.0
+            self._idle_s = 0.0
             if not self._speaking:
                 self._speaking = True
+                # The length cap counts the utterance, not the quiet wait before it.
+                self._elapsed_s = len(self._buffer) * BLOCK_DURATION_S
                 self._send({"t": "vad", "speaking": True, "rms": _rms(block)})
         else:
             self._silence_s += BLOCK_DURATION_S
             if not self._speaking and len(self._buffer) > self._preroll_blocks:
                 del self._buffer[: len(self._buffer) - self._preroll_blocks]
+            if not self._speaking:
+                self._idle_s += BLOCK_DURATION_S
+                if self._idle_s >= VAD_IDLE_RESET_S:
+                    self._idle_s = 0.0
+                    self._vad.reset()  # the pre-roll is kept, so a first word is not clipped
         if self._speaking and (self._silence_s >= TRAILING_SILENCE_S or self._elapsed_s >= MAX_UTTERANCE_S):
             self._finish()
 
