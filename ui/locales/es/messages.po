@@ -1234,6 +1234,7 @@ msgstr "activa"
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:55
 #: src/elements/activity-popover.tsx:67
+#, needs-review
 msgid "ui.Activity"
 msgstr "Actividad"
 
@@ -4969,6 +4970,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/task-float.tsx:33
+#, needs-review
 msgid "ui.Hide {title}"
 msgstr "Ocultar {title}"
 
