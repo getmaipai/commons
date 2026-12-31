@@ -25,6 +25,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any
 
+from maipai_bot_host.companion_state.no_guilt import is_guilt
 from maipai_bot_host.speech.kws import (
     ACCEPT_PHRASES,
     DECLINE_PHRASES,
@@ -168,7 +169,7 @@ class OfferController:
         self._engine.begin()
         self._render("offer")
         self._tell_window(True)
-        if pending.line and self._speak is not None:
+        if pending.line and self._speak is not None and not is_guilt(pending.line):
             try:
                 self._speak(pending.line)
             except Exception:

@@ -35,6 +35,7 @@ cli.py
 companion_state/bond.py
 companion_state/drives.py
 companion_state/mood.py
+companion_state/no_guilt.py
 companion_state/store.py
 config.py
 cue.py
