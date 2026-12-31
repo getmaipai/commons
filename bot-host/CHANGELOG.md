@@ -4,6 +4,7 @@
 - Mood decay: `expression.decay.MoodChain` steps a shown mood down to neutral (embarrassed, happy, neutral); a touch restarts the step.
 - Petting mood: `MoodState.petted()` lifts the stored mood.
 - Petting ladder: `presence.petting.PettingLadder` answers content, warning, then enough with a 2 minute cooldown.
+- Bond: `companion_state.bond.Bond` keeps a score per person id with shrinking gains.
 
 ## [0.123.0] - 2026-12-30
 - Command channel: the reconnect delay resets only after a connection that lasted a minute, non-command frames reach an optional `reply_handler`, and remembered command ids are capped.
