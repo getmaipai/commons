@@ -1,3 +1,6 @@
+## [0.128.1] - 2026-12-30
+- Fix: a bot's own wake scorer without a wake bar no longer crashes the conversation loop after a wake.
+
 ## [0.128.0] - 2026-12-30
 - Importing the speaker lease, the safety alarm and the offline clips no longer loads numpy or scipy: they load at first use (`lazy_numpy`).
 

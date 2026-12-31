@@ -1230,10 +1230,7 @@ class ConversationLoop:
                 self._stt.on_ease_down = None
 
             if by_wake:
-                if stt_result.kind == "final" and stt_result.text:
-                    self._wake.bar.heard_speech()
-                elif stt_result.kind in ("final", "no_speech", "timeout"):
-                    self._wake.bar.silent_session()  # woken, then nothing said: a false wake
+                self._report_wake_outcome(stt_result)
 
             if stt_result.kind != "final" or not stt_result.text:
                 self._enter(FunnelState.IDLE)
@@ -1577,6 +1574,16 @@ class ConversationLoop:
             mic_rms = float(np.sqrt(np.mean(np.square(block, dtype="float64")))) if len(block) else 0.0
             return talk_over(mic_rms, self._playback.recent_rms(), self._funnel_clock() - speech_started, other_voices=self._other_voices())
         return False
+
+    def _report_wake_outcome(self, stt_result: Any) -> None:
+        """Tell the wake scorer's bar whether words followed the wake. A bot's own scorer need not keep a bar."""
+        bar = getattr(self._wake, "bar", None)
+        if bar is None:
+            return
+        if stt_result.kind == "final" and stt_result.text:
+            bar.heard_speech()
+        elif stt_result.kind in ("final", "no_speech", "timeout"):
+            bar.silent_session()  # woken, then nothing said: a false wake
 
     def _other_voices(self) -> int:
         """People heard lately besides the one being answered."""
