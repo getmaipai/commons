@@ -23,8 +23,9 @@ def test_a_long_move_holds_for_its_whole_length():
 
 def test_head_owner_refuses_a_lower_rank_while_a_higher_one_holds():
     moves = []
-    head = HeadController(NeverHolding, lambda r, m, yaw, pitch, d, **kw: moves.append(kw["source"]) or (yaw, pitch), (0.0, 0.0),
-                          arbiter=MotionArbiter())
+    head = HeadController(
+        NeverHolding, lambda r, m, yaw, pitch, d, **kw: moves.append(kw["source"]) or (yaw, pitch), (0.0, 0.0), arbiter=MotionArbiter()
+    )
     head.move(None, None, 10, 0, 1.0, now=0.0, source="face lock")
     head.move(None, None, 20, 0, 1.0, now=0.5, source="idle")
     head.run("sway", lambda: moves.append("sway") or (0, 0), now=0.6)
