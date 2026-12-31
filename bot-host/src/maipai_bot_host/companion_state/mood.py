@@ -13,6 +13,8 @@ from collections.abc import Callable
 from maipai_bot_host.companion_state import store
 
 HALF_LIFE_S = 3 * 3600.0
+PET_PLEASURE = 0.2
+PET_AROUSAL = -0.05  # petting calms
 
 
 def _clamp(value: float) -> float:
@@ -37,3 +39,7 @@ class MoodState:
             now = tuple(_clamp(v + d) for v, d in zip(self.read(), (pleasure, arousal, dominance), strict=True))
             store.save(self.path, {"pleasure": now[0], "arousal": now[1], "dominance": now[2], "at": self._clock()})
         return now
+
+    def petted(self) -> tuple[float, float, float]:
+        """A stroke or pat lifts the mood; it fades like any other mood."""
+        return self.nudge(pleasure=PET_PLEASURE, arousal=PET_AROUSAL)
