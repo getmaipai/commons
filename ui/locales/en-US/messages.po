@@ -228,6 +228,7 @@ msgid "ui.{done} of {total, plural, one {# shot} other {# shots}} done"
 msgstr "{done} of {total, plural, one {# shot} other {# shots}} done"
 
 #. js-lingui-explicit-id
+#: src/elements/agent-plan.tsx:186
 #: src/elements/job-progress.tsx:366
 #: src/elements/job-progress.tsx:434
 #: src/elements/status-card.tsx:92

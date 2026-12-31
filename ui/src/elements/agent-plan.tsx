@@ -183,7 +183,7 @@ export function AgentPlan({ steps, activeIndex, items, count, filterable, onShow
                     </span>
                     <span className="min-w-0 flex-1">{entry.group}</span>{" "}
                     <span className={cn(mono, "text-muted-foreground tabular-nums")}>
-                      {done} of {entry.rows.length}
+                      {i18n._({ id: "ui.{done} of {total}", message: "{done} of {total}", values: { done, total: entry.rows.length } })}
                     </span>
                   </button>
                   {expanded ? <ul className="ml-6.5 flex flex-col gap-2.5">{visible.map(row)}</ul> : null}
