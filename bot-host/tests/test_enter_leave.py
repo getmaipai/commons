@@ -50,3 +50,11 @@ def test_thresholds_are_ordered_and_readable():
     assert gate.update(3.0, 2.9) == []  # inside the dead band: still held
     assert gate.update(4.0, math.nextafter(3.0, math.inf)) == ["leave"]  # past FAR_M by one float step
     assert gate.update(5.0, 2.9) == []  # back in the band: no second leave
+
+
+def test_someone_who_drops_out_of_view_leaves_once():
+    gate = EnterLeave(lost_s=5.0)
+    assert gate.update(0.0, 1.0) == ["enter"]
+    assert gate.update(4.0, None) == []
+    assert gate.update(5.0, None) == ["leave"]
+    assert gate.update(6.0, None) == []

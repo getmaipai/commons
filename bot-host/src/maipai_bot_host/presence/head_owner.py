@@ -7,6 +7,7 @@ import sys
 import threading
 import time
 
+from maipai_bot_host.presence.arbitration import ArbitrationPriority
 from maipai_bot_host.presence.face_hold import HOLD_NEAR_DEG
 from maipai_bot_host.presence.interest import Candidate, InterestScorer  # the scorer every MaiPai bot shares
 
@@ -15,6 +16,14 @@ ALWAYS = ("spoken", "spoken hold", "face lock", "outside", "cue")
 # Not in ALWAYS, so a face in view keeps the head from them: a glance about, a sound, the look-around survey, the reconnect sway.
 SWITCH_MIN_DEG = 45.0  # a clear speaker takes the head off a face only from at least this far (unmeasured starting value)
 STALE_FACE_S = 3.0  # the same face position for this long is the finder repeating itself, not a person
+
+# Where each source sits in the one priority order (presence/motion_priority). A source not named here is idle motion.
+RANKS = {
+    "alarm": ArbitrationPriority.INHIBIT_REFLEX,
+    **dict.fromkeys(("spoken", "spoken hold", "outside"), ArbitrationPriority.SERVICE),
+    **dict.fromkeys(("face lock", "voice", "voice clear", "shared look", "look up"), ArbitrationPriority.TRACKING),
+    **dict.fromkeys(("cue", "sound", "voice scan", "wake scan"), ArbitrationPriority.EXPRESSION),
+}
 
 
 _inside = threading.local()
@@ -73,8 +82,9 @@ class PersonLock:
 
 
 class HeadController:
-    def __init__(self, hold, mover, aim):
+    def __init__(self, hold, mover, aim, arbiter=None):
         self.hold, self.mover = hold, mover
+        self.arbiter = arbiter  # a MotionArbiter, or None when the priority order is off
         self.aim = aim  # what was last asked of the head, (yaw, pitch) in degrees
         self.person_lock = PersonLock()
 
@@ -100,6 +110,8 @@ class HeadController:
 
     def refusal(self, source, now, change_deg):
         """Why source may not move the head now, or None when it may."""
+        if self.arbiter is not None and self.arbiter.blocks(RANKS.get(source, ArbitrationPriority.IDLE), now):
+            return "a higher priority move holds the head"
         lock = self.person_lock
         if lock.locked:
             if source in ALWAYS or source in ("sound", "look up"):
@@ -126,6 +138,10 @@ class HeadController:
         scorer.step(now, [face])
         return scorer.step(now, [face, Candidate("voice", "person", sound=True, addressing_me=addressing)])
 
+    def _claim(self, source, now, duration=0.0):
+        if self.arbiter is not None:
+            self.arbiter.claim(RANKS.get(source, ArbitrationPriority.IDLE), now, duration or 0.0)
+
     def move(self, robot, manager, yaw, pitch, duration, now=None, source="unnamed", **kwargs):
         """Move the head if source may; return the aim, which stays as it was when refused."""
         now = time.monotonic() if now is None else now
@@ -133,6 +149,7 @@ class HeadController:
         if reason is not None:
             print(f"move: {source} refused ({reason})", file=sys.stderr, flush=True)
             return self.aim
+        self._claim(source, now, duration)
         with _Asking():
             self.aim = self.mover(robot, manager, yaw, pitch, duration, source=source, **kwargs)
         if source == "face lock" and self.person_lock.locked:
@@ -148,6 +165,7 @@ class HeadController:
         if reason is not None:
             print(f"move: {source} refused ({reason})", file=sys.stderr, flush=True)
             return self.aim
+        self._claim(source, now)
         with _Asking():
             self.aim = step()
         if source == "face lock" and self.person_lock.locked:

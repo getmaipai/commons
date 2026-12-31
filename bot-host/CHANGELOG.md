@@ -1,3 +1,10 @@
+## [0.130.0] - 2026-12-31
+A bot switches these on. Thresholds are not yet measured on a robot.
+- `presence.motion_priority`: ranked head claims that expire; `HeadController(arbiter=...)` applies it. Without one nothing changes.
+- `presence.enter_leave`: enter and leave with two distances; no reading for 10 s also leaves.
+- `presence.rest_axis`: the learned "up" of a resting body.
+- `presence.stall_release`: torque off a joint held far from its command, back once it is close again.
+
 ## [0.129.0] - 2026-12-30
 New building blocks; a bot switches them on. Thresholds are not yet measured on a robot.
 - Touch and sound: `presence.mic_scratch` (a fingernail on the shell), `presence.head_pat` (a pat from head pose error), `presence.antenna_gestures` (pushes while moving, double, hold, both).

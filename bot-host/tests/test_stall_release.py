@@ -116,19 +116,10 @@ def test_the_gap_reads_the_worst_axis_only_when_both_carry_it():
     assert STALL_GAP_RAD > 0.0 and STALL_S == 5.0
 
 
-def test_time_spent_held_does_not_count_toward_a_stall_already_begun():
+def test_time_while_held_does_not_count_toward_a_stall():
     watch, clock, limps, _, _seen = rig(target_yaw=0.0, present_yaw=DEG25)
-    watch.tick()
-    clock.now += STALL_S * 2
-    watch.tick(held=True)
-    watch.tick()
+    for held, ticks in ((False, 30), (True, 30), (False, 40)):
+        for _ in range(ticks):
+            clock.now += 0.1
+            watch.tick(held=held)
     assert limps == []
-
-
-def test_reset_puts_the_torque_back():
-    watch, clock, _, holds, _seen = rig(target_yaw=0.0, present_yaw=DEG25)
-    for _ in range(51):
-        clock.now += 0.1
-        watch.tick()
-    watch.reset()
-    assert holds == [["stewart_3", "nova_1"]] and watch.status()["motors_limp"] is False

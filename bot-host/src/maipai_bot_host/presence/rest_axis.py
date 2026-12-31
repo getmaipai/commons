@@ -1,11 +1,11 @@
-"""Where down is for this body right now, and what counts as a pick-up measured from there.
+"""P80: where down is for this body right now, and what counts as a pick-up measured from there.
 
 ``motion_state`` decides a lift from proper acceleration measured against a fixed 1 g and a
 fixed rotation rate, so it knows nothing about how the body happens to be sitting. A body on
 a shelf tilted well away from level carries that tilt as its own rest, and every later reading
 has to be judged against that rest rather than against the world's vertical.
 
-``RestAxis`` keeps a slow running average of the accelerometer taken only while the body is
+``RestAxis`` keeps a running average of the accelerometer taken only while the body is
 quiet, which is its learned rest direction. Once enough quiet time has gone by the rest is
 trusted, and a reading whose vector sits further from that rest than ``LIFT_DEVIATION_M_S2``
 for at least ``LIFT_HOLD_S`` reads as a lift. Put the body somewhere new and the rest drifts
@@ -24,6 +24,7 @@ from maipai_bot_host.hal.seam import ImuReading
 Vector = tuple[float, float, float]
 
 # UNMEASURED design defaults pending a physical run on the unit.
+GRAVITY_M_S2 = 9.81
 
 # Quieter than this on the gyro counts as still, and still readings are the only ones allowed to move the rest.
 STILL_GYRO_RAD_S = 0.25
@@ -39,6 +40,9 @@ LIFT_DEVIATION_M_S2 = 1.2
 
 # ... and for how long.
 LIFT_HOLD_S = 0.3
+
+# A reading off the learned rest must stay still this long before it becomes the new rest, so a steady hand is not learned at once.
+RELEARN_S = 3.0
 
 
 @dataclass(frozen=True)
@@ -74,6 +78,7 @@ class RestAxis:
         self._lift_since: float | None = None
         self._last_time: float | None = None
         self._report = LiftReport()
+        self._off_still_s = 0.0
 
     @property
     def learned(self) -> bool:
@@ -99,8 +104,13 @@ class RestAxis:
         accel = tuple(float(c) for c in reading.accelerometer)
         if _norm(reading.gyroscope) <= STILL_GYRO_RAD_S:
             self._still_s += dt
-            self._rest = accel if self._rest is None else tuple(old + (new - old) / REST_MEMORY for old, new in zip(self._rest, accel))
+            off = self.learned and _norm(tuple(new - old for new, old in zip(accel, self._rest))) > LIFT_DEVIATION_M_S2
+            self._off_still_s = self._off_still_s + dt if off else 0.0
+            if not off or self._off_still_s >= RELEARN_S:
+                self._rest = accel if self._rest is None else tuple(old + (new - old) / REST_MEMORY for old, new in zip(self._rest, accel))
             self._settled = self._settled or self._still_s >= SETTLE_S
+        else:
+            self._off_still_s = 0.0
 
         rest = self._rest
         deviation = 0.0 if rest is None else _norm(tuple(new - old for new, old in zip(accel, rest)))

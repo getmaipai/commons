@@ -75,6 +75,7 @@ class StallRelease:
         self.follow_tolerance_rad = float(follow_tolerance_rad)
         self.rearm_s = float(rearm_s)
         self.limped = False
+        # The clock starts one tick before the first stalled read, so a gap held for exactly stall_s limps on that tick.
         self._stall_since: float | None = None
         self._following_since: float | None = None
 
@@ -82,9 +83,7 @@ class StallRelease:
         return {"motors_limp": bool(self.limped)}
 
     def reset(self) -> None:
-        """Forget the episode, putting the torque back first if it was taken off."""
-        if self.limped:
-            self._hold(list(self.names))
+        """Forget the episode without touching the motors, for example after the body was handled by hand."""
         self._stall_since = None
         self._following_since = None
         self.limped = False
@@ -94,7 +93,6 @@ class StallRelease:
         now = self.clock()
         commanded = self._commanded()
         if held or commanded is None or now < commanded.settle_until:
-            # Time spent held or moving counts toward neither a stall nor a recovery.
             self._stall_since = self._following_since = None
             return
         present = self._present()

@@ -192,6 +192,7 @@ presence/listener_left.py
 presence/look_feed.py
 presence/look_geometry.py
 presence/mic_scratch.py
+presence/motion_priority.py
 presence/motion_state.py
 presence/motor_fault.py
 presence/motor_health.py

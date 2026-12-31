@@ -1,10 +1,10 @@
-"""A body learns where down is for it, and reads a pick-up against that instead of against level."""
+"""P80: a body learns where down is for it, and reads a pick-up against that instead of against level."""
 
 import math
 
 from maipai_bot_host.hal.seam import ImuReading
 from maipai_bot_host.presence.motion_state import GRAVITY_M_S2, MotionState, MotionStateMachine
-from maipai_bot_host.presence.rest_axis import LIFT_HOLD_S, RestAxis
+from maipai_bot_host.presence.rest_axis import LIFT_HOLD_S, REST_MEMORY, RestAxis
 
 # A shelf tilted 60 degrees about the body's y axis: gravity lands mostly on x, not on z.
 SHELF_TILT_DEG = 60.0
@@ -71,7 +71,7 @@ def test_a_new_spot_is_learnt_after_the_body_is_put_down_somewhere_else():
     _, t = feed(axis, [reading(SHELF_ACCEL)] * 30, 0.0)
     carried, t = feed(axis, [reading(HELD_ACCEL, MOVING_GYRO)] * 20, t)
     assert all(r.lifting for r in carried[-3:])
-    reports, _ = feed(axis, [reading(LEVEL_ACCEL)] * 60, t)
+    reports, _ = feed(axis, [reading(LEVEL_ACCEL)] * 90, t)
     assert reports[-1].tilt_from_rest_deg < 5.0
     assert not reports[-1].lifting
 
@@ -102,3 +102,11 @@ def test_the_lift_window_matches_the_motion_machine_that_follows_it():
     axis_at = next(i for i, r in enumerate(reports) if r.lifting)
     machine_at = next(i for i, s in enumerate(states) if s is not MotionState.RESTING)
     assert abs(axis_at - machine_at) <= 1
+    assert REST_MEMORY > 1
+
+
+def test_a_hand_holding_steady_is_not_learned_as_rest_at_once():
+    axis = RestAxis()
+    _, t = feed(axis, [reading(SHELF_ACCEL)] * 30, 0.0, hz=20.0)
+    held, _ = feed(axis, [reading(LEVEL_ACCEL)] * 40, t, hz=20.0)
+    assert held[-1].lifting
