@@ -6,7 +6,7 @@ import { cn } from "../../lib/utils"
 
 // PREP-53: a meter's colour by what it says, so a caller never overrides classes. Default keeps the accent bar.
 type ProgressTone = "default" | "neutral" | "warning" | "destructive"
-const TONE: Record<ProgressTone, string> = { default: "", neutral: "bg-muted-foreground", warning: "bg-warning", destructive: "bg-destructive" }
+const TONE: Record<ProgressTone, string> = { default: "", neutral: "bg-muted-foreground", warning: "bg-status-warning", destructive: "bg-destructive" }
 
 function Progress({
   className,

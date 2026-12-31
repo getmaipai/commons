@@ -8,7 +8,7 @@ test("tone colours the bar and is readable from the indicator", () => {
   const { container } = render(<Progress value={90} tone="warning" aria-label="used" />);
   const bar = container.querySelector('[data-slot="progress-indicator"]')!;
   expect(bar.getAttribute("data-tone")).toBe("warning");
-  expect(bar.className).toContain("bg-warning");
+  expect(bar.className).toContain("bg-status-warning");
 });
 
 test("the default keeps the accent bar", () => {
