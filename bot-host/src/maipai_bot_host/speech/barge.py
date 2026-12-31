@@ -67,12 +67,19 @@ BLEED_FLOOR = 0.01
 BLEED_GRACE_S = 0.25
 
 
-def talk_over(mic_rms: float, tts_rms: float, since_speech_start_s: float) -> bool:
+# A crowded room: with this many other voices heard lately, talk-over needs a louder voice.
+CROWD_VOICES = 2
+CROWD_RATIO = 1.5
+
+
+def talk_over(mic_rms: float, tts_rms: float, since_speech_start_s: float, *, other_voices: int = 0) -> bool:
     """True when the mic is louder than the robot's own playback can explain.
 
     The mic RMS must exceed ``1.6 x 0.4 x`` the playback energy plus 0.01, and
     never within the first 250 ms of a reply (the speaker's own onset). The
-    constants are the plan's starting values; the arrival-day test sets them."""
+    constants are starting values that a test on the robot sets. With two or more other voices heard lately the
+    threshold is higher, so chatter in a crowd does not end the reply."""
     if since_speech_start_s < BLEED_GRACE_S:
         return False
-    return mic_rms > BLEED_RATIO * tts_rms + BLEED_FLOOR
+    crowd = CROWD_RATIO if other_voices >= CROWD_VOICES else 1.0
+    return mic_rms > (BLEED_RATIO * tts_rms + BLEED_FLOOR) * crowd

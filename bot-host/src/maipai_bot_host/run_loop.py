@@ -1575,8 +1575,15 @@ class ConversationLoop:
             return True
         if self._open_mic:
             mic_rms = float(np.sqrt(np.mean(np.square(block, dtype="float64")))) if len(block) else 0.0
-            return talk_over(mic_rms, self._playback.recent_rms(), self._funnel_clock() - speech_started)
+            return talk_over(mic_rms, self._playback.recent_rms(), self._funnel_clock() - speech_started, other_voices=self._other_voices())
         return False
+
+    def _other_voices(self) -> int:
+        """People heard lately besides the one being answered."""
+        if self._voice is None:
+            return 0
+        speaker = self.last_evidence["person"] if self.last_evidence is not None else None
+        return sum(1 for entry in self._voice.present(now=self._identity_clock()) if entry.get("person") != speaker or speaker is None)
 
     def _hold_for_tail(self, stop_event: threading.Event) -> None:
         """The capture is drained, never scored, until 450 ms after the last played
