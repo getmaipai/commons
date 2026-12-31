@@ -1,3 +1,11 @@
+## [0.129.0] - 2026-12-30
+New building blocks; a bot switches them on. Thresholds are not yet measured on a robot.
+- Touch and sound: `presence.mic_scratch` (a fingernail on the shell), `presence.head_pat` (a pat from head pose error), `presence.antenna_gestures` (pushes while moving, double, hold, both).
+- Knock: `KnockDetector.note_command` masks the body's own moves, and the two knocks must come from the same side.
+- Motors: `presence.motor_noise` (profile and subtract servo hiss), `presence.camera_self_test` (roll the head, check the picture turns).
+- Attention: the direction of a thing that bored the robot is ignored for a minute; people and pets never are.
+- Games: `games.body_input.feed_body` turns head and antenna readings into quiz answers.
+
 ## [0.128.1] - 2026-12-30
 - Fix: a bot's own wake scorer without a wake bar no longer crashes the conversation loop after a wake.
 
