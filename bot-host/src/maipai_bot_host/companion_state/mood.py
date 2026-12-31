@@ -11,6 +11,7 @@ import time
 from collections.abc import Callable
 
 from maipai_bot_host.companion_state import store
+from maipai_bot_host.presence.petting import CONTENT, ENOUGH
 
 HALF_LIFE_S = 3 * 3600.0
 PET_PLEASURE = 0.2
@@ -40,6 +41,10 @@ class MoodState:
             store.save(self.path, {"pleasure": now[0], "arousal": now[1], "dominance": now[2], "at": self._clock()})
         return now
 
-    def petted(self) -> tuple[float, float, float]:
-        """A stroke or pat lifts the mood; it fades like any other mood."""
-        return self.nudge(pleasure=PET_PLEASURE, arousal=PET_AROUSAL)
+    def petted(self, step: str = CONTENT) -> tuple[float, float, float]:
+        """A stroke lifts the mood; it fades like any other mood. ``step`` is the petting ladder's answer: a warning lifts half as
+        much, and enough changes nothing (never a penalty)."""
+        if step == ENOUGH:
+            return self.read()
+        share = 1.0 if step == CONTENT else 0.5
+        return self.nudge(pleasure=PET_PLEASURE * share, arousal=PET_AROUSAL * share)
