@@ -157,6 +157,7 @@ presence/first_sign.py
 presence/funnel.py
 presence/gaze_attend.py
 presence/gaze_interest.py
+presence/habituation.py
 presence/hand_feed.py
 presence/hand_gestures.py
 presence/handling.py

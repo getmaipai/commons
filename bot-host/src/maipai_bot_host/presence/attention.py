@@ -21,6 +21,7 @@ from maipai_bot_host.expression.idle import IdleLevel, IdlePolicy
 from maipai_bot_host.hal.seam import AntennaPositions, HeadPose
 from maipai_bot_host.presence.doa import DoaAction, DoaResolver, sdk_angle_to_bearing
 from maipai_bot_host.presence.gaze_attend import GazeInterest
+from maipai_bot_host.presence.habituation import SoundHabituation
 from maipai_bot_host.presence.mutual_gaze import FacingFace, MutualGaze
 from maipai_bot_host.presence.observations import PresenceObservation
 
@@ -76,6 +77,7 @@ class Attention:
         self._gaze = GazeController(now=now)
         self._idle = IdlePolicy(now=now, level_provider=level_provider, rng=rng)
         self._doa = DoaResolver()
+        self._habituation = SoundHabituation()
         self._last_gaze: GazeOutput | None = None
         self._last_face_seen: float | None = None
         self._followed: tuple[float, float] | None = None
@@ -203,6 +205,8 @@ class Attention:
             if decision.action in (DoaAction.LOOK, DoaAction.PROBE, DoaAction.TURN):
                 assert decision.head_yaw is not None
                 self._gaze.look_at(now, head_yaw=decision.head_yaw, body_yaw=decision.body_yaw)
+            return
+        if not self._habituation.note(now, body + bearing):  # room-relative, so turning does not make it news
             return
         look = self._idle.sound_look(now, bearing=bearing)
         if look is not None:
