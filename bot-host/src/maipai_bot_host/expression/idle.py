@@ -43,6 +43,7 @@ MICRO_PITCH_RAD = 0.11
 SPEECH_FREEZE_DEBOUNCE_S = 0.15
 SPEECH_UNFREEZE_S = 0.4
 SOUND_LOOK_MIN_GAP_S = 60.0
+CARRIED_SCALE = 0.4  # how large idle movements are while the body is carried
 
 
 @dataclass(frozen=True)
@@ -89,7 +90,7 @@ class IdlePolicy:
         self._last_sound_look = now
         return max(-MICRO_YAW_RAD * 2.0, min(MICRO_YAW_RAD * 2.0, bearing))
 
-    def update(self, now: float, *, person_present: bool, user_speaking: bool) -> IdleOutput | None:
+    def update(self, now: float, *, person_present: bool, user_speaking: bool, carried: bool = False) -> IdleOutput | None:
         if now - self._last_move < START_AFTER_MOVE_S:
             return None
         level = self._level_provider()
@@ -111,7 +112,8 @@ class IdlePolicy:
             sway = amplitude * math.sin(2.0 * math.pi * SWAY_FREQUENCY_HZ * t + SWAY_PHASE_RAD)
             left, right = sway, -sway
             left, right = self._apply_speech_freeze(now, user_speaking, (left, right))
-        return IdleOutput(pitch, roll, yaw, left, right)
+        scale = CARRIED_SCALE if carried else 1.0  # in someone's hands: smaller movements
+        return IdleOutput(pitch * scale, roll * scale, yaw * scale, left * scale, right * scale)
 
     def _micro_pose(self, now: float, level: IdleLevel) -> tuple[float, float]:
         if self._next_micro is None:
