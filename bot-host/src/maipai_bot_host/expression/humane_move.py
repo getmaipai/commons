@@ -51,6 +51,11 @@ TIRED_RATE = 0.5  # tiredness changes no faster than this a second: no jump when
 BREATH_EASE_S = 1.0
 
 
+def pose_yaw_pitch(pose):
+    """(yaw, pitch) in degrees of a 4x4 head pose."""
+    return math.degrees(math.atan2(pose[1][0], pose[0][0])), math.degrees(math.asin(max(-1.0, min(1.0, -pose[2][0]))))
+
+
 def glide_seconds(degrees, peak=PLAN_PEAK_DEG_S, accel=PLAN_ACCEL_DEG_S2):
     """The shortest glide over this many degrees that stays under the planned speed and acceleration."""
     return _curves.glide_seconds(degrees, peak, accel)
