@@ -226,6 +226,7 @@ presence/thermal.py
 presence/touch.py
 presence/voice_face_tie.py
 presence/wake_bearing.py
+presence/wake_blink.py
 private_file.py
 pulse.py
 qr.py
