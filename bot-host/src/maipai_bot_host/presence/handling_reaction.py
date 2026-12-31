@@ -26,6 +26,7 @@ import time
 from collections.abc import Callable, Sequence
 from typing import Any
 
+from maipai_bot_host.presence.body_turns import BodyFeltTurns
 from maipai_bot_host.presence.first_sign import GRAVITY_M_S2, SIGN_READINGS, FirstSign
 
 OWN_MOTION_RAD_S = 0.05  # a moved part turning faster than this against the body is the body's own move, not a hand
@@ -90,6 +91,7 @@ class HandlingReaction:
         run: Callable[[Callable[[], Any]], Any] | None = None,
         timings: Timings | None = None,
         off_hint: str = "",
+        felt: BodyFeltTurns | None = None,
     ) -> None:
         self._motors_off, self._motors_on, self._wake, self._stop = motors_off, motors_on, wake, stop_moves
         self._set_held, self._choices_of = set_held, choices
@@ -98,6 +100,7 @@ class HandlingReaction:
         self.run = run or _thread
         self.timings = timings or Timings()
         self.off_hint = off_hint
+        self.felt = felt
         self._prev_on = True
         self._offs: list[float] = []  # when the motors went off, for the cycle limit
         self._latched_until = 0.0
@@ -149,6 +152,7 @@ class HandlingReaction:
             if self._call("on", self._motors_on, "turn the motors back on") and self._call("wake", self._wake, "start the wake move"):
                 self.handled = False
         if getattr(report, "ask_for_help", False):
+            self._felt("fell over")
             self.log(f"HELP: the robot fell over ({motion}, {posture}). Stand me up by hand, then check that nothing is catching.")
             self._say("help")
         holding = bool(getattr(report, "holding", False)) and not getattr(report, "fallen", False)
@@ -156,6 +160,7 @@ class HandlingReaction:
         self._was_holding = holding
         if holding and not was:
             self._hold_since = now
+            self._felt("picked up")
             self._held_count = self._tipped_count = 0
             self._next_held_at = now + t.held_first_s
             if self._carry_at is None or now - self._carry_at >= t.carry_gap_s:
@@ -174,6 +179,10 @@ class HandlingReaction:
             self._seen = seen
             self.log(f"handling: motion {motion}, posture {posture}")
 
+    def _felt(self, event: str) -> None:
+        if self.felt is not None:
+            self.run(lambda: self.felt.felt(event))
+
     def first_sign(self) -> None:
         """A hand, most likely: stop what is moving and say the carry line now. The motors stay on, so a moved part is held
         where it is and not dropped; the full detector takes them off if it is a lift."""
@@ -186,6 +195,8 @@ class HandlingReaction:
         """The body was moved hard while it was in a hand: one line about it, a few at most per hold."""
         t = self.timings
         now = self.clock()
+        if self._was_holding:
+            self._felt("shaken")
         if not self._was_holding or self._tipped_count >= t.tipped_max:
             return
         if self.busy():
