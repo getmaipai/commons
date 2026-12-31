@@ -1,3 +1,6 @@
+## [0.134.0] - 2026-12-31
+- NF2/NF5: add the `mic_array` capability and `MicArray` seam. The shared source evidence sender reads beam and microphone level readings only when the bot declares the capability, and emits v2 only when a reading is available. Bots without the capability keep the v1 message unchanged.
+
 ## [0.133.0] - 2026-12-31
 - Eyes: `presence.wake_blink` blinks a waking bot's eyes until its camera gives a lit, steady picture (at most 15 s). A bot switches it on.
 

@@ -8,7 +8,9 @@ const load = (name: string) => JSON.parse(readFileSync(join(FIXTURES, name), "ut
 
 describe("source_evidence v1 and v2", () => {
   test("accepts the valid v2 fixture and rejects every invalid range fixture", () => {
-    expect(SourceEvidence.safeParse(load("valid-v2.json")).success).toBe(true);
+    const valid = load("valid-v2.json");
+    expect(SourceEvidence.safeParse(valid).success).toBe(true);
+    expect(SourceEvidence.parse(valid)).toEqual(valid);
     for (const name of readdirSync(FIXTURES).filter((file) => file.startsWith("invalid-v2-"))) {
       expect(SourceEvidence.safeParse(load(name)).success, name).toBe(false);
     }

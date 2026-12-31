@@ -1,3 +1,7 @@
+## [spec-v0.1.650] - 2026-12-31
+
+- NF2: add strict versioned `source_evidence` v1/v2 schemas, generated TypeScript and Python validators, and valid/invalid fixtures. V2's near and far measurement fields are optional and nullable; existing v1 records remain readable.
+
 ## [spec-v0.1.649] - 2026-12-31
 
 - SHB-01: device smart home keys (`device.house.see`, `device.house.control`, `device.house.unlock_by_voice`, `device.house.unlock_code`) and camera alert rule fields `areas`, `trigger`, `owner`, `rearm_seconds`, `speak_on`, plus the `area` cooldown scope. Additive.
