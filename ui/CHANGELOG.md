@@ -1,4 +1,4 @@
-## [unreleased]
+## [ui-v0.5.1069] - 2026-12-30
 
 - `ComposerAgentPicker` items take a `submenu`: compact rows that open beside the list (one level at a time on a phone), with rows that can open one level more.
 
