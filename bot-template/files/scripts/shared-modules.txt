@@ -301,6 +301,7 @@ speech/quiet_action.py
 speech/recorded_set.py
 speech/reply_stream.py
 speech/reply_window.py
+speech/ringing_phone.py
 speech/self_voice.py
 speech/sherpa_engines.py
 speech/speaker_lease.py
