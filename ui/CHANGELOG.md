@@ -1,3 +1,13 @@
+## [ui-v0.5.1071] - 2026-12-30
+
+- `package.json` carries the tag's version again (the 0.5.1069 and 0.5.1070 tags still said 0.5.1068, so a consumer's full check refused them).
+
+## [ui-v0.5.1070] - 2026-12-30
+
+- `TaskFloat` has a `waiting` job state ("Needs you", no spinner, Hide) and an `endInset` prop that leaves room for a side pane.
+- `ChatHeader` draws no picture box when `media` is null.
+- `ActivityPopover` is titled "Activity".
+
 ## [ui-v0.5.1069] - 2026-12-30
 
 - `ComposerAgentPicker` items take a `submenu`: compact rows that open beside the list (one level at a time on a phone), with rows that can open one level more.
