@@ -4,10 +4,10 @@ import json
 import sys
 from pathlib import Path
 
-from maipai_bot_host.capabilities import KNOWN
-from maipai_bot_host.presence import source_feed as feed
 from maipai_bot_host import identity
+from maipai_bot_host.capabilities import KNOWN
 from maipai_bot_host.identity import BotIdentity
+from maipai_bot_host.presence import source_feed as feed
 
 
 def test_the_capability_is_registered():
