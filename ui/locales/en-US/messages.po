@@ -1113,6 +1113,7 @@ msgstr "active"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:55
+#: src/elements/activity-popover.tsx:67
 msgid "ui.Activity"
 msgstr "Activity"
 
@@ -1738,6 +1739,7 @@ msgstr "Baby"
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:573
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:407
+#: src/elements/composer-agent-picker.tsx:149
 #: src/elements/composer-trigger-popover.aui.tsx:202
 #: src/elements/question-flow.tsx:63
 #: src/elements/thread-list.aui.tsx:192
@@ -3346,6 +3348,7 @@ msgstr "done"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:41
+#: src/elements/agent-plan.tsx:27
 #: src/elements/KitGalleryShowcase.tsx:115
 #: src/elements/prompt-bar.tsx:1090
 #: src/elements/proposal-card.tsx:76
@@ -3984,6 +3987,7 @@ msgid "ui.failed"
 msgstr "failed"
 
 #. js-lingui-explicit-id
+#: src/elements/agent-plan.tsx:28
 #: src/elements/tool-fallback.aui.tsx:193
 #: src/stack/StackActivityPage.tsx:47
 #: src/stack/StackActivityPage.tsx:209
@@ -4180,7 +4184,7 @@ msgid "ui.Fix light and colour for me"
 msgstr "Fix light and colour for me"
 
 #. js-lingui-explicit-id
-#: src/elements/composer-agent-picker.tsx:200
+#: src/elements/composer-agent-picker.tsx:260
 msgid "ui.Fixed for this session"
 msgstr "Fixed for this session"
 
@@ -4514,6 +4518,11 @@ msgstr "Helpful"
 #: src/stack/StackHealthPage.tsx:79
 msgid "ui.Hidden for a day. It comes back if it is still true."
 msgstr "Hidden for a day. It comes back if it is still true."
+
+#. js-lingui-explicit-id
+#: src/elements/task-float.tsx:33
+msgid "ui.Hide {title}"
+msgstr "Hide {title}"
 
 #. js-lingui-explicit-id
 #: src/elements/adult-lock.tsx:352
@@ -6158,6 +6167,7 @@ msgstr "Needs login"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:39
+#: src/elements/task-float.tsx:30
 #: src/elements/thread-list.aui.tsx:586
 #: src/stack/StackActivityPage.tsx:46
 msgid "ui.Needs you"
@@ -7487,6 +7497,7 @@ msgid "ui.Pen"
 msgstr "Pen"
 
 #. js-lingui-explicit-id
+#: src/elements/agent-plan.tsx:25
 #: src/elements/step-list.tsx:24
 #: src/elements/todo-list.tsx:21
 msgid "ui.pending"
@@ -8822,7 +8833,6 @@ msgid "ui.Run on external GPU"
 msgstr "Run on external GPU"
 
 #. js-lingui-explicit-id
-#: src/elements/activity-popover.tsx:67
 #: src/elements/KitGalleryShowcase.tsx:115
 msgid "ui.Run status"
 msgstr "Run status"
@@ -8835,6 +8845,7 @@ msgid "ui.running"
 msgstr "running"
 
 #. js-lingui-explicit-id
+#: src/elements/agent-plan.tsx:26
 #: src/elements/thread-list.aui.tsx:1349
 #: src/stack/StackActivityPage.tsx:142
 msgid "ui.Running"
@@ -9732,6 +9743,7 @@ msgid "ui.Skip range legend"
 msgstr "Skip range legend"
 
 #. js-lingui-explicit-id
+#: src/elements/agent-plan.tsx:29
 #: src/elements/trace-waterfall.tsx:32
 msgid "ui.skipped"
 msgstr "skipped"
