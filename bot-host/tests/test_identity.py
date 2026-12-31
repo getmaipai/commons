@@ -45,6 +45,8 @@ def test_capability_registry_has_the_agreed_names():
 
     agreed = {
         "camera",
+        "chirps",
+        "body_games",
         "care_mood",
         "canned_clips",
         "child_gate",

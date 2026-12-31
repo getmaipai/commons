@@ -56,6 +56,8 @@ KNOWN: dict[str, str] = {
     "wake_physical": "The bot wakes when touched or moved by hand.",
     "wake_soft_word": "The bot wakes quietly when it hears its name in a sentence and Home says it was meant for it.",
     "wake_stare": "The bot wakes quietly when someone looks at it.",
+    "chirps": "The bot makes wordless chirps and purrs from tones it computes (speech/chirps.py).",
+    "body_games": "The bot plays a quiz answered by moving its head or antennas (games/tilt_quiz.py); it supplies the readings.",
     "ambient_light": "The bot sets its lights from the room's brightness, read from its camera sensor (presence/ambient_light.py).",
     "humane_motion": "The bot moves with the shared move shape: head leads, body follows, eased curves (expression/humane_move.py).",
     "idle_gaze": "The bot glances about now and then while awake and idle (presence/idle_gaze.py).",
