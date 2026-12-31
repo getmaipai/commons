@@ -45,6 +45,7 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 from typing import Any, NamedTuple, Protocol
 
+from ..presence.partial_nods import PartialNods
 from . import duplex_wire as wire
 
 log = logging.getLogger("maipai.duplex_server")
@@ -286,6 +287,7 @@ class _Session:
         self.evidence: list[Any] = []
         self.sleep_gen: int | None = None
         self.transcriber_failed = False
+        self.nods = PartialNods(self.send, clock=self.clock)
 
     # --- wire out
     async def send(self, payload: Any) -> None:
@@ -466,6 +468,8 @@ class _Session:
 
     async def on_event(self, event: TranscriptEvent) -> None:
         now = self.clock()
+        if not self.reply_active():  # a nod is for listening; never over our own reply
+            await self.nods.on_event(event)
         if event.kind == "speechStart":
             self.speech_started_at, self.speech_ended_at = now, None
             self.echoing = False
