@@ -945,7 +945,7 @@ class ConversationLoop:
                 if self._in_outage() and not self._retry_link():
                     self._run_offline_command(stop_event)
                 else:
-                    self._run_turn(stop_event)
+                    self._run_turn(stop_event, by_wake=True)
         finally:
             self._cancel_settle_timer()
             self._capture.stop()
@@ -1162,11 +1162,12 @@ class ConversationLoop:
         *,
         heard_text: str | None = None,
         ask_answer: dict[str, Any] | None = None,
+        by_wake: bool = False,
     ) -> None:
         """One wake's worth of conversation: the turn the wake opened, then
         (FOLLOWUP-01) another for each follow-up window the speaker's policy
         allows, with no wake word between them."""
-        window = self._one_turn(stop_event, None, heard_text=heard_text, ask_answer=ask_answer)
+        window = self._one_turn(stop_event, None, heard_text=heard_text, ask_answer=ask_answer, by_wake=by_wake)
         while window and not stop_event.is_set():
             window = self._one_turn(stop_event, window)
 
@@ -1177,6 +1178,7 @@ class ConversationLoop:
         *,
         heard_text: str | None = None,
         ask_answer: dict[str, Any] | None = None,
+        by_wake: bool = False,
     ) -> float | None:
         """One listen, think and speak. Returns the seconds the stream should
         reopen for (the follow-up window), or None when it should not."""
@@ -1226,6 +1228,12 @@ class ConversationLoop:
                     self._render(Cue(phase=Phase.DONE, cue_seq=self._next_cue_seq(), follow_up=True))
             finally:
                 self._stt.on_ease_down = None
+
+            if by_wake:
+                if stt_result.kind == "final" and stt_result.text:
+                    self._wake.bar.heard_speech()
+                elif stt_result.kind in ("final", "no_speech", "timeout"):
+                    self._wake.bar.silent_session()  # woken, then nothing said: a false wake
 
             if stt_result.kind != "final" or not stt_result.text:
                 self._enter(FunnelState.IDLE)
