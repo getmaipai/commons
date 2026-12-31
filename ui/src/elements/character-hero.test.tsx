@@ -14,4 +14,10 @@ describe("CharacterHero", () => {
     expect(container.querySelector("section")?.className).toContain("sticky");
     expect(getByText("Marlow").className).not.toContain("-mt-");
   });
+
+  test("showName false leaves the name to the page heading and keeps the region labelled", () => {
+    const { queryByText, getByRole } = render(<CharacterHero name="Marlow" media={<span>portrait</span>} showName={false} />);
+    expect(queryByText("Marlow")).toBeNull();
+    expect(getByRole("region", { name: "Marlow" })).toBeTruthy();
+  });
 });
