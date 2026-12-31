@@ -4,12 +4,17 @@ import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 
 import { cn } from "../../lib/utils"
 
+// PREP-53: a meter's colour by what it says, so a caller never overrides classes. Default keeps the accent bar.
+type ProgressTone = "default" | "neutral" | "warning" | "destructive"
+const TONE: Record<ProgressTone, string> = { default: "", neutral: "bg-muted-foreground", warning: "bg-warning", destructive: "bg-destructive" }
+
 function Progress({
   className,
   children,
   value,
+  tone = "default",
   ...props
-}: ProgressPrimitive.Root.Props) {
+}: ProgressPrimitive.Root.Props & { tone?: ProgressTone }) {
   return (
     <ProgressPrimitive.Root
       value={value}
@@ -19,7 +24,7 @@ function Progress({
     >
       {children}
       <ProgressTrack>
-        <ProgressIndicator />
+        <ProgressIndicator data-tone={tone} className={TONE[tone]} />
       </ProgressTrack>
     </ProgressPrimitive.Root>
   )

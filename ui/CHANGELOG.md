@@ -1,3 +1,7 @@
+## [ui-v0.5.1074] - 2026-12-31
+
+- `Progress` takes `tone` (`neutral`, `warning`, `destructive`) for a meter whose colour says how full it is.
+
 ## [ui-v0.5.1073] - 2026-12-30
 
 - `ComposerAgentPicker` side menus open to the right: the list hangs from the control and moves left only as far as they need; they open leftward only in a window with no room.
