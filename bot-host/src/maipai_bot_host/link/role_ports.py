@@ -2,7 +2,8 @@
 
 A hosted bot talks to Home on one port per role (voice, vision, control, avatar) when Home leases a port range; otherwise
 everything goes to the one configured address. ``role_for`` maps a call to its role from the route table (the shared
-``robot-network`` vocabulary, passed in by the body); ``HubPorts`` picks the base address for a role, refreshes the lease
+``robot-network`` vocabulary, packaged in ``data/`` and checked against ``spec`` by a test);
+``HubPorts`` picks the base address for a role, refreshes the lease
 from ``/api/devices/me/hub-endpoints`` when a port is missing or refused, and caches it in ``state_path``.
 """
 
@@ -18,9 +19,11 @@ from urllib.parse import urlsplit
 
 PORT_MIN, PORT_MAX = 62900, 62999  # the range Home leases role ports from (the robot-network vocabulary)
 GRANT_ROLES = {"mic": "voice", "speaker": "voice", "camera": "vision"}
+TABLE = Path(__file__).with_name("data") / "robot-network.json"
+ROUTES = json.loads(TABLE.read_text())["routes"]
 
 
-def role_for(method, path, routes):
+def role_for(method, path, routes=ROUTES):
     """The role a call goes through: voice, vision or control (the default for a path no route names)."""
     path = urlsplit(path).path
     for route in routes:
@@ -32,7 +35,7 @@ def role_for(method, path, routes):
 
 
 class HubPorts:
-    def __init__(self, configured, routes, state_path, opener=urllib.request.urlopen, auth_headers=None):
+    def __init__(self, configured, routes=None, state_path=None, opener=urllib.request.urlopen, auth_headers=None):
         self.configured = configured.rstrip("/")
         parsed = urlsplit(self.configured)
         try:
@@ -45,7 +48,9 @@ class HubPorts:
         self.opener = opener
         # Called for each refresh: the headers (a session Cookie or a Bearer token) the gateway needs on /api/devices/me/*.
         self.auth_headers = auth_headers
-        self.routes = routes
+        self.routes = ROUTES if routes is None else routes
+        if state_path is None:
+            raise ValueError("HubPorts needs a state_path to cache the leased ports in; pass a file in this bot's state folder")
         self.state_path = Path(state_path)
         self.ports = {}
         self.lock = threading.RLock()
