@@ -59,6 +59,9 @@ GLANCE_MAX_S = 5.0  # a look this short returns to the person or pet it left
 # After a look ends, that object's interest is knocked down and recovers over this.
 RECOVER_S = {"person": 3.0, "pet": 8.0, "moving": 15.0, "screen": 45.0, "light": 90.0, "sound": 30.0, "item": 120.0}
 RECOVER_SCREEN_BESIDE_PERSON_S = 12.0  # a typing person and their screen trade looks
+# A thing looked at until it bored leaves its direction ignored, so its neighbor is not picked up in its place.
+IGNORE_ZONE_RAD = 0.25
+IGNORE_ZONE_S = 60.0
 BORED_FLOOR = 0.1  # interest multiplier right after leaving
 
 DECAY_FLOOR = 0.6  # a held look's interest fades to this share of itself over its dwell
@@ -131,6 +134,7 @@ class GazeChooser:
         self._next_scan: float | None = None
         self._scan_until: float | None = None
         self._person_at_screen = False
+        self._ignored: list[tuple[float, float, str]] = []  # (bearing, until, the id that bored)
 
     def note_shared_look(self, now: float, *, bearing_rad: float, lifetime_s: float) -> None:
         """A look a person held toward something (HUM-82): a short glance candidate."""
@@ -145,6 +149,8 @@ class GazeChooser:
         pool = self._pool(now, objects)
         current = self._keep(now, pool)
         if current is None:
+            if self._current is not None and now - self._current.started_at >= self._current.dwell_s:
+                self._ignore(now, self._current.obj)
             if self._current is not None:
                 self._end(now)
             picked = self._pick(now, pool)
@@ -219,12 +225,23 @@ class GazeChooser:
     def _eligible(self, now: float, pool: dict[str, SceneObject], skip: str | None = None):
         out = []
         for obj in pool.values():
-            if obj.id == skip:
+            if obj.id == skip or self._in_ignored_zone(now, obj):
                 continue
             value = self._value(now, obj)
             if value >= MIN_INTEREST:
                 out.append((obj, value))
         return out
+
+    def _ignore(self, now: float, obj: SceneObject) -> None:
+        if obj.kind not in ("person", "pet") and obj.id != SHARED_ID:
+            self._ignored.append((obj.bearing_rad, now + IGNORE_ZONE_S, obj.id))
+
+    def _in_ignored_zone(self, now: float, obj: SceneObject) -> bool:
+        """People, pets and shared looks are never ignored; the thing that bored keeps its own recovery instead."""
+        if obj.kind in ("person", "pet") or obj.id == SHARED_ID:
+            return False
+        self._ignored = [z for z in self._ignored if z[1] > now]
+        return any(obj.id != who and abs(obj.bearing_rad - bearing) <= IGNORE_ZONE_RAD for bearing, _, who in self._ignored)
 
     def _pick(self, now: float, pool: dict[str, SceneObject]) -> SceneObject | None:
         if self._returning and self._anchor is not None:
