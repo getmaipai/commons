@@ -811,3 +811,31 @@ def test_a_repeated_header_is_refused_with_400():
         return status
 
     assert asyncio.run(go()) in (400, 403)
+
+
+def test_plan_p37_the_replys_own_words_do_not_stop_it():
+    """The speaker leaks into the microphone: what comes back is the reply's own words, partial then final."""
+
+    async def go():
+        body = Body(reply_chunks=("The museum opens at nine tomorrow morning.",), endless=True)
+        server = await started(body)
+        try:
+            async with link(server) as ws:
+                await say(ws, body, ds.TranscriptEvent("final", "when does it open"))
+                await read_until(ws, lambda m, _: isinstance(m, bytes))
+                await say(ws, body, ds.TranscriptEvent("speechStart"), ds.TranscriptEvent("partial", "museum opens at nine"))
+                await asyncio.sleep(ds.TALK_OVER_S + 0.3)
+                await say(ws, body, ds.TranscriptEvent("speechEnd"), ds.TranscriptEvent("final", "museum opens at nine tomorrow"))
+                await asyncio.sleep(0.3)
+                session = next(iter(server.sessions))
+                assert session.gen == 1 and session.playing_or_generating() and not session.paused
+                assert len(body.asked) == 1
+                await say(ws, body, ds.TranscriptEvent("speechStart"))
+                await asyncio.sleep(ds.SHORT_SPEECH_S + 0.2)
+                await say(ws, body, ds.TranscriptEvent("speechEnd"), ds.TranscriptEvent("final", "what about the library"))
+                await asyncio.sleep(0.3)
+                assert len(body.asked) == 2
+        finally:
+            await server.stop()
+
+    asyncio.run(go())

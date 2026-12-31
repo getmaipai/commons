@@ -11,7 +11,7 @@ voice path, the same one it uses with Home. The body supplies three seams and no
 The server follows Home's turn rules for the subset an own-AI brain needs: a reply is paced at most 200 ms ahead of the
 speaker; a person talking over it pauses it, and talking on cuts it with a 200 ms fade; a stop word cuts it and starts no turn;
 a filler ("mm hm") or a very short sound never starts a turn while a reply is active; four or more real words always do; a
-remark cut mid-sentence merges into the next one; ``handled`` drops the reply and says the bot's line instead; take-turns
+remark cut mid-sentence merges into the next one; the reply's own words heard back are ignored; ``handled`` drops the reply and says the bot's line instead; take-turns
 mode listens to nothing while a reply is active; a spoken "go to sleep" says goodbye and sends the ``sleep`` command once the
 goodbye has played. What the bot heard of its own reply is read from the ``played`` reports, so a cut reply keeps only the
 sentences the speaker finished in the history.
@@ -42,6 +42,7 @@ import time
 from array import array
 from collections.abc import AsyncIterable, Callable, Iterable
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 from typing import Any, NamedTuple, Protocol
 
 from . import duplex_wire as wire
@@ -62,6 +63,8 @@ MERGE_AUDIO_MS = 500
 TALK_OVER_S = 1.5  # talking this long over a reply cuts it
 RESUME_S = 2.0  # a paused reply picks up again when the person has been quiet this long with no words
 UNHEARD_ENGAGED_S = 30.0
+ECHO_MIN_WORDS = 3  # shorter remarks (a stop word, a yes) are never taken for the reply's own sound
+ECHO_MATCH = 0.8  # this share of the heard words, in runs of two or more, found in the reply being played
 SLEEP_GOODBYE = "Goodbye. Going to sleep now."
 STOP_WORDS = frozenset({"stop", "okay stop", "be quiet", "quiet", "shush", "hold on", "wait", "enough", "that's enough"})
 FILLER_WORDS = frozenset({"mm", "mm hm", "mhm", "uh huh", "yeah", "yes", "okay", "ok", "right", "sure", "oh", "wow", "cool", "i see"})
@@ -233,6 +236,15 @@ def is_sleep_request(text: str, names: list[str] | None = None) -> bool:
     return words in _SLEEP_CORES
 
 
+def is_echo(heard: str, reply: str) -> bool:
+    """True when what was heard is mostly the reply's own words in its own order: the speaker leaking into the microphone."""
+    words = normalize(heard).split()
+    if len(words) < ECHO_MIN_WORDS:
+        return False
+    blocks = SequenceMatcher(None, words, normalize(reply).split(), autojunk=False).get_matching_blocks()
+    return sum(b.size for b in blocks if b.size >= 2) >= ECHO_MATCH * len(words)
+
+
 async def _frames(source: Any) -> AsyncIterable[bytes]:
     async for frame in _each(await _settle(source)):
         yield bytes(frame)
@@ -253,6 +265,8 @@ class _Session:
         self.gen = 0
         self.stream = bytearray()
         self.spans: list[tuple[str, int]] = []
+        self.said: list[str] = []  # the latest reply's sentences, kept past a cut so late echo is still known
+        self.echoing = False
         self.sent = 0
         self.played_ms = 0.0
         self.done = True
@@ -357,6 +371,7 @@ class _Session:
         gen = self.gen
         self.stream, self.spans, self.sent, self.played_ms = bytearray(), [], 0, 0.0
         self.anchor, self.paused, self.done = None, False, False
+        self.said, self.echoing = [], False
         self.last_engaged = self.clock()
         self.sleep_gen = None
         await self.send(wire.audio(gen))
@@ -365,6 +380,7 @@ class _Session:
 
     async def _speak(self, gen: int, sentence: str) -> None:
         began = len(self.stream)
+        self.said.append(sentence)
         async for frame in _frames(await _call(self.seams.speak, sentence)):
             if self.closed or gen != self.gen:
                 return
@@ -452,8 +468,13 @@ class _Session:
         now = self.clock()
         if event.kind == "speechStart":
             self.speech_started_at, self.speech_ended_at = now, None
+            self.echoing = False
             if self.reply_active() and self.playing_or_generating():
                 self.paused, self.paused_at = True, now
+        elif event.kind == "partial":
+            self.echoing = self.reply_active() and is_echo(event.text, " ".join(self.said))
+            if self.echoing:
+                self.resume()
         elif event.kind == "speechEnd":
             self.speech_ended_at = now
         elif event.kind == "unheard":
@@ -474,6 +495,9 @@ class _Session:
         active = self.reply_active()
         norm = normalize(text)
         stop, filler = norm in STOP_WORDS, norm in FILLER_WORDS
+        if active and not stop and is_echo(text, " ".join(self.said)):
+            self.resume()  # our own sound: not a turn, not a transcript line
+            return
         if active and stop:
             self.history.append({"role": "user", "text": text})
             await self.send(wire.transcript("user", text))
@@ -530,7 +554,7 @@ class _Session:
     async def tick(self) -> None:
         now = self.clock()
         if self.paused:
-            if now - self.paused_at >= TALK_OVER_S and (self.speech_ended_at is None):
+            if now - self.paused_at >= TALK_OVER_S and self.speech_ended_at is None and not self.echoing:
                 await self.cut(200)  # talked over for long enough: the reply ends
             elif self.speech_ended_at is not None and now - self.speech_ended_at >= RESUME_S:
                 self.resume()
