@@ -1,4 +1,5 @@
 """The loop reports how a wake ended to the scorer's bar, and works with a scorer that has none."""
+
 import types
 
 from maipai_bot_host import run_loop
