@@ -16,3 +16,8 @@ test("a waiting item says Needs you, with no spinner, and is hidden rather than 
   expect(view.queryByRole("progressbar")).toBeNull();
   expect(view.getByRole("button", { name: "Hide Okay" })).toBeTruthy();
 });
+
+test("leaves room for an open side pane", () => {
+  const view = render(<TaskFloat jobs={[{ id: "1", title: "First" }]} onOpen={() => {}} onStop={() => {}} endInset="22rem" />);
+  expect(view.container.querySelector<HTMLElement>('[data-slot="task-float"]')!.style.insetInlineEnd).toContain("22rem");
+});

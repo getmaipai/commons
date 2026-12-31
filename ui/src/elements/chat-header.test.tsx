@@ -223,3 +223,8 @@ describe("ChatHeader stacked identity", () => {
     expect(header.lastElementChild!.className).toContain("pe-24");
   });
 });
+
+test("draws no picture box when there is no picture", () => {
+  const view = render(<ChatHeader name="Marlow" media={null} />);
+  expect(view.container.querySelector(".size-9")).toBeNull();
+});

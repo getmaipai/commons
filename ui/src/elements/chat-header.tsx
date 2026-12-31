@@ -78,7 +78,7 @@ export function ChatHeader({ reserveEnd, name, media, mediaSize = "sm", activity
   const mediaClass = mediaSize === "lg" ? "size-16" : mediaSize === "md" ? "size-12" : "size-9";
   const StackedChevron = icons["chevron-right"] ?? icons["chevron-down"];
   const identity = <>
-    <span className={cn("flex shrink-0 items-center justify-center rounded-full", mediaClass, mediaSize === "sm" ? "overflow-hidden" : "overflow-visible mx-1")}>{media}</span>
+    {media == null || media === false ? null : <span className={cn("flex shrink-0 items-center justify-center rounded-full", mediaClass, mediaSize === "sm" ? "overflow-hidden" : "overflow-visible mx-1")}>{media}</span>}
     <span className={cn("flex min-w-0 flex-col", stacked ? "max-w-full items-center text-center" : "flex-1 text-left")}><span className={cn("text-sm font-medium", stacked ? "flex max-w-full items-center gap-0.5" : "truncate")}>{stacked ? <><span className="truncate">{name}</span>{onOpenCompanionPane ? <StackedChevron aria-hidden="true" className="size-4 shrink-0" /> : null}</> : name}</span>{activityLine ? <span className="min-w-0 truncate text-xs text-muted-foreground">{activityLine}</span> : null}{identityNotice ? <span role="status" aria-live="polite" className="truncate text-xs text-muted-foreground">{identityNotice}</span> : null}</span>
   </>;
   const identityControl = onOpenIdentity && !identityOpensPicker ? <Button variant="ghost" size="sm" aria-label={i18n._({ id: "ui.Open {name}", message: "Open {name}", values: { name } })} onClick={onOpenIdentity} className="min-w-0 justify-center gap-2 px-2">{identity}</Button> : identity;
