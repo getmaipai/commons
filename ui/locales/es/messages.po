@@ -1571,6 +1571,7 @@ msgstr "Alertas"
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:148
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:341
+#: src/elements/agent-plan.tsx:154
 #: src/elements/filter-menu.tsx:34
 #: src/elements/KitGalleryShowcase.tsx:118
 #, needs-review
@@ -3687,7 +3688,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:41
-#: src/elements/agent-plan.tsx:27
+#: src/elements/agent-plan.tsx:28
+#: src/elements/agent-plan.tsx:153
 #: src/elements/KitGalleryShowcase.tsx:115
 #: src/elements/prompt-bar.tsx:1090
 #: src/elements/proposal-card.tsx:76
@@ -4378,7 +4380,7 @@ msgid "ui.failed"
 msgstr "fallida"
 
 #. js-lingui-explicit-id
-#: src/elements/agent-plan.tsx:28
+#: src/elements/agent-plan.tsx:29
 #: src/elements/tool-fallback.aui.tsx:193
 #: src/stack/StackActivityPage.tsx:47
 #: src/stack/StackActivityPage.tsx:209
@@ -5619,6 +5621,11 @@ msgstr "Después en {label}"
 #, needs-review
 msgid "ui.Leaf"
 msgstr "Hoja"
+
+#. js-lingui-explicit-id
+#: src/elements/agent-plan.tsx:152
+msgid "ui.Left"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio.tsx:926
@@ -8237,7 +8244,7 @@ msgid "ui.Pen"
 msgstr "Pluma"
 
 #. js-lingui-explicit-id
-#: src/elements/agent-plan.tsx:25
+#: src/elements/agent-plan.tsx:26
 #: src/elements/step-list.tsx:24
 #: src/elements/todo-list.tsx:21
 #, needs-review
@@ -9735,7 +9742,7 @@ msgid "ui.running"
 msgstr "en ejecución"
 
 #. js-lingui-explicit-id
-#: src/elements/agent-plan.tsx:26
+#: src/elements/agent-plan.tsx:27
 #: src/elements/thread-list.aui.tsx:1349
 #: src/stack/StackActivityPage.tsx:142
 #, needs-review
@@ -10593,6 +10600,7 @@ msgstr "Mostrar menos"
 
 #. js-lingui-explicit-id
 #: src/elements/activity-feed.tsx:89
+#: src/elements/agent-plan.tsx:225
 #: src/elements/creation-header.tsx:139
 #: src/elements/creation-header.tsx:178
 #: src/elements/thread-list.aui.tsx:198
@@ -10726,7 +10734,7 @@ msgid "ui.Skip range legend"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/agent-plan.tsx:29
+#: src/elements/agent-plan.tsx:30
 #: src/elements/trace-waterfall.tsx:32
 #, needs-review
 msgid "ui.skipped"
