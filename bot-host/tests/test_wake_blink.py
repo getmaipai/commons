@@ -19,14 +19,14 @@ def test_blinks_until_the_camera_is_lit_and_settled(tmp_path):
     waking = wake_blink.Waking(0.0, ask, clear)
     assert waking.blink(0.0) and not waking.blink(0.5) and waking.blink(1.0)
     stopping, seen = threading.Event(), []
-    means = iter([None, 33, 60, 90, 92])          # no picture, black, still brightening, then settled
+    means = iter([None, 33, 60, 90, 92])  # no picture, black, still brightening, then settled
 
     def get_frame():
         seen.append(waking.done(1.0))
         mean = next(means, None)
         return None if mean is None else Picture(mean)
 
-    threading.Timer(0.5, stopping.set).start()    # once answered, no more pictures are read
+    threading.Timer(0.5, stopping.set).start()  # once answered, no more pictures are read
     wake_blink.watch(get_frame, stopping, 45, ask, clear, pause=0.001)
     assert waking.done(1.0)
     assert seen == [False] * 5

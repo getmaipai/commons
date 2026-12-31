@@ -2,12 +2,13 @@
 
 Two processes on a bot: the one that owns the eyes asks, the one that owns the camera answers, through two small files.
 The bot passes the two paths."""
+
 import os
 import time
 
-BLINK_S = 0.9          # one blink this often while waiting
-GIVE_UP_S = 15.0       # a dark room or no camera: stop blinking anyway
-SETTLED = 6.0          # two pictures this close in mean brightness: the exposure has settled
+BLINK_S = 0.9  # one blink this often while waiting
+GIVE_UP_S = 15.0  # a dark room or no camera: stop blinking anyway
+SETTLED = 6.0  # two pictures this close in mean brightness: the exposure has settled
 
 
 def _read(path):
@@ -24,7 +25,7 @@ def _write(path, text):
             f.write(text)
         os.replace(path + ".new", path)
     except OSError:
-        pass                                     # the blinking then stops at GIVE_UP_S
+        pass  # the blinking then stops at GIVE_UP_S
 
 
 class Waking:
