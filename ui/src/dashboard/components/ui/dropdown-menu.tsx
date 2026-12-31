@@ -23,13 +23,17 @@ function DropdownMenuContent({
   alignOffset = 0,
   side = "bottom",
   sideOffset = 4,
+  width = "anchor",
   className,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+  > & {
+    // PREP-53: "auto" sizes to the content, for a card wider than its trigger.
+    width?: "anchor" | "auto"
+  }) {
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
@@ -41,7 +45,7 @@ function DropdownMenuContent({
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
-          className={cn("cn-dropdown-menu-content z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 motion-reveal overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none data-closed:overflow-hidden", className )}
+          className={cn("cn-dropdown-menu-content z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 motion-reveal overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none data-closed:overflow-hidden", width === "auto" && "w-auto max-w-[calc(100vw-1rem)]", className )}
           {...props}
         />
       </MenuPrimitive.Positioner>

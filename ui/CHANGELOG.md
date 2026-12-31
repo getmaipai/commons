@@ -1,6 +1,7 @@
 ## [ui-v0.5.1074] - 2026-12-31
 
 - `Progress` takes `tone` (`neutral`, `warning`, `destructive`) for a meter whose colour says how full it is.
+- `DropdownMenuContent` takes `width="auto"` for a card wider than its trigger.
 
 ## [ui-v0.5.1073] - 2026-12-30
 
