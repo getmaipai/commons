@@ -1,3 +1,13 @@
+## [0.125.0] - 2026-12-30
+New building blocks. Nothing here is switched on by itself; each bot wires what it supports, and the thresholds are not yet measured on a robot.
+- Presence: `enter_leave` (two distances, no flapping), `approach` (a face getting wider), `engagement` (a running score per person), `voice_face_tie` (which face the voice belongs to), `listener_left` (end a reply when its listener leaves).
+- Body: `rest_axis` (lifts measured from the learned rest), `stall_release` (torque off a joint held far from its command).
+- Expression: `sentence_gesture` (one move per spoken sentence), `idle_timing` (blink and glance timing), `smile_reflex.sized_cue` (a different size for each answered smile).
+- Music: `dance_beat` starts and stops a dance from heard music, with the servo noise taken out.
+- Surroundings: `MoodState.surroundings()` makes a bot sleepy in a dark room or on a low battery and livelier in noise.
+- Chirps: `speech.chirps` maps events to short chirps and purrs computed at run time (capability `chirps`).
+- Head quiz: `games.tilt_quiz.TiltQuiz` takes a head tilt or antenna push as the answer (capability `body_games`).
+
 ## [0.124.0] - 2026-12-30
 - Voice: the detector starts fresh after long quiet, the reply's own words heard back are ignored, a side that keeps making the same sound stops drawing glances, and repeated empty wakes raise the wake bar.
 - Stored mood: `companion_state.mood.MoodState` keeps a pleasure, arousal, dominance vector that halves every 3 hours and survives a restart.
