@@ -1,3 +1,7 @@
+## [ui-v0.5.1075] - 2026-12-31
+
+- `ComposerAgentPicker` takes `panel`: one narrow panel with a provider row that swaps to the provider list, models, segmented settings and usage meters.
+
 ## [ui-v0.5.1074] - 2026-12-31
 
 - `Progress` takes `tone` (`neutral`, `warning`, `destructive`) for a meter whose colour says how full it is.
