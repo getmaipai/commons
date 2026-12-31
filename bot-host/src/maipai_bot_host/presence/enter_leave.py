@@ -5,7 +5,8 @@ only after they move past ``FAR_M``. The gap between the two
 distances is the dead band: a reading wobbling around either edge never flips
 the state twice in a row, so downstream listeners see exactly one enter and one
 leave per visit. Pure and clock-free: time is passed in, nothing is stored but
-the boolean and the last usable reading time. No reading for ``LOST_S`` also counts as leaving. Design defaults, UNMEASURED until a robot run.
+the boolean and the last usable reading time. No reading for ``LOST_S`` also counts as leaving.
+Design defaults, UNMEASURED until a robot run.
 """
 
 from __future__ import annotations
