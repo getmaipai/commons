@@ -55,7 +55,9 @@ export const SourceEvidence = z
                 .strict(),
             )
             .max(16),
-          head_yaw_deg: z.union([z.number().gte(-180).lte(180), z.null()]),
+          head_yaw_deg: z
+            .union([z.number().gte(-180).lte(180), z.null()])
+            .optional(),
           looked: z.boolean(),
           self_voice: z.boolean().optional(),
           replay_suspect: z.boolean().optional(),

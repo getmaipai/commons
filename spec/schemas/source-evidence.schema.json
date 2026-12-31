@@ -53,7 +53,7 @@
     },
     "v2": {
       "type": "object", "additionalProperties": false,
-      "required": ["v", "t_ns", "speech", "voice_bearing_deg", "align_ms", "faces", "head_yaw_deg", "looked"],
+      "required": ["v", "t_ns", "speech", "voice_bearing_deg", "align_ms", "faces", "looked"],
       "properties": {
         "v": { "const": 2 },
         "t_ns": { "type": "integer", "minimum": 0 },

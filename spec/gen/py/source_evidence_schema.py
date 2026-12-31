@@ -65,7 +65,7 @@ class V2(BaseModel):
     voice_bearing_deg: confloat(ge=-180.0, le=180.0) | None
     align_ms: confloat(ge=0.0, le=60000.0)
     faces: list[FaceV2] = Field(..., max_length=16)
-    head_yaw_deg: confloat(ge=-180.0, le=180.0) | None
+    head_yaw_deg: confloat(ge=-180.0, le=180.0) | None = None
     looked: bool
     self_voice: bool | None = None
     replay_suspect: bool | None = None
