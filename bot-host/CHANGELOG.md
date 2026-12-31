@@ -1,3 +1,9 @@
+## [0.126.0] - 2026-12-30
+- Voice: with two or more other voices heard lately, talk-over needs a louder voice. A greeting heard in a partial transcript now sends a listening nod cue.
+- Mood: `MoodState.speech_speed()` gives the speaking speed for the current mood.
+- Body: `body_turns.BodyFeltTurns` turns pickups, shakes and falls into at most one model turn per cooldown (`HandlingReaction(felt=...)`). Idle movements are smaller while carried (`IdlePolicy.update(carried=True)`).
+- Presence: `group_manners` (glance at a newcomer, turn before addressing someone) and `antenna_signs` (poses for recording, thinking, muted, error). A bot switches these on.
+
 ## [0.125.0] - 2026-12-30
 New building blocks. Nothing here is switched on by itself; each bot wires what it supports, and the thresholds are not yet measured on a robot.
 - Presence: `enter_leave` (two distances, no flapping), `approach` (a face getting wider), `engagement` (a running score per person), `voice_face_tie` (which face the voice belongs to), `listener_left` (end a reply when its listener leaves).
