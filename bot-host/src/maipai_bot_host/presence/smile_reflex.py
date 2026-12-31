@@ -8,6 +8,7 @@ Moved in from the first bot that ran it.
 
 from __future__ import annotations
 
+import random
 import time
 from collections.abc import Callable, Mapping
 from typing import Any
@@ -15,6 +16,13 @@ from typing import Any
 KEYS = ("robot.perception.attributes", "robot.vision")
 EVERY_S = 0.5  # the classifier runs at most twice a second
 COOLDOWN_S = 60.0  # one answered smile a minute
+SIZE_DEG = (4.0, 10.0)  # the happy look's head roll, drawn from this band
+
+
+def sized_cue(cue: Callable[[float], object], rng: random.Random | None = None) -> Callable[[], object]:
+    """A ``cue()`` for ``SmileReflex`` that hands ``cue`` a fresh size in degrees each time, so two smiles are answered differently."""
+    draw = rng or random.Random()
+    return lambda: cue(draw.uniform(*SIZE_DEG))
 
 
 class SmileSettings:
