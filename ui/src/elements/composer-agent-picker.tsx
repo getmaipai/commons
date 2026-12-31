@@ -100,8 +100,8 @@ const DEEP_WIDTH = 176;
 const LIST_WIDTH = 240;
 /** Menu padding and borders around the columns. */
 const CHROME = 16;
-/** The one-panel layout (w-72). */
-const PANEL_WIDTH = 288;
+/** The one-panel layout (w-80). */
+const PANEL_WIDTH = 320;
 
 function Section({ section }: { section: ComposerPickerSection }) {
   return (
@@ -327,7 +327,7 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   return (
     <div ref={root} data-slot="composer-agent-picker" data-anchor={anchor} className={anchor === "composer" ? "static" : undefined}>
       <ComposerModelTrigger model={truncate ? splitLabel(label) : label} className={truncate ? "min-w-0 max-w-full whitespace-nowrap" : undefined} open={open} data-slot="model-selector-trigger" aria-label={ariaLabel} title={ariaLabel} aria-haspopup="menu" onClick={() => setOpen(!open)} />
-      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight, ...(fit.left === null ? {} : { left: fit.left, right: "auto", maxWidth: fit.maxWidth }) } : undefined} className={cn("overflow-y-auto overflow-x-hidden", !nested && !panel && "@container", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", panel ? "w-72" : detail ? "w-full max-w-[44rem]" : nested ? "w-max max-w-full" : menuWidth === "wide" && "sm:w-max sm:min-w-72 sm:max-w-full")}>
+      <ComposerMenu open={open} align={align} role="menu" aria-label={menuLabel} style={fit ? { maxHeight: fit.maxHeight, ...(fit.left === null ? {} : { left: fit.left, right: "auto", maxWidth: fit.maxWidth }) } : undefined} className={cn("overflow-y-auto overflow-x-hidden", !nested && !panel && "@container", !fit && "max-h-[70dvh]", "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:mb-0 max-sm:max-h-[80dvh] max-sm:w-auto max-sm:max-w-none max-sm:rounded-b-none max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))]", fit?.below && "top-full bottom-auto mt-2 mb-0 origin-top-right", panel ? "w-80" : detail ? "w-full max-w-[44rem]" : nested ? "w-max max-w-full" : menuWidth === "wide" && "sm:w-max sm:min-w-72 sm:max-w-full")}>
         {panel ? (open ? <ComposerAgentPanel panel={panel} locked={locked} lockedHint={lockedHint} onDone={() => setOpen(false)} /> : null) : (
         /* Side menus open to the right of the list; leftward only when the window has no room for them. */
         <div className={cn(nested ? cn("flex items-start gap-1 max-sm:flex-col max-sm:items-stretch", fit?.flip && "sm:flex-row-reverse") : "grid gap-1", detail ? "@xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]" : "")}>

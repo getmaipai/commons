@@ -47,6 +47,15 @@ describe("ComposerAgentPicker panel", () => {
     expect(view.getByRole("menuitemradio", { name: "Standard" })).toBeTruthy();
   });
 
+  // The composer sizes every other button in it as a round 44px control on a phone; it leaves these alone by their slot.
+  test("every button in the panel keeps the menu item slot", () => {
+    const view = mount();
+    const slots = () => [...view.container.querySelectorAll('[data-slot="composer-agent-panel"] button')].map((button) => button.getAttribute("data-slot"));
+    expect(new Set(slots())).toEqual(new Set(["composer-menu-item"]));
+    fireEvent.click(view.getByRole("menuitem", { name: /Codex.*Change/ }));
+    expect(new Set(slots())).toEqual(new Set(["composer-menu-item"]));
+  });
+
   test("More models stays in the panel; a model closes the menu", () => {
     const view = mount();
     fireEvent.click(view.getByRole("menuitem", { name: "More models" }));

@@ -104,13 +104,13 @@ export function ComposerAgentPanel({ panel, locked, lockedHint, onDone }: { pane
       ) : (
         <>
           {canChange ? (
-            <ComposerMenuItem role="menuitem" data-slot="composer-agent-provider" className={cn(ROW, field, "min-h-9")} onClick={() => setView("providers")}>
+            <ComposerMenuItem role="menuitem" data-provider-row="" className={cn(ROW, field, "min-h-9")} onClick={() => setView("providers")}>
               <span className="min-w-0 flex-1 truncate text-start font-medium">{provider.name}</span>
               <span className="text-muted-foreground">{i18n._({ id: "ui.Change", message: "Change" })}</span>
               <NextIcon aria-hidden="true" className="text-muted-foreground size-4" />
             </ComposerMenuItem>
           ) : locked ? (
-            <p data-slot="composer-agent-provider" className={cn("flex min-h-9 items-center gap-2 rounded-[10px] px-2.5 text-[13px]", field)}>
+            <p data-provider-row="" className={cn("flex min-h-9 items-center gap-2 rounded-[10px] px-2.5 text-[13px]", field)}>
               <span className="min-w-0 flex-1 truncate font-medium">{provider.name}</span>
               <span title={lockedHint} data-slot="composer-agent-lock"><LockIcon aria-label={lockedHint ?? i18n._({ id: "ui.Fixed for this session", message: "Fixed for this session" })} className="size-3.5" /></span>
             </p>
@@ -119,7 +119,7 @@ export function ComposerAgentPanel({ panel, locked, lockedHint, onDone }: { pane
           {provider.notice ? (
             <div role="status" className="text-muted-foreground flex flex-col gap-0.5 px-2.5 py-1 text-[12px]">
               <span>{provider.notice.text}</span>
-              {provider.notice.action ? <button type="button" className="text-primary self-start" onClick={provider.notice.action.onSelect}>{provider.notice.action.label}</button> : null}
+              {provider.notice.action ? <button type="button" data-slot="composer-menu-item" className="text-primary self-start" onClick={provider.notice.action.onSelect}>{provider.notice.action.label}</button> : null}
             </div>
           ) : null}
           {provider.models.map((row) => <ModelRow key={row.id} row={row} onPick={pick} />)}
