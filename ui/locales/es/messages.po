@@ -2504,6 +2504,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/composer-agent-panel.tsx:88
+#, needs-review
 msgid "ui.Choose a provider"
 msgstr "Elige un proveedor"
 
@@ -6531,6 +6532,7 @@ msgstr "Ver más como esto"
 #. js-lingui-explicit-id
 #: src/elements/composer-agent-panel.tsx:101
 #: src/elements/composer-agent-panel.tsx:128
+#, needs-review
 msgid "ui.More models"
 msgstr "Más modelos"
 
