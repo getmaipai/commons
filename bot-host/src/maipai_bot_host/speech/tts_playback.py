@@ -18,14 +18,17 @@ from __future__ import annotations
 import logging
 import threading
 from dataclasses import dataclass
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
-import numpy as np
-import numpy.typing as npt
 import requests
-from scipy.signal import resample_poly
 
 from maipai_bot_host.speech.playback import AudioPlayback
+
+if TYPE_CHECKING:
+    import numpy as np
+    import numpy.typing as npt
+else:
+    from maipai_bot_host.lazy_numpy import np
 
 logger = logging.getLogger("maipai_bot_host.speech.tts_playback")
 
@@ -77,6 +80,7 @@ def _resample(samples: npt.NDArray[np.float32], from_rate: int, to_rate: int) ->
 
     g = gcd(from_rate, to_rate)
     up, down = to_rate // g, from_rate // g
+    from scipy.signal import resample_poly  # here: scipy brings numpy with it
     return resample_poly(samples, up, down).astype(np.float32)
 
 

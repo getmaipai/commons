@@ -26,15 +26,18 @@ import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
-from typing import Protocol
-
-import numpy as np
-import numpy.typing as npt
+from typing import TYPE_CHECKING, Protocol
 
 from maipai_bot_host.model_assets import AssetUnavailable as AssetUnavailable
 from maipai_bot_host.model_assets import _sha256_of
 from maipai_bot_host.speech.playback import AudioPlayback
 from maipai_bot_host.speech.tts_playback import _pcm16_to_float32, _resample
+
+if TYPE_CHECKING:
+    import numpy as np
+    import numpy.typing as npt
+else:
+    from maipai_bot_host.lazy_numpy import np
 
 logger = logging.getLogger("maipai_bot_host.speech.offline_clips")
 

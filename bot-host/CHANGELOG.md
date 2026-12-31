@@ -1,3 +1,6 @@
+## [0.128.0] - 2026-12-30
+- Importing the speaker lease, the safety alarm and the offline clips no longer loads numpy or scipy: they load at first use (`lazy_numpy`).
+
 ## [0.127.0] - 2026-12-30
 Building blocks for a bot to switch to; nothing changes until it calls them.
 - Signed-in calls to Home: `link.signed_request` renews the sign-in once on a 401 and never follows a redirect.

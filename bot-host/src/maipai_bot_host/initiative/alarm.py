@@ -26,10 +26,14 @@ import logging
 import threading
 import time
 from collections.abc import Callable, Sequence
-from typing import Any, Protocol
+from typing import TYPE_CHECKING, Any, Protocol
 
-import numpy as np
-import numpy.typing as npt
+if TYPE_CHECKING:
+    import numpy as np
+    import numpy.typing as npt
+else:
+    from maipai_bot_host.lazy_numpy import np
+
 
 logger = logging.getLogger("maipai_bot_host.initiative.alarm")
 

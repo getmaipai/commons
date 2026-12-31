@@ -16,11 +16,15 @@ from __future__ import annotations
 import time
 from collections.abc import Iterator
 from enum import StrEnum
-from typing import Literal, Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Literal, Protocol, runtime_checkable
 
-import numpy as np
-import numpy.typing as npt
 from pydantic import BaseModel, Field
+
+if TYPE_CHECKING:
+    import numpy as np
+    import numpy.typing as npt
+else:
+    from maipai_bot_host.lazy_numpy import np
 
 SEAM_VERSION = "0.1.0"
 

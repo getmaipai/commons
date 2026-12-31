@@ -13,11 +13,15 @@ import threading
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
-
-import numpy as np
-import numpy.typing as npt
+from typing import TYPE_CHECKING
 
 from maipai_bot_host.hal.seam import AudioIO
+
+if TYPE_CHECKING:
+    import numpy as np
+    import numpy.typing as npt
+else:
+    from maipai_bot_host.lazy_numpy import np
 
 logger = logging.getLogger("maipai_bot_host.speech.playback")
 

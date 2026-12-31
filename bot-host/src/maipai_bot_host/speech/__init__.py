@@ -10,7 +10,15 @@ G7 (streamed TTS playback) consumes the playback side.
 
 from __future__ import annotations
 
-from .capture import AudioCapture
-from .playback import AudioPlayback, PushedChunk
+import importlib
+
+# Loaded on first use: both pull in numpy, and a process that only shares the speaker must not pay for it.
+_HOMES = {"AudioCapture": ".capture", "AudioPlayback": ".playback", "PushedChunk": ".playback"}
 
 __all__ = ["AudioCapture", "AudioPlayback", "PushedChunk"]
+
+
+def __getattr__(name: str):
+    if name not in _HOMES:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(importlib.import_module(_HOMES[name], __name__), name)

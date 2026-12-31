@@ -103,6 +103,7 @@ initiative/alarm.py
 initiative/offer.py
 initiative/voice_timers.py
 lan_advert.py
+lazy_numpy.py
 link/address_walk.py
 link/announce.py
 link/announce_speech.py
