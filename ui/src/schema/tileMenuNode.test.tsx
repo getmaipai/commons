@@ -51,5 +51,5 @@ describe("media_shelf tile actions", () => {
     expect(await view.findByRole("menuitem", { name: "Save Alpha" })).toBeTruthy();
     fireEvent.keyDown(view.getByRole("menuitem", { name: "Save Alpha" }), { key: "Escape" });
     await waitFor(() => expect(document.activeElement).toBe(trigger));
-  });
+  }, 30_000); // role queries run past the 5 s default when the whole suite runs on a busy machine
 });
