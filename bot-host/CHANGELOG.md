@@ -1,3 +1,6 @@
+## [0.131.0] - 2026-12-31
+- Touch and sound: `speech.ringing_phone` finds a phone ringing on a steady beat. A bot switches it on. Thresholds are not yet measured on a robot.
+
 ## [0.130.0] - 2026-12-31
 A bot switches these on. Thresholds are not yet measured on a robot.
 - `presence.motion_priority`: ranked head claims that expire; `HeadController(arbiter=...)` applies it. Without one nothing changes.
