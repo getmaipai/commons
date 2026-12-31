@@ -217,6 +217,7 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
   depth.current = path.length;
   const open = openProp ?? inner;
   useEffect(() => { if (!open) setPath([]); }, [open]);
+  const onePanel = Boolean(panel);
   const hasSide = groups.some((group) => group.items.some((item) => item.submenu));
   const hasDeep = groups.some((group) => group.items.some((item) => item.submenu?.rows.some((row) => row.rows)));
   const setOpen = (next: boolean) => { setInner(next); onOpenChange?.(next); };
@@ -235,7 +236,7 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
       let left: number | null = null;
       let maxWidth = 0;
       let flip = false;
-      if (panel) {
+      if (onePanel) {
         const trigger = root.current!.querySelector('[data-slot="model-selector-trigger"]')?.getBoundingClientRect() ?? rect;
         const x = Math.max(EDGE_ROOM, Math.min(trigger.left, window.innerWidth - EDGE_ROOM - PANEL_WIDTH));
         const menu = root.current!.querySelector<HTMLElement>('[data-slot="composer-menu"]');
@@ -258,7 +259,7 @@ export function ComposerAgentPicker({ label, ariaLabel, menuLabel, groups, onSel
     place();
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
-  }, [open, side, hasSide, hasDeep, Boolean(panel)]);
+  }, [open, side, hasSide, hasDeep, onePanel]);
   useEffect(() => {
     if (!open) return;
     const away = (event: Event) => { if (root.current && event.target instanceof Node && !root.current.contains(event.target)) { setInner(false); onOpenChange?.(false); } };
