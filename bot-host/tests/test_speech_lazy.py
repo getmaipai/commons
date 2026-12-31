@@ -1,4 +1,5 @@
 """A supervisor process that only needs the speaker lease must not pay for numpy."""
+
 import subprocess
 import sys
 

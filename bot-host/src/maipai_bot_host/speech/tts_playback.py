@@ -81,6 +81,7 @@ def _resample(samples: npt.NDArray[np.float32], from_rate: int, to_rate: int) ->
     g = gcd(from_rate, to_rate)
     up, down = to_rate // g, from_rate // g
     from scipy.signal import resample_poly  # here: scipy brings numpy with it
+
     return resample_poly(samples, up, down).astype(np.float32)
 
 
