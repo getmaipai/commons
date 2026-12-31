@@ -4,7 +4,7 @@
 
 import { z } from "zod";
 
-/**One admin-made camera alert rule (rules I15, I19). The alert engine evaluates a RecognitionResult against it and sends or holds. Off until an admin turns it on; recipients are adults an admin names; the wording is a fixed template id, never model text.*/
+/**One camera alert rule, made by an admin or by an adult for themselves (rules I15, I19). The alert engine evaluates a RecognitionResult against it and sends or holds. Off until an admin turns it on; recipients are adults an admin names; the wording is a fixed template id, never model text.*/
 export const CameraAlertRule = z
   .object({
     id: z.string().regex(new RegExp("^alert-rule-[a-z0-9-]+$")),
@@ -89,7 +89,7 @@ export const CameraAlertRule = z
     cooldown: z
       .object({
         seconds: z.number().int().gte(0).lte(86400),
-        scope: z.enum(["camera", "rule", "object"]),
+        scope: z.enum(["camera", "rule", "object", "area"]),
       })
       .strict(),
     /**Adult person ids an admin named. Never a child or teen; Home checks the band when it sends.*/
@@ -122,9 +122,46 @@ export const CameraAlertRule = z
         "The fixed template id. `narration` uses the result's template line.",
       )
       .default("narration"),
+    /**Area ids. A rule covers every camera in these areas as well as `cameras`.*/
+    areas: z
+      .array(z.string().max(60))
+      .describe(
+        "Area ids. A rule covers every camera in these areas as well as `cameras`.",
+      )
+      .optional(),
+    /**entered: once when a moving object first enters. present: once while something is there.*/
+    trigger: z
+      .enum(["entered", "present"])
+      .describe(
+        "entered: once when a moving object first enters. present: once while something is there.",
+      )
+      .optional(),
+    /**The adult who made this rule for themselves. Absent for a household rule an admin made.*/
+    owner: z
+      .string()
+      .regex(new RegExp("^person-[a-z0-9-]+$"))
+      .describe(
+        "The adult who made this rule for themselves. Absent for a household rule an admin made.",
+      )
+      .optional(),
+    /**How long the area must be empty before the rule can alert again.*/
+    rearm_seconds: z
+      .number()
+      .int()
+      .gte(60)
+      .lte(3600)
+      .describe(
+        "How long the area must be empty before the rule can alert again.",
+      )
+      .default(600),
+    /**Device ids of the bots that say this alert once.*/
+    speak_on: z
+      .array(z.string().max(80))
+      .describe("Device ids of the bots that say this alert once.")
+      .optional(),
   })
   .strict()
   .describe(
-    "One admin-made camera alert rule (rules I15, I19). The alert engine evaluates a RecognitionResult against it and sends or holds. Off until an admin turns it on; recipients are adults an admin names; the wording is a fixed template id, never model text.",
+    "One camera alert rule, made by an admin or by an adult for themselves (rules I15, I19). The alert engine evaluates a RecognitionResult against it and sends or holds. Off until an admin turns it on; recipients are adults an admin names; the wording is a fixed template id, never model text.",
   );
 export type CameraAlertRule = z.infer<typeof CameraAlertRule>;

@@ -1,3 +1,7 @@
+## [spec-v0.1.649] - 2026-12-31
+
+- SHB-01: device smart home keys (`device.house.see`, `device.house.control`, `device.house.unlock_by_voice`, `device.house.unlock_code`) and camera alert rule fields `areas`, `trigger`, `owner`, `rearm_seconds`, `speak_on`, plus the `area` cooldown scope. Additive.
+
 ## [spec-v0.1.648] - 2026-12-30
 
 - `settings/areas.json`: the `/status` link is labelled "System health" (was "Status"). The address is unchanged.
