@@ -17,10 +17,11 @@ here by copying legacy's crypto machinery uncritically.
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 
 from pydantic import BaseModel
+
+from maipai_bot_host.private_file import write_private
 
 
 class HubPairing(BaseModel):
@@ -33,10 +34,6 @@ class HubPairing(BaseModel):
     device_token: str  # the credential; never logged, never put on a response
     hub_instance_id: str
     fingerprint: str | None = None  # None only for a plain-http LAN pairing
-
-
-def _private_opener(path: str, flags: int) -> int:
-    return os.open(path, flags, 0o600)
 
 
 class PairingStore:
@@ -61,13 +58,7 @@ class PairingStore:
             return None
 
     def save(self, pairing: HubPairing) -> None:
-        self._path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self._path.with_suffix(".tmp")
-        with open(tmp, "w", encoding="utf-8", opener=_private_opener) as f:
-            f.write(pairing.model_dump_json())
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, self._path)
+        write_private(self._path, pairing.model_dump_json())
 
     def clear(self) -> None:
         try:
