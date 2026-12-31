@@ -82,7 +82,13 @@ class DuplexPlayer:
     up for the rest of the session; it steps down after ``CLEAN_REPLIES`` replies without a gap.
     """
 
-    def __init__(self, clock: Callable[[], float] = time.monotonic, rate: int = RATE, block_samples: int = BLOCK_SAMPLES, buffered: bool | None = None) -> None:
+    def __init__(
+        self,
+        clock: Callable[[], float] = time.monotonic,
+        rate: int = RATE,
+        block_samples: int = BLOCK_SAMPLES,
+        buffered: bool | None = None,
+    ) -> None:
         self.buffered = "playout_buffer" in declared_capabilities() if buffered is None else buffered
         self.level = 0
         self.clean = 0
