@@ -1,3 +1,7 @@
+## [Unreleased]
+
+- Stored mood: `companion_state.mood.MoodState` keeps a pleasure, arousal, dominance vector that halves every 3 hours and survives a restart.
+
 ## [0.123.0] - 2026-12-30
 - Command channel: the reconnect delay resets only after a connection that lasted a minute, non-command frames reach an optional `reply_handler`, and remembered command ids are capped.
 - Command channel: a command past its `expires_at` is not run; it is acknowledged with `result: "expired"`.
