@@ -30,6 +30,23 @@ function Progress({
   )
 }
 
+// PREP-53: two readings in one bar, split lengthwise (upper and lower half), each with its own fill. A value left null draws an empty half.
+type SplitHalf = { value: number | null; tone?: ProgressTone; label: string }
+
+function SplitProgress({ upper, lower }: { upper: SplitHalf; lower: SplitHalf }) {
+  return (
+    <span data-slot="split-progress" className="flex h-2 w-full flex-col overflow-hidden rounded-full bg-muted">
+      {[upper, lower].map(({ value, tone = "default", label }, half) => (
+        <ProgressPrimitive.Root key={half} value={value ?? 0} aria-label={label} data-slot="split-progress-half" className="block h-1">
+          <ProgressTrack className="rounded-none">
+            <ProgressIndicator data-tone={tone} className={TONE[tone]} />
+          </ProgressTrack>
+        </ProgressPrimitive.Root>
+      ))}
+    </span>
+  )
+}
+
 function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
@@ -85,4 +102,5 @@ export {
   ProgressIndicator,
   ProgressLabel,
   ProgressValue,
+  SplitProgress,
 }

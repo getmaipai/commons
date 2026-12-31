@@ -2,6 +2,7 @@
 
 - `Progress` takes `tone` (`neutral`, `warning`, `destructive`) for a meter whose colour says how full it is.
 - `DropdownMenuContent` takes `width="auto"` for a card wider than its trigger.
+- `SplitProgress` shows two readings in one bar, split lengthwise.
 
 ## [ui-v0.5.1073] - 2026-12-30
 
