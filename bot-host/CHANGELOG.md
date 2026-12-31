@@ -1,5 +1,5 @@
-## [Unreleased]
-
+## [0.124.0] - 2026-12-30
+- Voice: the detector starts fresh after long quiet, the reply's own words heard back are ignored, a side that keeps making the same sound stops drawing glances, and repeated empty wakes raise the wake bar.
 - Stored mood: `companion_state.mood.MoodState` keeps a pleasure, arousal, dominance vector that halves every 3 hours and survives a restart.
 - Mood decay: `expression.decay.MoodChain` steps a shown mood down to neutral (embarrassed, happy, neutral); a touch restarts the step.
 - Petting mood: `MoodState.petted()` lifts the stored mood.
