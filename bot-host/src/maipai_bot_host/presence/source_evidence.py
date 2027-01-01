@@ -8,8 +8,8 @@ bot gives `f`, its camera's focal length in pixels at a 1280 pixel wide frame.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
 from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Any
 
 FRAME_WIDTH_PX = 1280
