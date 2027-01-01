@@ -1,3 +1,9 @@
+## [0.136.0] - 2026-12-31
+
+### Added
+
+- `speech/turn_tones.py`: the soft tones around a wake. A person's wake gets one thinking tone when Home starts thinking; dropped overheard speech gets none.
+
 ## [0.135.0] - 2026-12-31
 - `presence.reply_shows`: mood to primitive table, reply tag stripping, a move cut to 3 s with ease-out, and whole-sentence requests for the body game and move teaching. A bot switches them on.
 

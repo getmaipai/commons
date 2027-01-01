@@ -310,6 +310,7 @@ speech/speaker_lease.py
 speech/stt_stream.py
 speech/tts_playback.py
 speech/turn_client.py
+speech/turn_tones.py
 speech/vocal_effort.py
 speech/voice_list.py
 speech/voice_server.py

@@ -30,6 +30,7 @@ SOUNDS: dict[str, tuple[Tone, ...]] = {
     "no": (Tone(700, 450, 0.16), Tone(450, 350, 0.14)),
     "curious": (Tone(500, 1100, 0.3),),
     "purr": (Tone(140, 120, 0.9, flutter_hz=25),),
+    "thinking": (Tone(520, 520, 0.08), Tone(660, 660, 0.1)),  # speech/turn_tones.py: Home is working on the answer
 }
 
 EVENTS: dict[str, str] = {
