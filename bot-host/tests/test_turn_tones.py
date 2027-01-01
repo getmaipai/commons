@@ -1,8 +1,9 @@
 """Soft tones around a wake (capability-free rule shared by every bot with a speaker)."""
 
-import numpy as np
+import subprocess
+import sys
 
-from maipai_bot_host.speech import chirps, turn_tones
+from maipai_bot_host.speech import turn_tones
 
 
 def _tones():
@@ -44,5 +45,11 @@ def test_plan_rv3_a_soft_wake_that_home_drops_makes_no_sound():
 
 def test_the_thinking_tone_is_short_and_soft():
     wave = turn_tones.render(turn_tones.THINKING)
-    assert wave.dtype == np.float32 and 0.0 < np.abs(wave).max() <= chirps.PEAK / 2 + 1e-6
-    assert len(wave) <= 0.4 * chirps.RATE and wave[0] == 0.0
+    assert 0.0 < max(map(abs, wave)) <= turn_tones.PEAK
+    assert len(wave) <= 0.4 * turn_tones.RATE and wave[0] == 0.0
+
+
+def test_the_module_needs_no_numpy():
+    code = "import sys; from maipai_bot_host.speech import turn_tones; turn_tones.render('thinking'); print('numpy' in sys.modules)"
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
+    assert done.returncode == 0 and done.stdout.strip() == "False", done.stderr
