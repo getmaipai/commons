@@ -59,6 +59,7 @@ function SidebarProvider({
   open: openProp,
   onOpenChange: setOpenProp,
   keyboardShortcut = true,
+  contained = false,
   className,
   style,
   children,
@@ -72,6 +73,8 @@ function SidebarProvider({
    * second provider on the page (the settings column) that must not take
    * the app rail's Cmd+B. */
   keyboardShortcut?: boolean | string
+  /** Inside a sheet or panel, take the parent's height instead of at least the whole viewport, so a footer stays on screen. */
+  contained?: boolean
 }) {
   const isMobile = useIsMobile()
   const [openMobile, setOpenMobile] = React.useState(false)
@@ -150,7 +153,8 @@ function SidebarProvider({
           } as React.CSSProperties
         }
         className={cn(
-          "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar",
+          "group/sidebar-wrapper flex w-full has-data-[variant=inset]:bg-sidebar",
+          contained ? "h-full min-h-0" : "min-h-svh",
           className
         )}
         {...props}
