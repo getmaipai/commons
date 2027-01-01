@@ -1,3 +1,8 @@
+## [0.139.0] - 2026-12-31
+
+### Added
+- `presence/source_evidence.py` and `presence/evidence_session.py`: the people helpers that were in the Reachy repo. The bot passes its camera's focal length.
+
 ## [0.138.0] - 2026-12-31
 
 ### Fixed

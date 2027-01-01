@@ -172,6 +172,7 @@ presence/doa.py
 presence/engagement.py
 presence/enter_leave.py
 presence/entries.py
+presence/evidence_session.py
 presence/face_hold.py
 presence/first_sign.py
 presence/funnel.py
@@ -220,6 +221,7 @@ presence/sleep_auto.py
 presence/sleep_touch.py
 presence/smile_reflex.py
 presence/soft_word.py
+presence/source_evidence.py
 presence/source_feed.py
 presence/stall_release.py
 presence/stare_wake.py
