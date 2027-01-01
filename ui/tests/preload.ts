@@ -19,6 +19,10 @@ Object.assign(globalThis, nativeStreams);
 
 expect.extend(matchers);
 
+// Testing Library's `waitFor` and `findBy*` advance fake timers through the global `jest`, which Bun gives a test file but not a library
+// module. Without it they wait on a faked interval that never fires, and the test times out.
+(globalThis as Record<string, unknown>).jest = jest;
+
 // MEDIA-PLAYER-01: see tests/mediaChromeStub.tsx for why Media Chrome is stubbed under happy-dom.
 import { mock } from "bun:test";
 import { mediaChromeStub } from "./mediaChromeStub";
