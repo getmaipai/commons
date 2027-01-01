@@ -356,7 +356,7 @@ export const BillboardNodeSchema = z.object({
 });
 export type BillboardNode = z.infer<typeof BillboardNodeSchema>;
 
-export const PLAYER_FIELDS = ["id", "src", "title", "subtitle", "poster", "chapters", "captions", "thumbnails", "position", "completed", "up_next", "description", "facts", "lyrics", "timed_lyrics", "transcript"] as const;
+export const PLAYER_FIELDS = ["id", "src", "title", "subtitle", "poster", "chapters", "captions", "thumbnails", "position", "completed", "up_next", "description", "facts", "lyrics", "timed_lyrics", "transcript", "type"] as const;
 
 export const PlayerNodeSchema = z.object({
   type: z.literal("player"),

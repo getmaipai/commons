@@ -2313,6 +2313,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
                 ) : undefined
               }
               src={src}
+              type={(readField(r, field("type", "type")) as string | undefined) || undefined}
               mediaSession={!adultOnly}
               kind={node.kind}
               layout={node.layout}
