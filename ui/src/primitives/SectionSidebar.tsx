@@ -143,6 +143,9 @@ export interface SectionSidebarProps {
    * kit's `lg` breakpoint (a phone lists the same entries in the shell's drawer), and takes the settings column's width, border and
    * surface. The settings shell leaves this off because it supplies its own provider and layout. */
   standalone?: boolean;
+  /** Draw the column inside a drawer or bottom sheet: it carries its own sidebar provider, as tall as the sheet and never taller, so the
+   *  footer stays on screen. Not with `standalone` (that column is hidden below `lg`). */
+  inSheet?: boolean;
   /** With `standalone`: "viewport" (default) sticks the column at one viewport tall; "fill" makes it as tall as its row, for a page that
    *  already fills a fixed-height frame (Code), so the column never pushes the page taller than the frame. */
   height?: "viewport" | "fill";
@@ -188,6 +191,7 @@ export function SectionSidebar({
   wrapLabels = false,
   contentClassName,
   standalone,
+  inSheet,
   height = "viewport",
   sidebarProps,
 }: SectionSidebarProps) {
@@ -509,6 +513,14 @@ export function SectionSidebar({
     </Sidebar>
   );
 
+  // The provider's own `min-h-svh` would make a column in a sheet a whole screen tall, with its footer below the sheet's edge.
+  if (inSheet) {
+    return (
+      <SidebarProvider keyboardShortcut={false} data-slot="section-sidebar-sheet" className="h-full min-h-0 w-full">
+        {column}
+      </SidebarProvider>
+    );
+  }
   if (!standalone) return column;
 
   // Pinned to the viewport: the outer box stretches the whole row (whatever the host's alignment), and the column inside sticks to the top of
