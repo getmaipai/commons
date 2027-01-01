@@ -1,3 +1,7 @@
+## [ui-v0.5.1078] - 2027-01-01
+
+- `Player` takes `channelId`, `channelRates` and `onChannelRateChange` (speed remembered per channel), `screenLock` (a touch lock) and `backgroundAudio` (plays again once if the browser pauses a hidden page).
+
 ## [ui-v0.5.1075] - 2026-12-31
 
 - `ComposerAgentPicker` takes `panel`: one narrow panel with a provider row that swaps to the provider list, models, segmented settings and usage meters.

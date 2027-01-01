@@ -169,6 +169,9 @@ export interface PlayerCopy {
   like: string;
   unlike: string;
   share: string;
+  lock: string;
+  unlock: string;
+  locked: string;
 }
 
 export const defaultPlayerCopy = (): PlayerCopy => ({
@@ -207,6 +210,9 @@ export const defaultPlayerCopy = (): PlayerCopy => ({
   like: i18n._({ id: "ui.Like", message: "Like" }),
   unlike: i18n._({ id: "ui.Unlike", message: "Unlike" }),
   share: i18n._({ id: "ui.Share", message: "Share" }),
+  lock: i18n._({ id: "ui.Lock screen", message: "Lock screen" }),
+  unlock: i18n._({ id: "ui.Unlock", message: "Unlock" }),
+  locked: i18n._({ id: "ui.Screen locked", message: "Screen locked" }),
 });
 
 export type PlayerLayout = "video" | "audio" | "mini";
@@ -274,6 +280,11 @@ export interface PlayerProps {
   autoPlay?: boolean;
   /** Playback rate to apply (the person's speed setting). Hold-for-2x never reports through onRateChange. */
   rate?: number;
+  /** YT-PLAYER-01: speed remembered per channel. With `channelId`, the speed is `channelRates[channelId]`, else `rate`,
+   * else 1, and a picked speed goes to `onChannelRateChange` only (the person's `rate` is left alone). The host stores. */
+  channelId?: string;
+  channelRates?: Readonly<Record<string, number>>;
+  onChannelRateChange?: (channelId: string, rate: number) => void;
   onRateChange?: (rate: number) => void;
   /** K6: `menu` (default) is the radio menu of every speed; `chips` is a popover of 0.75x, 1x, 1.25x and 1.5x chips (each a
    * toggle, 48 px) and a Reset that returns to 1x. The trigger is the same either way. */
@@ -318,6 +329,10 @@ export interface PlayerProps {
    * docked mini bar and back without a restart. The host sets nothing else: the Player keeps `src` and the poster
    * in step and listens to the element's events itself. */
   media?: HTMLMediaElement | null;
+  /** YT-PLAYER-01, `video` layout: a lock button; locked, touches and keys do nothing until Unlock is pressed. */
+  screenLock?: boolean;
+  /** YT-PLAYER-01: when the browser pauses a playing item as the page is hidden, play it again once. */
+  backgroundAudio?: boolean;
   /** MEDIA-POLISH-01: `dock` pins the mini layout to the bottom of the scrolling area it sits in, over the page with a
    * top border and a blurred card fill (the docked mini bar). Default `inline`. */
   placement?: "inline" | "dock";
@@ -511,6 +526,11 @@ export function Player(props: PlayerProps) {
     countdownSeconds = 5,
     autoPlay = false,
     rate,
+    channelId,
+    channelRates,
+    onChannelRateChange,
+    screenLock = false,
+    backgroundAudio = false,
     onRateChange,
     rateVariant = "menu",
     onProgress,
@@ -607,7 +627,14 @@ export function Player(props: PlayerProps) {
   // MUSIC-KIT-01: the touch that may become a swipe up on the mini bar.
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
   const swiped = useRef(false);
-  const [currentRate, setCurrentRate] = useState(rate === undefined ? 1 : snapRate(rate));
+  const effectiveRate = channelId ? channelRates?.[channelId] ?? rate ?? 1 : rate ?? 1;
+  const [currentRate, setCurrentRate] = useState(snapRate(effectiveRate));
+  const [locked, setLocked] = useState(false);
+  const unlockRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => { if (locked) unlockRef.current?.focus(); }, [locked]);
+  const intentionalPause = useRef(false);
+  const hiddenAt = useRef<number | null>(null);
+  const explicitResumeBlocked = useRef(false);
   const [resumeLine, setResumeLine] = useState<number | null>(null);
   const [ended, setEnded] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
@@ -809,19 +836,26 @@ export function Player(props: PlayerProps) {
 
   // ---- rate ----
   useEffect(() => {
-    if (rate === undefined) return;
-    const snapped = snapRate(rate);
-    if (media.current && !holding) media.current.playbackRate = snapped;
+    if (channelId === undefined && rate === undefined) return;
+    const snapped = snapRate(effectiveRate);
+    if (media.current && !holding) {
+      media.current.playbackRate = snapped;
+      media.current.defaultPlaybackRate = snapped;
+    }
     setCurrentRate(snapped);
-  }, [rate, holding]);
+  }, [effectiveRate, channelId, rate, src, holding]);
 
   const chooseRate = useCallback(
     (value: number) => {
-      if (media.current) media.current.playbackRate = value;
+      if (media.current) {
+        media.current.playbackRate = value;
+        if (channelId) media.current.defaultPlaybackRate = value;
+      }
       setCurrentRate(value);
-      onRateChange?.(value);
+      if (channelId) onChannelRateChange?.(channelId, value);
+      else onRateChange?.(value);
     },
-    [onRateChange],
+    [channelId, onChannelRateChange, onRateChange],
   );
 
   // ---- chapters track for Media Chrome's segments ----
@@ -840,7 +874,11 @@ export function Player(props: PlayerProps) {
     const el = media.current;
     if (!el) return;
     setDuration(el.duration);
-    if (rate !== undefined) el.playbackRate = snapRate(rate);
+    // Without a rate or a channel the element keeps whatever speed it has (a host-owned element, a picked speed).
+    if (channelId !== undefined || rate !== undefined) {
+      el.playbackRate = snapRate(effectiveRate);
+      el.defaultPlaybackRate = snapRate(effectiveRate);
+    }
     if (shouldResume(resumeFrom, el.duration, completed)) {
       resumingRef.current = true;
       el.currentTime = clampTime(resumeFrom!, el.duration);
@@ -873,10 +911,18 @@ export function Player(props: PlayerProps) {
     syncVoiceover();
   };
   const onPauseMedia = () => {
+    const hiddenPause = hiddenAt.current !== null && Date.now() - hiddenAt.current <= 1000;
+    if (backgroundAudio && hiddenPause && !intentionalPause.current && !explicitResumeBlocked.current && media.current && !media.current.ended) {
+      hiddenAt.current = null;
+      void media.current.play()?.catch?.(() => {});
+    }
+    intentionalPause.current = false;
     voiceRef.current?.pause();
     onPause();
   };
   const onEndedEvent = () => {
+    explicitResumeBlocked.current = true;
+    hiddenAt.current = null;
     setPlaying(false);
     setEnded(true);
     report("ended");
@@ -956,7 +1002,8 @@ export function Player(props: PlayerProps) {
     const el = () => media.current;
     const handlers: Array<[MediaSessionAction, MediaSessionActionHandler | null]> = [
       ["play", () => void el()?.play()],
-      ["pause", () => el()?.pause()],
+      ["pause", () => { intentionalPause.current = true; explicitResumeBlocked.current = true; el()?.pause(); }],
+      ["stop", () => { intentionalPause.current = true; explicitResumeBlocked.current = true; el()?.pause(); }],
       ["seekbackward", (d) => { const m = el(); if (m && !liveRef.current) m.currentTime = clampTime(m.currentTime - (d.seekOffset ?? 10), m.duration); }],
       ["seekforward", (d) => { const m = el(); if (m && !liveRef.current) m.currentTime = clampTime(m.currentTime + (d.seekOffset ?? 10), m.duration); }],
       ["seekto", (d) => { const m = el(); if (m && !liveRef.current && d.seekTime !== undefined) m.currentTime = clampTime(d.seekTime, m.duration); }],
@@ -981,6 +1028,18 @@ export function Player(props: PlayerProps) {
     };
   }, [mediaSession, playing, metadata, title, subtitle, poster, onPrevious, onNext, upNext?.id]);
 
+  useEffect(() => {
+    if (!backgroundAudio || typeof document === "undefined") return;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        hiddenAt.current = playing && media.current && !media.current.paused ? Date.now() : null;
+        explicitResumeBlocked.current = false;
+      } else hiddenAt.current = null;
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [backgroundAudio, playing]);
+
   // ---- commands ----
   const seekBy = useCallback((delta: number) => {
     const el = media.current;
@@ -993,8 +1052,8 @@ export function Player(props: PlayerProps) {
   const togglePlay = useCallback(() => {
     const el = media.current;
     if (!el) return;
-    if (el.paused) void el.play()?.catch?.(() => {});
-    else el.pause();
+    if (el.paused) { explicitResumeBlocked.current = false; void el.play()?.catch?.(() => {}); }
+    else { intentionalPause.current = true; explicitResumeBlocked.current = true; el.pause(); }
   }, []);
   const toggleFullscreen = useCallback(() => {
     const root = rootRef.current;
@@ -1025,6 +1084,7 @@ export function Player(props: PlayerProps) {
   }, [flash, holding]);
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (screenLock && locked) return;
     const target = event.target as HTMLElement;
     if (sheet && handleSheetKey(event, rootRef.current, onClose)) return;
     if (target.closest("input, textarea, select, [role=menu], [role=menuitem], [role=menuitemradio], [role=slider], [data-slot=player-rate-chips]")) return;
@@ -1241,7 +1301,7 @@ export function Player(props: PlayerProps) {
   const container = rootRef.current;
 
   const sleepControl = sleepTimer ? (
-    <SleepTimer value={sleep} onChange={setSleep} getMedia={() => media.current} container={container} onFire={() => onSleep?.("timer")} />
+    <SleepTimer value={sleep} onChange={setSleep} getMedia={() => media.current} container={container} onFire={() => { intentionalPause.current = true; explicitResumeBlocked.current = true; onSleep?.("timer"); }} />
   ) : null;
   const skipBack = skip?.back ?? 10;
   const skipForward = skip?.forward ?? 10;
@@ -1453,6 +1513,7 @@ export function Player(props: PlayerProps) {
           // minHeight keeps the whole bar (seek line, buttons) inside the box on a 320 px wide screen, where 16:9 is only 180 px.
           style={{ ...controllerStyle, aspectRatio: "16 / 9", display: "block", minHeight: "11rem" }}
           aria-label={title}
+          inert={screenLock && locked ? true : undefined}
         >
           {mediaElement}
           <div
@@ -1474,7 +1535,7 @@ export function Player(props: PlayerProps) {
             </div>
           ) : null}
           {ended && upNext ? null : <div slot="centered-chrome">{playButton(true)}</div>}
-          <div className="dark flex w-full flex-col bg-transparent pt-8" data-slot="player-controls">
+          <div className="dark flex w-full flex-col bg-transparent pt-8" data-slot="player-controls" inert={screenLock && locked ? true : undefined}>
             {live ? null : <div className="relative w-full" data-slot="player-range-track"><MediaTimeRange aria-label={title} className="p-2.5 w-full" />{rangesLayer}</div>}
             {skipOverlay ? <div data-slot="player-skip-overlay" className="px-2.5">{skipOverlay}</div> : null}
             <MediaControlBar className="w-full">
@@ -1500,6 +1561,7 @@ export function Player(props: PlayerProps) {
               <span className="flex-1" aria-hidden />
               {sleepControl}
               {rateMenu}
+              {screenLock ? <Button type="button" variant="ghost" size="icon" aria-label={copy.lock} onClick={() => setLocked(true)}><Icon name="lock" /></Button> : null}
               <span className="contents max-sm:hidden">{chapterMenu}</span>
               {captions.length > 0 ? (
                 <MediaCaptionsButton className="p-3" aria-label={copy.captions}>
@@ -1521,7 +1583,15 @@ export function Player(props: PlayerProps) {
             </MediaControlBar>
           </div>
         </MediaController>
-        {overlays}
+        {screenLock && locked ? (
+          <div role="presentation" data-slot="player-screen-lock" className="absolute inset-0 z-50 flex items-center justify-center bg-black/75" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onTouchStart={(e) => e.stopPropagation()}>
+            <Button ref={unlockRef} type="button" variant="secondary" className="min-h-12 min-w-12 px-6" aria-label={copy.unlock} onClick={() => setLocked(false)}>
+              <Icon name="lock-open" /> {copy.unlock}
+            </Button>
+          </div>
+        ) : null}
+        {/* Locked: the resume line, skip button and Up next card stay visible and cannot be reached. */}
+        {screenLock ? <div className="contents" data-slot="player-overlays" inert={locked ? true : undefined}>{overlays}</div> : overlays}
       </div>
     );
     return withAmbient(videoNode);
