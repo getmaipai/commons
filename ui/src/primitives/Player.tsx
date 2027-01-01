@@ -1584,7 +1584,7 @@ export function Player(props: PlayerProps) {
           </div>
         </MediaController>
         {screenLock && locked ? (
-          <div role="presentation" data-slot="player-screen-lock" className="absolute inset-0 z-50 flex items-center justify-center bg-black/75" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onTouchStart={(e) => e.stopPropagation()}>
+          <div role="group" aria-label={copy.locked} data-slot="player-screen-lock" className="absolute inset-0 z-50 flex items-center justify-center bg-[var(--art-overlay)]" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onTouchStart={(e) => e.stopPropagation()}>
             <Button ref={unlockRef} type="button" variant="secondary" className="min-h-12 min-w-12 px-6" aria-label={copy.unlock} onClick={() => setLocked(false)}>
               <Icon name="lock-open" /> {copy.unlock}
             </Button>
