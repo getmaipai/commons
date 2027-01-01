@@ -4,7 +4,7 @@
 
 import { z } from "zod";
 
-/**ACCT-SPEC-01. A person's link to an external account (mail or calendar). The app password or refresh token is a write-only secret held by Home, never on the wire or in this record. No field may hold a secret.*/
+/**ACCT-SPEC-01. A person's link to an external account (mail, calendar, or video). The app password or refresh token is a write-only secret held by Home, never on the wire or in this record. No field may hold a secret.*/
 export const LinkedAccount = z
   .object({
     id: z.string().regex(new RegExp("^acct-[a-z0-9]{6,}$")),
@@ -20,7 +20,14 @@ export const LinkedAccount = z
     auth: z.enum(["password", "oauth"]),
     verbs: z
       .array(
-        z.enum(["mail_read", "mail_send", "calendar_read", "calendar_write"]),
+        z.enum([
+          "mail_read",
+          "mail_send",
+          "calendar_read",
+          "calendar_write",
+          "video_read",
+          "video_write",
+        ]),
       )
       .min(1)
       .refine(
@@ -50,6 +57,6 @@ export const LinkedAccount = z
   })
   .strict()
   .describe(
-    "ACCT-SPEC-01. A person's link to an external account (mail or calendar). The app password or refresh token is a write-only secret held by Home, never on the wire or in this record. No field may hold a secret.",
+    "ACCT-SPEC-01. A person's link to an external account (mail, calendar, or video). The app password or refresh token is a write-only secret held by Home, never on the wire or in this record. No field may hold a secret.",
   );
 export type LinkedAccount = z.infer<typeof LinkedAccount>;

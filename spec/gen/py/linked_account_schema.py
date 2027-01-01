@@ -10,7 +10,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, constr
 
 class LinkedAccount(BaseModel):
     """
-    ACCT-SPEC-01. A person's link to an external account (mail or calendar). The app password or refresh token is a write-only secret held by Home, never on the wire or in this record. No field may hold a secret.
+    ACCT-SPEC-01. A person's link to an external account (mail, calendar, or video). The app password or refresh token is a write-only secret held by Home, never on the wire or in this record. No field may hold a secret.
     """
 
     model_config = ConfigDict(
@@ -25,7 +25,14 @@ class LinkedAccount(BaseModel):
     label: constr(min_length=1, max_length=60) | None = None
     auth: Literal['password', 'oauth']
     verbs: list[
-        Literal['mail_read', 'mail_send', 'calendar_read', 'calendar_write']
+        Literal[
+            'mail_read',
+            'mail_send',
+            'calendar_read',
+            'calendar_write',
+            'video_read',
+            'video_write',
+        ]
     ] = Field(..., min_length=1)
     granted_scopes: list[str] = []
     status: Literal['active', 'failing', 'expired', 'revoked']

@@ -25,6 +25,7 @@ def test_youtube_vocab_is_exact():
             "daily_cap_background": 400,
             "daily_cap_images": 5000,
             "daily_cap_stream_ranges": 20000,
+            "min_interval_ms": 2000,
             "stop_scope": "exit",
             "cap_scope": "household",
             "block_signals": [

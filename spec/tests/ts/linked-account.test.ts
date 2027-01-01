@@ -55,4 +55,11 @@ describe("account records", () => {
       expect(validate({ ...base, [field]: "never on the wire" }), field).toBe(false);
     }
   });
+
+  test("video read and write verbs validate, while an empty verbs list fails", () => {
+    const validate = validatorFor("linked-account");
+    const base = read("fixtures/records/linked-account.example.json");
+    expect(validate({ ...base, verbs: ["video_read", "video_write"] })).toBe(true);
+    expect(validate({ ...base, verbs: [] })).toBe(false);
+  });
 });

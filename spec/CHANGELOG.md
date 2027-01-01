@@ -1,3 +1,7 @@
+## [spec-v0.1.654] - 2027-01-01
+
+- Add `video_read` and `video_write` linked-account verbs, and YouTube's `min_interval_ms` (2000) in the service-wall limits vocabulary. Generated TypeScript and Python models; additive.
+
 ## [spec-v0.1.653] - 2027-01-01
 
 - YouTube person settings: add `youtube.no_shorts` (guardian controlled for children and teens) and `youtube.allow_comments` (comments for children and teens, adults always see them). Both default to off. Additive.

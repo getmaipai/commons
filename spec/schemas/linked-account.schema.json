@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://getmaipai.github.io/shared/spec/schemas/linked-account.schema.json",
   "title": "LinkedAccount",
-  "description": "ACCT-SPEC-01. A person's link to an external account (mail or calendar). The app password or refresh token is a write-only secret held by Home, never on the wire or in this record. No field may hold a secret.",
+  "description": "ACCT-SPEC-01. A person's link to an external account (mail, calendar, or video). The app password or refresh token is a write-only secret held by Home, never on the wire or in this record. No field may hold a secret.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -57,7 +57,9 @@
           "mail_read",
           "mail_send",
           "calendar_read",
-          "calendar_write"
+          "calendar_write",
+          "video_read",
+          "video_write"
         ]
       }
     },
