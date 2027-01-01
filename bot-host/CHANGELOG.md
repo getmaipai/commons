@@ -1,3 +1,38 @@
+## [0.140.0] - 2027-01-01
+
+### Changed
+
+- `speech/turn_tones.py`: the thinking sound is now a soft two-beep ping with a fading echo (owner's pick), at peak 0.08. `render` returns one 2 second loop. `TurnTones` takes an optional `stop(sound_id)`: a bot that passes it repeats the ping from `play` until `stop`, which comes when Home speaks, listens again or the session ends. Listening itself is silent.
+
+## [0.139.0] - 2026-12-31
+
+### Added
+- `presence/source_evidence.py` and `presence/evidence_session.py`: the people helpers that were in the Reachy repo. The bot passes its camera's focal length.
+
+## [0.138.0] - 2026-12-31
+
+### Fixed
+
+- `speech/turn_tones.py` makes its tone in plain Python, so importing it no longer loads numpy. `render` returns a list of floats.
+
+## [0.137.0] - 2026-12-31
+- `presence.wake_stats`, `pulse_seams` and `link.signed_state` hold the wake counters, pulse words and signed state and pulse senders; `presence.cue_runner` holds the nod, smile, think and startle plans. Bots import them.
+
+## [0.136.0] - 2026-12-31
+
+### Added
+
+- `speech/turn_tones.py`: the soft tones around a wake. A person's wake gets one thinking tone when Home starts thinking; dropped overheard speech gets none.
+
+## [0.135.0] - 2026-12-31
+- `presence.reply_shows`: mood to primitive table, reply tag stripping, a move cut to 3 s with ease-out, and whole-sentence requests for the body game and move teaching. A bot switches them on.
+
+## [0.134.0] - 2026-12-31
+- NF2/NF5: add the `mic_array` capability and `MicArray` seam. The shared source evidence sender reads beam and microphone level readings only when the bot declares the capability, and emits v2 only when a reading is available. Bots without the capability keep the v1 message unchanged.
+
+## [0.133.0] - 2026-12-31
+- Eyes: `presence.wake_blink` blinks a waking bot's eyes until its camera gives a lit, steady picture (at most 15 s). A bot switches it on.
+
 ## [0.132.0] - 2026-12-31
 - Voice: `DuplexPlayer` can buffer reply audio (capability `playout_buffer`): it starts when 400 ms waits or no more arrives, waits once after a gap, and raises the target to 600 then 800 ms. A bot switches it on.
 

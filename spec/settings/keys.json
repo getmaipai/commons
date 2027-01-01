@@ -9150,5 +9150,61 @@
       "home",
       "bot"
     ]
+  },
+  {
+    "key": "device.house.see",
+    "scope": "device",
+    "selector": "text",
+    "default": "",
+    "label": "Smart home items this device may read",
+    "help": "Comma-separated smart home targets (an area or an item) this bot may read for whoever speaks to it. Empty means none.",
+    "level": "advanced",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home"
+    ]
+  },
+  {
+    "key": "device.house.control",
+    "scope": "device",
+    "selector": "text",
+    "default": "",
+    "label": "Smart home items this device may change",
+    "help": "Comma-separated smart home targets this bot may change for whoever speaks to it. Empty means none.",
+    "level": "advanced",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home"
+    ]
+  },
+  {
+    "key": "device.house.unlock_by_voice",
+    "scope": "device",
+    "selector": "boolean",
+    "default": false,
+    "label": "Unlock by voice",
+    "help": "Off until an admin turns it on for this bot. Unlocking, opening and disarming then also need the spoken code.",
+    "level": "advanced",
+    "secret": false,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home"
+    ]
+  },
+  {
+    "key": "device.house.unlock_code",
+    "scope": "device",
+    "selector": "text",
+    "default": "",
+    "label": "Spoken unlock code",
+    "help": "Four to eight digits. Stored hashed, never shown.",
+    "level": "advanced",
+    "secret": true,
+    "lives_in": "robot.hello",
+    "honoured_by": [
+      "home"
+    ]
   }
 ]

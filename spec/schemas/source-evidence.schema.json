@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/source-evidence.schema.json",
+  "title": "SourceEvidence",
+  "description": "Transient bot-neutral evidence for one utterance. It contains measurements only, never audio, transcript, name, embedding or identity.",
+  "oneOf": [
+    { "$ref": "#/$defs/v1" },
+    { "$ref": "#/$defs/v2" }
+  ],
+  "$defs": {
+    "faceV1": {
+      "type": "object", "additionalProperties": false,
+      "required": ["bearing_deg", "age_ms"],
+      "properties": {
+        "bearing_deg": { "type": "number", "minimum": -180, "maximum": 180 },
+        "age_ms": { "type": "number", "minimum": 0, "maximum": 600000 }
+      }
+    },
+    "faceV2": {
+      "type": "object", "additionalProperties": false,
+      "required": ["bearing_deg", "age_ms"],
+      "properties": {
+        "bearing_deg": { "type": "number", "minimum": -180, "maximum": 180 },
+        "age_ms": { "type": "number", "minimum": 0, "maximum": 600000 },
+        "lip_activity": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "width_px": { "type": ["integer", "null"], "minimum": 1, "maximum": 10000 }
+      }
+    },
+    "beam": {
+      "type": "object", "additionalProperties": false,
+      "required": ["bearing_deg", "speech_energy", "kind"],
+      "properties": {
+        "bearing_deg": { "type": "number", "minimum": -180, "maximum": 180 },
+        "speech_energy": { "type": "number", "minimum": 0 },
+        "kind": { "type": "string", "enum": ["focused", "free", "selected"] }
+      }
+    },
+    "v1": {
+      "type": "object", "additionalProperties": false,
+      "required": ["v", "t_ns", "speech", "voice_bearing_deg", "align_ms", "faces", "head_yaw_deg", "looked"],
+      "properties": {
+        "v": { "const": 1 },
+        "t_ns": { "type": "integer", "minimum": 0 },
+        "speech": { "type": "boolean" },
+        "voice_bearing_deg": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "align_ms": { "type": "number", "minimum": 0, "maximum": 60000 },
+        "faces": { "type": "array", "maxItems": 16, "items": { "$ref": "#/$defs/faceV1" } },
+        "head_yaw_deg": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "looked": { "type": "boolean" },
+        "self_voice": { "type": "boolean" },
+        "replay_suspect": { "type": "boolean" }
+      }
+    },
+    "v2": {
+      "type": "object", "additionalProperties": false,
+      "required": ["v", "t_ns", "speech", "voice_bearing_deg", "align_ms", "faces", "looked"],
+      "properties": {
+        "v": { "const": 2 },
+        "t_ns": { "type": "integer", "minimum": 0 },
+        "speech": { "type": "boolean" },
+        "voice_bearing_deg": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "align_ms": { "type": "number", "minimum": 0, "maximum": 60000 },
+        "faces": { "type": "array", "maxItems": 16, "items": { "$ref": "#/$defs/faceV2" } },
+        "head_yaw_deg": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
+        "looked": { "type": "boolean" },
+        "self_voice": { "type": "boolean" },
+        "replay_suspect": { "type": "boolean" },
+        "bearing_spread_deg": { "type": ["number", "null"], "minimum": 0, "maximum": 180 },
+        "beams": { "type": ["array", "null"], "maxItems": 4, "items": { "$ref": "#/$defs/beam" } },
+        "mic_levels_dbfs": { "type": ["array", "null"], "maxItems": 8, "items": { "type": "number", "minimum": -120, "maximum": 0 } },
+        "level_delta_db": { "type": ["number", "null"], "minimum": -120, "maximum": 120 },
+        "direct_reverb_ratio_db": { "type": ["number", "null"], "minimum": -120, "maximum": 120 },
+        "mic_coherence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

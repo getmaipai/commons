@@ -64,7 +64,7 @@ class Cooldown(BaseModel):
         extra='forbid',
     )
     seconds: conint(ge=0, le=86400)
-    scope: Literal['camera', 'rule', 'object']
+    scope: Literal['camera', 'rule', 'object', 'area']
 
 
 class Recipient(RootModel[constr(min_length=1)]):
@@ -73,7 +73,7 @@ class Recipient(RootModel[constr(min_length=1)]):
 
 class CameraAlertRule(BaseModel):
     """
-    One admin-made camera alert rule (rules I15, I19). The alert engine evaluates a RecognitionResult against it and sends or holds. Off until an admin turns it on; recipients are adults an admin names; the wording is a fixed template id, never model text.
+    One camera alert rule, made by an admin or by an adult for themselves (rules I15, I19). The alert engine evaluates a RecognitionResult against it and sends or holds. Off until an admin turns it on; recipients are adults an admin names; the wording is a fixed template id, never model text.
     """
 
     model_config = ConfigDict(
@@ -105,4 +105,23 @@ class CameraAlertRule(BaseModel):
     wording: constr(pattern=r'^[a-z0-9_]{1,40}$') = Field(
         ...,
         description="The fixed template id. `narration` uses the result's template line.",
+    )
+    areas: list[constr(max_length=60)] | None = Field(
+        None,
+        description='Area ids. A rule covers every camera in these areas as well as `cameras`.',
+    )
+    trigger: Literal['entered', 'present'] | None = Field(
+        None,
+        description='entered: once when a moving object first enters. present: once while something is there.',
+    )
+    owner: constr(pattern=r'^person-[a-z0-9-]+$') | None = Field(
+        None,
+        description='The adult who made this rule for themselves. Absent for a household rule an admin made.',
+    )
+    rearm_seconds: conint(ge=60, le=3600) = Field(
+        600,
+        description='How long the area must be empty before the rule can alert again.',
+    )
+    speak_on: list[constr(max_length=80)] | None = Field(
+        None, description='Device ids of the bots that say this alert once.'
     )

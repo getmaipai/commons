@@ -133,6 +133,7 @@ export * from "./setup-state.js";
 export * from "./share.js";
 export * from "./show-format.js";
 export * from "./song-style.js";
+export * from "./source-evidence.js";
 export * from "./source.js";
 export * from "./stack-fit-plan.js";
 export * from "./stack-fit-solver.js";

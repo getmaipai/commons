@@ -79,6 +79,7 @@ def test_capability_registry_has_the_agreed_names():
         "move_plan",
         "sleep_touch",
         "speaker_evidence_feed",
+        "mic_array",
         "overheard",
         "ambient_light",
         "humane_motion",
