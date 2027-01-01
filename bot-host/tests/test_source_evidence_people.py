@@ -1,4 +1,5 @@
 """The people helpers every bot shares: source_evidence geometry, the turn-stream wrapper, and the wake counters beside them."""
+
 from __future__ import annotations
 
 from maipai_bot_host.presence import wake_stats

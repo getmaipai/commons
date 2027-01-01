@@ -5,6 +5,7 @@ every threshold. The array reading is 0 at the robot's left and pi at its right 
 hypothesis puts the voice at `head_yaw + (pi/2 - reading)`, and a face at pixel column x sits at `atan((width/2 - x) / f)`, where the
 bot gives `f`, its camera's focal length in pixels at a 1280 pixel wide frame.
 """
+
 from __future__ import annotations
 
 import math
@@ -70,11 +71,13 @@ def build_source_evidence(
     if frame_index is not None and sample is not None:
         align = abs(frame_times_ms[frame_index] - sample.t_ms)
         for box in face_frames[frame_index]:
-            faces.append({
-                "bearing_deg": round(face_bearing_deg(box, sample.head_yaw_deg, focal_px, frame_width_px), 2),
-                "width_px": max(1, int(round(box.w))),
-                "age_ms": max(0.0, round(t_ms - frame_times_ms[frame_index], 1)),
-            })
+            faces.append(
+                {
+                    "bearing_deg": round(face_bearing_deg(box, sample.head_yaw_deg, focal_px, frame_width_px), 2),
+                    "width_px": max(1, int(round(box.w))),
+                    "age_ms": max(0.0, round(t_ms - frame_times_ms[frame_index], 1)),
+                }
+            )
     elif sample is not None:
         align = 60_000.0  # no frame at all: never aligned
     return {

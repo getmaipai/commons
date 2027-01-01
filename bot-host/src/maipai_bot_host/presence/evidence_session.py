@@ -1,5 +1,6 @@
 """Adds `source_evidence` to the turn stream: `EvidenceSession` wraps a `requests.Session` and a POST to the turn stream gets the
 evidence from `provider()` added to its JSON body."""
+
 from __future__ import annotations
 
 from collections.abc import Callable
