@@ -1,3 +1,7 @@
+## [spec-v0.1.657] - 2027-01-01
+
+- UI schema: a `player` node may map `fields.type`, the source content type. Additive.
+
 ## [spec-v0.1.656] - 2027-01-01
 
 - UI schema: `media_shelf` takes optional cursor `paging`; `clip_feed` takes `preload_next` (default true) to control loading the next clip video. Additive.

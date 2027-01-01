@@ -3784,6 +3784,11 @@
               "type": "string",
               "minLength": 1,
               "description": "PARITY-01: field with transcript rows [{start_s, text}]; default transcript."
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Row field holding the source's content type, for a source such as HLS whose address does not say it."
             }
           }
         },
