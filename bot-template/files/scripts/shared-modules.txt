@@ -127,6 +127,7 @@ link/role_ports.py
 link/roster.py
 link/rung0.py
 link/signed_request.py
+link/signed_state.py
 link/state.py
 link/state_frame.py
 link/state_machine.py
@@ -228,8 +229,10 @@ presence/touch.py
 presence/voice_face_tie.py
 presence/wake_bearing.py
 presence/wake_blink.py
+presence/wake_stats.py
 private_file.py
 pulse.py
+pulse_seams.py
 qr.py
 reply_tags.py
 reply_variants.py

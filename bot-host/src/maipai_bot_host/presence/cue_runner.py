@@ -9,6 +9,7 @@ the steps (a bot's own gesture player), every move asked of its one head owner.
 from __future__ import annotations
 
 import math
+import random
 from dataclasses import dataclass
 
 
@@ -38,6 +39,17 @@ ABOUT_MIN_S = 1.2  # never quicker than this, however small the look
 ABOUT_HOLD_S = 2.0  # default time spent looking at what it turned to; the caller varies it
 RELAX_S = 0.5  # time to level the head again; starting value, unmeasured
 
+NOD_DOWN_DEG = 9.0  # how far a nod dips; unmeasured
+NOD_S = 0.35  # each way
+STARTLE_UP_DEG = 9.0  # how far the head lifts at a sound with no direction (a small flinch, not a stare); unmeasured
+STARTLE_S = 0.25  # quick up
+STARTLE_HOLD_S = 0.5  # held a moment, then eased back twice as slowly
+SMILE_TILT_DEG = (6.0, 12.0)  # the smile back is a tilt between these; never more than a wave's. Unmeasured
+SMILE_DIFFER_DEG = 2.0  # and at least this unlike the last one
+THINK_AWAY_UP_DEG = 3.0  # the thinking glance also lifts a little; unmeasured
+THINK_AWAY_S = 0.6  # each way
+THINK_HOLD_S = 1.2  # how long the glance rests aside
+
 
 def bearing_yaw_deg(bearing_rad, yaw_limit_deg=170.0):
     """Bearing in radians from the robot becomes a head yaw in degrees, or None if the bearing is missing."""
@@ -64,6 +76,10 @@ class CueRunner:
         self.last_start = None  # when the last cue started, None before the first one
         self.busy_until = 0.0  # when the robot should be settled again
         self.rest = (0.0, 0.0)  # where a look about started from, which it returns to
+        self.why = None  # what asked for the running cue (wave, smile, ponder), for the log line
+        self.announced = True  # the running cue's log line was printed
+        self.smiled = None  # the tilt of the last smile back
+        self.rng = random.Random()
 
     def active(self):
         """True while steps are still waiting."""
@@ -82,19 +98,79 @@ class CueRunner:
             self.kind = None
         return ready
 
-    def greet(self, aim, now, blocked=None):
+    def greet(self, aim, now, blocked=None, why="greet"):
         """A small head tilt and back, the robot's own answer to a wave (HUM-95). Not one of Home's cue words."""
         if blocked is not None:
             return blocked
         if self.active():
             return "busy"
-        self.kind = "greet"
+        self.kind, self.why, self.announced = "greet", why, False
         self.steps = [(now, ("head", aim[0], aim[1], 12.0, 0.35)), (now + 0.6, ("head", aim[0], aim[1], 0.0, 0.35))]
         self.busy_until = now + 1.1
         return None
 
+    def smile(self, aim, now, blocked=None):
+        """The smile back: the wave's tilt and back, never the same size twice. None when it started, else why not."""
+        reason = self.greet(aim, now, blocked, why="smile")
+        if reason is not None:
+            return reason
+        low, high = SMILE_TILT_DEG
+        tilt = self.rng.uniform(low, high)
+        while self.smiled is not None and abs(tilt - self.smiled) < SMILE_DIFFER_DEG:
+            tilt = self.rng.uniform(low, high)
+        self.smiled = tilt
+        (out_at, out), back = self.steps
+        self.steps = [(out_at, (out[0], out[1], out[2], tilt, out[4])), back]
+        return None
+
+    def think(self, aim, now, away_deg, blocked=None):
+        """A short glance aside and back while the brain works, to either side. None when it started, else why not."""
+        if blocked is not None:
+            return blocked
+        if self.active():
+            return "busy"
+        self.kind, self.why, self.announced = "think", None, False
+        aside = aim[0] + self.rng.choice((-away_deg, away_deg))
+        self.steps = [
+            (now, ("head", aside, aim[1] - THINK_AWAY_UP_DEG, 0.0, THINK_AWAY_S)),
+            (now + THINK_AWAY_S + THINK_HOLD_S, ("head", aim[0], aim[1], 0.0, THINK_AWAY_S)),
+        ]
+        self.busy_until = now + 2 * THINK_AWAY_S + THINK_HOLD_S + 0.5
+        return None
+
+    def nod(self, aim, now, blocked=None):
+        """A small nod: the head dips and comes back, facing the same way. None when it started, else why not."""
+        if blocked is not None:
+            return blocked
+        if self.active():
+            return "busy"
+        self.kind, self.why, self.announced = "nod", None, False
+        self.steps = [(now, ("head", aim[0], aim[1] + NOD_DOWN_DEG, 0.0, NOD_S)), (now + NOD_S + 0.1, ("head", aim[0], aim[1], 0.0, NOD_S))]
+        self.busy_until = now + 2 * NOD_S + 0.6
+        return None
+
+    def startle(self, aim, now, blocked=None):
+        """A sudden sound with no direction: a small lift and back, facing the same way. None when it started, else why not."""
+        if blocked is not None:
+            return blocked
+        if self.active():
+            return "busy"
+        self.kind, self.why, self.announced = "startle", None, False
+        self.steps = [
+            (now, ("head", aim[0], aim[1] - STARTLE_UP_DEG, 0.0, STARTLE_S)),
+            (now + STARTLE_S + STARTLE_HOLD_S, ("head", aim[0], aim[1], 0.0, 2 * STARTLE_S)),
+        ]
+        self.busy_until = now + 3 * STARTLE_S + STARTLE_HOLD_S + 0.5
+        return None
+
     def start(self, cue, yaw, aim, now, blocked=None, hold=None):
         """Plan a cue. Returns None when it started, else a short reason why not."""
+        reason = self._start(cue, yaw, aim, now, blocked, hold)
+        if reason is None:
+            self.why, self.announced = None, False
+        return reason
+
+    def _start(self, cue, yaw, aim, now, blocked=None, hold=None):
         if cue not in CUES and cue not in GLANCES:
             return "unknown cue"
         if cue == "sound" and self.kind == "about":  # a sound outranks a look about; the head comes back to where it rested

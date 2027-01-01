@@ -1,3 +1,6 @@
+## [0.137.0] - 2026-12-31
+- `presence.wake_stats`, `pulse_seams` and `link.signed_state` hold the wake counters, pulse words and signed state and pulse senders; `presence.cue_runner` holds the nod, smile, think and startle plans. Bots import them.
+
 ## [0.136.0] - 2026-12-31
 
 ### Added
