@@ -1,3 +1,7 @@
+## [spec-v0.1.658] - 2027-01-01
+
+- UI schema: a `player` node takes optional `channel` (name, fact, one follow toggle) and `quality` (a menu in the actions row). Additive.
+
 ## [spec-v0.1.657] - 2027-01-01
 
 - UI schema: a `player` node may map `fields.type`, the source content type. Additive.

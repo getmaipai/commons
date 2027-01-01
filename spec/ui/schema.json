@@ -3960,6 +3960,38 @@
           "default": false,
           "description": "PARITY-01: video only. Draw a Picture in picture button (shown only where the browser supports it)."
         },
+        "channel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name_field"],
+          "description": "The publisher line under the title, with one follow toggle pressed while action.field of the item is true.",
+          "properties": {
+            "name_field": { "type": "string", "minLength": 1 },
+            "meta_field": { "type": "string", "minLength": 1 },
+            "action": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "on_label", "field", "action"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+                "on_label": { "type": "string", "minLength": 1, "maxLength": 40 },
+                "field": { "type": "string", "minLength": 1 },
+                "action": { "$ref": "#/$defs/action" }
+              }
+            }
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["options_field", "value_field", "action"],
+          "description": "A picture-quality menu at the end of the actions row: rows {label, value} from options_field, the current one named by value_field.",
+          "properties": {
+            "options_field": { "type": "string", "minLength": 1 },
+            "value_field": { "type": "string", "minLength": 1 },
+            "action": { "$ref": "#/$defs/action" }
+          }
+        },
         "actions_wrap": {
           "type": "boolean",
           "default": false,

@@ -2377,6 +2377,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
               <div className={side ? "lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:min-w-0" : "contents"} data-slot={side ? "player-side-details" : undefined}>
               <PlayerDetails
                 titleAction={host?.detailsTitleAction?.(r)}
+                channel={node.channel ? <PlayerChannel channel={node.channel} item={r} dispatch={dispatchPlayer} /> : undefined}
                 title={title}
                 subtitle={subtitle}
                 facts={(readField(r, field("facts", "facts")) as string | undefined) ?? undefined}
@@ -2394,7 +2395,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
               />
               </div>
             ) : null}
-            {node.actions && node.actions.length > 0 || (editButton && !audioLayout) ? <PlayerActions actions={node.actions ?? []} item={r} dispatch={dispatchPlayer} wrap={node.actions_wrap === true} getPosition={() => mediaEl.current?.currentTime ?? 0}>{!audioLayout ? editButton : null}</PlayerActions> : null}
+            {node.actions && node.actions.length > 0 || node.quality || (editButton && !audioLayout) ? <PlayerActions actions={node.actions ?? []} item={r} dispatch={dispatchPlayer} wrap={node.actions_wrap === true} getPosition={() => mediaEl.current?.currentTime ?? 0}>{node.quality ? <PlayerQuality quality={node.quality} item={r} dispatch={dispatchPlayer} /> : null}{!audioLayout ? editButton : null}</PlayerActions> : null}
             {node.marks ? <PlayerMarks config={node.marks} state={state} item={r} seek={(time) => { if (mediaEl.current) mediaEl.current.currentTime = time; }} /> : null}
             {node.edit ? <EditPlayerSheet open={editOpen} onOpenChange={setEditOpen} phone={phone} definition={node.edit} item={r} values={editValues} setValues={setEditValues} error={editError} onSave={() => { const id = readField(r, field("id", "id")); const changed = Object.fromEntries(node.edit!.fields.filter(f => JSON.stringify(editValues[f.name] ?? "") !== JSON.stringify(readField(r, f.name) ?? "")).map(f => [f.name, editValues[f.name]])); if (!Object.keys(changed).length) { setEditOpen(false); return; } setEditError(null); const save = node.edit!.on_save; const action: Action = "call" in save ? { call: { ...save.call, args: { ...changed, id } } } : save; dispatch(action, [{ ...changed, id }], undefined, { onSuccess: () => setEditOpen(false) }); }} /> : null}
             <span role="status" aria-live="polite" className="sr-only">{announcement}</span>
@@ -2476,7 +2477,9 @@ function BoundTranscript({ bind, state, ...rest }: { bind: NonNullable<PlayerNod
 }
 
 /** PARITY-01: the Transcript button under the player; it opens the reader in a dialog (a sheet on a phone). */
-function PlayerDetails({ title, subtitle, facts, description, descriptionMore, chapters, seek, show, transcript, titleAction }: {
+function PlayerDetails({ title, subtitle, facts, description, descriptionMore, chapters, seek, show, transcript, titleAction, channel }: {
+  /** The publisher line and its follow toggle, drawn under the facts. */
+  channel?: ReactNode;
   /** The part of the notes that is not about the episode (links, promotions): kept behind a More button. */
   descriptionMore?: string;
   /** A control the host draws at the end of the title row (Home puts an episode's 3-dot menu here). */
@@ -2500,6 +2503,7 @@ function PlayerDetails({ title, subtitle, facts, description, descriptionMore, c
     <div className="flex min-w-0 flex-col gap-1" data-slot="player-details">
       {(show ?? ["title", "facts", "description", "chapters"]).includes("title") ? <div className="flex min-w-0 items-start justify-between gap-2" data-slot="player-details-title"><h2 className="min-w-0 text-xl font-bold tracking-tight text-foreground">{title}</h2>{titleAction ? <span className="shrink-0" data-slot="player-details-title-action">{titleAction}</span> : null}</div> : null}
       {(show ?? ["title", "facts", "description", "chapters"]).includes("facts") && factLine ? <p className="text-sm text-muted-foreground" data-slot="player-details-facts">{factLine}</p> : null}
+      {channel}
       {transcript && detail ? (
         <Tabs value={tab} onValueChange={(value) => setTab(value === "transcript" ? "transcript" : "about")} data-slot="player-details-tabs">
           <TabsList variant="line" aria-label={i18n._({ id: "ui.About or transcript", message: "About or transcript" })}>
@@ -2573,6 +2577,41 @@ function PlayerActions({ actions, item, dispatch, wrap, getPosition, children }:
       </div>
       {children ? <div className="flex shrink-0 items-center gap-2">{children}</div> : null}
     </div>
+  );
+}
+
+/** The publisher line: its name, an optional second fact, and one follow toggle. */
+function PlayerChannel({ channel, item, dispatch }: { channel: NonNullable<PlayerNode["channel"]>; item: Row; dispatch: ReturnType<typeof useDispatchAction>["dispatch"] }) {
+  const name = readField(item, channel.name_field);
+  if (typeof name !== "string" || !name) return null;
+  const meta = channel.meta_field ? readField(item, channel.meta_field) : undefined;
+  const follow = channel.action;
+  const on = follow ? readField(item, follow.field) === true : false;
+  return (
+    <div className="flex min-w-0 flex-wrap items-center gap-3 py-1" data-slot="player-channel">
+      <span className="truncate text-sm font-semibold">{name}</span>
+      {typeof meta === "string" && meta ? <span className="text-sm text-muted-foreground">{meta}</span> : null}
+      {follow ? <Button type="button" size="sm" variant={on ? "secondary" : "default"} className="rounded-full px-4" aria-pressed={on} onClick={() => dispatch(follow.action, [{ ...item, on: !on }])}>{on ? follow.on_label : follow.label}</Button> : null}
+    </div>
+  );
+}
+
+/** The quality menu at the end of the actions row; nothing when the item names no options. */
+function PlayerQuality({ quality, item, dispatch }: { quality: NonNullable<PlayerNode["quality"]>; item: Row; dispatch: ReturnType<typeof useDispatchAction>["dispatch"] }) {
+  const raw = readField(item, quality.options_field);
+  const options = Array.isArray(raw) ? raw.filter((o): o is { label: string; value: string | number } => !!o && typeof (o as Row).label === "string") : [];
+  if (options.length === 0) return null;
+  const current = readField(item, quality.value_field);
+  const label = options.find((o) => o.value === current)?.label ?? i18n._({ id: "ui.Quality", message: "Quality" });
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button type="button" variant="secondary" size="sm" className="rounded-full px-4" aria-label={i18n._({ id: "ui.Quality", message: "Quality" })}>{label}</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        {options.map((o) => <DropdownMenuItem key={o.value} onSelect={() => dispatch(quality.action, [{ ...item, value: o.value }])}>{o.label}</DropdownMenuItem>)}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

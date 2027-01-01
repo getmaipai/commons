@@ -412,6 +412,14 @@ export const PlayerNodeSchema = z.object({
     .optional(),
   // The actions row wraps onto more lines instead of scrolling sideways (a narrow column or a phone).
   actions_wrap: z.boolean().optional(),
+  // The channel (publisher) line under the title, with one follow toggle pressed while `action.field` of the item is true.
+  channel: z.object({
+    name_field: z.string().min(1),
+    meta_field: z.string().min(1).optional(),
+    action: z.object({ label: z.string().min(1).max(40), on_label: z.string().min(1).max(40), field: z.string().min(1), action: ActionSchema }).strict().optional(),
+  }).strict().optional(),
+  // A picture-quality menu at the end of the actions row: rows `{ label, value }` from `options_field`, the current one named by `value_field`.
+  quality: z.object({ options_field: z.string().min(1), value_field: z.string().min(1), action: ActionSchema }).strict().optional(),
   edit: z.object({
     label: z.string().min(1), title: z.string().optional(),
     fields: z.array(z.object({ name: z.string().min(1), label: z.string().min(1), kind: z.enum(["text", "textarea", "cover"]) })).min(1),
