@@ -1,3 +1,7 @@
+## [spec-v0.1.655] - 2027-01-01
+
+- YouTube person settings: add `youtube.hidden_channels`, `youtube.hidden_keywords`, `youtube.no_autoplay` and `youtube.no_suggestions` (guardian controlled for children and teens). Additive.
+
 ## [spec-v0.1.654] - 2027-01-01
 
 - Add `video_read` and `video_write` linked-account verbs, and YouTube's `min_interval_ms` (2000) in the service-wall limits vocabulary. Generated TypeScript and Python models; additive.

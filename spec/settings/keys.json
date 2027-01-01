@@ -9556,5 +9556,133 @@
       "teen": true,
       "adult": true
     }
+  },
+  {
+    "key": "youtube.hidden_channels",
+    "scope": "person",
+    "selector": "text",
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "default": "",
+    "label": "Hidden channels",
+    "help": "Channel names or ids to keep out of view, one per line.",
+    "copy": {
+      "does": "Keeps these channels out of view."
+    },
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "self"
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "band_default": {
+      "child": "",
+      "teen": "",
+      "adult": ""
+    }
+  },
+  {
+    "key": "youtube.hidden_keywords",
+    "scope": "person",
+    "selector": "text",
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "default": "",
+    "label": "Hidden words",
+    "help": "Words or phrases to keep out of view, one per line.",
+    "copy": {
+      "does": "Keeps videos with these words out of view."
+    },
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "self"
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "band_default": {
+      "child": "",
+      "teen": "",
+      "adult": ""
+    }
+  },
+  {
+    "key": "youtube.no_autoplay",
+    "scope": "person",
+    "selector": "boolean",
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "default": false,
+    "label": "Stop autoplay",
+    "help": "Do not start the next video on its own.",
+    "copy": {
+      "does": "Waits for a tap before the next video."
+    },
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "self"
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "band_default": {
+      "child": true,
+      "teen": false,
+      "adult": false
+    }
+  },
+  {
+    "key": "youtube.no_suggestions",
+    "scope": "person",
+    "selector": "boolean",
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "default": false,
+    "label": "Hide suggestions",
+    "help": "Hide suggested videos.",
+    "copy": {
+      "does": "Keeps suggested videos out of view."
+    },
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "self"
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "band_default": {
+      "child": true,
+      "teen": false,
+      "adult": false
+    }
   }
 ]
