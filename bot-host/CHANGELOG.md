@@ -1,3 +1,6 @@
+## [0.135.0] - 2026-12-31
+- `presence.reply_shows`: mood to primitive table, reply tag stripping, a move cut to 3 s with ease-out, and whole-sentence requests for the body game and move teaching. A bot switches them on.
+
 ## [0.134.0] - 2026-12-31
 - NF2/NF5: add the `mic_array` capability and `MicArray` seam. The shared source evidence sender reads beam and microphone level readings only when the bot declares the capability, and emits v2 only when a reading is available. Bots without the capability keep the v1 message unchanged.
 

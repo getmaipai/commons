@@ -206,6 +206,7 @@ presence/overheard_wire.py
 presence/partial_nods.py
 presence/petting.py
 presence/power.py
+presence/reply_shows.py
 presence/rest_axis.py
 presence/rest_notice.py
 presence/room_survey.py
