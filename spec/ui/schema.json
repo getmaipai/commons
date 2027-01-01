@@ -1652,6 +1652,16 @@
         "bind": {
           "$ref": "#/$defs/binding"
         },
+        "paging": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "MEDIA-SCALE-01: a long list asks for `page_size` rows at a time and loads the next page as the person nears the end. Each row carries its position in `cursor_field`; the request sends the last row's position back as `param`, with `limit`. A page shorter than `page_size` is the end.",
+          "properties": {
+            "param": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 40, "default": "after" },
+            "cursor_field": { "type": "string", "minLength": 1, "maxLength": 40, "default": "cursor" },
+            "page_size": { "type": "integer", "minimum": 10, "maximum": 200, "default": 50 }
+          }
+        },
         "poll_while": {
           "type": "object",
           "additionalProperties": false,
@@ -4250,6 +4260,11 @@
           "type": "string",
           "minLength": 1,
           "description": "Dotted path to a boolean on the first row; false turns autoplay off, so the data call can decide per person (a child band). Combined with `autoplay`: autoplay happens only when both allow it."
+        },
+        "preload_next": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to load the next clip's video before it becomes visible. False leaves every other clip as its poster until the person moves to it."
         }
       }
     },

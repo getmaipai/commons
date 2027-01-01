@@ -59,6 +59,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import type { Action } from "@/kit/schema/types";
 import { useBinding, useListBinding } from "@/kit/schema/binding";
 import { useDispatchAction } from "@/kit/schema/actions";
+import { useLoadMore } from "@/kit/schema/useLoadMore";
 import { ConfirmDialog } from "@/kit/schema/ConfirmDialog";
 import { ReorderFailure, type ReorderConfig } from "@/kit/primitives/reorder";
 import { DeviceTiles, type DeviceCommand } from "@/kit/elements/device-tiles";
@@ -1610,9 +1611,10 @@ function MediaShelfNodeView({ node, state }: { node: MediaShelfNode; state: Row 
 }
 
 function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
-  const query = useBinding<Row[]>(node.bind, state);
+  const query = useListBinding<Row>(node.bind, state, node.paging);
   const loading = typeof node.loading === "string" ? state[node.loading.slice(1)] === true : node.loading === true;
   const rows = query.data ?? [];
+  const more = useLoadMore(Boolean(node.paging), query.hasNextPage, query.isFetchingNextPage, query.fetchNextPage, rows.length);
   const isMaking = Boolean(node.poll_while && rows.some((row) => node.poll_while!.values.includes(String(readField(row, node.poll_while!.field) ?? ""))));
   useEffect(() => {
     if (!isMaking) return;
@@ -1800,6 +1802,7 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
         <>
           {pinned.length > 0 ? shelf(pinned, true) : null}
           {rest.length > 0 || pinned.length === 0 ? shelf(rest, false) : null}
+          {node.paging && query.hasNextPage ? <div ref={more} data-slot="shelf-more" aria-hidden="true" className="h-px w-full" /> : null}
           {reorderWiring.failure}
           {lastError ? <p role="status" className="text-base text-destructive">{lastError}</p> : null}
           <ConfirmDialog pendingConfirm={pendingConfirm} />
@@ -1827,15 +1830,8 @@ function EpisodeListNodeView({ node, state }: { node: EpisodeListNode; state: Ro
   const { dispatch } = useDispatchAction();
   const rows = query.data ?? [];
   // MEDIA-SCALE-01: the next page loads when the end of the list nears the screen (never on a list without `paging`).
-  const more = useRef<HTMLDivElement>(null);
   const { hasNextPage, isFetchingNextPage, fetchNextPage } = query;
-  useEffect(() => {
-    const target = more.current;
-    if (!node.paging || !hasNextPage || isFetchingNextPage || !target || typeof IntersectionObserver === "undefined") return;
-    const watcher = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) void fetchNextPage(); }, { rootMargin: "800px 0px" });
-    watcher.observe(target);
-    return () => watcher.disconnect();
-  }, [node.paging, hasNextPage, isFetchingNextPage, fetchNextPage, rows.length]);
+  const more = useLoadMore(Boolean(node.paging), hasNextPage, isFetchingNextPage, fetchNextPage, rows.length);
   const collapsed = collapseLocked(rows, (row) => readField(row, node.locked_field ?? "locked") === true, (row) => readField(row, node.making_field ?? "making") === true);
   const openRows = collapsed.open;
   const host = useContext(MediaHostContext);

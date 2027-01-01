@@ -51,6 +51,8 @@ export interface ClipFeedProps {
   startId?: string;
   /** False: nothing plays or advances by itself (poster and a Play button), the setting for a child band. Reduced motion does the same. */
   autoplay?: boolean;
+  /** Load the next clip's video before it becomes visible. False leaves every off-screen clip as its poster. */
+  preloadNext?: boolean;
   /** Always drawn: the way out of the immersive screen. */
   onClose: () => void;
   /** Absent: no Like button. Receives the new liked value. */
@@ -160,9 +162,9 @@ const WHEEL_LOCK_MS = 500;
 /**
  * CLIPS-FEED-01: a full-screen vertical feed of short clips, one per screen. It is a composition of the shipped parts: the
  * carousel in its vertical orientation snaps the column and the `VideoPlayer` Element draws each loaded clip (`bare`).
- * The visible clip and the next one are loaded; every other clip is its poster only, so a long feed holds two videos.
+ * The visible clip is loaded, plus the next when `preloadNext` is on; all other clips are their poster only.
  */
-export function ClipFeed({ clips, startId, autoplay = true, onClose, onLike, onRemake, remakeNotice, empty, copy, className }: ClipFeedProps) {
+export function ClipFeed({ clips, startId, autoplay = true, preloadNext = true, onClose, onLike, onRemake, remakeNotice, empty, copy, className }: ClipFeedProps) {
   const text = { ...defaultCopy(), ...copy };
   const reducedMotion = useReducedMotion();
   const tabVisible = useTabVisible();
@@ -320,7 +322,7 @@ export function ClipFeed({ clips, startId, autoplay = true, onClose, onLike, onR
         <CarouselContent className="mt-0 size-full">
           {clips.map((clip, index) => {
             const isActive = index === active;
-            const loaded = (isActive || index === active + 1) && !dead(clip) && !pausedIds.has(clip.id);
+            const loaded = (isActive || (preloadNext && index === active + 1)) && !dead(clip) && !pausedIds.has(clip.id);
             const liked = likedNow[clip.id] ?? clip.liked ?? false;
             return (
               <CarouselItem key={clip.id} aria-label={i18n._({ id: "ui.Clip {n} of {total}", message: "Clip {n} of {total}", values: { n: index + 1, total: clips.length } })} className="size-full min-h-0 pt-0">

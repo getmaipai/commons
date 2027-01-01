@@ -237,6 +237,8 @@ export const MediaShelfNodeSchema = z.object({
   // VIDEO-STUDIO-03 (K5): the heading as a small uppercase tracked eyebrow.
   heading_style: z.enum(["default", "eyebrow"]).optional(),
   bind: BindingSchema,
+  /** A long list asks for `page_size` rows at a time and loads the next page as the person nears the end. Each row carries its position in `cursor_field`; the request sends the last one back as `param` (with `limit`). */
+  paging: z.object({ param: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40).optional(), cursor_field: z.string().min(1).max(40).optional(), page_size: z.number().int().min(10).max(200).optional() }).strict().optional(),
   poll_while: PollWhileFieldSchema.optional(),
   item_key_field: z.string(),
   item_label_field: z.string(),
@@ -975,6 +977,7 @@ export const ClipFeedNodeSchema = z.object({
   on_close: ActionSchema.optional(),
   autoplay: z.boolean().default(true),
   autoplay_field: z.string().min(1).optional(),
+  preload_next: z.boolean().default(true),
 });
 export type ClipFeedNode = z.infer<typeof ClipFeedNodeSchema>;
 

@@ -1,3 +1,7 @@
+## [ui-v0.5.1079] - 2027-01-01
+
+- `media_shelf` takes optional `paging` and loads the next page as its end approaches, including vertical grids. `ClipFeed` and `clip_feed` take `preloadNext` / `preload_next` (default true); false loads only the visible video.
+
 ## [ui-v0.5.1078] - 2027-01-01
 
 - `Player` takes `channelId`, `channelRates` and `onChannelRateChange` (speed remembered per channel), `screenLock` (a touch lock) and `backgroundAudio` (plays again once if the browser pauses a hidden page).

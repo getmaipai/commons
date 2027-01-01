@@ -89,6 +89,7 @@ export function ClipFeedNodeView({ node, state }: { node: ClipFeedNode; state: R
             clips={clips}
             startId={node.start_id}
             autoplay={autoplay}
+            preloadNext={node.preload_next}
             onClose={() => (node.on_close ? dispatch(node.on_close) : navigate(-1))}
             onLike={like ? (clip, liked) => dispatch(handlerAction(like), [{ ...rowOf(clip), liked }], undefined, { quiet: true, typedArgs: true }) : undefined}
             onRemake={remake ? (clip) => dispatch(handlerAction(remake), [rowOf(clip)]) : undefined}

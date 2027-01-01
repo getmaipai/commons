@@ -1,3 +1,7 @@
+## [spec-v0.1.656] - 2027-01-01
+
+- UI schema: `media_shelf` takes optional cursor `paging`; `clip_feed` takes `preload_next` (default true) to control loading the next clip video. Additive.
+
 ## [spec-v0.1.655] - 2027-01-01
 
 - YouTube person settings: add `youtube.hidden_channels`, `youtube.hidden_keywords`, `youtube.no_autoplay` and `youtube.no_suggestions` (guardian controlled for children and teens). Additive.

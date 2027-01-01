@@ -52,3 +52,14 @@ test("a list without paging is one plain request with no limit or cursor", async
   expect(bodies[0]).not.toHaveProperty("limit");
   expect(bodies[0]).not.toHaveProperty("after");
 });
+
+test("a vertical media shelf uses the shared end observer to load another page", async () => {
+  const node = PageNodeSchema.parse({ type: "page", id: "s", title: "S", body: [{
+    type: "media_shelf", bind: { source: "package", path: "directory", params: { scope: "show-episodes" } },
+    item_key_field: "id", item_label_field: "title", item_media_field: "thumbnail", orientation: "vertical", layout: "grid", paging: { page_size: 10 },
+  }] }).body[0] as UiNode;
+  const view = draw(node);
+  expect(await view.findByText("Episode 25")).toBeTruthy();
+  expect(view.container.querySelector('[data-slot="shelf-more"]')).toBeNull();
+  expect(bodies.map((body) => [body.limit, body.after])).toEqual([[10, undefined], [10, "c10"], [10, "c20"]]);
+});

@@ -193,6 +193,8 @@ describe("UI schema", () => {
     const fields = { src: "s", poster: "p", title: "t", duration_s: "d", id: "id" };
     const feed = { type: "clip_feed", bind: { source: "package", path: "clips" }, item_fields: fields, empty_state: { type: "empty_state", icon: "film", text: "None" } };
     expect(validate(feed)).toBe(true);
+    expect(validate({ ...feed, preload_next: false })).toBe(true);
+    expect(validate({ ...feed, preload_next: "false" })).toBe(false);
     const good = { ...feed, item_fields: { ...fields, subtitle: "u", liked: "l" }, start_id: "c1", on_close: { navigate: { to: "/x" } }, autoplay: false, autoplay_field: "autoplay",
       actions: { like: { call: { target: "/api/x/{id}", args: { liked: "{liked}" } } }, remake: { starts: "video", navigate: { to: "/y" } } } };
     expect(validate(good)).toBe(true);
@@ -299,6 +301,12 @@ describe("UI schema", () => {
     expect(validate(shelf)).toBe(true);
     expect(validate({ ...shelf, poll_while: { field: "badge", values: [] } })).toBe(false);
     expect(validate({ ...shelf, poll_while: { statuses: ["queued"], record: { path: "recent" } } })).toBe(false);
+  });
+  test("MEDIA-SCALE-01: media_shelf accepts the same cursor paging shape as episode_list", () => {
+    const shelf = { type: "media_shelf", bind: { source: "package", path: "recent" }, item_key_field: "id", item_label_field: "title", item_media_field: "image" };
+    expect(validate({ ...shelf, paging: { page_size: 20, cursor_field: "next", param: "cursor" } })).toBe(true);
+    expect(validate({ ...shelf, paging: { page_size: 9 } })).toBe(false);
+    expect(validate({ ...shelf, paging: { other: "x" } })).toBe(false);
   });
   test("K8: media_shelf fallback_art is generated or icon, and art_seed_field is a non-empty row field name", () => {
     const shelf = { type: "media_shelf", bind: { source: "package", path: "recent" }, item_key_field: "id", item_label_field: "title", item_media_field: "image" };

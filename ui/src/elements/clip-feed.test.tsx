@@ -67,6 +67,13 @@ describe("ClipFeed loading and playing", () => {
     expect(loaded.every((v) => v.getAttribute("preload") === "auto")).toBe(true);
     expect(view.container.querySelectorAll("img").length).toBe(2);
   });
+  test("preloadNext false leaves every other clip as a poster until it becomes visible", async () => {
+    const view = draw({ preloadNext: false });
+    expect(videos(view.container).map((v) => v.getAttribute("src"))).toEqual(["/m/1.mp4"]);
+    expect(view.container.querySelectorAll("img").length).toBe(3);
+    fireEvent.keyDown(view.getByRole("region", { name: "Clips" }), { key: "ArrowDown" });
+    await waitFor(() => expect(videos(view.container).map((v) => v.getAttribute("src"))).toEqual(["/m/2.mp4"]));
+  });
   test("exactly one clip plays: the visible one, looping and muted at first", async () => {
     const view = draw();
     await waitFor(() => expect(plays).toContain("/m/1.mp4"));
