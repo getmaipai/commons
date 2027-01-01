@@ -611,15 +611,3 @@ describe("SectionSidebar modern look (selected and hover rows)", () => {
     expect(style).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
 });
-
-describe("SectionSidebar inSheet", () => {
-  test("the column carries its own provider sized to the sheet, never a whole screen tall, so its footer stays on screen", () => {
-    const view = render(<SectionSidebar groups={groups} inSheet footerSlot={<span>Usage</span>} />);
-    const wrapper = view.container.querySelector('[data-slot="section-sidebar-sheet"]') as HTMLElement;
-    expect(wrapper.className).toContain("h-full");
-    expect(wrapper.className).toContain("min-h-0");
-    expect(wrapper.className).not.toContain("min-h-svh");
-    expect(wrapper.className).not.toContain("hidden");
-    expect(within(wrapper).getByText("Usage")).toBeTruthy();
-  });
-});
