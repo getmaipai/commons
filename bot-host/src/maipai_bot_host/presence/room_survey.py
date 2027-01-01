@@ -1,7 +1,7 @@
 """The room survey: a few natural glances, one picture per look, sent to MaiPai Home's place memory.
 
 Bot-neutral: the plan, the look-by-look loop and the trigger (after a carry that settled, and now and then while idle)
-are here; a body supplies ``move``, ``grab``, ``held`` and ``heard``. ``post_frame`` and ``finish_survey`` talk to
+are here; a body supplies ``move``, ``grab``, ``held``, ``heard`` and ``called``. ``post_frame`` and ``finish_survey`` talk to
 Home's two routes (``/api/devices/me/survey/<id>/frame`` and ``/finish``). Moved in from the first bot that ran it.
 
 The two calls go out through ``session`` (anything with a ``requests``-shaped ``post``): ``requests`` itself by default, or
@@ -23,6 +23,7 @@ log = logging.getLogger(__name__)
 
 GLANCE_LIMIT_DEG = 110.0  # as far round as a glance goes; nobody turns all the way to study a room
 HEAD_ALONE_DEG = 35.0  # a turn this close to the body is the head's alone
+LISTEN_S = 2.0  # while someone talks, a look holds still this much longer, so a name said to the bot is heard over no motor
 
 
 def glance_plan(rng=random, limit_deg=GLANCE_LIMIT_DEG):
@@ -40,48 +41,73 @@ def glance_plan(rng=random, limit_deg=GLANCE_LIMIT_DEG):
     return plan
 
 
-def _pause(seconds, held, heard, sleep):
-    """Wait out one look. The first 1.5 s also covers the head's own motion and noise; after that "lifted" or "spoken" ends it."""
+def _pause(seconds, held, heard, sleep, called=lambda: False):
+    """Wait out one look. The first 1.5 s also covers the head's own motion and noise; after that "lifted" or "called" ends it.
+
+    Talk alone never ends a look: a bot cannot tell a television from a person, and a room with a screen on would never be
+    learned. While ``heard()`` is true the look holds still up to ``LISTEN_S`` longer, then goes on."""
     sleep(min(seconds, 1.5))
-    left = seconds - 1.5
+    left, listen = seconds - 1.5, LISTEN_S
     while True:
         if held():
             return "lifted"
-        if heard():
-            return "spoken"
+        if called():
+            return "called"
         if left <= 0:
-            return None
+            if listen <= 0 or not heard():
+                return None
+            sleep(0.25)
+            listen -= 0.25
+            continue
         sleep(min(left, 0.25))
         left -= 0.25
 
 
-def _turned(move, yaw, pitch, sleep):
-    """Make one move, trying a second time: the daemon now and then fails a goto that works when asked again."""
+def _turned(move, yaw, pitch, sleep, errors=None):
+    """Make one move, trying a second time: the daemon now and then fails a goto that works when asked again.
+
+    A move that failed both times leaves its reason in ``errors``, so the caller can report it."""
     for attempt in (1, 2):
         try:
             move(yaw, pitch)
             return True
         except Exception as exc:
             log.warning("The head move to %g degrees failed (try %d): %s. It is tried once more.", yaw, attempt, exc)
+            if attempt == 2 and errors is not None:
+                errors.append(str(exc) or type(exc).__name__)
             sleep(1.0)
     return False
 
 
 def run_survey(
-    move, grab, post_frame, finish, held, glances, settle_s=2.0, sleep=time.sleep, recognized=lambda: False, heard=lambda: False
+    move,
+    grab,
+    post_frame,
+    finish,
+    held,
+    glances,
+    settle_s=2.0,
+    sleep=time.sleep,
+    recognized=lambda: False,
+    heard=lambda: False,
+    called=lambda: False,
 ):
     """Glance by glance, send one picture per look, then ask Home what it saw.
 
     glances is glance_plan()'s list (a bare yaw looks level for settle_s). move(yaw, pitch) turns the head and returns where
     it ended up. grab() returns JPEG bytes or None. post_frame(jpeg, yaw, pitch) returns the HTTP status, 0 when Home is
     unreachable. finish() returns Home's reply dict or None. held() says the robot is lifted or lying down: then no move is
-    made and a picture taken in the hand is dropped. heard() says someone is speaking: the looking stops. recognized() says
-    Home already knows the room: no need to look further.
+    made and a picture taken in the hand is dropped. heard() says the microphones hear talk: the look holds still a little
+    longer and goes on, because that talk may be a television. called() says the bot heard its name: the looking stops.
+    recognized() says Home already knows the room: no need to look further.
+
+    The result carries "missed" (head moves that failed twice) and "fault" (the last reason) when any move failed.
 
     Each pause stays above a carry watch's own-motion hold (1.5 s), because the carry watch ignores its sensor for that
     long after the robot's own move and would otherwise read the settling as a lift.
     """
     sent = failures = missed = 0
+    errors = []
     stopped = None
     reply = None
     for glance in glances:
@@ -89,14 +115,17 @@ def run_survey(
         if held():
             stopped = "lifted"
             break
-        if not _turned(move, yaw, pitch, sleep):
+        if called():
+            stopped = "called"
+            break
+        if not _turned(move, yaw, pitch, sleep, errors):
             missed += 1
             if missed >= 3:
                 stopped = "move"
                 break
             continue
         missed = 0
-        stopped = _pause(pause, held, heard, sleep)
+        stopped = _pause(pause, held, heard, sleep, called)
         if stopped:
             break
         jpeg = grab()
@@ -121,22 +150,30 @@ def run_survey(
             break
     if stopped is None and not sent:
         stopped = "no_pictures"
-    if stopped in (None, "spoken") and sent:  # what was seen before someone spoke still counts
+    if stopped in (None, "called") and sent:  # what was seen before the bot was called still counts
         reply = finish()
         if reply is None and stopped is None:
             stopped = "home"
+    lost = {"missed": len(errors), "fault": errors[-1]} if errors else {}
     if stopped is not None:
-        return {"stopped": stopped, "sent": sent}
-    return {"stopped": None, "sent": sent, "verdict": reply.get("verdict"), "name": reply.get("place_name")}  # silent: a "say" is ignored
+        return {"stopped": stopped, "sent": sent, **lost}
+    return {"stopped": None, "sent": sent, "verdict": reply.get("verdict"), "name": reply.get("place_name"), **lost}  # silent: no "say"
 
 
 def describe(result):
     """One line for the log: how many pictures went up and what Home made of them."""
     name = result.get("name") or "an unnamed place"
     sent = result.get("sent", 0)
+    lost = result.get("missed", 0)
+    tail = ""
+    if lost:
+        tail = (
+            f"; {lost} head move{'' if lost == 1 else 's'} failed ({result.get('fault') or 'no reason given'}). "
+            "If this repeats, restart the bot's motor service, then check its motors"
+        )
     if result.get("stopped"):
-        return f"survey stopped {result['stopped']} after {sent} pictures ({name})"
-    return f"survey sent {sent} views of {name} ({result.get('verdict') or 'unknown'})"
+        return f"survey stopped {result['stopped']} after {sent} pictures ({name}){tail}"
+    return f"survey sent {sent} views of {name} ({result.get('verdict') or 'unknown'}){tail}"
 
 
 class Trigger:
@@ -180,15 +217,17 @@ class Trigger:
         return self.idle_at is None or now - self.idle_at >= self.idle_every_s
 
     def done(self, now, result):
-        self.idle_at = now
         stopped = result.get("stopped")
+        cut_short = stopped == "called" and not result.get("sent")  # called before one picture: nothing was learned
+        if not cut_short:
+            self.idle_at = now
         self.unsupported = stopped == "unsupported"
         if stopped in ("home", "no_pictures", "move"):
             self.failures += 1
             self.retry_at = now + self.retry_s
             self.pending = self.failures < self.TRIES
         else:
-            self.pending = stopped == "lifted"
+            self.pending = stopped == "lifted" or (cut_short and self.pending)
 
 
 ID_LEN = 12  # long enough that two surveys never share a name, short enough to read in a log

@@ -1,3 +1,10 @@
+## [0.141.0] - 2027-01-01
+
+### Changed
+
+- `presence/room_survey.py`: talk in the room no longer ends a look-around. A bot cannot tell a television from a person, so with a screen on every look-around ended after no pictures and the room was never learned. While `heard()` is true a look now holds still up to `LISTEN_S` (2 s) longer, then goes on. A new `called()` callback ends it when the bot hears its name, with the result `"called"`; the old `"spoken"` result is gone. A look-around called away before one picture stays due.
+- `run_survey` reports head moves that failed twice: the result carries `missed` and `fault`, and `describe` names the count, the reason and what to do. Before, a timed-out move was hidden behind whatever ended the look-around.
+
 ## [0.140.0] - 2027-01-01
 
 ### Changed
