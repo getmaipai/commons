@@ -1676,6 +1676,18 @@ export const PackageManifest = z
             name: z.string().min(1).max(80),
             purpose: z.string().min(1).max(200),
             required: z.boolean(),
+            /**Daily request caps and the shortest gap between requests for this need. Optional.*/
+            budget: z
+              .object({
+                foreground_per_day: z.number().int().gte(0),
+                background_per_day: z.number().int().gte(0),
+                min_interval_ms: z.number().int().gte(0),
+              })
+              .strict()
+              .describe(
+                "Daily request caps and the shortest gap between requests for this need. Optional.",
+              )
+              .optional(),
           })
           .strict(),
       )

@@ -374,6 +374,21 @@
           },
           "required": {
             "type": "boolean"
+          },
+          "budget": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "foreground_per_day",
+              "background_per_day",
+              "min_interval_ms"
+            ],
+            "properties": {
+              "foreground_per_day": { "type": "integer", "minimum": 0 },
+              "background_per_day": { "type": "integer", "minimum": 0 },
+              "min_interval_ms": { "type": "integer", "minimum": 0 }
+            },
+            "description": "Daily request caps and the shortest gap between requests for this need. Optional."
           }
         }
       }

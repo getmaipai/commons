@@ -126,6 +126,19 @@ class KnowledgeSource(BaseModel):
     )
 
 
+class Budget(BaseModel):
+    """
+    Daily request caps and the shortest gap between requests for this need. Optional.
+    """
+
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    foreground_per_day: conint(ge=0)
+    background_per_day: conint(ge=0)
+    min_interval_ms: conint(ge=0)
+
+
 class Need(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -135,6 +148,10 @@ class Need(BaseModel):
     name: constr(min_length=1, max_length=80)
     purpose: constr(min_length=1, max_length=200)
     required: bool
+    budget: Budget | None = Field(
+        None,
+        description='Daily request caps and the shortest gap between requests for this need. Optional.',
+    )
 
 
 class Notification(BaseModel):

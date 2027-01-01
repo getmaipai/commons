@@ -9206,5 +9206,291 @@
     "honoured_by": [
       "home"
     ]
+  },
+  {
+    "key": "youtube.enabled",
+    "scope": "household",
+    "selector": "boolean",
+    "default": false,
+    "label": "YouTube",
+    "help": "Allow YouTube as a source.",
+    "level": "basic",
+    "secret": false,
+    "lives_in": "household.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "copy": {
+      "does": "Turns online video search and playback on or off."
+    }
+  },
+  {
+    "key": "youtube.client",
+    "scope": "household",
+    "selector": "text",
+    "default": "auto",
+    "label": "YouTube player",
+    "help": "Which player the reader presents. Updates can change it; it is not rotated while running.",
+    "level": "expert",
+    "secret": false,
+    "lives_in": "household.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "copy": {
+      "does": "Picks which player Home presents when it reads a video."
+    }
+  },
+  {
+    "key": "youtube.guest_restriction",
+    "scope": "household",
+    "selector": "select",
+    "range": {
+      "options": [
+        "approved",
+        "strict",
+        "unfiltered"
+      ]
+    },
+    "default": "approved",
+    "label": "YouTube limits for guests",
+    "help": "Choose which videos a guest may watch.",
+    "copy": {
+      "does": "Sets which YouTube videos a guest may watch.",
+      "options": {
+        "approved": "Only videos a grown-up approved.",
+        "strict": "Use stricter video limits.",
+        "unfiltered": "Use no extra video limits."
+      }
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "household.youtube",
+    "honoured_by": [
+      "home"
+    ]
+  },
+  {
+    "key": "youtube.restriction",
+    "scope": "person",
+    "selector": "select",
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "default": "approved",
+    "label": "YouTube limits",
+    "help": "Choose which videos this person may watch.",
+    "copy": {
+      "does": "Sets which YouTube videos this person may watch.",
+      "options": {
+        "approved": "Only videos a grown-up approved.",
+        "strict": "Use stricter video limits.",
+        "unfiltered": "Use no extra video limits."
+      }
+    },
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "self"
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "band_default": {
+      "child": "approved",
+      "teen": "strict",
+      "adult": "unfiltered"
+    },
+    "range": {
+      "options": [
+        "approved",
+        "strict",
+        "unfiltered"
+      ]
+    }
+  },
+  {
+    "key": "youtube.allow_unrated",
+    "scope": "person",
+    "selector": "boolean",
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "default": false,
+    "label": "Unrated videos",
+    "help": "Allow videos with no rating.",
+    "copy": {
+      "does": "Allow videos with no rating."
+    },
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "self"
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "band_default": {
+      "child": false,
+      "teen": false,
+      "adult": true
+    }
+  },
+  {
+    "key": "youtube.sponsorblock",
+    "scope": "household",
+    "selector": "boolean",
+    "default": true,
+    "label": "Skip markers",
+    "help": "Turn off the SponsorBlock lookup service for the whole home.",
+    "level": "basic",
+    "secret": false,
+    "lives_in": "household.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "copy": {
+      "does": "Asks SponsorBlock which parts of a video can be skipped."
+    }
+  },
+  {
+    "key": "youtube.dearrow",
+    "scope": "household",
+    "selector": "boolean",
+    "default": true,
+    "label": "Community titles",
+    "help": "Turn off the DeArrow lookup service for the whole home.",
+    "level": "basic",
+    "secret": false,
+    "lives_in": "household.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "copy": {
+      "does": "Asks DeArrow for plainer titles and pictures on videos."
+    }
+  },
+  {
+    "key": "youtube.dislikes",
+    "scope": "household",
+    "selector": "boolean",
+    "default": true,
+    "label": "Dislike counts",
+    "help": "Turn off the Dislike lookup lookup service for the whole home.",
+    "level": "basic",
+    "secret": false,
+    "lives_in": "household.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "copy": {
+      "does": "Asks Return YouTube Dislike how a video was received."
+    }
+  },
+  {
+    "key": "youtube.person_sponsorblock",
+    "scope": "person",
+    "selector": "boolean",
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "default": false,
+    "label": "Skip markers",
+    "help": "Use SponsorBlock for this person.",
+    "copy": {
+      "does": "Asks SponsorBlock which parts of a video you open can be skipped."
+    },
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "self"
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "band_default": {
+      "child": false,
+      "teen": true,
+      "adult": true
+    }
+  },
+  {
+    "key": "youtube.person_dearrow",
+    "scope": "person",
+    "selector": "boolean",
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "default": false,
+    "label": "Community titles",
+    "help": "Use DeArrow for this person.",
+    "copy": {
+      "does": "Asks DeArrow for plainer titles and pictures on videos you open."
+    },
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "self"
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "band_default": {
+      "child": false,
+      "teen": true,
+      "adult": true
+    }
+  },
+  {
+    "key": "youtube.person_dislikes",
+    "scope": "person",
+    "selector": "boolean",
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "default": false,
+    "label": "Dislike counts",
+    "help": "Use Dislike lookup for this person.",
+    "copy": {
+      "does": "Asks Return YouTube Dislike how a video you open was received."
+    },
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "self"
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "band_default": {
+      "child": false,
+      "teen": true,
+      "adult": true
+    }
   }
 ]

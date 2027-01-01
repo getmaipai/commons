@@ -1,3 +1,7 @@
+## [spec-v0.1.652] - 2027-01-01
+
+- YT-SPEC-01: shared YouTube service-wall and approved-video records, stop-signal vocabulary, per-need budgets, YouTube settings. Generated TypeScript and Python models with fixtures and validation tests. Additive.
+
 ## [spec-v0.1.651] - 2026-12-31
 
 - Plan C5: `vocab/robot-bodies.json` is the body table (discovery name, SSH user, device name, kept clip lines), read through `robotBody` and `ROBOT_BODIES` in `records/robot.ts`.

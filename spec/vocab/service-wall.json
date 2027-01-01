@@ -1,0 +1,23 @@
+{
+  "$comment": "The one record of request limits per service. A block stops one exit; the daily caps are household wide.",
+  "services": {
+    "youtube": {
+      "block_hours": 24,
+      "probe": false,
+      "daily_cap_household": 1500,
+      "daily_cap_background": 400,
+      "daily_cap_images": 5000,
+      "daily_cap_stream_ranges": 20000,
+      "stop_scope": "exit",
+      "cap_scope": "household",
+      "block_signals": [
+        "http_429",
+        "captcha",
+        "bot_check",
+        "sign_in_wall",
+        "http_403_fresh_address",
+        "three_failures_in_a_row"
+      ]
+    }
+  }
+}

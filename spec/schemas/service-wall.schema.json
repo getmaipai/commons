@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/service-wall.schema.json",
+  "title": "ServiceWall",
+  "required": [
+    "id",
+    "service_id",
+    "exit_id",
+    "signal",
+    "since",
+    "until",
+    "created_at",
+    "hlc",
+    "provenance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^wall-[a-z0-9]{6,}$"
+    },
+    "service_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exit_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signal": {
+      "type": "string",
+      "enum": [
+        "http_429",
+        "captcha",
+        "bot_check",
+        "sign_in_wall",
+        "http_403_fresh_address",
+        "three_failures_in_a_row"
+      ]
+    },
+    "since": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1576,6 +1576,16 @@
       "scope": "person",
       "group": "person.likeness",
       "reason": "A parent or admin sets a child's cartoon making on that child's Family page; a settings area only reads and writes the viewer's own scope, and the Yours page that drew it is removed."
+    },
+    {
+      "scope": "household",
+      "group": "household.youtube",
+      "reason": "YouTube settings are registered for Home but have no shared settings card yet."
+    },
+    {
+      "scope": "person",
+      "group": "person.youtube",
+      "reason": "YouTube viewing choices are registered for Home but have no shared person settings card yet."
     }
   ],
   "device_cards": [

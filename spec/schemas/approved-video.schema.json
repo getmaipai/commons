@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/approved-video.schema.json",
+  "title": "ApprovedVideo",
+  "required": [
+    "id",
+    "service",
+    "video_id",
+    "title",
+    "channel_id",
+    "person_id",
+    "approved_by",
+    "deleted_at",
+    "created_at",
+    "hlc",
+    "provenance"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^appv-[a-z0-9]{6,}$"
+    },
+    "service": {
+      "type": "string",
+      "enum": [
+        "youtube"
+      ]
+    },
+    "video_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{11}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "person_id": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$"
+    },
+    "approved_by": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$"
+    },
+    "deleted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "hlc": {
+      "type": "string",
+      "pattern": "^[0-9]+:[0-9]+:[a-z0-9]{6,}$"
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
