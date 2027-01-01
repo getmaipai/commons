@@ -1,3 +1,4 @@
+import robotBodies from "../vocab/robot-bodies.json";
 import robotNetwork from "../vocab/robot-network.json";
 
 export const ROBOT_CAPABILITIES = robotNetwork.capabilities;
@@ -21,10 +22,13 @@ export function matchRobotRoute(method: string, path: string): (typeof ROBOT_ROU
   return ROBOT_ROUTES.find((route) => route.method === method && routePattern(route.path).test(path));
 }
 
-export function robotSessionMayReach(method: string, path: string): boolean {
+/** The one rule for what a robot's session reaches (plan C6). Deny by default: the route must be in the table, must not be a
+ * pairing or enrollment route (the gateway admits those by their own rules, never a session), and needs no capability or one the
+ * device was granted. */
+export function robotSessionMayReach(method: string, path: string, capabilities?: readonly string[]): boolean {
   const route = matchRobotRoute(method, path);
-  // Pairing and enrollment routes carry no session: the gateway admits them by their own rules, never a robot session.
-  return route !== undefined && route.pairingGroup !== "pairing" && route.pairingGroup !== "enrollment";
+  if (route === undefined || route.pairingGroup === "pairing" || route.pairingGroup === "enrollment") return false;
+  return route.grant === "control" || (capabilities ?? []).includes(route.grant);
 }
 
 export function hostedRobotHasRequiredPorts(record: {
@@ -36,4 +40,22 @@ export function hostedRobotHasRequiredPorts(record: {
       record.ports[role as (typeof ROBOT_ROLES)[number]] !== undefined,
     ),
   );
+}
+
+/** One robot body (plan C5). `id` is the board name a robot checks in with, `discovery` the mDNS service type it advertises. */
+export interface RobotBody {
+  id: string;
+  device_name: string;
+  discovery: string;
+  ssh_user: string;
+  clip_class: string;
+  /** A kept clip id that says a recorded bundle already holds this body's set, for when Home has forgotten the check-in. */
+  bundle_marker: string;
+  clip_lines: readonly { id: string; text: string }[];
+}
+
+export const ROBOT_BODIES: readonly RobotBody[] = robotBodies.bodies;
+
+export function robotBody(board: string | null | undefined, bodies: readonly RobotBody[] = ROBOT_BODIES): RobotBody | undefined {
+  return bodies.find((body) => body.id === board);
 }

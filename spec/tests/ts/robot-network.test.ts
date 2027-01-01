@@ -27,7 +27,7 @@ describe("robot network contract", () => {
 
   test("every Home session route is covered and unrelated paths are refused", () => {
     expect(homeRoutes).toHaveLength(33);
-    for (const [method, path] of homeRoutes) expect(robotSessionMayReach(method, path), `${method} ${path}`).toBe(true);
+    for (const [method, path] of homeRoutes) expect(robotSessionMayReach(method, path, ["mic", "speaker", "screen", "camera"]), `${method} ${path}`).toBe(true);
     expect(robotSessionMayReach("GET", "/api/people")).toBe(false);
     expect(robotSessionMayReach("GET", "/")).toBe(false);
   });

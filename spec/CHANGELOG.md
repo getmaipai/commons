@@ -1,3 +1,8 @@
+## [spec-v0.1.651] - 2026-12-31
+
+- Plan C5: `vocab/robot-bodies.json` is the body table (discovery name, SSH user, device name, kept clip lines), read through `robotBody` and `ROBOT_BODIES` in `records/robot.ts`.
+- Plan C6: `robotSessionMayReach` is the one rule for a robot's session and now takes the granted capabilities: a route needs `control` or a granted capability, and pairing and enrollment routes are never a session's. It is never wider than either rule it replaces.
+
 ## [spec-v0.1.650] - 2026-12-31
 
 - NF2: add strict versioned `source_evidence` v1/v2 schemas, generated TypeScript and Python validators, and valid/invalid fixtures. V2's near and far measurement fields are optional and nullable; existing v1 records remain readable.
