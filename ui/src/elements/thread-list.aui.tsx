@@ -225,6 +225,8 @@ export type ThreadListSection = { label: string; icon: string; order: number };
 export type ThreadListRowInfo = { icon: string; line?: string; running?: boolean; badge?: "needs_you" | "failed" | "done"; attention?: boolean; waited?: string; kindLabel?: string;
   /** The thread id of the row this one is a sub-session of: it draws indented right under that row and never in a group of its own (unless searching). */
   parentId?: string;
+  /** The sessions working under this one: how many, and whether one is running now. Hidden at zero. */
+  helpers?: { count: number; running: boolean };
   /** A labeled section the row is listed under instead of its day group; sections draw in `order`, after Needs you and Pinned. */
   section?: ThreadListSection;
   /** The companion who spoke: its own picture (small) before the second line; `initial` stands in only when it has no picture. */
@@ -557,6 +559,18 @@ const RowBadge: FC<{ badge: keyof typeof ROW_BADGES }> = ({ badge }) => {
     <span aria-hidden data-slot="aui_thread-list-item-badge" data-badge={badge} className="absolute -end-1 -top-1 flex size-2.5 items-center justify-center rounded-full bg-[var(--sidebar,var(--background))]" style={{ color: ROW_BADGES[badge].color }}><Icon className="size-2.5" strokeWidth={2.5} /></span>
     {badge === "done" ? <span className="sr-only">{i18n._({ id: "ui.Done", message: "Done" })}</span> : null}
   </>;
+};
+
+/** Two overlapping diamonds and the count, with a dot while one runs; the words are for screen readers. */
+const RowHelpers: FC<{ count: number; running: boolean }> = ({ count, running }) => {
+  const Icon = getIcon("diamond");
+  const words = count === 1 ? i18n._({ id: "ui.1 helper", message: "1 helper" }) : i18n._({ id: "ui.{count} helpers", message: "{count} helpers", values: { count } });
+  return <span data-slot="aui_thread-list-item-helpers" className="text-muted-foreground ms-2 flex shrink-0 items-center gap-1 text-xs tabular-nums">
+    <span aria-hidden className="flex items-center"><Icon className="size-3" strokeWidth={1.5} /><Icon className="-ms-1.5 size-3" strokeWidth={1.5} /></span>
+    <span aria-hidden>{count}</span>
+    {running ? <span aria-hidden data-slot="aui_thread-list-item-helpers-running" className="size-1.5 rounded-full" style={{ background: "var(--status-ok)" }} /> : null}
+    <span className="sr-only">{running ? i18n._({ id: "ui.{words}, running", message: "{words}, running", values: { words } }) : words}</span>
+  </span>;
 };
 
 const ThreadListItemGroups: FC<{ searchQuery?: string; groupLimit?: number; labels?: ThreadListLabels; visibleIds?: ReadonlySet<string> | null }> = ({
@@ -1344,6 +1358,7 @@ export const ThreadListItem: FC = () => {
             </span>
           )}
           {pageRow?.date ? <time data-slot="aui_thread-list-item-date" dateTime={pageRow.date} className="text-muted-foreground shrink-0 text-sm">{formatRelative(pageRow.date)}</time> : null}
+          {info?.helpers?.count ? <RowHelpers count={info.helpers.count} running={info.helpers.running} /> : null}
           {info?.waited ? <span data-slot="aui_thread-list-item-waited" className="ms-2 shrink-0 font-mono text-xs tabular-nums" style={{ color: info.badge === "needs_you" ? "var(--status-attention-ink)" : undefined }}>{info.waited}</span> : null}
           {!info && status ? <span data-slot="aui_thread-list-item-status" data-tone={status.tone ?? "neutral"} className={cn("min-w-0 max-w-[40%] truncate rounded-full bg-muted px-2 py-0.5 text-xs leading-4", status.tone === "working" && "text-muted-foreground", status.tone === "needs_you" && "bg-primary/12 text-primary", status.tone === "done" && "bg-status-ok/12 text-status-ok-ink", status.tone === "failed" && "bg-status-error/12 text-status-error-ink")}>{status.label}</span> : null}
           {isRunning && <span className="sr-only">{i18n._({ id: "ui.Running", message: "Running" })}</span>}

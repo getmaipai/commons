@@ -64,6 +64,19 @@ describe("ThreadList rows", () => {
     expect(plain.className).not.toContain("my-px");
   });
 
+  test("a row with helpers counts them, with a dot only while one runs, and none shows nothing", async () => {
+    const view = render(<Harness rows={{ a: { icon: "code", line: "x", helpers: { count: 2, running: true } }, b: { icon: "code", line: "y", helpers: { count: 1, running: false } }, c: { icon: "code", line: "z", helpers: { count: 0, running: false } } }} />);
+    const row = async (title: string) => (await view.findByText(title)).closest("[data-slot=aui_thread-list-item]") as HTMLElement;
+    const two = (await row("Alpha")).querySelector("[data-slot=aui_thread-list-item-helpers]") as HTMLElement;
+    expect(two.querySelectorAll("svg").length).toBe(2);
+    expect(two.textContent).toBe("22 helpers, running");
+    expect(two.querySelector("[data-slot=aui_thread-list-item-helpers-running]")).toBeTruthy();
+    const one = (await row("Beta")).querySelector("[data-slot=aui_thread-list-item-helpers]") as HTMLElement;
+    expect(one.textContent).toBe("11 helper");
+    expect(one.querySelector("[data-slot=aui_thread-list-item-helpers-running]")).toBeNull();
+    expect((await row("Gamma")).querySelector("[data-slot=aui_thread-list-item-helpers]")).toBeNull();
+  });
+
   test("without rows the list is unchanged", async () => {
     const view = render(<Harness />);
     await view.findByText("Alpha");
