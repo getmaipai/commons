@@ -9347,6 +9347,70 @@
     }
   },
   {
+    "key": "youtube.no_shorts",
+    "scope": "person",
+    "selector": "boolean",
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "default": false,
+    "label": "Hide Shorts",
+    "help": "Hide Shorts everywhere.",
+    "copy": {
+      "does": "Keeps Shorts out of view."
+    },
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "self"
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "band_default": {
+      "child": false,
+      "teen": false,
+      "adult": false
+    }
+  },
+  {
+    "key": "youtube.allow_comments",
+    "scope": "person",
+    "selector": "boolean",
+    "layers": [
+      "band",
+      "person"
+    ],
+    "merge": "override",
+    "default": false,
+    "label": "Comments",
+    "help": "Show video comments to a child or teen. Adults always see them.",
+    "copy": {
+      "does": "Makes discussion visible under a video."
+    },
+    "control": {
+      "child": "guardian",
+      "teen": "guardian",
+      "adult": "self"
+    },
+    "level": "basic",
+    "secret": false,
+    "lives_in": "person.youtube",
+    "honoured_by": [
+      "home"
+    ],
+    "band_default": {
+      "child": false,
+      "teen": false,
+      "adult": false
+    }
+  },
+  {
     "key": "youtube.sponsorblock",
     "scope": "household",
     "selector": "boolean",

@@ -1,3 +1,7 @@
+## [spec-v0.1.653] - 2027-01-01
+
+- YouTube person settings: add `youtube.no_shorts` (guardian controlled for children and teens) and `youtube.allow_comments` (comments for children and teens, adults always see them). Both default to off. Additive.
+
 ## [spec-v0.1.652] - 2027-01-01
 
 - YT-SPEC-01: shared YouTube service-wall and approved-video records, stop-signal vocabulary, per-need budgets, YouTube settings. Generated TypeScript and Python models with fixtures and validation tests. Additive.
