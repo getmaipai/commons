@@ -1,3 +1,9 @@
+## [0.140.0] - 2027-01-01
+
+### Changed
+
+- `speech/turn_tones.py`: the thinking sound is now a soft two-beep ping with a fading echo (owner's pick), at peak 0.08. `render` returns one 2 second loop. `TurnTones` takes an optional `stop(sound_id)`: a bot that passes it repeats the ping from `play` until `stop`, which comes when Home speaks, listens again or the session ends. Listening itself is silent.
+
 ## [0.139.0] - 2026-12-31
 
 ### Added
