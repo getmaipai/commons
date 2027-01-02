@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getmaipai.github.io/shared/spec/schemas/discretion-log-entry.schema.json",
+  "title": "DiscretionLogEntry",
+  "description": "One line of a person's own signed-in discretion log, readable by that person only. kind: held = a held item and the judge's reasoning; withheld = a moment the gate declined to say it; alert_sent = an urgent alert went to others (kind and who only); leak = something that should have been held may have been heard.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "owner",
+    "at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "held",
+        "withheld",
+        "alert_sent",
+        "leak"
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^person-[a-z0-9]{6,}$"
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "memory_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "surface": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "listener_classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reasoning": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fades_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "alert_kind": {
+      "enum": [
+        "self_harm",
+        "injury",
+        null
+      ]
+    }
+  }
+}

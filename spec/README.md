@@ -150,6 +150,7 @@ design record left a choice:
 | `assets/robot-assets.json` | The pinned list of model files a robot downloads (7 rows: id, file, sha256, byte size, licence, source URL, kind) | hand-written |
 | `body/ts/` | COMPANION-PROMPT-01: the reader that turns a robot's declared capabilities into the body sentences of its prompt, from `vocab/bot-capabilities.json` | hand-written |
 | `diagnostics/to-redact.json` | The categories a redacted diagnostics download leaves out (7), each with the reason; the diagnostics code and its test both read it | hand-written |
+| `discretion/topics.json`, `discretion/scenarios.json` | The shipped discretion topic list and the judge scenarios Home measures against | hand-written |
 | `ease/presets.json` | EASE-OF-USE-01: what each ease preset sets (text size, spacing, targets, motion, contrast and the help switches) and the numbers behind each value; the kit's token CSS is generated from it | hand-written |
 | `llm/` | The `chat` role's wire contract (OpenAI-compatible HTTP client, types, a stub server), the guard, naturalness, routing and tool-call corpora; see `llm/README.md` | hand-written |
 | `log/events.json` | The catalogue of named log events (11), each with its component, description and fields, plus the trace policy | hand-written |

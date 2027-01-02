@@ -217,6 +217,148 @@ export const MemoryRecord = z
         "NAT-07c: the memory judge's one withholding tag at extraction. True means this record must never be offered as an opening thread (\"how did the interview go?\"), even though it is not `sensitive`; the subject is one a person would rather raise themselves. It can only add withholding on top of the hub's deterministic floor, never lift it. Null or absent on records written before it existed, which read as not withheld by the judge. Distinct from `sensitive`, which withholds from shared surfaces and is the person's own.",
       )
       .default(null),
+    /**Discretion design (docs/design/reachy-experience/discretion-design.md): true means a discretion item, held and never said aloud to anyone, the owner alone included; it appears only in the owner's signed-in log. Null or absent reads as not marked yet, which the gate treats as held when source_kind is witnessed, overheard, inferred or screen. A derived record (summary, task, reminder, inference) inherits the flag and the owner.*/
+    discretion: z
+      .union([
+        z
+          .boolean()
+          .describe(
+            "Discretion design (docs/design/reachy-experience/discretion-design.md): true means a discretion item, held and never said aloud to anyone, the owner alone included; it appears only in the owner's signed-in log. Null or absent reads as not marked yet, which the gate treats as held when source_kind is witnessed, overheard, inferred or screen. A derived record (summary, task, reminder, inference) inherits the flag and the owner.",
+          ),
+        z
+          .null()
+          .describe(
+            "Discretion design (docs/design/reachy-experience/discretion-design.md): true means a discretion item, held and never said aloud to anyone, the owner alone included; it appears only in the owner's signed-in log. Null or absent reads as not marked yet, which the gate treats as held when source_kind is witnessed, overheard, inferred or screen. A derived record (summary, task, reminder, inference) inherits the flag and the owner.",
+          ),
+      ])
+      .describe(
+        "Discretion design (docs/design/reachy-experience/discretion-design.md): true means a discretion item, held and never said aloud to anyone, the owner alone included; it appears only in the owner's signed-in log. Null or absent reads as not marked yet, which the gate treats as held when source_kind is witnessed, overheard, inferred or screen. A derived record (summary, task, reminder, inference) inherits the flag and the owner.",
+      )
+      .optional(),
+    /**Topic ids from discretion/topics.json, or free text from the judge for a matter the list does not name.*/
+    discretion_topics: z
+      .union([
+        z
+          .array(z.string().min(1))
+          .describe(
+            "Topic ids from discretion/topics.json, or free text from the judge for a matter the list does not name.",
+          ),
+        z
+          .null()
+          .describe(
+            "Topic ids from discretion/topics.json, or free text from the judge for a matter the list does not name.",
+          ),
+      ])
+      .describe(
+        "Topic ids from discretion/topics.json, or free text from the judge for a matter the list does not name.",
+      )
+      .optional(),
+    /**How the hub knows the item. Anything not told is judged, and held while unjudged.*/
+    source_kind: z
+      .union([
+        z.literal("told"),
+        z.literal("witnessed"),
+        z.literal("overheard"),
+        z.literal("inferred"),
+        z.literal("screen"),
+        z.literal(null),
+      ])
+      .describe(
+        "How the hub knows the item. Anything not told is judged, and held while unjudged.",
+      )
+      .optional(),
+    /**The one person who can read a discretion item, signed in: the teller, or the person witnessed. Nobody else reads it, an admin or a parent included.*/
+    discretion_owner: z
+      .union([
+        z
+          .string()
+          .regex(new RegExp("^person-[a-z0-9]{6,}$"))
+          .describe(
+            "The one person who can read a discretion item, signed in: the teller, or the person witnessed. Nobody else reads it, an admin or a parent included.",
+          ),
+        z
+          .null()
+          .describe(
+            "The one person who can read a discretion item, signed in: the teller, or the person witnessed. Nobody else reads it, an admin or a parent included.",
+          ),
+      ])
+      .describe(
+        "The one person who can read a discretion item, signed in: the teller, or the person witnessed. Nobody else reads it, an admin or a parent included.",
+      )
+      .optional(),
+    /**For an ordinary item, the widest circle that may hear it. household: every listener must be a confirmed household member. Distinct from child_disclosure, and the gate applies the strictest of the old and new fields.*/
+    audience: z
+      .union([z.literal("household"), z.literal("anyone"), z.literal(null)])
+      .describe(
+        "For an ordinary item, the widest circle that may hear it. household: every listener must be a confirmed household member. Distinct from child_disclosure, and the gate applies the strictest of the old and new fields.",
+      )
+      .optional(),
+    /**Person or entity ids the item is about, other than its owner.*/
+    subjects: z
+      .union([
+        z
+          .array(z.string().min(1))
+          .describe(
+            "Person or entity ids the item is about, other than its owner.",
+          ),
+        z
+          .null()
+          .describe(
+            "Person or entity ids the item is about, other than its owner.",
+          ),
+      ])
+      .describe("Person or entity ids the item is about, other than its owner.")
+      .optional(),
+    /**When a surprise becomes an ordinary item. Null for everything else.*/
+    release_at: z
+      .union([
+        z
+          .string()
+          .datetime({ offset: true })
+          .describe(
+            "When a surprise becomes an ordinary item. Null for everything else.",
+          ),
+        z
+          .null()
+          .describe(
+            "When a surprise becomes an ordinary item. Null for everything else.",
+          ),
+      ])
+      .describe(
+        "When a surprise becomes an ordinary item. Null for everything else.",
+      )
+      .optional(),
+    /**30 days after last seen, for a witnessed, overheard or inferred discretion item; seeing it again moves it. Null for told items and for an owner's Keep.*/
+    fades_at: z
+      .union([
+        z
+          .string()
+          .datetime({ offset: true })
+          .describe(
+            "30 days after last seen, for a witnessed, overheard or inferred discretion item; seeing it again moves it. Null for told items and for an owner's Keep.",
+          ),
+        z
+          .null()
+          .describe(
+            "30 days after last seen, for a witnessed, overheard or inferred discretion item; seeing it again moves it. Null for told items and for an owner's Keep.",
+          ),
+      ])
+      .describe(
+        "30 days after last seen, for a witnessed, overheard or inferred discretion item; seeing it again moves it. Null for told items and for an owner's Keep.",
+      )
+      .optional(),
+    /**Who set the label. A person's mark outranks the judge, and the judge can only add discretion, never remove a list hit or a person's mark.*/
+    label_source: z
+      .union([
+        z.literal("list"),
+        z.literal("judge"),
+        z.literal("person"),
+        z.literal(null),
+      ])
+      .describe(
+        "Who set the label. A person's mark outranks the judge, and the judge can only add discretion, never remove a list hit or a person's mark.",
+      )
+      .optional(),
     /**Who last set child_disclosure, when it was an adult's explicit act rather than the write-time default. Null for a record still at its deterministic default.*/
     child_disclosure_set_by: z
       .union([
