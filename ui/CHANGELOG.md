@@ -6,6 +6,10 @@
 
 - The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.
 
+## [ui-v0.5.1099] - 2027-01-02
+
+- The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.
+
 ## [ui-v0.5.1098] - 2027-01-02
 
 - The cinema billboard is shorter (360 to 62vh) and square-cornered, so the first row of shelves shows on a 900 px screen.
