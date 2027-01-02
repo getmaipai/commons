@@ -85,6 +85,8 @@ export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companio
   const measured = () => asideRef.current?.getBoundingClientRect().width ?? 0;
   const resizeTo = (px: number) => onWidthChange?.(Math.round(Math.min(Math.max(px, RIGHT_PANE_MIN_PX), Math.max(RIGHT_PANE_MIN_PX, window.innerWidth * 0.7))));
   const grip = onWidthChange && !phone ? <div
+    // A focusable separator is the ARIA window splitter, so its tab stop is intended.
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
     role="separator" aria-orientation="vertical" aria-label={resizeLabel ?? label} tabIndex={0} data-slot="right-pane-resize"
     className="focus-visible:bg-ring/50 hover:bg-ring/30 absolute inset-y-0 left-0 z-10 w-1.5 cursor-col-resize touch-none outline-none"
     onPointerDown={(event) => {
