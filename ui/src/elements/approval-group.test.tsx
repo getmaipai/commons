@@ -31,9 +31,11 @@ describe("ApprovalGroup", () => {
     expect(allAt).toEqual([["a", "e"]]);
   });
 
-  test("a flagged request has no Allow of its own", () => {
-    const view = show([item("a"), item("b", { detail: "rm\u200b x" })]);
+  test("a blocked request has no Allow of its own and is left out of Allow all", () => {
+    const view = show([item("a"), item("b", { blocked: true })]);
     expect(within(row(view, "b")).queryByRole("button", { name: /Allow/ })).toBeNull();
+    fireEvent.click(allowAll(view));
+    expect(allAt).toEqual([["a"]]);
     fireEvent.click(within(row(view, "b")).getByRole("button", { name: "Deny" }));
     expect(calls).toEqual([["b", "deny"]]);
   });

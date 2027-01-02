@@ -17,6 +17,10 @@ export type ApprovalGroupItem = {
   scopes?: readonly ApprovalScope[] | undefined;
   icon?: ComponentProps<typeof ApprovalCard>["icon"];
   statusLabels?: ApprovalStatusLabels | undefined;
+  /** The app's own rule says this one cannot be allowed: no Allow on its row, and Allow all leaves it out. */
+  blocked?: boolean | undefined;
+  /** Overrides the group's `markLookalikes` for this row (a blocked text may already be written out as codes). */
+  markLookalikes?: boolean | undefined;
 };
 
 /** True when a request carries hidden or look-alike characters anywhere a person would read it. */
@@ -25,14 +29,15 @@ function flagged(item: ApprovalGroupItem): boolean {
   return hasLookalikes([item.detail ?? "", ...(change?.edits ?? []).flatMap((e) => [e.before, e.after]), ...(change?.unsaved ?? [])].join("\n"));
 }
 
-/** A flagged or part-shown request offers no Allow, alone or through Allow all. */
-const safe = (item: ApprovalGroupItem): boolean => item.change?.complete !== false && !flagged(item);
+/** A blocked or part-shown request offers no Allow of its own; Allow all also leaves out anything with look-alike characters. */
+const allowableAlone = (item: ApprovalGroupItem): boolean => item.blocked !== true && item.change?.complete !== false;
+const inAllowAll = (item: ApprovalGroupItem): boolean => allowableAlone(item) && !flagged(item);
 
 /** A row of the group: the card's own content without its surface, so the group reads as one card. */
 const row = "max-w-none rounded-none border-0 bg-transparent p-0 shadow-none dark:bg-transparent";
 
 /**
- * Several waiting requests as one card: yes or no for each, and Allow all for the ones that can be read in full.
+ * Several waiting requests as one card: yes or no for each, and Allow all for the ones that can be read in full and carry no hidden or look-alike characters.
  * Allow all answers only the requests on screen when it is pressed, and waits `armMs` again whenever the set changes.
  * Keys are never bound here: one key press must not answer several requests.
  */
@@ -53,7 +58,7 @@ export function ApprovalGroup({
   armMs?: number | undefined;
   markLookalikes?: boolean | undefined;
 }) {
-  const allowable = items.filter(safe).map((item) => item.id);
+  const allowable = items.filter(inAllowAll).map((item) => item.id);
   const armKey = items.map((item) => item.id).join("\n");
   const [armedKey, setArmedKey] = useState<string | null>(null);
   const armed = armMs <= 0 || armedKey === armKey;
@@ -84,7 +89,7 @@ export function ApprovalGroup({
       </div>
       <div className="flex max-h-[50vh] flex-col divide-y divide-border overflow-y-auto">
         {items.map((item) => {
-          const ok = safe(item);
+          const ok = allowableAlone(item);
           return (
             <div key={item.id} data-item={item.id} className="py-3 first:pt-0 last:pb-0">
               <ApprovalCard
@@ -94,7 +99,7 @@ export function ApprovalGroup({
                 title={item.title}
                 subtitle={item.subtitle}
                 armMs={armMs}
-                markLookalikes={markLookalikes}
+                markLookalikes={item.markLookalikes ?? markLookalikes}
                 {...(item.icon ? { icon: item.icon } : {})}
                 {...(item.detail !== undefined ? { detail: item.detail } : {})}
                 {...(item.reason !== undefined ? { reason: item.reason } : {})}

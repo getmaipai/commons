@@ -172,7 +172,7 @@ msgid "ui.{count} queued"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-group.tsx:76
+#: src/elements/approval-group.tsx:81
 msgid "ui.{count} requests waiting"
 msgstr ""
 
@@ -1501,12 +1501,12 @@ msgid "ui.Allow"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-group.tsx:80
+#: src/elements/approval-group.tsx:85
 msgid "ui.Allow all"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-group.tsx:81
+#: src/elements/approval-group.tsx:86
 msgid "ui.Allow all {count} that can be"
 msgstr ""
 
