@@ -42,6 +42,40 @@ export type ApprovalField = {
   value: string | number;
 };
 
+/** More than three lines can show: `detail` is cut until More opens it. */
+const isCut = (detail: string): boolean => detail.length > 200 || detail.split("\n").length > 3;
+
+/** True when part of the request can be out of sight (a cut `detail`, or a change in a scrolling box), so it has to be read to its end before an allow. */
+export function needsReading(detail: string | undefined, change: ApprovalChange | undefined): boolean {
+  if (detail !== undefined && isCut(detail)) return true;
+  if (change?.complete !== true) return false;
+  return change.kind === "delete" ? (change.unsaved?.length ?? 0) > 0 : (change.edits?.length ?? 0) > 0;
+}
+
+/** What was read is only read for exactly this text. */
+export function approvalContentKey(command: string | undefined, detail: string | undefined, change: ApprovalChange | undefined): string {
+  return JSON.stringify([command ?? "", detail ?? "", change ?? null]);
+}
+
+/** Marks the end of something: `onSeen` runs once it is really on screen, past every box that scrolls or clips it.
+ * Where the screen cannot tell (no IntersectionObserver) it never runs, so the allow stays off. */
+export function ReadEnd({ onSeen, as: Tag = "span" }: { onSeen: () => void; as?: "span" | "li" }) {
+  const ref = useRef<HTMLElement | null>(null);
+  const seen = useRef(onSeen);
+  seen.current = onSeen;
+  useEffect(() => {
+    if (!ref.current || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio > 0)) return;
+      observer.disconnect();
+      seen.current();
+    });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return <Tag ref={ref as never} aria-hidden data-slot="approval-end" className="block h-px shrink-0" />;
+}
+
 /**
  * Optional, additive props (unset keeps the card exactly as before):
  * `icon` replaces the terminal glyph in the leading tile; `command` may be
@@ -60,7 +94,9 @@ export type ApprovalField = {
  * returns a promise, answers are off until it settles, and "lost" is said;
  * `markLookalikes` marks hidden and look-alike characters in `command` and `detail`.
  * `reason` says why it asks; a long `detail` is cut to three lines with a More
- * button; `onShowScreen` offers "Show the agent's screen"; `sending` holds the
+ * button; a cut `detail` or a `change` keeps every allow off until it was
+ * opened and its end was on screen (Deny is never held), and `onRead` says when;
+ * `onShowScreen` offers "Show the agent's screen"; `sending` holds the
  * answers while the caller's answer goes.
  */
 
@@ -91,6 +127,7 @@ export function ApprovalCard({
   change,
   armMs = 0,
   markLookalikes,
+  onRead,
   tone = "default",
   className,
   ...props
@@ -121,6 +158,7 @@ export function ApprovalCard({
   | "change"
   | "armMs"
   | "markLookalikes"
+  | "onRead"
   | "tone"
 > & {
   state: ApprovalState;
@@ -155,14 +193,28 @@ export function ApprovalCard({
   change?: ApprovalChange | undefined;
   armMs?: number | undefined;
   markLookalikes?: boolean | undefined;
+  /** A request that had to be read to its end now has been. */
+  onRead?: (() => void) | undefined;
   /** "attention" marks a request the person has to answer: stronger tinted surface, an attention dot on the title and Allow in the accent color. */
   tone?: "default" | "attention" | undefined;
 }) {
   const hasActions = Boolean(onDeny || onAlwaysAllow || onAllowOnce || onDecide || onInstead || onShowScreen);
   const showSession = scopes?.includes("session") ?? false;
-  const [more, setMore] = useState(false);
   const [instead, setInstead] = useState<string | null>(null);
-  const long = detail !== undefined && (detail.length > 200 || detail.split("\n").length > 3);
+  const long = detail !== undefined && isCut(detail);
+  const contentKey = approvalContentKey(command, detail, change);
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const more = openKey === contentKey;
+  const [read, setRead] = useState({ key: "", detail: false, change: false });
+  const hasRead = (part: "detail" | "change"): boolean => read.key === contentKey && read[part];
+  const markRead = (part: "detail" | "change") => () => setRead((was) => ({ ...(was.key === contentKey ? was : { key: contentKey, detail: false, change: false }), [part]: true }));
+  const detailUnread = long && !hasRead("detail");
+  const changeUnread = needsReading(undefined, change) && !hasRead("change");
+  const unread = detailUnread || changeUnread;
+  const onReadRef = useRef(onRead);
+  onReadRef.current = onRead;
+  const wasRead = needsReading(detail, change) && !unread;
+  useEffect(() => { if (wasRead) onReadRef.current?.(); }, [wasRead, contentKey]);
 
   const blocked = change?.complete === false;
   // A card that appears under a moving hand or a held key takes no answer for a moment.
@@ -195,13 +247,14 @@ export function ApprovalCard({
   const decideRef = useRef<((index: number) => void) | null>(null);
   decideRef.current = decide
     ? (index) => {
-        if (index === 0) { if (!blocked) decide?.("allow", "once"); }
-        else if (showSession && index === 1) { if (!blocked) decide?.("allow", "session"); }
+        if (index === 0) { if (!blocked && !unread) decide?.("allow", "once"); }
+        else if (showSession && index === 1) { if (!blocked && !unread) decide?.("allow", "session"); }
         else if (showSession ? index === 2 : index === 1) decide?.("deny", "once");
       }
     : onAllowOnce || onAlwaysAllow || onDeny
       ? (index) => {
-          const buttons = [blocked ? undefined : onAllowOnce, blocked ? undefined : onAlwaysAllow, onDeny];
+          const held = blocked || unread;
+          const buttons = [held ? undefined : onAllowOnce, held ? undefined : onAlwaysAllow, onDeny];
           buttons[index]?.();
         }
       : null;
@@ -255,7 +308,7 @@ export function ApprovalCard({
         <div
           className={cn(
             field,
-            "text-foreground/70 rounded-xl px-3.5 py-2.5 font-mono text-xs",
+            "text-foreground/70 rounded-xl px-3.5 py-2.5 font-mono text-xs break-words",
           )}
         >
           {marked(command)}
@@ -271,8 +324,9 @@ export function ApprovalCard({
           )}
         >
           <span className={cn("block", long && !more && "line-clamp-3")}>{marked(detail)}</span>
+          {long && more && state === "request" ? <ReadEnd key={contentKey} onSeen={markRead("detail")} /> : null}
           {long ? (
-            <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="text-muted-foreground hover:text-foreground mt-1 font-sans text-xs font-medium underline underline-offset-2">
+            <button type="button" aria-expanded={more} onClick={() => setOpenKey(more ? null : contentKey)} className="text-muted-foreground hover:text-foreground mt-1 font-sans text-xs font-medium underline underline-offset-2">
               {more ? i18n._({ id: "ui.Less", message: "Less" }) : i18n._({ id: "ui.More", message: "More" })}
             </button>
           ) : null}
@@ -280,15 +334,17 @@ export function ApprovalCard({
       )}
 
       {change?.complete && change.edits && (
-        <div data-slot="approval-change" className="flex max-h-72 flex-col gap-2 overflow-y-auto">
+        <div data-slot="approval-change" tabIndex={0} className="flex max-h-72 flex-col gap-2 overflow-y-auto">
           {change.edits.map((edit, index) => (
             <InlineDiff
               key={index}
               path={change.kind === "write" && edit.before === "" ? i18n._({ id: "ui.New file", message: "New file" }) : i18n._({ id: "ui.Change", message: "Change" })}
               patch={[...(edit.before === "" ? [] : edit.before.split("\n").map((line) => `-${line}`)), ...(edit.after === "" ? [] : edit.after.split("\n").map((line) => `+${line}`))].join("\n")}
               className="shrink-0"
+              wrap
             />
           ))}
+          {state === "request" ? <ReadEnd key={contentKey} onSeen={markRead("change")} /> : null}
         </div>
       )}
 
@@ -298,8 +354,9 @@ export function ApprovalCard({
           {change.unsaved && change.unsaved.length > 0 ? (
             <>
               <p className="text-muted-foreground">{i18n._({ id: "ui.Not saved in git, so they cannot be brought back:", message: "Not saved in git, so they cannot be brought back:" })}</p>
-              <ul className={cn(field, "max-h-40 overflow-y-auto rounded-xl px-3.5 py-2.5 font-mono break-all")}>
+              <ul tabIndex={0} className={cn(field, "max-h-40 overflow-y-auto rounded-xl px-3.5 py-2.5 font-mono break-all")}>
                 {change.unsaved.map((file) => <li key={file}>{file}</li>)}
+                {state === "request" ? <ReadEnd key={contentKey} as="li" onSeen={markRead("change")} /> : null}
               </ul>
             </>
           ) : (
@@ -311,6 +368,14 @@ export function ApprovalCard({
       {blocked && state === "request" && (
         <p data-slot="approval-blocked" className="text-muted-foreground text-xs">
           {i18n._({ id: "ui.This change cannot be shown in full, so it cannot be allowed. Say no, or say what to do instead.", message: "This change cannot be shown in full, so it cannot be allowed. Say no, or say what to do instead." })}
+        </p>
+      )}
+
+      {unread && !blocked && state === "request" && (onDecide || onAllowOnce || onAlwaysAllow) && (
+        <p data-slot="approval-unread" className="text-muted-foreground text-xs">
+          {detailUnread && !more
+            ? i18n._({ id: "ui.This is cut short. Choose More and read to the end before you allow it.", message: "This is cut short. Choose More and read to the end before you allow it." })
+            : i18n._({ id: "ui.Scroll to the end of what this would do before you allow it.", message: "Scroll to the end of what this would do before you allow it." })}
         </p>
       )}
 
@@ -386,7 +451,7 @@ export function ApprovalCard({
               {onDecide && !blocked && (
                 <button
                   type="button"
-                  disabled={off}
+                  disabled={off || unread}
                   onClick={() => decide?.("allow", "once")}
                   className={cn(
                     tone === "attention" ? "bg-primary text-primary-foreground hover:opacity-90" : inkButton,
@@ -400,7 +465,7 @@ export function ApprovalCard({
               {onDecide && showSession && !blocked && (
                 <button
                   type="button"
-                  disabled={off}
+                  disabled={off || unread}
                   onClick={() => decide?.("allow", "session")}
                   className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96] disabled:opacity-50"
                 >
@@ -430,7 +495,7 @@ export function ApprovalCard({
               {onAlwaysAllow && !blocked && (
                 <button
                   type="button"
-                  disabled={off}
+                  disabled={off || unread}
                   onClick={onAlwaysAllow}
                   className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground/90 h-8 rounded-full px-3.5 text-xs font-medium transition-[background-color,color,scale] duration-150 active:scale-[0.96] disabled:opacity-50"
                 >
@@ -440,7 +505,7 @@ export function ApprovalCard({
               {onAllowOnce && !blocked && (
                 <button
                   type="button"
-                  disabled={off}
+                  disabled={off || unread}
                   onClick={onAllowOnce}
                   className={cn(
                     tone === "attention" ? "bg-primary text-primary-foreground hover:opacity-90" : inkButton,

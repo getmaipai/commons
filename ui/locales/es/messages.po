@@ -82,7 +82,7 @@ msgid "ui.{count, plural, one {# failed} other {# failed}}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:297
+#: src/elements/approval-card.tsx:353
 #, needs-review
 msgid "ui.{count, plural, one {# file will be deleted} other {# files will be deleted}}"
 msgstr "{count, plural, one {Se eliminará # archivo} other {Se eliminarán # archivos}}"
@@ -191,7 +191,7 @@ msgid "ui.{count} queued"
 msgstr "{count} en cola"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-group.tsx:81
+#: src/elements/approval-group.tsx:88
 #, needs-review
 msgid "ui.{count} requests waiting"
 msgstr "{count} solicitudes en espera"
@@ -650,7 +650,7 @@ msgid "ui.{name}, {ring}"
 msgstr "{name}, {ring}"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:563
+#: src/primitives/MediaShelf.tsx:571
 #, needs-review
 msgid "ui.{name}, {text}"
 msgstr "{name}, {text}"
@@ -1140,7 +1140,7 @@ msgid "ui.A short note about what this project is for. It is for people only; th
 msgstr "Una nota breve sobre para qué sirve este proyecto. Solo es para las personas, el asistente no lo lee."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2516
+#: src/schema/NodeRenderer.tsx:2518
 msgid "ui.About"
 msgstr ""
 
@@ -1173,7 +1173,7 @@ msgid "ui.about {seconds} seconds left"
 msgstr "quedan unos {seconds} segundos"
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2515
+#: src/schema/NodeRenderer.tsx:2517
 msgid "ui.About or transcript"
 msgstr ""
 
@@ -1233,7 +1233,7 @@ msgstr ""
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:343
 #: src/elements/action-bar.tsx:37
 #: src/elements/data-table.tsx:217
-#: src/schema/NodeRenderer.tsx:2555
+#: src/schema/NodeRenderer.tsx:2557
 #, needs-review
 msgid "ui.Actions"
 msgstr "Acciones"
@@ -1336,7 +1336,7 @@ msgstr "Añade una persona…"
 
 #. js-lingui-explicit-id
 #: src/schema/ImageEditorNodeView.tsx:170
-#: src/schema/NodeRenderer.tsx:2674
+#: src/schema/NodeRenderer.tsx:2676
 #, needs-review
 msgid "ui.Add a picture"
 msgstr "Añade una foto"
@@ -1654,26 +1654,31 @@ msgid "ui.Allow"
 msgstr "Permitir"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-group.tsx:85
+#: src/elements/approval-group.tsx:92
 #, needs-review
 msgid "ui.Allow all"
 msgstr "Permitir todo"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-group.tsx:86
+#: src/elements/approval-group.tsx:93
 #, needs-review
 msgid "ui.Allow all {count} that can be"
 msgstr "Permitir las {count} que se pueden"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:407
+#: src/elements/approval-group.tsx:99
+msgid "ui.Allow all only covers requests you have read to the end."
+msgstr "Permitir todo solo incluye las solicitudes que hayas leído hasta el final."
+
+#. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:472
 #, needs-review
 msgid "ui.Allow for this session"
 msgstr "Permitir en esta sesión"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:396
-#: src/elements/approval-card.tsx:450
+#: src/elements/approval-card.tsx:461
+#: src/elements/approval-card.tsx:515
 #, needs-review
 msgid "ui.Allow once"
 msgstr "Permitir una vez"
@@ -1709,7 +1714,7 @@ msgstr "Alternativas"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:323
-#: src/elements/approval-card.tsx:437
+#: src/elements/approval-card.tsx:502
 #: src/elements/tool-fallback.aui.tsx:400
 #, needs-review
 msgid "ui.Always allow"
@@ -1789,7 +1794,7 @@ msgid "ui.Approve"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:463
+#: src/elements/approval-card.tsx:528
 #, needs-review
 msgid "ui.Approved, running"
 msgstr "Aprobado, en ejecución"
@@ -2211,7 +2216,7 @@ msgstr "Puede ver"
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:65
 #: src/elements/adult-lock.tsx:376
-#: src/elements/approval-card.tsx:344
+#: src/elements/approval-card.tsx:409
 #: src/elements/feedback-dialog.tsx:174
 #: src/elements/image-editor.tsx:1740
 #: src/elements/image-editor.tsx:1767
@@ -2228,7 +2233,7 @@ msgstr "Puede ver"
 #: src/schema/ConfirmDialog.tsx:83
 #: src/schema/NodeRenderer.tsx:1279
 #: src/schema/NodeRenderer.tsx:1691
-#: src/schema/NodeRenderer.tsx:2678
+#: src/schema/NodeRenderer.tsx:2680
 #: src/settings/LocationField.tsx:179
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -2318,7 +2323,7 @@ msgid "ui.Card size"
 msgstr "Tamaño de la tarjeta"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:287
+#: src/elements/approval-card.tsx:341
 #: src/elements/composer-agent-panel.tsx:109
 #: src/elements/prompt-bar.tsx:1043
 #: src/settings/LocationField.tsx:249
@@ -2446,8 +2451,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:186
-#: src/schema/NodeRenderer.tsx:2532
-#: src/schema/NodeRenderer.tsx:2545
+#: src/schema/NodeRenderer.tsx:2534
+#: src/schema/NodeRenderer.tsx:2547
 #, needs-review
 msgid "ui.Chapters"
 msgstr "Capítulos"
@@ -3141,48 +3146,48 @@ msgid "ui.Could not load settings."
 msgstr "No se pudieron cargar los ajustes."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2108
+#: src/schema/NodeRenderer.tsx:2110
 #, needs-review
 msgid "ui.Could not load the featured items."
 msgstr "No se pudieron cargar los artículos destacados."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:1979
+#: src/schema/NodeRenderer.tsx:1981
 #, needs-review
 msgid "ui.Could not load the top result."
 msgstr "No se pudo cargar el mejor resultado."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2481
+#: src/schema/NodeRenderer.tsx:2483
 msgid "ui.Could not load the transcript. Check that you are online, then try again."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2002
+#: src/schema/NodeRenderer.tsx:2004
 #, needs-review
 msgid "ui.Could not load these categories."
 msgstr "No se pudieron cargar estas categorías."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2844
+#: src/schema/NodeRenderer.tsx:2846
 #, needs-review
 msgid "ui.Could not load these devices."
 msgstr "No se pudieron cargar estos dispositivos."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:1959
+#: src/schema/NodeRenderer.tsx:1961
 #, needs-review
 msgid "ui.Could not load these tiles."
 msgstr "No se pudieron cargar estos bloques."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2026
+#: src/schema/NodeRenderer.tsx:2028
 #, needs-review
 msgid "ui.Could not load these tracks."
 msgstr "No se pudieron cargar estas pistas."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2159
+#: src/schema/NodeRenderer.tsx:2161
 #, needs-review
 msgid "ui.Could not load this book."
 msgstr "No se pudo cargar este libro."
@@ -3194,7 +3199,7 @@ msgid "ui.Could not load this grid."
 msgstr "No se pudo cargar esta cuadrícula."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2242
+#: src/schema/NodeRenderer.tsx:2244
 #, needs-review
 msgid "ui.Could not load this item."
 msgstr "No se pudo cargar este artículo."
@@ -3218,13 +3223,13 @@ msgid "ui.Could not load this. Try again."
 msgstr "No se pudo cargar esto. Inténtalo de nuevo."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2781
+#: src/schema/NodeRenderer.tsx:2783
 #, needs-review
 msgid "ui.Could not load today's cards."
 msgstr "No se pudieron cargar las tarjetas de hoy."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2805
+#: src/schema/NodeRenderer.tsx:2807
 #, needs-review
 msgid "ui.Could not load today's rows."
 msgstr "No se pudieron cargar las filas de hoy."
@@ -3241,7 +3246,7 @@ msgid "ui.Could not load your results."
 msgstr "No pudimos cargar tus resultados."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2417
+#: src/schema/NodeRenderer.tsx:2419
 #, needs-review
 msgid "ui.Could not look for other screens. Check that you are online, then open the menu again."
 msgstr "No pudimos buscar otras pantallas. Comprueba que tienes conexión y abre el menú de nuevo."
@@ -3264,7 +3269,7 @@ msgid "ui.Could not open this picture."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2418
+#: src/schema/NodeRenderer.tsx:2420
 #, needs-review
 msgid "ui.Could not play this on the other screen. Make sure it is on and signed in, then try again."
 msgstr "No se pudo reproducir esto en la otra pantalla. Asegúrate de que está encendida y con sesión iniciada, y luego inténtalo de nuevo."
@@ -3293,7 +3298,7 @@ msgid "ui.Could not save this note. Check your connection, then press Save to tr
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2201
+#: src/schema/NodeRenderer.tsx:2203
 #, needs-review
 msgid "ui.Could not save. Check that you are online, then try again."
 msgstr "No se pudo guardar. Comprueba que tienes conexión e inténtalo de nuevo."
@@ -3304,8 +3309,8 @@ msgid "ui.Could not share this link. Copy the address from the browser bar inste
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2673
-#: src/schema/NodeRenderer.tsx:2673
+#: src/schema/NodeRenderer.tsx:2675
+#: src/schema/NodeRenderer.tsx:2675
 #, needs-review
 msgid "ui.Cover"
 msgstr "Portada"
@@ -3504,7 +3509,7 @@ msgid "ui.Delete this project? Its chats stay."
 msgstr "¿Eliminar este proyecto? Tus chats se quedan."
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:468
+#: src/elements/approval-card.tsx:533
 #, needs-review
 msgid "ui.Denied"
 msgstr "Denegado"
@@ -3513,7 +3518,7 @@ msgstr "Denegado"
 #: src/assistant-ui/tool-fallback.aui.tsx:324
 #: src/assistant-ui/tool-fallback.aui.tsx:620
 #: src/assistant-ui/tool-fallback.aui.tsx:676
-#: src/elements/approval-card.tsx:417
+#: src/elements/approval-card.tsx:482
 #: src/elements/tool-fallback.aui.tsx:401
 #: src/elements/tool-fallback.aui.tsx:686
 #: src/elements/tool-fallback.aui.tsx:741
@@ -4282,7 +4287,7 @@ msgid "ui.Events"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:306
+#: src/elements/approval-card.tsx:363
 #, needs-review
 msgid "ui.Every one of them is saved in git."
 msgstr "Todos están guardados en git."
@@ -4481,7 +4486,7 @@ msgid "ui.Feature settings"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2119
+#: src/schema/NodeRenderer.tsx:2121
 #, needs-review
 msgid "ui.Featured"
 msgstr "Destacados"
@@ -4609,7 +4614,7 @@ msgid "ui.Finished lately"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:473
+#: src/elements/approval-card.tsx:538
 #, needs-review
 msgid "ui.Finished with exit 0"
 msgstr "Terminó con código de salida 0"
@@ -4970,7 +4975,7 @@ msgid "ui.Health"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2280
+#: src/schema/NodeRenderer.tsx:2282
 msgid "ui.Hear anyway"
 msgstr ""
 
@@ -5451,8 +5456,8 @@ msgid "ui.It runs on your own computer, so sites see your home connection, not t
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:285
-#: src/primitives/MediaShelf.tsx:512
+#: src/primitives/MediaShelf.tsx:291
+#: src/primitives/MediaShelf.tsx:520
 #: src/schema/NodeRenderer.tsx:1674
 #, needs-review
 msgid "ui.item"
@@ -5533,7 +5538,7 @@ msgid "ui.Keep proportions"
 msgstr "Mantener proporciones"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:343
+#: src/elements/read-aloud.tsx:345
 #, needs-review
 msgid "ui.Keep reading"
 msgstr "Seguir leyendo"
@@ -5701,7 +5706,7 @@ msgid "ui.Length, seconds"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:276
+#: src/elements/approval-card.tsx:330
 #, needs-review
 msgid "ui.Less"
 msgstr "Menos"
@@ -6016,7 +6021,7 @@ msgid "ui.Looking for lyrics..."
 msgstr "Buscando letra..."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2456
+#: src/schema/NodeRenderer.tsx:2458
 #, needs-review
 msgid "ui.Looking for screens"
 msgstr "Buscando pantallas"
@@ -6073,7 +6078,7 @@ msgstr "Bajar bajo el habla"
 #: src/elements/lyrics-list.tsx:55
 #: src/elements/music-track.tsx:36
 #: src/primitives/Player.tsx:523
-#: src/schema/NodeRenderer.tsx:2329
+#: src/schema/NodeRenderer.tsx:2331
 #, needs-review
 msgid "ui.Lyrics"
 msgstr "Letra"
@@ -6263,7 +6268,7 @@ msgid "ui.Marked as read."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:319
+#: src/elements/approval-card.tsx:384
 #, needs-review
 msgid "ui.Marked characters look like others or are hidden. Check them before you allow this."
 msgstr "Los caracteres marcados se parecen a otros o están ocultos. Revísalos antes de permitirlo."
@@ -6437,7 +6442,7 @@ msgid "ui.Mine"
 msgstr "Mío"
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2280
+#: src/schema/NodeRenderer.tsx:2282
 msgid "ui.Missed"
 msgstr ""
 
@@ -6525,7 +6530,7 @@ msgstr "Fase lunar"
 
 #. js-lingui-explicit-id
 #: src/dashboard/components/ui/breadcrumb.tsx:113
-#: src/elements/approval-card.tsx:276
+#: src/elements/approval-card.tsx:330
 #: src/elements/composer-parts.tsx:528
 #: src/elements/creation-header.tsx:101
 #: src/elements/creation-header.tsx:145
@@ -6541,8 +6546,8 @@ msgstr "Fase lunar"
 #: src/PhoneNav.tsx:139
 #: src/PhoneNav.tsx:147
 #: src/primitives/ArticleView.tsx:480
-#: src/schema/NodeRenderer.tsx:2527
-#: src/schema/NodeRenderer.tsx:2899
+#: src/schema/NodeRenderer.tsx:2529
+#: src/schema/NodeRenderer.tsx:2901
 #: src/stack/StackCategorySheet.tsx:165
 #: src/stack/StackModelsPage.tsx:233
 #: src/ui/breadcrumb.tsx:102
@@ -6556,7 +6561,7 @@ msgid "ui.More actions"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:512
+#: src/primitives/MediaShelf.tsx:520
 msgid "ui.More actions for {name}"
 msgstr ""
 
@@ -6941,7 +6946,7 @@ msgid "ui.New cover"
 msgstr "Nueva portada"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:287
+#: src/elements/approval-card.tsx:341
 #, needs-review
 msgid "ui.New file"
 msgstr "Archivo nuevo"
@@ -7038,13 +7043,13 @@ msgid "ui.Next page"
 msgstr "Página siguiente"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:292
+#: src/elements/read-aloud.tsx:294
 #, needs-review
 msgid "ui.Next reply"
 msgstr "Respuesta siguiente"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:282
+#: src/elements/read-aloud.tsx:284
 #, needs-review
 msgid "ui.Next sentence"
 msgstr "Frase siguiente"
@@ -7150,7 +7155,7 @@ msgid "ui.No engine is loaded right now, so the Stack itself holds almost nothin
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:1847
+#: src/schema/NodeRenderer.tsx:1849
 msgid "ui.No episodes yet."
 msgstr ""
 
@@ -7226,7 +7231,7 @@ msgid "ui.No one else in the household."
 msgstr "No hay nadie más en el hogar."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2460
+#: src/schema/NodeRenderer.tsx:2462
 #, needs-review
 msgid "ui.No other screens are on"
 msgstr "Ninguna otra pantalla está encendida"
@@ -7355,7 +7360,7 @@ msgid "ui.No web results found."
 msgstr "No hay resultados en la web."
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:422
+#: src/elements/approval-card.tsx:487
 #, needs-review
 msgid "ui.No, do this instead"
 msgstr "No, haz esto en su lugar"
@@ -7462,7 +7467,7 @@ msgid "ui.Not reported"
 msgstr "Sin reportar"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:300
+#: src/elements/approval-card.tsx:356
 #, needs-review
 msgid "ui.Not saved in git, so they cannot be brought back:"
 msgstr "No guardados en git, así que no se pueden recuperar:"
@@ -7537,7 +7542,7 @@ msgid "ui.Nothing chosen yet"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2111
+#: src/schema/NodeRenderer.tsx:2113
 #, needs-review
 msgid "ui.Nothing featured yet."
 msgstr "Todavía no hay nada destacado."
@@ -7569,9 +7574,9 @@ msgstr ""
 #: src/schema/NodeRenderer.tsx:1439
 #: src/schema/NodeRenderer.tsx:1534
 #: src/schema/NodeRenderer.tsx:1662
-#: src/schema/NodeRenderer.tsx:1922
-#: src/schema/NodeRenderer.tsx:2769
-#: src/schema/NodeRenderer.tsx:2847
+#: src/schema/NodeRenderer.tsx:1924
+#: src/schema/NodeRenderer.tsx:2771
+#: src/schema/NodeRenderer.tsx:2849
 #: src/schema/ResultFeedNodeView.tsx:218
 #, needs-review
 msgid "ui.Nothing here yet."
@@ -8254,7 +8259,7 @@ msgstr "Pega el nuevo valor"
 #: src/elements/clip-feed.tsx:44
 #: src/elements/job-progress.tsx:302
 #: src/elements/music-track.tsx:36
-#: src/elements/read-aloud.tsx:269
+#: src/elements/read-aloud.tsx:271
 #: src/elements/storyboard-player.tsx:69
 #: src/elements/track-studio-compare-bar.tsx:29
 #: src/elements/track-studio-compare-bar.tsx:29
@@ -8263,7 +8268,7 @@ msgstr "Pega el nuevo valor"
 #: src/elements/track-studio.tsx:701
 #: src/primitives/EpisodeRow.tsx:70
 #: src/primitives/Player.tsx:181
-#: src/schema/NodeRenderer.tsx:2135
+#: src/schema/NodeRenderer.tsx:2137
 #: src/stack/StackActivityPage.tsx:35
 #: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackDownloads.tsx:33
@@ -8554,7 +8559,7 @@ msgstr "Planeando"
 #: src/elements/clip-compare.tsx:59
 #: src/elements/clip-feed.tsx:43
 #: src/elements/music-track.tsx:36
-#: src/elements/read-aloud.tsx:269
+#: src/elements/read-aloud.tsx:271
 #: src/elements/storyboard-player.tsx:68
 #: src/elements/track-studio-compare-bar.tsx:29
 #: src/elements/track-studio-compare-bar.tsx:29
@@ -8562,7 +8567,7 @@ msgstr "Planeando"
 #: src/elements/track-studio.tsx:551
 #: src/elements/track-studio.tsx:701
 #: src/elements/video-player.tsx:128
-#: src/primitives/MediaShelf.tsx:313
+#: src/primitives/MediaShelf.tsx:319
 #: src/primitives/Player.tsx:180
 #: src/schema/ClipFeedNodeView.tsx:26
 #: src/schema/NodeRenderer.tsx:157
@@ -8609,8 +8614,8 @@ msgstr "Reproducir ahora"
 
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:191
-#: src/schema/NodeRenderer.tsx:2449
-#: src/schema/NodeRenderer.tsx:2454
+#: src/schema/NodeRenderer.tsx:2451
+#: src/schema/NodeRenderer.tsx:2456
 #, needs-review
 msgid "ui.Play on another screen"
 msgstr "Reproducir en otra pantalla"
@@ -8623,13 +8628,13 @@ msgid "ui.Playback speed"
 msgstr "Velocidad de reproducción"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:328
+#: src/elements/read-aloud.tsx:330
 #, needs-review
 msgid "ui.Playback speed, currently {rate} times"
 msgstr "Velocidad de reproducción, ahora {rate} veces"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:882
+#: src/primitives/MediaShelf.tsx:890
 #, needs-review
 msgid "ui.Played"
 msgstr "Visto"
@@ -8816,13 +8821,13 @@ msgid "ui.Previous page"
 msgstr "Página anterior"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:249
+#: src/elements/read-aloud.tsx:251
 #, needs-review
 msgid "ui.Previous reply"
 msgstr "Respuesta anterior"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:260
+#: src/elements/read-aloud.tsx:262
 #, needs-review
 msgid "ui.Previous sentence"
 msgstr "Frase anterior"
@@ -8950,8 +8955,8 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:143
 #: src/elements/tier-segment.tsx:62
-#: src/schema/NodeRenderer.tsx:2622
-#: src/schema/NodeRenderer.tsx:2626
+#: src/schema/NodeRenderer.tsx:2624
+#: src/schema/NodeRenderer.tsx:2628
 #, needs-review
 msgid "ui.Quality"
 msgstr "Calidad"
@@ -9041,7 +9046,7 @@ msgid "ui.Read aloud"
 msgstr "Leer en voz alta"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:303
+#: src/elements/read-aloud.tsx:305
 msgid "ui.Read aloud progress"
 msgstr ""
 
@@ -9053,7 +9058,7 @@ msgstr "Léelo de otra forma"
 
 #. js-lingui-explicit-id
 #: src/primitives/Reader.tsx:36
-#: src/schema/NodeRenderer.tsx:2174
+#: src/schema/NodeRenderer.tsx:2176
 #, needs-review
 msgid "ui.Reader"
 msgstr "Lector"
@@ -9930,7 +9935,7 @@ msgstr "guardar"
 #: src/primitives/ArticleView.tsx:458
 #: src/primitives/ArticleView.tsx:474
 #: src/primitives/StoryFeed.tsx:90
-#: src/schema/NodeRenderer.tsx:2678
+#: src/schema/NodeRenderer.tsx:2680
 #: src/settings/LocationField.tsx:176
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -9985,7 +9990,7 @@ msgid "ui.Saved for {profile}."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2651
+#: src/schema/NodeRenderer.tsx:2653
 msgid "ui.Saved moments"
 msgstr ""
 
@@ -10058,12 +10063,12 @@ msgid "ui.Screen locked"
 msgstr "Pantalla bloqueada"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:666
+#: src/primitives/MediaShelf.tsx:674
 msgid "ui.Scroll left"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:669
+#: src/primitives/MediaShelf.tsx:677
 msgid "ui.Scroll right"
 msgstr ""
 
@@ -10071,6 +10076,11 @@ msgstr ""
 #: src/stack/StackBrowserPage.tsx:50
 msgid "ui.scroll the page"
 msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:378
+msgid "ui.Scroll to the end of what this would do before you allow it."
+msgstr "Desplázate hasta el final de lo que haría antes de permitirlo."
 
 #. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:359
@@ -10278,7 +10288,7 @@ msgid "ui.Seek {title}"
 msgstr "Buscar {title}"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:545
+#: src/primitives/MediaShelf.tsx:553
 #: src/schema/NodeRenderer.tsx:1426
 #: src/schema/NodeRenderer.tsx:1680
 #: src/schema/types.ts:209
@@ -10340,7 +10350,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:514
-#: src/elements/approval-card.tsx:347
+#: src/elements/approval-card.tsx:412
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/empty-state.tsx:101
 #: src/elements/tool-fallback.aui.tsx:585
@@ -10401,7 +10411,7 @@ msgid "ui.Send to {name}"
 msgstr "Enviar a {name}"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:382
+#: src/elements/approval-card.tsx:447
 #, needs-review
 msgid "ui.Sending"
 msgstr "Enviando"
@@ -10436,7 +10446,7 @@ msgid "ui.Sent to {server}"
 msgstr "Enviado a {server}"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:307
+#: src/elements/read-aloud.tsx:309
 #, needs-review
 msgid "ui.Sentence {current} of {total}"
 msgstr "Frase {current} de {total}"
@@ -10707,7 +10717,7 @@ msgstr ""
 #: src/elements/shiki-highlighter.tsx:116
 #: src/elements/thread-list.aui.tsx:199
 #: src/elements/thread-list.aui.tsx:623
-#: src/schema/NodeRenderer.tsx:2527
+#: src/schema/NodeRenderer.tsx:2529
 #, needs-review
 msgid "ui.Show less"
 msgstr "Mostrar menos"
@@ -10757,7 +10767,7 @@ msgid "ui.Show sidebar"
 msgstr "Mostrar barra lateral"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:427
+#: src/elements/approval-card.tsx:492
 #, needs-review
 msgid "ui.Show the agent's screen"
 msgstr "Ver la pantalla del agente"
@@ -10825,7 +10835,7 @@ msgstr ""
 #: src/primitives/PlayerSkipRangesShowcase.tsx:14
 #: src/primitives/Tour.tsx:53
 #: src/primitives/Wizard.tsx:350
-#: src/schema/NodeRenderer.tsx:2279
+#: src/schema/NodeRenderer.tsx:2281
 #, needs-review
 msgid "ui.Skip"
 msgstr "Omitir"
@@ -11200,8 +11210,8 @@ msgstr "Paso {step} de {total} · {label}"
 #: src/elements/activity-popover.tsx:63
 #: src/elements/image-generation.tsx:21
 #: src/elements/music-track.tsx:36
-#: src/elements/read-aloud.tsx:236
-#: src/elements/read-aloud.tsx:349
+#: src/elements/read-aloud.tsx:238
+#: src/elements/read-aloud.tsx:351
 #: src/elements/video-player.tsx:115
 #: src/stack/StackActivityPage.tsx:36
 #: src/stack/StackDownloads.tsx:34
@@ -11412,7 +11422,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/question-flow.tsx:61
-#: src/schema/NodeRenderer.tsx:2970
+#: src/schema/NodeRenderer.tsx:2972
 #, needs-review
 msgid "ui.Submit"
 msgstr "Enviar"
@@ -12130,7 +12140,7 @@ msgid "ui.Thinking…"
 msgstr "Pensando…"
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2164
+#: src/schema/NodeRenderer.tsx:2166
 #, needs-review
 msgid "ui.This book is not available."
 msgstr "Este libro no está disponible."
@@ -12142,7 +12152,7 @@ msgid "ui.This browser cannot share its location. Choose a saved place instead."
 msgstr "Este navegador no puede compartir su ubicación. Elige un lugar guardado en su lugar."
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:313
+#: src/elements/approval-card.tsx:370
 #, needs-review
 msgid "ui.This change cannot be shown in full, so it cannot be allowed. Say no, or say what to do instead."
 msgstr "Este cambio no se puede mostrar completo, así que no se puede permitir. Di que no o indica qué hacer en su lugar."
@@ -12203,7 +12213,12 @@ msgid "ui.This installs {count} updates now. It does not restart the computer. P
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2245
+#: src/elements/approval-card.tsx:377
+msgid "ui.This is cut short. Choose More and read to the end before you allow it."
+msgstr "Esto está recortado. Elige Más y léelo hasta el final antes de permitirlo."
+
+#. js-lingui-explicit-id
+#: src/schema/NodeRenderer.tsx:2247
 #, needs-review
 msgid "ui.This item is not available."
 msgstr "Este artículo no está disponible."
@@ -12254,7 +12269,7 @@ msgid "ui.This project keeps its own memory. It does not read or add to your oth
 msgstr "Este proyecto guarda su propia memoria. No lee ni añade a tus otras memorias."
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:295
+#: src/primitives/MediaShelf.tsx:301
 msgid "ui.This shelf did not load. Try again."
 msgstr ""
 
@@ -12532,8 +12547,8 @@ msgstr "Transcribiendo"
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:573
 #: src/primitives/TranscriptPanel.tsx:75
-#: src/schema/NodeRenderer.tsx:2517
-#: src/schema/NodeRenderer.tsx:2521
+#: src/schema/NodeRenderer.tsx:2519
+#: src/schema/NodeRenderer.tsx:2523
 msgid "ui.Transcript"
 msgstr ""
 
@@ -12592,7 +12607,7 @@ msgstr "Recortar inicio de {label}"
 #: src/elements/track-studio.tsx:1065
 #: src/elements/video-player.tsx:119
 #: src/primitives/AsyncState.tsx:89
-#: src/primitives/MediaShelf.tsx:295
+#: src/primitives/MediaShelf.tsx:301
 #: src/stack/StackBrowserPage.tsx:363
 #: src/stack/StackModelsPage.tsx:215
 #, needs-review
@@ -12753,7 +12768,7 @@ msgstr ""
 #: src/elements/prompt-bar.tsx:293
 #: src/elements/track-studio.tsx:743
 #: src/primitives/PlayerSkipRangesShowcase.tsx:14
-#: src/schema/NodeRenderer.tsx:2278
+#: src/schema/NodeRenderer.tsx:2280
 #, needs-review
 msgid "ui.Undo"
 msgstr "Deshacer"
@@ -13157,7 +13172,7 @@ msgstr "video"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio.tsx:135
-#: src/schema/NodeRenderer.tsx:1788
+#: src/schema/NodeRenderer.tsx:1790
 #: src/stack/activityWords.ts:45
 #: src/stack/StackLoraAdd.tsx:57
 #: src/stack/StackLoraRow.tsx:27
@@ -13432,7 +13447,7 @@ msgid "ui.What the Stack sent in the last 30 days. The message text is not kept.
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:332
+#: src/elements/approval-card.tsx:397
 #, needs-review
 msgid "ui.What to do instead"
 msgstr "Qué hacer en su lugar"
@@ -13608,7 +13623,7 @@ msgstr "Trabajando en ello"
 #. js-lingui-explicit-id
 #: src/primitives/Wizard.tsx:354
 #: src/schema/ConfirmDialog.tsx:86
-#: src/schema/NodeRenderer.tsx:2970
+#: src/schema/NodeRenderer.tsx:2972
 #, needs-review
 msgid "ui.Working…"
 msgstr "Trabajando…"
@@ -13672,7 +13687,7 @@ msgid "ui.Written for you"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2280
+#: src/schema/NodeRenderer.tsx:2282
 msgid "ui.Wrong"
 msgstr ""
 
@@ -13730,7 +13745,7 @@ msgid "ui.You said"
 msgstr "Dijiste"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:325
+#: src/elements/approval-card.tsx:390
 #, needs-review
 msgid "ui.Your answer did not arrive. Check your connection, then choose again."
 msgstr "Tu respuesta no llegó. Revisa la conexión y elige de nuevo."
