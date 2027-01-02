@@ -431,6 +431,8 @@ export const PlayerNodeSchema = z.object({
   actions_wrap: z.boolean().optional(),
   /** A playing video moves to picture in picture by itself when the person leaves the app, where the browser allows it. */
   auto_pip: z.boolean().optional(),
+  /** The commercial-break card: `until_field` holds the epoch milliseconds the video may start. */
+  waiting: z.object({ until_field: z.string().min(1), music_field: z.string().min(1).optional(), on_music: ActionSchema.optional() }).strict().optional(),
   // The channel (publisher) line under the title, with one follow toggle pressed while `action.field` of the item is true.
   channel: z.object({
     name_field: z.string().min(1),
