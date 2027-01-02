@@ -930,6 +930,12 @@
                     "styles_button": "Open Styles"
                   },
                   "min_role": "admin"
+                },
+                {
+                  "label": "YouTube",
+                  "group": "household.youtube",
+                  "scope": "household",
+                  "min_role": "admin"
                 }
               ],
               "min_role": "admin"
@@ -1579,8 +1585,8 @@
     },
     {
       "scope": "household",
-      "group": "household.youtube",
-      "reason": "YouTube settings are registered for Home but have no shared settings card yet."
+      "group": "household.youtube_client",
+      "reason": "An expert override with no developer card yet."
     },
     {
       "scope": "person",

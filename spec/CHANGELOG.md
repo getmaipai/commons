@@ -3,14 +3,7 @@
 ## [spec-v0.1.679] - 2027-01-02
 
 - A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
-
-## [spec-v0.1.678] - 2027-01-02
-
-- The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
-
-## [spec-v0.1.678] - 2027-01-02
-
-- The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
+- The household YouTube settings have a card in the Videos section, so an owner can turn YouTube on.
 
 ## [spec-v0.1.677] - 2027-01-02
 

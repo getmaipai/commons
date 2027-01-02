@@ -9233,7 +9233,7 @@
     "help": "Which player the reader presents. Updates can change it; it is not rotated while running.",
     "level": "expert",
     "secret": false,
-    "lives_in": "household.youtube",
+    "lives_in": "household.youtube_client",
     "honoured_by": [
       "home"
     ],
