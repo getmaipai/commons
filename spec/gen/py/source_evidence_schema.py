@@ -55,6 +55,22 @@ class MicLevelsDbf(RootModel[confloat(ge=-120.0, le=0.0)]):
     root: confloat(ge=-120.0, le=0.0)
 
 
+class DirectionsDegItem(RootModel[confloat(ge=-180.0, le=180.0)]):
+    root: confloat(ge=-180.0, le=180.0)
+
+
+class Room(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    talk_share: confloat(ge=0.0, le=1.0) | None
+    talk_through_wake: conint(ge=0, le=1) | None
+    directions_deg: list[confloat(ge=-180.0, le=180.0)] | None = Field(
+        ..., max_length=4
+    )
+    background_dbfs: confloat(ge=-120.0, le=0.0) | None
+
+
 class V2(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -77,6 +93,7 @@ class V2(BaseModel):
     level_delta_db: confloat(ge=-120.0, le=120.0) | None = None
     direct_reverb_ratio_db: confloat(ge=-120.0, le=120.0) | None = None
     mic_coherence: confloat(ge=0.0, le=1.0) | None = None
+    room: Room | None = None
 
 
 class SourceEvidence(RootModel[V1 | V2]):

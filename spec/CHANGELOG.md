@@ -1,3 +1,7 @@
+## [spec-v0.1.662] - 2027-01-01
+
+- `source_evidence` v2 takes an optional `room` block: `talk_share`, `talk_through_wake`, `directions_deg` (at most 4 bearings) and `background_dbfs`. Every number is nullable. A bot sends it only when its hub asks (token `source_evidence_room`). The readings are held in memory only and are never audio. v1 still rejects it. Additive.
+
 ## [spec-v0.1.661] - 2027-01-01
 
 - `service-wall`: the YouTube vocabulary gains `exit_share`, `health_window_hours` and `jobs`; the record takes optional `share_used` and `health`. Additive.

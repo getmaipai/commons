@@ -92,6 +92,28 @@ export const SourceEvidence = z
           mic_coherence: z
             .union([z.number().gte(0).lte(1), z.null()])
             .optional(),
+          room: z
+            .union([
+              z
+                .object({
+                  talk_share: z.union([z.number().gte(0).lte(1), z.null()]),
+                  talk_through_wake: z.union([
+                    z.number().int().gte(0).lte(1),
+                    z.null(),
+                  ]),
+                  directions_deg: z.union([
+                    z.array(z.number().gte(-180).lte(180)).max(4),
+                    z.null(),
+                  ]),
+                  background_dbfs: z.union([
+                    z.number().gte(-120).lte(0),
+                    z.null(),
+                  ]),
+                })
+                .strict(),
+              z.null(),
+            ])
+            .optional(),
         })
         .strict(),
     ];
