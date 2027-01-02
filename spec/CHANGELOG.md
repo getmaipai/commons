@@ -1,3 +1,7 @@
+## [spec-v0.1.661] - 2027-01-01
+
+- `service-wall`: the YouTube vocabulary gains `exit_share`, `health_window_hours` and `jobs`; the record takes optional `share_used` and `health`. Additive.
+
 ## [spec-v0.1.660] - 2027-01-01
 
 - UI schema: add shelf avatar names and eager counts, player channel avatars and open actions, and the `channel_header` node. Additive.
