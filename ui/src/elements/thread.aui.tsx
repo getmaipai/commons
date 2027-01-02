@@ -7,6 +7,7 @@ import {
   isLongPaste,
   pastedTextAttachment,
 } from "./attachment.aui";
+import { QuoteBlock } from "./quote.aui";
 import { File } from "./file";
 import { ThreadFollowupSuggestions } from "./follow-up-suggestions.aui";
 import { Image } from "./image";
@@ -1983,6 +1984,14 @@ const UserMessage: FC = () => {
       data-role="user"
     >
       <UserMessageAttachments />
+
+      <MessagePrimitive.Quote>
+        {(quote) => (
+          <div data-slot="aui_user-message-quote" className="col-start-2 flex min-w-0 justify-end">
+            <QuoteBlock.Root><QuoteBlock.Icon /><QuoteBlock.Text>{quote.text}</QuoteBlock.Text></QuoteBlock.Root>
+          </div>
+        )}
+      </MessagePrimitive.Quote>
 
       <div className="aui-user-message-content-wrapper relative col-start-2 min-w-0">
         {/* CHAT-FIND-0923-04: `w-fit` (found live, home) - this div and
