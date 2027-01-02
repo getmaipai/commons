@@ -2607,6 +2607,10 @@ function PlayerChannel({ channel, item, dispatch, header = false }: { channel: N
       {"open" in channel && channel.open ? <Button type="button" variant="ghost" size="sm" className="min-w-0" onClick={() => dispatch(channel.open!, [item])}>{identity}</Button> : "avatar_field" in channel && channel.avatar_field ? <span className="flex min-w-0 items-center gap-2">{identity}</span> : <span className="truncate text-sm font-semibold">{name}</span>}
       {typeof meta === "string" && meta ? <span className={header ? "text-sm text-[var(--art-foreground-muted)]" : "text-sm text-muted-foreground"}>{meta}</span> : null}
       {follow ? <Button type="button" size="sm" variant={on ? "secondary" : "default"} className={header ? "ms-auto rounded-full px-4" : "rounded-full px-4"} aria-pressed={on} onClick={() => dispatch(follow.action, [{ ...item, on: !on }])}>{on ? follow.on_label : follow.label}</Button> : null}
+      {"buttons" in channel && channel.buttons ? channel.buttons.filter((button) => !button.show_when_field || Boolean(readField(item, button.show_when_field))).map((button, index) => {
+        const Icon = getIcon(button.icon);
+        return <Button key={button.label} type="button" size="icon" variant="secondary" className={cn("rounded-full", header && !follow && index === 0 && "ms-auto")} aria-label={button.label} title={button.label} onClick={() => dispatch(button.action, [item])}><Icon aria-hidden /></Button>;
+      }) : null}
     </div>
   );
 }
@@ -2623,7 +2627,7 @@ function ChannelHeaderNodeView({ node, state }: { node: ChannelHeaderNode; state
     <div className="relative flex aspect-[21/9] min-h-40 w-full min-w-0 items-end overflow-hidden rounded-xl bg-[var(--art-surface)] sm:aspect-[5/1]" data-slot="channel-header" data-banner={banner ? "true" : "false"}>
       {backdrop ? <SafeImage src={backdrop} kind="picture" alt="" loading="eager" fetchPriority="high" className={cn("absolute inset-0 h-full w-full object-cover", !banner && "scale-125 opacity-60 blur-2xl")} /> : null}
       <div className="absolute inset-0 bg-[image:var(--art-scrim-strong)]" aria-hidden="true" />
-      <div className="relative w-full px-4 pb-3 sm:px-6"><PlayerChannel channel={{ name_field: node.name_field, avatar_field: node.avatar_field, meta_field: node.meta_field, action: node.action }} item={item} dispatch={dispatch} header /></div>
+      <div className="relative w-full px-4 pb-3 sm:px-6"><PlayerChannel channel={{ name_field: node.name_field, avatar_field: node.avatar_field, meta_field: node.meta_field, action: node.action, buttons: node.buttons }} item={item} dispatch={dispatch} header /></div>
     </div>
   );
 }

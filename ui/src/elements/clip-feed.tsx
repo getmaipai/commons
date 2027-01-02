@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ClockIcon, HeartIcon, PlayIcon, RepeatIcon, Volume2Icon, VolumeXIcon, WandSparklesIcon, XIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronUpIcon, ClockIcon, HeartIcon, MaximizeIcon, PlayIcon, RepeatIcon, Volume2Icon, VolumeXIcon, WandSparklesIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
 import { i18n } from "@/kit/i18n";
 import { Button } from "@/kit/ui/button";
@@ -34,6 +34,9 @@ export interface ClipFeedCopy {
   seek?: string;
   save?: string;
   autoplay?: string;
+  open?: string;
+  previous?: string;
+  next?: string;
 }
 
 const defaultCopy = (): Required<ClipFeedCopy> => ({
@@ -47,6 +50,9 @@ const defaultCopy = (): Required<ClipFeedCopy> => ({
   seek: i18n._({ id: "ui.Seek", message: "Seek" }),
   save: i18n._({ id: "ui.Watch later", message: "Watch later" }),
   autoplay: i18n._({ id: "ui.Autoplay", message: "Autoplay" }),
+  open: i18n._({ id: "ui.Open full video", message: "Open full video" }),
+  previous: i18n._({ id: "ui.Previous clip", message: "Previous clip" }),
+  next: i18n._({ id: "ui.Next clip", message: "Next clip" }),
 });
 
 export interface ClipFeedProps {
@@ -59,6 +65,8 @@ export interface ClipFeedProps {
   preloadNext?: boolean;
   /** Always drawn: the way out of the immersive screen. */
   onClose: () => void;
+  /** Absent: no Open full video button. */
+  onOpen?: (clip: ClipFeedClip) => void;
   /** Absent: no Like button. Receives the new liked value. */
   onLike?: (clip: ClipFeedClip, liked: boolean) => void;
   /** Absent: no Watch later button. */
@@ -172,7 +180,7 @@ const WHEEL_LOCK_MS = 500;
  * carousel in its vertical orientation snaps the column and the `VideoPlayer` Element draws each loaded clip (`bare`).
  * The visible clip is loaded, plus the next when `preloadNext` is on; all other clips are their poster only.
  */
-export function ClipFeed({ clips, startId, autoplay = true, preloadNext = true, onClose, onLike, onSave, onAutoplayChange, onRemake, remakeNotice, empty, copy, className }: ClipFeedProps) {
+export function ClipFeed({ clips, startId, autoplay = true, preloadNext = true, onClose, onOpen, onLike, onSave, onAutoplayChange, onRemake, remakeNotice, empty, copy, className }: ClipFeedProps) {
   const text = { ...defaultCopy(), ...copy };
   const reducedMotion = useReducedMotion();
   const tabVisible = useTabVisible();
@@ -389,6 +397,11 @@ export function ClipFeed({ clips, startId, autoplay = true, preloadNext = true, 
                           <RepeatIcon className={cn("size-6", !autoplayOn && "opacity-50")} />
                         </Button>
                       ) : null}
+                      {onOpen ? (
+                        <Button type="button" variant="ghost" size="icon" data-slot="clip-feed-open" aria-label={text.open} title={text.open} onClick={() => onOpen(clip)} className={RAIL_BUTTON}>
+                          <MaximizeIcon className="size-6" aria-hidden />
+                        </Button>
+                      ) : null}
                       {onRemake ? (
                         <Button type="button" variant="ghost" size="icon" data-slot="clip-feed-remake" aria-label={text.remake} title={remakeNotice ?? text.remake} disabled={Boolean(remakeNotice)} onClick={() => onRemake(clip)} className={RAIL_BUTTON}>
                           <WandSparklesIcon aria-hidden />
@@ -419,6 +432,16 @@ export function ClipFeed({ clips, startId, autoplay = true, preloadNext = true, 
         </CarouselContent>
       </Carousel>
       {closeButton}
+      {clips.length > 1 ? (
+        <div data-slot="clip-feed-nav" className="absolute end-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col gap-3 sm:flex">
+          <Button type="button" variant="ghost" size="icon" data-slot="clip-feed-previous" aria-label={text.previous} title={text.previous} disabled={active <= 0} onClick={() => api?.scrollPrev()} className={RAIL_BUTTON}>
+            <ChevronUpIcon className="size-6" aria-hidden />
+          </Button>
+          <Button type="button" variant="ghost" size="icon" data-slot="clip-feed-next" aria-label={text.next} title={text.next} disabled={active >= clips.length - 1} onClick={() => api?.scrollNext()} className={RAIL_BUTTON}>
+            <ChevronDownIcon className="size-6" aria-hidden />
+          </Button>
+        </div>
+      ) : null}
       <Button type="button" variant="ghost" size="icon" data-slot="clip-feed-mute" aria-pressed={muted} aria-label={muted ? text.unmute : text.mute} onClick={toggleMute} className={cn(RAIL_BUTTON, "absolute end-3 top-3 z-20")}>
         {muted ? <VolumeXIcon aria-hidden /> : <Volume2Icon aria-hidden />}
       </Button>

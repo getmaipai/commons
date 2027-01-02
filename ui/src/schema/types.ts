@@ -155,6 +155,7 @@ export const ChannelHeaderNodeSchema = z.object({
   type: z.literal("channel_header"), bind: BindingSchema,
   name_field: z.string().min(1), avatar_field: z.string().min(1).optional(), banner_field: z.string().min(1).optional(), meta_field: z.string().min(1).optional(),
   action: z.object({ label: z.string().min(1).max(40), on_label: z.string().min(1).max(40), field: z.string().min(1), action: ActionSchema }).strict().optional(),
+  buttons: z.array(z.object({ icon: z.string().min(1), label: z.string().min(1).max(40), show_when_field: z.string().min(1).optional(), action: ActionSchema }).strict()).max(5).optional(),
 }).strict();
 export type ChannelHeaderNode = z.infer<typeof ChannelHeaderNodeSchema>;
 
@@ -1007,7 +1008,7 @@ export const ClipFeedNodeSchema = z.object({
     id: z.string().min(1),
     liked: z.string().min(1).optional(),
   }).strict(),
-  actions: z.object({ like: FeedHandlerSchema.optional(), remake: FeedHandlerSchema.optional(), save: FeedHandlerSchema.optional(), autoplay: FeedHandlerSchema.optional() }).strict().optional(),
+  actions: z.object({ open: FeedHandlerSchema.optional(), like: FeedHandlerSchema.optional(), remake: FeedHandlerSchema.optional(), save: FeedHandlerSchema.optional(), autoplay: FeedHandlerSchema.optional() }).strict().optional(),
   empty_state: EmptyStateNodeSchema,
   start_id: z.string().min(1).optional(),
   on_close: ActionSchema.optional(),

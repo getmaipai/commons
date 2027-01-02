@@ -1,5 +1,9 @@
 
 
+## [spec-v0.1.681] - 2027-01-02
+
+- A channel header may declare up to five icon buttons; a clip feed may declare an `open` action.
+
 ## [spec-v0.1.680] - 2027-01-02
 
 - A media shelf may set `view_control` so the person picks tall, wide or list cards, and `card_buttons` to put row actions on the art.

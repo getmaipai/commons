@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1122] - 2027-01-02
+
+- The Shorts feed has previous, next and open-full buttons. A channel header can draw icon buttons.
+
 ## [ui-v0.5.1121] - 2027-01-02
 
 - Media shelves offer a tall, wide or list card switch, shared by every shelf that follows it, and icon buttons on the card art.

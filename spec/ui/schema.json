@@ -1502,6 +1502,20 @@
             "field": { "type": "string", "minLength": 1 },
             "action": { "$ref": "#/$defs/action" }
           }
+        },
+        "buttons": {
+          "type": "array", "maxItems": 5,
+          "description": "Icon buttons beside the follow toggle: the label is the button's accessible name and tooltip. A button whose `show_when_field` is empty on the row is not drawn.",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["icon", "label", "action"],
+            "properties": {
+              "icon": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+              "show_when_field": { "type": "string", "minLength": 1 },
+              "action": { "$ref": "#/$defs/action" }
+            }
+          }
         }
       }
     },
@@ -4348,6 +4362,9 @@
           "additionalProperties": false,
           "description": "The rail. Each is one action (navigate, call or confirm) run with the row; an undeclared one draws no button. `like` also gets `{liked}` (the new boolean, typed) beside the row's own fields. `remake` (Make another) may carry the K8 `starts` marker; it defaults to `video`, so the host's `makingNotice` disables the button, with that notice beside it, while making is unavailable.",
           "properties": {
+            "open": {
+              "$ref": "#/$defs/feed_handler"
+            },
             "save": {
               "$ref": "#/$defs/feed_handler"
             },

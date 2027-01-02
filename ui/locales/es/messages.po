@@ -1346,7 +1346,7 @@ msgstr "Añade una persona…"
 
 #. js-lingui-explicit-id
 #: src/schema/ImageEditorNodeView.tsx:170
-#: src/schema/NodeRenderer.tsx:2670
+#: src/schema/NodeRenderer.tsx:2674
 #, needs-review
 msgid "ui.Add a picture"
 msgstr "Añade una foto"
@@ -1974,7 +1974,7 @@ msgid "ui.Automatic lets the Stack choose the best place. If your choice cannot 
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:49
+#: src/elements/clip-feed.tsx:52
 #, needs-review
 msgid "ui.Autoplay"
 msgstr "Reproducción automática"
@@ -2251,7 +2251,7 @@ msgstr "Puede ver"
 #: src/schema/ConfirmDialog.tsx:83
 #: src/schema/NodeRenderer.tsx:1280
 #: src/schema/NodeRenderer.tsx:1698
-#: src/schema/NodeRenderer.tsx:2674
+#: src/schema/NodeRenderer.tsx:2678
 #: src/settings/LocationField.tsx:179
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -2694,7 +2694,7 @@ msgid "ui.clip"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:339
+#: src/elements/clip-feed.tsx:347
 msgid "ui.Clip {n} of {total}"
 msgstr ""
 
@@ -2714,8 +2714,8 @@ msgid "ui.clips"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:318
 #: src/elements/clip-feed.tsx:326
+#: src/elements/clip-feed.tsx:334
 msgid "ui.Clips"
 msgstr ""
 
@@ -2725,7 +2725,7 @@ msgstr ""
 #: src/dashboard/components/ui/sheet.tsx:76
 #: src/elements/activity-popover.tsx:66
 #: src/elements/adult-lock.tsx:384
-#: src/elements/clip-feed.tsx:40
+#: src/elements/clip-feed.tsx:43
 #: src/elements/media-viewer.tsx:111
 #: src/elements/mermaid-diagram.tsx:236
 #: src/elements/right-pane.tsx:63
@@ -3198,7 +3198,7 @@ msgid "ui.Could not load these categories."
 msgstr "No se pudieron cargar estas categorías."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2840
+#: src/schema/NodeRenderer.tsx:2844
 #, needs-review
 msgid "ui.Could not load these devices."
 msgstr "No se pudieron cargar estos dispositivos."
@@ -3252,19 +3252,19 @@ msgid "ui.Could not load this. Try again."
 msgstr "No se pudo cargar esto. Inténtalo de nuevo."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2777
+#: src/schema/NodeRenderer.tsx:2781
 #, needs-review
 msgid "ui.Could not load today's cards."
 msgstr "No se pudieron cargar las tarjetas de hoy."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2801
+#: src/schema/NodeRenderer.tsx:2805
 #, needs-review
 msgid "ui.Could not load today's rows."
 msgstr "No se pudieron cargar las filas de hoy."
 
 #. js-lingui-explicit-id
-#: src/schema/ClipFeedNodeView.tsx:85
+#: src/schema/ClipFeedNodeView.tsx:86
 msgid "ui.Could not load your clips."
 msgstr ""
 
@@ -3338,8 +3338,8 @@ msgid "ui.Could not share this link. Copy the address from the browser bar inste
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2669
-#: src/schema/NodeRenderer.tsx:2669
+#: src/schema/NodeRenderer.tsx:2673
+#: src/schema/NodeRenderer.tsx:2673
 #, needs-review
 msgid "ui.Cover"
 msgstr "Portada"
@@ -5830,7 +5830,7 @@ msgid "ui.Lighter and quicker, for when the computer is busy."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:45
+#: src/elements/clip-feed.tsx:48
 #: src/primitives/Player.tsx:215
 msgid "ui.Like"
 msgstr ""
@@ -6184,7 +6184,7 @@ msgid "ui.make album"
 msgstr "hacer álbum"
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:46
+#: src/elements/clip-feed.tsx:49
 #: src/elements/music-track.tsx:36
 #: src/elements/video-player.tsx:118
 #, needs-review
@@ -6587,7 +6587,7 @@ msgstr "Fase lunar"
 #: src/PhoneNav.tsx:147
 #: src/primitives/ArticleView.tsx:480
 #: src/schema/NodeRenderer.tsx:2551
-#: src/schema/NodeRenderer.tsx:2895
+#: src/schema/NodeRenderer.tsx:2899
 #: src/stack/StackCategorySheet.tsx:165
 #: src/stack/StackModelsPage.tsx:233
 #: src/ui/breadcrumb.tsx:102
@@ -6813,7 +6813,7 @@ msgstr "Música"
 
 #. js-lingui-explicit-id
 #: src/elements/clip-compare.tsx:61
-#: src/elements/clip-feed.tsx:41
+#: src/elements/clip-feed.tsx:44
 #: src/primitives/Player.tsx:191
 #, needs-review
 msgid "ui.Mute"
@@ -7056,6 +7056,12 @@ msgstr "Siguiente"
 #, needs-review
 msgid "ui.Next 24 hours"
 msgstr "Próximas 24 horas"
+
+#. js-lingui-explicit-id
+#: src/elements/clip-feed.tsx:55
+#, needs-review
+msgid "ui.Next clip"
+msgstr "Clip siguiente"
 
 #. js-lingui-explicit-id
 #: src/elements/weather-forecast-page.tsx:59
@@ -7621,8 +7627,8 @@ msgstr ""
 #: src/schema/NodeRenderer.tsx:1535
 #: src/schema/NodeRenderer.tsx:1668
 #: src/schema/NodeRenderer.tsx:1945
-#: src/schema/NodeRenderer.tsx:2765
-#: src/schema/NodeRenderer.tsx:2843
+#: src/schema/NodeRenderer.tsx:2769
+#: src/schema/NodeRenderer.tsx:2847
 #: src/schema/ResultFeedNodeView.tsx:218
 #, needs-review
 msgid "ui.Nothing here yet."
@@ -7984,6 +7990,12 @@ msgid "ui.Open collection"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/clip-feed.tsx:53
+#, needs-review
+msgid "ui.Open full video"
+msgstr "Abrir el video completo"
+
+#. js-lingui-explicit-id
 #: src/stack/StackActivityPage.tsx:245
 msgid "ui.Open Health"
 msgstr ""
@@ -8313,7 +8325,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/audio-compare.tsx:144
 #: src/elements/clip-compare.tsx:60
-#: src/elements/clip-feed.tsx:44
+#: src/elements/clip-feed.tsx:47
 #: src/elements/job-progress.tsx:302
 #: src/elements/music-track.tsx:36
 #: src/elements/read-aloud.tsx:274
@@ -8614,7 +8626,7 @@ msgstr "Planeando"
 #. js-lingui-explicit-id
 #: src/elements/audio-compare.tsx:144
 #: src/elements/clip-compare.tsx:59
-#: src/elements/clip-feed.tsx:43
+#: src/elements/clip-feed.tsx:46
 #: src/elements/music-track.tsx:36
 #: src/elements/read-aloud.tsx:274
 #: src/elements/storyboard-player.tsx:68
@@ -8863,6 +8875,12 @@ msgstr "Vista previa: {label}"
 #, needs-review
 msgid "ui.Previous"
 msgstr "Anterior"
+
+#. js-lingui-explicit-id
+#: src/elements/clip-feed.tsx:54
+#, needs-review
+msgid "ui.Previous clip"
+msgstr "Clip anterior"
 
 #. js-lingui-explicit-id
 #: src/elements/image-gallery.tsx:315
@@ -9997,7 +10015,7 @@ msgstr "guardar"
 #: src/primitives/ArticleView.tsx:458
 #: src/primitives/ArticleView.tsx:474
 #: src/primitives/StoryFeed.tsx:90
-#: src/schema/NodeRenderer.tsx:2674
+#: src/schema/NodeRenderer.tsx:2678
 #: src/settings/LocationField.tsx:176
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -10052,7 +10070,7 @@ msgid "ui.Saved for {profile}."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2647
+#: src/schema/NodeRenderer.tsx:2651
 msgid "ui.Saved moments"
 msgstr ""
 
@@ -10339,7 +10357,7 @@ msgid "ui.See what stays if the external cards are unplugged"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:47
+#: src/elements/clip-feed.tsx:50
 #: src/elements/video-player.tsx:132
 msgid "ui.Seek"
 msgstr ""
@@ -10354,7 +10372,7 @@ msgstr "Buscar {title}"
 #: src/primitives/MediaShelf.tsx:557
 #: src/schema/NodeRenderer.tsx:1427
 #: src/schema/NodeRenderer.tsx:1687
-#: src/schema/types.ts:211
+#: src/schema/types.ts:212
 #, needs-review
 msgid "ui.Select"
 msgstr "Seleccionar"
@@ -11491,7 +11509,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/question-flow.tsx:61
-#: src/schema/NodeRenderer.tsx:2967
+#: src/schema/NodeRenderer.tsx:2971
 #, needs-review
 msgid "ui.Submit"
 msgstr "Enviar"
@@ -12888,7 +12906,7 @@ msgstr "Desbloqueado"
 
 #. js-lingui-explicit-id
 #: src/elements/clip-compare.tsx:62
-#: src/elements/clip-feed.tsx:42
+#: src/elements/clip-feed.tsx:45
 msgid "ui.Unmute"
 msgstr ""
 
@@ -13395,7 +13413,7 @@ msgid "ui.Warmth"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:48
+#: src/elements/clip-feed.tsx:51
 #, needs-review
 msgid "ui.Watch later"
 msgstr "Ver más tarde"
@@ -13710,7 +13728,7 @@ msgstr "Trabajando en ello"
 #. js-lingui-explicit-id
 #: src/primitives/Wizard.tsx:354
 #: src/schema/ConfirmDialog.tsx:86
-#: src/schema/NodeRenderer.tsx:2967
+#: src/schema/NodeRenderer.tsx:2971
 #, needs-review
 msgid "ui.Working…"
 msgstr "Trabajando…"

@@ -74,6 +74,7 @@ export function ClipFeedNodeView({ node, state }: { node: ClipFeedNode; state: R
   const remake = node.actions?.remake;
   const save = node.actions?.save;
   const auto = node.actions?.autoplay;
+  const open = node.actions?.open;
   const notice = remake ? host?.makingNotice?.(remake.starts ?? "video") ?? undefined : undefined;
 
   return (
@@ -93,6 +94,7 @@ export function ClipFeedNodeView({ node, state }: { node: ClipFeedNode; state: R
             autoplay={autoplay}
             preloadNext={node.preload_next}
             onClose={() => (node.on_close ? dispatch(node.on_close) : navigate(-1))}
+            onOpen={open ? (clip) => dispatch(handlerAction(open), [rowOf(clip)], undefined, { typedArgs: true }) : undefined}
             onLike={like ? (clip, liked) => dispatch(handlerAction(like), [{ ...rowOf(clip), liked }], undefined, { quiet: true, typedArgs: true }) : undefined}
             onSave={save ? (clip) => dispatch(handlerAction(save), [rowOf(clip)], undefined, { typedArgs: true }) : undefined}
             onAutoplayChange={auto ? (next) => dispatch(handlerAction(auto), [{ autoplay: next }], undefined, { quiet: true, typedArgs: true }) : undefined}

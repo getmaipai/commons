@@ -34,6 +34,14 @@ const draw = (props: Partial<React.ComponentProps<typeof ClipFeed>> = {}) =>
 const videos = (root: HTMLElement) => Array.from(root.querySelectorAll<HTMLVideoElement>("video"));
 
 describe("ClipFeed layout", () => {
+  test("offers previous, next and open full; open hands back the visible clip", () => {
+    const opened: string[] = [];
+    const view = draw({ onOpen: (clip) => opened.push(clip.id) });
+    expect(view.getByRole("button", { name: "Previous clip" }).hasAttribute("disabled")).toBe(true);
+    expect(view.getByRole("button", { name: "Next clip" }).hasAttribute("disabled")).toBe(false);
+    fireEvent.click(view.getByRole("button", { name: "Open full video" }));
+    expect(opened).toEqual(["c1"]);
+  });
   test("is one vertical carousel with one slide per clip and a labelled region", () => {
     const view = draw();
     expect(view.getByRole("region", { name: "Clips" })).toBeTruthy();

@@ -92,6 +92,7 @@ function walk(node: unknown, packageId: string, data: Map<string, AppDataEntry>,
   if (type === "channel_header") {
     checkBinding(node.bind, `${where} channel_header`, data, "list", out);
     if (isObject(node.action)) checkAction(node.action.action, packageId, `${where} channel_header.action`, out);
+    if (Array.isArray(node.buttons)) for (const button of node.buttons) if (isObject(button)) checkAction(button.action, packageId, `${where} channel_header.buttons`, out);
   }
   if (type === "player" && isObject(node.channel)) checkAction(node.channel.open, packageId, `${where} player.channel.open`, out, true);
   if (type === "creation_header") {
