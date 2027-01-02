@@ -2899,14 +2899,15 @@ function FormNodeView({ node }: { node: FormNode }) {
   const { dispatch } = useDispatchAction();
   const [values, setValues] = useState<Row>({});
   const [submitting, setSubmitting] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  return (
+  const form = (
     <form
       className="flex max-w-sm flex-col gap-3"
       onSubmit={(e) => {
         e.preventDefault();
         setSubmitting(true);
-        dispatch(node.on_submit, [values], () => setSubmitting(false));
+        dispatch(node.on_submit, [values], () => { setSubmitting(false); if (node.trigger_label) { setOpen(false); setValues({}); } });
       }}
     >
       {node.fields.map((field) => {
@@ -2934,9 +2935,22 @@ function FormNodeView({ node }: { node: FormNode }) {
         );
       })}
       <Button type="submit" disabled={submitting}>
-        {submitting ? i18n._({ id: "ui.Working…", message: "Working…" }) : i18n._({ id: "ui.Submit", message: "Submit" })}
+        {submitting ? i18n._({ id: "ui.Working…", message: "Working…" }) : node.submit_label ?? i18n._({ id: "ui.Submit", message: "Submit" })}
       </Button>
     </form>
+  );
+
+  if (!node.trigger_label) return form;
+  return (
+    <div data-slot="form-trigger">
+      <Button type="button" variant="secondary" className="rounded-full px-4" onClick={() => setOpen(true)}>{node.trigger_label}</Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>{node.trigger_label}</DialogTitle></DialogHeader>
+          {form}
+        </DialogContent>
+      </Dialog>
+    </div>
   );
 }
 

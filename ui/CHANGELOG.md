@@ -1,4 +1,8 @@
 
+## [ui-v0.5.1111] - 2027-01-02
+
+- A page form with `trigger_label` is a button that opens the fields in a dialog, closed on success.
+
 ## [ui-v0.5.1110] - 2027-01-02
 
 - Schema: `menu`/`menu_icon` are on player actions (they had landed on the billboard button), and a player takes 14 actions.

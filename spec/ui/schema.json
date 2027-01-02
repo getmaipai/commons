@@ -1057,6 +1057,8 @@
             }
           }
         },
+        "trigger_label": { "type": "string", "minLength": 1, "maxLength": 40, "description": "When set, the form is not drawn in the page: a button with this label opens it in a dialog, which closes once the submit succeeds." },
+        "submit_label": { "type": "string", "minLength": 1, "maxLength": 40 },
         "on_submit": {
           "$ref": "#/$defs/action"
         }
