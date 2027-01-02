@@ -2,6 +2,10 @@
 
 - `ApprovalCard`: a cut `detail` or a `change` keeps every allow (buttons and keys) off until it was opened and its end was on screen, and says why; Deny is never held. Change lines wrap. `ApprovalGroup`'s Allow all waits for the end of the list and leaves out what was not read.
 
+## [ui-v0.5.1105] - 2027-01-02
+
+- A channel page header has a large avatar and name, and no empty strip when the channel has no banner picture.
+
 ## [ui-v0.5.1104] - 2027-01-02
 
 - The commercial-break card's mute and Back buttons sit at the top so they never cover the title on a phone.
