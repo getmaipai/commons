@@ -3115,6 +3115,10 @@ html:has([data-slot="phone-nav"][data-floating]) [data-slot="track-studio-transp
 ::highlight(article-spoken) { color: color-mix(in oklab, var(--foreground) 55%, transparent); }
 ::highlight(article-speaking) { background-color: color-mix(in oklab, var(--primary) 30%, transparent); color: var(--foreground); }
 
+/* A chat reply read aloud (useReadAlong): the sentence is tinted and the word being said is lit over it. */
+::highlight(reply-sentence) { background-color: color-mix(in oklab, var(--primary) 12%, transparent); color: inherit; }
+::highlight(reply-word) { background-color: color-mix(in oklab, var(--primary) 30%, transparent); color: var(--foreground); }
+
 /* PRO-LOOK-STUDIOS-01: the studio is a mode of the selected Look. The
  * shell's body.style-* and html light/dark tokens flow into this scope;
  * only stage depth is derived locally. Creation accents remain app-owned

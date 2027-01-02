@@ -1249,7 +1249,7 @@ msgid "ui.Add an MCP server"
 msgstr "Add an MCP server"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:434
+#: src/elements/composer.tsx:443
 msgid "ui.Add attachment"
 msgstr "Add attachment"
 
@@ -1396,7 +1396,7 @@ msgid "ui.After"
 msgstr "After"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:246
+#: src/elements/composer.tsx:255
 msgid "ui.agent"
 msgstr "agent"
 
@@ -2752,7 +2752,7 @@ msgid "ui.Contents"
 msgstr "Contents"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:530
+#: src/elements/composer.tsx:539
 #: src/elements/data-table.tsx:66
 msgid "ui.Context"
 msgstr "Context"
@@ -2773,7 +2773,7 @@ msgid "ui.Context menu and shortcut keys"
 msgstr "Context menu and shortcut keys"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:580
+#: src/elements/composer.tsx:589
 #: src/elements/context-display.tsx:341
 #: src/elements/context-display.tsx:385
 #: src/elements/context-display.tsx:416
@@ -4715,7 +4715,7 @@ msgid "ui.huggingface.co/owner/name"
 msgstr "huggingface.co/owner/name"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:246
+#: src/elements/composer.tsx:255
 msgid "ui.human"
 msgstr "human"
 
@@ -5039,7 +5039,7 @@ msgid "ui.Keep proportions"
 msgstr "Keep proportions"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:345
+#: src/elements/read-aloud.tsx:348
 msgid "ui.Keep reading"
 msgstr "Keep reading"
 
@@ -5839,7 +5839,7 @@ msgid "ui.Message input"
 msgstr "Message input"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:510
+#: src/elements/composer.tsx:519
 msgid "ui.Messages"
 msgstr "Messages"
 
@@ -6413,12 +6413,12 @@ msgid "ui.Next page"
 msgstr "Next page"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:294
+#: src/elements/read-aloud.tsx:297
 msgid "ui.Next reply"
 msgstr "Next reply"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:284
+#: src/elements/read-aloud.tsx:287
 msgid "ui.Next sentence"
 msgstr "Next sentence"
 
@@ -7226,6 +7226,11 @@ msgid "ui.open app"
 msgstr "open app"
 
 #. js-lingui-explicit-id
+#: src/elements/read-aloud.tsx:354
+msgid "ui.Open chat"
+msgstr "Open chat"
+
+#. js-lingui-explicit-id
 #: src/elements/ContextMenuShowcase.tsx:9
 msgid "ui.Open collection"
 msgstr "Open collection"
@@ -7528,7 +7533,7 @@ msgstr "Paste the new value"
 #: src/elements/clip-feed.tsx:44
 #: src/elements/job-progress.tsx:302
 #: src/elements/music-track.tsx:36
-#: src/elements/read-aloud.tsx:271
+#: src/elements/read-aloud.tsx:274
 #: src/elements/storyboard-player.tsx:69
 #: src/elements/track-studio-compare-bar.tsx:29
 #: src/elements/track-studio-compare-bar.tsx:29
@@ -7793,7 +7798,7 @@ msgstr "Planning"
 #: src/elements/clip-compare.tsx:59
 #: src/elements/clip-feed.tsx:43
 #: src/elements/music-track.tsx:36
-#: src/elements/read-aloud.tsx:271
+#: src/elements/read-aloud.tsx:274
 #: src/elements/storyboard-player.tsx:68
 #: src/elements/track-studio-compare-bar.tsx:29
 #: src/elements/track-studio-compare-bar.tsx:29
@@ -7860,7 +7865,7 @@ msgid "ui.Playback speed"
 msgstr "Playback speed"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:330
+#: src/elements/read-aloud.tsx:333
 msgid "ui.Playback speed, currently {rate} times"
 msgstr "Playback speed, currently {rate} times"
 
@@ -8034,12 +8039,12 @@ msgid "ui.Previous page"
 msgstr "Previous page"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:251
+#: src/elements/read-aloud.tsx:254
 msgid "ui.Previous reply"
 msgstr "Previous reply"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:262
+#: src/elements/read-aloud.tsx:265
 msgid "ui.Previous sentence"
 msgstr "Previous sentence"
 
@@ -8235,7 +8240,7 @@ msgid "ui.Read aloud"
 msgstr "Read aloud"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:305
+#: src/elements/read-aloud.tsx:308
 msgid "ui.Read aloud progress"
 msgstr "Read aloud progress"
 
@@ -8509,7 +8514,7 @@ msgstr "Remove {model}?"
 
 #. js-lingui-explicit-id
 #: src/elements/attachment.aui.tsx:289
-#: src/elements/composer.tsx:309
+#: src/elements/composer.tsx:318
 msgid "ui.Remove {name}"
 msgstr "Remove {name}"
 
@@ -9444,7 +9449,7 @@ msgid "ui.Send feedback"
 msgstr "Send feedback"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:655
+#: src/elements/composer.tsx:664
 #: src/elements/thread.aui.tsx:1532
 #: src/elements/thread.aui.tsx:1532
 #: src/elements/thread.aui.tsx:1532
@@ -9503,7 +9508,7 @@ msgid "ui.Sent to {server}"
 msgstr "Sent to {server}"
 
 #. js-lingui-explicit-id
-#: src/elements/read-aloud.tsx:309
+#: src/elements/read-aloud.tsx:312
 msgid "ui.Sentence {current} of {total}"
 msgstr "Sentence {current} of {total}"
 
@@ -10121,7 +10126,7 @@ msgstr "Start using it as soon as it is ready"
 
 #. js-lingui-explicit-id
 #: src/elements/composer-voice.aui.tsx:18
-#: src/elements/composer.tsx:621
+#: src/elements/composer.tsx:630
 #: src/elements/thread.aui.tsx:1372
 #: src/elements/thread.aui.tsx:1557
 msgid "ui.Start voice input"
@@ -10203,8 +10208,8 @@ msgstr "Step {step} of {total} · {label}"
 #: src/elements/activity-popover.tsx:63
 #: src/elements/image-generation.tsx:21
 #: src/elements/music-track.tsx:36
-#: src/elements/read-aloud.tsx:238
-#: src/elements/read-aloud.tsx:351
+#: src/elements/read-aloud.tsx:241
+#: src/elements/read-aloud.tsx:360
 #: src/elements/video-player.tsx:115
 #: src/stack/StackActivityPage.tsx:36
 #: src/stack/StackDownloads.tsx:34
@@ -10231,7 +10236,7 @@ msgid "ui.Stop dictation"
 msgstr "Stop dictation"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:655
+#: src/elements/composer.tsx:664
 #: src/elements/thread.aui.tsx:1535
 #: src/elements/thread.aui.tsx:1632
 msgid "ui.Stop generating"
@@ -10254,7 +10259,7 @@ msgid "ui.Stop reading"
 msgstr "Stop reading"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:621
+#: src/elements/composer.tsx:630
 msgid "ui.Stop recording"
 msgstr "Stop recording"
 
@@ -10440,7 +10445,7 @@ msgid "ui.Switching to {name} restarts the browser and closes this page."
 msgstr "Switching to {name} restarts the browser and closes this page."
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:508
+#: src/elements/composer.tsx:517
 #: src/settings/groupSettings.ts:21
 msgid "ui.System"
 msgstr "System"
@@ -11355,7 +11360,7 @@ msgid "ui.Too many wrong tries. Unlocking is paused: wait for the timer, then tr
 msgstr "Too many wrong tries. Unlocking is paused: wait for the timer, then try again."
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:509
+#: src/elements/composer.tsx:518
 #: src/stack/StackCategorySheet.tsx:140
 msgid "ui.Tools"
 msgstr "Tools"
@@ -11387,7 +11392,7 @@ msgid "ui.Topic"
 msgstr "Topic"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:572
+#: src/elements/composer.tsx:581
 msgid "ui.Total"
 msgstr "Total"
 
@@ -11427,7 +11432,7 @@ msgstr "TrackStudio timeline geometry"
 
 #. js-lingui-explicit-id
 #: src/elements/composer-voice.aui.tsx:81
-#: src/elements/composer.tsx:394
+#: src/elements/composer.tsx:403
 msgid "ui.Transcribing"
 msgstr "Transcribing"
 

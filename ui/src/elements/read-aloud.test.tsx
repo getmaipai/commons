@@ -126,3 +126,14 @@ describe("ReadAloud sentences variant: player controls", () => {
     expect((getByRole("button", { name: /next reply/i }) as HTMLButtonElement).disabled).toBe(false);
   });
 });
+
+describe("ReadAloud source button", () => {
+  test("offers the chat the reading belongs to, only when the caller gives one", () => {
+    let opened = 0;
+    const view = render(<ReadAloud variant="sentences" sentences={SENTENCES} index={0} phase="playing" onOpenSource={() => { opened += 1; }} />);
+    fireEvent.click(view.getByRole("button", { name: "Open chat" }));
+    expect(opened).toBe(1);
+    view.rerender(<ReadAloud variant="sentences" sentences={SENTENCES} index={0} phase="playing" />);
+    expect(view.queryByRole("button", { name: "Open chat" })).toBeNull();
+  });
+});

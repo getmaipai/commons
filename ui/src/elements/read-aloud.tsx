@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ComponentProps, type FC } from "react";
-import { ChevronLeftIcon, ChevronRightIcon, ListEndIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, SquareIcon, Volume2Icon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon, ListEndIcon, MessageSquareIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, SquareIcon, Volume2Icon } from "lucide-react";
 import { cn } from "cn";
 import { field, ghostButton, mono, paper } from "./surfaces";
 import { announced, pct } from "./range";
@@ -37,6 +37,7 @@ type ReadAloudBase = Omit<
   | "onNextReply"
   | "keepReading"
   | "onKeepReadingChange"
+  | "onOpenSource"
 >;
 
 type ReadAloudWords = ReadAloudBase & {
@@ -74,6 +75,8 @@ type ReadAloudSentences = ReadAloudBase & {
   /** Whether replies that arrive later are read too. Giving `onKeepReadingChange` shows the toggle. */
   keepReading?: boolean;
   onKeepReadingChange?: (keepReading: boolean) => void;
+  /** Giving it shows "Open chat", for a player drawn away from the chat the reading belongs to. */
+  onOpenSource?: () => void;
 };
 
 export function ReadAloud(props: ReadAloudWords | ReadAloudSentences) {
@@ -179,7 +182,7 @@ const SpokenWords: FC<{ sentence: string; progress: number }> = ({ sentence, pro
   return <>{words.map((word, i) => <span key={`${i}-${word}`} data-spoken={i === at ? "true" : undefined} className={cn(i === at && "rounded bg-primary/30")}>{word}{" "}</span>)}</>;
 };
 
-const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wordProgress, phase, placement = "inline", onPrevious, onNext, onToggle, onStop, onPreviousReply, onNextReply, rate, onRateChange, keepReading = false, onKeepReadingChange, className, ...props }) => {
+const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wordProgress, phase, placement = "inline", onPrevious, onNext, onToggle, onStop, onPreviousReply, onNextReply, rate, onRateChange, keepReading = false, onKeepReadingChange, onOpenSource, className, ...props }) => {
   const progress = pct(index, sentences.length);
   const replies = Boolean(onPreviousReply || onNextReply);
   const showRate = rate !== undefined && onRateChange !== undefined;
@@ -322,7 +325,7 @@ const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wor
         <Volume2Icon className="text-foreground/25 size-3.5 shrink-0" />
       </div>
 
-      {(showRate || onKeepReadingChange) && (
+      {(showRate || onKeepReadingChange || onOpenSource) && (
         <div data-slot="read-aloud-options" className="flex items-center gap-2.5">
           {showRate && (
             <button
@@ -343,6 +346,12 @@ const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wor
             >
               <ListEndIcon className="size-3.5" />
               {i18n._({ id: "ui.Keep reading", message: "Keep reading" })}
+            </button>
+          )}
+          {onOpenSource && (
+            <button type="button" onClick={onOpenSource} className={cn(ghostButton, "h-8 w-auto gap-1.5 px-2 text-xs")}>
+              <MessageSquareIcon className="size-3.5" />
+              {i18n._({ id: "ui.Open chat", message: "Open chat" })}
             </button>
           )}
           {phase !== "loading" && (
