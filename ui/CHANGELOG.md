@@ -1,7 +1,10 @@
+## [ui-v0.5.1090] - 2027-01-02
+
+- A floating video mini player (drag, resize, previous, next, full screen, close), `auto_pip` on the player, an `open_url` action, downloads from a row's own address, and `when_field` on player buttons.
+
 ## [ui-v0.5.1089] - 2027-01-02
 
 - Settings cards load as rows of their real height (`AsyncState` takes `loadingShape="rows"`), and the settings content column keeps its scrollbar gutter.
-- A floating video mini player (drag, resize, previous, next, full screen, close), `auto_pip` on the player, an `open_url` action, downloads from a row's own address, and `when_field` on player buttons.
 
 ## [ui-v0.5.1088] - 2027-01-02
 
@@ -2853,7 +2856,6 @@ Carousel adds `autoplayDelay` (default 8000 ms), controlled `paused` and `onPaus
 | `Carousel.paused` / `onPausedChange` | controlled pause state | uncontrolled; internally resumes |
 | `Carousel.pauseOnHover` / `pauseOnFocus` | boolean | follows `autoplay` |
 
-
 ## [0.5.204] - ui-v0.5.204
 
 Adds optional `tourId` targets to the shell rail, profile menu trigger and chat thread root. Existing chat composer and thread list roots already forward `data-*` props.
@@ -3995,7 +3997,6 @@ least one pinned row exists; pinned rows leave their day group. The
 indicator is a muted pin icon in the row title line (`data-slot`
 `aui_thread-list-item-pinned`), shown only for pinned rows.
 
-
 ## [0.5.95] - ui-v0.5.95
 
 PROPOSAL (additive; every default unchanged):
@@ -4074,7 +4075,6 @@ and Enter work off the same matches.
 
 - Add optional MarkdownText preprocessing and a Thread markdown components/preprocess slot.
 - Export Citation with optional outbound href and optional snippet.
-
 
 ## [0.5.92] - ui-v0.5.92
 
@@ -4551,7 +4551,6 @@ install: `ui/src/elements/*` uses `@/elements/...` self-imports, which
 Home's `vite.config.ts` doesn't special-case the way it does `@/kit/*`
 - recorded as a named gap in dashboard-upstream.md for CHAT-SDK-01,
 not fixed here (nothing outside `ui/src/elements` imports it yet).
-
 
 ## [0.5.9] - ui-v0.5.9
 
@@ -5522,7 +5521,6 @@ the kit" (home/docs/design/home-pages-2026-09-20.md, HOME-UI-01).
 ## [ui-v0.5.364] - 2026-10-26
 
 - MEDIA-APPLE-PASS-01: add selectable player detail parts and the collection variant of `CreationHeader` with artwork, metadata, actions, and footer lines.
-
 
 ## [ui-v0.5.420] - 2026-10-30
 
