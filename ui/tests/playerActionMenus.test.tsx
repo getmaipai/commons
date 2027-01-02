@@ -17,7 +17,7 @@ const quality = { options_field: "options", value_field: "height", action: call(
 describe("player action menus", () => {
   test("actions that name a menu share one button, and quality moves into the last menu", () => {
     const view = render(<PlayerActions actions={actions as never} quality={quality as never} item={{ options: [{ label: "1080p", value: 1080 }], height: 1080 }} dispatch={() => {}} />);
-    const names = [...view.container.querySelectorAll("[data-slot=player-actions] button")].map((button) => button.textContent);
+    const names = [...view.container.querySelectorAll("[data-slot=player-actions] button")].map((button) => button.getAttribute("aria-label") ?? button.textContent);
     expect(names).toEqual(["Like", "Save", "Share", "More"]);
     fireEvent.keyDown(view.getByRole("button", { name: "More" }), { key: "Enter" });
     expect(view.getByText("Open original")).toBeTruthy();
