@@ -32,6 +32,7 @@ import { AmbientGlow, loadArtColors, meanColor } from "@/kit/primitives/AmbientG
 import { LyricsList, type TimedLyricLine } from "@/kit/elements/lyrics-list";
 import { EpisodeMarks, type EpisodeMark } from "@/kit/primitives/EpisodeRow";
 import { SafeImage } from "@/kit/primitives/SafeImage";
+import { WaitingCard, type WaitingState } from "@/kit/elements/waiting-card";
 import { Badge } from "@/kit/ui/badge";
 import { Button } from "@/kit/ui/button";
 import {
@@ -343,6 +344,8 @@ export interface PlayerProps {
   placement?: "inline" | "dock" | "float";
   /** `video` layout: the picture moves to picture in picture by itself when the person leaves the app, where the browser allows. */
   autoPip?: boolean;
+  /** `video` layout: the commercial-break card over the picture until the video plays. */
+  waiting?: WaitingState;
   /** The `mini` layout while the song or episode is still on its way: the same bar with its art, title and subtitle, but the
    * play, previous, next, close and expand controls are disabled (the title block keeps the bar's height and full strength; a swipe
    * does nothing; the host's `actionsSlot` controls are the host's to disable) and the
@@ -558,6 +561,7 @@ export function Player(props: PlayerProps) {
     media: external = null,
     placement = "inline",
     autoPip = false,
+    waiting,
     loading: loadingProp = false,
     swipeUpToExpand = false,
     spectrum,
@@ -1296,6 +1300,18 @@ export function Player(props: PlayerProps) {
     return () => { el.removeAttribute("autopictureinpicture"); set(null); };
   }, [autoPip, layout, src, external]);
 
+  // The break card stays until the picture actually moves, even when the countdown has run out.
+  const [waitedOut, setWaitedOut] = useState<number | null>(null);
+  const breakUntil = waiting?.until;
+  useEffect(() => {
+    const el = media.current;
+    if (!el || breakUntil === undefined) return;
+    const over = () => setWaitedOut(breakUntil);
+    el.addEventListener("playing", over);
+    return () => el.removeEventListener("playing", over);
+  }, [breakUntil, src, external]);
+  const inBreak = waiting && waitedOut !== waiting.until ? waiting : null;
+
   const liveBadge = (
     <Badge variant="secondary" data-slot="player-live">
       {copy.live}
@@ -1628,6 +1644,7 @@ export function Player(props: PlayerProps) {
             </Button>
           </div>
         ) : null}
+        {inBreak ? <WaitingCard key={inBreak.until} waiting={inBreak} title={title} /> : null}
         {/* Locked: the resume line, skip button and Up next card stay visible and cannot be reached. */}
         {screenLock ? <div className="contents" data-slot="player-overlays" inert={locked ? true : undefined}>{overlays}</div> : overlays}
       </div>

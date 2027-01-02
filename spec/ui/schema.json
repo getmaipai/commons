@@ -4045,6 +4045,17 @@
           }
         },
         "auto_pip": { "type": "boolean", "description": "A playing video moves to picture in picture by itself when the person leaves the app, where the browser allows it." },
+        "waiting": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["until_field"],
+          "description": "The commercial-break card drawn over the player until the video plays.",
+          "properties": {
+            "until_field": { "type": "string", "minLength": 1, "description": "Row field with the epoch milliseconds the video may start." },
+            "music_field": { "type": "string", "minLength": 1, "description": "Row field: play the soft waiting pad." },
+            "on_music": { "$ref": "#/$defs/action", "description": "Run with {on} when the person mutes or unmutes it." }
+          }
+        },
         "actions_wrap": {
           "type": "boolean",
           "default": false,
