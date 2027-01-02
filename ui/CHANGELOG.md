@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1121] - 2027-01-02
+
+- A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
+
 ## [ui-v0.5.1120] - 2027-01-02
 
 - A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
