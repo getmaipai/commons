@@ -104,7 +104,7 @@ export function QuestionFlow({
 
   const root = cn(
     tone === "attention" ? attentionPaper : paper,
-    "flex w-full flex-col rounded-2xl p-2",
+    "flex w-full flex-col rounded-[var(--radius-card)] p-2",
     width === "fill" ? "max-w-none" : "max-w-sm",
     className,
   );

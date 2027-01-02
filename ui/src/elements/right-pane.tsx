@@ -53,7 +53,7 @@ export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companio
     <header className={full ? "flex min-h-14 shrink-0 items-center gap-2 border-b border-sidebar-border ps-4 pe-3 pt-[env(safe-area-inset-top)]" : "flex h-14 shrink-0 items-center gap-2 border-b border-sidebar-border ps-4 pe-3"}>
       <div className="min-w-0 flex-1 truncate font-medium">{title ?? allTabs.find((tab) => tab.id === selected)?.label}</div>
       {headerActions ? <div className="flex shrink-0 items-center gap-1">{headerActions}</div> : null}
-      {full ? <Button type="button" variant="outline" className="min-h-11 px-4" aria-label={closeLabel} onClick={() => onOpenChange(false)}>{i18n._({ id: "ui.Close", message: "Close" })}</Button> : <>
+      {full ? <Button type="button" variant="ghost" className="min-h-11 px-4" aria-label={closeLabel} onClick={() => onOpenChange(false)}>{i18n._({ id: "ui.Close", message: "Close" })}</Button> : <>
         <Button type="button" variant="ghost" size="icon-sm" aria-label={pinLabel} aria-pressed={pinned} onClick={() => onPinnedChange(!pinned)}><Pin aria-hidden="true" /></Button>
         <Button type="button" variant="ghost" size="icon-sm" aria-label={closeLabel} onClick={() => onOpenChange(false)}><X aria-hidden="true" /></Button>
         <div className="shrink-0">{avatar}</div>

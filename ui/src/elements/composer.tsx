@@ -148,12 +148,21 @@ export function ComposerMenu({
   ...props
 }: Omit<ComponentProps<"div">, "ref"> & { open: boolean; align?: "start" | "end" }) {
   const ref = useRef<HTMLDivElement>(null);
-  // The menu opens upward from its anchor. On a new chat the composer sits mid-screen, so a tall menu ran under the page header: cap it to the room above (a 64px header stays clear).
+  // The menu opens upward from its anchor, capped to the room above (a 64px header stays clear). On a new chat the composer sits mid-screen: when that
+  // room is short and there is more below, it opens downward instead.
   useLayoutEffect(() => {
     const menu = ref.current;
-    const top = menu?.offsetParent?.getBoundingClientRect().top ?? 0;
-    if (!open || !menu || top <= 0) return;
-    menu.style.setProperty("--composer-menu-room", `${Math.round(Math.max(160, Math.min(512, top - 72)))}px`);
+    const anchor = menu?.offsetParent?.getBoundingClientRect();
+    const top = anchor?.top ?? 0;
+    if (!open || !menu || !anchor || top <= 0) return;
+    const above = top - 72;
+    const below = window.innerHeight - anchor.bottom - 16;
+    const down = above < 320 && below > above;
+    menu.dataset.side = down ? "down" : "up";
+    menu.style.top = down ? "100%" : "";
+    menu.style.bottom = down ? "auto" : "";
+    menu.style.marginTop = down ? "0.5rem" : "";
+    menu.style.setProperty("--composer-menu-room", `${Math.round(Math.max(160, Math.min(512, down ? below : above)))}px`);
   }, [open]);
   return (
     <div

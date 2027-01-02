@@ -228,3 +228,10 @@ test("draws no picture box when there is no picture", () => {
   const view = render(<ChatHeader name="Marlow" media={null} />);
   expect(view.container.querySelector(".size-9")).toBeNull();
 });
+
+test("the stacked header keeps its two sides on the top line, level with the shell's bell, while the face hangs in the middle", () => {
+  const { container } = render(<ChatHeader identityLayout="stacked" name="Sage" media={null} />);
+  const sides = container.querySelectorAll("header > div");
+  expect(sides[0]!.className).toContain("self-start");
+  expect(sides[sides.length - 1]!.className).toContain("self-start");
+});

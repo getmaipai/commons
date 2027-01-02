@@ -287,7 +287,7 @@ export function ApprovalCard({
       data-slot="approval-card"
       className={cn(
         tone === "attention" ? attentionPaper : paper,
-        "flex w-full flex-col gap-3.5 rounded-[20px] p-4",
+        "flex w-full flex-col gap-3.5 rounded-[var(--radius-card)] p-4",
         width === "fill" ? "max-w-none" : "max-w-sm",
         className,
       )}
@@ -312,7 +312,7 @@ export function ApprovalCard({
         <div
           className={cn(
             field,
-            "text-foreground/70 rounded-xl px-3.5 py-2.5 font-mono text-xs break-words",
+            "text-foreground/70 rounded-[var(--radius-sm)] px-3.5 py-2.5 font-mono text-xs break-words",
           )}
         >
           {marked(command)}
@@ -324,7 +324,7 @@ export function ApprovalCard({
           data-slot="approval-detail"
           className={cn(
             field,
-            "text-foreground/70 rounded-xl px-3.5 py-2.5 font-mono text-xs whitespace-pre-wrap break-words",
+            "text-foreground/70 rounded-[var(--radius-sm)] px-3.5 py-2.5 font-mono text-xs whitespace-pre-wrap break-words",
           )}
         >
           {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling box must take the keyboard, or its end can never be read */}
@@ -363,7 +363,7 @@ export function ApprovalCard({
             <>
               <p className="text-muted-foreground">{i18n._({ id: "ui.Not saved in git, so they cannot be brought back:", message: "Not saved in git, so they cannot be brought back:" })}</p>
               {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling box must take the keyboard, or its end can never be read */}
-              <ul tabIndex={0} className={cn(field, "max-h-40 overflow-y-auto rounded-xl px-3.5 py-2.5 font-mono break-all")}>
+              <ul tabIndex={0} className={cn(field, "max-h-40 overflow-y-auto rounded-[var(--radius-sm)] px-3.5 py-2.5 font-mono break-all")}>
                 {change.unsaved.map((file) => <li key={file}>{file}</li>)}
                 {state === "request" ? <ReadEnd key={contentKey} as="li" onSeen={markRead("change")} /> : null}
               </ul>
@@ -410,7 +410,7 @@ export function ApprovalCard({
               maxLength={2000}
               value={instead}
               onChange={(event) => setInstead(event.currentTarget.value)}
-              className={cn(field, "text-foreground rounded-xl px-3.5 py-2 text-sm")}
+              className={cn(field, "text-foreground rounded-[var(--radius-sm)] px-3.5 py-2 text-sm")}
             />
           </label>
           <div className="flex justify-end gap-2">
@@ -441,7 +441,7 @@ export function ApprovalCard({
                     onFieldChange?.(item.key, event.currentTarget.value);
                   }
                 }}
-                className={cn(field, "text-foreground rounded-xl px-3.5 py-2 text-sm disabled:opacity-60")}
+                className={cn(field, "text-foreground rounded-[var(--radius-sm)] px-3.5 py-2 text-sm disabled:opacity-60")}
               />
             </label>
           ))}

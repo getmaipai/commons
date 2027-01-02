@@ -101,12 +101,12 @@ export function ChatHeader({ reserveEnd, name, media, mediaSize = "sm", activity
   </> : identityMenu;
   // Stacked keeps the picture in the true middle: the two sides are equal, so the room the shell takes is left inside the end side only.
   return <header className={cn("grid min-h-14 w-full min-w-0 items-center gap-2 px-4", stacked ? "grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] py-1" : "grid-cols-[1fr_auto_1fr]", !stacked && (reserveEnd === "compact" ? "pe-20" : reserveEnd && "pe-28"))}>
-    <div className={cn("flex items-center justify-self-start", (stacked || start) && "w-full min-w-0 gap-1")}>{onMenu ? <Button variant="ghost" size="icon" aria-label={i18n._({ id: "ui.Open menu", message: "Open menu" })} aria-expanded={menuExpanded} aria-controls={menuControls} onClick={onMenu}><MenuIcon aria-hidden="true" /></Button> : null}{start}</div>
+    <div className={cn("flex items-center justify-self-start", (stacked || start) && "w-full min-w-0 gap-1", stacked && "min-h-10 self-start")}>{onMenu ? <Button variant="ghost" size="icon" aria-label={i18n._({ id: "ui.Open menu", message: "Open menu" })} aria-expanded={menuExpanded} aria-controls={menuControls} onClick={onMenu}><MenuIcon aria-hidden="true" /></Button> : null}{start}</div>
     {onOpenCompanionPane ? <div className="flex min-w-0 flex-1 items-center justify-center">{companionPanePill}</div> : picker ? <DropdownMenu onOpenChange={(open) => { if (open) setSearch(""); }}>
       {onOpenIdentity && !identityOpensPicker ? <div className="flex min-w-0 items-center justify-center gap-1">{identityControl}<DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={identityLabel}><ChevronDownIcon aria-hidden="true" /></Button></DropdownMenuTrigger></div> : <DropdownMenuTrigger asChild><Button variant="ghost" size="sm" aria-label={identityLabel} className="min-w-0 justify-center gap-2 px-2">{identity}<ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" /></Button></DropdownMenuTrigger>}
       <DropdownMenuContent align="center" className="max-h-[min(80vh,36rem)] w-[min(22rem,calc(100vw-2rem))]">{picker}</DropdownMenuContent>
     </DropdownMenu> : <div className="flex min-w-0 items-center justify-center gap-2">{onOpenIdentity ? identityControl : identity}</div>}
-    <div className={cn("ms-2 flex shrink-0 items-center justify-self-end gap-2", stacked && (reserveEnd === "compact" ? "pe-16" : reserveEnd && "pe-24"))}>
+    <div className={cn("ms-2 flex shrink-0 items-center justify-self-end gap-2", stacked && "min-h-10 self-start", stacked && (reserveEnd === "compact" ? "pe-16" : reserveEnd && "pe-24"))}>
       {actions}
       {onCall ? <Button variant="ghost" size="icon" aria-label={i18n._({ id: "ui.Call {name}", message: "Call {name}", values: { name } })} onClick={onCall}><CallIcon aria-hidden="true" /></Button> : null}
       {end}

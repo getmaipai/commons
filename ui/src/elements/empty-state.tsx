@@ -11,7 +11,8 @@ export function EmptyState({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="empty-state"
       className={cn(
-        "mx-auto flex w-full max-w-md flex-col items-center gap-7",
+        // A page-sized greeting takes the composer's width, so it does not wrap one word onto a second line above a wider box.
+        "mx-auto flex w-full max-w-md flex-col items-center gap-7 has-[[data-size=lg]]:max-w-[40rem]",
         className,
       )}
       {...props}
@@ -30,7 +31,7 @@ export function EmptyStateGreeting({
       data-size={size}
       className={cn(
         "fade-in-60 slide-in-from-bottom-1 animate-in text-center font-medium tracking-tight duration-500 motion-reduce:animate-none",
-        size === "lg" ? "text-3xl" : "text-2xl",
+        size === "lg" ? "text-3xl text-balance" : "text-2xl",
         className,
       )}
       {...props}
