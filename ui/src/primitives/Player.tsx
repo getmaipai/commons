@@ -1566,7 +1566,7 @@ export function Player(props: PlayerProps) {
         // block (never under 22rem), so the title shows under the picture the way it does on a video site.
         style={{ maxWidth: "max(22rem, calc((100dvh - 14rem) * 16 / 9))" }}
         // shrink-0: overflow-hidden lets a flex or grid parent squeeze the box below its 16:9 height, which clipped the control bar on a phone.
-        className="relative h-auto w-full shrink-0 overflow-hidden rounded-[var(--player-radius)] bg-[var(--art-surface)]"
+        className="dark relative h-auto w-full shrink-0 overflow-hidden rounded-[var(--player-radius)] bg-background text-foreground"
       >
         <MediaController
           key="controller"
