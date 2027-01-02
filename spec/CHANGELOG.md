@@ -1,5 +1,9 @@
 
 
+## [spec-v0.1.672] - 2027-01-02
+
+- The commercial-break card's mute and Back buttons sit at the top so they never cover the title on a phone.
+
 ## [spec-v0.1.671] - 2027-01-02
 
 - The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.

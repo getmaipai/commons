@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1104] - 2027-01-02
+
+- The commercial-break card's mute and Back buttons sit at the top so they never cover the title on a phone.
+
 ## [ui-v0.5.1103] - 2027-01-02
 
 - The cards of a run (output, changed files, approval, question, diff, task) share the card radius token; output and changed files take `width="fill"`, and a finished run holds no empty room.
