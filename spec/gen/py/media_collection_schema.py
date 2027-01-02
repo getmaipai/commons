@@ -160,6 +160,10 @@ class MediaCollection(BaseModel):
         'family_picks',
     ]
     title: constr(min_length=1)
+    description: constr(max_length=500) | None = Field(
+        None,
+        description="The owner's own words about the list, mostly a playlist. Absent: none.",
+    )
     items: list[Items | Items1 | Items2]
     media_kind: Literal['music', 'video', 'image'] = Field(
         'music',

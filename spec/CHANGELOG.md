@@ -1,3 +1,7 @@
+## [spec-v0.1.665] - 2027-01-02
+
+- `media-collection` takes an optional `description` (up to 500 characters); a `clip_feed` node takes `save` and `autoplay` actions. Additive.
+
 ## [spec-v0.1.664] - 2027-01-01
 
 - UI schema: a page accepts the `channel_header` node (its definition was missing from the node list).

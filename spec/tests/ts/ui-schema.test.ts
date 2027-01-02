@@ -196,13 +196,12 @@ describe("UI schema", () => {
     expect(validate({ ...feed, preload_next: false })).toBe(true);
     expect(validate({ ...feed, preload_next: "false" })).toBe(false);
     const good = { ...feed, item_fields: { ...fields, subtitle: "u", liked: "l" }, start_id: "c1", on_close: { navigate: { to: "/x" } }, autoplay: false, autoplay_field: "autoplay",
-      actions: { like: { call: { target: "/api/x/{id}", args: { liked: "{liked}" } } }, remake: { starts: "video", navigate: { to: "/y" } } } };
+      actions: { like: { call: { target: "/api/x/{id}", args: { liked: "{liked}" } } }, remake: { starts: "video", navigate: { to: "/y" } } , save: { call: { target: "/x" } }, autoplay: { call: { target: "/x" } } } };
     expect(validate(good)).toBe(true);
     const bad: unknown[] = [
       { ...feed, bind: { source: "route", path: "/api/clips" } },
       { ...feed, item_fields: { src: "s", poster: "p", title: "t", id: "id" } },
       { ...feed, item_fields: { ...fields, extra: "x" } },
-      { ...feed, actions: { save: { call: { target: "/x" } } } },
       { ...feed, actions: { share: { call: { target: "/x" } } } },
       { ...feed, actions: { like: {} } },
       { ...feed, actions: { remake: { starts: "audio", navigate: { to: "/y" } } } },

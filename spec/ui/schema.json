@@ -4298,6 +4298,12 @@
           "additionalProperties": false,
           "description": "The rail. Each is one action (navigate, call or confirm) run with the row; an undeclared one draws no button. `like` also gets `{liked}` (the new boolean, typed) beside the row's own fields. `remake` (Make another) may carry the K8 `starts` marker; it defaults to `video`, so the host's `makingNotice` disables the button, with that notice beside it, while making is unavailable.",
           "properties": {
+            "save": {
+              "$ref": "#/$defs/feed_handler"
+            },
+            "autoplay": {
+              "$ref": "#/$defs/feed_handler"
+            },
             "like": {
               "$ref": "#/$defs/feed_handler"
             },

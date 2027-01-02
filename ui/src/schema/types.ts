@@ -990,7 +990,7 @@ export const ClipFeedNodeSchema = z.object({
     id: z.string().min(1),
     liked: z.string().min(1).optional(),
   }).strict(),
-  actions: z.object({ like: FeedHandlerSchema.optional(), remake: FeedHandlerSchema.optional() }).strict().optional(),
+  actions: z.object({ like: FeedHandlerSchema.optional(), remake: FeedHandlerSchema.optional(), save: FeedHandlerSchema.optional(), autoplay: FeedHandlerSchema.optional() }).strict().optional(),
   empty_state: EmptyStateNodeSchema,
   start_id: z.string().min(1).optional(),
   on_close: ActionSchema.optional(),

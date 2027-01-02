@@ -1,3 +1,7 @@
+## [ui-v0.5.1087] - 2027-01-02
+
+- The clip feed draws a Watch later button and an Autoplay switch when the page gives the actions.
+
 ## [ui-v0.5.1086] - 2027-01-01
 
 - `media_shelf` takes up to six `row_actions`.

@@ -20,6 +20,14 @@ export const MediaCollection = z
       "family_picks",
     ]),
     title: z.string().min(1),
+    /**The owner's own words about the list, mostly a playlist. Absent: none.*/
+    description: z
+      .string()
+      .max(500)
+      .describe(
+        "The owner's own words about the list, mostly a playlist. Absent: none.",
+      )
+      .optional(),
     items: z.array(
       z
         .object({

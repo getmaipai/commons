@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { HeartIcon, PlayIcon, Volume2Icon, VolumeXIcon, WandSparklesIcon, XIcon } from "lucide-react";
+import { ClockIcon, HeartIcon, PlayIcon, RepeatIcon, Volume2Icon, VolumeXIcon, WandSparklesIcon, XIcon } from "lucide-react";
 import { cn } from "cn";
 import { i18n } from "@/kit/i18n";
 import { Button } from "@/kit/ui/button";
@@ -32,6 +32,8 @@ export interface ClipFeedCopy {
   like?: string;
   remake?: string;
   seek?: string;
+  save?: string;
+  autoplay?: string;
 }
 
 const defaultCopy = (): Required<ClipFeedCopy> => ({
@@ -43,6 +45,8 @@ const defaultCopy = (): Required<ClipFeedCopy> => ({
   like: i18n._({ id: "ui.Like", message: "Like" }),
   remake: i18n._({ id: "ui.Make another", message: "Make another" }),
   seek: i18n._({ id: "ui.Seek", message: "Seek" }),
+  save: i18n._({ id: "ui.Watch later", message: "Watch later" }),
+  autoplay: i18n._({ id: "ui.Autoplay", message: "Autoplay" }),
 });
 
 export interface ClipFeedProps {
@@ -57,6 +61,10 @@ export interface ClipFeedProps {
   onClose: () => void;
   /** Absent: no Like button. Receives the new liked value. */
   onLike?: (clip: ClipFeedClip, liked: boolean) => void;
+  /** Absent: no Watch later button. */
+  onSave?: (clip: ClipFeedClip) => void;
+  /** Absent: no Autoplay switch. Receives the new value; the switch starts at `autoplay`. */
+  onAutoplayChange?: (on: boolean) => void;
   /** Absent: no Make another button. */
   onRemake?: (clip: ClipFeedClip) => void;
   /** While set, Make another is disabled and this line shows (the host's making notice). */
@@ -164,11 +172,14 @@ const WHEEL_LOCK_MS = 500;
  * carousel in its vertical orientation snaps the column and the `VideoPlayer` Element draws each loaded clip (`bare`).
  * The visible clip is loaded, plus the next when `preloadNext` is on; all other clips are their poster only.
  */
-export function ClipFeed({ clips, startId, autoplay = true, preloadNext = true, onClose, onLike, onRemake, remakeNotice, empty, copy, className }: ClipFeedProps) {
+export function ClipFeed({ clips, startId, autoplay = true, preloadNext = true, onClose, onLike, onSave, onAutoplayChange, onRemake, remakeNotice, empty, copy, className }: ClipFeedProps) {
   const text = { ...defaultCopy(), ...copy };
   const reducedMotion = useReducedMotion();
   const tabVisible = useTabVisible();
-  const mayAutoplay = autoplay && !reducedMotion;
+  const [autoplayOn, setAutoplayOn] = useState(autoplay);
+  useEffect(() => setAutoplayOn(autoplay), [autoplay]);
+  const mayAutoplay = autoplayOn && !reducedMotion;
+  const [savedNow, setSavedNow] = useState<ReadonlySet<string>>(new Set());
   const startIndex = Math.max(0, clips.findIndex((clip) => clip.id === startId));
   const [api, setApi] = useState<CarouselApi>();
   const [active, setActive] = useState(startIndex);
@@ -368,6 +379,16 @@ export function ClipFeed({ clips, startId, autoplay = true, preloadNext = true, 
                   {isActive ? (
                     <div data-slot="clip-feed-rail" className="absolute end-3 bottom-24 z-20 flex flex-col items-center gap-3">
                       {onLike ? <LikeButton label={text.like} liked={liked} onToggle={() => { const next = !liked; setLikedNow((prev) => ({ ...prev, [clip.id]: next })); onLike(clip, next); }} /> : null}
+                      {onSave ? (
+                        <Button type="button" variant="ghost" size="icon" data-slot="clip-feed-save" aria-pressed={savedNow.has(clip.id)} aria-label={text.save} title={text.save} onClick={() => { setSavedNow((prev) => new Set(prev).add(clip.id)); onSave(clip); }} className={RAIL_BUTTON}>
+                          <ClockIcon className={cn("size-6", savedNow.has(clip.id) && "fill-current")} />
+                        </Button>
+                      ) : null}
+                      {onAutoplayChange && !reducedMotion ? (
+                        <Button type="button" variant="ghost" size="icon" data-slot="clip-feed-autoplay" aria-pressed={autoplayOn} aria-label={text.autoplay} title={text.autoplay} onClick={() => { const next = !autoplayOn; setAutoplayOn(next); onAutoplayChange(next); }} className={RAIL_BUTTON}>
+                          <RepeatIcon className={cn("size-6", !autoplayOn && "opacity-50")} />
+                        </Button>
+                      ) : null}
                       {onRemake ? (
                         <Button type="button" variant="ghost" size="icon" data-slot="clip-feed-remake" aria-label={text.remake} title={remakeNotice ?? text.remake} disabled={Boolean(remakeNotice)} onClick={() => onRemake(clip)} className={RAIL_BUTTON}>
                           <WandSparklesIcon aria-hidden />

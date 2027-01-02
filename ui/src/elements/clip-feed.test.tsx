@@ -185,6 +185,21 @@ describe("ClipFeed controls", () => {
     }
     expect(view.getByRole("slider", { name: "Seek" })).toBeTruthy();
   });
+  test("Watch later marks the clip and reports it; the Autoplay switch reports the new value and stops playing", async () => {
+    const onSave = mock((_c: ClipFeedClip) => {});
+    const onAutoplayChange = mock((_on: boolean) => {});
+    const view = draw({ onSave, onAutoplayChange });
+    const save = view.getAllByRole("button", { name: "Watch later" })[0]!;
+    fireEvent.click(save);
+    expect(onSave.mock.calls[0]![0].id).toBe("c1");
+    expect(save.getAttribute("aria-pressed")).toBe("true");
+    const auto = view.getAllByRole("button", { name: "Autoplay" })[0]!;
+    expect(auto.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(auto);
+    expect(onAutoplayChange).toHaveBeenCalledWith(false);
+    expect(auto.getAttribute("aria-pressed")).toBe("false");
+  });
+
   test("Like toggles with aria-pressed and reports the new value; Make another reports the clip", () => {
     const onLike = mock((_c: ClipFeedClip, _l: boolean) => {});
     const onRemake = mock((_c: ClipFeedClip) => {});

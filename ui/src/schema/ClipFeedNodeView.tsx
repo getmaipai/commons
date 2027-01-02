@@ -72,6 +72,8 @@ export function ClipFeedNodeView({ node, state }: { node: ClipFeedNode; state: R
 
   const like = node.actions?.like;
   const remake = node.actions?.remake;
+  const save = node.actions?.save;
+  const auto = node.actions?.autoplay;
   const notice = remake ? host?.makingNotice?.(remake.starts ?? "video") ?? undefined : undefined;
 
   return (
@@ -92,6 +94,8 @@ export function ClipFeedNodeView({ node, state }: { node: ClipFeedNode; state: R
             preloadNext={node.preload_next}
             onClose={() => (node.on_close ? dispatch(node.on_close) : navigate(-1))}
             onLike={like ? (clip, liked) => dispatch(handlerAction(like), [{ ...rowOf(clip), liked }], undefined, { quiet: true, typedArgs: true }) : undefined}
+            onSave={save ? (clip) => dispatch(handlerAction(save), [rowOf(clip)], undefined, { typedArgs: true }) : undefined}
+            onAutoplayChange={auto ? (next) => dispatch(handlerAction(auto), [{ autoplay: next }], undefined, { quiet: true, typedArgs: true }) : undefined}
             onRemake={remake ? (clip) => dispatch(handlerAction(remake), [rowOf(clip)]) : undefined}
             remakeNotice={notice}
             empty={<EmptyState icon={node.empty_state.icon} text={node.empty_state.text} actionLabel={emptyActionLabel(node.empty_state)} actionVariant={node.empty_state.action ? node.empty_state.action_variant : undefined} onAction={node.empty_state.action ? () => dispatch(node.empty_state.action!) : undefined} />}

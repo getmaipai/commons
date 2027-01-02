@@ -1749,6 +1749,11 @@ msgid "ui.Automatic lets the Stack choose the best place. If your choice cannot 
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/clip-feed.tsx:49
+msgid "ui.Autoplay"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/project-mark.tsx:110
 msgid "ui.Baby"
 msgstr ""
@@ -2402,7 +2407,7 @@ msgid "ui.clip"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:328
+#: src/elements/clip-feed.tsx:339
 msgid "ui.Clip {n} of {total}"
 msgstr ""
 
@@ -2422,8 +2427,8 @@ msgid "ui.clips"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:307
-#: src/elements/clip-feed.tsx:315
+#: src/elements/clip-feed.tsx:318
+#: src/elements/clip-feed.tsx:326
 msgid "ui.Clips"
 msgstr ""
 
@@ -2433,7 +2438,7 @@ msgstr ""
 #: src/dashboard/components/ui/sheet.tsx:76
 #: src/elements/activity-popover.tsx:66
 #: src/elements/adult-lock.tsx:384
-#: src/elements/clip-feed.tsx:38
+#: src/elements/clip-feed.tsx:40
 #: src/elements/media-viewer.tsx:111
 #: src/elements/mermaid-diagram.tsx:236
 #: src/elements/right-pane.tsx:56
@@ -2914,7 +2919,7 @@ msgid "ui.Could not load today's rows."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/ClipFeedNodeView.tsx:83
+#: src/schema/ClipFeedNodeView.tsx:85
 msgid "ui.Could not load your clips."
 msgstr ""
 
@@ -5236,7 +5241,7 @@ msgid "ui.Lighter and quicker, for when the computer is busy."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:43
+#: src/elements/clip-feed.tsx:45
 #: src/primitives/Player.tsx:210
 msgid "ui.Like"
 msgstr ""
@@ -5548,7 +5553,7 @@ msgid "ui.make album"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:44
+#: src/elements/clip-feed.tsx:46
 #: src/elements/music-track.tsx:36
 #: src/elements/video-player.tsx:118
 msgid "ui.Make another"
@@ -6124,7 +6129,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/clip-compare.tsx:61
-#: src/elements/clip-feed.tsx:39
+#: src/elements/clip-feed.tsx:41
 #: src/primitives/Player.tsx:188
 msgid "ui.Mute"
 msgstr ""
@@ -7478,7 +7483,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/audio-compare.tsx:144
 #: src/elements/clip-compare.tsx:60
-#: src/elements/clip-feed.tsx:42
+#: src/elements/clip-feed.tsx:44
 #: src/elements/job-progress.tsx:302
 #: src/elements/music-track.tsx:36
 #: src/elements/read-aloud.tsx:269
@@ -7744,7 +7749,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/audio-compare.tsx:144
 #: src/elements/clip-compare.tsx:59
-#: src/elements/clip-feed.tsx:41
+#: src/elements/clip-feed.tsx:43
 #: src/elements/music-track.tsx:36
 #: src/elements/read-aloud.tsx:269
 #: src/elements/storyboard-player.tsx:68
@@ -9295,7 +9300,7 @@ msgid "ui.See what stays if the external cards are unplugged"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/clip-feed.tsx:45
+#: src/elements/clip-feed.tsx:47
 #: src/elements/video-player.tsx:132
 msgid "ui.Seek"
 msgstr ""
@@ -11615,7 +11620,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/clip-compare.tsx:62
-#: src/elements/clip-feed.tsx:40
+#: src/elements/clip-feed.tsx:42
 msgid "ui.Unmute"
 msgstr ""
 
@@ -12069,6 +12074,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:316
 msgid "ui.Warmth"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/clip-feed.tsx:48
+msgid "ui.Watch later"
 msgstr ""
 
 #. js-lingui-explicit-id
