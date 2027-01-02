@@ -3798,6 +3798,12 @@ html.dark:not([data-ease-contrast="more"]) :is([data-slot="chat-pane"], body:has
 }
 /* LOOKS-GENERATED:END */
 
+/* The break card's backdrop drifts a little; `motion-safe` keeps it still under reduced motion. */
+@keyframes waiting-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
 /* EASE-GENERATED:BEGIN (ui/scripts/gen-ease-tokens.ts, from spec/ease/presets.json; do not edit) */
 /* Targets: --target-min is the smallest control size; the rail reads --rail-button and --rail-width. */
 :root {
@@ -3984,9 +3990,3 @@ html[data-ease-motion="calm"] *::after {
   }
 }
 /* EASE-GENERATED:END */
-
-/* The break card's backdrop drifts a little; `motion-safe` keeps it still under reduced motion. */
-@keyframes waiting-drift {
-  from { transform: scale(1); }
-  to { transform: scale(1.04); }
-}
