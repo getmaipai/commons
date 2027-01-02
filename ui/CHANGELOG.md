@@ -1,3 +1,7 @@
+## [ui-v0.5.1101] - 2027-01-02
+
+- The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.
+
 ## [ui-v0.5.1100] - 2027-01-02
 
 - The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.
