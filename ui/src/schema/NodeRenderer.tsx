@@ -2580,12 +2580,12 @@ function PlayerChannel({ channel, item, dispatch, header = false }: { channel: N
   const meta = channel.meta_field ? readField(item, channel.meta_field) : undefined;
   const follow = channel.action;
   const on = follow ? readField(item, follow.field) === true : false;
-  const identity = <><SafeImage src={avatarPath} kind="person" {...("avatar_field" in channel && channel.avatar_field ? { tintSeed: name, initialOnly: true } : {})} loading="eager" fetchPriority="high" alt="" className={header ? "size-20 shrink-0 rounded-full object-cover text-2xl" : "size-9 shrink-0 rounded-full object-cover"} /><span className={header ? "truncate text-2xl font-bold tracking-tight" : "truncate text-sm font-semibold"}>{name}</span></>;
+  const identity = <><SafeImage src={avatarPath} kind="person" {...("avatar_field" in channel && channel.avatar_field ? { tintSeed: name, initialOnly: true } : {})} loading="eager" fetchPriority="high" alt="" className={header ? "size-20 shrink-0 rounded-full object-cover text-2xl" : "size-9 shrink-0 rounded-full object-cover"} /><span className={header ? "truncate text-[2rem] leading-10 font-extrabold tracking-tight text-[var(--art-foreground)]" : "truncate text-sm font-semibold"}>{name}</span></>;
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-3 py-1" data-slot="player-channel">
       {"open" in channel && channel.open ? <Button type="button" variant="ghost" size="sm" className="min-w-0" onClick={() => dispatch(channel.open!, [item])}>{identity}</Button> : "avatar_field" in channel && channel.avatar_field ? <span className="flex min-w-0 items-center gap-2">{identity}</span> : <span className="truncate text-sm font-semibold">{name}</span>}
-      {typeof meta === "string" && meta ? <span className="text-sm text-muted-foreground">{meta}</span> : null}
-      {follow ? <Button type="button" size="sm" variant={on ? "secondary" : "default"} className="rounded-full px-4" aria-pressed={on} onClick={() => dispatch(follow.action, [{ ...item, on: !on }])}>{on ? follow.on_label : follow.label}</Button> : null}
+      {typeof meta === "string" && meta ? <span className={header ? "text-sm text-[var(--art-foreground-muted)]" : "text-sm text-muted-foreground"}>{meta}</span> : null}
+      {follow ? <Button type="button" size="sm" variant={on ? "secondary" : "default"} className={header ? "ms-auto rounded-full px-4" : "rounded-full px-4"} aria-pressed={on} onClick={() => dispatch(follow.action, [{ ...item, on: !on }])}>{on ? follow.on_label : follow.label}</Button> : null}
     </div>
   );
 }
@@ -2596,7 +2596,15 @@ function ChannelHeaderNodeView({ node, state }: { node: ChannelHeaderNode; state
   const item = Array.isArray(query.data) ? query.data[0] : query.data;
   if (!item || typeof readField(item, node.name_field) !== "string" || !readField(item, node.name_field)) return null;
   const banner = node.banner_field ? localPicture(readField(item, node.banner_field)) : null;
-  return <div className="flex min-w-0 flex-col gap-3" data-slot="channel-header">{banner ? <SafeImage src={banner} kind="picture" alt="" loading="eager" fetchPriority="high" className="h-40 w-full rounded-xl object-cover" /> : null}<PlayerChannel channel={{ name_field: node.name_field, avatar_field: node.avatar_field, meta_field: node.meta_field, action: node.action }} item={item} dispatch={dispatch} header /></div>;
+  // A hero: the banner, or the avatar blurred into a backdrop when there is none, with a scrim and the channel row over it.
+  const backdrop = banner ?? (node.avatar_field ? localPicture(readField(item, node.avatar_field)) : null);
+  return (
+    <div className="relative flex aspect-[21/9] min-h-40 w-full min-w-0 items-end overflow-hidden rounded-xl bg-[var(--art-surface)] sm:aspect-[5/1]" data-slot="channel-header" data-banner={banner ? "true" : "false"}>
+      {backdrop ? <SafeImage src={backdrop} kind="picture" alt="" loading="eager" fetchPriority="high" className={cn("absolute inset-0 h-full w-full object-cover", !banner && "scale-125 opacity-60 blur-2xl")} /> : null}
+      <div className="absolute inset-0 bg-[image:var(--art-scrim-strong)]" aria-hidden="true" />
+      <div className="relative w-full px-4 pb-3 sm:px-6"><PlayerChannel channel={{ name_field: node.name_field, avatar_field: node.avatar_field, meta_field: node.meta_field, action: node.action }} item={item} dispatch={dispatch} header /></div>
+    </div>
+  );
 }
 
 /** VIDEO-LD-05: saved moments ({ at_s, label? }) as a wrapping row of 44 px buttons under the player; one seeks to its time. An empty list draws nothing. */
