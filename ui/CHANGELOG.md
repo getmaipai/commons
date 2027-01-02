@@ -1,4 +1,13 @@
+<<<<<<< HEAD
 ## [ui-v0.5.1107] - 2027-01-02
+=======
+
+## [ui-v0.5.1107] - 2027-01-02
+
+- Player actions take `menu` (actions naming one share a button; quality joins the last menu), up to 14; player menus are no longer painted over by the page; the floating video card keeps its transport showing.
+
+## [ui-v0.5.1104] - 2027-01-02
+>>>>>>> origin/main
 
 - A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
 
@@ -23,10 +32,6 @@
 - The cards of a run (output, changed files, approval, question, diff, task) share the card radius token; output and changed files take `width="fill"`, and a finished run holds no empty room.
 - The stacked chat header keeps its title and actions on the top line, level with the shell's bell.
 - A composer menu with little room above opens downward; a page-sized greeting takes the composer's width; the phone pane's Close is a quiet button.
-
-## [ui-v0.5.1102] - 2027-01-02
-
-- The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.
 
 ## [ui-v0.5.1100] - 2027-01-02
 

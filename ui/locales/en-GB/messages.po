@@ -1112,7 +1112,7 @@ msgstr ""
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:343
 #: src/elements/action-bar.tsx:37
 #: src/elements/data-table.tsx:217
-#: src/schema/NodeRenderer.tsx:2578
+#: src/schema/PlayerActions.tsx:61
 msgid "ui.Actions"
 msgstr ""
 
@@ -1206,7 +1206,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/schema/ImageEditorNodeView.tsx:170
-#: src/schema/NodeRenderer.tsx:2697
+#: src/schema/NodeRenderer.tsx:2641
 msgid "ui.Add a picture"
 msgstr ""
 
@@ -1249,7 +1249,7 @@ msgid "ui.Add an MCP server"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:443
+#: src/elements/composer.tsx:452
 msgid "ui.Add attachment"
 msgstr ""
 
@@ -1396,7 +1396,7 @@ msgid "ui.After"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:255
+#: src/elements/composer.tsx:264
 msgid "ui.agent"
 msgstr ""
 
@@ -1455,7 +1455,7 @@ msgid "ui.All"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/changed-files.tsx:67
+#: src/elements/changed-files.tsx:70
 msgid "ui.All {count} files"
 msgstr ""
 
@@ -2026,7 +2026,7 @@ msgstr ""
 #: src/schema/ConfirmDialog.tsx:83
 #: src/schema/NodeRenderer.tsx:1279
 #: src/schema/NodeRenderer.tsx:1691
-#: src/schema/NodeRenderer.tsx:2701
+#: src/schema/NodeRenderer.tsx:2645
 #: src/settings/LocationField.tsx:179
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -2757,7 +2757,7 @@ msgid "ui.Contents"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:539
+#: src/elements/composer.tsx:548
 #: src/elements/data-table.tsx:66
 msgid "ui.Context"
 msgstr ""
@@ -2778,7 +2778,7 @@ msgid "ui.Context menu and shortcut keys"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:589
+#: src/elements/composer.tsx:598
 #: src/elements/context-display.tsx:341
 #: src/elements/context-display.tsx:385
 #: src/elements/context-display.tsx:416
@@ -2895,7 +2895,7 @@ msgid "ui.Could not load these categories."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2867
+#: src/schema/NodeRenderer.tsx:2811
 msgid "ui.Could not load these devices."
 msgstr ""
 
@@ -2940,12 +2940,12 @@ msgid "ui.Could not load this. Try again."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2804
+#: src/schema/NodeRenderer.tsx:2748
 msgid "ui.Could not load today's cards."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2828
+#: src/schema/NodeRenderer.tsx:2772
 msgid "ui.Could not load today's rows."
 msgstr ""
 
@@ -3015,8 +3015,8 @@ msgid "ui.Could not share this link. Copy the address from the browser bar inste
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2696
-#: src/schema/NodeRenderer.tsx:2696
+#: src/schema/NodeRenderer.tsx:2640
+#: src/schema/NodeRenderer.tsx:2640
 msgid "ui.Cover"
 msgstr ""
 
@@ -4720,7 +4720,7 @@ msgid "ui.huggingface.co/owner/name"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:255
+#: src/elements/composer.tsx:264
 msgid "ui.human"
 msgstr ""
 
@@ -5844,7 +5844,7 @@ msgid "ui.Message input"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:519
+#: src/elements/composer.tsx:528
 msgid "ui.Messages"
 msgstr ""
 
@@ -5964,7 +5964,7 @@ msgstr ""
 #: src/PhoneNav.tsx:147
 #: src/primitives/ArticleView.tsx:480
 #: src/schema/NodeRenderer.tsx:2530
-#: src/schema/NodeRenderer.tsx:2922
+#: src/schema/NodeRenderer.tsx:2866
 #: src/stack/StackCategorySheet.tsx:165
 #: src/stack/StackModelsPage.tsx:233
 #: src/ui/breadcrumb.tsx:102
@@ -6905,8 +6905,8 @@ msgstr ""
 #: src/schema/NodeRenderer.tsx:1534
 #: src/schema/NodeRenderer.tsx:1662
 #: src/schema/NodeRenderer.tsx:1924
-#: src/schema/NodeRenderer.tsx:2792
-#: src/schema/NodeRenderer.tsx:2870
+#: src/schema/NodeRenderer.tsx:2736
+#: src/schema/NodeRenderer.tsx:2814
 #: src/schema/ResultFeedNodeView.tsx:218
 msgid "ui.Nothing here yet."
 msgstr ""
@@ -8162,8 +8162,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:143
 #: src/elements/tier-segment.tsx:62
-#: src/schema/NodeRenderer.tsx:2645
-#: src/schema/NodeRenderer.tsx:2649
+#: src/schema/PlayerActions.tsx:26
 msgid "ui.Quality"
 msgstr ""
 
@@ -8519,7 +8518,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/attachment.aui.tsx:289
-#: src/elements/composer.tsx:318
+#: src/elements/composer.tsx:327
 msgid "ui.Remove {name}"
 msgstr ""
 
@@ -9054,7 +9053,7 @@ msgstr ""
 #: src/primitives/ArticleView.tsx:458
 #: src/primitives/ArticleView.tsx:474
 #: src/primitives/StoryFeed.tsx:90
-#: src/schema/NodeRenderer.tsx:2701
+#: src/schema/NodeRenderer.tsx:2645
 #: src/settings/LocationField.tsx:176
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -9105,7 +9104,7 @@ msgid "ui.Saved for {profile}."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2674
+#: src/schema/NodeRenderer.tsx:2618
 msgid "ui.Saved moments"
 msgstr ""
 
@@ -9436,7 +9435,7 @@ msgstr ""
 #: src/assistant-ui/tool-fallback.aui.tsx:514
 #: src/elements/approval-card.tsx:421
 #: src/elements/elicitation-form.tsx:167
-#: src/elements/empty-state.tsx:101
+#: src/elements/empty-state.tsx:102
 #: src/elements/tool-fallback.aui.tsx:585
 msgid "ui.Send"
 msgstr ""
@@ -9459,7 +9458,7 @@ msgid "ui.Send feedback"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:664
+#: src/elements/composer.tsx:673
 #: src/elements/thread.aui.tsx:1532
 #: src/elements/thread.aui.tsx:1532
 #: src/elements/thread.aui.tsx:1532
@@ -10136,7 +10135,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/composer-voice.aui.tsx:18
-#: src/elements/composer.tsx:630
+#: src/elements/composer.tsx:639
 #: src/elements/thread.aui.tsx:1372
 #: src/elements/thread.aui.tsx:1557
 msgid "ui.Start voice input"
@@ -10246,7 +10245,7 @@ msgid "ui.Stop dictation"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:664
+#: src/elements/composer.tsx:673
 #: src/elements/thread.aui.tsx:1535
 #: src/elements/thread.aui.tsx:1632
 msgid "ui.Stop generating"
@@ -10269,7 +10268,7 @@ msgid "ui.Stop reading"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:630
+#: src/elements/composer.tsx:639
 msgid "ui.Stop recording"
 msgstr ""
 
@@ -10410,7 +10409,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/question-flow.tsx:61
-#: src/schema/NodeRenderer.tsx:2993
+#: src/schema/NodeRenderer.tsx:2937
 msgid "ui.Submit"
 msgstr ""
 
@@ -10455,7 +10454,7 @@ msgid "ui.Switching to {name} restarts the browser and closes this page."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:517
+#: src/elements/composer.tsx:526
 #: src/settings/groupSettings.ts:21
 msgid "ui.System"
 msgstr ""
@@ -11375,7 +11374,7 @@ msgid "ui.Too many wrong tries. Unlocking is paused: wait for the timer, then tr
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:518
+#: src/elements/composer.tsx:527
 #: src/stack/StackCategorySheet.tsx:140
 msgid "ui.Tools"
 msgstr ""
@@ -11407,7 +11406,7 @@ msgid "ui.Topic"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:581
+#: src/elements/composer.tsx:590
 msgid "ui.Total"
 msgstr ""
 
@@ -11447,7 +11446,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/composer-voice.aui.tsx:81
-#: src/elements/composer.tsx:403
+#: src/elements/composer.tsx:412
 msgid "ui.Transcribing"
 msgstr ""
 
@@ -12439,7 +12438,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/primitives/Wizard.tsx:354
 #: src/schema/ConfirmDialog.tsx:86
-#: src/schema/NodeRenderer.tsx:2993
+#: src/schema/NodeRenderer.tsx:2937
 msgid "ui.Working…"
 msgstr ""
 

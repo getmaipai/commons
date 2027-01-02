@@ -3696,6 +3696,8 @@
         "icon": {
           "type": "string"
         },
+        "menu": { "type": "string", "minLength": 1, "maxLength": 20, "description": "Actions naming the same menu share one button." },
+        "menu_icon": { "type": "string" },
         "action": {
           "$ref": "#/$defs/action"
         }

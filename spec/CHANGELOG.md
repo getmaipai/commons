@@ -2,15 +2,15 @@
 
 ## [spec-v0.1.673] - 2027-01-02
 
+<<<<<<< HEAD
 - A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
+=======
+- Player actions take `menu` (actions naming one share a button; quality joins the last menu), up to 14; player menus are no longer painted over by the page; the floating video card keeps its transport showing.
+>>>>>>> origin/main
 
 ## [spec-v0.1.672] - 2027-01-02
 
 - The commercial-break card's mute and Back buttons sit at the top so they never cover the title on a phone.
-
-## [spec-v0.1.671] - 2027-01-02
-
-- The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.
 
 ## [spec-v0.1.670] - 2027-01-02
 

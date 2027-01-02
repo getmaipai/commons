@@ -417,6 +417,9 @@ export const PlayerNodeSchema = z.object({
       z.object({
         label: z.string().min(1).max(40),
         icon: z.string().optional(),
+        /** Actions naming the same menu share one button with that name; `menu_icon` on any of them draws it. */
+        menu: z.string().min(1).max(20).optional(),
+        menu_icon: z.string().optional(),
         field: z.string().min(1).optional(),
         on_label: z.string().min(1).max(40).optional(),
         busy_label: z.string().min(1).max(40).optional(),
@@ -425,7 +428,7 @@ export const PlayerNodeSchema = z.object({
         action: ActionSchema,
       }),
     )
-    .max(10)
+    .max(14)
     .optional(),
   // The actions row wraps onto more lines instead of scrolling sideways (a narrow column or a phone).
   actions_wrap: z.boolean().optional(),

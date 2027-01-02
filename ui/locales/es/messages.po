@@ -1233,7 +1233,7 @@ msgstr ""
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:343
 #: src/elements/action-bar.tsx:37
 #: src/elements/data-table.tsx:217
-#: src/schema/NodeRenderer.tsx:2578
+#: src/schema/PlayerActions.tsx:61
 #, needs-review
 msgid "ui.Actions"
 msgstr "Acciones"
@@ -1336,7 +1336,7 @@ msgstr "Añade una persona…"
 
 #. js-lingui-explicit-id
 #: src/schema/ImageEditorNodeView.tsx:170
-#: src/schema/NodeRenderer.tsx:2697
+#: src/schema/NodeRenderer.tsx:2641
 #, needs-review
 msgid "ui.Add a picture"
 msgstr "Añade una foto"
@@ -1382,7 +1382,7 @@ msgid "ui.Add an MCP server"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:443
+#: src/elements/composer.tsx:452
 #, needs-review
 msgid "ui.Add attachment"
 msgstr "Añadir adjunto"
@@ -1538,7 +1538,7 @@ msgid "ui.After"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:255
+#: src/elements/composer.tsx:264
 #, needs-review
 msgid "ui.agent"
 msgstr "agente"
@@ -1604,7 +1604,7 @@ msgid "ui.All"
 msgstr "Todo"
 
 #. js-lingui-explicit-id
-#: src/elements/changed-files.tsx:67
+#: src/elements/changed-files.tsx:70
 msgid "ui.All {count} files"
 msgstr ""
 
@@ -2241,7 +2241,7 @@ msgstr "Puede ver"
 #: src/schema/ConfirmDialog.tsx:83
 #: src/schema/NodeRenderer.tsx:1279
 #: src/schema/NodeRenderer.tsx:1691
-#: src/schema/NodeRenderer.tsx:2701
+#: src/schema/NodeRenderer.tsx:2645
 #: src/settings/LocationField.tsx:179
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -3028,7 +3028,7 @@ msgid "ui.Contents"
 msgstr "Contenido"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:539
+#: src/elements/composer.tsx:548
 #: src/elements/data-table.tsx:66
 #, needs-review
 msgid "ui.Context"
@@ -3052,7 +3052,7 @@ msgid "ui.Context menu and shortcut keys"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:589
+#: src/elements/composer.tsx:598
 #: src/elements/context-display.tsx:341
 #: src/elements/context-display.tsx:385
 #: src/elements/context-display.tsx:416
@@ -3183,7 +3183,7 @@ msgid "ui.Could not load these categories."
 msgstr "No se pudieron cargar estas categorías."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2867
+#: src/schema/NodeRenderer.tsx:2811
 #, needs-review
 msgid "ui.Could not load these devices."
 msgstr "No se pudieron cargar estos dispositivos."
@@ -3237,13 +3237,13 @@ msgid "ui.Could not load this. Try again."
 msgstr "No se pudo cargar esto. Inténtalo de nuevo."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2804
+#: src/schema/NodeRenderer.tsx:2748
 #, needs-review
 msgid "ui.Could not load today's cards."
 msgstr "No se pudieron cargar las tarjetas de hoy."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2828
+#: src/schema/NodeRenderer.tsx:2772
 #, needs-review
 msgid "ui.Could not load today's rows."
 msgstr "No se pudieron cargar las filas de hoy."
@@ -3323,8 +3323,8 @@ msgid "ui.Could not share this link. Copy the address from the browser bar inste
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2696
-#: src/schema/NodeRenderer.tsx:2696
+#: src/schema/NodeRenderer.tsx:2640
+#: src/schema/NodeRenderer.tsx:2640
 #, needs-review
 msgid "ui.Cover"
 msgstr "Portada"
@@ -5199,7 +5199,7 @@ msgid "ui.huggingface.co/owner/name"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:255
+#: src/elements/composer.tsx:264
 #, needs-review
 msgid "ui.human"
 msgstr "humano"
@@ -6439,7 +6439,7 @@ msgid "ui.Message input"
 msgstr "Entrada de mensaje"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:519
+#: src/elements/composer.tsx:528
 #, needs-review
 msgid "ui.Messages"
 msgstr "Mensajes"
@@ -6567,7 +6567,7 @@ msgstr "Fase lunar"
 #: src/PhoneNav.tsx:147
 #: src/primitives/ArticleView.tsx:480
 #: src/schema/NodeRenderer.tsx:2530
-#: src/schema/NodeRenderer.tsx:2922
+#: src/schema/NodeRenderer.tsx:2866
 #: src/stack/StackCategorySheet.tsx:165
 #: src/stack/StackModelsPage.tsx:233
 #: src/ui/breadcrumb.tsx:102
@@ -7601,8 +7601,8 @@ msgstr ""
 #: src/schema/NodeRenderer.tsx:1534
 #: src/schema/NodeRenderer.tsx:1662
 #: src/schema/NodeRenderer.tsx:1924
-#: src/schema/NodeRenderer.tsx:2792
-#: src/schema/NodeRenderer.tsx:2870
+#: src/schema/NodeRenderer.tsx:2736
+#: src/schema/NodeRenderer.tsx:2814
 #: src/schema/ResultFeedNodeView.tsx:218
 #, needs-review
 msgid "ui.Nothing here yet."
@@ -8993,8 +8993,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:143
 #: src/elements/tier-segment.tsx:62
-#: src/schema/NodeRenderer.tsx:2645
-#: src/schema/NodeRenderer.tsx:2649
+#: src/schema/PlayerActions.tsx:26
 #, needs-review
 msgid "ui.Quality"
 msgstr "Calidad"
@@ -9387,7 +9386,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/attachment.aui.tsx:289
-#: src/elements/composer.tsx:318
+#: src/elements/composer.tsx:327
 #, needs-review
 msgid "ui.Remove {name}"
 msgstr "Quitar {name}"
@@ -9973,7 +9972,7 @@ msgstr "guardar"
 #: src/primitives/ArticleView.tsx:458
 #: src/primitives/ArticleView.tsx:474
 #: src/primitives/StoryFeed.tsx:90
-#: src/schema/NodeRenderer.tsx:2701
+#: src/schema/NodeRenderer.tsx:2645
 #: src/settings/LocationField.tsx:176
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -10028,7 +10027,7 @@ msgid "ui.Saved for {profile}."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2674
+#: src/schema/NodeRenderer.tsx:2618
 msgid "ui.Saved moments"
 msgstr ""
 
@@ -10391,7 +10390,7 @@ msgstr ""
 #: src/assistant-ui/tool-fallback.aui.tsx:514
 #: src/elements/approval-card.tsx:421
 #: src/elements/elicitation-form.tsx:167
-#: src/elements/empty-state.tsx:101
+#: src/elements/empty-state.tsx:102
 #: src/elements/tool-fallback.aui.tsx:585
 #, needs-review
 msgid "ui.Send"
@@ -10418,7 +10417,7 @@ msgid "ui.Send feedback"
 msgstr "Enviar comentarios"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:664
+#: src/elements/composer.tsx:673
 #: src/elements/thread.aui.tsx:1532
 #: src/elements/thread.aui.tsx:1532
 #: src/elements/thread.aui.tsx:1532
@@ -11165,7 +11164,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/composer-voice.aui.tsx:18
-#: src/elements/composer.tsx:630
+#: src/elements/composer.tsx:639
 #: src/elements/thread.aui.tsx:1372
 #: src/elements/thread.aui.tsx:1557
 #, needs-review
@@ -11286,7 +11285,7 @@ msgid "ui.Stop dictation"
 msgstr "Detener dictado"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:664
+#: src/elements/composer.tsx:673
 #: src/elements/thread.aui.tsx:1535
 #: src/elements/thread.aui.tsx:1632
 #, needs-review
@@ -11311,7 +11310,7 @@ msgid "ui.Stop reading"
 msgstr "Detener lectura"
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:630
+#: src/elements/composer.tsx:639
 #, needs-review
 msgid "ui.Stop recording"
 msgstr "Detener grabación"
@@ -11467,7 +11466,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/question-flow.tsx:61
-#: src/schema/NodeRenderer.tsx:2993
+#: src/schema/NodeRenderer.tsx:2937
 #, needs-review
 msgid "ui.Submit"
 msgstr "Enviar"
@@ -11519,7 +11518,7 @@ msgid "ui.Switching to {name} restarts the browser and closes this page."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:517
+#: src/elements/composer.tsx:526
 #: src/settings/groupSettings.ts:21
 #, needs-review
 msgid "ui.System"
@@ -12507,7 +12506,7 @@ msgid "ui.Too many wrong tries. Unlocking is paused: wait for the timer, then tr
 msgstr "Demasiados intentos fallidos. El desbloqueo está pausado: espera al temporizador y vuelve a intentarlo."
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:518
+#: src/elements/composer.tsx:527
 #: src/stack/StackCategorySheet.tsx:140
 #, needs-review
 msgid "ui.Tools"
@@ -12541,7 +12540,7 @@ msgid "ui.Topic"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:581
+#: src/elements/composer.tsx:590
 #, needs-review
 msgid "ui.Total"
 msgstr "Total"
@@ -12585,7 +12584,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/composer-voice.aui.tsx:81
-#: src/elements/composer.tsx:403
+#: src/elements/composer.tsx:412
 #, needs-review
 msgid "ui.Transcribing"
 msgstr "Transcribiendo"
@@ -13676,7 +13675,7 @@ msgstr "Trabajando en ello"
 #. js-lingui-explicit-id
 #: src/primitives/Wizard.tsx:354
 #: src/schema/ConfirmDialog.tsx:86
-#: src/schema/NodeRenderer.tsx:2993
+#: src/schema/NodeRenderer.tsx:2937
 #, needs-review
 msgid "ui.Working…"
 msgstr "Trabajando…"
