@@ -22,6 +22,7 @@ import {
   MessagePrimitive,
   useAuiState,
   useAui,
+  type CreateAttachment,
 } from "@assistant-ui/react";
 import {
   Tooltip,
@@ -300,11 +301,78 @@ const AttachmentRemove: FC<{ removeLabel?: ((name: string) => string) | undefine
   );
 };
 
+/** A long paste travels as a text attachment: tagged in the sent words, drawn as a card in the composer and the bubble. */
+const PASTE_ID = "paste-";
+const PASTE_TAG = /<pasted-text>\n([\s\S]*?)\n<\/pasted-text>/g;
+/** A paste that holds the closing tag itself keeps it apart with a zero-width space, removed again on reading. */
+const wrapPaste = (text: string) => `<pasted-text>\n${text.replaceAll("</pasted-text>", "</pasted-text\u200b>")}\n</pasted-text>`;
+const unwrapPaste = (inner: string) => inner.replaceAll("</pasted-text\u200b>", "</pasted-text>");
+
+export function pastedTextAttachment(text: string): CreateAttachment & { id: string; content: { type: "text"; text: string }[] } {
+  return {
+    id: `${PASTE_ID}${Math.random().toString(36).slice(2, 10)}`,
+    type: "document",
+    name: "Pasted text.txt",
+    contentType: "text/plain",
+    content: [{ type: "text", text: wrapPaste(text.replace(/\r\n?/g, "\n")) }],
+  };
+}
+
+/** A stored message split back into its typed words and its pastes, for a host that reloads history. */
+export function readPastedText(message: string): { rest: string; pastes: { text: string; attachment: ReturnType<typeof pastedTextAttachment> }[] } {
+  const pastes: { text: string; attachment: ReturnType<typeof pastedTextAttachment> }[] = [];
+  const rest = message.replace(PASTE_TAG, (_match, inner: string) => {
+    const text = unwrapPaste(inner);
+    pastes.push({ text, attachment: pastedTextAttachment(text) });
+    return "";
+  });
+  return pastes.length ? { rest: rest.replace(/\n{3,}/g, "\n\n").trim(), pastes } : { rest: message, pastes };
+}
+
+const PastedTextCard: FC<{ removeLabel?: ((name: string) => string) | undefined }> = ({ removeLabel }) => {
+  const aui = useAui();
+  const isComposer = aui.attachment.source !== "message";
+  const raw = useAuiState((s) => s.attachment.content?.map((part) => (part.type === "text" ? part.text : "")).join("") ?? "");
+  const text = readPastedText(raw).pastes[0]?.text ?? raw;
+  const count = text.replace(/\n$/, "").split("\n").length;
+  const title = i18n._({ id: "ui.Pasted text", message: "Pasted text" });
+  const lines = count === 1 ? i18n._({ id: "ui.1 line", message: "1 line" }) : i18n._({ id: "ui.{count} lines", message: "{count} lines", values: { count } });
+  return (
+    <AttachmentPrimitive.Root className="aui-attachment-root relative shrink-0">
+      <Dialog>
+        <DialogTrigger asChild>
+          <button
+            type="button"
+            data-slot="pasted-text-card"
+            className="aui-pasted-text-card bg-muted text-foreground ring-foreground/10 hover:bg-muted/80 focus-visible:ring-ring/50 flex h-14 w-48 cursor-pointer items-center gap-2 rounded-[calc(var(--composer-radius,1rem)-var(--composer-padding,8px))] ps-3 pe-8 text-start ring-1 outline-none ring-inset focus-visible:ring-2"
+          >
+            <FileText aria-hidden className="text-muted-foreground size-5 shrink-0 stroke-[1.5]" />
+            <span className="flex min-w-0 flex-col">
+              <span className="truncate text-sm font-medium">{title}</span>
+              <span className="text-muted-foreground truncate text-xs">{lines}</span>
+            </span>
+          </button>
+        </DialogTrigger>
+        <DialogContent className="sm:max-w-2xl">
+          <DialogTitle>{`${title}, ${lines}`}</DialogTitle>
+          <pre data-slot="pasted-text-full" className="bg-muted text-foreground max-h-[70dvh] min-w-0 overflow-auto rounded-md p-3 text-start text-xs whitespace-pre-wrap wrap-break-word">{text}</pre>
+        </DialogContent>
+      </Dialog>
+      {isComposer && <AttachmentRemove {...(removeLabel ? { removeLabel } : {})} />}
+    </AttachmentPrimitive.Root>
+  );
+};
+
+const AttachmentItem: FC<{ removeLabel?: ((name: string) => string) | undefined }> = (props) => {
+  const pasted = useAuiState((s) => s.attachment.id.startsWith(PASTE_ID));
+  return pasted ? <PastedTextCard {...props} /> : <AttachmentUI {...props} />;
+};
+
 export const UserMessageAttachments: FC = () => {
   return (
     <div className="aui-user-message-attachments-end col-span-full col-start-1 row-start-1 flex w-full flex-row justify-end gap-2">
       <MessagePrimitive.Attachments>
-        {() => <AttachmentUI />}
+        {() => <AttachmentItem />}
       </MessagePrimitive.Attachments>
     </div>
   );
@@ -315,7 +383,7 @@ export const ComposerAttachments: FC<{ removeLabel?: ((name: string) => string) 
   return (
     <div className="aui-composer-attachments flex w-full flex-row items-center gap-2 overflow-x-auto overflow-y-hidden empty:hidden">
       <ComposerPrimitive.Attachments>
-        {() => <AttachmentUI {...(removeLabel ? { removeLabel } : {})} />}
+        {() => <AttachmentItem {...(removeLabel ? { removeLabel } : {})} />}
       </ComposerPrimitive.Attachments>
     </div>
   );

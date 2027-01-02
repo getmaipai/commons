@@ -1,4 +1,8 @@
 
+## [ui-v0.5.1113] - 2027-01-02
+
+- A text attachment made with `pastedTextAttachment` shows as a "Pasted text, N lines" card that opens in full, in the composer and the sent bubble. `readPastedText` splits a stored message back.
+
 ## [ui-v0.5.1112] - 2027-01-02
 
 - A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
