@@ -213,6 +213,7 @@ presence/rest_axis.py
 presence/rest_notice.py
 presence/room_survey.py
 presence/room_talk.py
+presence/room_talk_view.py
 presence/safety.py
 presence/sentence_gesture.py
 presence/shared_look.py
@@ -242,6 +243,7 @@ reply_variants.py
 robot/api.py
 robot/core.py
 robot/models.py
+room_talk_panel.py
 run_loop.py
 seam_contracts.py
 seams.py

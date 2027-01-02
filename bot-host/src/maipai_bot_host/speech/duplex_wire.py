@@ -47,6 +47,7 @@ HOME_TO_ROBOT: dict[str, dict[str, type | tuple[type, ...]]] = {
     "look": {},
     "trace": {"on": bool},
     "listen": {"reason": str, "seconds": (int, float)},
+    "hearing_help": {"on": bool, "reason": str},
 }
 
 
@@ -114,6 +115,12 @@ def parse_mood_cue(payload: dict[str, Any]) -> str | None:
 
     mood = payload.get("mood") if payload.get("cue") == "mood" else None
     return mood if isinstance(mood, str) and mood in MOODS else None
+
+
+def parse_hearing_help(payload: dict[str, Any]) -> tuple[bool, str] | None:
+    """``(on, reason)`` from Home's ``hearing_help`` message, or None when a field is missing or of the wrong kind."""
+    on, reason = payload.get("on"), payload.get("reason")
+    return (on, reason) if isinstance(on, bool) and isinstance(reason, str) else None
 
 
 def said(text: str) -> dict[str, Any]:

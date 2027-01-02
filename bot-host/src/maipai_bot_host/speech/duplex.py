@@ -8,7 +8,7 @@ head or the face) stays in the bot and arrives here as a ``DuplexHandler``.
 Wire (Home side: ``backend/src/routes/voiceDuplex.ts``). Bot to Home: binary PCM s16le, 16 kHz, mono; JSON ``hello``,
 ``played`` (ten times a second), ``direction``, ``evidence``, ``woke``, ``overheard``, ``trace``. Home to bot: binary PCM
 s16le 16 kHz mono; JSON ``audio`` (a reply generation starts), ``flush`` (cut the reply, fading over ``fade_ms``),
-``state``, ``transcript``, ``command``, ``cue``, ``look``. A message type this file does not know is passed to
+``state``, ``transcript``, ``command``, ``cue``, ``look``, ``hearing_help``. A message type this file does not know is passed to
 ``DuplexHandler.other``, so an older bot keeps working with a newer Home.
 """
 
@@ -26,6 +26,7 @@ from typing import Any
 import numpy as np
 
 from ..capabilities import declared as declared_capabilities
+from ..presence import room_talk_view
 from . import duplex_wire
 from .duplex_wire import BLOCK_MS, DUPLEX_PATH, RATE  # the wire's one definition; re-exported here for existing callers
 
@@ -437,6 +438,10 @@ class DuplexClient:
                     await _settle(show(mood))
             elif kind == "cue":
                 await _settle(handler.cue(payload))
+            elif kind == "hearing_help":
+                said = duplex_wire.parse_hearing_help(payload)
+                if said is not None:  # shown on the bot's own page; nothing for the handler to do
+                    room_talk_view.hub_said(*said)
             elif kind == "look":
                 await _settle(handler.look())
             elif kind == "listen":

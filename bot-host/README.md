@@ -41,6 +41,10 @@ When the bot's `StockBrain.uses_cloud_service` is true, choosing Stock needs a r
 
 A bot that measures its own power declares `power` in `BotIdentity.capabilities` and hands in its reading once: `seams.set_power_source(fn)`, where `fn() -> Mapping | None` returns `{"state": "plugged" | "battery" | "low", "volts": float, "battery_level": 0.0 to 1.0, "updated_at": epoch seconds or ISO 8601}`. A bot may also send `warn_volts` and `urgent_volts`, the body's own measured low-battery voltages; they pass through to the record. Only `state` is needed. The dashboard serves the record (`spec` `RobotState.$defs.power`) at `/api/power` and `power_panel.panel()` draws it; `home_page` already includes it. A reading older than 120 seconds shows as unknown, and no percentage is shown unless `battery_level` is given.
 
+## Room panel
+
+A bot with `room_talk` calls `presence.room_talk_view.update(room.block())` whenever it has a new block, best every few seconds. `speech/duplex.py` records Home's `hearing_help` message by itself. `home_page` already includes `room_talk_panel.panel()`, and the dashboard serves `/api/room`. Nothing is stored and no history is served.
+
 ## Health panel
 
 A bot that reports health declares `health_panel` and registers `seams.set_health_source(fn)`, where `fn() -> Mapping | None` returns measured health fields. Optional fields are `temperatures`, `fan`, `cpu_percent`, `memory_percent`, `disk_percent`, `checks` and `updated_at`. `seams.set_power_curve(curve)` accepts `(volts, minutes_left, battery_level)` points in highest-voltage-first order for a rough battery estimate. `/api/resources` serves `health_record.record()` in the `RobotState.$defs.health` shape; `health_record.facts(record)` returns plain facts, and `health_record.panel()` draws the Home section. Existing `seams.robot_health` checks are appended to the record.

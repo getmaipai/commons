@@ -15,7 +15,18 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
-from maipai_bot_host import capabilities, dashboard_shell, health_record, identity, local_guard, mind, power_panel, seams, wake_methods
+from maipai_bot_host import (
+    capabilities,
+    dashboard_shell,
+    health_record,
+    identity,
+    local_guard,
+    mind,
+    power_panel,
+    room_talk_panel,
+    seams,
+    wake_methods,
+)
 from maipai_bot_host.cue import Cue, Phase
 from maipai_bot_host.dashboard.hooks import DashboardHooks
 from maipai_bot_host.dashboard.telemetry import TelemetryPump
@@ -25,6 +36,7 @@ from maipai_bot_host.expression.suppression import SuppressionContext
 from maipai_bot_host.hal.errors import BodyLost, NotSupported, OutOfEnvelope
 from maipai_bot_host.hal.seam import BodyProfile
 from maipai_bot_host.i18n import normalize
+from maipai_bot_host.presence import room_talk_view
 from maipai_bot_host.presence.arbitration import ArbitrationState
 
 # The only files served (from the hooks' ``static_dir``): the link page's own index.html is not one of them.
@@ -165,6 +177,8 @@ class _Handler(BaseHTTPRequestHandler):
             self._json(HTTPStatus.OK, self.server.pump.snapshot())
         elif path == power_panel.ROUTE and capabilities.supports(power_panel.CAPABILITY):
             self._json(HTTPStatus.OK, power_panel.reading())
+        elif path == room_talk_panel.ROUTE and capabilities.supports(room_talk_panel.CAPABILITY):
+            self._json(HTTPStatus.OK, room_talk_view.view())
         elif path == f"{identity.current().api_prefix}/wake":
             methods = wake_methods.current()
             if not methods:

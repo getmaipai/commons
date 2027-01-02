@@ -1,3 +1,11 @@
+## [0.143.0] - 2027-01-01
+
+### Added
+
+- `room_talk_panel`: a section on the shared Home page for a bot with `room_talk`. It shows whether the room is quiet or busy, the signs behind that, and whether hearing help is on and why. The dashboard serves it at `/api/room`.
+- `presence/room_talk_view.py`: the bot calls `update(RoomTalk.block())`; the panel reads from it. Memory only, no history. A block older than two minutes is dropped.
+- Duplex wire: Home to bot `{"type": "hearing_help", "on": bool, "reason": str}`. A malformed one is ignored.
+
 ## [0.142.0] - 2027-01-01
 
 ### Added
