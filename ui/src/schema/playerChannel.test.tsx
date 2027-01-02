@@ -29,4 +29,20 @@ describe("player channel row and quality menu", () => {
     expect(view.queryByRole("button", { name: "Unsubscribe" })).toBeNull();
     expect(view.getByRole("button", { name: "Quality" }).textContent).toBe("720p");
   });
+
+  test("draws the channel picture with the name's initial when it is missing, and opens the channel", async () => {
+    const calls: string[] = [];
+    globalThis.fetch = mock((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith("/data/watch")) return Promise.resolve(new Response(JSON.stringify([{ id: "v1", src: "/a.mp4", title: "Fixture", channel: "Bramble Workshop", avatar: "" }])));
+      calls.push(url);
+      return Promise.resolve(new Response(JSON.stringify({ ok: true })));
+    }) as unknown as typeof fetch;
+    const node = PageNodeSchema.parse({ type: "page", id: "p", title: "P", body: [{ type: "player", kind: "video", details: true, bind: { source: "package", path: "watch" }, channel: { name_field: "channel", avatar_field: "avatar", open: call("open") } }] }).body[0] as UiNode;
+    const view = renderWithQueryClient(<MemoryRouter><PackageScopeContext.Provider value={{ packageId: "video" }}><NodeRenderer node={node} state={{}} /></PackageScopeContext.Provider></MemoryRouter>);
+    const button = await view.findByRole("button", { name: /Bramble Workshop/ });
+    expect(button.querySelector('[data-slot="safe-image-initial"]')?.textContent).toBe("B");
+    fireEvent.click(button);
+    await waitFor(() => expect(calls.some((url) => url.endsWith("/open"))).toBe(true));
+  });
 });

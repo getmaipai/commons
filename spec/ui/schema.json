@@ -1469,6 +1469,29 @@
         }
       }
     },
+    "channel_header": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "bind", "name_field"],
+      "description": "Optional eager banner followed by the shared channel row. Draws nothing when the bound item or its name is absent.",
+      "properties": {
+        "type": { "const": "channel_header" },
+        "bind": { "$ref": "#/$defs/binding" },
+        "name_field": { "type": "string", "minLength": 1 },
+        "avatar_field": { "type": "string", "minLength": 1 },
+        "banner_field": { "type": "string", "minLength": 1 },
+        "meta_field": { "type": "string", "minLength": 1 },
+        "action": {
+          "type": "object", "additionalProperties": false,
+          "required": ["label", "on_label", "field", "action"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+            "on_label": { "type": "string", "minLength": 1, "maxLength": 40 },
+            "field": { "type": "string", "minLength": 1 },
+            "action": { "$ref": "#/$defs/action" }
+          }
+        }
+      }
+    },
     "list": {
       "type": "object",
       "additionalProperties": false,
@@ -1724,6 +1747,8 @@
           "type": "string",
           "description": "PARITY-01: dotted path to a same-origin image path (starting with `/`) drawn as a small round avatar (channel, artist) beside the caption. Empty draws none."
         },
+        "item_avatar_name_field": { "type": "string", "minLength": 1, "description": "Dotted path to the channel name used for the avatar's tinted initial when its picture is empty or broken." },
+        "eager_count": { "type": "integer", "minimum": 0, "maximum": 40, "description": "The first N rows' artwork and avatars load eagerly with high fetch priority; remaining rows stay lazy." },
         "item_badge_field": {
           "type": "string",
           "description": "MEDIA-PLAYER-01: dotted path to a short string drawn as the tile's corner badge (\"Saved\", \"On this phone\", \"Not saved\"); empty draws none."
@@ -1906,7 +1931,7 @@
             "options": {
               "type": "array",
               "minItems": 2,
-              "maxItems": 10,
+              "maxItems": 20,
               "items": {
                 "type": "object",
                 "additionalProperties": false,
@@ -3967,7 +3992,9 @@
           "description": "The publisher line under the title, with one follow toggle pressed while action.field of the item is true.",
           "properties": {
             "name_field": { "type": "string", "minLength": 1 },
+            "avatar_field": { "type": "string", "minLength": 1 },
             "meta_field": { "type": "string", "minLength": 1 },
+            "open": { "$ref": "#/$defs/action", "description": "Optional action dispatched with the item when the avatar and name button is pressed." },
             "action": {
               "type": "object",
               "additionalProperties": false,
