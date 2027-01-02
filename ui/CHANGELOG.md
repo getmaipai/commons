@@ -1,4 +1,8 @@
 
+## [ui-v0.5.1107] - 2027-01-02
+
+- Player actions take `menu` (actions naming one share a button; quality joins the last menu), up to 14; player menus are no longer painted over by the page; the floating video card keeps its transport showing.
+
 ## [ui-v0.5.1104] - 2027-01-02
 
 - `ApprovalCard`: a cut `detail` or a `change` keeps every allow (buttons and keys) off until it was opened and its end was on screen, and says why; Deny is never held. Change lines wrap. `ApprovalGroup`'s Allow all waits for the end of the list and leaves out what was not read.
