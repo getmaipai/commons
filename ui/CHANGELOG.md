@@ -1,3 +1,7 @@
+## [ui-v0.5.1125] - 2027-01-02
+
+- The background list can give one run its own Stop, and can take its own title.
+
 
 
 ## [ui-v0.5.1124] - 2027-01-02
