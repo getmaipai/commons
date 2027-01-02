@@ -58,6 +58,17 @@ describe("TabsList ink", () => {
     await waitFor(() => expect(list.style.getPropertyValue("--ink-x")).toBe("0px"))
   })
 
+  // A switch is one pill inside its track: no underline, and the trigger paints no second pill or ring outside it.
+  test("draws one pill: no underline, and a trigger the height of the track", () => {
+    const { getByRole } = render(
+      <Tabs defaultValue="one"><TabsList variant="ink" aria-label="Mode"><TabsTrigger value="one">One</TabsTrigger><TabsTrigger value="two">Two</TabsTrigger></TabsList></Tabs>,
+    )
+    expect(getByRole("tablist").querySelector("[data-slot='tabs-ink']")?.children.length).toBe(0)
+    const active = getByRole("tab", { name: "One" })
+    expect(active.className).toContain("group-data-[variant=ink]/tabs-list:h-full")
+    expect(active.className).not.toContain("group-data-[variant=ink]/tabs-list:data-active:bg-[var(--chip-press)]")
+  })
+
   test("disables ink transition for reduced motion", () => {
     document.documentElement.setAttribute("data-ease-motion", "calm")
     const { getByRole } = render(

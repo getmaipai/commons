@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1120] - 2027-01-02
+
+- An ink switch is one pill inside its track: no underline, and no second pill or ring outside it.
+
 ## [ui-v0.5.1119] - 2027-01-02
 
 - A sent message that quoted something shows the quote above its words.
