@@ -2,6 +2,10 @@
 
 - `media_shelf` takes `ranked` (numbered top-list rail) and `lift` (tiles grow under the pointer).
 
+## [ui-v0.5.1096] - 2027-01-02
+
+- Release of the ten-button player (ui 0.5.1095 was tagged without it).
+
 ## [ui-v0.5.1095] - 2027-01-02
 
 - A player takes up to ten action buttons (it wraps with `actions_wrap`).
