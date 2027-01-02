@@ -679,7 +679,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean; temporary: boolean;
             <ThreadScrollToBottom visible={follow.showJump} onJump={follow.jump} />
             {composerSuggestion === "only" ? null : <ThreadFollowupSuggestions disabledReason={engineDown} />}
             {ComposerQueue && (
-              <div data-slot="aui_composer-queue" className="-my-3 min-h-0 max-h-[40dvh] overflow-y-auto py-3 empty:hidden">
+              <div data-slot="aui_composer-queue" className="-my-3 flex min-h-0 max-h-[40dvh] md:max-h-[55dvh] flex-col gap-2 overflow-y-auto py-3 empty:hidden [&>*]:shrink-0">
                 <ComposerQueue />
               </div>
             )}

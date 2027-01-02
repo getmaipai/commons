@@ -1,15 +1,20 @@
-<<<<<<< HEAD
-## [ui-v0.5.1107] - 2027-01-02
-=======
+
+## [ui-v0.5.1109] - 2027-01-02
+
+- A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
+
+## [ui-v0.5.1108] - 2027-01-02
+
+- A compact composer's mode words keep their own width, so they no longer spill into the level beside them.
+- Held cards and queued messages keep a gap; on a desktop the queue may take 55% of the height. The changed files card stands off its neighbors.
 
 ## [ui-v0.5.1107] - 2027-01-02
 
 - Player actions take `menu` (actions naming one share a button; quality joins the last menu), up to 14; player menus are no longer painted over by the page; the floating video card keeps its transport showing.
 
 ## [ui-v0.5.1104] - 2027-01-02
->>>>>>> origin/main
 
-- A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
+- `ApprovalCard`: a cut `detail` or a `change` keeps every allow (buttons and keys) off until it was opened and its end was on screen, and says why; Deny is never held. Change lines wrap. `ApprovalGroup`'s Allow all waits for the end of the list and leaves out what was not read.
 
 ## [ui-v0.5.1106] - 2027-01-02
 
@@ -18,10 +23,6 @@
 ## [ui-v0.5.1105] - 2027-01-02
 
 - A channel page header has a large avatar and name, and no empty strip when the channel has no banner picture.
-
-## [ui-v0.5.1104] - 2027-01-02
-
-- `ApprovalCard`: a cut `detail` or a `change` keeps every allow (buttons and keys) off until it was opened and its end was on screen, and says why; Deny is never held. Change lines wrap. `ApprovalGroup`'s Allow all waits for the end of the list and leaves out what was not read.
 
 ## [ui-v0.5.1104] - 2027-01-02
 

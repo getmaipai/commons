@@ -1,12 +1,12 @@
 
 
+## [spec-v0.1.674] - 2027-01-02
+
+- A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
+
 ## [spec-v0.1.673] - 2027-01-02
 
-<<<<<<< HEAD
-- A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
-=======
 - Player actions take `menu` (actions naming one share a button; quality joins the last menu), up to 14; player menus are no longer painted over by the page; the floating video card keeps its transport showing.
->>>>>>> origin/main
 
 ## [spec-v0.1.672] - 2027-01-02
 

@@ -229,15 +229,11 @@
 }
 
 [data-slot="aui_composer-shell"][data-density="compact"] .aui-composer-action-wrapper [data-slot="composer-mode-pill"] button,
+[data-slot="aui_composer-shell"][data-density="compact"] .aui-composer-action-wrapper [data-slot="mode-control"] button,
 [data-slot="aui_composer-shell"][data-density="compact"] .aui-composer-action-wrapper [data-group] {
   width: auto;
   padding-inline: 8px;
   font-size: var(--composer-compact-label-size, 13px);
-}
-
-/* The mode and the level sit side by side as plain words; the space keeps them from reading as one phrase. */
-[data-slot="aui_composer-shell"][data-density="compact"] .aui-composer-action-wrapper [data-slot="composer-mode-text"] {
-  margin-inline: 6px 10px;
 }
 
 [data-slot="aui_composer-shell"][data-density="compact"] .aui-composer-action-wrapper [data-slot="composer-chips"] {
