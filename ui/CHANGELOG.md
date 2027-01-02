@@ -1,3 +1,7 @@
+## [ui-v0.5.1085] - 2027-01-01
+
+- `media_shelf` draws named channel initials and eagerly loads the first `eager_count` rows; player channels gain avatars and open actions, and `channel_header` shares the channel row.
+
 ## [ui-v0.5.1084] - 2027-01-01
 
 - App scoped header search keeps the current query in its trigger and prefilled search field.

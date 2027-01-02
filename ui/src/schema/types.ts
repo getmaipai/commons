@@ -148,6 +148,13 @@ export const CreationHeaderNodeSchema = z.object({
 });
 export type CreationHeaderNode = z.infer<typeof CreationHeaderNodeSchema>;
 
+export const ChannelHeaderNodeSchema = z.object({
+  type: z.literal("channel_header"), bind: BindingSchema,
+  name_field: z.string().min(1), avatar_field: z.string().min(1).optional(), banner_field: z.string().min(1).optional(), meta_field: z.string().min(1).optional(),
+  action: z.object({ label: z.string().min(1).max(40), on_label: z.string().min(1).max(40), field: z.string().min(1), action: ActionSchema }).strict().optional(),
+}).strict();
+export type ChannelHeaderNode = z.infer<typeof ChannelHeaderNodeSchema>;
+
 export const FormNodeSchema = z.object({
   type: z.literal("form"),
   fields: z
@@ -218,7 +225,7 @@ export type CardGridNode = z.infer<typeof CardGridNodeSchema>;
 export const ChoiceControlSchema = z.object({
   state: z.string().regex(/^[a-z][a-z0-9_]*$/).max(40),
   label: z.string().min(1).max(40),
-  options: z.array(z.object({ value: z.string().min(1).max(40), label: z.string().min(1).max(40) }).strict()).min(2).max(10),
+  options: z.array(z.object({ value: z.string().min(1).max(40), label: z.string().min(1).max(40) }).strict()).min(2).max(20),
 }).strict();
 export type ChoiceControl = z.infer<typeof ChoiceControlSchema>;
 
@@ -246,6 +253,8 @@ export const MediaShelfNodeSchema = z.object({
   item_media_field: z.string(),
   item_progress_field: z.string().optional(),
   item_avatar_field: z.string().optional(),
+  item_avatar_name_field: z.string().optional(),
+  eager_count: z.number().int().min(0).max(40).optional(),
   item_badge_field: z.string().optional(),
   // MEDIA-PARITY-02: `dot` draws the badge field as a small unplayed dot instead of a label; `reorder` adds drag handles and Move buttons.
   item_badge_presentation: z.enum(["label", "dot"]).optional(),
@@ -415,7 +424,9 @@ export const PlayerNodeSchema = z.object({
   // The channel (publisher) line under the title, with one follow toggle pressed while `action.field` of the item is true.
   channel: z.object({
     name_field: z.string().min(1),
+    avatar_field: z.string().min(1).optional(),
     meta_field: z.string().min(1).optional(),
+    open: ActionSchema.optional(),
     action: z.object({ label: z.string().min(1).max(40), on_label: z.string().min(1).max(40), field: z.string().min(1), action: ActionSchema }).strict().optional(),
   }).strict().optional(),
   // A picture-quality menu at the end of the actions row: rows `{ label, value }` from `options_field`, the current one named by `value_field`.
@@ -1318,6 +1329,7 @@ export type UiNode =
   | JobProgressNode
   | ClipCompareNode
   | CreationHeaderNode
+  | ChannelHeaderNode
   | ListNode
   | CardGridNode
   | MediaShelfNode
@@ -1361,6 +1373,7 @@ export const UiNodeSchema: z.ZodType<UiNode> = z.lazy(() =>
   JobProgressNodeSchema,
   ClipCompareNodeSchema,
     CreationHeaderNodeSchema,
+    ChannelHeaderNodeSchema,
     ListNodeSchema,
     CardGridNodeSchema,
     MediaShelfNodeSchema,
@@ -1407,6 +1420,7 @@ export const NODE_TYPES = [
   "job_progress",
   "clip_compare",
   "creation_header",
+  "channel_header",
   "list",
   "card_grid",
   "media_shelf",

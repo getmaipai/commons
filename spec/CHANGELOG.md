@@ -1,3 +1,7 @@
+## [spec-v0.1.660] - 2027-01-01
+
+- UI schema: add shelf avatar names and eager counts, player channel avatars and open actions, and the `channel_header` node. Additive.
+
 ## [spec-v0.1.659] - 2027-01-01
 
 - Discretion (docs/design/reachy-experience/discretion-design.md, phase 1). New schemas `discretion-topics`, `discretion-scenarios`, `discretion-audience-state`, `discretion-verdict`, `discretion-log-entry`; shipped data `discretion/topics.json` (55 topics) and `discretion/scenarios.json` (82 judge scenarios, each with structured listeners). `memory-record` gains optional `discretion`, `discretion_topics`, `source_kind`, `discretion_owner`, `audience`, `subjects`, `release_at`, `fades_at`, `label_source`. All additive.

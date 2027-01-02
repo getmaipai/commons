@@ -87,6 +87,7 @@ import type {
   EpisodeListNode,
   BillboardNode,
   PlayerNode,
+  ChannelHeaderNode,
   ReaderNode,
   PlayerActionNode,
   DetailPaneNode,
@@ -1755,6 +1756,9 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
             onSelect={selectMode ? (row) => setSelected((old) => { const next = new Set(old); if (next.has(keyOf(row))) next.delete(keyOf(row)); else next.add(keyOf(row)); return next; }) : node.on_select ? (row) => dispatch(node.on_select!, [row]) : undefined}
             renderCaption={(row) => {
               const avatar = node.item_avatar_field ? localPicture(readField(row, node.item_avatar_field)) : null;
+              const avatarName = node.item_avatar_name_field ? readField(row, node.item_avatar_name_field) : undefined;
+              const showAvatar = Boolean(avatar) || (node.item_avatar_name_field !== undefined && typeof avatarName === "string" && avatarName.length > 0);
+              const eager = node.eager_count !== undefined && items.indexOf(row) < node.eager_count;
               const words = (
                 <span className="flex min-w-0 flex-col">
                   <span className={node.orientation === "vertical" && node.density !== "compact" ? "line-clamp-2 text-sm font-semibold" : "truncate text-sm font-semibold"}>{String(readField(row, node.item_label_field))}</span>
@@ -1763,9 +1767,9 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
                   ) : null}
                 </span>
               );
-              return avatar ? (
+              return showAvatar ? (
                 <span className="flex min-w-0 items-center gap-2" data-slot="shelf-avatar-caption">
-                  <SafeImage src={avatar} kind="music" alt="" className="size-9 shrink-0 rounded-full object-cover" />
+                  <SafeImage src={avatar} kind="person" {...(node.item_avatar_name_field && typeof avatarName === "string" ? { tintSeed: avatarName, initialOnly: true } : {})} alt="" loading={node.eager_count === undefined ? "lazy" : eager ? "eager" : "lazy"} {...(eager ? { fetchPriority: "high" as const } : {})} className="size-9 shrink-0 rounded-full object-cover" />
                   {words}
                 </span>
               ) : words;
@@ -1773,7 +1777,8 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
             renderItem={(row) => {
               const src = localPicture(readField(row, node.item_media_field));
               if (node.media_loop && node.item_loop_field) return <LoopPoster poster={src} loop={localVideo(readField(row, node.item_loop_field))} kind={pictureKind(readField(row, "kind"))} />;
-              return <SafeImage src={src} kind={pictureKind(readField(row, "kind"))} tintSeed={String(readField(row, node.item_label_field) ?? "")} alt="" className="h-full w-full object-cover" {...(node.fallback_art ? { fallbackArt: node.fallback_art, artSeed: String(readField(row, node.art_seed_field ?? "id") ?? ""), loadingSkeleton: true } : {})} />;
+              const eager = node.eager_count !== undefined && items.indexOf(row) < node.eager_count;
+              return <SafeImage src={src} kind={pictureKind(readField(row, "kind"))} tintSeed={String(readField(row, node.item_label_field) ?? "")} alt="" loading={eager ? "eager" : "lazy"} {...(eager ? { fetchPriority: "high" as const } : {})} className="h-full w-full object-cover" {...(node.fallback_art ? { fallbackArt: node.fallback_art, artSeed: String(readField(row, node.art_seed_field ?? "id") ?? ""), loadingSkeleton: true } : {})} />;
             }}
             getProgress={node.item_progress_field ? (row) => Number(readField(row, node.item_progress_field!)) : undefined}
             renderBadge={
@@ -2581,19 +2586,30 @@ function PlayerActions({ actions, item, dispatch, wrap, getPosition, children }:
 }
 
 /** The publisher line: its name, an optional second fact, and one follow toggle. */
-function PlayerChannel({ channel, item, dispatch }: { channel: NonNullable<PlayerNode["channel"]>; item: Row; dispatch: ReturnType<typeof useDispatchAction>["dispatch"] }) {
+function PlayerChannel({ channel, item, dispatch, header = false }: { channel: NonNullable<PlayerNode["channel"]> | ChannelHeaderNode; item: Row; dispatch: ReturnType<typeof useDispatchAction>["dispatch"]; header?: boolean }) {
   const name = readField(item, channel.name_field);
   if (typeof name !== "string" || !name) return null;
+  const avatarPath = "avatar_field" in channel && channel.avatar_field ? localPicture(readField(item, channel.avatar_field)) : null;
   const meta = channel.meta_field ? readField(item, channel.meta_field) : undefined;
   const follow = channel.action;
   const on = follow ? readField(item, follow.field) === true : false;
+  const identity = <><SafeImage src={avatarPath} kind="person" {...("avatar_field" in channel && channel.avatar_field ? { tintSeed: name, initialOnly: true } : {})} loading="eager" fetchPriority="high" alt="" className={header ? "size-14 shrink-0 rounded-full object-cover" : "size-9 shrink-0 rounded-full object-cover"} /><span className="truncate text-sm font-semibold">{name}</span></>;
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-3 py-1" data-slot="player-channel">
-      <span className="truncate text-sm font-semibold">{name}</span>
+      {"open" in channel && channel.open ? <Button type="button" variant="ghost" size="sm" className="min-w-0" onClick={() => dispatch(channel.open!, [item])}>{identity}</Button> : "avatar_field" in channel && channel.avatar_field ? <span className="flex min-w-0 items-center gap-2">{identity}</span> : <span className="truncate text-sm font-semibold">{name}</span>}
       {typeof meta === "string" && meta ? <span className="text-sm text-muted-foreground">{meta}</span> : null}
       {follow ? <Button type="button" size="sm" variant={on ? "secondary" : "default"} className="rounded-full px-4" aria-pressed={on} onClick={() => dispatch(follow.action, [{ ...item, on: !on }])}>{on ? follow.on_label : follow.label}</Button> : null}
     </div>
   );
+}
+
+function ChannelHeaderNodeView({ node, state }: { node: ChannelHeaderNode; state: Row }) {
+  const query = useBinding<Row | Row[]>(node.bind, state);
+  const { dispatch } = useDispatchAction();
+  const item = Array.isArray(query.data) ? query.data[0] : query.data;
+  if (!item || typeof readField(item, node.name_field) !== "string" || !readField(item, node.name_field)) return null;
+  const banner = node.banner_field ? localPicture(readField(item, node.banner_field)) : null;
+  return <div className="flex min-w-0 flex-col gap-3" data-slot="channel-header">{node.banner_field ? <SafeImage src={banner} kind="picture" alt="" loading="eager" fetchPriority="high" className="h-40 w-full rounded-xl object-cover" /> : null}<PlayerChannel channel={{ name_field: node.name_field, avatar_field: node.avatar_field, meta_field: node.meta_field, action: node.action }} item={item} dispatch={dispatch} header /></div>;
 }
 
 /** The quality menu at the end of the actions row; nothing when the item names no options. */
@@ -3061,6 +3077,8 @@ export function NodeRenderer({ node, state = {} }: { node: UiNode; state?: Row }
       return <ProgressNodeView node={node} />;
     case "creation_header":
       return <CreationHeaderNodeView node={node} state={state} />;
+    case "channel_header":
+      return <ChannelHeaderNodeView node={node} state={state} />;
     case "message_thread":
       return <ExternallyMountedNodeView label="message_thread" />;
     case "settings_editor":
