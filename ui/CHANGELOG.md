@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1106] - 2027-01-02
+
+- The cinema billboard has a wider text column, so a long title shows on two full lines.
+
 ## [ui-v0.5.1105] - 2027-01-02
 
 - A channel page header has a large avatar and name, and no empty strip when the channel has no banner picture.
