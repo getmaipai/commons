@@ -1,5 +1,5 @@
 
-## [ui-v0.5.1113] - 2027-01-02
+## [ui-v0.5.1114] - 2027-01-02
 
 - A text attachment made with `pastedTextAttachment` shows as a "Pasted text, N lines" card that opens in full, in the composer and the sent bubble. `readPastedText` splits a stored message back.
 
