@@ -96,3 +96,15 @@ describe("Allow waits until a cut request was read to its end", () => {
     expect(button(view, "Allow all").disabled).toBe(false);
   });
 });
+
+describe("a detail shown open from the start", () => {
+  test("still holds Allow until its end was on screen, and again for a new text", () => {
+    const view = render(<ApprovalCard state="request" title="Run" subtitle="x" detail={long} detailOpen onDecide={() => {}} />);
+    expect(button(view, "Allow once").disabled).toBe(true);
+    seeAll();
+    expect(button(view, "Allow once").disabled).toBe(false);
+    view.rerender(<ApprovalCard state="request" title="Run" subtitle="x" detail={`${long} --force`} detailOpen onDecide={() => {}} />);
+    expect(button(view, "Allow once").disabled).toBe(true);
+    expect(view.container.querySelector('[data-slot="approval-detail"] [data-slot="approval-end"]')).toBeTruthy();
+  });
+});

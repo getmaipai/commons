@@ -94,8 +94,8 @@ export function ReadEnd({ onSeen, as: Tag = "span" }: { onSeen: () => void; as?:
  * returns a promise, answers are off until it settles, and "lost" is said;
  * `markLookalikes` marks hidden and look-alike characters in `command` and `detail`.
  * `reason` says why it asks; a long `detail` is cut to three lines with a More
- * button; a cut `detail` or a `change` keeps every allow off until it was
- * opened and its end was on screen (Deny is never held), and `onRead` says when;
+ * button (`detailOpen` shows the whole of it from the start, in a scrolling box, for text the person must read before they answer);
+ * a cut `detail` or a `change` keeps every allow off until it was opened and its end was on screen (Deny is never held), and `onRead` says when;
  * `onShowScreen` offers "Show the agent's screen"; `sending` holds the
  * answers while the caller's answer goes.
  */
@@ -111,6 +111,7 @@ export function ApprovalCard({
   statusLabels,
   allowHint,
   detail,
+  detailOpen,
   reason,
   onInstead,
   onShowScreen,
@@ -142,6 +143,7 @@ export function ApprovalCard({
   | "statusLabels"
   | "allowHint"
   | "detail"
+  | "detailOpen"
   | "reason"
   | "onInstead"
   | "onShowScreen"
@@ -170,6 +172,7 @@ export function ApprovalCard({
   allowHint?: ReactNode;
   /** The exact command, path or host behind the ask. */
   detail?: string | undefined;
+  detailOpen?: boolean | undefined;
   /** Why it is asking, in a sentence. */
   reason?: string | undefined;
   /** "No, do this instead": gets the person's words. */
@@ -203,8 +206,9 @@ export function ApprovalCard({
   const [instead, setInstead] = useState<string | null>(null);
   const long = detail !== undefined && isCut(detail);
   const contentKey = approvalContentKey(command, detail, change);
-  const [openKey, setOpenKey] = useState<string | null>(null);
-  const more = openKey === contentKey;
+  // What the person opened or closed counts for this text only; a new text starts as the caller asks.
+  const [toggled, setToggled] = useState({ key: "", open: false });
+  const more = toggled.key === contentKey ? toggled.open : detailOpen === true;
   const [read, setRead] = useState({ key: "", detail: false, change: false });
   const hasRead = (part: "detail" | "change"): boolean => read.key === contentKey && read[part];
   const markRead = (part: "detail" | "change") => () => setRead((was) => ({ ...(was.key === contentKey ? was : { key: contentKey, detail: false, change: false }), [part]: true }));
@@ -323,10 +327,13 @@ export function ApprovalCard({
             "text-foreground/70 rounded-xl px-3.5 py-2.5 font-mono text-xs whitespace-pre-wrap break-words",
           )}
         >
-          <span className={cn("block", long && !more && "line-clamp-3")}>{marked(detail)}</span>
-          {long && more && state === "request" ? <ReadEnd key={contentKey} onSeen={markRead("detail")} /> : null}
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling box must take the keyboard, or its end can never be read */}
+          <span tabIndex={detailOpen && more ? 0 : undefined} className={cn("block", long && !more && "line-clamp-3", detailOpen && more && "max-h-80 overflow-y-auto")}>
+            {marked(detail)}
+            {long && more && state === "request" ? <ReadEnd key={contentKey} onSeen={markRead("detail")} /> : null}
+          </span>
           {long ? (
-            <button type="button" aria-expanded={more} onClick={() => setOpenKey(more ? null : contentKey)} className="text-muted-foreground hover:text-foreground mt-1 font-sans text-xs font-medium underline underline-offset-2">
+            <button type="button" aria-expanded={more} onClick={() => setToggled({ key: contentKey, open: !more })} className="text-muted-foreground hover:text-foreground mt-1 font-sans text-xs font-medium underline underline-offset-2">
               {more ? i18n._({ id: "ui.Less", message: "Less" }) : i18n._({ id: "ui.More", message: "More" })}
             </button>
           ) : null}

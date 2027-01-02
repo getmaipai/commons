@@ -1,6 +1,14 @@
-## [ui-v0.5.1100] - 2027-01-02
+## [ui-v0.5.1103] - 2027-01-02
 
 - `ApprovalCard`: a cut `detail` or a `change` keeps every allow (buttons and keys) off until it was opened and its end was on screen, and says why; Deny is never held. Change lines wrap. `ApprovalGroup`'s Allow all waits for the end of the list and leaves out what was not read.
+
+## [ui-v0.5.1102] - 2027-01-02
+
+- The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.
+
+## [ui-v0.5.1100] - 2027-01-02
+
+- `ApprovalCard` takes `detailOpen`: a long `detail` is shown whole from the start, in a scrolling box.
 
 ## [ui-v0.5.1099] - 2027-01-02
 

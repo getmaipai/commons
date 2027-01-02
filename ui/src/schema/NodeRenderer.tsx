@@ -2346,6 +2346,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
               upNext={upNext && typeof upNext.id === "string" ? upNext : undefined}
               autoplayNext={node.autoplay_next}
               autoPip={node.auto_pip}
+              waiting={waitingOf(node, r, field("chapters", "chapters"), dispatchPlayer)}
               shuffle={audioLayout ? host?.playMode?.shuffle : undefined}
               repeat={audioLayout ? host?.playMode?.repeat : undefined}
               onShuffle={audioLayout && host?.playMode ? () => host.playMode!.onShuffle() : undefined}
@@ -2551,6 +2552,26 @@ function PlayerDetails({ title, subtitle, facts, description, descriptionMore, c
 
 /** MEDIA-POLISH-01: the actions row under the title (Like, Watch later): pill buttons in one row that scrolls sideways
  * on a phone. A button with a `field` is a toggle, pressed while that field of the item is true. */
+/** The break card's facts, all read from the row the player already holds: nothing is asked for to draw it. */
+function waitingOf(node: PlayerNode, item: Row, chaptersField: string, dispatch: ReturnType<typeof useDispatchAction>["dispatch"]) {
+  const until = node.waiting ? Number(readField(item, node.waiting.until_field)) : 0;
+  if (!node.waiting || !Number.isFinite(until) || until <= Date.now()) return undefined;
+  const chapters = (readField(item, chaptersField) as Array<{ title?: string }> | undefined) ?? [];
+  const next = readField(item, "up_next") as { title?: string } | undefined;
+  const onMusic = node.waiting.on_music;
+  return {
+    until,
+    art: localPicture(readField(item, node.fields?.poster ?? "poster")) ?? undefined,
+    panels: [
+      { heading: i18n._({ id: "ui.In this video", message: "In this video" }), lines: chapters.map((chapter) => chapter.title ?? "").filter(Boolean).slice(0, 3) },
+      { heading: i18n._({ id: "ui.Up next", message: "Up next" }), lines: next?.title ? [next.title] : [] },
+    ],
+    music: node.waiting.music_field ? readField(item, node.waiting.music_field) === true : false,
+    onMusic: onMusic ? (on: boolean) => dispatch(onMusic, [{ ...item, on }]) : undefined,
+    onBack: () => window.history.back(),
+  };
+}
+
 function PlayerActions({ actions, item, dispatch, wrap, getPosition, children }: { actions: PlayerActionNode[]; item: Row; dispatch: ReturnType<typeof useDispatchAction>["dispatch"]; wrap?: boolean; getPosition?: () => number; children?: ReactNode }) {
   const [busy, setBusy] = useState<string | null>(null);
   return (

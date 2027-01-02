@@ -38,7 +38,8 @@ describe("Citation on a touch screen", () => {
     expect(await view.findByText("All about frogs")).toBeTruthy();
     tap(chip);
     await waitFor(() => expect(view.queryByText("All about frogs")).toBeNull());
-  });
+    // The same allowance as the test below: a loaded machine pushed it past the default 5 s (three lands in a row, 2027-01-02).
+  }, 20_000);
 
   test("a tap elsewhere closes it", async () => {
     const view = render(<Harness />);
