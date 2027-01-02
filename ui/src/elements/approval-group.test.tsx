@@ -1,8 +1,11 @@
-import { afterEach, describe, expect, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { cleanup, fireEvent, render, waitFor, within } from "@testing-library/react";
+import { stubIntersection } from "../../tests/stubIntersection";
 import { ApprovalGroup, type ApprovalGroupItem } from "./approval-group";
 
-afterEach(cleanup);
+let screenStub: ReturnType<typeof stubIntersection>;
+beforeEach(() => { screenStub = stubIntersection({ auto: true }); });
+afterEach(() => { cleanup(); screenStub.restore(); });
 const item = (id: string, over: Partial<ApprovalGroupItem> = {}): ApprovalGroupItem => ({ id, title: `Ask ${id}`, subtitle: "x", detail: `echo ${id}`, ...over });
 const calls: [string, string][] = [];
 const allAt: string[][] = [];

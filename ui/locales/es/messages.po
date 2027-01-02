@@ -82,7 +82,7 @@ msgid "ui.{count, plural, one {# failed} other {# failed}}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:297
+#: src/elements/approval-card.tsx:361
 #, needs-review
 msgid "ui.{count, plural, one {# file will be deleted} other {# files will be deleted}}"
 msgstr "{count, plural, one {Se eliminará # archivo} other {Se eliminarán # archivos}}"
@@ -191,7 +191,7 @@ msgid "ui.{count} queued"
 msgstr "{count} en cola"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-group.tsx:81
+#: src/elements/approval-group.tsx:88
 #, needs-review
 msgid "ui.{count} requests waiting"
 msgstr "{count} solicitudes en espera"
@@ -1654,26 +1654,32 @@ msgid "ui.Allow"
 msgstr "Permitir"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-group.tsx:85
+#: src/elements/approval-group.tsx:92
 #, needs-review
 msgid "ui.Allow all"
 msgstr "Permitir todo"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-group.tsx:86
+#: src/elements/approval-group.tsx:93
 #, needs-review
 msgid "ui.Allow all {count} that can be"
 msgstr "Permitir las {count} que se pueden"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:407
+#: src/elements/approval-group.tsx:99
+#, needs-review
+msgid "ui.Allow all only covers requests you have read to the end."
+msgstr "Permitir todo solo incluye las solicitudes que hayas leído hasta el final."
+
+#. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:481
 #, needs-review
 msgid "ui.Allow for this session"
 msgstr "Permitir en esta sesión"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:396
-#: src/elements/approval-card.tsx:450
+#: src/elements/approval-card.tsx:470
+#: src/elements/approval-card.tsx:524
 #, needs-review
 msgid "ui.Allow once"
 msgstr "Permitir una vez"
@@ -1715,7 +1721,7 @@ msgstr "Alternativas"
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:323
-#: src/elements/approval-card.tsx:437
+#: src/elements/approval-card.tsx:511
 #: src/elements/tool-fallback.aui.tsx:400
 #, needs-review
 msgid "ui.Always allow"
@@ -1795,7 +1801,7 @@ msgid "ui.Approve"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:463
+#: src/elements/approval-card.tsx:537
 #, needs-review
 msgid "ui.Approved, running"
 msgstr "Aprobado, en ejecución"
@@ -2218,7 +2224,7 @@ msgstr "Puede ver"
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:65
 #: src/elements/adult-lock.tsx:376
-#: src/elements/approval-card.tsx:344
+#: src/elements/approval-card.tsx:418
 #: src/elements/feedback-dialog.tsx:174
 #: src/elements/image-editor.tsx:1740
 #: src/elements/image-editor.tsx:1767
@@ -2325,7 +2331,7 @@ msgid "ui.Card size"
 msgstr "Tamaño de la tarjeta"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:287
+#: src/elements/approval-card.tsx:349
 #: src/elements/composer-agent-panel.tsx:109
 #: src/elements/prompt-bar.tsx:1043
 #: src/settings/LocationField.tsx:249
@@ -3517,7 +3523,7 @@ msgid "ui.Delete this project? Its chats stay."
 msgstr "¿Eliminar este proyecto? Tus chats se quedan."
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:468
+#: src/elements/approval-card.tsx:542
 #, needs-review
 msgid "ui.Denied"
 msgstr "Denegado"
@@ -3526,7 +3532,7 @@ msgstr "Denegado"
 #: src/assistant-ui/tool-fallback.aui.tsx:324
 #: src/assistant-ui/tool-fallback.aui.tsx:620
 #: src/assistant-ui/tool-fallback.aui.tsx:676
-#: src/elements/approval-card.tsx:417
+#: src/elements/approval-card.tsx:491
 #: src/elements/tool-fallback.aui.tsx:401
 #: src/elements/tool-fallback.aui.tsx:686
 #: src/elements/tool-fallback.aui.tsx:741
@@ -4295,7 +4301,7 @@ msgid "ui.Events"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:306
+#: src/elements/approval-card.tsx:372
 #, needs-review
 msgid "ui.Every one of them is saved in git."
 msgstr "Todos están guardados en git."
@@ -4622,7 +4628,7 @@ msgid "ui.Finished lately"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:473
+#: src/elements/approval-card.tsx:547
 #, needs-review
 msgid "ui.Finished with exit 0"
 msgstr "Terminó con código de salida 0"
@@ -5720,7 +5726,7 @@ msgid "ui.Length, seconds"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:276
+#: src/elements/approval-card.tsx:337
 #, needs-review
 msgid "ui.Less"
 msgstr "Menos"
@@ -6282,7 +6288,7 @@ msgid "ui.Marked as read."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:319
+#: src/elements/approval-card.tsx:393
 #, needs-review
 msgid "ui.Marked characters look like others or are hidden. Check them before you allow this."
 msgstr "Los caracteres marcados se parecen a otros o están ocultos. Revísalos antes de permitirlo."
@@ -6544,7 +6550,7 @@ msgstr "Fase lunar"
 
 #. js-lingui-explicit-id
 #: src/dashboard/components/ui/breadcrumb.tsx:113
-#: src/elements/approval-card.tsx:276
+#: src/elements/approval-card.tsx:337
 #: src/elements/composer-parts.tsx:528
 #: src/elements/creation-header.tsx:101
 #: src/elements/creation-header.tsx:145
@@ -6966,7 +6972,7 @@ msgid "ui.New cover"
 msgstr "Nueva portada"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:287
+#: src/elements/approval-card.tsx:349
 #, needs-review
 msgid "ui.New file"
 msgstr "Archivo nuevo"
@@ -7380,7 +7386,7 @@ msgid "ui.No web results found."
 msgstr "No hay resultados en la web."
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:422
+#: src/elements/approval-card.tsx:496
 #, needs-review
 msgid "ui.No, do this instead"
 msgstr "No, haz esto en su lugar"
@@ -7487,7 +7493,7 @@ msgid "ui.Not reported"
 msgstr "Sin reportar"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:300
+#: src/elements/approval-card.tsx:364
 #, needs-review
 msgid "ui.Not saved in git, so they cannot be brought back:"
 msgstr "No guardados en git, así que no se pueden recuperar:"
@@ -10110,6 +10116,12 @@ msgid "ui.scroll the page"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:387
+#, needs-review
+msgid "ui.Scroll to the end of what this would do before you allow it."
+msgstr "Desplázate hasta el final de lo que haría antes de permitirlo."
+
+#. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:359
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:377
 #: src/dashboard/layouts/full/vertical/rail/AppRail.tsx:259
@@ -10377,7 +10389,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:514
-#: src/elements/approval-card.tsx:347
+#: src/elements/approval-card.tsx:421
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/empty-state.tsx:101
 #: src/elements/tool-fallback.aui.tsx:585
@@ -10438,7 +10450,7 @@ msgid "ui.Send to {name}"
 msgstr "Enviar a {name}"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:382
+#: src/elements/approval-card.tsx:456
 #, needs-review
 msgid "ui.Sending"
 msgstr "Enviando"
@@ -10794,7 +10806,7 @@ msgid "ui.Show sidebar"
 msgstr "Mostrar barra lateral"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:427
+#: src/elements/approval-card.tsx:501
 #, needs-review
 msgid "ui.Show the agent's screen"
 msgstr "Ver la pantalla del agente"
@@ -12185,7 +12197,7 @@ msgid "ui.This browser cannot share its location. Choose a saved place instead."
 msgstr "Este navegador no puede compartir su ubicación. Elige un lugar guardado en su lugar."
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:313
+#: src/elements/approval-card.tsx:379
 #, needs-review
 msgid "ui.This change cannot be shown in full, so it cannot be allowed. Say no, or say what to do instead."
 msgstr "Este cambio no se puede mostrar completo, así que no se puede permitir. Di que no o indica qué hacer en su lugar."
@@ -12244,6 +12256,12 @@ msgstr ""
 #: src/stack/StackOsUpdatesPage.tsx:103
 msgid "ui.This installs {count} updates now. It does not restart the computer. Programs that are updated may need a restart of their own."
 msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/approval-card.tsx:386
+#, needs-review
+msgid "ui.This is cut short. Choose More and read to the end before you allow it."
+msgstr "Esto está recortado. Elige Más y léelo hasta el final antes de permitirlo."
 
 #. js-lingui-explicit-id
 #: src/schema/NodeRenderer.tsx:2247
@@ -13482,7 +13500,7 @@ msgid "ui.What the Stack sent in the last 30 days. The message text is not kept.
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:332
+#: src/elements/approval-card.tsx:406
 #, needs-review
 msgid "ui.What to do instead"
 msgstr "Qué hacer en su lugar"
@@ -13780,7 +13798,7 @@ msgid "ui.You said"
 msgstr "Dijiste"
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:325
+#: src/elements/approval-card.tsx:399
 #, needs-review
 msgid "ui.Your answer did not arrive. Check your connection, then choose again."
 msgstr "Tu respuesta no llegó. Revisa la conexión y elige de nuevo."

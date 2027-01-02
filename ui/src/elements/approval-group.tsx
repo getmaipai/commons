@@ -3,7 +3,7 @@
 import { i18n } from "@/kit/i18n";
 import { useEffect, useState, type ComponentProps } from "react";
 import { cn } from "cn";
-import { ApprovalCard, type ApprovalChange, type ApprovalDecision, type ApprovalScope, type ApprovalStatusLabels } from "./approval-card";
+import { ApprovalCard, ReadEnd, approvalContentKey, needsReading, type ApprovalChange, type ApprovalDecision, type ApprovalScope, type ApprovalStatusLabels } from "./approval-card";
 import { attentionPaper, inkButton } from "./surfaces";
 import { hasLookalikes } from "./lookalikes";
 
@@ -39,6 +39,7 @@ const row = "max-w-none rounded-none border-0 bg-transparent p-0 shadow-none dar
 /**
  * Several waiting requests as one card: yes or no for each, and Allow all for the ones that can be read in full and carry no hidden or look-alike characters.
  * Allow all answers only the requests on screen when it is pressed, and waits `armMs` again whenever the set changes.
+ * Allow all also waits until the end of the list was on screen, and leaves out a request that is cut or scrolled and not yet read to its end.
  * Keys are never bound here: one key press must not answer several requests.
  */
 export function ApprovalGroup({
@@ -58,7 +59,11 @@ export function ApprovalGroup({
   armMs?: number | undefined;
   markLookalikes?: boolean | undefined;
 }) {
-  const allowable = items.filter(inAllowAll).map((item) => item.id);
+  const [read, setRead] = useState<Record<string, string>>({});
+  const contentKey = (item: ApprovalGroupItem) => approvalContentKey(undefined, item.detail, item.change);
+  const waitsForReading = (item: ApprovalGroupItem) => needsReading(item.detail, item.change) && read[item.id] !== contentKey(item);
+  const candidates = items.filter(inAllowAll);
+  const allowable = candidates.filter((item) => !waitsForReading(item)).map((item) => item.id);
   const armKey = items.map((item) => item.id).join("\n");
   const [armedKey, setArmedKey] = useState<string | null>(null);
   const armed = armMs <= 0 || armedKey === armKey;
@@ -67,6 +72,8 @@ export function ApprovalGroup({
     const timer = setTimeout(() => setArmedKey(armKey), armMs);
     return () => clearTimeout(timer);
   }, [armKey, armMs]);
+  const [listEndSeen, setListEndSeen] = useState<string | null>(null);
+  const listRead = listEndSeen === armKey;
   const [busy, setBusy] = useState(false);
   const allowAll = () => {
     const reply = onAllowAll(allowable);
@@ -80,14 +87,20 @@ export function ApprovalGroup({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-[13.5px] font-medium">{i18n._({ id: "ui.{count} requests waiting", message: "{count} requests waiting", values: { count: items.length } })}</p>
         {allowable.length > 0 ? (
-          <button type="button" disabled={!armed || busy} onClick={allowAll} className={cn(inkButton, "flex h-8 items-center rounded-full px-3.5 text-xs font-medium disabled:opacity-50")}>
+          <button type="button" disabled={!armed || busy || !listRead} onClick={allowAll} className={cn(inkButton, "flex h-8 items-center rounded-full px-3.5 text-xs font-medium disabled:opacity-50")}>
             {allowable.length === items.length
               ? i18n._({ id: "ui.Allow all", message: "Allow all" })
               : i18n._({ id: "ui.Allow all {count} that can be", message: "Allow all {count} that can be", values: { count: allowable.length } })}
           </button>
         ) : null}
       </div>
-      <div className="flex max-h-[50vh] flex-col divide-y divide-border overflow-y-auto">
+      {candidates.length > 0 && (!listRead || allowable.length < candidates.length) ? (
+        <p data-slot="approval-group-unread" className="text-muted-foreground text-xs">
+          {i18n._({ id: "ui.Allow all only covers requests you have read to the end.", message: "Allow all only covers requests you have read to the end." })}
+        </p>
+      ) : null}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling box must take the keyboard, or its end can never be read */}
+      <div tabIndex={0} className="flex max-h-[50vh] flex-col divide-y divide-border overflow-y-auto">
         {items.map((item) => {
           const ok = allowableAlone(item);
           return (
@@ -100,6 +113,7 @@ export function ApprovalGroup({
                 subtitle={item.subtitle}
                 armMs={armMs}
                 markLookalikes={item.markLookalikes ?? markLookalikes}
+                onRead={() => setRead((was) => (was[item.id] === contentKey(item) ? was : { ...was, [item.id]: contentKey(item) }))}
                 {...(item.icon ? { icon: item.icon } : {})}
                 {...(item.detail !== undefined ? { detail: item.detail } : {})}
                 {...(item.reason !== undefined ? { reason: item.reason } : {})}
@@ -113,6 +127,7 @@ export function ApprovalGroup({
             </div>
           );
         })}
+        <ReadEnd key={armKey} onSeen={() => setListEndSeen(armKey)} />
       </div>
     </div>
   );
