@@ -201,7 +201,7 @@ export function Billboard({
               {/* The scrim that keeps the words readable over any art. */}
               <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[var(--background)] via-[color-mix(in_srgb,var(--background)_45%,transparent)] to-transparent" />
               {cinema ? <div aria-hidden data-slot="billboard-side-scrim" className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[var(--background)] via-[color-mix(in_srgb,var(--background)_55%,transparent)] via-35% to-transparent to-65% sm:block" /> : null}
-              <div className={cn("flex flex-col gap-3", cinema ? "max-w-[36rem] p-5 pb-14 sm:px-12 sm:pb-14" : cn("max-w-2xl", hero ? "p-6 sm:p-10" : "p-4 sm:p-6"), slides.length > 1 && (size === "banner" || size === "card") && "pb-14 sm:pb-0")}>
+              <div className={cn("flex flex-col gap-3", cinema ? "max-w-[46rem] p-5 pb-14 sm:px-12 sm:pb-14" : cn("max-w-2xl", hero ? "p-6 sm:p-10" : "p-4 sm:p-6"), slides.length > 1 && (size === "banner" || size === "card") && "pb-14 sm:pb-0")}>
                 {slide.eyebrow ? (
                   <p className="text-sm font-semibold tracking-widest text-[var(--art-eyebrow)] uppercase">{slide.eyebrow}</p>
                 ) : null}

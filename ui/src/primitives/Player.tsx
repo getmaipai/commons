@@ -1758,7 +1758,7 @@ export function Player(props: PlayerProps) {
           {onExpand ? <Button type="button" variant="ghost" size="icon" aria-label={`${copy.expand}: ${title}`} title={copy.expand} onClick={onExpand}><Icon name="picture-in-picture" /></Button> : null}
           {onClose ? <Button type="button" variant="ghost" size="icon" aria-label={`${copy.close}: ${title}`} title={`${copy.close}: ${title}`} onClick={onClose}><Icon name="x" /></Button> : null}
         </div>
-        <MediaController key="controller" ref={controllerRef as never} noHotkeys defaultStreamType="on-demand" style={{ ...controllerStyle, aspectRatio: "16 / 9", display: "block", width: "100%" }} aria-label={title}>
+        <MediaController key="controller" ref={controllerRef as never} noHotkeys autohide="-1" defaultStreamType="on-demand" style={{ ...controllerStyle, aspectRatio: "16 / 9", display: "block", width: "100%" }} aria-label={title}>
           {mediaElement}
           <div className="dark flex w-full items-center justify-between gap-1 px-1 py-1" data-slot="player-controls">
             {transport(false)}
