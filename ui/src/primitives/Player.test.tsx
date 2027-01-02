@@ -804,6 +804,15 @@ describe("Player", () => {
     });
   });
 
+describe("Player hideVolume", () => {
+  test("the audio layout draws its volume control unless the host says it has its own", () => {
+    const withIt = render(<Player src="/a" kind="audio" layout="audio" title="Song" />);
+    expect(withIt.container.querySelector("[data-slot=player-volume]")).not.toBeNull();
+    const without = render(<Player src="/a" kind="audio" layout="audio" title="Song" hideVolume />);
+    expect(without.container.querySelector("[data-slot=player-volume]")).toBeNull();
+  });
+});
+
 describe("Player audio spectrum", () => {
   test("draws the spectrum band in the audio layout when a host gives levels, and not otherwise", () => {
     const withIt = render(<Player src="/a" kind="audio" layout="audio" title="Song" spectrum={{ levels: () => [0.5, 0.2] }} />);

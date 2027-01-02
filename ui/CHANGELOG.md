@@ -1,4 +1,8 @@
 
+## [ui-v0.5.1109] - 2027-01-02
+
+- Player: `hideVolume` leaves out the audio layout's volume control for a host that has its own; the mini bar's spectrum is a thin strip at the bottom edge, clear of the title and buttons.
+
 ## [ui-v0.5.1108] - 2027-01-02
 
 - A compact composer's mode words keep their own width, so they no longer spill into the level beside them.

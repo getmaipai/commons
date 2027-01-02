@@ -245,6 +245,8 @@ export interface PlayerProps {
   metaEnd?: string;
   /** A control at the end of the title row (an episode's 3-dot menu). */
   titleAction?: ReactNode;
+  /** In the `audio` layout, leave out the player's own mute button and volume range: for a host that draws its own volume control. Default false. */
+  hideVolume?: boolean;
   /** A small status pinned to the player's top-end corner (Home's ad-scan word). Audio layout only. */
   statusSlot?: ReactNode;
   /** The video poster, or the art for audio and the mini bar. */
@@ -355,7 +357,7 @@ export interface PlayerProps {
   /** MUSIC-KIT-01: in the `mini` layout, dragging up on the bar (touch or pen) calls `onExpand`, like tapping it. The
    * bar keeps its horizontal scroll; the swipe never fires a tap. Default off. */
   swipeUpToExpand?: boolean;
-  /** In the `mini` layout, and in the `audio` layout behind the lower part (under the controls), a faint live spectrum: bars rise from the bottom edge across the full width,
+  /** A faint live spectrum: in the `mini` layout a thin strip along the bottom edge, clear of the title and the buttons; in the `audio` layout behind the lower part (under the controls). Bars rise from the bottom edge across the full width,
    * drawn in the accent token at low opacity. `levels()` returns 0..1 values (one per bar) each frame; the host owns the
    * analyser, the kit does no audio analysis. Draws only while playing and the page is visible, once under reduced motion.
    * Absent: nothing is drawn and nothing runs. */
@@ -519,6 +521,7 @@ export function Player(props: PlayerProps) {
     metaLine,
     metaEnd,
     titleAction,
+    hideVolume,
     statusSlot,
     poster,
     posterAlt = "",
@@ -1810,7 +1813,7 @@ export function Player(props: PlayerProps) {
         {compactSkipOverlay ? <div data-slot="player-compact-skip-overlay" className="relative z-[2] px-3">{compactSkipOverlay}</div> : null}
         <MediaController key="controller" ref={controllerRef as never} audio noHotkeys autohide="-1" defaultStreamType="on-demand" style={audioVars}>
           {mediaElement}
-          {spectrum ? <PlayerSpectrum levels={spectrum.levels} active={playing} /> : null}
+          {spectrum ? <div aria-hidden data-slot="player-spectrum-strip" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-2"><PlayerSpectrum levels={spectrum.levels} active={playing} /></div> : null}
           <div className="relative z-[1] flex w-full items-center gap-3 px-3 py-2">
             {onExpand ? (
               <Button
@@ -1944,7 +1947,7 @@ export function Player(props: PlayerProps) {
               {chapterMenu}
               {castButtons}
               {titleAction ? <span className="ms-auto flex items-center" data-slot="player-title-action">{titleAction}</span> : null}
-              {volumeSettable ? <span className="flex items-center max-sm:order-first max-sm:w-full" data-slot="player-volume">
+              {volumeSettable && !hideVolume ? <span className="flex items-center max-sm:order-first max-sm:w-full" data-slot="player-volume">
                 <MediaMuteButton aria-label={copy.mute} className="p-3">
                   <Icon slot="off" name="volume-x" />
                   <Icon slot="low" name="volume-1" />
