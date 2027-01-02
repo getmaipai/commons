@@ -1,8 +1,12 @@
-## [ui-v0.5.1098] - 2027-01-02
+## [ui-v0.5.1099] - 2027-01-02
 
 - The chat's running line sets its detail and timer in the reply's own font; the code font stays on command lines.
 - Composer menu rows are 36 px with a mouse, 48 px with a finger.
 - The docked read-aloud panel shows the sentence being read, never a half-cut next one.
+
+## [ui-v0.5.1098] - 2027-01-02
+
+- The cinema billboard is shorter (360 to 62vh) and square-cornered, so the first row of shelves shows on a 900 px screen.
 
 ## [ui-v0.5.1097] - 2027-01-02
 
