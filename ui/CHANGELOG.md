@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1118] - 2027-01-02
+
+- The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
+
 ## [ui-v0.5.1117] - 2027-01-02
 
 - The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
