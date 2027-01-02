@@ -1,4 +1,8 @@
 
+## [ui-v0.5.1115] - 2027-01-02
+
+- The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
+
 ## [ui-v0.5.1114] - 2027-01-02
 
 - A text attachment made with `pastedTextAttachment` shows as a "Pasted text, N lines" card that opens in full, in the composer and the sent bubble. `readPastedText` splits a stored message back.
