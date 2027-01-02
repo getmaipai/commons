@@ -6689,6 +6689,7 @@ msgstr "Mueve el cabezal de reproducción más lejos del borde del fragmento par
 msgid "ui.Move the playhead onto a piece to split it."
 msgstr "Mueve el cabezal de reproducción sobre un fragmento para dividirlo."
 
+#, needs-review
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:194
 msgid "ui.Move the video"
@@ -9589,6 +9590,7 @@ msgstr "Redimensionar"
 msgid "ui.Resize (verb)"
 msgstr "Redimensionar"
 
+#, needs-review
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:195
 msgid "ui.Resize the video"
