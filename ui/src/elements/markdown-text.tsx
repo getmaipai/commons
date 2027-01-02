@@ -20,16 +20,7 @@ import rehypeSanitize from "rehype-sanitize";
 import { harden } from "rehype-harden";
 import remarkGfm from "remark-gfm";
 import type { Pluggable } from "unified";
-import {
-  type FC,
-  Suspense,
-  lazy,
-  memo,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { type FC, Suspense, lazy, memo, useEffect, useMemo, useRef, useState, createContext, useContext } from "react";
 import { useAuiState, type TextMessagePartProps, type ThreadMessage } from "@assistant-ui/react";
 import { useMediaQuery } from "usehooks-ts";
 import { CheckIcon, CopyIcon } from "lucide-react";
@@ -172,6 +163,8 @@ const remendOptions = { links: false, linkMode: "text-only" as const };
 // links remain clickable; unlisted destinations become visible plain text.
 export const DEFAULT_ALLOWED_IMAGE_PREFIXES: readonly string[] = ["/api/answer-image/"];
 
+export type FileRefResolver = (text: string) => (() => void) | undefined;
+const FileRefContext = createContext<FileRefResolver | undefined>(undefined);
 export type MarkdownLinkContext = { message: ThreadMessage; messages: readonly ThreadMessage[] };
 export type TrustedLinks = readonly string[] | ((context: MarkdownLinkContext) => readonly string[]);
 
@@ -203,6 +196,9 @@ export type MarkdownTextProps = Partial<TextMessagePartProps> & {
   allowedImagePrefixes?: readonly string[];
   /** Exact URLs that may remain clickable for this reply. */
   trustedLinks?: TrustedLinks;
+  /** Inline code that names a file the host can open: return what opens it, or
+   * undefined to leave the code as plain code. */
+  fileRef?: FileRefResolver;
 };
 
 const useShallowStable = <T extends Record<string, unknown> | undefined>(
@@ -293,6 +289,7 @@ const MarkdownTextImpl: FC<MarkdownTextProps> = ({
   remend = remendOptions,
   allowedImagePrefixes = DEFAULT_ALLOWED_IMAGE_PREFIXES,
   trustedLinks,
+  fileRef,
 }) => {
   const origin = hubOrigin();
   const isStandalone = typeof standaloneText === "string";
@@ -366,6 +363,7 @@ const MarkdownTextImpl: FC<MarkdownTextProps> = ({
   }, [stableComponents]);
 
   return (
+    <FileRefContext.Provider value={fileRef}>
     <Suspense fallback={<span className="aui-md" aria-label={i18n._({ id: "ui.Formatting message", message: "Formatting message" })} />}>
       {isStandalone ? <Streamdown
         mode="static"
@@ -395,6 +393,7 @@ const MarkdownTextImpl: FC<MarkdownTextProps> = ({
         security={security}
       />}
     </Suspense>
+    </FileRefContext.Provider>
   );
 };
 
@@ -607,7 +606,9 @@ const defaultComponents = memoizeMarkdownComponents({
   ),
   code: function Code({ className, ...props }) {
     const isCodeBlock = useIsMarkdownCodeBlock();
-    return (
+    const fileRef = useContext(FileRefContext);
+    const open = !isCodeBlock && typeof props.children === "string" ? fileRef?.(props.children) : undefined;
+    const code = (
       <code
         className={cn(
           !isCodeBlock &&
@@ -617,6 +618,7 @@ const defaultComponents = memoizeMarkdownComponents({
         {...props}
       />
     );
+    return open ? <button type="button" data-slot="markdown-file-ref" onClick={open} className="focus-visible:ring-ring/50 cursor-pointer rounded-md underline decoration-dotted underline-offset-2 outline-none focus-visible:ring-2">{code}</button> : code;
   },
   CodeHeader,
 });
