@@ -27,6 +27,7 @@
 ## [spec-v0.1.680] - 2027-01-02
 
 - A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
+- A media shelf may set `view_control` so the person picks tall, wide or list cards, and `card_buttons` to put row actions on the art.
 
 ## [spec-v0.1.679] - 2027-01-02
 

@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useId, useRef, useSt
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import { ApiError, request } from "@/kit/http";
-import { cardSizeGridTemplateColumns, useCardSize } from "@/kit/primitives/CardSizeSlider";
+import { cardSizeGridTemplateColumns, cardSizeStyle, useCardSize } from "@/kit/primitives/CardSizeSlider";
+import { CARD_VIEW_TILE, CardViewToggle, useCardView } from "@/kit/primitives/CardViewToggle";
 import { dayHeading, dayKey } from "@/kit/relativeTime";
 import { Section } from "@/kit/primitives/Section";
 import { cn } from "@/kit/utils";
@@ -1611,7 +1612,12 @@ function MediaShelfNodeView({ node, state }: { node: MediaShelfNode; state: Row 
   );
 }
 
-function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
+function MediaShelfBody({ node: given, state }: { node: MediaShelfNode & { view_control?: "show" | "follow"; card_buttons?: string[] }; state: Row }) {
+  const [cardView] = useCardView();
+  // A shelf that offers or follows the card shape draws the person's choice: wide, tall or a list.
+  const node: typeof given = given.view_control
+    ? { ...given, aspect: cardView === "tall" ? "poster" : "wide", ...(cardView === "list" ? { orientation: "vertical" as const } : {}) }
+    : given;
   const query = useListBinding<Row>(node.bind, state, node.paging);
   const loading = typeof node.loading === "string" ? state[node.loading.slice(1)] === true : node.loading === true;
   const rows = query.data ?? [];
@@ -1676,7 +1682,8 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
         const pinned = node.pinned_field ? rows.filter((row) => readField(row, node.pinned_field!) === true).slice(0, node.pinned_max ?? 6) : [];
         const rest = pinned.length > 0 ? rows.filter((row) => !pinned.includes(row)) : rows;
         const shelf = (items: Row[], pinnedRow: boolean) => (
-          <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex min-w-0 flex-col gap-2" {...(node.view_control && cardView !== "list" ? { style: cardSizeStyle(CARD_VIEW_TILE[cardView]) } : {})}>
+          {node.view_control === "show" && !pinnedRow ? <div className="flex justify-end" data-slot="card-view-control"><CardViewToggle /></div> : null}
           {node.batch && !pinnedRow && !(node.toolbar === "inline" && node.layout === "grid") ? (selectMode ? <BatchBar count={selected.size} onExit={exitSelectMode}>{node.batch.actions.map((batchAction, i) => <Button key={i} variant={batchAction.variant === "destructive" ? "destructive" : "secondary"} disabled={batchAction.scope === "selected" && selected.size === 0} onClick={() => { const chosen = batchAction.scope === "all" ? items : items.filter((row) => selected.has(keyOf(row))); dispatch(batchAction.action, chosen, batchAction.scope === "all" ? undefined : exitSelectMode); }}>{batchAction.label}</Button>)}</BatchBar> : <SelectModeToggle label={node.batch.select_label ?? i18n._({ id: "ui.Select", message: "Select" })} onClick={() => setSelectMode(true)} />) : null}
           <MediaShelf
             items={items}
@@ -1743,6 +1750,9 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
             hasMenu={(row) => !pinnedRow && (node.row_actions ?? []).some((button) => (!button.show_when_field || Boolean(readField(row, button.show_when_field))) && (!button.hide_when_field || !readField(row, button.hide_when_field)))}
             renderActions={node.row_actions?.length && !pinnedRow
               ? (row) => renderShelfRowActions(row, node, dispatch)
+              : undefined}
+            cardButtons={node.card_buttons?.length && !pinnedRow && node.orientation !== "vertical"
+              ? (row) => renderShelfCardButtons(row, node, dispatch)
               : undefined}
             renderMenu={node.row_actions?.length && !pinnedRow && node.orientation !== "vertical"
               ? (row) => renderShelfRowMenu(row, node, dispatch)
@@ -1891,6 +1901,17 @@ function renderShelfRowActions(row: Row, node: MediaShelfNode, dispatch: ReturnT
     const Icon = getIcon(button.icon);
     const iconOnly = button.icon === "play";
     return <Button key={index} type="button" data-slot="row-action" title={label} variant={iconOnly ? "inverse" : "outline"} size={iconOnly ? "icon" : "default"} className={iconOnly ? "size-[48px] rounded-full" : "h-auto min-h-[48px] rounded-full whitespace-normal"} aria-label={`${label}: ${String(readField(row, node.item_label_field))}`} onClick={() => dispatch(button.action, [row])}><Icon aria-hidden="true" />{iconOnly ? null : <span data-slot="row-action-label">{label}</span>}</Button>;
+  });
+}
+
+/** The row actions a shelf puts on its card art, named by icon, in the order the shelf names them. */
+function renderShelfCardButtons(row: Row, node: MediaShelfNode & { card_buttons?: string[] }, dispatch: ReturnType<typeof useDispatchAction>["dispatch"]) {
+  const shown = visibleShelfActions(row, node);
+  const picked = (node.card_buttons ?? []).flatMap((icon) => shown.filter((entry) => entry.button.icon === icon).slice(0, 1));
+  if (picked.length === 0) return null;
+  return picked.map(({ button, label }) => {
+    const Icon = getIcon(button.icon);
+    return <Button key={button.icon} type="button" data-slot="card-button" aria-label={label} title={label} variant="inverse" size="icon" className="size-9 rounded-full" onClick={() => dispatch(button.action, [row])}><Icon aria-hidden="true" className="size-4" /></Button>;
   });
 }
 

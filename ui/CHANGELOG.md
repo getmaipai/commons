@@ -23,6 +23,7 @@
 ## [ui-v0.5.1121] - 2027-01-02
 
 - A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
+- Media shelves offer a tall, wide or list card switch, shared by every shelf that follows it, and icon buttons on the card art.
 
 ## [ui-v0.5.1120] - 2027-01-02
 
