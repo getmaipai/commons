@@ -485,7 +485,7 @@ export function MediaShelf<T>({
             className={cn(
               "border-0 bg-transparent",
               tileClasses,
-              lift && "hover:motion-safe:scale-[1.08] hover:shadow-[0_18px_45px_rgb(0_0_0/0.55)]",
+              lift && "hover:motion-safe:scale-[1.08] hover:shadow-[var(--elev-3-shadow)]",
               circle && "rounded-full",
               // The tile's own selected state. Card draws selection as
               // a border color, which a borderless artwork tile zeroes
