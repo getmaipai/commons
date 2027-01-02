@@ -1,3 +1,7 @@
+## [ui-v0.5.1092] - 2027-01-02
+
+- A quoted selection sits on its own row in the compact message box instead of drawing over the text field.
+
 ## [ui-v0.5.1090] - 2027-01-02
 
 - `media_shelf` takes `caption_lines` 2, so views and age under a video tile are not cut off.
