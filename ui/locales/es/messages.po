@@ -1667,6 +1667,7 @@ msgstr "Permitir las {count} que se pueden"
 
 #. js-lingui-explicit-id
 #: src/elements/approval-group.tsx:99
+#, needs-review
 msgid "ui.Allow all only covers requests you have read to the end."
 msgstr "Permitir todo solo incluye las solicitudes que hayas leído hasta el final."
 
@@ -10079,6 +10080,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/approval-card.tsx:378
+#, needs-review
 msgid "ui.Scroll to the end of what this would do before you allow it."
 msgstr "Desplázate hasta el final de lo que haría antes de permitirlo."
 
@@ -12214,6 +12216,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/approval-card.tsx:377
+#, needs-review
 msgid "ui.This is cut short. Choose More and read to the end before you allow it."
 msgstr "Esto está recortado. Elige Más y léelo hasta el final antes de permitirlo."
 
