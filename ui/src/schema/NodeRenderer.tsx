@@ -1727,6 +1727,8 @@ function MediaShelfBody({ node, state }: { node: MediaShelfNode; state: Row }) {
             density={node.density}
             cardRadius={node.card_radius}
             pressScale={node.press_scale}
+            ranked={node.ranked}
+            lift={node.lift}
             reorder={pinnedRow || pinned.length > 0 ? undefined : reorderWiring.config}
             getReorderLabel={(row) => String(readField(row, node.item_label_field) ?? "")}
             onPlay={node.on_play ? (row) => dispatch(node.on_play!, [row]) : undefined}

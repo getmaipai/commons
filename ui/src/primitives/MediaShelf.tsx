@@ -114,6 +114,10 @@ interface MediaShelfProps<T> {
   bleed?: boolean;
   /** MUSIC-KIT-01: a pressed tile shrinks to `--media-press-scale` (0.98). Not applied under reduced motion. Default off. */
   pressScale?: boolean;
+  /** A rail numbers its tiles (1, 2, 3...) with a large outlined numeral beside each, for a top list. */
+  ranked?: boolean;
+  /** A tile lifts and grows under the pointer (none under reduced motion). */
+  lift?: boolean;
   /** MUSIC-KIT-01: draws a round Play button. On a rail or grid tile it slides up over the art's bottom-end corner on
    * hover or keyboard focus (never on touch screens, where the tile itself opens). In vertical rows that have
    * `renderIndex`, the number turns into a play icon on hover or focus. The button is a sibling of the tile's button,
@@ -247,6 +251,8 @@ export function MediaShelf<T>({
   seeAll,
   cardRadius = "default",
   pressScale = false,
+  ranked = false,
+  lift = false,
   onPlay,
   getPlayLabel,
   groupBy,
@@ -452,7 +458,7 @@ export function MediaShelf<T>({
       className={cn(
         layout === "grid"
           ? ["grid min-w-0 list-none gap-3 p-1.5", gridColumns]
-          : ["flex min-w-0 list-none snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden p-1.5", proTiles && "gap-3", bleed && "-mr-4 pr-4", proTiles && "-mr-4 pr-4", "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"],
+          : ["flex min-w-0 list-none snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden p-1.5", lift && "py-5", proTiles && "gap-3", bleed && "-mr-4 pr-4", proTiles && "-mr-4 pr-4", "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"],
         FOCUS_RING,
       )}
     >
@@ -463,8 +469,9 @@ export function MediaShelf<T>({
           key={getKey(item)}
           aria-current={isHighlighted?.(item) ? "true" : undefined}
           {...reorder.itemProps(items.indexOf(item))}
-          className={cn(reorder.itemProps(items.indexOf(item)).className, inserted.has(getKey(item)) && "motion-list", "group/tiles relative flex flex-col gap-2", circle && "items-center text-center", layout === "grid" ? "min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_96px]" : ["shrink-0 snap-start", variant === "filmstrip" ? "w-16" : proTiles ? "w-[156px] md:w-[176px]" : circle ? "w-[var(--media-artist-size)]" : variant === "plain" ? (density === "compact" ? PLAIN_ITEM_WIDTH_COMPACT : PLAIN_ITEM_WIDTH) : SHELF_ITEM_WIDTH[density]])}
+          className={cn(reorder.itemProps(items.indexOf(item)).className, inserted.has(getKey(item)) && "motion-list", "group/tiles relative flex flex-col gap-2", lift && "hover:z-10", ranked && layout === "rail" && "pl-12", circle && "items-center text-center", layout === "grid" ? "min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_96px]" : ["shrink-0 snap-start", variant === "filmstrip" ? "w-16" : proTiles ? "w-[156px] md:w-[176px]" : circle ? "w-[var(--media-artist-size)]" : variant === "plain" ? (density === "compact" ? PLAIN_ITEM_WIDTH_COMPACT : PLAIN_ITEM_WIDTH) : SHELF_ITEM_WIDTH[density]])}
         >
+          {ranked && layout === "rail" ? <span aria-hidden data-slot="media-shelf-rank" className="pointer-events-none absolute bottom-12 left-0 w-12 text-right text-7xl leading-none font-black tabular-nums text-transparent [-webkit-text-stroke:2px_var(--muted-foreground)]">{items.indexOf(item) + 1}</span> : null}
           <TileFrame
             onPlay={onPlay ? () => onPlay(item) : undefined}
             playLabel={playName(item)}
@@ -478,6 +485,7 @@ export function MediaShelf<T>({
             className={cn(
               "border-0 bg-transparent",
               tileClasses,
+              lift && "hover:motion-safe:scale-[1.08] hover:shadow-[0_18px_45px_rgb(0_0_0/0.55)]",
               circle && "rounded-full",
               // The tile's own selected state. Card draws selection as
               // a border color, which a borderless artwork tile zeroes

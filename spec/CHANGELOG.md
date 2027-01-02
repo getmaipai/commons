@@ -1,3 +1,7 @@
+## [spec-v0.1.669] - 2027-01-02
+
+- UI schema: `media_shelf` takes `ranked` and `lift`. Additive.
+
 ## [spec-v0.1.668] - 2027-01-02
 
 - UI schema: an `open_url` action; `download` may name `url_field` in place of `media_id`; a player action takes `when_field` and a player takes `auto_pip`. Additive.
