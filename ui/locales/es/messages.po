@@ -1933,6 +1933,7 @@ msgstr ""
 msgid "ui.Automatic lets the Stack choose the best place. If your choice cannot be kept, the feature moves and this page says why."
 msgstr ""
 
+#, needs-review
 #. js-lingui-explicit-id
 #: src/elements/clip-feed.tsx:49
 msgid "ui.Autoplay"
@@ -13271,6 +13272,7 @@ msgstr "Gibosa menguante"
 msgid "ui.Warmth"
 msgstr ""
 
+#, needs-review
 #. js-lingui-explicit-id
 #: src/elements/clip-feed.tsx:48
 msgid "ui.Watch later"
