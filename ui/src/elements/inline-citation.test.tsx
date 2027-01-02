@@ -46,7 +46,8 @@ describe("Citation on a touch screen", () => {
     expect(await view.findByText("All about frogs")).toBeTruthy();
     fireEvent.pointerDown(view.getByRole("button", { name: "elsewhere" }), { pointerType: "touch" });
     await waitFor(() => expect(view.queryByText("All about frogs")).toBeNull());
-  });
+    // Takes about 1 s alone; on a loaded machine the full suite pushed it past the default 5 s.
+  }, 20_000);
 
   test("a chip with a link stays a link and a tap does not open the card", () => {
     const view = render(<Harness href="https://example.com/frogs" />);
