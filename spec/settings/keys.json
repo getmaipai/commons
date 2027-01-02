@@ -9211,7 +9211,7 @@
     "key": "youtube.enabled",
     "scope": "household",
     "selector": "boolean",
-    "default": false,
+    "default": true,
     "label": "YouTube",
     "help": "Allow YouTube as a source.",
     "level": "basic",
