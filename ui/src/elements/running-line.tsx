@@ -49,8 +49,8 @@ export function RunningLine({ word, glyph = "dots", icon, action, waiting = fals
       <span key={tone === "accent" ? word : undefined} data-slot="running-line-word" aria-hidden={announce === undefined ? undefined : true} className={cn("shrink-0", tone === "accent" && "animate-in fade-in-0 text-primary duration-[350ms] ease-[var(--motion-ease-move,ease-in-out)] motion-reduce:animate-none")}>{word}</span>
       {announce === undefined ? null : <span className="sr-only">{announce}</span>}
       {action && tone === "accent" ? <span aria-hidden data-slot="running-line-sep">·</span> : null}
-      {action ? <span data-slot="running-line-action" title={action} className="min-w-0 truncate font-mono text-[12px] text-muted-foreground">{action}</span> : null}
-      {seconds !== undefined ? <span data-slot="running-line-timer" className="shrink-0 font-mono text-[12px] tabular-nums text-muted-foreground">{formatElapsed(seconds)}</span> : null}
+      {action ? <span data-slot="running-line-action" title={action} className={cn("min-w-0 truncate text-muted-foreground", tone === "accent" ? "" : "font-mono text-[12px]")}>{action}</span> : null}
+      {seconds !== undefined ? <span data-slot="running-line-timer" className={cn("shrink-0 tabular-nums text-muted-foreground", tone === "accent" ? "" : "font-mono text-[12px]")}>{formatElapsed(seconds)}</span> : null}
     </div>
   );
 }
