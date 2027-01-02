@@ -63,11 +63,13 @@ def source_sample(
     self_voice: bool = False,
     loudspeaker: bool = False,
     mic_array: MicArray | None = None,
+    room: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """One ``source_evidence`` sample. ``faces`` is ``None`` when there is no picture, ``[]`` when a picture shows no face.
 
     The bot's own voice or a replay of it is never a person: no face and no look, and Home gets a plain no. A loudspeaker with no
-    face at the voice is flagged ``replay_suspect``.
+    face at the voice is flagged ``replay_suspect``. ``room`` carries the four running numbers about talk in the room (capability
+    ``room_talk``).
     """
     shown = [{"bearing_deg": round(bearing, 2), "age_ms": round(age, 1)} for bearing, age in (faces or [])]
     out: dict[str, Any] = {
@@ -93,6 +95,9 @@ def source_sample(
                 out["beams"] = [dict(beam) for beam in beams]
             if levels is not None:
                 out["mic_levels_dbfs"] = list(levels)
+    if room is not None and capabilities.supports("room_talk"):
+        out["v"] = 2
+        out["room"] = dict(room)
     return out
 
 

@@ -212,6 +212,7 @@ presence/reply_shows.py
 presence/rest_axis.py
 presence/rest_notice.py
 presence/room_survey.py
+presence/room_talk.py
 presence/safety.py
 presence/sentence_gesture.py
 presence/shared_look.py

@@ -1,3 +1,10 @@
+## [0.142.0] - 2027-01-01
+
+### Added
+
+- `presence/room_talk.py`: `RoomTalk`, four running numbers about talk in the room, fed once per microphone block (voiced or not, level, and a bearing when the array has one). It gives the share of the last two minutes that held speech, whether talk ran into the wake word, up to four directions speech came from, and the level between words. It keeps one flag, one level and one bearing per block for at most two minutes, never audio or words, and nothing is written to disk. Each number is null until the bot can measure it.
+- Capability `room_talk`. With it, `source_feed.source_sample(room=...)` adds the block to a version 2 `source_evidence` sample. A bot sends it only when its hub asks for it (`accepts` token `source_evidence_room`).
+
 ## [0.141.0] - 2027-01-01
 
 ### Changed

@@ -43,6 +43,7 @@ CAPABILITY_MODULES: dict[str, tuple[str, ...]] = {
     "hand_gestures": ("maipai_bot_host.presence.hand_feed",),
     "overheard": ("maipai_bot_host.presence.overheard_wire",),
     "speaker_evidence_feed": ("maipai_bot_host.presence.source_feed",),
+    "room_talk": ("maipai_bot_host.presence.room_talk",),
     "wake_first": ("maipai_bot_host.speech.wake_first",),
     "link_watchdog": ("maipai_bot_host.link.watchdog",),
     "motors_off_held": ("maipai_bot_host.presence.handling_reaction",),
