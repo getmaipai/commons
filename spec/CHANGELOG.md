@@ -1,5 +1,9 @@
 
 
+## [spec-v0.1.683] - 2027-01-02
+
+- The player's buttons are round icons with tooltips, beside the publisher and Follow; the description is in a soft box.
+
 ## [spec-v0.1.682] - 2027-01-02
 
 - `media_shelf.info_card`: the hover card and More info overlay on a shelf.

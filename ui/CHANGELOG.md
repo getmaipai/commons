@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1124] - 2027-01-02
+
+- The player's buttons are round icons with tooltips, beside the publisher and Follow; the description is in a soft box.
+
 ## [ui-v0.5.1123] - 2027-01-02
 
 - A `media_shelf` with `info_card` grows a card over a hovered tile and opens a More info overlay (a bottom sheet on a phone).
