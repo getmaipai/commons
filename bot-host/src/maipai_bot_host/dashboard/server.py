@@ -295,6 +295,7 @@ class _Handler(BaseHTTPRequestHandler):
         return True
 
     def do_POST(self) -> None:  # noqa: N802
+        self._mind_set_cookie = False  # never carry a GET's sign-in cookie onto a later request on this connection
         if not self._same_origin():
             return self._error(HTTPStatus.FORBIDDEN, "cross-origin request refused")
         if self.headers.get_content_type() != "application/json":

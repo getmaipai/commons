@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import http.client
+
 from maipai_bot_host import local_guard
 from maipai_bot_host.dashboard.server import _Handler
 
@@ -47,3 +49,17 @@ def test_opening_the_page_with_the_token_signs_the_device_in(serve, monkeypatch,
 def test_this_computer_needs_no_sign_in(serve):  # noqa: F811
     app = serve(settings=_Backend())
     assert app.json("POST", "/api/muted", {"muted": True})[0] == 200
+
+
+def test_a_refused_press_on_a_reused_connection_hands_out_no_token(serve, monkeypatch, tmp_path):  # noqa: F811
+    (tmp_path / "dashboard.html").write_text("<main></main>")
+    _register(static_dir=tmp_path)
+    app, token = _remote(serve, monkeypatch, tmp_path)
+    conn = http.client.HTTPConnection(app.server.host, app.server.port, timeout=5)
+    conn.request("GET", f"/?token={token}")
+    conn.getresponse().read()
+    conn.request("POST", "/api/muted", body=b'{"muted": true}', headers={"Content-Type": "application/json"})
+    response = conn.getresponse()
+    response.read()
+    conn.close()
+    assert response.status == 403 and response.getheader("Set-Cookie") is None
