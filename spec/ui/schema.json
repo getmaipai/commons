@@ -440,7 +440,7 @@
           "required": [
             "filename_field"
           ],
-          "oneOf": [{ "required": ["media_id"] }, { "required": ["url_field"] }],
+          "oneOf": [{ "required": ["media_id"], "properties": { "media_id": { "type": "string" } } }, { "required": ["url_field"], "properties": { "url_field": { "type": "string" } } }],
           "description": "Downloads the item media URL, or this app's own address held in `url_field`, using the filename from the named row field.",
           "properties": {
             "url_field": { "type": "string", "minLength": 1, "description": "Row field holding an /api/ address of this hub." },
