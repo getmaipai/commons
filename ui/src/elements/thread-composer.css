@@ -47,7 +47,7 @@
   box-sizing: border-box;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: "att att att" "above above above" "lead input trail";
+  grid-template-areas: "att att att" "quote quote quote" "above above above" "lead input trail";
   align-items: end;
   gap: 0;
   min-height: var(--_row);
@@ -62,7 +62,7 @@
 }
 
 [data-slot="aui_composer-shell"][data-density="compact"][data-multiline] {
-  grid-template-areas: "att att att" "above above above" "input input input" "lead . trail";
+  grid-template-areas: "att att att" "quote quote quote" "above above above" "input input input" "lead . trail";
   /* Two rows: a pill radius turns into a huge oval, so it is capped. */
   border-radius: min(var(--composer-compact-radius, 20px), 24px);
 }
@@ -73,13 +73,19 @@
 @media (max-width: 639px) {
   [data-slot="aui_composer-shell"][data-density="compact"]:has([data-slot="model-selector-trigger"], [data-slot="model-selector-value"]),
   [data-slot="aui_composer-shell"][data-density="compact"]:has([data-slot="composer-mode-pill"]) {
-    grid-template-areas: "att att att" "above above above" "input input input" "lead . trail";
+    grid-template-areas: "att att att" "quote quote quote" "above above above" "input input input" "lead . trail";
     border-radius: min(var(--composer-compact-radius, 20px), 24px);
   }
 }
 
-[data-slot="aui_composer-shell"][data-density="compact"] > :not(.aui-composer-attachments):not(.aui-composer-action-wrapper):not([data-slot="composer-above-input"]) {
+[data-slot="aui_composer-shell"][data-density="compact"] > :not(.aui-composer-attachments):not(.aui-composer-action-wrapper):not([data-slot="composer-above-input"]):not([data-slot="composer-quote"]) {
   grid-area: input;
+  min-width: 0;
+}
+
+/* A quoted selection sits above the field on its own row; without this rule it would share the field's cell and draw over the placeholder. */
+[data-slot="aui_composer-shell"][data-density="compact"] [data-slot="composer-quote"] {
+  grid-area: quote;
   min-width: 0;
 }
 

@@ -191,6 +191,12 @@ msgid "ui.{count} queued"
 msgstr "{count} en cola"
 
 #. js-lingui-explicit-id
+#: src/elements/approval-group.tsx:81
+#, needs-review
+msgid "ui.{count} requests waiting"
+msgstr "{count} solicitudes en espera"
+
+#. js-lingui-explicit-id
 #: src/primitives/BatchBar.tsx:38
 #: src/schema/NodeRenderer.tsx:1691
 #, needs-review
@@ -1646,6 +1652,18 @@ msgstr "Todo en {name}"
 #, needs-review
 msgid "ui.Allow"
 msgstr "Permitir"
+
+#. js-lingui-explicit-id
+#: src/elements/approval-group.tsx:85
+#, needs-review
+msgid "ui.Allow all"
+msgstr "Permitir todo"
+
+#. js-lingui-explicit-id
+#: src/elements/approval-group.tsx:86
+#, needs-review
+msgid "ui.Allow all {count} that can be"
+msgstr "Permitir las {count} que se pueden"
 
 #. js-lingui-explicit-id
 #: src/elements/approval-card.tsx:407

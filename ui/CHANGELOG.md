@@ -1,6 +1,10 @@
-## [ui-v0.5.1091] - 2027-01-02
+## [ui-v0.5.1093] - 2027-01-02
 
 - A floating video mini player (drag, resize, previous, next, full screen, close), `auto_pip` on the player, an `open_url` action, downloads from a row's own address, and `when_field` on player buttons.
+
+## [ui-v0.5.1092] - 2027-01-02
+
+- A quoted selection sits on its own row in the compact message box instead of drawing over the text field.
 
 ## [ui-v0.5.1090] - 2027-01-02
 

@@ -172,6 +172,11 @@ msgid "ui.{count} queued"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/approval-group.tsx:81
+msgid "ui.{count} requests waiting"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/primitives/BatchBar.tsx:38
 #: src/schema/NodeRenderer.tsx:1691
 msgid "ui.{count} selected"
@@ -1493,6 +1498,16 @@ msgstr ""
 #: src/elements/tool-fallback.aui.tsx:399
 #: src/elements/tool-fallback.aui.tsx:732
 msgid "ui.Allow"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/approval-group.tsx:85
+msgid "ui.Allow all"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/approval-group.tsx:86
+msgid "ui.Allow all {count} that can be"
 msgstr ""
 
 #. js-lingui-explicit-id
