@@ -3620,10 +3620,11 @@
           "enum": [
             "card",
             "hero",
-            "banner"
+            "banner",
+            "cinema"
           ],
           "default": "card",
-          "description": "card: a rounded card in the page flow. hero: full width and taller, the title set large (Shows and Films). banner (MEDIA-POLISH-01): a short 340 px band from 640 px, so the first shelf shows under it (Videos); on a phone it grows with its words."
+          "description": "card: a rounded card in the page flow. hero: full width and taller, the title set large (Shows and Films). banner (MEDIA-POLISH-01): a short 340 px band from 640 px, so the first shelf shows under it (Videos); on a phone it grows with its words. cinema: edge to edge under the top bar, a tall art-led frame with a left and a bottom scrim, a large two-line title and capsule actions; a 4:5 rounded card on a phone."
         },
         "autoplay": {
           "type": "boolean",

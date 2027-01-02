@@ -1,6 +1,10 @@
-## [ui-v0.5.1093] - 2027-01-02
+## [ui-v0.5.1094] - 2027-01-02
 
 - A floating video mini player (drag, resize, previous, next, full screen, close), `auto_pip` on the player, an `open_url` action, downloads from a row's own address, and `when_field` on player buttons.
+
+## [ui-v0.5.1093] - 2027-01-02
+
+- `billboard` takes `size: "cinema"`: edge to edge, side and bottom scrims, a large two-line title and capsule actions.
 
 ## [ui-v0.5.1092] - 2027-01-02
 

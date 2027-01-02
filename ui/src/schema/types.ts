@@ -352,7 +352,7 @@ export const BillboardNodeSchema = z.object({
   type: z.literal("billboard"),
   bind: BindingSchema,
   label: z.string().min(1).max(60).optional(),
-  size: z.enum(["card", "hero", "banner"]).default("card"),
+  size: z.enum(["card", "hero", "banner", "cinema"]).default("card"),
   autoplay: z.boolean().default(true),
   fit: z.enum(["cover", "poster"]).optional(),
   dots: z.enum(["inside", "below"]).optional(),
