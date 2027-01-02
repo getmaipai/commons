@@ -152,3 +152,11 @@ test("a cinema billboard draws the side scrim and no rounded card from 640 px", 
   expect(view.container.querySelector('[data-slot="billboard-side-scrim"]')).not.toBeNull();
   view.unmount();
 });
+
+test("a ranked rail numbers its tiles and lift grows them under the pointer", async () => {
+  const { view } = draw(parse({ type: "media_shelf", bind, item_key_field: "id", item_label_field: "title", item_media_field: "cover", ranked: true, lift: true }));
+  await waitFor(() => expect(view.container.querySelector('[data-slot="media-shelf-rank"]')).not.toBeNull());
+  expect(view.container.querySelector('[data-slot="media-shelf-rank"]')!.textContent).toBe("1");
+  expect(view.container.innerHTML).toContain("scale-[1.08]");
+  view.unmount();
+});

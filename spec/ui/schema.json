@@ -2040,6 +2040,14 @@
           "default": "default",
           "description": "PRO-LOOK-01 (section 17): soft draws the tiles with the 18 pt soft card radius. MUSIC-KIT-01: tight draws the tiles with the 8 px media card radius token (the modern music look). Round art (art_shape circle) stays round."
         },
+        "ranked": {
+          "type": "boolean",
+          "description": "A rail numbers its tiles (1, 2, 3...) with a large outlined numeral beside each, for a top list."
+        },
+        "lift": {
+          "type": "boolean",
+          "description": "A tile lifts and grows under the pointer; nothing moves under reduced motion."
+        },
         "caption_lines": {
           "type": "integer",
           "enum": [1, 2],

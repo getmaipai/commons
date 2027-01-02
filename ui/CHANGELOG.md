@@ -1,6 +1,10 @@
-## [ui-v0.5.1097] - 2027-01-02
+## [ui-v0.5.1098] - 2027-01-02
 
 - `ApprovalCard` takes `detailOpen`: a long `detail` is shown whole from the start, in a scrolling box.
+
+## [ui-v0.5.1097] - 2027-01-02
+
+- `media_shelf` takes `ranked` (numbered top-list rail) and `lift` (tiles grow under the pointer).
 
 ## [ui-v0.5.1096] - 2027-01-02
 

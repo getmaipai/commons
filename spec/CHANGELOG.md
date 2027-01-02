@@ -1,3 +1,7 @@
+## [spec-v0.1.670] - 2027-01-02
+
+- UI schema: `media_shelf` takes `ranked` and `lift`. Additive.
+
 ## [spec-v0.1.669] - 2027-01-02
 
 - A player takes up to ten action buttons (it wraps with `actions_wrap`).
