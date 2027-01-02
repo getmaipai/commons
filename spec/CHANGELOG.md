@@ -1,8 +1,16 @@
 
 
-## [spec-v0.1.674] - 2027-01-02
+## [spec-v0.1.675] - 2027-01-02
 
 - A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
+
+## [spec-v0.1.674] - 2027-01-02
+
+- Schema: `menu`/`menu_icon` are on player actions (they had landed on the billboard button), and a player takes 14 actions.
+
+## [spec-v0.1.674] - 2027-01-02
+
+- Schema: `menu`/`menu_icon` are on player actions (they had landed on the billboard button), and a player takes 14 actions.
 
 ## [spec-v0.1.673] - 2027-01-02
 
