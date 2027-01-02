@@ -1,9 +1,5 @@
 
 
-## [spec-v0.1.678] - 2027-01-02
-
-- The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
-
 ## [spec-v0.1.677] - 2027-01-02
 
 - A package page may use `form`; its submit must stay under the package's own routes.
