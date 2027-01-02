@@ -1,4 +1,8 @@
 
+## [ui-v0.5.1115] - 2027-01-02
+
+- The channel header is a hero: banner, or the avatar blurred, with the name, avatar and Follow over it.
+
 ## [ui-v0.5.1114] - 2027-01-02
 
 - A text attachment made with `pastedTextAttachment` shows as a "Pasted text, N lines" card that opens in full, in the composer and the sent bubble. `readPastedText` splits a stored message back.
