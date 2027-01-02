@@ -26,3 +26,21 @@ describe("ComposerMenuItem", () => {
     expect(cls).toContain("overflow-y-auto");
   });
 });
+
+test("a mouse gets a compact row, a finger keeps the 48px target", () => {
+  const { container } = render(<ComposerMenuItem>Song</ComposerMenuItem>);
+  expect(container.querySelector('[data-slot="composer-menu-item"]')!.className).toContain("pointer-fine:min-h-9");
+  expect(container.querySelector('[data-slot="composer-menu-item"]')!.className).toContain("min-h-[48px]");
+});
+
+test("an open menu is capped to the room above its anchor, so it never runs under the header", () => {
+  const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetParent");
+  Object.defineProperty(HTMLElement.prototype, "offsetParent", { configurable: true, get() { return { getBoundingClientRect: () => ({ top: 372 }) }; } });
+  try {
+    const { container } = render(<ComposerMenu open>x</ComposerMenu>);
+    expect((container.querySelector('[data-slot="composer-menu"]') as HTMLElement).style.getPropertyValue("--composer-menu-room")).toBe("300px");
+  } finally {
+    if (original) Object.defineProperty(HTMLElement.prototype, "offsetParent", original);
+    else delete (HTMLElement.prototype as { offsetParent?: unknown }).offsetParent;
+  }
+});

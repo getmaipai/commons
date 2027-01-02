@@ -72,7 +72,8 @@ describe("ReadAloud sentences variant", () => {
     expect(panel.getAttribute("data-placement")).toBe("docked");
     expect(panel.className).not.toContain("absolute");
     expect(panel.className).toContain("mx-auto");
-    expect(container.querySelector('[data-slot="read-aloud-sentences"]')!.className).toContain("max-h-12");
+    expect(container.querySelector('[data-slot="read-aloud-sentences"]')!.className).toContain("max-h-18");
+    expect(container.querySelector('[data-slot="read-aloud-sentences"]')!.className).toContain("[&>li:not([data-current])]:hidden");
   });
 
   test("reports its position to a screen reader", () => {
@@ -123,5 +124,16 @@ describe("ReadAloud sentences variant: player controls", () => {
     const { getByRole } = render(<ReadAloud {...base} onNextReply={() => {}} />);
     expect((getByRole("button", { name: /previous reply/i }) as HTMLButtonElement).disabled).toBe(true);
     expect((getByRole("button", { name: /next reply/i }) as HTMLButtonElement).disabled).toBe(false);
+  });
+});
+
+describe("ReadAloud source button", () => {
+  test("offers the chat the reading belongs to, only when the caller gives one", () => {
+    let opened = 0;
+    const view = render(<ReadAloud variant="sentences" sentences={SENTENCES} index={0} phase="playing" onOpenSource={() => { opened += 1; }} />);
+    fireEvent.click(view.getByRole("button", { name: "Open chat" }));
+    expect(opened).toBe(1);
+    view.rerender(<ReadAloud variant="sentences" sentences={SENTENCES} index={0} phase="playing" />);
+    expect(view.queryByRole("button", { name: "Open chat" })).toBeNull();
   });
 });

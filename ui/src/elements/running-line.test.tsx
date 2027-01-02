@@ -38,3 +38,14 @@ test("shows the current action, and a waiting line holds a still dot", () => {
   expect(view.getByText("bun test")).toBeTruthy();
   expect(view.container.querySelector("[data-slot=running-line-dot]")).toBeTruthy();
 });
+
+test("only the quiet line, which holds commands and paths, uses the code font; the chat's accent line reads like the reply", () => {
+  const cls = (tone: "quiet" | "accent") => {
+    const { container, unmount } = render(<RunningLine word="Thinking" action="Let me see." elapsedSeconds={1} tone={tone} />);
+    const out = [...container.querySelectorAll('[data-slot="running-line-action"],[data-slot="running-line-timer"]')].map((el) => el.className.includes("font-mono"));
+    unmount();
+    return out;
+  };
+  expect(cls("accent")).toEqual([false, false]);
+  expect(cls("quiet")).toEqual([true, true]);
+});

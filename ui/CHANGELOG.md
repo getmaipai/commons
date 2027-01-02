@@ -1,6 +1,13 @@
-## [ui-v0.5.1099] - 2027-01-02
+## [ui-v0.5.1100] - 2027-01-02
 
 - `ApprovalCard` takes `detailOpen`: a long `detail` is shown whole from the start, in a scrolling box.
+
+## [ui-v0.5.1099] - 2027-01-02
+
+- The chat's running line sets its detail and timer in the reply's own font; the code font stays on command lines.
+- Composer menu rows are 36 px with a mouse, 48 px with a finger.
+- The composer menu never grows taller than the room above it, so it stays below the page header.
+- The docked read-aloud panel shows the sentence being read, never a half-cut next one.
 
 ## [ui-v0.5.1098] - 2027-01-02
 

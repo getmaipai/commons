@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentProps, type ReactNode, useMemo } from "react";
+import { type ComponentProps, type ReactNode, useLayoutEffect, useMemo, useRef } from "react";
 import {
   ArrowUpIcon,
   CheckIcon,
@@ -146,9 +146,18 @@ export function ComposerMenu({
   align = "start",
   className,
   ...props
-}: ComponentProps<"div"> & { open: boolean; align?: "start" | "end" }) {
+}: Omit<ComponentProps<"div">, "ref"> & { open: boolean; align?: "start" | "end" }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // The menu opens upward from its anchor. On a new chat the composer sits mid-screen, so a tall menu ran under the page header: cap it to the room above (a 64px header stays clear).
+  useLayoutEffect(() => {
+    const menu = ref.current;
+    const top = menu?.offsetParent?.getBoundingClientRect().top ?? 0;
+    if (!open || !menu || top <= 0) return;
+    menu.style.setProperty("--composer-menu-room", `${Math.round(Math.max(160, Math.min(512, top - 72)))}px`);
+  }, [open]);
   return (
     <div
+      ref={ref}
       data-slot="composer-menu"
       data-open={open || undefined}
       className={cn(
@@ -196,7 +205,7 @@ export function ComposerMenuItem({
       data-slot="composer-menu-item"
       data-active={active || undefined}
       className={cn(
-        "flex min-h-[48px] w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13.5px] transition-colors",
+        "flex min-h-[48px] w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13.5px] pointer-fine:min-h-9 pointer-fine:py-1.5 transition-colors",
         active ? field : "hover:bg-foreground/[0.04]",
         className,
       )}
