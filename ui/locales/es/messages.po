@@ -850,7 +850,7 @@ msgid "ui.{title} progress"
 msgstr "Progreso de {title}"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:271
+#: src/settings/SettingsShell.tsx:272
 #, needs-review
 msgid "ui.{title} sections"
 msgstr "Secciones de {title}"
@@ -5022,7 +5022,7 @@ msgid "ui.Hide reader toolbar"
 msgstr "Ocultar barra de herramientas del lector"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:290
+#: src/settings/SettingsShell.tsx:291
 #, needs-review
 msgid "ui.Hide settings sidebar"
 msgstr "Ocultar barra lateral de ajustes"
@@ -5521,7 +5521,7 @@ msgid "ui.Keep reading"
 msgstr "Seguir leyendo"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:290
+#: src/settings/SettingsShell.tsx:291
 #, needs-review
 msgid "ui.Keep settings sidebar open"
 msgstr "Mantener abierta la barra lateral de ajustes"
@@ -5843,12 +5843,13 @@ msgstr ""
 #: src/elements/media-stage.tsx:248
 #: src/elements/media-viewer.tsx:121
 #: src/elements/music-track.tsx:39
-#: src/primitives/AsyncState.tsx:65
+#: src/primitives/AsyncState.tsx:68
 #: src/primitives/Billboard.tsx:136
 #: src/primitives/PageSkeleton.tsx:11
 #: src/primitives/PageSkeleton.tsx:22
 #: src/primitives/Player.tsx:199
 #: src/primitives/RouteSkeleton.tsx:15
+#: src/primitives/RowsSkeleton.tsx:8
 #: src/schema/MediaStageNodeView.tsx:39
 #: src/schema/NodeRenderer.tsx:1659
 #: src/stack/activityWords.ts:67
@@ -6689,9 +6690,9 @@ msgstr "Mueve el cabezal de reproducción más lejos del borde del fragmento par
 msgid "ui.Move the playhead onto a piece to split it."
 msgstr "Mueve el cabezal de reproducción sobre un fragmento para dividirlo."
 
-#, needs-review
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:194
+#, needs-review
 msgid "ui.Move the video"
 msgstr "Mover el video"
 
@@ -7262,13 +7263,13 @@ msgid "ui.No selection. Drag on the ruler or a track to pick a range, or press [
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:337
+#: src/settings/SettingsRenderer.tsx:340
 #, needs-review
 msgid "ui.No settings match that search."
 msgstr "Ningún ajuste coincide con esa búsqueda."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:337
+#: src/settings/SettingsRenderer.tsx:340
 #, needs-review
 msgid "ui.No settings yet."
 msgstr "Aún no hay ajustes."
@@ -7544,7 +7545,7 @@ msgid "ui.Nothing has been sent yet."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/AsyncState.tsx:60
+#: src/primitives/AsyncState.tsx:63
 #: src/primitives/WidgetCard.tsx:66
 #: src/primitives/WidgetRow.tsx:42
 #: src/schema/NodeRenderer.tsx:1439
@@ -9590,9 +9591,9 @@ msgstr "Redimensionar"
 msgid "ui.Resize (verb)"
 msgstr "Redimensionar"
 
-#, needs-review
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:195
+#, needs-review
 msgid "ui.Resize the video"
 msgstr "Cambiar el tamaño del video"
 
@@ -10723,7 +10724,7 @@ msgid "ui.Show reader toolbar"
 msgstr "Mostrar barra de herramientas del lector"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:290
+#: src/settings/SettingsShell.tsx:291
 #, needs-review
 msgid "ui.Show settings sidebar"
 msgstr "Mostrar barra lateral de ajustes"
@@ -10927,7 +10928,7 @@ msgid "ui.Something went wrong"
 msgstr "Algo salió mal"
 
 #. js-lingui-explicit-id
-#: src/primitives/AsyncState.tsx:58
+#: src/primitives/AsyncState.tsx:61
 #: src/schema/actions.ts:275
 #: src/schema/actions.ts:298
 #: src/schema/NodeRenderer.tsx:1583
@@ -12572,7 +12573,7 @@ msgstr "Recortar inicio de {label}"
 #: src/elements/music-track.tsx:36
 #: src/elements/track-studio.tsx:1065
 #: src/elements/video-player.tsx:119
-#: src/primitives/AsyncState.tsx:85
+#: src/primitives/AsyncState.tsx:89
 #: src/primitives/MediaShelf.tsx:295
 #: src/stack/StackBrowserPage.tsx:363
 #: src/stack/StackModelsPage.tsx:215

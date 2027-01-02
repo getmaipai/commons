@@ -1,6 +1,10 @@
-## [spec-v0.1.666] - 2027-01-02
+## [spec-v0.1.667] - 2027-01-02
 
 - UI schema: an `open_url` action; `download` may name `url_field` in place of `media_id`; a player action takes `when_field` and a player takes `auto_pip`. Additive.
+
+## [spec-v0.1.666] - 2027-01-02
+
+- UI schema: a `media_shelf` takes `caption_lines` (1 or 2), so a tile's title and metadata can wrap. Additive.
 
 ## [spec-v0.1.665] - 2027-01-02
 
@@ -1841,7 +1845,6 @@
 
 - APP-KIND-01. The `app` kind's contract, additive except one tightening nothing used. Manifest: `contributes.pages[]` gains `keywords` (up to 8, each up to 24 characters), `id` and `module` become plain names (`^[a-z][a-z0-9-]*$`, `module` also allows `_`), `nav` is defined precisely (index: library, search and pin entry; other pages: the app's own sections), and `kind: "web"` is no longer valid (it was always refused by the loader). New `contributes.data[]` (`{id, surface?, rows?, inputs?, refresh_s?}`): `surface` (`weather` or `maps`) makes the host resolve the place and inject coordinates; `rows: "places"` returns the person's saved places for a picker with no recipe run. UI schema: binding `source` gains `package` (then `path` is a data id) and `params` (literals or `$state.<name>`), new nodes `answer_blocks` and `picker`, new `$defs.package_binding`. New `spec/ui/app-check.ts` (`checkAppPackage`): one `index` page, unique ids, bindings only to declared data ids, calls only under `/api/plugins/<id>/`, navigation only under `/apps/<id>/`, and only the node types a package page may use. New fixture `spec/ui/pages/weather.json`.
 
-
 ## [spec-v0.1.152] - 2026-10-16
 
 - WEATHER-CARD-01. `AnswerBlock` gains the additive kind `weather_card`: `props` are `place`, `unit` (`F` or `C`), `current` (`temp`, `condition`, `code` as a WMO weather code, `is_day`), optional `hourly` (at most 24 of `time`, `temp`, optional `pop` 0 to 100), `daily` (1 to 8 of `date` as YYYY-MM-DD, `high`, `low`, `code`, optional `pop`) and `attribution`. The kit renders it as the weather card Element. Additive; every existing block validates unchanged. New fixtures `valid-weather_card.json` and four invalid ones (nine daily rows, missing place, `pop` 101, fractional `code`).
@@ -2025,7 +2028,6 @@ scope lands.
 - Eight knowledge-search settings keys generated through Home's settings registry generator.
 - Processor registry rows for extract_article, cluster_story and fold_wire_copy, all marked learned: false.
 
-
 ## [spec-v0.1.113] - 2026-10-09
 
 ### Added
@@ -2081,7 +2083,6 @@ scope lands.
 - Add the typed log-event registry and ProblemReport contract with consent-gated optional content.
 - Aggregate turn-derived failures by component and code in hourly counters; omit per-turn failure and safety events.
 
-
 ## [spec-v0.1.103] - 2026-10-07
 
 ### Fixed
@@ -2109,13 +2110,11 @@ scope lands.
 - Add the `search.safe_search` policy row so the gate declares and applies
   the person's band-default safe-search floor for every search path.
 
-
 ## [spec-v0.1.96] - 2026-10-07
 
 ### Added
 - Declare the hosted search safe-search floor as a capability limit:
   the effective per-person level must be at least the speaker's band default.
-
 
 ## [spec-v0.1.94] - 2026-10-07
 

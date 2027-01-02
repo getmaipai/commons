@@ -770,7 +770,7 @@ msgid "ui.{title} progress"
 msgstr "{title} progress"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:271
+#: src/settings/SettingsShell.tsx:272
 msgid "ui.{title} sections"
 msgstr "{title} sections"
 
@@ -4565,7 +4565,7 @@ msgid "ui.Hide reader toolbar"
 msgstr "Hide reader toolbar"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:290
+#: src/settings/SettingsShell.tsx:291
 msgid "ui.Hide settings sidebar"
 msgstr "Hide settings sidebar"
 
@@ -5013,7 +5013,7 @@ msgid "ui.Keep reading"
 msgstr "Keep reading"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:290
+#: src/settings/SettingsShell.tsx:291
 msgid "ui.Keep settings sidebar open"
 msgstr "Keep settings sidebar open"
 
@@ -5307,12 +5307,13 @@ msgstr "loading"
 #: src/elements/media-stage.tsx:248
 #: src/elements/media-viewer.tsx:121
 #: src/elements/music-track.tsx:39
-#: src/primitives/AsyncState.tsx:65
+#: src/primitives/AsyncState.tsx:68
 #: src/primitives/Billboard.tsx:136
 #: src/primitives/PageSkeleton.tsx:11
 #: src/primitives/PageSkeleton.tsx:22
 #: src/primitives/Player.tsx:199
 #: src/primitives/RouteSkeleton.tsx:15
+#: src/primitives/RowsSkeleton.tsx:8
 #: src/schema/MediaStageNodeView.tsx:39
 #: src/schema/NodeRenderer.tsx:1659
 #: src/stack/activityWords.ts:67
@@ -6594,12 +6595,12 @@ msgid "ui.No selection. Drag on the ruler or a track to pick a range, or press [
 msgstr "No selection. Drag on the ruler or a track to pick a range, or press [ and ] at the playhead."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:337
+#: src/settings/SettingsRenderer.tsx:340
 msgid "ui.No settings match that search."
 msgstr "No settings match that search."
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsRenderer.tsx:337
+#: src/settings/SettingsRenderer.tsx:340
 msgid "ui.No settings yet."
 msgstr "No settings yet."
 
@@ -6856,7 +6857,7 @@ msgid "ui.Nothing has been sent yet."
 msgstr "Nothing has been sent yet."
 
 #. js-lingui-explicit-id
-#: src/primitives/AsyncState.tsx:60
+#: src/primitives/AsyncState.tsx:63
 #: src/primitives/WidgetCard.tsx:66
 #: src/primitives/WidgetRow.tsx:42
 #: src/schema/NodeRenderer.tsx:1439
@@ -9736,7 +9737,7 @@ msgid "ui.Show reader toolbar"
 msgstr "Show reader toolbar"
 
 #. js-lingui-explicit-id
-#: src/settings/SettingsShell.tsx:290
+#: src/settings/SettingsShell.tsx:291
 msgid "ui.Show settings sidebar"
 msgstr "Show settings sidebar"
 
@@ -9924,7 +9925,7 @@ msgid "ui.Something went wrong"
 msgstr "Something went wrong"
 
 #. js-lingui-explicit-id
-#: src/primitives/AsyncState.tsx:58
+#: src/primitives/AsyncState.tsx:61
 #: src/schema/actions.ts:275
 #: src/schema/actions.ts:298
 #: src/schema/NodeRenderer.tsx:1583
@@ -11444,7 +11445,7 @@ msgstr "Trim start of {label}"
 #: src/elements/music-track.tsx:36
 #: src/elements/track-studio.tsx:1065
 #: src/elements/video-player.tsx:119
-#: src/primitives/AsyncState.tsx:85
+#: src/primitives/AsyncState.tsx:89
 #: src/primitives/MediaShelf.tsx:295
 #: src/stack/StackBrowserPage.tsx:363
 #: src/stack/StackModelsPage.tsx:215

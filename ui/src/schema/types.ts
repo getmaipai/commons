@@ -293,6 +293,7 @@ export const MediaShelfNodeSchema = z.object({
   // MUSIC-KIT-01: the modern music look.
   card_radius: z.enum(["default", "tight", "soft"]).optional(),
   press_scale: z.boolean().optional(),
+  caption_lines: z.union([z.literal(1), z.literal(2)]).optional(),
   on_play: ActionSchema.optional(),
   play_label: z.string().min(1).max(80).optional(),
   hide_when_empty: z.boolean().default(false),
