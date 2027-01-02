@@ -1,4 +1,4 @@
-## [ui-v0.5.1100] - 2027-01-02
+## [ui-v0.5.1101] - 2027-01-02
 
 - `ApprovalCard` takes `detailOpen`: a long `detail` is shown whole from the start, in a scrolling box.
 
