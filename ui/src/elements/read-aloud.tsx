@@ -8,8 +8,9 @@ import { announced, pct } from "./range";
 import { Skeleton } from "./ui/skeleton";
 import { i18n } from "@/kit/i18n";
 
-/** Where a read-aloud panel sits. `"floating"` lifts it off the page as an overlay (a player over a thread); the default keeps it in flow. */
-export type ReadAloudPlacement = "inline" | "floating";
+/** Where a read-aloud panel sits. `"floating"` lifts it off the page as an overlay; `"docked"` is a short, centered panel in flow,
+ * for the top of a thread, so it never covers the composer; the default keeps it in flow as is. */
+export type ReadAloudPlacement = "inline" | "floating" | "docked";
 /** What the reader is doing with the sentences: waiting for the first one, reading, or held between two. */
 export type ReadAloudPhase = "loading" | "playing" | "paused";
 
@@ -202,12 +203,13 @@ const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wor
         paper,
         "flex w-full max-w-sm flex-col gap-3 rounded-2xl p-3.5",
         placement === "floating" && "absolute bottom-4 left-1/2 z-10 -translate-x-1/2 shadow-lg",
+        placement === "docked" && "mx-auto my-2 shrink-0 gap-2 p-2.5",
         className,
       )}
 
       {...props}
     >
-      <ol ref={list} data-slot="read-aloud-sentences" className="m-0 flex max-h-32 list-none flex-col gap-1.5 overflow-y-auto p-0">
+      <ol ref={list} data-slot="read-aloud-sentences" className={cn("m-0 flex list-none flex-col gap-1.5 overflow-y-auto p-0", placement === "docked" ? "max-h-12" : "max-h-32")}>
         {sentences.map((sentence, i) => (
           <li
             key={`${i}-${sentence}`}
