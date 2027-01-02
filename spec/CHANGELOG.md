@@ -1,8 +1,12 @@
 
 
-## [spec-v0.1.680] - 2027-01-02
+## [spec-v0.1.681] - 2027-01-02
 
 - `media_shelf.info_card`: the hover card and More info overlay on a shelf.
+
+## [spec-v0.1.680] - 2027-01-02
+
+- A media shelf may set `view_control` so the person picks tall, wide or list cards, and `card_buttons` to put row actions on the art.
 
 ## [spec-v0.1.679] - 2027-01-02
 

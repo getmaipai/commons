@@ -99,6 +99,8 @@ interface MediaShelfProps<T> {
   renderActions?: (item: T) => ReactNode;
   /** Actions for rail and grid tiles, opened from a corner overflow menu. */
   renderMenu?: (item: T) => ReactNode;
+  /** Icon buttons laid over the top start of the art, shown on hover or keyboard focus. A touch screen has the menu instead. */
+  cardButtons?: (item: T) => ReactNode;
   /** Whether the item has any visible menu actions. */
   hasMenu?: (item: T) => boolean;
   /** MEDIA-POLISH-01: with no items, draw nothing at all (no heading, no
@@ -248,6 +250,7 @@ export function MediaShelf<T>({
   renderIndex,
   renderActions,
   renderMenu,
+  cardButtons,
   hasMenu,
   hideWhenEmpty = false,
   seeAll,
@@ -480,6 +483,7 @@ export function MediaShelf<T>({
             onPlay={onPlay ? () => onPlay(item) : undefined}
             playLabel={playName(item)}
             favorite={favorite ? { on: favorite.isOn(item), label: favorite.label(item), onToggle: () => favorite.onToggle(item) } : undefined}
+            buttons={cardButtons?.(item)}
           >
           <Card
             onSelect={onSelect && (isSelectable?.(item) ?? true) ? () => onSelect(item) : undefined}
@@ -723,12 +727,15 @@ const PlayGlyph = getIcon("play");
 const HeartGlyph = getIcon("heart");
 
 /** The tile and, when the shelf has `onPlay` or `favorite`, its Play button and heart as siblings (a button inside a button is invalid). */
-function TileFrame({ onPlay, playLabel, favorite, children }: { onPlay?: () => void; playLabel: string; favorite?: { on: boolean; label: string; onToggle: () => void }; children: ReactNode }) {
+function TileFrame({ onPlay, playLabel, favorite, buttons, children }: { onPlay?: () => void; playLabel: string; favorite?: { on: boolean; label: string; onToggle: () => void }; buttons?: ReactNode; children: ReactNode }) {
   const pops = useLikePop(favorite?.on ?? false);
-  if (!onPlay && !favorite) return <>{children}</>;
+  if (!onPlay && !favorite && !buttons) return <>{children}</>;
   return (
     <div className="group/tile relative" data-slot="media-tile">
       {children}
+      {buttons ? (
+        <div data-slot="media-tile-buttons" className="absolute start-2 top-2 flex gap-1 opacity-0 transition-opacity group-hover/tile:opacity-100 focus-within:opacity-100 motion-reduce:transition-none [@media(hover:none)]:hidden">{buttons}</div>
+      ) : null}
       {favorite ? (
         <button
           type="button"

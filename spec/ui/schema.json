@@ -2119,6 +2119,17 @@
             }
           }
         },
+        "card_buttons": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "maxItems": 4,
+          "description": "Icons of `row_actions` to also draw as icon buttons on the card art, shown on hover or keyboard focus. A touch screen keeps the card menu only."
+        },
+        "view_control": {
+          "type": "string",
+          "enum": ["show", "follow"],
+          "description": "The person picks tall, wide or list cards, kept on their device and shared by every shelf that follows it. `show` draws the switch above this shelf; `follow` only takes the choice. It overrides `aspect`, and list overrides `orientation`."
+        },
         "size_control": {
           "type": "boolean",
           "default": false,

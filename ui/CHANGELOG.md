@@ -1,8 +1,12 @@
 
 
-## [ui-v0.5.1121] - 2027-01-02
+## [ui-v0.5.1122] - 2027-01-02
 
 - A `media_shelf` with `info_card` grows a card over a hovered tile and opens a More info overlay (a bottom sheet on a phone).
+
+## [ui-v0.5.1121] - 2027-01-02
+
+- Media shelves offer a tall, wide or list card switch, shared by every shelf that follows it, and icon buttons on the card art.
 
 ## [ui-v0.5.1120] - 2027-01-02
 

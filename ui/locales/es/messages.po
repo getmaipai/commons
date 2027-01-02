@@ -203,7 +203,7 @@ msgstr "{count} solicitudes en espera"
 
 #. js-lingui-explicit-id
 #: src/primitives/BatchBar.tsx:38
-#: src/schema/NodeRenderer.tsx:1698
+#: src/schema/NodeRenderer.tsx:1704
 #, needs-review
 msgid "ui.{count} selected"
 msgstr "{count} seleccionados"
@@ -252,7 +252,7 @@ msgid "ui.{current} of {total}"
 msgstr "{current} de {total}"
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:1692
+#: src/schema/NodeRenderer.tsx:1698
 #, needs-review
 msgid "ui.{day}, {count} {noun}"
 msgstr "{day}, {count} {noun}"
@@ -655,7 +655,7 @@ msgid "ui.{name}, {ring}"
 msgstr "{name}, {ring}"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:576
+#: src/primitives/MediaShelf.tsx:580
 #, needs-review
 msgid "ui.{name}, {text}"
 msgstr "{name}, {text}"
@@ -1150,7 +1150,7 @@ msgid "ui.A short note about what this project is for. It is for people only; th
 msgstr "Una nota breve sobre para qué sirve este proyecto. Solo es para las personas, el asistente no lo lee."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2554
+#: src/schema/NodeRenderer.tsx:2576
 msgid "ui.About"
 msgstr ""
 
@@ -1183,7 +1183,7 @@ msgid "ui.about {seconds} seconds left"
 msgstr "quedan unos {seconds} segundos"
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2553
+#: src/schema/NodeRenderer.tsx:2575
 msgid "ui.About or transcript"
 msgstr ""
 
@@ -1346,7 +1346,7 @@ msgstr "Añade una persona…"
 
 #. js-lingui-explicit-id
 #: src/schema/ImageEditorNodeView.tsx:170
-#: src/schema/NodeRenderer.tsx:2684
+#: src/schema/NodeRenderer.tsx:2706
 #, needs-review
 msgid "ui.Add a picture"
 msgstr "Añade una foto"
@@ -2250,8 +2250,8 @@ msgstr "Puede ver"
 #: src/primitives/Player.tsx:208
 #: src/schema/ConfirmDialog.tsx:83
 #: src/schema/NodeRenderer.tsx:1282
-#: src/schema/NodeRenderer.tsx:1698
-#: src/schema/NodeRenderer.tsx:2688
+#: src/schema/NodeRenderer.tsx:1704
+#: src/schema/NodeRenderer.tsx:2710
 #: src/settings/LocationField.tsx:179
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -2333,6 +2333,11 @@ msgstr ""
 #, needs-review
 msgid "ui.Captions"
 msgstr "Subtítulos"
+
+#. js-lingui-explicit-id
+#: src/primitives/CardViewToggle.tsx:55
+msgid "ui.Card shape"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/primitives/CardSizeSlider.tsx:90
@@ -2469,8 +2474,8 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:187
-#: src/schema/NodeRenderer.tsx:2570
-#: src/schema/NodeRenderer.tsx:2583
+#: src/schema/NodeRenderer.tsx:2592
+#: src/schema/NodeRenderer.tsx:2605
 #, needs-review
 msgid "ui.Chapters"
 msgstr "Capítulos"
@@ -3170,48 +3175,48 @@ msgid "ui.Could not load settings."
 msgstr "No se pudieron cargar los ajustes."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2145
+#: src/schema/NodeRenderer.tsx:2167
 #, needs-review
 msgid "ui.Could not load the featured items."
 msgstr "No se pudieron cargar los artículos destacados."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2016
+#: src/schema/NodeRenderer.tsx:2038
 #, needs-review
 msgid "ui.Could not load the top result."
 msgstr "No se pudo cargar el mejor resultado."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2519
+#: src/schema/NodeRenderer.tsx:2541
 msgid "ui.Could not load the transcript. Check that you are online, then try again."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2039
+#: src/schema/NodeRenderer.tsx:2061
 #, needs-review
 msgid "ui.Could not load these categories."
 msgstr "No se pudieron cargar estas categorías."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2854
+#: src/schema/NodeRenderer.tsx:2876
 #, needs-review
 msgid "ui.Could not load these devices."
 msgstr "No se pudieron cargar estos dispositivos."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:1996
+#: src/schema/NodeRenderer.tsx:2018
 #, needs-review
 msgid "ui.Could not load these tiles."
 msgstr "No se pudieron cargar estos bloques."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2063
+#: src/schema/NodeRenderer.tsx:2085
 #, needs-review
 msgid "ui.Could not load these tracks."
 msgstr "No se pudieron cargar estas pistas."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2196
+#: src/schema/NodeRenderer.tsx:2218
 #, needs-review
 msgid "ui.Could not load this book."
 msgstr "No se pudo cargar este libro."
@@ -3223,7 +3228,7 @@ msgid "ui.Could not load this grid."
 msgstr "No se pudo cargar esta cuadrícula."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2279
+#: src/schema/NodeRenderer.tsx:2301
 #, needs-review
 msgid "ui.Could not load this item."
 msgstr "No se pudo cargar este artículo."
@@ -3235,7 +3240,7 @@ msgid "ui.Could not load this list."
 msgstr "No se pudo cargar esta lista."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:1663
+#: src/schema/NodeRenderer.tsx:1668
 #, needs-review
 msgid "ui.Could not load this shelf."
 msgstr "No se pudo cargar este estante."
@@ -3247,13 +3252,13 @@ msgid "ui.Could not load this. Try again."
 msgstr "No se pudo cargar esto. Inténtalo de nuevo."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2791
+#: src/schema/NodeRenderer.tsx:2813
 #, needs-review
 msgid "ui.Could not load today's cards."
 msgstr "No se pudieron cargar las tarjetas de hoy."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2815
+#: src/schema/NodeRenderer.tsx:2837
 #, needs-review
 msgid "ui.Could not load today's rows."
 msgstr "No se pudieron cargar las filas de hoy."
@@ -3270,7 +3275,7 @@ msgid "ui.Could not load your results."
 msgstr "No pudimos cargar tus resultados."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2455
+#: src/schema/NodeRenderer.tsx:2477
 #, needs-review
 msgid "ui.Could not look for other screens. Check that you are online, then open the menu again."
 msgstr "No pudimos buscar otras pantallas. Comprueba que tienes conexión y abre el menú de nuevo."
@@ -3293,7 +3298,7 @@ msgid "ui.Could not open this picture."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2456
+#: src/schema/NodeRenderer.tsx:2478
 #, needs-review
 msgid "ui.Could not play this on the other screen. Make sure it is on and signed in, then try again."
 msgstr "No se pudo reproducir esto en la otra pantalla. Asegúrate de que está encendida y con sesión iniciada, y luego inténtalo de nuevo."
@@ -3322,7 +3327,7 @@ msgid "ui.Could not save this note. Check your connection, then press Save to tr
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2238
+#: src/schema/NodeRenderer.tsx:2260
 #, needs-review
 msgid "ui.Could not save. Check that you are online, then try again."
 msgstr "No se pudo guardar. Comprueba que tienes conexión e inténtalo de nuevo."
@@ -3333,8 +3338,8 @@ msgid "ui.Could not share this link. Copy the address from the browser bar inste
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2683
-#: src/schema/NodeRenderer.tsx:2683
+#: src/schema/NodeRenderer.tsx:2705
+#: src/schema/NodeRenderer.tsx:2705
 #, needs-review
 msgid "ui.Cover"
 msgstr "Portada"
@@ -4003,7 +4008,7 @@ msgstr "Cada lado puede medir como máximo {max} píxeles."
 
 #. js-lingui-explicit-id
 #: src/elements/thread-list.aui.tsx:425
-#: src/schema/NodeRenderer.tsx:1692
+#: src/schema/NodeRenderer.tsx:1698
 #, needs-review
 msgid "ui.Earlier"
 msgstr "Antes"
@@ -4493,7 +4498,7 @@ msgid "ui.Favorite"
 msgstr "Favorito"
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:1706
+#: src/schema/NodeRenderer.tsx:1712
 #, needs-review
 msgid "ui.Favorite {name}"
 msgstr "Favorito {name}"
@@ -4510,7 +4515,7 @@ msgid "ui.Feature settings"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2156
+#: src/schema/NodeRenderer.tsx:2178
 #, needs-review
 msgid "ui.Featured"
 msgstr "Destacados"
@@ -5000,7 +5005,7 @@ msgid "ui.Health"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2317
+#: src/schema/NodeRenderer.tsx:2339
 msgid "ui.Hear anyway"
 msgstr ""
 
@@ -5324,7 +5329,7 @@ msgid "ui.In step"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2601
+#: src/schema/NodeRenderer.tsx:2623
 #, needs-review
 msgid "ui.In this video"
 msgstr "En este video"
@@ -5487,15 +5492,15 @@ msgid "ui.It runs on your own computer, so sites see your home connection, not t
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:294
-#: src/primitives/MediaShelf.tsx:525
-#: src/schema/NodeRenderer.tsx:1681
+#: src/primitives/MediaShelf.tsx:297
+#: src/primitives/MediaShelf.tsx:529
+#: src/schema/NodeRenderer.tsx:1686
 #, needs-review
 msgid "ui.item"
 msgstr "artículo"
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:1681
+#: src/schema/NodeRenderer.tsx:1686
 #, needs-review
 msgid "ui.items"
 msgstr "artículos"
@@ -5848,6 +5853,11 @@ msgid "ui.Link or owner/name"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/primitives/CardViewToggle.tsx:52
+msgid "ui.List"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/thread.aui.tsx:1851
 #: src/elements/thread.aui.tsx:1888
 #: src/primitives/ArticleView.tsx:438
@@ -5905,7 +5915,7 @@ msgstr ""
 #: src/primitives/RouteSkeleton.tsx:15
 #: src/primitives/RowsSkeleton.tsx:8
 #: src/schema/MediaStageNodeView.tsx:39
-#: src/schema/NodeRenderer.tsx:1666
+#: src/schema/NodeRenderer.tsx:1671
 #: src/stack/activityWords.ts:67
 #: src/stack/StackBrowserPage.tsx:520
 #: src/stack/StackModelsPage.tsx:206
@@ -6052,7 +6062,7 @@ msgid "ui.Looking for lyrics..."
 msgstr "Buscando letra..."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2494
+#: src/schema/NodeRenderer.tsx:2516
 #, needs-review
 msgid "ui.Looking for screens"
 msgstr "Buscando pantallas"
@@ -6109,7 +6119,7 @@ msgstr "Bajar bajo el habla"
 #: src/elements/lyrics-list.tsx:55
 #: src/elements/music-track.tsx:36
 #: src/primitives/Player.tsx:529
-#: src/schema/NodeRenderer.tsx:2366
+#: src/schema/NodeRenderer.tsx:2388
 #, needs-review
 msgid "ui.Lyrics"
 msgstr "Letra"
@@ -6473,7 +6483,7 @@ msgid "ui.Mine"
 msgstr "Mío"
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2317
+#: src/schema/NodeRenderer.tsx:2339
 msgid "ui.Missed"
 msgstr ""
 
@@ -6577,8 +6587,8 @@ msgstr "Fase lunar"
 #: src/PhoneNav.tsx:139
 #: src/PhoneNav.tsx:147
 #: src/primitives/ArticleView.tsx:480
-#: src/schema/NodeRenderer.tsx:2565
-#: src/schema/NodeRenderer.tsx:2909
+#: src/schema/NodeRenderer.tsx:2587
+#: src/schema/NodeRenderer.tsx:2931
 #: src/stack/StackCategorySheet.tsx:165
 #: src/stack/StackModelsPage.tsx:233
 #: src/ui/breadcrumb.tsx:102
@@ -6592,7 +6602,7 @@ msgid "ui.More actions"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:525
+#: src/primitives/MediaShelf.tsx:529
 msgid "ui.More actions for {name}"
 msgstr ""
 
@@ -6616,7 +6626,7 @@ msgstr "Más para ti"
 
 #. js-lingui-explicit-id
 #: src/primitives/MediaInfo.tsx:87
-#: src/schema/NodeRenderer.tsx:1756
+#: src/schema/NodeRenderer.tsx:1765
 msgid "ui.More info"
 msgstr ""
 
@@ -7199,7 +7209,7 @@ msgid "ui.No engine is loaded right now, so the Stack itself holds almost nothin
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:1863
+#: src/schema/NodeRenderer.tsx:1872
 msgid "ui.No episodes yet."
 msgstr ""
 
@@ -7275,7 +7285,7 @@ msgid "ui.No one else in the household."
 msgstr "No hay nadie más en el hogar."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2498
+#: src/schema/NodeRenderer.tsx:2520
 #, needs-review
 msgid "ui.No other screens are on"
 msgstr "Ninguna otra pantalla está encendida"
@@ -7586,7 +7596,7 @@ msgid "ui.Nothing chosen yet"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2148
+#: src/schema/NodeRenderer.tsx:2170
 #, needs-review
 msgid "ui.Nothing featured yet."
 msgstr "Todavía no hay nada destacado."
@@ -7617,10 +7627,10 @@ msgstr ""
 #: src/primitives/WidgetRow.tsx:42
 #: src/schema/NodeRenderer.tsx:1442
 #: src/schema/NodeRenderer.tsx:1537
-#: src/schema/NodeRenderer.tsx:1669
-#: src/schema/NodeRenderer.tsx:1959
-#: src/schema/NodeRenderer.tsx:2779
-#: src/schema/NodeRenderer.tsx:2857
+#: src/schema/NodeRenderer.tsx:1674
+#: src/schema/NodeRenderer.tsx:1981
+#: src/schema/NodeRenderer.tsx:2801
+#: src/schema/NodeRenderer.tsx:2879
 #: src/schema/ResultFeedNodeView.tsx:218
 #, needs-review
 msgid "ui.Nothing here yet."
@@ -7675,7 +7685,7 @@ msgid "ui.Nothing leaves this computer until you add a channel. The Stack sends 
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:1678
+#: src/schema/NodeRenderer.tsx:1683
 msgid "ui.Nothing matches"
 msgstr ""
 
@@ -8323,7 +8333,7 @@ msgstr ""
 #: src/elements/track-studio.tsx:701
 #: src/primitives/EpisodeRow.tsx:70
 #: src/primitives/Player.tsx:182
-#: src/schema/NodeRenderer.tsx:2172
+#: src/schema/NodeRenderer.tsx:2194
 #: src/stack/StackActivityPage.tsx:35
 #: src/stack/StackConnectionsPage.tsx:112
 #: src/stack/StackDownloads.tsx:33
@@ -8562,7 +8572,7 @@ msgstr "fijado"
 
 #. js-lingui-explicit-id
 #: src/elements/thread-list.aui.tsx:84
-#: src/schema/NodeRenderer.tsx:1727
+#: src/schema/NodeRenderer.tsx:1733
 #, needs-review
 msgid "ui.Pinned"
 msgstr "Fijado"
@@ -8623,7 +8633,7 @@ msgstr "Planeando"
 #: src/elements/track-studio.tsx:701
 #: src/elements/video-player.tsx:128
 #: src/primitives/MediaInfo.tsx:59
-#: src/primitives/MediaShelf.tsx:322
+#: src/primitives/MediaShelf.tsx:325
 #: src/primitives/Player.tsx:181
 #: src/schema/ClipFeedNodeView.tsx:26
 #: src/schema/NodeRenderer.tsx:160
@@ -8670,8 +8680,8 @@ msgstr "Reproducir ahora"
 
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:192
-#: src/schema/NodeRenderer.tsx:2487
-#: src/schema/NodeRenderer.tsx:2492
+#: src/schema/NodeRenderer.tsx:2509
+#: src/schema/NodeRenderer.tsx:2514
 #, needs-review
 msgid "ui.Play on another screen"
 msgstr "Reproducir en otra pantalla"
@@ -8696,7 +8706,7 @@ msgid "ui.Playback speed, currently {rate} times"
 msgstr "Velocidad de reproducción, ahora {rate} veces"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:895
+#: src/primitives/MediaShelf.tsx:902
 #, needs-review
 msgid "ui.Played"
 msgstr "Visto"
@@ -9119,7 +9129,7 @@ msgstr "Léelo de otra forma"
 
 #. js-lingui-explicit-id
 #: src/primitives/Reader.tsx:36
-#: src/schema/NodeRenderer.tsx:2211
+#: src/schema/NodeRenderer.tsx:2233
 #, needs-review
 msgid "ui.Reader"
 msgstr "Lector"
@@ -9996,7 +10006,7 @@ msgstr "guardar"
 #: src/primitives/ArticleView.tsx:458
 #: src/primitives/ArticleView.tsx:474
 #: src/primitives/StoryFeed.tsx:90
-#: src/schema/NodeRenderer.tsx:2688
+#: src/schema/NodeRenderer.tsx:2710
 #: src/settings/LocationField.tsx:176
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -10051,7 +10061,7 @@ msgid "ui.Saved for {profile}."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2661
+#: src/schema/NodeRenderer.tsx:2683
 msgid "ui.Saved moments"
 msgstr ""
 
@@ -10124,12 +10134,12 @@ msgid "ui.Screen locked"
 msgstr "Pantalla bloqueada"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:679
+#: src/primitives/MediaShelf.tsx:683
 msgid "ui.Scroll left"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:682
+#: src/primitives/MediaShelf.tsx:686
 msgid "ui.Scroll right"
 msgstr ""
 
@@ -10350,9 +10360,9 @@ msgid "ui.Seek {title}"
 msgstr "Buscar {title}"
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:558
+#: src/primitives/MediaShelf.tsx:562
 #: src/schema/NodeRenderer.tsx:1429
-#: src/schema/NodeRenderer.tsx:1687
+#: src/schema/NodeRenderer.tsx:1693
 #: src/schema/types.ts:211
 #, needs-review
 msgid "ui.Select"
@@ -10378,7 +10388,7 @@ msgid "ui.Select a piece to adjust it"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:1698
+#: src/schema/NodeRenderer.tsx:1704
 msgid "ui.Select all"
 msgstr ""
 
@@ -10779,7 +10789,7 @@ msgstr ""
 #: src/elements/shiki-highlighter.tsx:116
 #: src/elements/thread-list.aui.tsx:199
 #: src/elements/thread-list.aui.tsx:623
-#: src/schema/NodeRenderer.tsx:2565
+#: src/schema/NodeRenderer.tsx:2587
 #, needs-review
 msgid "ui.Show less"
 msgstr "Mostrar menos"
@@ -10897,7 +10907,7 @@ msgstr ""
 #: src/primitives/PlayerSkipRangesShowcase.tsx:14
 #: src/primitives/Tour.tsx:53
 #: src/primitives/Wizard.tsx:350
-#: src/schema/NodeRenderer.tsx:2316
+#: src/schema/NodeRenderer.tsx:2338
 #, needs-review
 msgid "ui.Skip"
 msgstr "Omitir"
@@ -11490,7 +11500,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/question-flow.tsx:61
-#: src/schema/NodeRenderer.tsx:2981
+#: src/schema/NodeRenderer.tsx:3003
 #, needs-review
 msgid "ui.Submit"
 msgstr "Enviar"
@@ -11581,6 +11591,11 @@ msgstr ""
 #, needs-review
 msgid "ui.Talk..."
 msgstr "Hablar..."
+
+#. js-lingui-explicit-id
+#: src/primitives/CardViewToggle.tsx:51
+msgid "ui.Tall cards"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/voice-conversation.tsx:171
@@ -12208,7 +12223,7 @@ msgid "ui.Thinking…"
 msgstr "Pensando…"
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2201
+#: src/schema/NodeRenderer.tsx:2223
 #, needs-review
 msgid "ui.This book is not available."
 msgstr "Este libro no está disponible."
@@ -12287,7 +12302,7 @@ msgid "ui.This is cut short. Choose More and read to the end before you allow it
 msgstr "Esto está recortado. Elige Más y léelo hasta el final antes de permitirlo."
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2282
+#: src/schema/NodeRenderer.tsx:2304
 #, needs-review
 msgid "ui.This item is not available."
 msgstr "Este artículo no está disponible."
@@ -12338,7 +12353,7 @@ msgid "ui.This project keeps its own memory. It does not read or add to your oth
 msgstr "Este proyecto guarda su propia memoria. No lee ni añade a tus otras memorias."
 
 #. js-lingui-explicit-id
-#: src/primitives/MediaShelf.tsx:304
+#: src/primitives/MediaShelf.tsx:307
 msgid "ui.This shelf did not load. Try again."
 msgstr ""
 
@@ -12616,8 +12631,8 @@ msgstr "Transcribiendo"
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:580
 #: src/primitives/TranscriptPanel.tsx:75
-#: src/schema/NodeRenderer.tsx:2555
-#: src/schema/NodeRenderer.tsx:2559
+#: src/schema/NodeRenderer.tsx:2577
+#: src/schema/NodeRenderer.tsx:2581
 msgid "ui.Transcript"
 msgstr ""
 
@@ -12676,7 +12691,7 @@ msgstr "Recortar inicio de {label}"
 #: src/elements/track-studio.tsx:1065
 #: src/elements/video-player.tsx:119
 #: src/primitives/AsyncState.tsx:89
-#: src/primitives/MediaShelf.tsx:304
+#: src/primitives/MediaShelf.tsx:307
 #: src/stack/StackBrowserPage.tsx:363
 #: src/stack/StackModelsPage.tsx:215
 #, needs-review
@@ -12847,7 +12862,7 @@ msgstr ""
 #: src/elements/prompt-bar.tsx:293
 #: src/elements/track-studio.tsx:743
 #: src/primitives/PlayerSkipRangesShowcase.tsx:14
-#: src/schema/NodeRenderer.tsx:2315
+#: src/schema/NodeRenderer.tsx:2337
 #, needs-review
 msgid "ui.Undo"
 msgstr "Deshacer"
@@ -12964,7 +12979,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/primitives/Player.tsx:205
-#: src/schema/NodeRenderer.tsx:2602
+#: src/schema/NodeRenderer.tsx:2624
 #, needs-review
 msgid "ui.Up next"
 msgstr "A continuación"
@@ -13252,7 +13267,7 @@ msgstr "video"
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio.tsx:135
-#: src/schema/NodeRenderer.tsx:1798
+#: src/schema/NodeRenderer.tsx:1807
 #: src/stack/activityWords.ts:45
 #: src/stack/StackLoraAdd.tsx:57
 #: src/stack/StackLoraRow.tsx:27
@@ -13611,6 +13626,11 @@ msgid "ui.Whole picture"
 msgstr "Imagen completa"
 
 #. js-lingui-explicit-id
+#: src/primitives/CardViewToggle.tsx:50
+msgid "ui.Wide cards"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/image-editor.tsx:419
 #, needs-review
 msgid "ui.Width"
@@ -13709,7 +13729,7 @@ msgstr "Trabajando en ello"
 #. js-lingui-explicit-id
 #: src/primitives/Wizard.tsx:354
 #: src/schema/ConfirmDialog.tsx:86
-#: src/schema/NodeRenderer.tsx:2981
+#: src/schema/NodeRenderer.tsx:3003
 #, needs-review
 msgid "ui.Working…"
 msgstr "Trabajando…"
@@ -13773,7 +13793,7 @@ msgid "ui.Written for you"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2317
+#: src/schema/NodeRenderer.tsx:2339
 msgid "ui.Wrong"
 msgstr ""
 
