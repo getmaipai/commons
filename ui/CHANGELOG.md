@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1122] - 2027-01-02
+
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+
 ## [ui-v0.5.1121] - 2027-01-02
 
 - YouTube is on by default; a creation header can be drawn as only its sharing button.

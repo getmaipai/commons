@@ -1,5 +1,9 @@
 
 
+## [spec-v0.1.681] - 2027-01-02
+
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+
 ## [spec-v0.1.680] - 2027-01-02
 
 - YouTube is on by default; a creation header can be drawn as only its sharing button.
