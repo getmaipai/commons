@@ -1,4 +1,4 @@
-## [ui-v0.5.1091] - 2027-01-02
+## [ui-v0.5.1092] - 2027-01-02
 
 - `billboard` takes `size: "cinema"`: edge to edge, side and bottom scrims, a large two-line title and capsule actions.
 
