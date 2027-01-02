@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1117] - 2027-01-02
+
+- The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
+
 ## [ui-v0.5.1116] - 2027-01-02
 
 - `composerPasteCard` on the thread turns a long paste (`isLongPaste`) into the "Pasted text" card, in the default composer and in any host override that renders `ComposerInputField`.
