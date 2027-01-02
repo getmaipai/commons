@@ -55,6 +55,7 @@ import { SharePanel } from "@/kit/elements/share-panel";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/kit/ui/select";
 import { PackageScopeContext, PageSidebarContext, PageStateContext, resolveParams } from "@/kit/schema/packageScope";
 import { MediaHostContext, type CastTarget, type MediaHost } from "@/kit/schema/mediaHost";
+import { PlayerActions } from "@/kit/schema/PlayerActions";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/kit/ui/dropdown-menu";
 import type { Action } from "@/kit/schema/types";
 import { useBinding, useListBinding } from "@/kit/schema/binding";
@@ -89,7 +90,6 @@ import type {
   PlayerNode,
   ChannelHeaderNode,
   ReaderNode,
-  PlayerActionNode,
   DetailPaneNode,
   SplitViewNode,
   FormNode,
@@ -2404,7 +2404,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
               />
               </div>
             ) : null}
-            {node.actions && node.actions.length > 0 || node.quality || (editButton && !audioLayout) ? <PlayerActions actions={node.actions ?? []} item={r} dispatch={dispatchPlayer} wrap={node.actions_wrap === true} getPosition={() => mediaEl.current?.currentTime ?? 0}>{node.quality ? <PlayerQuality quality={node.quality} item={r} dispatch={dispatchPlayer} /> : null}{!audioLayout ? editButton : null}</PlayerActions> : null}
+            {node.actions && node.actions.length > 0 || node.quality || (editButton && !audioLayout) ? <PlayerActions actions={node.actions ?? []} quality={node.quality} item={r} dispatch={dispatchPlayer} wrap={node.actions_wrap === true} getPosition={() => mediaEl.current?.currentTime ?? 0}>{!audioLayout ? editButton : null}</PlayerActions> : null}
             {node.marks ? <PlayerMarks config={node.marks} state={state} item={r} seek={(time) => { if (mediaEl.current) mediaEl.current.currentTime = time; }} /> : null}
             {node.edit ? <EditPlayerSheet open={editOpen} onOpenChange={setEditOpen} phone={phone} definition={node.edit} item={r} values={editValues} setValues={setEditValues} error={editError} onSave={() => { const id = readField(r, field("id", "id")); const changed = Object.fromEntries(node.edit!.fields.filter(f => JSON.stringify(editValues[f.name] ?? "") !== JSON.stringify(readField(r, f.name) ?? "")).map(f => [f.name, editValues[f.name]])); if (!Object.keys(changed).length) { setEditOpen(false); return; } setEditError(null); const save = node.edit!.on_save; const action: Action = "call" in save ? { call: { ...save.call, args: { ...changed, id } } } : save; dispatch(action, [{ ...changed, id }], undefined, { onSuccess: () => setEditOpen(false) }); }} /> : null}
             <span role="status" aria-live="polite" className="sr-only">{announcement}</span>
@@ -2572,43 +2572,6 @@ function waitingOf(node: PlayerNode, item: Row, chaptersField: string, dispatch:
   };
 }
 
-function PlayerActions({ actions, item, dispatch, wrap, getPosition, children }: { actions: PlayerActionNode[]; item: Row; dispatch: ReturnType<typeof useDispatchAction>["dispatch"]; wrap?: boolean; getPosition?: () => number; children?: ReactNode }) {
-  const [busy, setBusy] = useState<string | null>(null);
-  return (
-    <div className={wrap ? "flex min-w-0 flex-wrap gap-2 pb-1" : "flex min-w-0 items-center gap-2 pb-1"} role="group" aria-label={i18n._({ id: "ui.Actions", message: "Actions" })} data-slot="player-actions">
-      {/* The buttons scroll sideways in their own strip; the trailing child (Edit) sits outside it so it is never scrolled away. */}
-      <div className={wrap ? "contents" : "flex min-w-0 flex-1 touch-pan-x gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain py-1 [scrollbar-width:none]"} data-slot="player-actions-strip">
-      {actions.filter((a) => !a.when_field || Boolean(readField(item, a.when_field))).map((a) => {
-        const on = a.field ? readField(item, a.field) === true : false;
-        const Glyph = a.icon ? getIcon(a.icon) : null;
-        return (
-          <Button
-            key={a.label}
-            variant="secondary"
-            size="sm"
-            className="shrink-0 rounded-full px-4"
-            aria-pressed={a.field ? on : undefined}
-            disabled={busy !== null && a.busy_label !== undefined && busy === a.label}
-            onClick={() => {
-              if (a.busy_label) setBusy(a.label);
-              // VIDEO-LD-05: `{position_s}` is the player's current time (whole tenths of a second) at the click; a whole-token argument stays a number.
-              const base = a.field ? { ...item, on: !on } : item;
-              const at = Math.round(Math.max(0, getPosition?.() ?? 0) * 10) / 10;
-              const usesPosition = JSON.stringify(a.action).includes("{position_s}");
-              dispatch(a.action, [usesPosition ? { ...base, position_s: at } : base], a.busy_label ? () => setBusy(null) : undefined, usesPosition ? { typedArgs: true } : undefined);
-            }}
-          >
-            {Glyph ? <Glyph aria-hidden className={on ? "fill-current" : undefined} /> : null}
-            {busy === a.label && a.busy_label ? a.busy_label : on && a.on_label ? a.on_label : a.label}
-          </Button>
-        );
-      })}
-      </div>
-      {children ? <div className="flex shrink-0 items-center gap-2">{children}</div> : null}
-    </div>
-  );
-}
-
 /** The publisher line: its name, an optional second fact, and one follow toggle. */
 function PlayerChannel({ channel, item, dispatch, header = false }: { channel: NonNullable<PlayerNode["channel"]> | ChannelHeaderNode; item: Row; dispatch: ReturnType<typeof useDispatchAction>["dispatch"]; header?: boolean }) {
   const name = readField(item, channel.name_field);
@@ -2634,25 +2597,6 @@ function ChannelHeaderNodeView({ node, state }: { node: ChannelHeaderNode; state
   if (!item || typeof readField(item, node.name_field) !== "string" || !readField(item, node.name_field)) return null;
   const banner = node.banner_field ? localPicture(readField(item, node.banner_field)) : null;
   return <div className="flex min-w-0 flex-col gap-3" data-slot="channel-header">{banner ? <SafeImage src={banner} kind="picture" alt="" loading="eager" fetchPriority="high" className="h-40 w-full rounded-xl object-cover" /> : null}<PlayerChannel channel={{ name_field: node.name_field, avatar_field: node.avatar_field, meta_field: node.meta_field, action: node.action }} item={item} dispatch={dispatch} header /></div>;
-}
-
-/** The quality menu at the end of the actions row; nothing when the item names no options. */
-function PlayerQuality({ quality, item, dispatch }: { quality: NonNullable<PlayerNode["quality"]>; item: Row; dispatch: ReturnType<typeof useDispatchAction>["dispatch"] }) {
-  const raw = readField(item, quality.options_field);
-  const options = Array.isArray(raw) ? raw.filter((o): o is { label: string; value: string | number } => !!o && typeof (o as Row).label === "string") : [];
-  if (options.length === 0) return null;
-  const current = readField(item, quality.value_field);
-  const label = options.find((o) => o.value === current)?.label ?? i18n._({ id: "ui.Quality", message: "Quality" });
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button type="button" variant="secondary" size="sm" className="rounded-full px-4" aria-label={i18n._({ id: "ui.Quality", message: "Quality" })}>{label}</Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        {options.map((o) => <DropdownMenuItem key={o.value} onSelect={() => dispatch(quality.action, [{ ...item, value: o.value }])}>{o.label}</DropdownMenuItem>)}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
 }
 
 /** VIDEO-LD-05: saved moments ({ at_s, label? }) as a wrapping row of 44 px buttons under the player; one seeks to its time. An empty list draws nothing. */

@@ -74,7 +74,7 @@ msgid "ui.{count, plural, one {# failed} other {# failed}}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:297
+#: src/elements/approval-card.tsx:300
 msgid "ui.{count, plural, one {# file will be deleted} other {# files will be deleted}}"
 msgstr ""
 
@@ -1112,7 +1112,7 @@ msgstr ""
 #: src/dashboard/layouts/full/vertical/header/HeaderSearch.tsx:343
 #: src/elements/action-bar.tsx:37
 #: src/elements/data-table.tsx:217
-#: src/schema/NodeRenderer.tsx:2578
+#: src/schema/PlayerActions.tsx:61
 msgid "ui.Actions"
 msgstr ""
 
@@ -1206,7 +1206,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/schema/ImageEditorNodeView.tsx:170
-#: src/schema/NodeRenderer.tsx:2697
+#: src/schema/NodeRenderer.tsx:2641
 msgid "ui.Add a picture"
 msgstr ""
 
@@ -1249,7 +1249,7 @@ msgid "ui.Add an MCP server"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:443
+#: src/elements/composer.tsx:452
 msgid "ui.Add attachment"
 msgstr ""
 
@@ -1396,7 +1396,7 @@ msgid "ui.After"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:255
+#: src/elements/composer.tsx:264
 msgid "ui.agent"
 msgstr ""
 
@@ -1455,7 +1455,7 @@ msgid "ui.All"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/changed-files.tsx:67
+#: src/elements/changed-files.tsx:70
 msgid "ui.All {count} files"
 msgstr ""
 
@@ -1511,13 +1511,13 @@ msgid "ui.Allow all {count} that can be"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:407
+#: src/elements/approval-card.tsx:410
 msgid "ui.Allow for this session"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:396
-#: src/elements/approval-card.tsx:450
+#: src/elements/approval-card.tsx:399
+#: src/elements/approval-card.tsx:453
 msgid "ui.Allow once"
 msgstr ""
 
@@ -1554,7 +1554,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:323
-#: src/elements/approval-card.tsx:437
+#: src/elements/approval-card.tsx:440
 #: src/elements/tool-fallback.aui.tsx:400
 msgid "ui.Always allow"
 msgstr ""
@@ -1625,7 +1625,7 @@ msgid "ui.Approve"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:463
+#: src/elements/approval-card.tsx:466
 msgid "ui.Approved, running"
 msgstr ""
 
@@ -2004,7 +2004,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/activity-popover.tsx:65
 #: src/elements/adult-lock.tsx:376
-#: src/elements/approval-card.tsx:344
+#: src/elements/approval-card.tsx:347
 #: src/elements/feedback-dialog.tsx:174
 #: src/elements/image-editor.tsx:1740
 #: src/elements/image-editor.tsx:1767
@@ -2021,7 +2021,7 @@ msgstr ""
 #: src/schema/ConfirmDialog.tsx:83
 #: src/schema/NodeRenderer.tsx:1279
 #: src/schema/NodeRenderer.tsx:1691
-#: src/schema/NodeRenderer.tsx:2701
+#: src/schema/NodeRenderer.tsx:2645
 #: src/settings/LocationField.tsx:179
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -2102,7 +2102,7 @@ msgid "ui.Card size"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:287
+#: src/elements/approval-card.tsx:290
 #: src/elements/composer-agent-panel.tsx:109
 #: src/elements/prompt-bar.tsx:1043
 #: src/settings/LocationField.tsx:249
@@ -2752,7 +2752,7 @@ msgid "ui.Contents"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:539
+#: src/elements/composer.tsx:548
 #: src/elements/data-table.tsx:66
 msgid "ui.Context"
 msgstr ""
@@ -2773,7 +2773,7 @@ msgid "ui.Context menu and shortcut keys"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:589
+#: src/elements/composer.tsx:598
 #: src/elements/context-display.tsx:341
 #: src/elements/context-display.tsx:385
 #: src/elements/context-display.tsx:416
@@ -2890,7 +2890,7 @@ msgid "ui.Could not load these categories."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2867
+#: src/schema/NodeRenderer.tsx:2811
 msgid "ui.Could not load these devices."
 msgstr ""
 
@@ -2935,12 +2935,12 @@ msgid "ui.Could not load this. Try again."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2804
+#: src/schema/NodeRenderer.tsx:2748
 msgid "ui.Could not load today's cards."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2828
+#: src/schema/NodeRenderer.tsx:2772
 msgid "ui.Could not load today's rows."
 msgstr ""
 
@@ -3010,8 +3010,8 @@ msgid "ui.Could not share this link. Copy the address from the browser bar inste
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2696
-#: src/schema/NodeRenderer.tsx:2696
+#: src/schema/NodeRenderer.tsx:2640
+#: src/schema/NodeRenderer.tsx:2640
 msgid "ui.Cover"
 msgstr ""
 
@@ -3191,7 +3191,7 @@ msgid "ui.Delete this project? Its chats stay."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:468
+#: src/elements/approval-card.tsx:471
 msgid "ui.Denied"
 msgstr ""
 
@@ -3199,7 +3199,7 @@ msgstr ""
 #: src/assistant-ui/tool-fallback.aui.tsx:324
 #: src/assistant-ui/tool-fallback.aui.tsx:620
 #: src/assistant-ui/tool-fallback.aui.tsx:676
-#: src/elements/approval-card.tsx:417
+#: src/elements/approval-card.tsx:420
 #: src/elements/tool-fallback.aui.tsx:401
 #: src/elements/tool-fallback.aui.tsx:686
 #: src/elements/tool-fallback.aui.tsx:741
@@ -3905,7 +3905,7 @@ msgid "ui.Events"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:306
+#: src/elements/approval-card.tsx:309
 msgid "ui.Every one of them is saved in git."
 msgstr ""
 
@@ -4199,7 +4199,7 @@ msgid "ui.Finished lately"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:473
+#: src/elements/approval-card.tsx:476
 msgid "ui.Finished with exit 0"
 msgstr ""
 
@@ -4715,7 +4715,7 @@ msgid "ui.huggingface.co/owner/name"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:255
+#: src/elements/composer.tsx:264
 msgid "ui.human"
 msgstr ""
 
@@ -5190,7 +5190,7 @@ msgid "ui.Length, seconds"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:276
+#: src/elements/approval-card.tsx:279
 msgid "ui.Less"
 msgstr ""
 
@@ -5699,7 +5699,7 @@ msgid "ui.Marked as read."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:319
+#: src/elements/approval-card.tsx:322
 msgid "ui.Marked characters look like others or are hidden. Check them before you allow this."
 msgstr ""
 
@@ -5839,7 +5839,7 @@ msgid "ui.Message input"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:519
+#: src/elements/composer.tsx:528
 msgid "ui.Messages"
 msgstr ""
 
@@ -5942,7 +5942,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/dashboard/components/ui/breadcrumb.tsx:113
-#: src/elements/approval-card.tsx:276
+#: src/elements/approval-card.tsx:279
 #: src/elements/composer-parts.tsx:528
 #: src/elements/creation-header.tsx:101
 #: src/elements/creation-header.tsx:145
@@ -5959,7 +5959,7 @@ msgstr ""
 #: src/PhoneNav.tsx:147
 #: src/primitives/ArticleView.tsx:480
 #: src/schema/NodeRenderer.tsx:2530
-#: src/schema/NodeRenderer.tsx:2922
+#: src/schema/NodeRenderer.tsx:2866
 #: src/stack/StackCategorySheet.tsx:165
 #: src/stack/StackModelsPage.tsx:233
 #: src/ui/breadcrumb.tsx:102
@@ -6329,7 +6329,7 @@ msgid "ui.New cover"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:287
+#: src/elements/approval-card.tsx:290
 msgid "ui.New file"
 msgstr ""
 
@@ -6696,7 +6696,7 @@ msgid "ui.No web results found."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:422
+#: src/elements/approval-card.tsx:425
 msgid "ui.No, do this instead"
 msgstr ""
 
@@ -6796,7 +6796,7 @@ msgid "ui.Not reported"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:300
+#: src/elements/approval-card.tsx:303
 msgid "ui.Not saved in git, so they cannot be brought back:"
 msgstr ""
 
@@ -6900,8 +6900,8 @@ msgstr ""
 #: src/schema/NodeRenderer.tsx:1534
 #: src/schema/NodeRenderer.tsx:1662
 #: src/schema/NodeRenderer.tsx:1924
-#: src/schema/NodeRenderer.tsx:2792
-#: src/schema/NodeRenderer.tsx:2870
+#: src/schema/NodeRenderer.tsx:2736
+#: src/schema/NodeRenderer.tsx:2814
 #: src/schema/ResultFeedNodeView.tsx:218
 msgid "ui.Nothing here yet."
 msgstr ""
@@ -8157,8 +8157,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/composer-parts.tsx:143
 #: src/elements/tier-segment.tsx:62
-#: src/schema/NodeRenderer.tsx:2645
-#: src/schema/NodeRenderer.tsx:2649
+#: src/schema/PlayerActions.tsx:26
 msgid "ui.Quality"
 msgstr ""
 
@@ -8514,7 +8513,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/attachment.aui.tsx:289
-#: src/elements/composer.tsx:318
+#: src/elements/composer.tsx:327
 msgid "ui.Remove {name}"
 msgstr ""
 
@@ -9049,7 +9048,7 @@ msgstr ""
 #: src/primitives/ArticleView.tsx:458
 #: src/primitives/ArticleView.tsx:474
 #: src/primitives/StoryFeed.tsx:90
-#: src/schema/NodeRenderer.tsx:2701
+#: src/schema/NodeRenderer.tsx:2645
 #: src/settings/LocationField.tsx:176
 #: src/settings/SettingRow.tsx:195
 #: src/settings/SettingRow.tsx:197
@@ -9100,7 +9099,7 @@ msgid "ui.Saved for {profile}."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/schema/NodeRenderer.tsx:2674
+#: src/schema/NodeRenderer.tsx:2618
 msgid "ui.Saved moments"
 msgstr ""
 
@@ -9424,9 +9423,9 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/assistant-ui/tool-fallback.aui.tsx:514
-#: src/elements/approval-card.tsx:347
+#: src/elements/approval-card.tsx:350
 #: src/elements/elicitation-form.tsx:167
-#: src/elements/empty-state.tsx:101
+#: src/elements/empty-state.tsx:102
 #: src/elements/tool-fallback.aui.tsx:585
 msgid "ui.Send"
 msgstr ""
@@ -9449,7 +9448,7 @@ msgid "ui.Send feedback"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:664
+#: src/elements/composer.tsx:673
 #: src/elements/thread.aui.tsx:1532
 #: src/elements/thread.aui.tsx:1532
 #: src/elements/thread.aui.tsx:1532
@@ -9477,7 +9476,7 @@ msgid "ui.Send to {name}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:382
+#: src/elements/approval-card.tsx:385
 msgid "ui.Sending"
 msgstr ""
 
@@ -9796,7 +9795,7 @@ msgid "ui.Show sidebar"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:427
+#: src/elements/approval-card.tsx:430
 msgid "ui.Show the agent's screen"
 msgstr ""
 
@@ -10126,7 +10125,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/composer-voice.aui.tsx:18
-#: src/elements/composer.tsx:630
+#: src/elements/composer.tsx:639
 #: src/elements/thread.aui.tsx:1372
 #: src/elements/thread.aui.tsx:1557
 msgid "ui.Start voice input"
@@ -10236,7 +10235,7 @@ msgid "ui.Stop dictation"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:664
+#: src/elements/composer.tsx:673
 #: src/elements/thread.aui.tsx:1535
 #: src/elements/thread.aui.tsx:1632
 msgid "ui.Stop generating"
@@ -10259,7 +10258,7 @@ msgid "ui.Stop reading"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:630
+#: src/elements/composer.tsx:639
 msgid "ui.Stop recording"
 msgstr ""
 
@@ -10400,7 +10399,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/question-flow.tsx:61
-#: src/schema/NodeRenderer.tsx:2993
+#: src/schema/NodeRenderer.tsx:2937
 msgid "ui.Submit"
 msgstr ""
 
@@ -10445,7 +10444,7 @@ msgid "ui.Switching to {name} restarts the browser and closes this page."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:517
+#: src/elements/composer.tsx:526
 #: src/settings/groupSettings.ts:21
 msgid "ui.System"
 msgstr ""
@@ -11081,7 +11080,7 @@ msgid "ui.This browser cannot share its location. Choose a saved place instead."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:313
+#: src/elements/approval-card.tsx:316
 msgid "ui.This change cannot be shown in full, so it cannot be allowed. Say no, or say what to do instead."
 msgstr ""
 
@@ -11360,7 +11359,7 @@ msgid "ui.Too many wrong tries. Unlocking is paused: wait for the timer, then tr
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:518
+#: src/elements/composer.tsx:527
 #: src/stack/StackCategorySheet.tsx:140
 msgid "ui.Tools"
 msgstr ""
@@ -11392,7 +11391,7 @@ msgid "ui.Topic"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/composer.tsx:581
+#: src/elements/composer.tsx:590
 msgid "ui.Total"
 msgstr ""
 
@@ -11432,7 +11431,7 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/composer-voice.aui.tsx:81
-#: src/elements/composer.tsx:403
+#: src/elements/composer.tsx:412
 msgid "ui.Transcribing"
 msgstr ""
 
@@ -12261,7 +12260,7 @@ msgid "ui.What the Stack sent in the last 30 days. The message text is not kept.
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:332
+#: src/elements/approval-card.tsx:335
 msgid "ui.What to do instead"
 msgstr ""
 
@@ -12424,7 +12423,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/primitives/Wizard.tsx:354
 #: src/schema/ConfirmDialog.tsx:86
-#: src/schema/NodeRenderer.tsx:2993
+#: src/schema/NodeRenderer.tsx:2937
 msgid "ui.Working…"
 msgstr ""
 
@@ -12537,7 +12536,7 @@ msgid "ui.You said"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/approval-card.tsx:325
+#: src/elements/approval-card.tsx:328
 msgid "ui.Your answer did not arrive. Check your connection, then choose again."
 msgstr ""
 
