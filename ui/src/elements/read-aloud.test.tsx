@@ -66,6 +66,15 @@ describe("ReadAloud sentences variant", () => {
     expect(panel.className).toContain("shadow-lg");
   });
 
+  test("docked placement stays in flow, centered and short, so it covers nothing", () => {
+    const { container } = render(<ReadAloud variant="sentences" sentences={SENTENCES} index={0} phase="playing" placement="docked" />);
+    const panel = container.querySelector('[data-slot="read-aloud"]')!;
+    expect(panel.getAttribute("data-placement")).toBe("docked");
+    expect(panel.className).not.toContain("absolute");
+    expect(panel.className).toContain("mx-auto");
+    expect(container.querySelector('[data-slot="read-aloud-sentences"]')!.className).toContain("max-h-12");
+  });
+
   test("reports its position to a screen reader", () => {
     const { getByRole } = render(<ReadAloud variant="sentences" sentences={SENTENCES} index={3} phase="playing" />);
     const bar = getByRole("progressbar", { name: "Read aloud progress" });
