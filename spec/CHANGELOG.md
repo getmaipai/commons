@@ -1,5 +1,9 @@
 
 
+## [spec-v0.1.674] - 2027-01-02
+
+- Schema: `menu`/`menu_icon` are on player actions (they had landed on the billboard button), and a player takes 14 actions.
+
 ## [spec-v0.1.673] - 2027-01-02
 
 - Player actions take `menu` (actions naming one share a button; quality joins the last menu), up to 14; player menus are no longer painted over by the page; the floating video card keeps its transport showing.
