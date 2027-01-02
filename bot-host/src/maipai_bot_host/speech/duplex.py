@@ -236,6 +236,13 @@ class DuplexHandler:
     def reply_window(self, seconds: float) -> None:
         """The line being said expects an answer: stay listening this long after it ends (speech/reply_window.py)."""
 
+    def floor(self, is_open: bool, seconds: float | None, reason: str | None) -> None:
+        """The server's floor changed: open for ``seconds`` more, or closed for ``reason`` (speech/duplex_wire.py). A bot shows its
+        listening signs for exactly the open state."""
+
+    def quiet_wake_wait(self, seconds: float) -> None:
+        """The longest the server takes to answer a quiet wake; pass it to ``soft_word.Engagement`` as its drop time."""
+
     def other(self, kind: str | None, payload: dict[str, Any]) -> None:
         """A message type this client does not know."""
 
@@ -449,6 +456,15 @@ class DuplexClient:
                 expect = getattr(handler, "reply_window", None)  # a handler from before the reply window ignores it
                 if seconds is not None and expect is not None:
                     await _settle(expect(seconds))
+            elif kind == "floor":
+                wait = duplex_wire.parse_quiet_wake_wait(payload)
+                waited = getattr(handler, "quiet_wake_wait", None)  # a handler from before the floor ignores both
+                if wait is not None and waited is not None:
+                    await _settle(waited(wait))
+                floor = duplex_wire.parse_floor(payload)
+                show = getattr(handler, "floor", None)
+                if floor is not None and show is not None:
+                    await _settle(show(*floor))
             elif kind == "state":
                 await _settle(handler.state(str(payload.get("value", ""))))
             elif kind == "transcript":

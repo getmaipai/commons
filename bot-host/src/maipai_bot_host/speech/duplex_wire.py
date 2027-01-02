@@ -48,6 +48,7 @@ HOME_TO_ROBOT: dict[str, dict[str, type | tuple[type, ...]]] = {
     "trace": {"on": bool},
     "listen": {"reason": str, "seconds": (int, float)},
     "hearing_help": {"on": bool, "reason": str},
+    "floor": {"open": bool},
 }
 
 
@@ -143,6 +144,63 @@ def parse_reply_window(kind: str, payload: dict[str, Any]) -> float | None:
     if kind != "listen" or payload.get("reason") != "reply_expected":
         return None
     return clamp(payload.get("seconds"))
+
+
+# The floor: while it is open the server answers every line the bot sends, with no name and whoever seems to be speaking. A bot shows
+# its listening signs for exactly this state. The server opens it on a wake (the wake phrase or the name in the words, or the bot's
+# ``woke`` message, also in the middle of a session), renews it after each answer, and closes it for one of these reasons.
+FLOOR_CLOSED = ("quiet", "cap", "dismissed", "sleep", "closed")  # "closed": the state at session start when no floor is open
+WAKE_KINDS = ("wake_word", "antenna", "stare", "soft_word")
+FLOOR_SECONDS_MAX = 120.0
+QUIET_WAKE_WAIT_MAX_S = 30.0
+
+
+def woke(kind: str, wake_rad: float | None = None) -> dict[str, Any]:
+    """Bot to server, at any time in a session: a person just woke the bot (``kind`` is one of ``WAKE_KINDS``), from ``wake_rad`` when
+    the bot knows the direction. The server opens the floor; the session is not restarted."""
+    message: dict[str, Any] = {"type": "woke", "woke": kind}
+    if wake_rad is not None and _number(wake_rad) and 0 <= wake_rad <= 2 * math.pi:
+        message["wake_rad"] = wake_rad
+    return message
+
+
+def floor_open(seconds: float, quiet_wake_wait_s: float | None = None) -> dict[str, Any]:
+    """Server to bot: the floor is open for ``seconds`` more (sent on open and on every renewal)."""
+    message: dict[str, Any] = {"type": "floor", "open": True, "seconds": seconds}
+    if quiet_wake_wait_s is not None:
+        message["quiet_wake_wait_s"] = quiet_wake_wait_s
+    return message
+
+
+def floor_closed(reason: str, quiet_wake_wait_s: float | None = None) -> dict[str, Any]:
+    """Server to bot: the floor is closed (``reason`` is one of ``FLOOR_CLOSED``). Sent once at session start too, with the state then.
+    ``quiet_wake_wait_s`` is the longest the server takes to answer a quiet wake: the bot drops a quiet wake only after it, so the
+    wait has one definition (presence/soft_word.py)."""
+    message: dict[str, Any] = {"type": "floor", "open": False, "reason": reason}
+    if quiet_wake_wait_s is not None:
+        message["quiet_wake_wait_s"] = quiet_wake_wait_s
+    return message
+
+
+def parse_floor(payload: dict[str, Any]) -> tuple[bool, float | None, str | None] | None:
+    """``(open, seconds, reason)`` from a ``floor`` message, or None when it is malformed. An open floor always has usable seconds
+    (0 to ``FLOOR_SECONDS_MAX``); a closed one has a reason from ``FLOOR_CLOSED`` (an unknown reason reads as "closed")."""
+    is_open = payload.get("open")
+    if payload.get("type") != "floor" or not isinstance(is_open, bool):
+        return None
+    if is_open:
+        seconds = payload.get("seconds")
+        if not _number(seconds) or not 0 < seconds <= FLOOR_SECONDS_MAX:
+            return None
+        return True, float(seconds), None
+    reason = payload.get("reason")
+    return False, None, reason if isinstance(reason, str) and reason in FLOOR_CLOSED else "closed"
+
+
+def parse_quiet_wake_wait(payload: dict[str, Any]) -> float | None:
+    """The quiet wake wait a ``floor`` message carries, in seconds, or None when it carries none or an unusable one."""
+    wait = payload.get("quiet_wake_wait_s")
+    return float(wait) if _number(wait) and 0 < wait <= QUIET_WAKE_WAIT_MAX_S else None
 
 
 def command(name: str, **extra: Any) -> dict[str, Any]:

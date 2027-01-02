@@ -105,3 +105,12 @@ def test_once_engaged_silence_is_no_longer_a_drop():
     wake = sw.Engagement(started=10.0)
     wake.heard({"type": "audio", "generation": 1})
     assert wake.verdict(10_000.0) == sw.ENGAGED
+
+
+def test_the_drop_time_is_homes_when_home_sent_one_and_never_shorter_than_the_default():
+    longer = sw.Engagement(10.0, drop_after_s=9.0)
+    assert longer.verdict(10.0 + 8.9) is None
+    assert longer.verdict(10.0 + 9.1) == sw.DROPPED
+    assert sw.Engagement(0.0, drop_after_s=1.0).drop_after_s == sw.DROP_AFTER_S
+    assert sw.Engagement(0.0, drop_after_s=500.0).drop_after_s == sw.DROP_AFTER_MAX_S
+    assert sw.Engagement(0.0).drop_after_s == sw.DROP_AFTER_S

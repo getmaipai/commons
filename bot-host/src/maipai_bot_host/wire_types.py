@@ -14,7 +14,22 @@ BOT_TO_HOME: frozenset[str] = frozenset(
 
 # Home to bot: the duplex socket plus the typed device command envelope.
 HOME_TO_BOT: frozenset[str] = frozenset(
-    {"audio", "flush", "state", "transcript", "command", "cue", "look", "listen", "trace", "hearing_help", "device-command", "ping", "pong"}
+    {
+        "audio",
+        "flush",
+        "state",
+        "transcript",
+        "command",
+        "cue",
+        "look",
+        "listen",
+        "floor",
+        "trace",
+        "hearing_help",
+        "device-command",
+        "ping",
+        "pong",
+    }
 )
 
 # The ``kind`` of a typed hub-to-device command (spec/schemas/device-command.schema.json).

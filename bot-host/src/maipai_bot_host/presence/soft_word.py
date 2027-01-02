@@ -25,7 +25,8 @@ from maipai_bot_host.presence.overheard_wire import OverheardClip, OverheardSour
 WOKE = "soft_word"
 THRESHOLDS = {"low": 0.8, "medium": 0.65, "high": 0.5}  # robot.wake.soft_word_sensitivity: high wakes on a weaker hit
 COOLDOWN_S = 10.0  # after a wake the spotter is ignored this long
-DROP_AFTER_S = 6.0  # no reaction from Home in this time is a drop
+DROP_AFTER_S = 6.0  # no reaction from Home in this time is a drop, until Home says how long it can take (duplex_wire floor message)
+DROP_AFTER_MAX_S = 30.0
 ENGAGED = "engaged"
 DROPPED = "dropped"
 
@@ -93,9 +94,11 @@ class SoftWord:
 class Engagement:
     """After a soft wake: did Home take it up (answer, ask, notice) or drop it? Feed it every message from Home."""
 
-    def __init__(self, started: float) -> None:
+    def __init__(self, started: float, drop_after_s: float | None = None) -> None:
         self.started = started
         self.state: str | None = None
+        # Home's own figure when it sent one (``quiet_wake_wait_s``), never shorter than the default: one definition of the wait.
+        self.drop_after_s = DROP_AFTER_S if drop_after_s is None else min(DROP_AFTER_MAX_S, max(DROP_AFTER_S, drop_after_s))
 
     def heard(self, message: dict[str, Any]) -> str | None:
         if self.state is not None:
@@ -108,7 +111,7 @@ class Engagement:
         return self.state
 
     def verdict(self, now: float) -> str | None:
-        """The state so far; silence past ``DROP_AFTER_S`` is a drop."""
-        if self.state is None and now - self.started > DROP_AFTER_S:
+        """The state so far; silence past the drop time is a drop."""
+        if self.state is None and now - self.started > self.drop_after_s:
             self.state = DROPPED
         return self.state

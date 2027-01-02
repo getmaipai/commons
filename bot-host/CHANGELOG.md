@@ -1,3 +1,11 @@
+## [0.144.0] - 2027-01-02
+
+### Added
+
+- Duplex wire: Home to bot `{"type": "floor", "open": true, "seconds": n}` and `{"type": "floor", "open": false, "reason": "quiet" | "cap" | "dismissed" | "sleep" | "closed"}`. While the floor is open the server answers every line with no name; a bot shows its listening signs for exactly that state. Builders `floor_open`, `floor_closed`, reader `parse_floor`; the shared client calls `handler.floor(is_open, seconds, reason)`. A malformed one is ignored, and a handler without `floor` ignores it.
+- Duplex wire: an optional `quiet_wake_wait_s` on a `floor` message, the longest the server takes to answer a quiet wake. The client calls `handler.quiet_wake_wait(seconds)`; `soft_word.Engagement(started, drop_after_s=...)` uses it as the drop time, never shorter than `DROP_AFTER_S` (6 s) and never longer than 30 s.
+- Duplex wire: `woke(kind, wake_rad=None)` builds the bot's wake message for the middle of a session (`{"type": "woke", "woke": "wake_word" | "antenna" | "stare" | "soft_word", "wake_rad"?}`), so a wake no longer needs a new session.
+
 ## [0.143.0] - 2027-01-01
 
 ### Added

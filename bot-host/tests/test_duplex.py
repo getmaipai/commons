@@ -513,3 +513,47 @@ def test_the_shared_client_hands_a_reply_window_to_the_handler_and_an_old_handle
     asyncio.run(DuplexClient._listen(Socket(frames), Handler()))
     asyncio.run(DuplexClient._listen(Socket(frames), Old()))
     assert seen == [15.0]
+
+
+def test_the_shared_client_hands_the_floor_and_the_quiet_wake_wait_to_the_handler_and_an_old_handler_ignores_them():
+    import asyncio
+
+    from maipai_bot_host.speech import duplex_wire
+    from maipai_bot_host.speech.duplex import DuplexClient
+
+    seen = []
+
+    class Handler:
+        def floor(self, is_open, seconds, reason):
+            seen.append((is_open, seconds, reason))
+
+        def quiet_wake_wait(self, seconds):
+            seen.append(("wait", seconds))
+
+        def other(self, kind, payload):
+            seen.append(("other", kind))
+
+    class Old:
+        def other(self, kind, payload):
+            seen.append(("old", kind))
+
+    class Socket:
+        def __init__(self, frames):
+            self.frames = frames
+
+        def __aiter__(self):
+            return self._go()
+
+        async def _go(self):
+            for frame in self.frames:
+                yield frame
+
+    frames = [
+        json.dumps(duplex_wire.floor_closed("closed", quiet_wake_wait_s=9)),
+        json.dumps(duplex_wire.floor_open(12)),
+        json.dumps({"type": "floor", "open": True}),
+        json.dumps(duplex_wire.floor_closed("quiet")),
+    ]
+    asyncio.run(DuplexClient._listen(Socket(frames), Handler()))
+    asyncio.run(DuplexClient._listen(Socket(frames), Old()))
+    assert seen == [("wait", 9.0), (False, None, "closed"), (True, 12.0, None), (False, None, "quiet")]

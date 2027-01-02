@@ -44,3 +44,39 @@ def test_every_wire_message_type_is_registered_in_wire_types():
 
     assert set(wire.ROBOT_TO_HOME) <= wire_types.BOT_TO_HOME
     assert set(wire.HOME_TO_ROBOT) <= wire_types.HOME_TO_BOT
+
+
+def test_the_floor_message_round_trips_and_a_malformed_one_is_refused():
+    assert wire.floor_open(12) == {"type": "floor", "open": True, "seconds": 12}
+    assert wire.floor_closed("cap") == {"type": "floor", "open": False, "reason": "cap"}
+    assert wire.parse_floor(wire.floor_open(12)) == (True, 12.0, None)
+    assert wire.parse_floor(wire.floor_closed("dismissed")) == (False, None, "dismissed")
+    assert wire.parse_floor({"type": "floor", "open": False, "reason": "new words"}) == (False, None, "closed")
+    for bad in (
+        {"type": "floor"},
+        {"type": "floor", "open": "yes"},
+        {"type": "floor", "open": True},
+        {"type": "floor", "open": True, "seconds": 0},
+        {"type": "floor", "open": True, "seconds": 900},
+        {"type": "listen", "open": True, "seconds": 5},
+    ):
+        assert wire.parse_floor(bad) is None
+    assert "floor" in wire.HOME_TO_ROBOT
+
+
+def test_the_quiet_wake_wait_rides_on_a_floor_message():
+    assert wire.parse_quiet_wake_wait(wire.floor_closed("closed", quiet_wake_wait_s=9)) == 9.0
+    assert wire.parse_quiet_wake_wait(wire.floor_open(12)) is None
+    for bad in (0, -1, 31, "9", True):
+        assert wire.parse_quiet_wake_wait({"type": "floor", "open": False, "quiet_wake_wait_s": bad}) is None
+
+
+def test_a_wake_in_the_middle_of_a_session_is_one_message():
+    assert wire.woke("wake_word") == {"type": "woke", "woke": "wake_word"}
+    assert wire.woke("antenna", 1.5) == {"type": "woke", "woke": "antenna", "wake_rad": 1.5}
+    assert wire.woke("wake_word", 99) == {"type": "woke", "woke": "wake_word"}
+    assert wire.parse_robot_message('{"type": "woke", "woke": "wake_word", "wake_rad": 1.5}') == {
+        "type": "woke",
+        "woke": "wake_word",
+        "wake_rad": 1.5,
+    }
