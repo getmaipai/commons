@@ -295,7 +295,7 @@ const ReplyPortrait: FC<{ speaker: SpeakerMarkerAnsweredBy; portrait?: string }>
 export type ThreadComponents = {
   composerTourId?: string | undefined;
   sendButtonTourId?: string | undefined;
-  markdown?: Pick<MarkdownTextProps, "components" | "preprocess" | "remend" | "allowedImagePrefixes" | "trustedLinks"> | undefined;
+  markdown?: Pick<MarkdownTextProps, "components" | "preprocess" | "remend" | "allowedImagePrefixes" | "trustedLinks" | "fileRef"> | undefined;
   /** Tool names that never fold into a tool group; they render outside every group. */
   ungroupedTools?: readonly string[] | undefined;
   /** The label a tool group's trigger shows in its place of "N tool call(s)". Unset keeps the default text. */
