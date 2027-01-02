@@ -26,3 +26,9 @@ describe("ComposerMenuItem", () => {
     expect(cls).toContain("overflow-y-auto");
   });
 });
+
+test("a mouse gets a compact row, a finger keeps the 48px target", () => {
+  const { container } = render(<ComposerMenuItem>Song</ComposerMenuItem>);
+  expect(container.querySelector('[data-slot="composer-menu-item"]')!.className).toContain("pointer-fine:min-h-9");
+  expect(container.querySelector('[data-slot="composer-menu-item"]')!.className).toContain("min-h-[48px]");
+});

@@ -72,7 +72,8 @@ describe("ReadAloud sentences variant", () => {
     expect(panel.getAttribute("data-placement")).toBe("docked");
     expect(panel.className).not.toContain("absolute");
     expect(panel.className).toContain("mx-auto");
-    expect(container.querySelector('[data-slot="read-aloud-sentences"]')!.className).toContain("max-h-12");
+    expect(container.querySelector('[data-slot="read-aloud-sentences"]')!.className).toContain("max-h-18");
+    expect(container.querySelector('[data-slot="read-aloud-sentences"]')!.className).toContain("[&>li:not([data-current])]:hidden");
   });
 
   test("reports its position to a screen reader", () => {

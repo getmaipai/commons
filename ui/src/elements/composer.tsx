@@ -196,7 +196,7 @@ export function ComposerMenuItem({
       data-slot="composer-menu-item"
       data-active={active || undefined}
       className={cn(
-        "flex min-h-[48px] w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13.5px] transition-colors",
+        "flex min-h-[48px] w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13.5px] pointer-fine:min-h-9 pointer-fine:py-1.5 transition-colors",
         active ? field : "hover:bg-foreground/[0.04]",
         className,
       )}

@@ -1,3 +1,9 @@
+## [ui-v0.5.1098] - 2027-01-02
+
+- The chat's running line sets its detail and timer in the reply's own font; the code font stays on command lines.
+- Composer menu rows are 36 px with a mouse, 48 px with a finger.
+- The docked read-aloud panel shows the sentence being read, never a half-cut next one.
+
 ## [ui-v0.5.1097] - 2027-01-02
 
 - `media_shelf` takes `ranked` (numbered top-list rail) and `lift` (tiles grow under the pointer).

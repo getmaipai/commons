@@ -209,7 +209,7 @@ const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wor
 
       {...props}
     >
-      <ol ref={list} data-slot="read-aloud-sentences" className={cn("m-0 flex list-none flex-col gap-1.5 overflow-y-auto p-0", placement === "docked" ? "max-h-12" : "max-h-32")}>
+      <ol ref={list} data-slot="read-aloud-sentences" className={cn("m-0 flex list-none flex-col gap-1.5 overflow-y-auto p-0", placement === "docked" ? "max-h-18 [&>li:not([data-current])]:hidden" : "max-h-32")}>
         {sentences.map((sentence, i) => (
           <li
             key={`${i}-${sentence}`}
