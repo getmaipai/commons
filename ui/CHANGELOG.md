@@ -1,6 +1,10 @@
-## [ui-v0.5.1098] - 2027-01-02
+## [ui-v0.5.1099] - 2027-01-02
 
 - `ApprovalCard` takes `detailOpen`: a long `detail` is shown whole from the start, in a scrolling box.
+
+## [ui-v0.5.1098] - 2027-01-02
+
+- The cinema billboard is shorter (360 to 62vh) and square-cornered, so the first row of shelves shows on a 900 px screen.
 
 ## [ui-v0.5.1097] - 2027-01-02
 
