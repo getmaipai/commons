@@ -3,6 +3,10 @@
 
 - The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
 
+## [ui-v0.5.1116] - 2027-01-02
+
+- The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
+
 ## [ui-v0.5.1115] - 2027-01-02
 
 - The channel header is a hero: banner, or the avatar blurred, with the name, avatar and Follow over it.
