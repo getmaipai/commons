@@ -3,6 +3,7 @@
 import type { ComponentProps } from "react";
 import { CheckIcon, Loader2Icon, XIcon } from "lucide-react";
 import { cn } from "cn";
+import { Button } from "../ui/button";
 import { mono, paper } from "./surfaces";
 import { i18n } from "@/kit/i18n";
 
@@ -14,18 +15,26 @@ export interface BackgroundRun {
   state: BackgroundState;
   elapsed: string;
   summary?: string;
+  /** With `onStop`, this run carries its own Stop button. */
+  stoppable?: boolean;
 }
 
 export function BackgroundInbox({
   runs,
   onCollect,
+  onStop,
+  heading,
   calm = false,
   size = "default",
   className,
   ...props
-}: Omit<ComponentProps<"div">, "children" | "runs" | "onCollect" | "size"> & {
+}: Omit<ComponentProps<"div">, "children" | "runs" | "onCollect" | "onStop" | "size"> & {
   runs: readonly BackgroundRun[];
   onCollect?: (id: string) => void;
+  /** Stops one `stoppable` run. The caller confirms first. */
+  onStop?: (id: string) => void;
+  /** Replaces the "Running elsewhere" title. */
+  heading?: string;
   /** Stops the running-state spinner. Unset keeps the existing animation. */
   calm?: boolean;
   /** Comfortable raises kit-owned text to the 16px base token. */
@@ -52,7 +61,7 @@ export function BackgroundInbox({
             size === "comfortable" ? "text-base" : "text-[13.5px]",
           )}
         >
-          {i18n._({ id: "ui.Running elsewhere", message: "Running elsewhere" })}
+          {heading ?? i18n._({ id: "ui.Running elsewhere", message: "Running elsewhere" })}
         </span>
         <span
           className={cn(
@@ -125,6 +134,17 @@ export function BackgroundInbox({
             </span>
           </>
         );
+
+        if (onStop && run.stoppable) {
+          return (
+            <div key={run.id} className={className}>
+              {content}
+              <Button variant="outline" size="sm" aria-label={i18n._({ id: "ui.Stop {title}", message: "Stop {title}", values: { title: run.title } })} onClick={() => onStop(run.id)}>
+                {i18n._({ id: "ui.Stop", message: "Stop" })}
+              </Button>
+            </div>
+          );
+        }
 
         return onCollect ? (
           <button

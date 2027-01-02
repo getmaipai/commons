@@ -1,8 +1,16 @@
+## [ui-v0.5.1126] - 2027-01-02
+
+- The Shorts feed has previous, next and open-full buttons. A channel header can draw icon buttons.
+
+## [ui-v0.5.1125] - 2027-01-02
+
+- The background list can give one run its own Stop, and can take its own title.
+
 
 
 ## [ui-v0.5.1124] - 2027-01-02
 
-- The Shorts feed has previous, next and open-full buttons. A channel header can draw icon buttons.
+- The player's buttons are round icons with tooltips, beside the publisher and Follow; the description is in a soft box.
 
 ## [ui-v0.5.1123] - 2027-01-02
 

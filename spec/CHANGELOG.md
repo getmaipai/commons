@@ -1,8 +1,12 @@
 
 
-## [spec-v0.1.683] - 2027-01-02
+## [spec-v0.1.684] - 2027-01-02
 
 - A channel header may declare up to five icon buttons; a clip feed may declare an `open` action.
+
+## [spec-v0.1.683] - 2027-01-02
+
+- The player's buttons are round icons with tooltips, beside the publisher and Follow; the description is in a soft box.
 
 ## [spec-v0.1.682] - 2027-01-02
 

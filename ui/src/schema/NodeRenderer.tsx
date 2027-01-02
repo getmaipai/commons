@@ -2355,6 +2355,9 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
         const editOpenFn = () => { setEditError(null); setEditValues(Object.fromEntries((node.edit?.fields ?? []).map(f => [f.name, readField(r, f.name) ?? ""]))); setEditOpen(true); };
         const EditGlyph = getIcon("pencil");
         const editButton = canEdit && node.edit ? (audioLayout ? <Button type="button" variant="ghost" size="icon" aria-label={node.edit.label} onClick={editOpenFn}><EditGlyph aria-hidden="true" /></Button> : <Button type="button" variant="secondary" size="sm" className="shrink-0 rounded-full px-4" onClick={editOpenFn}>{node.edit.label}</Button>) : null;
+        const actionRow = (node.actions && node.actions.length > 0) || node.quality || (editButton && !audioLayout) ? <PlayerActions actions={node.actions ?? []} quality={node.quality} item={r} dispatch={dispatchPlayer} wrap={node.actions_wrap === true} getPosition={() => mediaEl.current?.currentTime ?? 0}>{!audioLayout ? editButton : null}</PlayerActions> : null;
+        // The buttons share the publisher line where there is one (a watch page), at its end.
+        const actionsBesideChannel = Boolean(node.channel && node.details && !(node.details_placement === "side" && audioLayout));
         // MEDIA-POLISH-01: the host may own the element, so playback outlives this page (the docked mini bar).
         // ADULT-LOCK-01: an adult-only item is never offered to the host: it plays in this page's own element and stops with the page.
         const adultOnly = readField(r, "adult_only") === true;
@@ -2444,6 +2447,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
               <PlayerDetails
                 titleAction={host?.detailsTitleAction?.(r)}
                 channel={node.channel ? <PlayerChannel channel={node.channel} item={r} dispatch={dispatchPlayer} /> : undefined}
+                actions={actionsBesideChannel ? actionRow : undefined}
                 title={title}
                 subtitle={subtitle}
                 facts={(readField(r, field("facts", "facts")) as string | undefined) ?? undefined}
@@ -2461,7 +2465,7 @@ function PlayerNodeView({ node, state }: { node: PlayerNode; state: Row }) {
               />
               </div>
             ) : null}
-            {node.actions && node.actions.length > 0 || node.quality || (editButton && !audioLayout) ? <PlayerActions actions={node.actions ?? []} quality={node.quality} item={r} dispatch={dispatchPlayer} wrap={node.actions_wrap === true} getPosition={() => mediaEl.current?.currentTime ?? 0}>{!audioLayout ? editButton : null}</PlayerActions> : null}
+            {actionsBesideChannel ? null : actionRow}
             {node.marks ? <PlayerMarks config={node.marks} state={state} item={r} seek={(time) => { if (mediaEl.current) mediaEl.current.currentTime = time; }} /> : null}
             {node.edit ? <EditPlayerSheet open={editOpen} onOpenChange={setEditOpen} phone={phone} definition={node.edit} item={r} values={editValues} setValues={setEditValues} error={editError} onSave={() => { const id = readField(r, field("id", "id")); const changed = Object.fromEntries(node.edit!.fields.filter(f => JSON.stringify(editValues[f.name] ?? "") !== JSON.stringify(readField(r, f.name) ?? "")).map(f => [f.name, editValues[f.name]])); if (!Object.keys(changed).length) { setEditOpen(false); return; } setEditError(null); const save = node.edit!.on_save; const action: Action = "call" in save ? { call: { ...save.call, args: { ...changed, id } } } : save; dispatch(action, [{ ...changed, id }], undefined, { onSuccess: () => setEditOpen(false) }); }} /> : null}
             <span role="status" aria-live="polite" className="sr-only">{announcement}</span>
@@ -2543,7 +2547,9 @@ function BoundTranscript({ bind, state, ...rest }: { bind: NonNullable<PlayerNod
 }
 
 /** PARITY-01: the Transcript button under the player; it opens the reader in a dialog (a sheet on a phone). */
-function PlayerDetails({ title, subtitle, facts, description, descriptionMore, chapters, seek, show, transcript, titleAction, channel }: {
+function PlayerDetails({ title, subtitle, facts, description, descriptionMore, chapters, seek, show, transcript, titleAction, channel, actions }: {
+  /** The buttons that share the publisher line, at its end. */
+  actions?: ReactNode;
   /** The publisher line and its follow toggle, drawn under the facts. */
   channel?: ReactNode;
   /** The part of the notes that is not about the episode (links, promotions): kept behind a More button. */
@@ -2569,7 +2575,7 @@ function PlayerDetails({ title, subtitle, facts, description, descriptionMore, c
     <div className="flex min-w-0 flex-col gap-1" data-slot="player-details">
       {(show ?? ["title", "facts", "description", "chapters"]).includes("title") ? <div className="flex min-w-0 items-start justify-between gap-2" data-slot="player-details-title"><h2 className="min-w-0 text-xl font-bold tracking-tight text-foreground">{title}</h2>{titleAction ? <span className="shrink-0" data-slot="player-details-title-action">{titleAction}</span> : null}</div> : null}
       {(show ?? ["title", "facts", "description", "chapters"]).includes("facts") && factLine ? <p className="text-sm text-muted-foreground" data-slot="player-details-facts">{factLine}</p> : null}
-      {channel}
+      {actions ? <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1" data-slot="player-details-row">{channel}<div className="min-w-0 max-sm:w-full">{actions}</div></div> : channel}
       {transcript && detail ? (
         <Tabs value={tab} onValueChange={(value) => setTab(value === "transcript" ? "transcript" : "about")} data-slot="player-details-tabs">
           <TabsList variant="line" aria-label={i18n._({ id: "ui.About or transcript", message: "About or transcript" })}>
@@ -2580,7 +2586,7 @@ function PlayerDetails({ title, subtitle, facts, description, descriptionMore, c
       ) : null}
       {transcript && !detail ? <Button type="button" variant={tab === "transcript" ? "secondary" : "ghost"} size="sm" className="self-start rounded-full px-4" data-slot="player-transcript-open" onClick={() => setTab(tab === "transcript" ? "about" : "transcript")}>{i18n._({ id: "ui.Transcript", message: "Transcript" })}</Button> : null}
       {(tab === "about" || !transcript) && (show ?? ["title", "facts", "description", "chapters"]).includes("description") && detail ? (
-        <div>
+        <div className="rounded-xl bg-muted p-3" data-slot="player-details-about">
           <p className="whitespace-pre-line text-base text-muted-foreground">{detail}</p>
           {more ? (
             <div>

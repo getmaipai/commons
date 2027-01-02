@@ -15,8 +15,8 @@ type Dispatch = ReturnType<typeof useDispatchAction>["dispatch"];
 
 const read = (item: Row, path: string) => path.split(".").reduce<unknown>((value, key) => (value as Row | undefined)?.[key], item);
 
-// Icon over an 11 px label on a phone, so five fit across one line.
-const BUTTON = "shrink-0 rounded-full px-4 max-sm:h-auto max-sm:min-h-12 max-sm:min-w-0 max-sm:flex-1 max-sm:flex-col max-sm:gap-0.5 max-sm:px-1 max-sm:py-1.5 max-sm:text-[0.6875rem]";
+// A round icon with its name as the tooltip and the accessible name; only a button with no icon shows words.
+const BUTTON = "shrink-0 rounded-full";
 
 function qualityChoice(quality: Quality | undefined, item: Row) {
   if (!quality) return null;
@@ -52,8 +52,9 @@ export function PlayerActions({ actions, quality, item, dispatch, wrap, getPosit
   const face = (a: PlayerAction) => {
     const on = a.field ? read(item, a.field) === true : false;
     const Glyph = a.icon ? getIcon(a.icon) : null;
-    return <>{Glyph ? <Glyph aria-hidden className={on ? "fill-current" : undefined} /> : null}{busy === a.label && a.busy_label ? a.busy_label : on && a.on_label ? a.on_label : a.label}</>;
+    return <>{Glyph ? <Glyph aria-hidden className={on ? "fill-current" : undefined} /> : null}{nameOf(a)}</>;
   };
+  const nameOf = (a: PlayerAction) => (busy === a.label && a.busy_label ? a.busy_label : a.field && read(item, a.field) === true && a.on_label ? a.on_label : a.label);
   const pick = (value: string | number) => dispatch(quality!.action, [{ ...item, value }]);
   const qualityItems = choice?.options.map((o) => <DropdownMenuItem key={o.value} onSelect={() => pick(o.value)}>{o.label}</DropdownMenuItem>);
 
@@ -63,7 +64,9 @@ export function PlayerActions({ actions, quality, item, dispatch, wrap, getPosit
       <div className={wrap ? "contents" : "flex min-w-0 flex-1 touch-pan-x gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain py-1 [scrollbar-width:none]"} data-slot="player-actions-strip">
         {entries.map((entry) => {
           if ("action" in entry) {
-            return <Button key={entry.label} variant="secondary" size="sm" className={BUTTON} aria-pressed={entry.field ? read(item, entry.field) === true : undefined} disabled={busy !== null && entry.busy_label !== undefined && busy === entry.label} onClick={() => run(entry)}>{face(entry)}</Button>;
+            const Icon = entry.icon ? getIcon(entry.icon) : null;
+            const pressed = entry.field ? read(item, entry.field) === true : undefined;
+            return <Button key={entry.label} variant={pressed ? "default" : "secondary"} size={Icon ? "icon" : "sm"} className={BUTTON} aria-label={Icon ? nameOf(entry) : undefined} title={Icon ? nameOf(entry) : undefined} aria-pressed={pressed} disabled={busy !== null && entry.busy_label !== undefined && busy === entry.label} onClick={() => run(entry)}>{Icon ? <Icon aria-hidden className={pressed ? "fill-current" : undefined} /> : nameOf(entry)}</Button>;
           }
           const inside = shown.filter((a) => a.menu === entry.menu);
           const icon = inside.find((a) => a.menu_icon)?.menu_icon;
@@ -71,7 +74,7 @@ export function PlayerActions({ actions, quality, item, dispatch, wrap, getPosit
           return (
             <DropdownMenu key={entry.menu}>
               <DropdownMenuTrigger asChild>
-                <Button type="button" variant="secondary" size="sm" className={BUTTON}>{Glyph ? <Glyph aria-hidden /> : null}{entry.menu}</Button>
+                <Button type="button" variant="secondary" size={Glyph ? "icon" : "sm"} className={BUTTON} aria-label={Glyph ? entry.menu : undefined} title={Glyph ? entry.menu : undefined}>{Glyph ? <Glyph aria-hidden /> : entry.menu}</Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">
                 {inside.map((a) => <DropdownMenuItem key={a.label} onSelect={() => run(a)}>{face(a)}</DropdownMenuItem>)}
