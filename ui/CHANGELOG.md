@@ -1,3 +1,7 @@
+## [ui-v0.5.1090] - 2027-01-02
+
+- `media_shelf` takes `caption_lines` 2, so views and age under a video tile are not cut off.
+
 ## [ui-v0.5.1089] - 2027-01-02
 
 - Settings cards load as rows of their real height (`AsyncState` takes `loadingShape="rows"`), and the settings content column keeps its scrollbar gutter.

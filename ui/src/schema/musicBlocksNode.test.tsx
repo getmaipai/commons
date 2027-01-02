@@ -133,3 +133,14 @@ describe("music block nodes", () => {
     await view.findByRole("status");
   });
 });
+
+test("media_shelf caption_lines 2 lets a tile's title and metadata wrap; without it they are cut to one line", async () => {
+  for (const lines of [undefined, 2] as const) {
+    const { view } = draw(parse({ type: "media_shelf", bind, item_key_field: "id", item_label_field: "title", item_subtitle_field: "{title}", item_media_field: "cover", ...(lines ? { caption_lines: lines } : {}) }));
+    await waitFor(() => expect(view.container.querySelector('[data-slot="media-shelf-caption"]')).not.toBeNull());
+    const words = view.container.querySelectorAll('[data-slot="media-shelf-caption"] span span');
+    expect(words.length).toBeGreaterThan(1);
+    expect([...words].every((w) => w.className.includes(lines ? "line-clamp-2" : "truncate"))).toBe(true);
+    view.unmount();
+  }
+});
