@@ -169,6 +169,8 @@ export const FormNodeSchema = z.object({
       }),
     )
     .min(1),
+  trigger_label: z.string().min(1).max(40).optional(),
+  submit_label: z.string().min(1).max(40).optional(),
   on_submit: ActionSchema,
 });
 export type FormNode = z.infer<typeof FormNodeSchema>;

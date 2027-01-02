@@ -1,7 +1,11 @@
 
-## [ui-v0.5.1111] - 2027-01-02
+## [ui-v0.5.1112] - 2027-01-02
 
 - A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
+
+## [ui-v0.5.1111] - 2027-01-02
+
+- A page form with `trigger_label` is a button that opens the fields in a dialog, closed on success.
 
 ## [ui-v0.5.1110] - 2027-01-02
 

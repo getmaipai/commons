@@ -1,8 +1,12 @@
 
 
-## [spec-v0.1.675] - 2027-01-02
+## [spec-v0.1.676] - 2027-01-02
 
 - A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
+
+## [spec-v0.1.675] - 2027-01-02
+
+- A page form can be opened from a button in a dialog (`trigger_label`, `submit_label`).
 
 ## [spec-v0.1.674] - 2027-01-02
 
