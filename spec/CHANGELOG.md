@@ -1,5 +1,9 @@
 
 
+## [spec-v0.1.679] - 2027-01-02
+
+- The household YouTube settings have a card in the Videos section, so an owner can turn YouTube on.
+
 ## [spec-v0.1.678] - 2027-01-02
 
 - The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
