@@ -1,7 +1,11 @@
-## [ui-v0.5.1101] - 2027-01-02
+## [ui-v0.5.1102] - 2027-01-02
 
 - The cards of a run (output, changed files, approval, question, diff, task) share the card radius token; output and changed files take `width="fill"`, and a finished run holds no empty room.
 - The stacked chat header keeps its title and actions on the top line, level with the shell's bell.
+
+## [ui-v0.5.1101] - 2027-01-02
+
+- `ApprovalCard` takes `detailOpen`: a long `detail` is shown whole from the start, in a scrolling box.
 
 ## [ui-v0.5.1099] - 2027-01-02
 

@@ -60,7 +60,7 @@ export type ApprovalField = {
  * returns a promise, answers are off until it settles, and "lost" is said;
  * `markLookalikes` marks hidden and look-alike characters in `command` and `detail`.
  * `reason` says why it asks; a long `detail` is cut to three lines with a More
- * button; `onShowScreen` offers "Show the agent's screen"; `sending` holds the
+ * button (`detailOpen` shows the whole of it from the start, in a scrolling box, for text the person must read before they answer); `onShowScreen` offers "Show the agent's screen"; `sending` holds the
  * answers while the caller's answer goes.
  */
 
@@ -75,6 +75,7 @@ export function ApprovalCard({
   statusLabels,
   allowHint,
   detail,
+  detailOpen,
   reason,
   onInstead,
   onShowScreen,
@@ -105,6 +106,7 @@ export function ApprovalCard({
   | "statusLabels"
   | "allowHint"
   | "detail"
+  | "detailOpen"
   | "reason"
   | "onInstead"
   | "onShowScreen"
@@ -132,6 +134,7 @@ export function ApprovalCard({
   allowHint?: ReactNode;
   /** The exact command, path or host behind the ask. */
   detail?: string | undefined;
+  detailOpen?: boolean | undefined;
   /** Why it is asking, in a sentence. */
   reason?: string | undefined;
   /** "No, do this instead": gets the person's words. */
@@ -160,7 +163,7 @@ export function ApprovalCard({
 }) {
   const hasActions = Boolean(onDeny || onAlwaysAllow || onAllowOnce || onDecide || onInstead || onShowScreen);
   const showSession = scopes?.includes("session") ?? false;
-  const [more, setMore] = useState(false);
+  const [more, setMore] = useState(detailOpen === true);
   const [instead, setInstead] = useState<string | null>(null);
   const long = detail !== undefined && (detail.length > 200 || detail.split("\n").length > 3);
 
@@ -270,7 +273,7 @@ export function ApprovalCard({
             "text-foreground/70 rounded-[var(--radius-sm)] px-3.5 py-2.5 font-mono text-xs whitespace-pre-wrap break-words",
           )}
         >
-          <span className={cn("block", long && !more && "line-clamp-3")}>{marked(detail)}</span>
+          <span className={cn("block", long && !more && "line-clamp-3", detailOpen && more && "max-h-80 overflow-y-auto")}>{marked(detail)}</span>
           {long ? (
             <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="text-muted-foreground hover:text-foreground mt-1 font-sans text-xs font-medium underline underline-offset-2">
               {more ? i18n._({ id: "ui.Less", message: "Less" }) : i18n._({ id: "ui.More", message: "More" })}
