@@ -99,6 +99,7 @@ export function ApprovalGroup({
           {i18n._({ id: "ui.Allow all only covers requests you have read to the end.", message: "Allow all only covers requests you have read to the end." })}
         </p>
       ) : null}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling box must take the keyboard, or its end can never be read */}
       <div tabIndex={0} className="flex max-h-[50vh] flex-col divide-y divide-border overflow-y-auto">
         {items.map((item) => {
           const ok = allowableAlone(item);

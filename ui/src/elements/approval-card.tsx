@@ -334,6 +334,7 @@ export function ApprovalCard({
       )}
 
       {change?.complete && change.edits && (
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling box must take the keyboard, or its end can never be read
         <div data-slot="approval-change" tabIndex={0} className="flex max-h-72 flex-col gap-2 overflow-y-auto">
           {change.edits.map((edit, index) => (
             <InlineDiff
@@ -354,6 +355,7 @@ export function ApprovalCard({
           {change.unsaved && change.unsaved.length > 0 ? (
             <>
               <p className="text-muted-foreground">{i18n._({ id: "ui.Not saved in git, so they cannot be brought back:", message: "Not saved in git, so they cannot be brought back:" })}</p>
+              {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling box must take the keyboard, or its end can never be read */}
               <ul tabIndex={0} className={cn(field, "max-h-40 overflow-y-auto rounded-xl px-3.5 py-2.5 font-mono break-all")}>
                 {change.unsaved.map((file) => <li key={file}>{file}</li>)}
                 {state === "request" ? <ReadEnd key={contentKey} as="li" onSeen={markRead("change")} /> : null}
