@@ -1,5 +1,9 @@
 
 
+## [spec-v0.1.680] - 2027-01-02
+
+- `media_shelf.info_card`: the hover card and More info overlay on a shelf.
+
 ## [spec-v0.1.679] - 2027-01-02
 
 - The household YouTube settings have a card in the Videos section, so an owner can turn YouTube on.

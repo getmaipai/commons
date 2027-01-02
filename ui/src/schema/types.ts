@@ -297,6 +297,15 @@ export const MediaShelfNodeSchema = z.object({
   press_scale: z.boolean().optional(),
   ranked: z.boolean().optional(),
   lift: z.boolean().optional(),
+  /** A hover card and a More info overlay for each tile, drawn from its row (spec/ui/schema.json `media_shelf.info_card`). */
+  info_card: z.object({
+    play: ActionSchema,
+    creator_field: z.string().min(1).optional(),
+    meta_field: z.string().min(1).optional(),
+    description_field: z.string().min(1).optional(),
+    tags_field: z.string().min(1).optional(),
+    preview_field: z.string().min(1).optional(),
+  }).strict().optional(),
   caption_lines: z.union([z.literal(1), z.literal(2)]).optional(),
   on_play: ActionSchema.optional(),
   play_label: z.string().min(1).max(80).optional(),

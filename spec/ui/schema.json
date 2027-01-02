@@ -2050,6 +2050,20 @@
           "type": "boolean",
           "description": "A tile lifts and grows under the pointer; nothing moves under reduced motion."
         },
+        "info_card": {
+          "type": "object",
+          "description": "A card that grows over a tile the pointer rests on (never on touch), and a More info overlay (a bottom sheet on a phone, where tapping a tile opens it). Both show the tile's row and its row_actions.",
+          "required": ["play"],
+          "additionalProperties": false,
+          "properties": {
+            "play": { "$ref": "#/$defs/action" },
+            "creator_field": { "type": "string", "minLength": 1 },
+            "meta_field": { "type": "string", "minLength": 1, "description": "A row field with one short fact shown beside the length." },
+            "description_field": { "type": "string", "minLength": 1 },
+            "tags_field": { "type": "string", "minLength": 1, "description": "A row field holding a list of tags, or one comma-separated string." },
+            "preview_field": { "type": "string", "minLength": 1, "description": "A same-origin clip played muted; absent, item_loop_field, else the picture." }
+          }
+        },
         "caption_lines": {
           "type": "integer",
           "enum": [1, 2],

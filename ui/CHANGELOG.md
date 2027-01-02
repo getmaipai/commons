@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1121] - 2027-01-02
+
+- A `media_shelf` with `info_card` grows a card over a hovered tile and opens a More info overlay (a bottom sheet on a phone).
+
 ## [ui-v0.5.1120] - 2027-01-02
 
 - An ink switch is one pill inside its track: no underline, and no second pill or ring outside it.
