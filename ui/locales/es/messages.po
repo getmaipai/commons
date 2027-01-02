@@ -738,7 +738,7 @@ msgid "ui.{position} of {total}"
 msgstr "{position} de {total}"
 
 #. js-lingui-explicit-id
-#: src/primitives/Billboard.tsx:155
+#: src/primitives/Billboard.tsx:157
 #, needs-review
 msgid "ui.{position} of {total}: {title}"
 msgstr "{position} de {total}: {title}"
@@ -10656,7 +10656,7 @@ msgid "ui.Show {count} more"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/Billboard.tsx:231
+#: src/primitives/Billboard.tsx:234
 #, needs-review
 msgid "ui.Show {title}"
 msgstr "Mostrar {title}"

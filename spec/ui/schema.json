@@ -4052,7 +4052,7 @@
         },
         "actions": {
           "type": "array",
-          "maxItems": 6,
+          "maxItems": 10,
           "description": "MEDIA-POLISH-01: the actions row under the title (Like, Watch later, Share to a screen). Each button fires its action with the item's fields. With `field`, the button is a toggle: pressed while that boolean field of the item is true, labelled `on_label` then, and fired with `on` set to the new value; the item is read again afterwards.",
           "items": {
             "type": "object",

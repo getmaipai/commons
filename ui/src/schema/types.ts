@@ -425,7 +425,7 @@ export const PlayerNodeSchema = z.object({
         action: ActionSchema,
       }),
     )
-    .max(6)
+    .max(10)
     .optional(),
   // The actions row wraps onto more lines instead of scrolling sideways (a narrow column or a phone).
   actions_wrap: z.boolean().optional(),
