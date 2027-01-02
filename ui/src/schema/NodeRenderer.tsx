@@ -10,6 +10,8 @@ import { cn } from "@/kit/utils";
 import { List } from "@/kit/primitives/List";
 import { CardGrid } from "@/kit/primitives/CardGrid";
 import { MediaShelf } from "@/kit/primitives/MediaShelf";
+import { MediaHoverCard, MediaInfoOverlay, type MediaInfo } from "@/kit/primitives/MediaInfo";
+import { useMatches } from "@/kit/elements/option-cards";
 import { ShelfSkeleton } from "@/kit/primitives/PageSkeleton";
 import { EpisodeList } from "@/kit/primitives/EpisodeList";
 import type { EpisodeMark } from "@/kit/primitives/EpisodeRow";
@@ -1640,6 +1642,10 @@ function MediaShelfBody({ node: given, state }: { node: MediaShelfNode & { view_
   const { dispatch, lastError, pendingConfirm } = useDispatchAction();
   const [selectMode, setSelectMode] = useState(false);
   const [searchText, setSearchText] = useState("");
+  const phone = useIsPhoneLayout();
+  const touch = useMatches("(hover: none)");
+  // More info: which row is open. It is looked up in the rows on every draw, so a row that leaves the list closes it.
+  const [infoKey, setInfoKey] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const reorderWiring = useReorderWiring(node.reorder);
   // The slider's size is per shelf and per device (the card-size hook's own storage), whether or not a slider is drawn.
@@ -1736,6 +1742,7 @@ function MediaShelfBody({ node: given, state }: { node: MediaShelfNode & { view_
             pressScale={node.press_scale}
             ranked={node.ranked}
             lift={node.lift}
+            wrapTile={node.info_card && !selectMode ? (row, tile) => <MediaHoverCard info={shelfInfo(row, node, dispatch)} onExpand={() => setInfoKey(keyOf(row))}>{tile}</MediaHoverCard> : undefined}
             reorder={pinnedRow || pinned.length > 0 ? undefined : reorderWiring.config}
             getReorderLabel={(row) => String(readField(row, node.item_label_field) ?? "")}
             onPlay={node.on_play ? (row) => dispatch(node.on_play!, [row]) : undefined}
@@ -1747,15 +1754,15 @@ function MediaShelfBody({ node: given, state }: { node: MediaShelfNode & { view_
                   return typeof value === "string" || typeof value === "number" ? value : null;
                 }
               : undefined}
-            hasMenu={(row) => !pinnedRow && (node.row_actions ?? []).some((button) => (!button.show_when_field || Boolean(readField(row, button.show_when_field))) && (!button.hide_when_field || !readField(row, button.hide_when_field)))}
+            hasMenu={(row) => !pinnedRow && Boolean(node.info_card) || !pinnedRow && (node.row_actions ?? []).some((button) => (!button.show_when_field || Boolean(readField(row, button.show_when_field))) && (!button.hide_when_field || !readField(row, button.hide_when_field)))}
             renderActions={node.row_actions?.length && !pinnedRow
               ? (row) => renderShelfRowActions(row, node, dispatch)
               : undefined}
             cardButtons={node.card_buttons?.length && !pinnedRow && node.orientation !== "vertical"
               ? (row) => renderShelfCardButtons(row, node, dispatch)
               : undefined}
-            renderMenu={node.row_actions?.length && !pinnedRow && node.orientation !== "vertical"
-              ? (row) => renderShelfRowMenu(row, node, dispatch)
+            renderMenu={(node.row_actions?.length || node.info_card) && !pinnedRow && node.orientation !== "vertical"
+              ? (row) => <>{renderShelfRowMenu(row, node, dispatch)}{node.info_card ? <DropdownMenuItem onSelect={() => setInfoKey(keyOf(row))}><ShelfInfoIcon aria-hidden="true" />{i18n._({ id: "ui.More info", message: "More info" })}</DropdownMenuItem> : null}</>
               : undefined}
             hideWhenEmpty={node.hide_when_empty}
             seeAll={node.see_all ? { label: node.see_all.label, onSelect: () => dispatch(node.see_all!.action) } : undefined}
@@ -1765,7 +1772,7 @@ function MediaShelfBody({ node: given, state }: { node: MediaShelfNode & { view_
               return value === true || (typeof value === "string" && value !== "" && value !== "false" && value !== "no" && value !== "0");
             } : undefined}
             isSelected={(row) => selectMode && selected.has(keyOf(row))}
-            onSelect={selectMode ? (row) => setSelected((old) => { const next = new Set(old); if (next.has(keyOf(row))) next.delete(keyOf(row)); else next.add(keyOf(row)); return next; }) : node.on_select ? (row) => dispatch(node.on_select!, [row]) : undefined}
+            onSelect={selectMode ? (row) => setSelected((old) => { const next = new Set(old); if (next.has(keyOf(row))) next.delete(keyOf(row)); else next.add(keyOf(row)); return next; }) : node.info_card && (phone || touch) ? (row) => setInfoKey(keyOf(row)) : node.on_select ? (row) => dispatch(node.on_select!, [row]) : undefined}
             renderCaption={(row) => {
               const avatar = node.item_avatar_field ? localPicture(readField(row, node.item_avatar_field)) : null;
               const avatarName = node.item_avatar_name_field ? readField(row, node.item_avatar_name_field) : undefined;
@@ -1819,6 +1826,12 @@ function MediaShelfBody({ node: given, state }: { node: MediaShelfNode & { view_
         <>
           {pinned.length > 0 ? shelf(pinned, true) : null}
           {rest.length > 0 || pinned.length === 0 ? shelf(rest, false) : null}
+          {node.info_card ? (() => {
+            // Locked rows never reach the card or More info: they are only ever the shelf's one lock tile.
+            const open = rows.filter((row) => readField(row, node.locked_field ?? "locked") !== true);
+            const found = open.find((row) => keyOf(row) === infoKey);
+            return <MediaInfoOverlay info={found ? shelfInfo(found, node, dispatch) : null} related={found ? open.map((row) => shelfInfo(row, node, dispatch)) : []} open={Boolean(found)} sheet={phone} onOpenChange={(next) => { if (!next) setInfoKey(null); }} onShow={setInfoKey} />;
+          })() : null}
           {node.paging && query.hasNextPage ? <div ref={more} data-slot="shelf-more" aria-hidden="true" className="h-px w-full" /> : null}
           {reorderWiring.failure}
           {lastError ? <p role="status" className="text-base text-destructive">{lastError}</p> : null}
@@ -1869,6 +1882,29 @@ function EpisodeListNodeView({ node, state }: { node: EpisodeListNode; state: Ro
     </>}
   </AsyncState>;
 }
+
+/** One row as a hover card and More info show it. Only what the row already carries, and only its own actions. */
+function shelfInfo(row: Row, node: MediaShelfNode, dispatch: ReturnType<typeof useDispatchAction>["dispatch"]): MediaInfo {
+  const card = node.info_card!;
+  const text = (field: string | undefined) => { const value = field ? readField(row, field) : undefined; return typeof value === "string" ? value : ""; };
+  const seconds = node.item_meta_field ? readField(row, node.item_meta_field) : undefined;
+  const tags = card.tags_field ? readField(row, card.tags_field) : undefined;
+  const preview = card.preview_field ?? node.item_loop_field;
+  return {
+    key: String(readField(row, node.item_key_field)),
+    title: String(readField(row, node.item_label_field)),
+    art: node.item_media_field ? localPicture(readField(row, node.item_media_field)) ?? undefined : undefined,
+    preview: preview ? localVideo(readField(row, preview)) ?? undefined : undefined,
+    creator: text(card.creator_field) || undefined,
+    meta: [typeof seconds === "number" && seconds > 0 ? formatTime(seconds) : "", text(card.meta_field)].filter(Boolean),
+    tags: (Array.isArray(tags) ? tags.map(String) : typeof tags === "string" ? tags.split(",") : []).map((tag) => tag.trim()).filter(Boolean),
+    description: text(card.description_field) || undefined,
+    onPlay: () => dispatch(card.play, [row]),
+    actions: visibleShelfActions(row, node).map(({ button, label }) => ({ icon: button.icon, label, onSelect: () => dispatch(button.action, [row]) })),
+  };
+}
+
+const ShelfInfoIcon = getIcon("info");
 
 function visibleShelfActions(row: Row, node: MediaShelfNode) {
   return (node.row_actions ?? []).flatMap((button, index) => {

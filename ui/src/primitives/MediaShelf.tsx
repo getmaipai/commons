@@ -120,6 +120,8 @@ interface MediaShelfProps<T> {
   ranked?: boolean;
   /** A tile lifts and grows under the pointer (none under reduced motion). */
   lift?: boolean;
+  /** Wraps a rail or grid tile, for a card that opens over it. */
+  wrapTile?: (item: T, tile: ReactElement) => ReactNode;
   /** MUSIC-KIT-01: draws a round Play button. On a rail or grid tile it slides up over the art's bottom-end corner on
    * hover or keyboard focus (never on touch screens, where the tile itself opens). In vertical rows that have
    * `renderIndex`, the number turns into a play icon on hover or focus. The button is a sibling of the tile's button,
@@ -256,6 +258,7 @@ export function MediaShelf<T>({
   pressScale = false,
   ranked = false,
   lift = false,
+  wrapTile,
   onPlay,
   getPlayLabel,
   groupBy,
@@ -475,6 +478,7 @@ export function MediaShelf<T>({
           className={cn(reorder.itemProps(items.indexOf(item)).className, inserted.has(getKey(item)) && "motion-list", "group/tiles relative flex flex-col gap-2", lift && "hover:z-10", ranked && layout === "rail" && "pl-12", circle && "items-center text-center", layout === "grid" ? "min-w-0 [content-visibility:auto] [contain-intrinsic-size:auto_96px]" : ["shrink-0 snap-start", variant === "filmstrip" ? "w-16" : proTiles ? "w-[156px] md:w-[176px]" : circle ? "w-[var(--media-artist-size)]" : variant === "plain" ? (density === "compact" ? PLAIN_ITEM_WIDTH_COMPACT : PLAIN_ITEM_WIDTH) : SHELF_ITEM_WIDTH[density]])}
         >
           {ranked && layout === "rail" ? <span aria-hidden data-slot="media-shelf-rank" className="pointer-events-none absolute bottom-12 left-0 w-12 text-right text-7xl leading-none font-black tabular-nums text-transparent [-webkit-text-stroke:2px_var(--muted-foreground)]">{items.indexOf(item) + 1}</span> : null}
+          {((tile: ReactElement) => wrapTile ? wrapTile(item, tile) : tile)(
           <TileFrame
             onPlay={onPlay ? () => onPlay(item) : undefined}
             playLabel={playName(item)}
@@ -518,6 +522,7 @@ export function MediaShelf<T>({
             </div>
           </Card>
           </TileFrame>
+          )}
           {renderMenu && (hasMenu?.(item) ?? true) && Children.count(renderMenu(item)) > 0 ? <div data-slot="media-shelf-tile-menu" className="absolute right-2 top-2 z-10">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

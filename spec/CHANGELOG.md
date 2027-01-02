@@ -6,7 +6,11 @@
 
 ## [spec-v0.1.681] - 2027-01-02
 
+<<<<<<< HEAD
+- `media_shelf.info_card`: the hover card and More info overlay on a shelf.
+=======
 - YouTube is on by default; a creation header can be drawn as only its sharing button.
+>>>>>>> origin/main
 
 ## [spec-v0.1.680] - 2027-01-02
 
