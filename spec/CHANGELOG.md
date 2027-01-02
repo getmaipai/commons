@@ -1,14 +1,4 @@
-## [spec-v0.1.671] - 2027-01-02
 
-- The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.
-
-## [spec-v0.1.671] - 2027-01-02
-
-- The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.
-
-## [spec-v0.1.671] - 2027-01-02
-
-- The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.
 
 ## [spec-v0.1.670] - 2027-01-02
 
