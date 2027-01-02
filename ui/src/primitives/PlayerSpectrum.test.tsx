@@ -77,6 +77,7 @@ describe("Player spectrum prop", () => {
   test("present: the canvas sits behind the mini bar, pointer-events none", () => {
     const { container } = render(<Player layout="mini" src="/a.mp3" title="T" media={media()} spectrum={{ levels: () => [0.2] }} />);
     const c = container.querySelector("[data-slot=player-spectrum]")!;
+    expect(c.parentElement?.getAttribute("data-slot")).toBe("player-spectrum-strip");
     expect(c).not.toBeNull();
     expect(c.className).toContain("pointer-events-none");
     act(() => {});

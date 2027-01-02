@@ -1,7 +1,11 @@
 
-## [ui-v0.5.1109] - 2027-01-02
+## [ui-v0.5.1110] - 2027-01-02
 
 - A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
+
+## [ui-v0.5.1109] - 2027-01-02
+
+- Player: `hideVolume` leaves out the audio layout's volume control for a host that has its own; the mini bar's spectrum is a thin strip at the bottom edge, clear of the title and buttons.
 
 ## [ui-v0.5.1108] - 2027-01-02
 
