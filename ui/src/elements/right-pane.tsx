@@ -30,9 +30,16 @@ export interface RightPaneProps {
   phoneFullScreen?: boolean;
   overflowTabs?: string[];
   maxVisibleTabs?: number;
+  /** Lets the person drag the pane's left edge (arrow keys too) on a desktop. Called with the new width in pixels, or `null` on a double-click, which asks for `width` back. */
+  onWidthChange?: (px: number | null) => void;
+  /** Accessible name of the drag edge. */
+  resizeLabel?: string;
 }
 
-export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companionTab, tabs = [], activeTab, onActiveTabChange, title, headerActions, avatar, pinLabel, closeLabel, label, overflowTabs, maxVisibleTabs, width, phoneFullScreen = false }: RightPaneProps) {
+/** The narrowest a dragged pane may be. */
+export const RIGHT_PANE_MIN_PX = 320;
+
+export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companionTab, tabs = [], activeTab, onActiveTabChange, title, headerActions, avatar, pinLabel, closeLabel, label, overflowTabs, maxVisibleTabs, width, phoneFullScreen = false, onWidthChange, resizeLabel }: RightPaneProps) {
   const phone = useBreakpoint().tier === "phone";
   const full = phone && phoneFullScreen;
   const allTabs = [companionTab, ...tabs];
@@ -74,7 +81,25 @@ export function RightPane({ open, onOpenChange, pinned, onPinnedChange, companio
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open, pinned, phone, onOpenChange]);
-  const body = <aside aria-label={label} style={width ? ({ "--right-pane-width": width } as React.CSSProperties) : undefined} className={full ? "flex h-full w-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground" : "flex h-full w-[var(--right-pane-width,22rem)] max-w-[100vw] flex-col overflow-hidden border-l border-sidebar-border bg-sidebar text-sidebar-foreground"}>{panel}</aside>;
+  const asideRef = useRef<HTMLElement>(null);
+  const measured = () => asideRef.current?.getBoundingClientRect().width ?? 0;
+  const resizeTo = (px: number) => onWidthChange?.(Math.round(Math.min(Math.max(px, RIGHT_PANE_MIN_PX), Math.max(RIGHT_PANE_MIN_PX, window.innerWidth * 0.7))));
+  const grip = onWidthChange && !phone ? <div
+    // A focusable separator is the ARIA window splitter, so its tab stop is intended.
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+    role="separator" aria-orientation="vertical" aria-label={resizeLabel ?? label} tabIndex={0} data-slot="right-pane-resize"
+    className="focus-visible:bg-ring/50 hover:bg-ring/30 absolute inset-y-0 left-0 z-10 w-1.5 cursor-col-resize touch-none outline-none"
+    onPointerDown={(event) => {
+      event.preventDefault();
+      const from = event.clientX, start = measured();
+      const move = (next: PointerEvent) => resizeTo(start + from - next.clientX);
+      const done = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", done); window.removeEventListener("pointercancel", done); };
+      window.addEventListener("pointermove", move); window.addEventListener("pointerup", done); window.addEventListener("pointercancel", done);
+    }}
+    onDoubleClick={() => onWidthChange(null)}
+    onKeyDown={(event) => { if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return; event.preventDefault(); resizeTo(measured() + (event.key === "ArrowLeft" ? 32 : -32)); }}
+  /> : null;
+  const body = <aside ref={asideRef} aria-label={label} style={width ? ({ "--right-pane-width": width } as React.CSSProperties) : undefined} className={full ? "flex h-full w-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground" : "relative flex h-full w-[var(--right-pane-width,22rem)] max-w-[100vw] flex-col overflow-hidden border-l border-sidebar-border bg-sidebar text-sidebar-foreground"}>{grip}{panel}</aside>;
   // A pinned pane takes its own width beside the page; an unpinned one floats over it and closes on outside click or Escape. On a phone it is the kit sheet.
   if (phone) return <Sheet open={open} onOpenChange={onOpenChange}>
     <SheetContent side="right" showCloseButton={false} className={full ? "h-dvh w-screen max-w-none gap-0 p-0 sm:max-w-none" : "w-[22rem] max-w-[100vw] gap-0 p-0"}>
