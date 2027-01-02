@@ -191,6 +191,12 @@ msgid "ui.{count} queued"
 msgstr "{count} en cola"
 
 #. js-lingui-explicit-id
+#: src/elements/approval-group.tsx:81
+#, needs-review
+msgid "ui.{count} requests waiting"
+msgstr "{count} solicitudes en espera"
+
+#. js-lingui-explicit-id
 #: src/primitives/BatchBar.tsx:38
 #: src/schema/NodeRenderer.tsx:1691
 #, needs-review
@@ -1648,6 +1654,18 @@ msgid "ui.Allow"
 msgstr "Permitir"
 
 #. js-lingui-explicit-id
+#: src/elements/approval-group.tsx:85
+#, needs-review
+msgid "ui.Allow all"
+msgstr "Permitir todo"
+
+#. js-lingui-explicit-id
+#: src/elements/approval-group.tsx:86
+#, needs-review
+msgid "ui.Allow all {count} that can be"
+msgstr "Permitir las {count} que se pueden"
+
+#. js-lingui-explicit-id
 #: src/elements/approval-card.tsx:407
 #, needs-review
 msgid "ui.Allow for this session"
@@ -1933,9 +1951,9 @@ msgstr ""
 msgid "ui.Automatic lets the Stack choose the best place. If your choice cannot be kept, the feature moves and this page says why."
 msgstr ""
 
-#, needs-review
 #. js-lingui-explicit-id
 #: src/elements/clip-feed.tsx:49
+#, needs-review
 msgid "ui.Autoplay"
 msgstr "Reproducción automática"
 
@@ -13272,9 +13290,9 @@ msgstr "Gibosa menguante"
 msgid "ui.Warmth"
 msgstr ""
 
-#, needs-review
 #. js-lingui-explicit-id
 #: src/elements/clip-feed.tsx:48
+#, needs-review
 msgid "ui.Watch later"
 msgstr "Ver más tarde"
 
