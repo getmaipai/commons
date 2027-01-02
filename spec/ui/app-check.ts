@@ -20,7 +20,7 @@ export interface AppContributes { pages?: AppPageEntry[]; data?: AppDataEntry[];
  * (message_thread, settings_editor) is refused: a package page draws only its
  * own data, through the package nodes and the layout nodes. MEDIA-POLISH-01: a
  * split_view is a layout node; its children are checked like any other. */
-export const PACKAGE_PAGE_NODE_TYPES: readonly string[] = ["page", "section", "empty_state", "progress", "answer_blocks", "picker", "search", "detail_pane", "tabs", "list", "media_shelf", "episode_list", "billboard", "player", "reader", "split_view", "creation_header", "channel_header", "prompt_bar", "quick_tiles", "top_result", "category_tiles", "track_rows", "result_feed", "studio", "clip_feed", "image_editor", "storyboard_player", "action_bar", "proposal_card", "voice_line", "media_stage", "job_progress", "clip_compare", "agent_thread", "code_changes", "terminal_log"];
+export const PACKAGE_PAGE_NODE_TYPES: readonly string[] = ["page", "section", "empty_state", "progress", "answer_blocks", "picker", "search", "detail_pane", "tabs", "list", "media_shelf", "episode_list", "billboard", "player", "reader", "split_view", "creation_header", "channel_header", "prompt_bar", "quick_tiles", "top_result", "category_tiles", "track_rows", "result_feed", "studio", "clip_feed", "image_editor", "storyboard_player", "action_bar", "form", "proposal_card", "voice_line", "media_stage", "job_progress", "clip_compare", "agent_thread", "code_changes", "terminal_log"];
 
 /** The role ladder, highest first; a page's `min_role` may only sit at or above the package's. */
 export const ROLE_LADDER: readonly string[] = ["owner", "admin", "adult", "teen", "child", "guest"];
@@ -87,6 +87,8 @@ function walk(node: unknown, packageId: string, data: Map<string, AppDataEntry>,
     if (isObject(node.row_toggle)) checkAction(node.row_toggle.action, packageId, `${where} list.row_toggle`, out);
     if (typeof node.item_media_field === "string" && /^[a-z]+:|\/\//i.test(node.item_media_field)) out.push(`${where} list: item_media_field must be a field path, not an address`);
   }
+  // A form is a typed call, like the prompt bar: its submit stays inside the package.
+  if (type === "form") checkAction(node.on_submit, packageId, `${where} form.on_submit`, out);
   if (type === "channel_header") {
     checkBinding(node.bind, `${where} channel_header`, data, "list", out);
     if (isObject(node.action)) checkAction(node.action.action, packageId, `${where} channel_header.action`, out);

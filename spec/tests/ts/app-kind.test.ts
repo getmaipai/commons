@@ -104,6 +104,13 @@ describe("checkAppPackage (the cross-file lint)", () => {
     const list = { type: "page", id: "x", title: "X", body: [{ type: "card_grid", bind: { source: "route", path: "/api/people" }, item_key_field: "id", item_label_field: "n" }] };
     expect(checkAppPackage("weather", contributes, (m) => (m === "weather" ? list : load(m))).join("\n")).toContain('node type "card_grid" is not allowed');
   });
+  test("a form may submit only to the package's own routes", () => {
+    const page = (target: string) => ({ type: "page", id: "x", title: "X", body: [{ type: "form", trigger_label: "New", fields: [{ name: "title", selector: "text" }], on_submit: { call: { target, args: { title: "{title}" } } } }] });
+    const own = page("/api/plugins/weather/places/new");
+    expect(checkAppPackage("weather", contributes, (module) => module === "weather" ? own : load(module))).toEqual([]);
+    const outside = page("/api/people");
+    expect(checkAppPackage("weather", contributes, (module) => module === "weather" ? outside : load(module)).join("\n")).toContain("must stay under /api/plugins/weather/");
+  });
   test("CREATION-HEADER-01 allows package-owned rows and scoped share calls", () => {
     const page = { type: "page", id: "x", title: "X", body: [{
       type: "creation_header", bind: { source: "package", path: "created" },

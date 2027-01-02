@@ -1,5 +1,9 @@
 
 
+## [spec-v0.1.677] - 2027-01-02
+
+- A package page may use `form`; its submit must stay under the package's own routes.
+
 ## [spec-v0.1.676] - 2027-01-02
 
 - A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
