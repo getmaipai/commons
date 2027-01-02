@@ -1,5 +1,9 @@
 
 
+## [spec-v0.1.680] - 2027-01-02
+
+- A media shelf may set `view_control` so the person picks tall, wide or list cards.
+
 ## [spec-v0.1.679] - 2027-01-02
 
 - The household YouTube settings have a card in the Videos section, so an owner can turn YouTube on.

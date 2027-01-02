@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1121] - 2027-01-02
+
+- Media shelves offer a tall, wide or list card switch, shared by every shelf that follows it.
+
 ## [ui-v0.5.1120] - 2027-01-02
 
 - An ink switch is one pill inside its track: no underline, and no second pill or ring outside it.
