@@ -1,12 +1,12 @@
 
 
+## [ui-v0.5.1123] - 2027-01-02
+
+- A `media_shelf` with `info_card` grows a card over a hovered tile and opens a More info overlay (a bottom sheet on a phone).
+
 ## [ui-v0.5.1122] - 2027-01-02
 
-<<<<<<< HEAD
-- A `media_shelf` with `info_card` grows a card over a hovered tile and opens a More info overlay (a bottom sheet on a phone).
-=======
 - YouTube is on by default; a creation header can be drawn as only its sharing button.
->>>>>>> origin/main
 
 ## [ui-v0.5.1121] - 2027-01-02
 
