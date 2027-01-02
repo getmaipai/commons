@@ -19,3 +19,12 @@ test("one card-shape switch drives every shelf that follows it, and the choice i
   fireEvent.click(view.getByRole("radio", { name: "List" }));
   expect(view.getByText("source: list")).toBeTruthy();
 });
+
+test("card buttons sit on the art with their own names", async () => {
+  const { MediaShelf } = await import("@/kit/primitives/MediaShelf");
+  const view = render(
+    <MediaShelf<{ id: string; title: string }> items={[{ id: "a", title: "Clip" }]} getKey={(row) => row.id} getLabel={(row) => row.title} renderItem={(row) => row.title} heading="Row" onPlay={() => {}}
+      cardButtons={(row: { title: string }) => <button type="button" aria-label={`Watch later: ${row.title}`}>w</button>} />,
+  );
+  expect(view.getByRole("button", { name: "Watch later: Clip" }).parentElement?.getAttribute("data-slot")).toBe("media-tile-buttons");
+});

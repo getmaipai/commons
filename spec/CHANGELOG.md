@@ -2,7 +2,7 @@
 
 ## [spec-v0.1.680] - 2027-01-02
 
-- A media shelf may set `view_control` so the person picks tall, wide or list cards.
+- A media shelf may set `view_control` so the person picks tall, wide or list cards, and `card_buttons` to put row actions on the art.
 
 ## [spec-v0.1.679] - 2027-01-02
 

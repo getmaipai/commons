@@ -2105,6 +2105,12 @@
             }
           }
         },
+        "card_buttons": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "maxItems": 4,
+          "description": "Icons of `row_actions` to also draw as icon buttons on the card art, shown on hover or keyboard focus. A touch screen keeps the card menu only."
+        },
         "view_control": {
           "type": "string",
           "enum": ["show", "follow"],

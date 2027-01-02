@@ -1612,7 +1612,7 @@ function MediaShelfNodeView({ node, state }: { node: MediaShelfNode; state: Row 
   );
 }
 
-function MediaShelfBody({ node: given, state }: { node: MediaShelfNode & { view_control?: "show" | "follow" }; state: Row }) {
+function MediaShelfBody({ node: given, state }: { node: MediaShelfNode & { view_control?: "show" | "follow"; card_buttons?: string[] }; state: Row }) {
   const [cardView] = useCardView();
   // A shelf that offers or follows the card shape draws the person's choice: wide, tall or a list.
   const node: typeof given = given.view_control
@@ -1750,6 +1750,9 @@ function MediaShelfBody({ node: given, state }: { node: MediaShelfNode & { view_
             hasMenu={(row) => !pinnedRow && (node.row_actions ?? []).some((button) => (!button.show_when_field || Boolean(readField(row, button.show_when_field))) && (!button.hide_when_field || !readField(row, button.hide_when_field)))}
             renderActions={node.row_actions?.length && !pinnedRow
               ? (row) => renderShelfRowActions(row, node, dispatch)
+              : undefined}
+            cardButtons={node.card_buttons?.length && !pinnedRow && node.orientation !== "vertical"
+              ? (row) => renderShelfCardButtons(row, node, dispatch)
               : undefined}
             renderMenu={node.row_actions?.length && !pinnedRow && node.orientation !== "vertical"
               ? (row) => renderShelfRowMenu(row, node, dispatch)
@@ -1898,6 +1901,17 @@ function renderShelfRowActions(row: Row, node: MediaShelfNode, dispatch: ReturnT
     const Icon = getIcon(button.icon);
     const iconOnly = button.icon === "play";
     return <Button key={index} type="button" data-slot="row-action" title={label} variant={iconOnly ? "inverse" : "outline"} size={iconOnly ? "icon" : "default"} className={iconOnly ? "size-[48px] rounded-full" : "h-auto min-h-[48px] rounded-full whitespace-normal"} aria-label={`${label}: ${String(readField(row, node.item_label_field))}`} onClick={() => dispatch(button.action, [row])}><Icon aria-hidden="true" />{iconOnly ? null : <span data-slot="row-action-label">{label}</span>}</Button>;
+  });
+}
+
+/** The row actions a shelf puts on its card art, named by icon, in the order the shelf names them. */
+function renderShelfCardButtons(row: Row, node: MediaShelfNode & { card_buttons?: string[] }, dispatch: ReturnType<typeof useDispatchAction>["dispatch"]) {
+  const shown = visibleShelfActions(row, node);
+  const picked = (node.card_buttons ?? []).flatMap((icon) => shown.filter((entry) => entry.button.icon === icon).slice(0, 1));
+  if (picked.length === 0) return null;
+  return picked.map(({ button, label }) => {
+    const Icon = getIcon(button.icon);
+    return <Button key={button.icon} type="button" data-slot="card-button" aria-label={label} title={label} variant="inverse" size="icon" className="size-9 rounded-full" onClick={() => dispatch(button.action, [row])}><Icon aria-hidden="true" className="size-4" /></Button>;
   });
 }
 
