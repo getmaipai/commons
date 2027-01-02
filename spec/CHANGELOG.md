@@ -1,16 +1,16 @@
 
 
-## [spec-v0.1.682] - 2027-01-02
+## [spec-v0.1.683] - 2027-01-02
 
 - A channel header may declare up to five icon buttons; a clip feed may declare an `open` action.
 
+## [spec-v0.1.682] - 2027-01-02
+
+- `media_shelf.info_card`: the hover card and More info overlay on a shelf.
+
 ## [spec-v0.1.681] - 2027-01-02
 
-<<<<<<< HEAD
-- `media_shelf.info_card`: the hover card and More info overlay on a shelf.
-=======
 - YouTube is on by default; a creation header can be drawn as only its sharing button.
->>>>>>> origin/main
 
 ## [spec-v0.1.680] - 2027-01-02
 
