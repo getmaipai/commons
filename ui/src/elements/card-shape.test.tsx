@@ -4,6 +4,7 @@ import { cleanup, render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ChangedFiles } from "./changed-files";
+import { EmptyState, EmptyStateGreeting } from "./empty-state";
 import { TerminalBlock } from "./terminal-block";
 
 afterEach(cleanup);
@@ -22,5 +23,13 @@ describe("run cards", () => {
   test("a finished run holds no empty room under its output", () => {
     const done = render(<TerminalBlock command="bun test" lines={["ok"]} done />);
     expect(done.container.innerHTML).not.toContain("min-h-[8.5rem]");
+  });
+});
+
+describe("new-chat greeting", () => {
+  test("a page-sized greeting takes the composer's width and balances its lines", () => {
+    const view = render(<EmptyState><EmptyStateGreeting size="lg">Hello again, Sage. What shall we explore?</EmptyStateGreeting></EmptyState>);
+    expect(slot(view.container, "empty-state")).toContain("has-[[data-size=lg]]:max-w-[40rem]");
+    expect(slot(view.container, "empty-state-greeting")).toContain("text-balance");
   });
 });
