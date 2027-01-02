@@ -751,10 +751,11 @@
             "byline",
             "collection",
             "studio",
-            "display"
+            "display",
+            "chip"
           ],
           "default": "full",
-          "description": "VIDEO-KIT-01 (K2): `display` is a large display heading for a page about one thing: the optional `eyebrow` as a small uppercase line, the row's title as a big display heading, and the row's facts line under it. It draws no creator line, date, description, art or visibility chip, and its actions are not drawn. VIDEO-STUDIO-03 (K2): `studio` is a page header: the optional `eyebrow` as a small uppercase tracked line, the row's title as a huge bold uppercase heading, the row's art (`fields.art`) at the start, and `secondary` then `primary` at the end. It draws no creator line, date, description or visibility chip. Default `full`, unchanged."
+          "description": "`chip` draws only the sharing control, one small lock button. VIDEO-KIT-01 (K2): `display` is a large display heading for a page about one thing: the optional `eyebrow` as a small uppercase line, the row's title as a big display heading, and the row's facts line under it. It draws no creator line, date, description, art or visibility chip, and its actions are not drawn. VIDEO-STUDIO-03 (K2): `studio` is a page header: the optional `eyebrow` as a small uppercase tracked line, the row's title as a huge bold uppercase heading, the row's art (`fields.art`) at the start, and `secondary` then `primary` at the end. It draws no creator line, date, description or visibility chip. Default `full`, unchanged."
         },
         "backdrop": {
           "type": "string",

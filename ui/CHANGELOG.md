@@ -2,27 +2,49 @@
 
 ## [ui-v0.5.1122] - 2027-01-02
 
+<<<<<<< HEAD
 - A `media_shelf` with `info_card` grows a card over a hovered tile and opens a More info overlay (a bottom sheet on a phone).
+=======
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+>>>>>>> origin/main
 
 ## [ui-v0.5.1121] - 2027-01-02
 
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+
+## [ui-v0.5.1121] - 2027-01-02
+
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+
+## [ui-v0.5.1121] - 2027-01-02
+
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+
+## [ui-v0.5.1121] - 2027-01-02
+
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+
+## [ui-v0.5.1121] - 2027-01-02
+
+- A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
+
+## [ui-v0.5.1121] - 2027-01-02
+
+- A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
 - Media shelves offer a tall, wide or list card switch, shared by every shelf that follows it, and icon buttons on the card art.
 
 ## [ui-v0.5.1120] - 2027-01-02
 
+- A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
+
+## [ui-v0.5.1120] - 2027-01-02
+
+- A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
 - An ink switch is one pill inside its track: no underline, and no second pill or ring outside it.
 
 ## [ui-v0.5.1119] - 2027-01-02
 
 - A sent message that quoted something shows the quote above its words.
-
-## [ui-v0.5.1118] - 2027-01-02
-
-- The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
-
-## [ui-v0.5.1117] - 2027-01-02
-
-- The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
 
 ## [ui-v0.5.1116] - 2027-01-02
 

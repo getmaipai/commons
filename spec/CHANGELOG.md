@@ -2,23 +2,45 @@
 
 ## [spec-v0.1.681] - 2027-01-02
 
+<<<<<<< HEAD
 - `media_shelf.info_card`: the hover card and More info overlay on a shelf.
+=======
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+>>>>>>> origin/main
 
 ## [spec-v0.1.680] - 2027-01-02
 
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+
+## [spec-v0.1.680] - 2027-01-02
+
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+
+## [spec-v0.1.680] - 2027-01-02
+
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+
+## [spec-v0.1.680] - 2027-01-02
+
+- YouTube is on by default; a creation header can be drawn as only its sharing button.
+
+## [spec-v0.1.680] - 2027-01-02
+
+- A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
+
+## [spec-v0.1.680] - 2027-01-02
+
+- A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
+
+## [spec-v0.1.680] - 2027-01-02
+
+- A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
 - A media shelf may set `view_control` so the person picks tall, wide or list cards, and `card_buttons` to put row actions on the art.
 
 ## [spec-v0.1.679] - 2027-01-02
 
+- A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
 - The household YouTube settings have a card in the Videos section, so an owner can turn YouTube on.
-
-## [spec-v0.1.678] - 2027-01-02
-
-- The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
-
-## [spec-v0.1.678] - 2027-01-02
-
-- The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
 
 ## [spec-v0.1.677] - 2027-01-02
 
