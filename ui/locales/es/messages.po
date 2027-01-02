@@ -7923,6 +7923,7 @@ msgstr "abrir la app"
 
 #. js-lingui-explicit-id
 #: src/elements/read-aloud.tsx:354
+#, needs-review
 msgid "ui.Open chat"
 msgstr "Abrir chat"
 
