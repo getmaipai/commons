@@ -1,3 +1,7 @@
+## [ui-v0.5.1095] - 2027-01-02
+
+- A player takes up to ten action buttons (it wraps with `actions_wrap`).
+
 ## [ui-v0.5.1094] - 2027-01-02
 
 - A floating video mini player (drag, resize, previous, next, full screen, close), `auto_pip` on the player, an `open_url` action, downloads from a row's own address, and `when_field` on player buttons.
