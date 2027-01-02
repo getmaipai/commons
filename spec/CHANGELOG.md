@@ -8,6 +8,10 @@
 
 - A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
 
+## [spec-v0.1.680] - 2027-01-02
+
+- A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
+
 ## [spec-v0.1.679] - 2027-01-02
 
 - A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
