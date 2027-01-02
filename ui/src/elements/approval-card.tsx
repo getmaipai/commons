@@ -230,7 +230,7 @@ export function ApprovalCard({
       data-slot="approval-card"
       className={cn(
         tone === "attention" ? attentionPaper : paper,
-        "flex w-full flex-col gap-3.5 rounded-[20px] p-4",
+        "flex w-full flex-col gap-3.5 rounded-[var(--radius-card)] p-4",
         width === "fill" ? "max-w-none" : "max-w-sm",
         className,
       )}
@@ -255,7 +255,7 @@ export function ApprovalCard({
         <div
           className={cn(
             field,
-            "text-foreground/70 rounded-xl px-3.5 py-2.5 font-mono text-xs",
+            "text-foreground/70 rounded-[var(--radius-sm)] px-3.5 py-2.5 font-mono text-xs",
           )}
         >
           {marked(command)}
@@ -267,7 +267,7 @@ export function ApprovalCard({
           data-slot="approval-detail"
           className={cn(
             field,
-            "text-foreground/70 rounded-xl px-3.5 py-2.5 font-mono text-xs whitespace-pre-wrap break-words",
+            "text-foreground/70 rounded-[var(--radius-sm)] px-3.5 py-2.5 font-mono text-xs whitespace-pre-wrap break-words",
           )}
         >
           <span className={cn("block", long && !more && "line-clamp-3")}>{marked(detail)}</span>
@@ -298,7 +298,7 @@ export function ApprovalCard({
           {change.unsaved && change.unsaved.length > 0 ? (
             <>
               <p className="text-muted-foreground">{i18n._({ id: "ui.Not saved in git, so they cannot be brought back:", message: "Not saved in git, so they cannot be brought back:" })}</p>
-              <ul className={cn(field, "max-h-40 overflow-y-auto rounded-xl px-3.5 py-2.5 font-mono break-all")}>
+              <ul className={cn(field, "max-h-40 overflow-y-auto rounded-[var(--radius-sm)] px-3.5 py-2.5 font-mono break-all")}>
                 {change.unsaved.map((file) => <li key={file}>{file}</li>)}
               </ul>
             </>
@@ -336,7 +336,7 @@ export function ApprovalCard({
               maxLength={2000}
               value={instead}
               onChange={(event) => setInstead(event.currentTarget.value)}
-              className={cn(field, "text-foreground rounded-xl px-3.5 py-2 text-sm")}
+              className={cn(field, "text-foreground rounded-[var(--radius-sm)] px-3.5 py-2 text-sm")}
             />
           </label>
           <div className="flex justify-end gap-2">
@@ -367,7 +367,7 @@ export function ApprovalCard({
                     onFieldChange?.(item.key, event.currentTarget.value);
                   }
                 }}
-                className={cn(field, "text-foreground rounded-xl px-3.5 py-2 text-sm disabled:opacity-60")}
+                className={cn(field, "text-foreground rounded-[var(--radius-sm)] px-3.5 py-2 text-sm disabled:opacity-60")}
               />
             </label>
           ))}

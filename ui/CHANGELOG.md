@@ -1,3 +1,8 @@
+## [ui-v0.5.1101] - 2027-01-02
+
+- The cards of a run (output, changed files, approval, question, diff, task) share the card radius token; output and changed files take `width="fill"`, and a finished run holds no empty room.
+- The stacked chat header keeps its title and actions on the top line, level with the shell's bell.
+
 ## [ui-v0.5.1099] - 2027-01-02
 
 - The chat's running line sets its detail and timer in the reply's own font; the code font stays on command lines.

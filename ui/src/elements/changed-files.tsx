@@ -16,19 +16,22 @@ export interface ChangedFile {
 export function ChangedFiles({
   files,
   onOpen,
+  width,
   className,
   ...props
 }: Omit<ComponentProps<"div">, "children" | "files" | "onOpen"> & {
   files: readonly ChangedFile[];
   /** A row was pressed: its path, or `null` for the "All N files" button. */
   onOpen?: (path: string | null) => void;
+  /** `"fill"` takes the whole column instead of the card's own cap. */
+  width?: "fill";
 }) {
   if (files.length === 0) return null;
   const shown = files.slice(0, 3);
   return (
     <div
       data-slot="changed-files"
-      className={cn(paper, "flex w-full max-w-sm flex-col gap-1 rounded-2xl p-2", className)}
+      className={cn(paper, "flex w-full flex-col gap-1 rounded-[var(--radius-card)] p-2", width === "fill" ? "max-w-none" : "max-w-sm", className)}
       {...props}
     >
       {shown.map((file) => (
@@ -38,7 +41,7 @@ export function ChangedFiles({
           data-slot="changed-file"
           onClick={() => onOpen?.(file.path)}
           className={cn(
-            "hover:bg-foreground/[0.03] focus-visible:ring-ring/50 flex min-h-12 w-full items-center gap-2 rounded-lg px-2 text-left text-[13px] transition-colors duration-300 outline-none focus-visible:ring-2",
+            "hover:bg-foreground/[0.03] focus-visible:ring-ring/50 flex min-h-12 w-full items-center gap-2 rounded-[var(--radius-sm)] px-2 text-left text-[13px] transition-colors duration-300 outline-none focus-visible:ring-2",
             hitArea(1),
           )}
         >
@@ -59,7 +62,7 @@ export function ChangedFiles({
           data-slot="changed-files-all"
           onClick={() => onOpen?.(null)}
           className={cn(
-            "hover:bg-foreground/[0.03] focus-visible:ring-ring/50 flex min-h-12 w-full items-center rounded-lg px-2 text-left text-[13px] transition-colors duration-300 outline-none focus-visible:ring-2",
+            "hover:bg-foreground/[0.03] focus-visible:ring-ring/50 flex min-h-12 w-full items-center rounded-[var(--radius-sm)] px-2 text-left text-[13px] transition-colors duration-300 outline-none focus-visible:ring-2",
             hitArea(1),
           )}
         >

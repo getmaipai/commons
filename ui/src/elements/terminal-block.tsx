@@ -19,6 +19,7 @@ export function TerminalBlock({
   durationMs,
   truncated = false,
   maxCollapsedLines,
+  width,
   className,
   ...props
 }: Omit<
@@ -42,6 +43,8 @@ export function TerminalBlock({
   durationMs?: number;
   truncated?: boolean;
   maxCollapsedLines?: number;
+  /** `"fill"` takes the whole column instead of the card's own cap. */
+  width?: "fill";
 }) {
   const ink = variant === "ink";
   const outputLines = [...lines.map((line) => ({ line, stderr: false })), ...stderr.map((line) => ({ line, stderr: true }))];
@@ -62,7 +65,8 @@ export function TerminalBlock({
       data-state={done ? (exitCode === 0 ? "success" : "failure") : "running"}
       className={cn(
         ink ? "bg-foreground dark:bg-popover" : paper,
-        "w-full max-w-md overflow-hidden rounded-2xl font-mono text-xs",
+        "w-full overflow-hidden rounded-[var(--radius-card)] font-mono text-xs",
+        width === "fill" ? "max-w-none" : "max-w-md",
         className,
       )}
 
@@ -117,7 +121,9 @@ export function TerminalBlock({
             : undefined
         }
         className={cn(
-          "flex min-h-[8.5rem] flex-col gap-1 px-4 pt-1 pb-3.5",
+          "flex flex-col gap-1 px-4 pt-1 pb-3.5",
+          // The room for lines still to come is held only while they arrive; a finished run is as tall as its output.
+          !done && "min-h-[8.5rem]",
           followTail && "max-h-72 overflow-y-auto",
           ink
             ? "text-background/60 dark:text-muted-foreground"

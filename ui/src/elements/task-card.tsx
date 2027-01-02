@@ -136,7 +136,7 @@ export function TaskCard({
       data-width={width === "fill" ? "fill" : undefined}
       className={cn(
         paper,
-        "flex w-full flex-col overflow-hidden rounded-2xl",
+        "flex w-full flex-col overflow-hidden rounded-[var(--radius-card)]",
         width === "fill" ? "max-w-none" : "max-w-sm",
         className,
       )}
