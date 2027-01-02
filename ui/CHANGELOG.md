@@ -1,3 +1,7 @@
+## [ui-v0.5.1086] - 2027-01-01
+
+- `media_shelf` takes up to six `row_actions`.
+
 ## [ui-v0.5.1085] - 2027-01-01
 
 - `media_shelf` draws named channel initials and eagerly loads the first `eager_count` rows; player channels gain avatars and open actions, and `channel_header` shares the channel row.
