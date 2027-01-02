@@ -1,3 +1,9 @@
+## [0.145.1] - 2027-01-02
+
+### Fixed
+
+- Dashboard: signing in with `?token=` also works when the bot draws its own front page.
+
 ## [0.145.0] - 2027-01-02
 
 ### Changed
