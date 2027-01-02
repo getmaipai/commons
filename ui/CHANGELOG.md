@@ -1,4 +1,4 @@
-## [ui-v0.5.1106] - 2027-01-02
+## [ui-v0.5.1107] - 2027-01-02
 
 - A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
 
