@@ -1,3 +1,7 @@
+## [spec-v0.1.664] - 2027-01-01
+
+- UI schema: a page accepts the `channel_header` node (its definition was missing from the node list).
+
 ## [spec-v0.1.663] - 2027-01-01
 
 - Package pages may use `channel_header`; `media_shelf` takes up to six row actions.

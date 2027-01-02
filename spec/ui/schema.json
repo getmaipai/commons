@@ -78,6 +78,9 @@
       "$ref": "#/$defs/creation_header"
     },
     {
+      "$ref": "#/$defs/channel_header"
+    },
+    {
       "$ref": "#/$defs/tabs"
     },
     {
