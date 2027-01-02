@@ -97,8 +97,8 @@ export function WaitingCard({ waiting, title }: { waiting: WaitingState; title: 
           <ul className="text-sm text-muted-foreground">{panel.lines.slice(0, 3).map((line) => <li key={line} className="truncate">{line}</li>)}</ul>
         </div>
       ) : null}
-      <div className="absolute bottom-3 end-3 flex gap-2">
-        <Button type="button" variant="secondary" size="icon" aria-label={musicLabel} title={musicLabel} onClick={() => { setMusic(!music); waiting.onMusic?.(!music); }}><MusicIcon aria-hidden /></Button>
+      <div className="absolute end-3 top-3 flex items-center gap-2">
+        <Button type="button" variant="secondary" size="sm" aria-label={musicLabel} title={musicLabel} onClick={() => { setMusic(!music); waiting.onMusic?.(!music); }}><MusicIcon aria-hidden /></Button>
         {waiting.onBack ? <Button type="button" variant="secondary" size="sm" onClick={waiting.onBack}>{i18n._({ id: "ui.Back", message: "Back" })}</Button> : null}
       </div>
     </div>
