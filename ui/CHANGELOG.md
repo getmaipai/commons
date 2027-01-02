@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1119] - 2027-01-02
+
+- A sent message that quoted something shows the quote above its words.
+
 ## [ui-v0.5.1118] - 2027-01-02
 
 - The video player's surface stays dark in the light theme, so the controls, time and skip ranges can be seen.
