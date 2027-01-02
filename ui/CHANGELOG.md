@@ -1,3 +1,7 @@
+## [ui-v0.5.1089] - 2027-01-02
+
+- Settings cards load as rows of their real height (`AsyncState` takes `loadingShape="rows"`), and the settings content column keeps its scrollbar gutter.
+
 ## [ui-v0.5.1088] - 2027-01-02
 
 - The clip feed draws a Watch later button and an Autoplay switch when the page gives the actions.
