@@ -137,7 +137,7 @@ export const CreationHeaderNodeSchema = z.object({
   share_change: ShareChangeSchema,
   candidates_bind: BindingSchema.optional(),
   heading_level: z.enum(["h1", "h2"]).default("h1"),
-  variant: z.enum(["full", "byline", "collection", "studio", "display"]).default("full"),
+  variant: z.enum(["full", "byline", "collection", "studio", "display", "chip"]).default("full"),
   // PARITY-01: a static gradient from the art's dominant colour behind the header.
   backdrop: z.enum(["none", "art_gradient"]).optional(),
   // VIDEO-STUDIO-03 (K2): the studio page header.
