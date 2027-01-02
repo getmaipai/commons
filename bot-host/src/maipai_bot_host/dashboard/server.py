@@ -84,25 +84,17 @@ class _Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(body)
-
-    def _mind_send(self, status: int, body: bytes, content_type: str) -> None:
-        self.send_response(status)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
         if getattr(self, "_mind_set_cookie", False):
             self.send_header("Set-Cookie", f"{local_guard.COOKIE}={self.server.mind_auth().token}; Path=/; HttpOnly; SameSite=Strict")
         self.end_headers()
         self.wfile.write(body)
 
+    _mind_send = _send
+
     def _json(self, status: int, payload: object) -> None:
         self._send(status, json.dumps(payload).encode(), "application/json")
 
     def _error(self, status: int, message: str) -> None:
-        if getattr(self, "_mind_set_cookie", False):
-            return self._mind_send(status, json.dumps({"error": message}).encode(), "application/json")
         self._json(status, {"error": message})
 
     def _same_origin(self) -> bool:
@@ -146,6 +138,10 @@ class _Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         self._mind_set_cookie = False  # one handler serves many requests on a kept-alive connection
         hooks = self.server.hooks
+        # A phone signs in by opening the front page with ?token=, whether the bot or this server draws it; the cookie then goes
+        # with its button presses.
+        if path == "/" and "token=" in urlsplit(self.path).query and not self._local_admin():
+            self._mind_set_cookie = self._signed_in()
         if path in {"/mind", "/mind/events", "/mind/frame"}:
             if not capabilities.supports("mind_view") or hooks.mind_source is None:
                 return self._error(HTTPStatus.NOT_FOUND, "not found")
@@ -179,14 +175,11 @@ class _Handler(BaseHTTPRequestHandler):
                 )
             name, content_type = ASSETS[path]
             content = (hooks.static_dir / name).read_bytes()
-            # a phone signs in by opening the page with ?token=; the cookie then goes with its button presses
-            signing_in = path == "/" and "token=" in urlsplit(self.path).query and not self._local_admin() and self._signed_in()
             if path == "/":
                 links = [*hooks.nav_links, ("Settings", "/settings")]
                 nav = " ".join(f'<a href="{escape(href)}">{escape(label)}</a>' for label, href in links)
                 content = content.replace(b"<main>", f"<nav>{nav}</nav><main>".encode(), 1)
-            self._mind_set_cookie = signing_in
-            self._mind_send(HTTPStatus.OK, content, content_type)
+            self._send(HTTPStatus.OK, content, content_type)
         elif path == "/favicon.ico":
             self.send_response(HTTPStatus.NO_CONTENT)
             self.send_header("Content-Length", "0")
