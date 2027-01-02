@@ -1,6 +1,10 @@
-## [ui-v0.5.1092] - 2027-01-02
+## [ui-v0.5.1093] - 2027-01-02
 
 - `billboard` takes `size: "cinema"`: edge to edge, side and bottom scrims, a large two-line title and capsule actions.
+
+## [ui-v0.5.1092] - 2027-01-02
+
+- A quoted selection sits on its own row in the compact message box instead of drawing over the text field.
 
 ## [ui-v0.5.1090] - 2027-01-02
 
