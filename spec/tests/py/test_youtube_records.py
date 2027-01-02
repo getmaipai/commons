@@ -28,6 +28,13 @@ def test_youtube_vocab_is_exact():
             "min_interval_ms": 2000,
             "stop_scope": "exit",
             "cap_scope": "household",
+            "exit_share": 0.7,
+            "health_window_hours": 24,
+            "jobs": {
+                "youtube": "person",
+                "youtube.save": "background",
+                "youtube.check": "background",
+            },
             "block_signals": [
                 "http_429",
                 "captcha",

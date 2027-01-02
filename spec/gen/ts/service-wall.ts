@@ -22,6 +22,8 @@ export const ServiceWall = z
     created_at: z.string().datetime({ offset: true }),
     hlc: z.string().regex(new RegExp("^[0-9]+:[0-9]+:[a-z0-9]{6,}$")),
     provenance: z.string().min(1),
+    share_used: z.number().gte(0).lte(1).optional(),
+    health: z.number().gte(0).lte(1).optional(),
   })
   .strict();
 export type ServiceWall = z.infer<typeof ServiceWall>;

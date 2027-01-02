@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, constr
+from pydantic import AwareDatetime, BaseModel, ConfigDict, confloat, constr
 
 
 class ServiceWall(BaseModel):
@@ -28,3 +28,5 @@ class ServiceWall(BaseModel):
     created_at: AwareDatetime
     hlc: constr(pattern=r'^[0-9]+:[0-9]+:[a-z0-9]{6,}$')
     provenance: constr(min_length=1)
+    share_used: confloat(ge=0.0, le=1.0) | None = None
+    health: confloat(ge=0.0, le=1.0) | None = None

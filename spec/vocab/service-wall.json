@@ -1,5 +1,5 @@
 {
-  "$comment": "The one record of request limits per service. A block stops one exit; the daily caps are household wide.",
+  "$comment": "The one record of request limits per service. A block stops one exit; the daily caps are household wide and split across exits.",
   "services": {
     "youtube": {
       "block_hours": 24,
@@ -18,7 +18,14 @@
         "sign_in_wall",
         "http_403_fresh_address",
         "three_failures_in_a_row"
-      ]
+      ],
+      "exit_share": 0.7,
+      "health_window_hours": 24,
+      "jobs": {
+        "youtube": "person",
+        "youtube.save": "background",
+        "youtube.check": "background"
+      }
     }
   }
 }

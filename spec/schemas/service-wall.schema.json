@@ -58,6 +58,16 @@
     "provenance": {
       "type": "string",
       "minLength": 1
+    },
+    "share_used": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "health": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
     }
   }
 }
