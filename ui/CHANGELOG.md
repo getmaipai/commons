@@ -1,3 +1,7 @@
+## [ui-v0.5.1084] - 2027-01-01
+
+- App scoped header search keeps the current query in its trigger and prefilled search field.
+
 ## [ui-v0.5.1079] - 2027-01-01
 
 - `media_shelf` takes optional `paging` and loads the next page as its end approaches, including vertical grids. `ClipFeed` and `clip_feed` take `preloadNext` / `preload_next` (default true); false loads only the visible video.

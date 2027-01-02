@@ -17,7 +17,7 @@ function LocationProbe() {
   return <span data-testid="location">{location.pathname}</span>;
 }
 
-function Harness({ remote, size, scope }: { remote?: (query: string) => Promise<SearchGroup[]>; size?: "default" | "lg"; scope?: { label: string } } = {}) {
+function Harness({ remote, size, scope }: { remote?: (query: string) => Promise<SearchGroup[]>; size?: "default" | "lg"; scope?: { label: string; query?: string } } = {}) {
   return (
     <MemoryRouter initialEntries={["/"]}>
       <HeaderSearch remote={remote} size={size} scope={scope} />
@@ -102,6 +102,18 @@ describe("HeaderSearch (SEARCH-MODAL-SIZE-02): the size prop", () => {
 });
 
 describe("HeaderSearch (SHELL-SEARCH-02): the remote prop", () => {
+  test("a scoped trigger shows its remembered query and opens with it prefilled for remote search", async () => {
+    const remote = async (query: string) => query === "ambient jazz" ? [{ kind: "music", heading: "Tracks", results: [{ kind: "music", id: "1", title: "Blue Hour", href: "/track/1" }] }] : [];
+    const view = render(<Harness remote={remote} scope={{ label: "Music", query: "ambient jazz" }} />);
+    const trigger = view.getByRole("button", { name: "Search Music: ambient jazz" });
+    expect(trigger.textContent).toContain("ambient jazz");
+    fireEvent.click(trigger);
+    const input = view.getByPlaceholderText("Search Music...") as HTMLInputElement;
+    expect(input.value).toBe("ambient jazz");
+    await settle();
+    expect(view.getByText("Blue Hour")).not.toBeNull();
+  });
+
   test("renders a caller's own remote groups as real command items, below the sidebar sections", async () => {
     const groups: SearchGroup[] = [{ kind: "conversation", heading: "Conversations", results: [{ kind: "conversation", id: "conv-1", title: "Pizza night plans", subtitle: "3 days ago", href: "/chat?conversation=conv-1" }] }];
     const remote = async (query: string) => (query === "pizza" ? groups : []);

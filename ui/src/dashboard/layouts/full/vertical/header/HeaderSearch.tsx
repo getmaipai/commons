@@ -108,7 +108,7 @@ export interface HeaderSearchProps {
   /** An app's own search: a field-shaped trigger ("Search Music", icon only below 900 px) opening a dialog with no shell
    * pages, tabs, Ask or web rows and no Cmd+K (that stays the rail's). Only `remote` feeds it; recents, ask and web search
    * from props or context are ignored. */
-  scope?: { label: string };
+  scope?: { label: string; query?: string };
 }
 
 /** Defaults for `recents` and `onAsk`, so an app sets them once around its layout instead of threading props through the
@@ -356,7 +356,7 @@ const HeaderSearch = ({ remote, recents: recentsProp, onAsk: onAskProp, webSearc
       <Button
         data-slot={triggerDataSlot}
         variant={scope ? "outline" : "ghost"}
-        aria-label={triggerLabel ?? (scope ? i18n._({ id: "ui.Search {label}", message: "Search {label}", values: { label: scope.label } }) : i18n._({ id: "ui.Search", message: "Search" }))}
+        aria-label={triggerLabel ?? (scope?.query ? i18n._({ id: "ui.Search {label}: {query}", message: "Search {label}: {query}", values: { label: scope.label, query: scope.query } }) : scope ? i18n._({ id: "ui.Search {label}", message: "Search {label}", values: { label: scope.label } }) : i18n._({ id: "ui.Search", message: "Search" }))}
         // 40px artwork plus the shared kit's 48px hit area (owner ruling 2026-09-27, SHELL-09). A scoped trigger is a
         // 288 px field from 900 px up and the same 40 px circle below it.
         className={cn(
@@ -365,11 +365,11 @@ const HeaderSearch = ({ remote, recents: recentsProp, onAsk: onAskProp, webSearc
           hitArea(1),
           triggerClassName,
         )}
-        onClick={() => setOpen(true)}
+        onClick={() => { if (scope) setQuery(scope.query ?? ""); setOpen(true); }}
       >
         <SearchIcon className={cn("size-5 shrink-0", triggerIconClassName)} />
         {triggerLabel ? <span className="min-w-0 truncate text-[length:var(--rail-label-size,13px)]">{triggerLabel}</span> : null}
-        {scope && <span className="hidden min-[900px]:inline truncate">{i18n._({ id: "ui.Search {label}", message: "Search {label}", values: { label: scope.label } })}</span>}
+        {scope && <span className={cn("hidden min-[900px]:inline truncate", scope.query && "text-foreground")}>{scope.query || i18n._({ id: "ui.Search {label}", message: "Search {label}", values: { label: scope.label } })}</span>}
       </Button>
       <CommandPaletteDialog
         open={open}
