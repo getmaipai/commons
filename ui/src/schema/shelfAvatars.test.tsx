@@ -34,4 +34,11 @@ describe("channel avatars and eager shelf images", () => {
     await view.findByText("Silver Pine");
     expect(view.container.querySelector('[data-slot="player-channel"] [data-slot="safe-image-initial"]')?.textContent).toBe("S");
   });
+
+  test("channel_header with no banner picture draws no empty band", async () => {
+    hub({ channel: [{ id: "c1", name: "Silver Pine", banner: "" }] });
+    const view = mountBlock(parseNode({ type: "channel_header", bind: { source: "package", path: "channel" }, name_field: "name", banner_field: "banner" }));
+    await view.findByText("Silver Pine");
+    expect(view.container.querySelector('[data-slot="channel-header"] > [data-slot="player-channel"]:first-child')).not.toBeNull();
+  });
 });
