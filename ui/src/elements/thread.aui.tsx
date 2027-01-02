@@ -4,6 +4,8 @@ import {
   ComposerAddAttachment,
   ComposerAttachments,
   UserMessageAttachments,
+  isLongPaste,
+  pastedTextAttachment,
 } from "./attachment.aui";
 import { File } from "./file";
 import { ThreadFollowupSuggestions } from "./follow-up-suggestions.aui";
@@ -93,6 +95,7 @@ import {
   useRef,
   useState,
   type ComponentType,
+  type ClipboardEvent,
   type CSSProperties,
   type RefObject,
   type ComponentProps,
@@ -362,6 +365,8 @@ export type ThreadComponents = {
   /** Compact talk pill using the same assistant-ui composer primitives and state. */
   composerVariant?: ComposerVariant | undefined;
   ComposerInputOverride?: ComponentType | undefined;
+  /** A long paste into the composer field becomes a "Pasted text" card instead of filling the box. */
+  composerPasteCard?: boolean | undefined;
   /** ONE-COMPOSER (COMPOSER-02): the one composer's modes, drawn by the kit inside the Thread. The host passes data only: the modes
    * (placeholder, reference slots, combined chips, presets, field tools), the picked `mode`, `onModeChange`, and optionally the Quality
    * chip. The kit draws the mode pill beside Send, the slots and chips as one row under the field (one extra row on a phone, scrolling
@@ -1272,8 +1277,16 @@ function useMultiline(shell: RefObject<HTMLElement | null>, enabled: boolean): b
 export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Input>> = ({ className, placeholder, submitOnEnter: _submitOnEnter, ...props }) => {
   // ONE-COMPOSER: with `composerModes` the field is the unified panel's large borderless field, and the picked mode's placeholder wins
   // (also for a host `ComposerInputOverride` that renders this field, so the host never has to know the mode).
-  const { composerModes, composerVariant, composerDensity, composerSuggestion } = useContext(ThreadComponentsContext);
+  const { composerModes, composerVariant, composerDensity, composerSuggestion, composerPasteCard } = useContext(ThreadComponentsContext);
   const aui = useAui();
+  const onPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
+    props.onPaste?.(event);
+    if (!composerPasteCard || event.defaultPrevented || event.clipboardData.files.length > 0) return;
+    const pasted = event.clipboardData.getData("text/plain");
+    if (!isLongPaste(pasted)) return;
+    event.preventDefault();
+    void aui.composer().addAttachment(pastedTextAttachment(pasted));
+  };
   const offered = useAuiState((s) => (composerSuggestion && !s.thread.isRunning && !s.thread.isEmpty ? s.thread.suggestions[0]?.prompt : undefined));
   const typed = useAuiState((s) => s.composer.text !== "" || s.composer.dictation != null);
   const [dismissed, setDismissed] = useState<string | undefined>(undefined);
@@ -1291,6 +1304,7 @@ export const ComposerInputField: FC<ComponentProps<typeof ComposerPrimitive.Inpu
       submitMode={coarsePointer ? "none" : "enter"}
       aria-label={i18n._({ id: "ui.Message input", message: "Message input" })}
       {...props}
+      onPaste={onPaste}
       placeholder={ghost ?? shown}
       data-placeholder-fade={fade}
       data-suggestion={ghost ? "" : undefined}
