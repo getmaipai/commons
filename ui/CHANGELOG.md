@@ -1,4 +1,6 @@
+## [ui-v0.5.1104] - 2027-01-02
 
+- `ApprovalCard`: a cut `detail` or a `change` keeps every allow (buttons and keys) off until it was opened and its end was on screen, and says why; Deny is never held. Change lines wrap. `ApprovalGroup`'s Allow all waits for the end of the list and leaves out what was not read.
 
 ## [ui-v0.5.1106] - 2027-01-02
 

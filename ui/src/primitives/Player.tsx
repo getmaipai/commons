@@ -1352,7 +1352,14 @@ export function Player(props: PlayerProps) {
     </MediaTag>
   );
 
-  const container = rootRef.current;
+  // Menus live inside the player only while it is full screen; anywhere else they go to the page, above what follows the player.
+  const [inFullscreen, setInFullscreen] = useState(false);
+  useEffect(() => {
+    const changed = () => setInFullscreen(Boolean(rootRef.current) && document.fullscreenElement === rootRef.current);
+    document.addEventListener("fullscreenchange", changed);
+    return () => document.removeEventListener("fullscreenchange", changed);
+  }, []);
+  const container = inFullscreen ? rootRef.current : null;
 
   const sleepControl = sleepTimer ? (
     <SleepTimer value={sleep} onChange={setSleep} getMedia={() => media.current} container={container} onFire={() => { intentionalPause.current = true; explicitResumeBlocked.current = true; onSleep?.("timer"); }} />
