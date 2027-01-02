@@ -1,6 +1,10 @@
-## [ui-v0.5.1096] - 2027-01-02
+## [ui-v0.5.1097] - 2027-01-02
 
 - `ApprovalCard` takes `detailOpen`: a long `detail` is shown whole from the start, in a scrolling box.
+
+## [ui-v0.5.1096] - 2027-01-02
+
+- Release of the ten-button player (ui 0.5.1095 was tagged without it).
 
 ## [ui-v0.5.1095] - 2027-01-02
 
