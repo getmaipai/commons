@@ -31,7 +31,7 @@ export function ChangedFiles({
   return (
     <div
       data-slot="changed-files"
-      className={cn(paper, "flex w-full flex-col gap-1 rounded-[var(--radius-card)] p-2", width === "fill" ? "max-w-none" : "max-w-sm", className)}
+      className={cn(paper, "my-2 flex w-full flex-col first:mt-0 last:mb-0 gap-1 rounded-[var(--radius-card)] p-2", width === "fill" ? "max-w-none" : "max-w-sm", className)}
       {...props}
     >
       {shown.map((file) => (

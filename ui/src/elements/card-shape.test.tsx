@@ -33,3 +33,17 @@ describe("new-chat greeting", () => {
     expect(slot(view.container, "empty-state-greeting")).toContain("text-balance");
   });
 });
+
+describe("spacing between the cards of a run", () => {
+  const source = (name: string) => readFileSync(join(import.meta.dir, name), "utf8");
+  test("held cards and queued messages keep a gap and never shrink into each other", () => {
+    expect(source("thread.aui.tsx")).toMatch(/data-slot="aui_composer-queue" className="[^"]*max-h-\[40dvh\] md:max-h-\[55dvh\] flex-col gap-2[^"]*\[&>\*\]:shrink-0/);
+  });
+  test("the changed files card stands off what is above and below it", () => {
+    const view = render(<ChangedFiles files={[{ path: "a.ts", additions: 1, deletions: 0 }]} />);
+    expect(slot(view.container, "changed-files")).toContain("my-2");
+  });
+  test("the mode words in a compact composer keep their own width", () => {
+    expect(source("thread-composer.css")).toMatch(/\[data-slot="mode-control"\] button,[^{]*\{\s*width: auto;/);
+  });
+});
