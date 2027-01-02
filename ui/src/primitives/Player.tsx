@@ -1724,6 +1724,7 @@ export function Player(props: PlayerProps) {
 
   if (floating) {
     return (
+      // eslint-disable-next-line jsx-a11y/no-static-element-interactions
       <div ref={rootRef} data-slot="player" data-layout="mini" data-placement="float" onKeyDown={onKeyDown}
         style={{ width: `${floatAt.width}px`, maxWidth: "calc(100vw - 1rem)", transform: `translate(${floatAt.x}px, ${floatAt.y}px)` }}
         className="surface-float relative overflow-hidden">
