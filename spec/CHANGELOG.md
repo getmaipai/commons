@@ -1,5 +1,9 @@
 
 
+## [spec-v0.1.673] - 2027-01-02
+
+- Player actions take `menu` (actions naming one share a button; quality joins the last menu); up to 14 actions; icons over small labels on a phone.
+
 ## [spec-v0.1.672] - 2027-01-02
 
 - The commercial-break card's mute and Back buttons sit at the top so they never cover the title on a phone.

@@ -1,5 +1,9 @@
 
 
+## [ui-v0.5.1106] - 2027-01-02
+
+- Player actions take `menu` (actions naming one share a button; quality joins the last menu); up to 14 actions; icons over small labels on a phone.
+
 ## [ui-v0.5.1105] - 2027-01-02
 
 - A channel page header has a large avatar and name, and no empty strip when the channel has no banner picture.
