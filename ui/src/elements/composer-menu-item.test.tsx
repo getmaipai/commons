@@ -42,5 +42,6 @@ test("an open menu is capped to the room above its anchor, so it never runs unde
   } finally {
     if (original) Object.defineProperty(HTMLElement.prototype, "offsetParent", original);
     else delete (HTMLElement.prototype as { offsetParent?: unknown }).offsetParent;
+    else delete (HTMLElement.prototype as { offsetParent?: unknown }).offsetParent;
   }
 });
