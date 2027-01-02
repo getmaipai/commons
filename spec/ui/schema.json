@@ -3696,8 +3696,6 @@
         "icon": {
           "type": "string"
         },
-        "menu": { "type": "string", "minLength": 1, "maxLength": 20, "description": "Actions naming the same menu share one button." },
-        "menu_icon": { "type": "string" },
         "action": {
           "$ref": "#/$defs/action"
         }
@@ -4065,7 +4063,7 @@
         },
         "actions": {
           "type": "array",
-          "maxItems": 10,
+          "maxItems": 14,
           "description": "MEDIA-POLISH-01: the actions row under the title (Like, Watch later, Share to a screen). Each button fires its action with the item's fields. With `field`, the button is a toggle: pressed while that boolean field of the item is true, labelled `on_label` then, and fired with `on` set to the new value; the item is read again afterwards.",
           "items": {
             "type": "object",
@@ -4084,6 +4082,8 @@
                 "type": "string",
                 "description": "A lucide icon name."
               },
+              "menu": { "type": "string", "minLength": 1, "maxLength": 20, "description": "Actions naming the same menu share one button." },
+              "menu_icon": { "type": "string" },
               "field": {
                 "type": "string",
                 "minLength": 1,
