@@ -1,3 +1,7 @@
+## [spec-v0.1.667] - 2027-01-02
+
+- UI schema: `billboard.size` takes `cinema`. Additive.
+
 ## [spec-v0.1.666] - 2027-01-02
 
 - UI schema: a `media_shelf` takes `caption_lines` (1 or 2), so a tile's title and metadata can wrap. Additive.

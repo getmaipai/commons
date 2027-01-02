@@ -144,3 +144,11 @@ test("media_shelf caption_lines 2 lets a tile's title and metadata wrap; without
     view.unmount();
   }
 });
+
+test("a cinema billboard draws the side scrim and no rounded card from 640 px", async () => {
+  const { view } = draw(parse({ type: "billboard", bind, item_key_field: "id", item_title_field: "title", item_art_field: "cover", size: "cinema", primary: { label: "Play", action: play } }));
+  await waitFor(() => expect(view.container.querySelector('[data-slot="billboard"]')).not.toBeNull());
+  expect(view.container.querySelector('[data-slot="billboard"]')!.className).toContain("sm:rounded-none");
+  expect(view.container.querySelector('[data-slot="billboard-side-scrim"]')).not.toBeNull();
+  view.unmount();
+});

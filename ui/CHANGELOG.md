@@ -1,3 +1,7 @@
+## [ui-v0.5.1091] - 2027-01-02
+
+- `billboard` takes `size: "cinema"`: edge to edge, side and bottom scrims, a large two-line title and capsule actions.
+
 ## [ui-v0.5.1090] - 2027-01-02
 
 - `media_shelf` takes `caption_lines` 2, so views and age under a video tile are not cut off.

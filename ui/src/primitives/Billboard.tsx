@@ -40,7 +40,7 @@ export interface BillboardProps {
   /** `card`: a rounded card in the page flow. `hero`: full width and taller, the title set large (Shows and Films).
    * MEDIA-POLISH-01 `banner`: a short 340 px band from 640 px, so the first shelf shows under it (Videos, the approved
    * media mockup); on a phone it grows with its words, with room on top for the dots. */
-  size?: "card" | "hero" | "banner";
+  size?: "card" | "hero" | "banner" | "cinema";
   autoplay?: boolean;
   /** The placeholder icon for slides without art, by what the page shows: music a note, podcast a mic, video a film (default). */
   kind?: ImageFallbackKind;
@@ -136,6 +136,8 @@ export function Billboard({
   if (loading) return <div data-slot="billboard-skeleton" role="status" aria-label={i18n._({ id: "ui.Loading", message: "Loading" })} className="w-full"><Skeleton className={cn("aspect-[21/9] max-h-[36rem] w-full rounded-[var(--radius-card)] bg-foreground/[0.08]")} /></div>;
   if (slides.length === 0) return null;
   const hero = size === "hero";
+  // `cinema`: edge to edge under the top bar (it cancels the page's 16 px padding) from 640 px, a 4:5 rounded card on a phone.
+  const cinema = size === "cinema";
 
   return (
     <Carousel
@@ -146,7 +148,7 @@ export function Billboard({
       aria-label={label}
       data-slot="billboard"
       data-size={size}
-      className={cn("dark w-full overflow-hidden text-foreground", hero ? "" : "rounded-[var(--radius-card)]")}
+      className={cn("dark overflow-hidden text-foreground", cinema ? "w-full rounded-[1.25rem] sm:-mx-4 sm:-mt-4 sm:w-[calc(100%+2rem)] sm:rounded-none" : "w-full", hero || cinema ? "" : "rounded-[var(--radius-card)]")}
     >
       <CarouselContent>
         {slides.map((slide, index) => (
@@ -171,7 +173,7 @@ export function Billboard({
               data-art={containedArt[slide.id] ? "contained" : undefined}
               className={cn(
                 "relative isolate flex w-full flex-col justify-end overflow-hidden bg-[var(--art-surface)]",
-                hero ? "min-h-[28rem] sm:min-h-[36rem]" : size === "banner" ? "min-h-72 pt-14 sm:h-[340px] sm:min-h-0 sm:pt-0" : "aspect-[4/3] sm:aspect-[21/8]",
+                cinema ? "aspect-[4/5] sm:aspect-auto sm:h-[clamp(420px,56vw,78vh)]" : hero ? "min-h-[28rem] sm:min-h-[36rem]" : size === "banner" ? "min-h-72 pt-14 sm:h-[340px] sm:min-h-0 sm:pt-0" : "aspect-[4/3] sm:aspect-[21/8]",
               )}
             >
               {slide.art ? (
@@ -198,20 +200,21 @@ export function Billboard({
               ) : null}
               {/* The scrim that keeps the words readable over any art. */}
               <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[var(--background)] via-[color-mix(in_srgb,var(--background)_45%,transparent)] to-transparent" />
-              <div className={cn("flex max-w-2xl flex-col gap-3", hero ? "p-6 sm:p-10" : "p-4 sm:p-6", slides.length > 1 && (size === "banner" || size === "card") && "pb-14 sm:pb-0")}>
+              {cinema ? <div aria-hidden data-slot="billboard-side-scrim" className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[var(--background)] via-[color-mix(in_srgb,var(--background)_55%,transparent)] via-35% to-transparent to-65% sm:block" /> : null}
+              <div className={cn("flex flex-col gap-3", cinema ? "max-w-[36rem] p-5 pb-14 sm:px-12 sm:pb-14" : cn("max-w-2xl", hero ? "p-6 sm:p-10" : "p-4 sm:p-6"), slides.length > 1 && (size === "banner" || size === "card") && "pb-14 sm:pb-0")}>
                 {slide.eyebrow ? (
                   <p className="text-sm font-semibold tracking-widest text-[var(--art-eyebrow)] uppercase">{slide.eyebrow}</p>
                 ) : null}
-                <h2 className={cn("font-bold text-balance", hero ? "text-4xl uppercase sm:text-6xl" : "text-2xl sm:text-3xl")}>{slide.title}</h2>
+                <h2 className={cn("font-bold text-balance", cinema ? "line-clamp-2 text-[2rem] leading-9 font-extrabold tracking-tight sm:text-[3.5rem] sm:leading-[3.75rem]" : hero ? "text-4xl uppercase sm:text-6xl" : "text-2xl sm:text-3xl")}>{slide.title}</h2>
                 {slide.meta ? <div className="flex flex-wrap items-center gap-2 text-sm">{slide.meta}</div> : null}
-                {slide.subtitle ? <p className="text-base text-pretty opacity-90">{slide.subtitle}</p> : null}
+                {slide.subtitle ? <p className={cn("text-base text-pretty", cinema ? "line-clamp-2 hidden opacity-75 sm:block" : "opacity-90")}>{slide.subtitle}</p> : null}
                 <div className="flex flex-wrap gap-2 pt-1">
-                  <Button variant="inverse" onClick={slide.primary.onSelect}>
+                  <Button variant="inverse" className={cinema ? "h-12 rounded-full px-6 text-base font-semibold" : undefined} onClick={slide.primary.onSelect}>
                     <Icon name={slide.primary.icon ?? "play"} />
                     {slide.primary.label}
                   </Button>
                   {slide.secondary?.map((action) => (
-                    <Button key={action.label} variant="secondary" onClick={action.onSelect}>
+                    <Button key={action.label} variant="secondary" className={cinema ? "h-12 rounded-full border border-foreground/10 bg-foreground/15 px-6 text-base backdrop-blur-xl" : undefined} onClick={action.onSelect}>
                       {action.icon ? <Icon name={action.icon} /> : null}
                       {action.label}
                     </Button>
