@@ -1,3 +1,7 @@
+## [ui-v0.5.1106] - 2027-01-02
+
+- A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
+
 ## [ui-v0.5.1104] - 2027-01-02
 
 - `ApprovalCard`: a cut `detail` or a `change` keeps every allow (buttons and keys) off until it was opened and its end was on screen, and says why; Deny is never held. Change lines wrap. `ApprovalGroup`'s Allow all waits for the end of the list and leaves out what was not read.

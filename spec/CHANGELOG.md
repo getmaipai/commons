@@ -1,5 +1,9 @@
 
 
+## [spec-v0.1.673] - 2027-01-02
+
+- A card menu (`row_actions`) holds up to eight actions, so a video card can offer Play next and Add to queue beside its other choices.
+
 ## [spec-v0.1.672] - 2027-01-02
 
 - The commercial-break card's mute and Back buttons sit at the top so they never cover the title on a phone.

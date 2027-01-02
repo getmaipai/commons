@@ -1986,7 +1986,7 @@
         },
         "row_actions": {
           "type": "array",
-          "maxItems": 6,
+          "maxItems": 8,
           "description": "Vertical rows draw row_actions as labelled pills. Rail and grid tiles open them from a \"\u22ee\" menu with words beside each icon. Actions sharing `group` appear under one submenu named by the group; ungrouped actions stay at the top level. Play is a normal menu item. Labels may contain {field} placeholders; a nonempty label_field value overrides the label. Each action receives its row, just like on_select.",
           "items": {
             "type": "object",

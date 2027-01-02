@@ -60,11 +60,11 @@ describe("PARITY-01 schema parsing", () => {
     expect(player.skip).toEqual({ back: 15, forward: 30 });
     expect(player.details_show).toContain("transcript");
   });
-  test("row actions allow six, not seven, and share must be a hub route", () => {
+  test("row actions allow eight, not nine, and share must be a hub route", () => {
     const action = { icon: "play", label: "x", action: { navigate: { to: "/a" } } };
     const shelf = { type: "media_shelf", bind: { source: "package", path: "x" }, item_key_field: "id", item_label_field: "t", item_media_field: "m" };
     expect(() => MediaShelfNodeSchema.parse({ ...shelf, row_actions: [action, action, action] })).not.toThrow();
-    expect(() => MediaShelfNodeSchema.parse({ ...shelf, row_actions: [action, action, action, action, action, action, action] })).toThrow();
+    expect(() => MediaShelfNodeSchema.parse({ ...shelf, row_actions: Array(9).fill(action) })).toThrow();
     expect(() => TrackRowsNodeSchema.parse({ type: "track_rows", bind: { source: "package", path: "x" }, label: "T", item_key_field: "id", item_label_field: "t", on_play: { navigate: { to: "/a" } }, row_actions: [action, action, action] })).not.toThrow();
     expect(() => ActionSchema.parse({ share: { to: "/apps/music/album?id=1" } })).not.toThrow();
     expect(() => ActionSchema.parse({ share: { to: "https://example.com" } })).toThrow();

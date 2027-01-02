@@ -283,7 +283,7 @@ export const MediaShelfNodeSchema = z.object({
     hide_when_field: z.string().min(1).optional(),
     group: z.string().max(40).optional(),
     action: ActionSchema,
-  }).strict()).max(6).optional(),
+  }).strict()).max(8).optional(),
   // PARITY-01: a sort control, filter chips and a pinned row.
   sort: ChoiceControlSchema.optional(),
   chips: ChoiceControlSchema.optional(),
