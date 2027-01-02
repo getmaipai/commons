@@ -157,6 +157,11 @@ msgid "ui.{count} helpers"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/attachment.aui.tsx:339
+msgid "ui.{count} lines"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/Notifications.tsx:57
 msgid "ui.{count} new"
 msgstr ""
@@ -806,17 +811,17 @@ msgid "ui.{tool}: {reason}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:220
+#: src/elements/attachment.aui.tsx:221
 msgid "ui.{type} attachment"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:217
+#: src/elements/attachment.aui.tsx:218
 msgid "ui.{type} attachment, upload failed"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:219
+#: src/elements/attachment.aui.tsx:220
 msgid "ui.{type} attachment, uploading"
 msgstr ""
 
@@ -913,6 +918,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/thread-list.aui.tsx:567
 msgid "ui.1 helper"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/elements/attachment.aui.tsx:339
+msgid "ui.1 line"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1254,8 +1264,8 @@ msgid "ui.Add attachment"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:328
-#: src/elements/attachment.aui.tsx:333
+#: src/elements/attachment.aui.tsx:396
+#: src/elements/attachment.aui.tsx:401
 msgid "ui.Add Attachment"
 msgstr ""
 
@@ -1727,8 +1737,8 @@ msgid "ui.Atmospheric pressure"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:85
-#: src/elements/attachment.aui.tsx:134
+#: src/elements/attachment.aui.tsx:86
+#: src/elements/attachment.aui.tsx:135
 msgid "ui.Attachment preview"
 msgstr ""
 
@@ -3392,7 +3402,7 @@ msgid "ui.document"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:155
+#: src/elements/attachment.aui.tsx:156
 msgid "ui.Document"
 msgstr ""
 
@@ -3673,7 +3683,7 @@ msgid "ui.Edit description"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:265
+#: src/elements/attachment.aui.tsx:266
 #: src/elements/image-gallery.tsx:114
 msgid "ui.Edit picture"
 msgstr ""
@@ -4133,7 +4143,7 @@ msgid "ui.file"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:157
+#: src/elements/attachment.aui.tsx:158
 msgid "ui.File"
 msgstr ""
 
@@ -4775,7 +4785,7 @@ msgid "ui.Idle. Nothing is running or waiting."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:153
+#: src/elements/attachment.aui.tsx:154
 msgid "ui.Image"
 msgstr ""
 
@@ -4785,7 +4795,7 @@ msgid "ui.Image {current} of {total}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:117
+#: src/elements/attachment.aui.tsx:118
 msgid "ui.Image Attachment Preview"
 msgstr ""
 
@@ -5476,7 +5486,7 @@ msgid "ui.Look"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/Player.tsx:1869
+#: src/primitives/Player.tsx:1879
 msgid "ui.Looking for lyrics..."
 msgstr ""
 
@@ -5531,7 +5541,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/lyrics-list.tsx:55
 #: src/elements/music-track.tsx:36
-#: src/primitives/Player.tsx:526
+#: src/primitives/Player.tsx:529
 #: src/schema/NodeRenderer.tsx:2331
 msgid "ui.Lyrics"
 msgstr ""
@@ -7533,6 +7543,11 @@ msgid "ui.Paste the new value"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/elements/attachment.aui.tsx:338
+msgid "ui.Pasted text"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/audio-compare.tsx:144
 #: src/elements/clip-compare.tsx:60
 #: src/elements/clip-feed.tsx:44
@@ -8214,7 +8229,7 @@ msgid "ui.Randomize {label}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/Player.tsx:430
+#: src/primitives/Player.tsx:432
 msgid "ui.Range types"
 msgstr ""
 
@@ -8517,7 +8532,7 @@ msgid "ui.Remove {model}?"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:289
+#: src/elements/attachment.aui.tsx:290
 #: src/elements/composer.tsx:327
 msgid "ui.Remove {name}"
 msgstr ""
@@ -8581,7 +8596,7 @@ msgid "ui.Remove character {name}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:289
+#: src/elements/attachment.aui.tsx:290
 msgid "ui.Remove file"
 msgstr ""
 
@@ -9380,7 +9395,7 @@ msgstr ""
 #: src/primitives/MediaShelf.tsx:553
 #: src/schema/NodeRenderer.tsx:1426
 #: src/schema/NodeRenderer.tsx:1680
-#: src/schema/types.ts:209
+#: src/schema/types.ts:211
 msgid "ui.Select"
 msgstr ""
 
@@ -9736,7 +9751,7 @@ msgid "ui.Show all {count} lines"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/Player.tsx:428
+#: src/primitives/Player.tsx:430
 msgid "ui.Show chapters"
 msgstr ""
 
@@ -9883,7 +9898,7 @@ msgid "ui.Skip intro"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/Player.tsx:432
+#: src/primitives/Player.tsx:434
 msgid "ui.Skip range legend"
 msgstr ""
 
@@ -10409,7 +10424,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/question-flow.tsx:61
-#: src/schema/NodeRenderer.tsx:2937
+#: src/schema/NodeRenderer.tsx:2938
 msgid "ui.Submit"
 msgstr ""
 
@@ -11451,7 +11466,7 @@ msgid "ui.Transcribing"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/Player.tsx:577
+#: src/primitives/Player.tsx:580
 #: src/primitives/TranscriptPanel.tsx:75
 #: src/schema/NodeRenderer.tsx:2520
 #: src/schema/NodeRenderer.tsx:2524
@@ -11825,7 +11840,7 @@ msgid "ui.Updating…"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:177
+#: src/elements/attachment.aui.tsx:178
 msgid "ui.Upload failed"
 msgstr ""
 
@@ -12438,7 +12453,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/primitives/Wizard.tsx:354
 #: src/schema/ConfirmDialog.tsx:86
-#: src/schema/NodeRenderer.tsx:2937
+#: src/schema/NodeRenderer.tsx:2938
 msgid "ui.Working…"
 msgstr ""
 

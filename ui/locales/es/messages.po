@@ -173,6 +173,11 @@ msgid "ui.{count} helpers"
 msgstr "{count} ayudantes"
 
 #. js-lingui-explicit-id
+#: src/elements/attachment.aui.tsx:339
+msgid "ui.{count} lines"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/dashboard/layouts/full/vertical/header/Notifications.tsx:57
 #, needs-review
 msgid "ui.{count} new"
@@ -893,19 +898,19 @@ msgid "ui.{tool}: {reason}"
 msgstr "{tool}: {reason}"
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:220
+#: src/elements/attachment.aui.tsx:221
 #, needs-review
 msgid "ui.{type} attachment"
 msgstr "Adjunto de {type}"
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:217
+#: src/elements/attachment.aui.tsx:218
 #, needs-review
 msgid "ui.{type} attachment, upload failed"
 msgstr "Adjunto de {type}, error al subir"
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:219
+#: src/elements/attachment.aui.tsx:220
 #, needs-review
 msgid "ui.{type} attachment, uploading"
 msgstr "Adjunto de {type}, subiendo"
@@ -1017,6 +1022,11 @@ msgstr ""
 #, needs-review
 msgid "ui.1 helper"
 msgstr "1 ayudante"
+
+#. js-lingui-explicit-id
+#: src/elements/attachment.aui.tsx:339
+msgid "ui.1 line"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/elements/track-studio-model.ts:106
@@ -1388,8 +1398,8 @@ msgid "ui.Add attachment"
 msgstr "Añadir adjunto"
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:328
-#: src/elements/attachment.aui.tsx:333
+#: src/elements/attachment.aui.tsx:396
+#: src/elements/attachment.aui.tsx:401
 #, needs-review
 msgid "ui.Add Attachment"
 msgstr "Añadir adjunto"
@@ -1914,8 +1924,8 @@ msgid "ui.Atmospheric pressure"
 msgstr "Presión atmosférica"
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:85
-#: src/elements/attachment.aui.tsx:134
+#: src/elements/attachment.aui.tsx:86
+#: src/elements/attachment.aui.tsx:135
 #, needs-review
 msgid "ui.Attachment preview"
 msgstr "Vista previa del adjunto"
@@ -3741,7 +3751,7 @@ msgid "ui.document"
 msgstr "documento"
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:155
+#: src/elements/attachment.aui.tsx:156
 #, needs-review
 msgid "ui.Document"
 msgstr "Documento"
@@ -4043,7 +4053,7 @@ msgid "ui.Edit description"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:265
+#: src/elements/attachment.aui.tsx:266
 #: src/elements/image-gallery.tsx:114
 #, needs-review
 msgid "ui.Edit picture"
@@ -4548,7 +4558,7 @@ msgid "ui.file"
 msgstr "archivo"
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:157
+#: src/elements/attachment.aui.tsx:158
 #, needs-review
 msgid "ui.File"
 msgstr "Archivo"
@@ -5260,7 +5270,7 @@ msgid "ui.Idle. Nothing is running or waiting."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:153
+#: src/elements/attachment.aui.tsx:154
 #, needs-review
 msgid "ui.Image"
 msgstr "Imagen"
@@ -5272,7 +5282,7 @@ msgid "ui.Image {current} of {total}"
 msgstr "Imagen {current} de {total}"
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:117
+#: src/elements/attachment.aui.tsx:118
 #, needs-review
 msgid "ui.Image Attachment Preview"
 msgstr "Vista previa del adjunto de imagen"
@@ -6035,7 +6045,7 @@ msgid "ui.Look"
 msgstr "Apariencia"
 
 #. js-lingui-explicit-id
-#: src/primitives/Player.tsx:1869
+#: src/primitives/Player.tsx:1879
 #, needs-review
 msgid "ui.Looking for lyrics..."
 msgstr "Buscando letra..."
@@ -6097,7 +6107,7 @@ msgstr "Bajar bajo el habla"
 #. js-lingui-explicit-id
 #: src/elements/lyrics-list.tsx:55
 #: src/elements/music-track.tsx:36
-#: src/primitives/Player.tsx:526
+#: src/primitives/Player.tsx:529
 #: src/schema/NodeRenderer.tsx:2331
 #, needs-review
 msgid "ui.Lyrics"
@@ -8286,6 +8296,11 @@ msgid "ui.Paste the new value"
 msgstr "Pega el nuevo valor"
 
 #. js-lingui-explicit-id
+#: src/elements/attachment.aui.tsx:338
+msgid "ui.Pasted text"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/elements/audio-compare.tsx:144
 #: src/elements/clip-compare.tsx:60
 #: src/elements/clip-feed.tsx:44
@@ -9052,7 +9067,7 @@ msgid "ui.Randomize {label}"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/Player.tsx:430
+#: src/primitives/Player.tsx:432
 msgid "ui.Range types"
 msgstr ""
 
@@ -9385,7 +9400,7 @@ msgid "ui.Remove {model}?"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:289
+#: src/elements/attachment.aui.tsx:290
 #: src/elements/composer.tsx:327
 #, needs-review
 msgid "ui.Remove {name}"
@@ -9457,7 +9472,7 @@ msgid "ui.Remove character {name}"
 msgstr "Quitar el personaje {name}"
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:289
+#: src/elements/attachment.aui.tsx:290
 #, needs-review
 msgid "ui.Remove file"
 msgstr "Quitar archivo"
@@ -10329,7 +10344,7 @@ msgstr "Buscar {title}"
 #: src/primitives/MediaShelf.tsx:553
 #: src/schema/NodeRenderer.tsx:1426
 #: src/schema/NodeRenderer.tsx:1680
-#: src/schema/types.ts:209
+#: src/schema/types.ts:211
 #, needs-review
 msgid "ui.Select"
 msgstr "Seleccionar"
@@ -10727,7 +10742,7 @@ msgid "ui.Show all {count} lines"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/primitives/Player.tsx:428
+#: src/primitives/Player.tsx:430
 msgid "ui.Show chapters"
 msgstr ""
 
@@ -10891,7 +10906,7 @@ msgid "ui.Skip intro"
 msgstr "Saltar introducción"
 
 #. js-lingui-explicit-id
-#: src/primitives/Player.tsx:432
+#: src/primitives/Player.tsx:434
 msgid "ui.Skip range legend"
 msgstr ""
 
@@ -11466,7 +11481,7 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/elements/elicitation-form.tsx:167
 #: src/elements/question-flow.tsx:61
-#: src/schema/NodeRenderer.tsx:2937
+#: src/schema/NodeRenderer.tsx:2938
 #, needs-review
 msgid "ui.Submit"
 msgstr "Enviar"
@@ -12590,7 +12605,7 @@ msgid "ui.Transcribing"
 msgstr "Transcribiendo"
 
 #. js-lingui-explicit-id
-#: src/primitives/Player.tsx:577
+#: src/primitives/Player.tsx:580
 #: src/primitives/TranscriptPanel.tsx:75
 #: src/schema/NodeRenderer.tsx:2520
 #: src/schema/NodeRenderer.tsx:2524
@@ -12998,7 +13013,7 @@ msgid "ui.Updating…"
 msgstr "Actualizando…"
 
 #. js-lingui-explicit-id
-#: src/elements/attachment.aui.tsx:177
+#: src/elements/attachment.aui.tsx:178
 #, needs-review
 msgid "ui.Upload failed"
 msgstr "Error al subir"
@@ -13675,7 +13690,7 @@ msgstr "Trabajando en ello"
 #. js-lingui-explicit-id
 #: src/primitives/Wizard.tsx:354
 #: src/schema/ConfirmDialog.tsx:86
-#: src/schema/NodeRenderer.tsx:2937
+#: src/schema/NodeRenderer.tsx:2938
 #, needs-review
 msgid "ui.Working…"
 msgstr "Trabajando…"
