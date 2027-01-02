@@ -1,4 +1,5 @@
 import { PageSkeleton } from "./PageSkeleton";
+import { RowsSkeleton } from "./RowsSkeleton";
 import type { ReactNode } from "react";
 import { ErrorState } from "@/kit/elements/error-state";
 import { EmptyState, type EmptyStateActionVariant } from "@/kit/primitives/EmptyState";
@@ -39,7 +40,9 @@ interface AsyncStateProps<T> {
   isEmpty?: (data: T) => boolean;
   loadingLabel?: string;
   /** "page" draws a hero box and tile rows instead of three bars, for a page that is mostly media. */
-  loadingShape?: "bars" | "page";
+  loadingShape?: "bars" | "page" | "rows";
+  /** With `loadingShape="rows"`: how many rows are about to appear, so the placeholder is as tall as the card it stands in for. Default 3. */
+  loadingRows?: number;
   children: (data: T) => ReactNode;
 }
 
@@ -64,9 +67,10 @@ export function AsyncState<T>({
   isEmpty,
   loadingLabel = i18n._({ id: "ui.Loading", message: "Loading" }),
   loadingShape = "bars",
+  loadingRows,
   children,
 }: AsyncStateProps<T>) {
-  const loading = loadingShape === "page" ? <PageSkeleton label={loadingLabel} /> : <RouteSkeleton label={loadingLabel} />;
+  const loading = loadingShape === "page" ? <PageSkeleton label={loadingLabel} /> : loadingShape === "rows" ? <RowsSkeleton rows={loadingRows} label={loadingLabel} /> : <RouteSkeleton label={loadingLabel} />;
 
   // Checked before `error`: a query's `isError` stays true until a
   // retry actually settles, so without this a retry in flight looked

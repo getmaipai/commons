@@ -97,6 +97,14 @@ describe("SettingsRenderer - cards and rows", () => {
     expect(chat.querySelectorAll("[data-slot=item-separator][data-variant=inset]")).toHaveLength(2);
   });
 
+  test("while it loads, it holds room for the rows it was asked for, at their real height (not three bars)", () => {
+    const one = renderWithQueryClient(<SettingsRenderer {...props} includeKeys={[DEFS[0]!.key]} />);
+    expect(one.container.querySelectorAll('[data-slot="rows-skeleton-row"]')).toHaveLength(1);
+    one.unmount();
+    const open = renderWithQueryClient(<SettingsRenderer {...props} />);
+    expect(open.container.querySelectorAll('[data-slot="rows-skeleton-row"]')).toHaveLength(3);
+  });
+
   test("a key for another product and an expert key are never drawn", async () => {
     const { findByText, queryByText } = renderWithQueryClient(<SettingsRenderer {...props} />);
     await findByText("Send photos in chat");

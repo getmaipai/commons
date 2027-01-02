@@ -302,6 +302,9 @@ export function SettingsRenderer({
         }}
         errorMessage={i18n._({ id: "ui.Could not load settings.", message: "Could not load settings." })}
         loadingLabel={i18n._({ id: "ui.Loading settings", message: "Loading settings" })}
+        // A host that names the keys it draws gets exactly that many placeholder rows, so the card does not change height when they arrive.
+        loadingShape="rows"
+        loadingRows={includeKeys?.length ?? 3}
       >
         {({ registry, values }) => {
           const needle = filter?.trim().toLowerCase();

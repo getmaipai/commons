@@ -35,6 +35,11 @@ const column = (c: HTMLElement) => c.ownerDocument.body.querySelector("[data-slo
 const content = (c: HTMLElement) => c.ownerDocument.body.querySelector("[data-slot=settings-content]") as HTMLElement;
 
 describe("SettingsShell column", () => {
+  test("the scrolling content column keeps its scrollbar gutter, so a page that grows does not move sideways", () => {
+    const { view } = shell();
+    expect(content(view.container).className).toContain("[scrollbar-gutter:stable]");
+  });
+
   test("child page values appear before the chevron and join the accessible name", () => {
     const custom = { ...area("chat"), sections: area("chat").sections.map((s) => s.id === "general" ? { ...s, pages: [{ id: "page-test", label: "Details", cards: [{ label: "Details", group: "household.notice", scope: "household" as const }] }] } : s) };
     const { view } = shell({ area: custom, activeSection: "general", pageValues: { "page-test": "Enabled" } });

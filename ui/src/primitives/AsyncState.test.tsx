@@ -21,6 +21,16 @@ describe("AsyncState", () => {
     const bars = render(<AsyncState data={undefined} error={false} isFetching onRetry={() => {}}>{() => null}</AsyncState>);
     expect(bars.container.querySelector('[data-slot="page-skeleton"]')).toBeNull();
   });
+  test("loadingShape rows draws one placeholder per row about to appear, at a settings row's height", () => {
+    const view = render(<AsyncState data={undefined} error={false} isFetching onRetry={() => {}} loadingShape="rows" loadingRows={2}>{() => null}</AsyncState>);
+    const rows = view.container.querySelectorAll('[data-slot="rows-skeleton-row"]');
+    expect(rows.length).toBe(2);
+    expect(rows[0]!.className).toContain("min-h-[60px]");
+    expect(view.getByRole("status")).toBeTruthy();
+    cleanup();
+    const one = render(<AsyncState data={undefined} error={false} isFetching onRetry={() => {}} loadingShape="rows" loadingRows={1}>{() => null}</AsyncState>);
+    expect(one.container.querySelectorAll('[data-slot="rows-skeleton-row"]').length).toBe(1);
+  });
   test("shows the catalogue message and a retry button on error", () => {
     const onRetry = mock(() => {});
     const { getByText, getByRole } = render(
