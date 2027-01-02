@@ -85,3 +85,34 @@ describe("ReadAloud word variant", () => {
     expect(document.querySelector('[data-slot="read-aloud-sentence"]')).toBeNull();
   });
 });
+
+const base = { variant: "sentences" as const, sentences: ["One.", "Two."], index: 0, phase: "playing" as const };
+
+describe("ReadAloud sentences variant: player controls", () => {
+  test("has no reply, speed, keep-reading or close controls unless asked", () => {
+    const { queryByRole } = render(<ReadAloud {...base} />);
+    for (const name of [/previous reply/i, /next reply/i, /playback speed/i, /keep reading/i, /^stop/i]) expect(queryByRole("button", { name })).toBeNull();
+  });
+
+  test("skips replies, changes speed, toggles keep reading and stops", () => {
+    const calls: string[] = [];
+    const { getByRole } = render(
+      <ReadAloud {...base} rate={1.25} onRateChange={() => calls.push("rate")} onPreviousReply={() => calls.push("prev")} onNextReply={() => calls.push("next")}
+        keepReading={false} onKeepReadingChange={(v: boolean) => calls.push(`keep:${v}`)} onStop={() => calls.push("stop")} />,
+    );
+    fireEvent.click(getByRole("button", { name: /previous reply/i }));
+    fireEvent.click(getByRole("button", { name: /next reply/i }));
+    fireEvent.click(getByRole("button", { name: /playback speed.*1\.25/i }));
+    const keep = getByRole("button", { name: /keep reading/i });
+    expect(keep.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(keep);
+    fireEvent.click(getByRole("button", { name: /^stop/i }));
+    expect(calls).toEqual(["prev", "next", "rate", "keep:true", "stop"]);
+  });
+
+  test("a reply button with nowhere to go is disabled", () => {
+    const { getByRole } = render(<ReadAloud {...base} onNextReply={() => {}} />);
+    expect((getByRole("button", { name: /previous reply/i }) as HTMLButtonElement).disabled).toBe(true);
+    expect((getByRole("button", { name: /next reply/i }) as HTMLButtonElement).disabled).toBe(false);
+  });
+});

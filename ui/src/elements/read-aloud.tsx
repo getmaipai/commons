@@ -1,7 +1,7 @@
 "use client";
 
-import type { ComponentProps, FC } from "react";
-import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon, SquareIcon, Volume2Icon } from "lucide-react";
+import { useEffect, useRef, type ComponentProps, type FC } from "react";
+import { ChevronLeftIcon, ChevronRightIcon, ListEndIcon, PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, SquareIcon, Volume2Icon } from "lucide-react";
 import { cn } from "cn";
 import { field, ghostButton, mono, paper } from "./surfaces";
 import { announced, pct } from "./range";
@@ -32,6 +32,10 @@ type ReadAloudBase = Omit<
   | "onPrevious"
   | "onNext"
   | "onStop"
+  | "onPreviousReply"
+  | "onNextReply"
+  | "keepReading"
+  | "onKeepReadingChange"
 >;
 
 type ReadAloudWords = ReadAloudBase & {
@@ -60,6 +64,15 @@ type ReadAloudSentences = ReadAloudBase & {
   onNext?: () => void;
   onToggle?: () => void;
   onStop?: () => void;
+  /** Skip to the reply before or after this one. Giving either shows both buttons; the one without a handler is disabled. */
+  onPreviousReply?: () => void;
+  onNextReply?: () => void;
+  /** The speed, shown on a button that calls `onRateChange` (the caller picks the next speed). Needs both. */
+  rate?: number;
+  onRateChange?: () => void;
+  /** Whether replies that arrive later are read too. Giving `onKeepReadingChange` shows the toggle. */
+  keepReading?: boolean;
+  onKeepReadingChange?: (keepReading: boolean) => void;
 };
 
 export function ReadAloud(props: ReadAloudWords | ReadAloudSentences) {
@@ -165,8 +178,21 @@ const SpokenWords: FC<{ sentence: string; progress: number }> = ({ sentence, pro
   return <>{words.map((word, i) => <span key={`${i}-${word}`} data-spoken={i === at ? "true" : undefined} className={cn(i === at && "rounded bg-primary/30")}>{word}{" "}</span>)}</>;
 };
 
-const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wordProgress, phase, placement = "inline", onPrevious, onNext, onToggle, onStop, className, ...props }) => {
+const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wordProgress, phase, placement = "inline", onPrevious, onNext, onToggle, onStop, onPreviousReply, onNextReply, rate, onRateChange, keepReading = false, onKeepReadingChange, className, ...props }) => {
   const progress = pct(index, sentences.length);
+  const replies = Boolean(onPreviousReply || onNextReply);
+  const showRate = rate !== undefined && onRateChange !== undefined;
+  const list = useRef<HTMLOListElement>(null);
+  // A long reply scrolls inside the panel, so keep the sentence being read in view (the panel only, never the page).
+  useEffect(() => {
+    const box = list.current;
+    const row = box?.children[index] as HTMLElement | undefined;
+    if (!box || !row) return;
+    const over = row.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
+    const under = box.getBoundingClientRect().top - row.getBoundingClientRect().top;
+    if (over > 0) box.scrollTop += over;
+    else if (under > 0) box.scrollTop -= under;
+  }, [index]);
 
   return (
     <div
@@ -181,7 +207,7 @@ const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wor
 
       {...props}
     >
-      <ol data-slot="read-aloud-sentences" className="m-0 flex list-none flex-col gap-1.5 p-0">
+      <ol ref={list} data-slot="read-aloud-sentences" className="m-0 flex max-h-32 list-none flex-col gap-1.5 overflow-y-auto p-0">
         {sentences.map((sentence, i) => (
           <li
             key={`${i}-${sentence}`}
@@ -217,6 +243,18 @@ const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wor
       )}
 
       <div className="flex items-center gap-2.5">
+        {replies && (
+          <button
+            type="button"
+            aria-label={i18n._({ id: "ui.Previous reply", message: "Previous reply" })}
+            onClick={onPreviousReply}
+            disabled={!onPreviousReply}
+            className={cn(ghostButton, "size-8 shrink-0 disabled:opacity-40")}
+          >
+            <SkipBackIcon className="size-3.5" />
+          </button>
+        )}
+
         <button
           type="button"
           aria-label={i18n._({ id: "ui.Previous sentence", message: "Previous sentence" })}
@@ -248,6 +286,18 @@ const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wor
           <ChevronRightIcon className="size-3.5" />
         </button>
 
+        {replies && (
+          <button
+            type="button"
+            aria-label={i18n._({ id: "ui.Next reply", message: "Next reply" })}
+            onClick={onNextReply}
+            disabled={!onNextReply}
+            className={cn(ghostButton, "size-8 shrink-0 disabled:opacity-40")}
+          >
+            <SkipForwardIcon className="size-3.5" />
+          </button>
+        )}
+
         <span
           role="progressbar"
           aria-label={i18n._({ id: "ui.Read aloud progress", message: "Read aloud progress" })}
@@ -269,6 +319,42 @@ const ReadAloudSentencesPanel: FC<ReadAloudSentences> = ({ sentences, index, wor
 
         <Volume2Icon className="text-foreground/25 size-3.5 shrink-0" />
       </div>
+
+      {(showRate || onKeepReadingChange) && (
+        <div data-slot="read-aloud-options" className="flex items-center gap-2.5">
+          {showRate && (
+            <button
+              type="button"
+              aria-label={i18n._({ id: "ui.Playback speed, currently {rate} times", message: "Playback speed, currently {rate} times", values: { rate } })}
+              onClick={onRateChange}
+              className={cn(field, mono, "text-muted-foreground hover:text-foreground/90 shrink-0 rounded-full px-2 py-1 tabular-nums transition-colors")}
+            >
+              {rate}×
+            </button>
+          )}
+          {onKeepReadingChange && (
+            <button
+              type="button"
+              aria-pressed={keepReading}
+              onClick={() => onKeepReadingChange(!keepReading)}
+              className={cn(ghostButton, "h-8 w-auto gap-1.5 px-2 text-xs", keepReading && "bg-primary/12 text-foreground")}
+            >
+              <ListEndIcon className="size-3.5" />
+              {i18n._({ id: "ui.Keep reading", message: "Keep reading" })}
+            </button>
+          )}
+          {phase !== "loading" && (
+            <button
+              type="button"
+              aria-label={i18n._({ id: "ui.Stop", message: "Stop" })}
+              onClick={onStop}
+              className={cn(ghostButton, "ml-auto size-8 shrink-0")}
+            >
+              <SquareIcon className="size-3.5" />
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 };
