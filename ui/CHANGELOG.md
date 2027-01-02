@@ -7,6 +7,7 @@
 ## [ui-v0.5.1120] - 2027-01-02
 
 - A creation header can be drawn as only its sharing button, for a watch page whose player already names the video and who made it.
+- An ink switch is one pill inside its track: no underline, and no second pill or ring outside it.
 
 ## [ui-v0.5.1119] - 2027-01-02
 
