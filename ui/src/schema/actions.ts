@@ -19,6 +19,16 @@ import { adultOnlyPageOnly, MediaHostContext, playUnavailable, type MediaHost } 
 
 /** How a dispatch runs. `quiet`: no refetch of the page's bindings and no error under the node (a player's progress
  * report every 10 s). `keepalive`: a `call` survives the page closing (the last progress report on unload). */
+/** One of this hub's own API addresses: never another site, never a climb out of `/api/`. */
+export function ownAddress(value: unknown): value is string {
+  return typeof value === "string" && /^\/api\/(?!.*\.\.)[^\\]*$/.test(value);
+}
+
+export function runOpenUrl(url: unknown): void {
+  if (typeof url !== "string" || !url.startsWith("https://")) throw new Error(packageActionRefused());
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
 export interface DispatchOptions {
   quiet?: boolean;
   keepalive?: boolean;
@@ -111,15 +121,21 @@ async function runAction(
     return;
   }
   if ("download" in action) {
-    const mediaId = fillTemplate(action.download.media_id, item);
+    const own = action.download.url_field ? readField(item, action.download.url_field) : undefined;
+    // A row may only name one of this app's own addresses, never another site.
+    if (action.download.url_field && !ownAddress(own)) throw new Error(packageActionRefused());
     const filename = String(readField(item, action.download.filename_field) ?? "download").replace(/[\\/:*?\"<>|]/g, "_");
     const link = document.createElement("a");
-    link.href = `/api/media/${encodeURIComponent(mediaId)}/file`;
+    link.href = typeof own === "string" ? own : `/api/media/${encodeURIComponent(fillTemplate(action.download.media_id!, item))}/file`;
     link.download = filename || "download";
     link.hidden = true;
     document.body.append(link);
     link.click();
     link.remove();
+    return;
+  }
+  if ("open_url" in action) {
+    runOpenUrl(readField(item, action.open_url.url_field));
     return;
   }
   if ("choose" in action) {

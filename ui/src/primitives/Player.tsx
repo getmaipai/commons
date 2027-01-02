@@ -148,6 +148,8 @@ export interface PlayerCopy {
   cast: string;
   dock: string;
   expand: string;
+  move: string;
+  resize: string;
   close: string;
   previous: string;
   next: string;
@@ -189,6 +191,8 @@ export const defaultPlayerCopy = (): PlayerCopy => ({
   cast: i18n._({ id: "ui.Play on another screen", message: "Play on another screen" }),
   dock: i18n._({ id: "ui.Shrink the player", message: "Shrink the player" }),
   expand: i18n._({ id: "ui.Open the player", message: "Open the player" }),
+  move: i18n._({ id: "ui.Move the video", message: "Move the video" }),
+  resize: i18n._({ id: "ui.Resize the video", message: "Resize the video" }),
   close: i18n._({ id: "ui.Close player", message: "Close player" }),
   previous: i18n._({ id: "ui.Previous", message: "Previous" }),
   next: i18n._({ id: "ui.Next", message: "Next" }),
@@ -335,7 +339,10 @@ export interface PlayerProps {
   backgroundAudio?: boolean;
   /** MEDIA-POLISH-01: `dock` pins the mini layout to the bottom of the scrolling area it sits in, over the page with a
    * top border and a blurred card fill (the docked mini bar). Default `inline`. */
-  placement?: "inline" | "dock";
+  /** `float`, for a video in the `mini` layout: a small card showing the picture that the person drags and resizes. */
+  placement?: "inline" | "dock" | "float";
+  /** `video` layout: the picture moves to picture in picture by itself when the person leaves the app, where the browser allows. */
+  autoPip?: boolean;
   /** The `mini` layout while the song or episode is still on its way: the same bar with its art, title and subtitle, but the
    * play, previous, next, close and expand controls are disabled (the title block keeps the bar's height and full strength; a swipe
    * does nothing; the host's `actionsSlot` controls are the host's to disable) and the
@@ -550,6 +557,7 @@ export function Player(props: PlayerProps) {
     mediaRef,
     media: external = null,
     placement = "inline",
+    autoPip = false,
     loading: loadingProp = false,
     swipeUpToExpand = false,
     spectrum,
@@ -602,6 +610,25 @@ export function Player(props: PlayerProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const controllerRef = useRef<HTMLElement | null>(null);
   const media = useRef<HTMLMediaElement | null>(null);
+  const floating = layout === "mini" && placement === "float" && kind === "video";
+  const [floatAt, setFloatAt] = useState({ x: 0, y: 0, width: 320 });
+  const floatGrab = useRef<{ x: number; y: number; from: { x: number; y: number; width: number } } | null>(null);
+  /** `move` shifts the card; `size` grows it leftward, since the card is anchored at its right edge. */
+  const floatBy = (mode: "move" | "size", from: { x: number; y: number; width: number }, dx: number, dy: number) =>
+    setFloatAt(mode === "move" ? { ...from, x: from.x + dx, y: from.y + dy } : { ...from, width: Math.min(640, Math.max(220, from.width - dx)) });
+  const floatHandle = (mode: "move" | "size") => ({
+    onPointerDown: (e: ReactPointerEvent<HTMLElement>) => { floatGrab.current = { x: e.clientX, y: e.clientY, from: floatAt }; e.currentTarget.setPointerCapture?.(e.pointerId); },
+    onPointerMove: (e: ReactPointerEvent<HTMLElement>) => { const grab = floatGrab.current; if (grab) floatBy(mode, grab.from, e.clientX - grab.x, e.clientY - grab.y); },
+    onPointerUp: () => { floatGrab.current = null; },
+    onPointerCancel: () => { floatGrab.current = null; },
+    onKeyDown: (e: ReactKeyboardEvent<HTMLElement>) => {
+      const step = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setFloatAt((at) => mode === "move" ? { ...at, x: at.x + step[0]!, y: at.y + step[1]! } : { ...at, width: Math.min(640, Math.max(220, at.width - step[0]!)) });
+    },
+  });
   const [time, setTime] = useState(0);
   const [lyricsOpen, setLyricsOpen] = useState(false);
   const [transcriptOpen, setTranscriptOpen] = useState(false);
@@ -1213,7 +1240,7 @@ export function Player(props: PlayerProps) {
       if (layout === "video" && poster) el.poster = poster;
     }
     // Under the audio and mini layouts a video plays without its picture (the bar shows the art instead).
-    el.style.display = layout === "video" || el instanceof HTMLAudioElement ? "" : "none";
+    el.style.display = layout === "video" || floating || el instanceof HTMLAudioElement ? "" : "none";
     if (!type && src && el.getAttribute("src") !== src) el.setAttribute("src", src);
     controller.insertBefore(el, controller.firstChild);
     attachMedia(el);
@@ -1257,6 +1284,17 @@ export function Player(props: PlayerProps) {
         style={{ left: `${geometry.left}%`, width: `${geometry.width}%`, background: `var(--skip-range-${range.kind})` }} />;
     })}
   </div> : null;
+
+  // Auto picture in picture: the attribute for browsers that honor it (Safari, Android Chrome), the Media Session action for the rest.
+  useEffect(() => {
+    const el = media.current;
+    if (!autoPip || layout !== "video" || !(el instanceof HTMLVideoElement)) return;
+    el.setAttribute("autopictureinpicture", "");
+    const session = typeof navigator === "undefined" ? undefined : navigator.mediaSession;
+    const set = (handler: (() => void) | null) => { try { session?.setActionHandler("enterpictureinpicture" as MediaSessionAction, handler); } catch { /* the browser has no such action */ } };
+    set(() => { void el.requestPictureInPicture?.().catch(() => {}); });
+    return () => { el.removeAttribute("autopictureinpicture"); set(null); };
+  }, [autoPip, layout, src, external]);
 
   const liveBadge = (
     <Badge variant="secondary" data-slot="player-live">
@@ -1683,6 +1721,34 @@ export function Player(props: PlayerProps) {
     "--media-range-track-background": "var(--muted)",
     "--media-time-range-buffered-color": "color-mix(in srgb, var(--foreground) 25%, transparent)",
   } as CSSProperties;
+
+  if (floating) {
+    return (
+      <div ref={rootRef} data-slot="player" data-layout="mini" data-placement="float" onKeyDown={onKeyDown}
+        style={{ width: `${floatAt.width}px`, maxWidth: "calc(100vw - 1rem)", transform: `translate(${floatAt.x}px, ${floatAt.y}px)` }}
+        className="surface-float relative overflow-hidden">
+        <div className="flex items-center gap-1 px-1 py-1">
+          <Button type="button" variant="ghost" size="icon" className="cursor-nwse-resize touch-none" aria-label={copy.resize} title={copy.resize} {...floatHandle("size")}><Icon name="maximize" /></Button>
+          <Button type="button" variant="ghost" align="start" className="min-w-0 flex-1 cursor-move touch-none" aria-label={copy.move} title={copy.move} {...floatHandle("move")}><span className="truncate text-sm font-semibold">{title}</span></Button>
+          {onExpand ? <Button type="button" variant="ghost" size="icon" aria-label={`${copy.expand}: ${title}`} title={copy.expand} onClick={onExpand}><Icon name="picture-in-picture" /></Button> : null}
+          {onClose ? <Button type="button" variant="ghost" size="icon" aria-label={`${copy.close}: ${title}`} title={`${copy.close}: ${title}`} onClick={onClose}><Icon name="x" /></Button> : null}
+        </div>
+        <MediaController key="controller" ref={controllerRef as never} noHotkeys defaultStreamType="on-demand" style={{ ...controllerStyle, aspectRatio: "16 / 9", display: "block", width: "100%" }} aria-label={title}>
+          {mediaElement}
+          <div className="dark flex w-full items-center justify-between gap-1 px-1 py-1" data-slot="player-controls">
+            {transport(false)}
+            <div className="flex items-center">
+              {actionsSlot}
+              <MediaFullscreenButton className="p-3" aria-label={copy.fullscreen}>
+                <Icon slot="enter" name="maximize" />
+                <Icon slot="exit" name="minimize" />
+              </MediaFullscreenButton>
+            </div>
+          </div>
+        </MediaController>
+      </div>
+    );
+  }
 
   if (layout === "mini") {
     return withAmbient(

@@ -427,15 +427,23 @@
             }
           }
         },
+        "open_url": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url_field"],
+          "description": "Opens the https address held in the row field, in a new tab.",
+          "properties": { "url_field": { "type": "string", "minLength": 1 } }
+        },
         "download": {
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "media_id",
             "filename_field"
           ],
-          "description": "Downloads the item media URL using the filename from the named row field.",
+          "oneOf": [{ "required": ["media_id"] }, { "required": ["url_field"] }],
+          "description": "Downloads the item media URL, or this app's own address held in `url_field`, using the filename from the named row field.",
           "properties": {
+            "url_field": { "type": "string", "minLength": 1, "description": "Row field holding an /api/ address of this hub." },
             "media_id": {
               "type": "string",
               "minLength": 1,
@@ -4022,6 +4030,7 @@
             "action": { "$ref": "#/$defs/action" }
           }
         },
+        "auto_pip": { "type": "boolean", "description": "A playing video moves to picture in picture by itself when the person leaves the app, where the browser allows it." },
         "actions_wrap": {
           "type": "boolean",
           "default": false,
@@ -4064,6 +4073,7 @@
                 "maxLength": 40,
                 "description": "MUSIC-LIKE-01: the button's words and disabled state while its action runs (for a slow call such as making a band), so one press cannot start it twice."
               },
+              "when_field": { "type": "string", "minLength": 1, "description": "The button is drawn only while this row field is truthy." },
               "action": {
                 "$ref": "#/$defs/action"
               }

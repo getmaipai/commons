@@ -1,3 +1,7 @@
+## [spec-v0.1.666] - 2027-01-02
+
+- UI schema: an `open_url` action; `download` may name `url_field` in place of `media_id`; a player action takes `when_field` and a player takes `auto_pip`. Additive.
+
 ## [spec-v0.1.665] - 2027-01-02
 
 - `media-collection` takes an optional `description` (up to 500 characters); a `clip_feed` node takes `save` and `autoplay` actions. Additive.

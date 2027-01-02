@@ -1,6 +1,7 @@
 ## [ui-v0.5.1089] - 2027-01-02
 
 - Settings cards load as rows of their real height (`AsyncState` takes `loadingShape="rows"`), and the settings content column keeps its scrollbar gutter.
+- A floating video mini player (drag, resize, previous, next, full screen, close), `auto_pip` on the player, an `open_url` action, downloads from a row's own address, and `when_field` on player buttons.
 
 ## [ui-v0.5.1088] - 2027-01-02
 

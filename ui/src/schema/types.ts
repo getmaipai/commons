@@ -45,7 +45,9 @@ export const ActionSchema: z.ZodType<Action> = z.lazy(() =>
       // PARITY-01: share a link to a hub route (the device share sheet, or copy).
       z.object({ share: z.object({ to: z.string().regex(/^\//), title: z.string().max(120).optional() }) }),
       z.object({ share_with: z.object({ kind: z.string().min(1), id: z.string().min(1) }) }),
-      z.object({ download: z.object({ media_id: z.string().min(1), filename_field: z.string().min(1) }) }),
+      z.object({ download: z.object({ media_id: z.string().min(1).optional(), url_field: z.string().min(1).optional(), filename_field: z.string().min(1) }).refine((d) => (d.media_id === undefined) !== (d.url_field === undefined), "media_id or url_field") }),
+      // YTUI-01: open the row's original page on its own site, in a new tab.
+      z.object({ open_url: z.object({ url_field: z.string().min(1) }) }),
       z.object({ choose: z.object({ bind: BindingSchema, item_key_field: z.string().min(1), item_label_field: z.string().min(1), item_subtitle_field: z.string().optional(), title: z.string().min(1), empty_state: z.string().min(1), then: z.lazy(() => ActionSchema) }) }),
       z.object({ confirm: z.object({ prompt: z.string(), on_confirm: ActionSchema, status: z.lazy(() => PackageBindingSchema).optional() }) }),
       z.object({ ask: z.object({ prompt: z.string(), expects: z.string() }) }),
@@ -58,7 +60,8 @@ export type Action =
   | { play: { media_id: string; position_s?: number | string } }
   | { share: { to: string; title?: string } }
   | { share_with: { kind: string; id: string } }
-  | { download: { media_id: string; filename_field: string } }
+  | { download: { media_id?: string; url_field?: string; filename_field: string } }
+  | { open_url: { url_field: string } }
   | { choose: { bind: Binding; item_key_field: string; item_label_field: string; item_subtitle_field?: string; title: string; empty_state: string; then: Action } }
   | { confirm: { prompt: string; on_confirm: Action; status?: Binding } }
   | { ask: { prompt: string; expects: string } };
@@ -414,6 +417,8 @@ export const PlayerNodeSchema = z.object({
         field: z.string().min(1).optional(),
         on_label: z.string().min(1).max(40).optional(),
         busy_label: z.string().min(1).max(40).optional(),
+        /** The button is drawn only while this row field is truthy, so what a person may not do is not offered. */
+        when_field: z.string().min(1).optional(),
         action: ActionSchema,
       }),
     )
@@ -421,6 +426,8 @@ export const PlayerNodeSchema = z.object({
     .optional(),
   // The actions row wraps onto more lines instead of scrolling sideways (a narrow column or a phone).
   actions_wrap: z.boolean().optional(),
+  /** A playing video moves to picture in picture by itself when the person leaves the app, where the browser allows it. */
+  auto_pip: z.boolean().optional(),
   // The channel (publisher) line under the title, with one follow toggle pressed while `action.field` of the item is true.
   channel: z.object({
     name_field: z.string().min(1),
