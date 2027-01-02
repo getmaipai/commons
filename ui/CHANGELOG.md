@@ -3,6 +3,10 @@
 
 - Schema: `menu`/`menu_icon` are on player actions (they had landed on the billboard button), and a player takes 14 actions.
 
+## [ui-v0.5.1110] - 2027-01-02
+
+- Schema: `menu`/`menu_icon` are on player actions (they had landed on the billboard button), and a player takes 14 actions.
+
 ## [ui-v0.5.1109] - 2027-01-02
 
 - Player: `hideVolume` leaves out the audio layout's volume control for a host that has its own; the mini bar's spectrum is a thin strip at the bottom edge, clear of the title and buttons.
