@@ -1352,7 +1352,14 @@ export function Player(props: PlayerProps) {
     </MediaTag>
   );
 
-  const container = rootRef.current;
+  // Menus live inside the player only while it is full screen; anywhere else they go to the page, above what follows the player.
+  const [inFullscreen, setInFullscreen] = useState(false);
+  useEffect(() => {
+    const changed = () => setInFullscreen(Boolean(rootRef.current) && document.fullscreenElement === rootRef.current);
+    document.addEventListener("fullscreenchange", changed);
+    return () => document.removeEventListener("fullscreenchange", changed);
+  }, []);
+  const container = inFullscreen ? rootRef.current : null;
 
   const sleepControl = sleepTimer ? (
     <SleepTimer value={sleep} onChange={setSleep} getMedia={() => media.current} container={container} onFire={() => { intentionalPause.current = true; explicitResumeBlocked.current = true; onSleep?.("timer"); }} />
@@ -1751,7 +1758,7 @@ export function Player(props: PlayerProps) {
           {onExpand ? <Button type="button" variant="ghost" size="icon" aria-label={`${copy.expand}: ${title}`} title={copy.expand} onClick={onExpand}><Icon name="picture-in-picture" /></Button> : null}
           {onClose ? <Button type="button" variant="ghost" size="icon" aria-label={`${copy.close}: ${title}`} title={`${copy.close}: ${title}`} onClick={onClose}><Icon name="x" /></Button> : null}
         </div>
-        <MediaController key="controller" ref={controllerRef as never} noHotkeys defaultStreamType="on-demand" style={{ ...controllerStyle, aspectRatio: "16 / 9", display: "block", width: "100%" }} aria-label={title}>
+        <MediaController key="controller" ref={controllerRef as never} noHotkeys autohide="-1" defaultStreamType="on-demand" style={{ ...controllerStyle, aspectRatio: "16 / 9", display: "block", width: "100%" }} aria-label={title}>
           {mediaElement}
           <div className="dark flex w-full items-center justify-between gap-1 px-1 py-1" data-slot="player-controls">
             {transport(false)}

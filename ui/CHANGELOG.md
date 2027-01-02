@@ -1,4 +1,24 @@
 
+## [ui-v0.5.1108] - 2027-01-02
+
+- A compact composer's mode words keep their own width, so they no longer spill into the level beside them.
+- Held cards and queued messages keep a gap; on a desktop the queue may take 55% of the height. The changed files card stands off its neighbors.
+
+## [ui-v0.5.1107] - 2027-01-02
+
+- Player actions take `menu` (actions naming one share a button; quality joins the last menu), up to 14; player menus are no longer painted over by the page; the floating video card keeps its transport showing.
+
+## [ui-v0.5.1104] - 2027-01-02
+
+- `ApprovalCard`: a cut `detail` or a `change` keeps every allow (buttons and keys) off until it was opened and its end was on screen, and says why; Deny is never held. Change lines wrap. `ApprovalGroup`'s Allow all waits for the end of the list and leaves out what was not read.
+
+## [ui-v0.5.1106] - 2027-01-02
+
+- The cinema billboard has a wider text column, so a long title shows on two full lines.
+
+## [ui-v0.5.1105] - 2027-01-02
+
+- A channel page header has a large avatar and name, and no empty strip when the channel has no banner picture.
 
 ## [ui-v0.5.1104] - 2027-01-02
 
@@ -9,10 +29,6 @@
 - The cards of a run (output, changed files, approval, question, diff, task) share the card radius token; output and changed files take `width="fill"`, and a finished run holds no empty room.
 - The stacked chat header keeps its title and actions on the top line, level with the shell's bell.
 - A composer menu with little room above opens downward; a page-sized greeting takes the composer's width; the phone pane's Close is a quiet button.
-
-## [ui-v0.5.1102] - 2027-01-02
-
-- The player draws a commercial-break card (player node `waiting`): countdown, drifting art, stored-data panel, soft pad with mute.
 
 ## [ui-v0.5.1100] - 2027-01-02
 
