@@ -63,3 +63,16 @@ def test_a_refused_press_on_a_reused_connection_hands_out_no_token(serve, monkey
     response.read()
     conn.close()
     assert response.status == 403 and response.getheader("Set-Cookie") is None
+
+
+def test_a_bots_own_front_page_signs_the_device_in_too(serve, monkeypatch, tmp_path):  # noqa: F811
+    def own_page(handler, path):
+        if path != "/":
+            return False
+        handler._send(200, b"<main></main>", "text/html")
+        return True
+
+    _register(get_route=own_page)
+    app, token = _remote(serve, monkeypatch, tmp_path)
+    assert app.call("GET", f"/?token={token}")[1]["Set-Cookie"].startswith(f"{local_guard.COOKIE}={token};")
+    assert "Set-Cookie" not in app.call("GET", "/?token=wrong")[1]
