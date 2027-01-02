@@ -125,6 +125,21 @@ class _Handler(BaseHTTPRequestHandler):
 
         return local_guard.request_is_local(self.client_address[0], self.headers)
 
+    def _signed_in(self) -> bool:
+        """This computer, or another device that sent the settings token: what moving or muting the body needs."""
+        query = urlsplit(self.path).query
+        return self._local_admin() or self.server.mind_auth().valid(self.headers, query, self.client_address[0])
+
+    def _require_sign_in(self) -> bool:
+        """True when the caller may go on; else the 403 that says how to sign in has been sent."""
+        from maipai_bot_host import local_guard
+
+        if self._signed_in():
+            return True
+        command = local_guard.token_command()
+        self._error(HTTPStatus.FORBIDDEN, f"Sign in first: open this page with the token from `{command}` on the host computer.")
+        return False
+
     # -- routes --
 
     def do_GET(self) -> None:  # noqa: N802
@@ -164,11 +179,14 @@ class _Handler(BaseHTTPRequestHandler):
                 )
             name, content_type = ASSETS[path]
             content = (hooks.static_dir / name).read_bytes()
+            # a phone signs in by opening the page with ?token=; the cookie then goes with its button presses
+            signing_in = path == "/" and "token=" in urlsplit(self.path).query and not self._local_admin() and self._signed_in()
             if path == "/":
                 links = [*hooks.nav_links, ("Settings", "/settings")]
                 nav = " ".join(f'<a href="{escape(href)}">{escape(label)}</a>' for label, href in links)
                 content = content.replace(b"<main>", f"<nav>{nav}</nav><main>".encode(), 1)
-            self._send(HTTPStatus.OK, content, content_type)
+            self._mind_set_cookie = signing_in
+            self._mind_send(HTTPStatus.OK, content, content_type)
         elif path == "/favicon.ico":
             self.send_response(HTTPStatus.NO_CONTENT)
             self.send_header("Content-Length", "0")
@@ -277,6 +295,7 @@ class _Handler(BaseHTTPRequestHandler):
         return True
 
     def do_POST(self) -> None:  # noqa: N802
+        self._mind_set_cookie = False  # never carry a GET's sign-in cookie onto a later request on this connection
         if not self._same_origin():
             return self._error(HTTPStatus.FORBIDDEN, "cross-origin request refused")
         if self.headers.get_content_type() != "application/json":
@@ -307,6 +326,8 @@ class _Handler(BaseHTTPRequestHandler):
             if hooks.post_route is not None and hooks.post_route(self, path, body):
                 return
             if path == "/api/muted":
+                if not self._require_sign_in():
+                    return
                 muted = body.get("muted")
                 if not isinstance(muted, bool):
                     return self._error(HTTPStatus.BAD_REQUEST, "muted must be true or false")
@@ -328,6 +349,8 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._json(HTTPStatus.OK, {"method": method, "enabled": setting.enabled, "sensitivity": setting.sensitivity})
             prefix = "/api/primitive/"
             if path.startswith(prefix) and path[len(prefix) :] in PRIMITIVE_NAMES:
+                if not self._require_sign_in():
+                    return
                 direction = body.get("direction_rad")
                 if direction is not None and (isinstance(direction, bool) or not isinstance(direction, int | float)):
                     return self._error(HTTPStatus.BAD_REQUEST, "direction_rad must be a number")

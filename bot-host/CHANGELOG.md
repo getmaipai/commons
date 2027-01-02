@@ -1,3 +1,9 @@
+## [0.145.0] - 2027-01-02
+
+### Changed
+
+- Dashboard: muting and the movement buttons need a sign-in from any device other than the host computer. Open the page once with `?token=` (from `<command> settings-token`), as on the settings pages.
+
 ## [0.144.0] - 2027-01-02
 
 ### Added
