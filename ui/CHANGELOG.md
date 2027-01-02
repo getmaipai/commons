@@ -1,3 +1,7 @@
+## [ui-v0.5.1098] - 2027-01-02
+
+- The cinema billboard is shorter (360 to 62vh) and square-cornered, so the first row of shelves shows on a 900 px screen.
+
 ## [ui-v0.5.1097] - 2027-01-02
 
 - `media_shelf` takes `ranked` (numbered top-list rail) and `lift` (tiles grow under the pointer).

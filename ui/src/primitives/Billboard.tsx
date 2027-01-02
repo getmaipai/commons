@@ -148,7 +148,7 @@ export function Billboard({
       aria-label={label}
       data-slot="billboard"
       data-size={size}
-      className={cn("dark overflow-hidden text-foreground", cinema ? "w-full rounded-[1.25rem] sm:-mx-4 sm:-mt-4 sm:w-[calc(100%+2rem)] sm:rounded-none" : "w-full", hero || cinema ? "" : "rounded-[var(--radius-card)]")}
+      className={cn("dark overflow-hidden text-foreground", cinema ? "w-full sm:-mx-4 sm:-mt-4 sm:w-[calc(100%+2rem)]" : "w-full", hero || cinema ? "" : "rounded-[var(--radius-card)]")}
     >
       <CarouselContent>
         {slides.map((slide, index) => (
@@ -173,7 +173,7 @@ export function Billboard({
               data-art={containedArt[slide.id] ? "contained" : undefined}
               className={cn(
                 "relative isolate flex w-full flex-col justify-end overflow-hidden bg-[var(--art-surface)]",
-                cinema ? "aspect-[4/5] sm:aspect-auto sm:h-[clamp(420px,56vw,78vh)]" : hero ? "min-h-[28rem] sm:min-h-[36rem]" : size === "banner" ? "min-h-72 pt-14 sm:h-[340px] sm:min-h-0 sm:pt-0" : "aspect-[4/3] sm:aspect-[21/8]",
+                cinema ? "aspect-[4/5] sm:aspect-auto sm:h-[clamp(360px,42vw,62vh)]" : hero ? "min-h-[28rem] sm:min-h-[36rem]" : size === "banner" ? "min-h-72 pt-14 sm:h-[340px] sm:min-h-0 sm:pt-0" : "aspect-[4/3] sm:aspect-[21/8]",
               )}
             >
               {slide.art ? (
