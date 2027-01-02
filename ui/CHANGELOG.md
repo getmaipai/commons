@@ -1,4 +1,4 @@
-## [ui-v0.5.1087] - 2027-01-02
+## [ui-v0.5.1088] - 2027-01-02
 
 - The clip feed draws a Watch later button and an Autoplay switch when the page gives the actions.
 
