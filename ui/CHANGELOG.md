@@ -1,4 +1,8 @@
 
+## [ui-v0.5.1116] - 2027-01-02
+
+- `composerPasteCard` on the thread turns a long paste (`isLongPaste`) into the "Pasted text" card, in the default composer and in any host override that renders `ComposerInputField`.
+
 ## [ui-v0.5.1115] - 2027-01-02
 
 - The channel header is a hero: banner, or the avatar blurred, with the name, avatar and Follow over it.

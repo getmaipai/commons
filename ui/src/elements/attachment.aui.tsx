@@ -308,6 +308,9 @@ const PASTE_TAG = /<pasted-text>\n([\s\S]*?)\n<\/pasted-text>/g;
 const wrapPaste = (text: string) => `<pasted-text>\n${text.replaceAll("</pasted-text>", "</pasted-text\u200b>")}\n</pasted-text>`;
 const unwrapPaste = (inner: string) => inner.replaceAll("</pasted-text\u200b>", "</pasted-text>");
 
+/** A paste this long becomes a card: 20 lines, or about a page of text. */
+export const isLongPaste = (text: string): boolean => text.length >= 2000 || text.replace(/\n+$/, "").split("\n").length >= 20;
+
 export function pastedTextAttachment(text: string): CreateAttachment & { id: string; content: { type: "text"; text: string }[] } {
   return {
     id: `${PASTE_ID}${Math.random().toString(36).slice(2, 10)}`,
