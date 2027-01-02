@@ -279,6 +279,13 @@ describe("ApprovalCard, what it asks and what else to say", () => {
     expect(view.container.querySelector(".line-clamp-3")).toBeNull();
     expect(view.getByRole("button", { name: "Less" })).toBeTruthy();
   });
+  test("detailOpen shows the whole of a long text from the start, scrolling, with Less to fold it", () => {
+    const view = render(<ApprovalCard state="request" title="Run" subtitle="x" detail={long} detailOpen />);
+    expect(view.container.querySelector(".line-clamp-3")).toBeNull();
+    expect(view.container.querySelector(".overflow-y-auto")?.textContent).toBe(long);
+    fireEvent.click(view.getByRole("button", { name: "Less" }));
+    expect(view.container.querySelector(".line-clamp-3")).toBeTruthy();
+  });
   test("say what to do instead sends the words; show the screen calls out", () => {
     const sent: string[] = [];
     let shown = 0;

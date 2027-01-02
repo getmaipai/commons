@@ -1,3 +1,7 @@
+## [ui-v0.5.1096] - 2027-01-02
+
+- `ApprovalCard` takes `detailOpen`: a long `detail` is shown whole from the start, in a scrolling box.
+
 ## [ui-v0.5.1095] - 2027-01-02
 
 - A player takes up to ten action buttons (it wraps with `actions_wrap`).
